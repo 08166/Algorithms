@@ -121,8 +121,8 @@
           "ko": "빌드는 소스코드를 컴파일하고 연관된 모듈을 묶어 실행 파일로 만드는 일이다. 빌드 도구는 이 반복 작업을 자동으로, 일정하게 수행한다."
         },
         {
-          "en": "Preprocessing comes before compiling: remove comments, replace macros, insert libraries. The textbook order is compile, packaging, unit test, static analysis, reporting, deployment, final build.",
-          "ko": "컴파일 전에 전처리를 한다. 주석 제거, 매크로 치환, 라이브러리 삽입이 여기에 든다. 교과서의 순서는 컴파일, 패키징, 단위 테스트, 정적 분석, 리포팅, 배포, 최종 빌드이다."
+          "en": "Preprocessing comes before compiling: remove comments, replace macros, insert libraries. The usual order is compile, packaging, unit test, static analysis, reporting, deployment, final build.",
+          "ko": "컴파일 전에 전처리를 한다. 주석 제거, 매크로 치환, 라이브러리 삽입이 여기에 든다. 일반적인 순서는 컴파일, 패키징, 단위 테스트, 정적 분석, 리포팅, 배포, 최종 빌드이다."
         }
       ],
       "key": {

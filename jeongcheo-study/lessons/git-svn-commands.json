@@ -157,8 +157,8 @@
           "ko": "import는 비어 있는 서버 저장소에 처음 소스를 저장한다. checkout은 저장소의 파일을 작업 공간으로 가져온다. commit은 변경을 곧바로 서버에 반영한다. update는 작업 공간을 최신 버전과 맞춘다."
         },
         {
-          "en": "diff shows the difference between versions, info shows file information, and merge joins work from another directory.",
-          "ko": "diff는 버전 사이의 차이를, info는 파일 정보를 보여 준다. merge는 다른 디렉터리의 작업을 합친다."
+          "en": "diff shows the difference between versions, info shows file information, and merge joins work from another directory. fork, often listed with these commands, copies a whole repository into a separate one. It is a feature of hosting services such as GitHub, not a command built into SVN.",
+          "ko": "diff는 버전 사이의 차이를, info는 파일 정보를 보여 준다. merge는 다른 디렉터리의 작업을 합친다. 이 명령어들과 함께 묶이곤 하는 fork는 저장소를 통째로 복제해 별도의 저장소를 만드는 것이다. SVN에 들어 있는 명령어가 아니라 GitHub 같은 호스팅 서비스의 기능이다."
         }
       ],
       "key": {"en": "Git commit → local. SVN commit → server.", "ko": "Git의 commit은 지역 저장소로, SVN의 commit은 서버로"},

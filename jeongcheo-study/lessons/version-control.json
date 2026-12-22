@@ -182,8 +182,8 @@
           "ko": "리누스 토르발스가 BitKeeper의 라이선스 문제를 계기로 2005년에 리눅스 커널 개발용으로 만들었다."
         },
         {
-          "en": "Each local repository holds the full history, so most work needs no network and is fast. A commit is identified by a hash, while SVN uses serial revision numbers.",
-          "ko": "지역 저장소마다 전체 이력이 있어 대부분의 작업에 네트워크가 필요 없고 빠르다. 커밋은 해시값으로 구별한다. SVN은 일련번호를 쓴다."
+          "en": "Each local repository holds the full history, so most work needs no network and is fast. A commit is identified by a hash, while SVN uses serial revision numbers. Changes are compared line by line, while each commit records a snapshot of the whole project.",
+          "ko": "지역 저장소마다 전체 이력이 있어 대부분의 작업에 네트워크가 필요 없고 빠르다. 커밋은 해시값으로 구별한다. SVN은 일련번호를 쓴다. 변경 내용은 줄 단위로 비교해 추적하고, 커밋은 그 시점의 전체 스냅숏으로 기록한다."
         }
       ],
       "key": {"en": "SVN: central, serial number. Git: distributed, hash.", "ko": "SVN은 중앙 집중식과 일련번호, Git은 분산형과 해시값"},
