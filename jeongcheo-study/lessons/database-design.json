@@ -1,0 +1,260 @@
+{
+  "id": "database-design",
+  "title": {"en": "Database Design Process", "ko": "데이터베이스 설계 절차"},
+  "subtitle": {"en": "From purpose to a running database", "ko": "목적에서 실제 운영까지"},
+  "learn": [
+    {"en": "Order of design stages", "ko": "설계 단계의 순서"},
+    {"en": "Requirements analysis", "ko": "요구사항 분석"},
+    {"en": "Transaction viewpoint", "ko": "트랜잭션 관점"},
+    {"en": "Implementation and operation", "ko": "구현과 운영"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Requirement", "ko": "요구 분석"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s1b", "label": {"en": "Conceptual", "ko": "개념 설계"}, "color": "green", "x": -2.4, "y": 2},
+    {"id": "s1c", "label": {"en": "Logical", "ko": "논리 설계"}, "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Physical", "ko": "물리 설계"}, "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s1e", "label": {"en": "Build", "ko": "구현"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "s2a", "label": {"en": "Purpose", "ko": "목적"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Work", "ko": "지원 업무"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Environment", "ko": "사용 환경"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Interview", "ko": "인터뷰"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Document", "ko": "문서화"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Old system", "ko": "기존 시스템"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "DFD", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Data", "ko": "데이터"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Performance", "ko": "성능"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Conceptual", "ko": "개념 설계"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Logical", "ko": "논리 설계"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Physical", "ko": "물리 설계"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Table", "ko": "테이블"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": {"en": "Permission", "ko": "권한"}, "color": "red", "x": 4.4, "y": 2},
+    {"id": "s7a", "label": {"en": "Operate", "ko": "운영"}, "color": "green", "x": 1.5, "y": -2},
+    {"id": "s7b", "label": {"en": "Monitor", "ko": "감시"}, "color": "blue", "x": 1.5, "y": 1.5},
+    {"id": "s7c", "label": {"en": "Improve", "ko": "튜닝, 개선"}, "color": "orange", "x": -2, "y": 1.5},
+    {"id": "s7d", "label": {"en": "Backup", "ko": "백업"}, "color": "gray", "x": 1.5, "y": 4.9}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "design", "ko": "설계"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "transaction", "ko": "트랜잭션"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "build", "ko": "구현"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "state", "ko": "상태"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Order", "ko": "순서"},
+      "kind": "idea",
+      "title": {"en": "Concept, logic, physics", "ko": "개념, 논리, 물리"},
+      "body": [
+        {
+          "en": "Design proceeds in the order planning, requirements analysis, conceptual design, logical design, physical design, implementation, and operation, monitoring, and improvement.",
+          "ko": "계획, 요구사항 분석, 개념적 설계, 논리적 설계, 물리적 설계, 구현, 운영과 감시와 개선의 순서로 진행한다."
+        },
+        {"en": "The later the stage, the closer it is to the actual DBMS.", "ko": "뒤로 갈수록 실제 DBMS에 가까워진다."}
+      ],
+      "key": {"en": "Requirement → concept → logic → physics", "ko": "요구 → 개념 → 논리 → 물리"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "green"},
+        {"from": "s1c", "to": "s1d", "color": "purple"},
+        {"from": "s1d", "to": "s1e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "analyze", "ko": "분석"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "E-R"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "schema", "ko": "스키마"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "storage", "ko": "저장 구조"}}},
+        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": "DDL"}}
+      ]
+    },
+    {
+      "short": {"en": "Planning", "ko": "계획"},
+      "kind": "idea",
+      "title": {"en": "Why do we need it?", "ko": "왜 필요한가"},
+      "body": [
+        {
+          "en": "The purpose and necessity, the work to support, and the environment of use are decided.",
+          "ko": "데이터베이스의 목적과 필요성, 어떤 업무를 지원할지, 어떤 환경에서 쓸지 정한다."
+        },
+        {"en": "The product is a document analyzing the use and environment.", "ko": "산출물은 용도 및 환경 분석 문서이다."}
+      ],
+      "key": {"en": "Purpose, work, environment", "ko": "목적, 업무, 환경"},
+      "metrics": {"key": {"en": "Planning", "ko": "계획"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "why", "ko": "왜"}}},
+        {"notes": {"s2a": {"en": "why", "ko": "왜"}, "s2b": {"en": "what", "ko": "무엇을"}}},
+        {"notes": {"s2a": {"en": "why", "ko": "왜"}, "s2b": {"en": "what", "ko": "무엇을"}, "s2c": {"en": "where", "ko": "어디서"}}}
+      ]
+    },
+    {
+      "short": {"en": "Analysis 1", "ko": "요구 분석 1"},
+      "kind": "solution",
+      "title": {"en": "Ask and gather", "ko": "묻고 모은다"},
+      "body": [
+        {
+          "en": "Requirements are gathered from users and people in charge: what to store and how to use it.",
+          "ko": "사용자와 담당자에게서 무엇을 저장하고 어떻게 활용할지 수집한다."
+        },
+        {
+          "en": "User interviews, writing the specification, analysis of the existing system, and data flow analysis (DFD) are done.",
+          "ko": "사용자 인터뷰, 요구사항 문서화(명세서), 기존 시스템 분석, 데이터 흐름 분석(DFD)을 한다."
+        }
+      ],
+      "key": {"en": "What to store, how to use", "ko": "무엇을 저장하고 어떻게 쓰나"},
+      "metrics": {"key": {"en": "Requirement", "ko": "요구사항"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "ask", "ko": "질문"}}},
+        {"notes": {"s3a": {"en": "ask", "ko": "질문"}, "s3b": {"en": "spec", "ko": "명세서"}}},
+        {"notes": {"s3a": {"en": "ask", "ko": "질문"}, "s3b": {"en": "spec", "ko": "명세서"}, "s3c": {"en": "analyze", "ko": "분석"}}},
+        {
+          "notes": {
+            "s3a": {"en": "ask", "ko": "질문"},
+            "s3b": {"en": "spec", "ko": "명세서"},
+            "s3c": {"en": "analyze", "ko": "분석"},
+            "s3d": {"en": "flow", "ko": "데이터 흐름"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Analysis 2", "ko": "요구 분석 2"},
+      "kind": "solution",
+      "title": {"en": "Data, security, performance", "ko": "데이터, 보안, 성능"},
+      "body": [
+        {
+          "en": "Data requirements cover the kind and features of data: type, length, format, and range. Security requirements are also analyzed.",
+          "ko": "데이터 요구사항은 데이터의 종류와 특성, 즉 유형, 길이, 형식, 값의 범위를 분석한다. 보안 요구사항도 분석한다."
+        },
+        {
+          "en": "Performance requirements cover response time and simultaneous users, considering indexes, partitioning, and clustering.",
+          "ko": "성능 요구사항은 응답 속도와 동시 접속자를 분석하고 인덱스, 파티셔닝, 클러스터링을 고려한다."
+        }
+      ],
+      "key": {"en": "Age: integer, 0 ~ 150", "ko": "나이: 정수, 0 ~ 150"},
+      "metrics": {"k": {"en": "requirement", "ko": "요구"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "type, range", "ko": "유형, 범위"}}},
+        {"notes": {"s4a": {"en": "type, range", "ko": "유형, 범위"}, "s4b": {"en": "permission", "ko": "권한"}}},
+        {
+          "notes": {
+            "s4a": {"en": "type, range", "ko": "유형, 범위"},
+            "s4b": {"en": "permission", "ko": "권한"},
+            "s4c": {"en": "response", "ko": "응답 속도"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Transaction", "ko": "트랜잭션 관점"},
+      "kind": "idea",
+      "title": {"en": "What, how, in detail", "ko": "무엇을, 어떻게, 세밀하게"},
+      "body": [
+        {
+          "en": "In conceptual design, transactions are modeled: what work is needed? In logical design, the transaction interface is designed: how will it be used?",
+          "ko": "개념적 설계에서는 트랜잭션을 모델링한다(무슨 작업이 필요한가). 논리적 설계에서는 트랜잭션 인터페이스를 설계한다(어떻게 사용할까)."
+        },
+        {
+          "en": "In physical design, transactions are designed in detail: concurrency control, recovery, and security.",
+          "ko": "물리적 설계에서는 트랜잭션을 세부 설계한다(동시성 제어, 회복, 보안)."
+        }
+      ],
+      "key": {"en": "Modeling → interface → detail", "ko": "모델링 → 인터페이스 → 세부 설계"},
+      "metrics": {"key": {"en": "Transaction", "ko": "트랜잭션"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "green"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "modeling", "ko": "모델링"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "interface", "ko": "인터페이스"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "detail", "ko": "세부 설계"}}}
+      ]
+    },
+    {
+      "short": {"en": "Implementation", "ko": "구현"},
+      "kind": "solution",
+      "title": {"en": "Create it with DDL", "ko": "DDL로 만든다"},
+      "body": [
+        {
+          "en": "The schema is written in DDL and transactions are implemented as SQL, procedures, and applications in the DBMS.",
+          "ko": "DBMS에서 DDL로 스키마를 작성하고, 트랜잭션을 SQL, 프로시저, 응용 프로그램으로 구현한다."
+        },
+        {
+          "en": "Database and table creation, indexes on frequently searched columns (CREATE INDEX idx_name ON student(name)), data entry, security (GRANT SELECT, INSERT ON student TO user1), and backup and recovery are set up.",
+          "ko": "DB와 테이블을 만들고, 자주 검색하는 열에 인덱스를 만들며(CREATE INDEX idx_name ON 학생(이름)), 데이터 입력, 보안 설정(GRANT SELECT, INSERT ON 학생 TO user1), 백업과 복구를 준비한다."
+        }
+      ],
+      "key": {"en": "Table → index → data → permission", "ko": "테이블 → 인덱스 → 데이터 → 권한"},
+      "metrics": {"key": "DDL"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "s6d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": "CREATE TABLE"}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": "CREATE INDEX"}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": "INSERT"}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": "GRANT"}}
+      ]
+    },
+    {
+      "short": {"en": "Operation", "ko": "운영"},
+      "kind": "recap",
+      "title": {"en": "Run, watch, improve", "ko": "돌리고, 보고, 고친다"},
+      "body": [
+        {"en": "The database is used in the actual service.", "ko": "실제 서비스에서 데이터베이스를 운영한다."},
+        {
+          "en": "Monitoring, backup and recovery, tuning, and structural improvement are repeated.",
+          "ko": "모니터링, 백업과 복구, 튜닝, 구조 개선을 반복한다."
+        }
+      ],
+      "key": {"en": "Design does not end with creation", "ko": "만들었다고 설계가 끝나지 않는다"},
+      "metrics": {"key": {"en": "Operation", "ko": "운영"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "flows": [
+        {"from": "s7a", "to": "s7b", "color": "green"},
+        {"from": "s7b", "to": "s7c", "color": "blue"},
+        {"from": "s7c", "to": "s7a", "color": "orange"},
+        {"from": "s7b", "to": "s7d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s7a", 0]}, "notes": {"s7a": {"en": "service", "ko": "서비스"}}},
+        {"at": {"t4": ["s7b", 0]}, "notes": {"s7b": {"en": "slow query", "ko": "느린 질의"}}},
+        {"at": {"t4": ["s7c", 0]}, "notes": {"s7c": {"en": "add index", "ko": "인덱스 추가"}}},
+        {"at": {"t4": ["s7a", 0]}, "notes": {"s7a": {"en": "fast", "ko": "빨라짐"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which order is correct?", "ko": "설계 순서로 옳은 것은?"},
+      "choices": [
+        {"en": "Physical → logical → conceptual", "ko": "물리 → 논리 → 개념"},
+        {"en": "Conceptual → logical → physical", "ko": "개념 → 논리 → 물리"},
+        {"en": "Logical → conceptual → physical", "ko": "논리 → 개념 → 물리"},
+        {"en": "Conceptual → physical → logical", "ko": "개념 → 물리 → 논리"}
+      ],
+      "answer": 1,
+      "why": {"en": "It gets closer to the DBMS.", "ko": "점점 DBMS에 가까워진다."}
+    },
+    {
+      "q": {"en": "In which stage is the transaction interface designed?", "ko": "트랜잭션 인터페이스를 설계하는 단계는?"},
+      "choices": [
+        {"en": "Conceptual design", "ko": "개념적 설계"},
+        {"en": "Logical design", "ko": "논리적 설계"},
+        {"en": "Physical design", "ko": "물리적 설계"},
+        {"en": "Operation", "ko": "운영"}
+      ],
+      "answer": 1,
+      "why": {"en": "Conceptual is modeling, physical is detailed design.", "ko": "개념은 모델링, 물리는 세부 설계이다."}
+    }
+  ]
+}

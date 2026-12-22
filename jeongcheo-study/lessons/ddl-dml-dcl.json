@@ -1,0 +1,233 @@
+{
+  "id": "ddl-dml-dcl",
+  "title": {"en": "DDL, DML, DCL", "ko": "DDL, DML, DCL"},
+  "subtitle": {"en": "Three languages of the database", "ko": "데이터베이스의 세 언어"},
+  "learn": [
+    {"en": "DDL and the data dictionary", "ko": "DDL과 데이터 사전"},
+    "DML",
+    {"en": "DCL and transactions", "ko": "DCL과 트랜잭션 제어"},
+    {"en": "User accounts", "ko": "사용자 계정"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "DDL", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Dictionary", "ko": "데이터 사전"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "CREATE", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "ALTER", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "DROP", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "SELECT", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "INSERT", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "UPDATE", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "DELETE", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Recovery", "ko": "회복"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Concurrency", "ko": "병행 제어"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "UPDATE", "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "COMMIT", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": "ROLLBACK", "color": "red", "x": 0, "y": 3.4},
+    {"id": "s6a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "GRANT", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "kim", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": "CREATE USER", "color": "blue", "x": -4, "y": 2},
+    {"id": "s7b", "label": "GRANT", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s7c", "label": {"en": "Use", "ko": "사용"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s7d", "label": "DROP USER", "color": "red", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "structure", "ko": "구조"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "permission", "ko": "권한"}, "color": "orange"},
+    {"id": "t4", "label": "kim", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "DDL",
+      "kind": "idea",
+      "title": {"en": "Language for structure", "ko": "구조를 다루는 언어"},
+      "body": [
+        {
+          "en": "DDL (Data Definition Language) defines, changes, and deletes structures such as tables, views, and indexes. It sets the mapping between logical and physical structures.",
+          "ko": "DDL(데이터 정의어)은 테이블, 뷰, 인덱스 같은 구조를 정의, 변경, 삭제한다. 논리 구조와 물리 구조 사이의 사상을 정의한다."
+        },
+        {"en": "The result is recorded automatically in the data dictionary.", "ko": "그 결과는 데이터 사전에 자동으로 기록된다."}
+      ],
+      "key": {"en": "Used mainly by DBAs and designers", "ko": "주로 DBA와 설계자가 사용"},
+      "metrics": {"key": {"en": "Data dictionary", "ko": "데이터 사전"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "red"}, {"from": "s1b", "to": "s1c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "CREATE TABLE"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "define", "ko": "정의"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "recorded", "ko": "기록"}}}
+      ]
+    },
+    {
+      "short": {"en": "DDL commands", "ko": "DDL 명령"},
+      "kind": "idea",
+      "title": "CREATE, ALTER, DROP",
+      "body": [
+        {
+          "en": "CREATE makes a table, view, or index. ALTER modifies the structure, such as adding a column. DROP deletes the object.",
+          "ko": "CREATE는 테이블, 뷰, 인덱스를 만들고, ALTER는 열 추가처럼 구조를 수정하며, DROP은 객체를 삭제한다."
+        },
+        {
+          "en": "Structure and constraints are defined clearly for consistency and integrity in the design and maintenance stages.",
+          "ko": "설계와 유지보수 단계에서 구조와 제약조건을 명확히 하여 일관성과 무결성을 지킨다."
+        }
+      ],
+      "key": {"en": "Make, change, remove", "ko": "만들고, 바꾸고, 지운다"},
+      "metrics": {"key": "DDL"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "make", "ko": "생성"}}},
+        {"notes": {"s2a": {"en": "make", "ko": "생성"}, "s2b": {"en": "modify", "ko": "구조 수정"}}},
+        {
+          "notes": {"s2a": {"en": "make", "ko": "생성"}, "s2b": {"en": "modify", "ko": "구조 수정"}, "s2c": {"en": "delete", "ko": "객체 삭제"}}
+        }
+      ]
+    },
+    {
+      "short": "DML",
+      "kind": "idea",
+      "title": {"en": "Language for contents", "ko": "내용을 다루는 언어"},
+      "body": [
+        {
+          "en": "DML (Data Manipulation Language) is the interface between the user and the DBMS. It reads, inserts, modifies, and deletes stored data.",
+          "ko": "DML(데이터 조작어)은 사용자와 DBMS 사이의 인터페이스이다. 저장된 데이터를 조회, 삽입, 수정, 삭제한다."
+        },
+        {"en": "It does not affect the structure. Use DDL to modify the structure.", "ko": "구조에는 영향을 주지 않는다. 구조를 고치려면 DDL을 사용한다."}
+      ],
+      "key": "SELECT, INSERT, UPDATE, DELETE",
+      "metrics": {"key": "DML"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "read", "ko": "조회"}}},
+        {"notes": {"s3a": {"en": "read", "ko": "조회"}, "s3b": {"en": "add", "ko": "삽입"}}},
+        {"notes": {"s3a": {"en": "read", "ko": "조회"}, "s3b": {"en": "add", "ko": "삽입"}, "s3c": {"en": "modify", "ko": "수정"}}},
+        {
+          "notes": {
+            "s3a": {"en": "read", "ko": "조회"},
+            "s3b": {"en": "add", "ko": "삽입"},
+            "s3c": {"en": "modify", "ko": "수정"},
+            "s3d": {"en": "delete", "ko": "삭제"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "DCL",
+      "kind": "idea",
+      "title": {"en": "Language for control", "ko": "통제하는 언어"},
+      "body": [
+        {
+          "en": "DCL (Data Control Language) blocks illegal access. Transaction control and permission management are its core.",
+          "ko": "DCL(데이터 제어어)은 불법 접근을 막는다. 트랜잭션 제어와 권한 관리가 핵심이다."
+        },
+        {
+          "en": "Its purposes are security, integrity (accuracy and consistency), recovery from failure, and concurrency control.",
+          "ko": "보안, 무결성(정확성과 일관성), 장애 시 회복, 병행 제어가 목적이다."
+        }
+      ],
+      "key": {"en": "Security, integrity, recovery, concurrency", "ko": "보안, 무결성, 회복, 병행 제어"},
+      "metrics": {"key": "DCL"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "block", "ko": "차단"}}},
+        {"notes": {"s4a": {"en": "block", "ko": "차단"}, "s4b": {"en": "correct", "ko": "정확"}}},
+        {
+          "notes": {"s4a": {"en": "block", "ko": "차단"}, "s4b": {"en": "correct", "ko": "정확"}, "s4c": {"en": "restore", "ko": "복구"}}
+        },
+        {
+          "notes": {
+            "s4a": {"en": "block", "ko": "차단"},
+            "s4b": {"en": "correct", "ko": "정확"},
+            "s4c": {"en": "restore", "ko": "복구"},
+            "s4d": {"en": "together", "ko": "동시 사용"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Transaction", "ko": "트랜잭션 제어"},
+      "kind": "solution",
+      "title": {"en": "Confirm or cancel", "ko": "확정하거나 취소한다"},
+      "body": [
+        {"en": "COMMIT completes the work and applies it permanently.", "ko": "COMMIT은 작업을 완료하고 영구히 반영한다."},
+        {"en": "ROLLBACK cancels the work and returns to the state before execution.", "ko": "ROLLBACK은 작업을 취소하고 실행 전 상태로 되돌린다."}
+      ],
+      "key": {"en": "After COMMIT, no going back", "ko": "COMMIT한 뒤에는 되돌릴 수 없다"},
+      "metrics": {"key": "COMMIT"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5a", "to": "s5c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": "100 → 70"}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "70 kept", "ko": "70 확정"}}},
+        {"at": {"t2": ["s5a", 0]}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "100 again", "ko": "100으로 복원"}}}
+      ]
+    },
+    {
+      "short": {"en": "Permission", "ko": "권한 제어"},
+      "kind": "solution",
+      "title": {"en": "Give and take back", "ko": "부여와 회수"},
+      "body": [
+        {"en": "GRANT gives permission, and REVOKE takes it back.", "ko": "GRANT는 권한을 부여하고, REVOKE는 권한을 회수한다."},
+        {
+          "en": "GRANT SELECT ON student TO kim; / REVOKE SELECT ON student FROM kim;",
+          "ko": "GRANT SELECT ON 학생 TO kim; / REVOKE SELECT ON 학생 FROM kim;"
+        }
+      ],
+      "key": "GRANT … TO, REVOKE … FROM",
+      "metrics": {"key": "GRANT"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "red"}, {"from": "s6b", "to": "s6c", "color": "green"}],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "give", "ko": "부여"}}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": "SELECT"}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "can read", "ko": "조회 가능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Account", "ko": "사용자 계정"},
+      "kind": "recap",
+      "title": {"en": "Create and drop a user", "ko": "만들고 지운다"},
+      "body": [
+        {
+          "en": "CREATE USER kim IDENTIFIED BY 'password'; makes an account, and DROP USER kim; deletes it.",
+          "ko": "CREATE USER kim IDENTIFIED BY '비밀번호'; 로 계정을 만들고, DROP USER kim; 으로 삭제한다."
+        },
+        {"en": "A new account has no permissions, so GRANT follows.", "ko": "새 계정에는 권한이 없으므로 이어서 GRANT로 부여한다."}
+      ],
+      "key": {"en": "Create → grant → use", "ko": "생성 → 부여 → 사용"},
+      "metrics": {"key": "CREATE USER"},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "flows": [
+        {"from": "s7a", "to": "s7b", "color": "blue"},
+        {"from": "s7b", "to": "s7c", "color": "green"},
+        {"from": "s7c", "to": "s7d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s7a", 0]}, "notes": {"s7a": "kim"}},
+        {"at": {"t4": ["s7b", 0]}, "notes": {"s7b": "SELECT"}},
+        {"at": {"t4": ["s7c", 0]}, "notes": {"s7c": {"en": "query", "ko": "조회"}}},
+        {"at": {"t4": ["s7d", 0]}, "notes": {"s7d": {"en": "removed", "ko": "삭제"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which language is COMMIT classified as here?", "ko": "COMMIT은 어느 언어로 분류하는가?"},
+      "choices": ["DDL", "DML", "DCL", "HTML"],
+      "answer": 2,
+      "why": {"en": "It controls transactions.", "ko": "트랜잭션을 제어한다."}
+    },
+    {
+      "q": {"en": "Which command adds a column to a table?", "ko": "테이블에 열을 추가하는 명령은?"},
+      "choices": ["UPDATE", "ALTER", "INSERT", "GRANT"],
+      "answer": 1,
+      "why": {"en": "Changing the structure is DDL's job.", "ko": "구조를 바꾸는 일은 DDL이 한다."}
+    }
+  ]
+}

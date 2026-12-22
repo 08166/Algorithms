@@ -1,0 +1,219 @@
+{
+  "id": "relation",
+  "title": {"en": "Structure of a Relation", "ko": "릴레이션의 구조"},
+  "subtitle": {"en": "Schema, instance, degree, cardinality", "ko": "스키마, 인스턴스, 차수, 기수"},
+  "learn": [
+    {"en": "Relation schema and instance", "ko": "릴레이션 스키마와 인스턴스"},
+    {"en": "Tuple, attribute, domain", "ko": "튜플, 속성, 도메인"},
+    {"en": "Degree and cardinality", "ko": "차수와 기수"},
+    {"en": "Four features", "ko": "네 가지 특징"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Schema", "ko": "스키마"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Student ID", "ko": "학생번호"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Year", "ko": "학년"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Dept no.", "ko": "학과번호"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "2701 Kim", "ko": "2701 김민수"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "2702 Lee", "ko": "2702 이서연"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "2703 Park", "ko": "2703 박지훈"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Year", "ko": "학년"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "1, 2, 3, 4", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "5", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Degree", "ko": "차수"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Cardinality", "ko": "기수"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": "A", "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "B", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "C", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": {"en": "Maximum", "ko": "최대"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s7a", "label": {"en": "Unique tuple", "ko": "튜플 유일성"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s7b", "label": {"en": "No row order", "ko": "튜플 무순서"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s7c", "label": {"en": "Atomic", "ko": "속성 원자성"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s7d", "label": {"en": "No col. order", "ko": "속성 무순서"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t1", "label": "×", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Relation", "ko": "릴레이션"},
+      "kind": "idea",
+      "title": {"en": "Schema + instance", "ko": "스키마 + 인스턴스"},
+      "body": [
+        {
+          "en": "A relation expresses entities and relationships as a two-dimensional table. It consists of a schema (structure) and an instance (data).",
+          "ko": "릴레이션은 개체와 관계를 2차원 표로 표현한 것이다. 스키마(구조)와 인스턴스(데이터)로 이루어진다."
+        },
+        {
+          "en": "Entity relations such as student and course and relationship relations such as enrollment are both tables. The model is simple and intuitive, and easy to convert.",
+          "ko": "학생, 과목 같은 개체 릴레이션과 수강 같은 관계 릴레이션이 모두 표이다. 단순하고 직관적이며 다른 모델로 변환하기 쉽다."
+        }
+      ],
+      "key": {"en": "Frame + contents", "ko": "틀 + 내용"},
+      "metrics": {"key": {"en": "Relation", "ko": "릴레이션"}},
+      "show": ["s1a", "s1b"],
+      "frames": [
+        {"notes": {"s1a": {"en": "frame", "ko": "틀"}}},
+        {"notes": {"s1a": {"en": "frame", "ko": "틀"}, "s1b": {"en": "contents", "ko": "내용"}}}
+      ]
+    },
+    {
+      "short": {"en": "Schema", "ko": "스키마"},
+      "kind": "idea",
+      "title": {"en": "Name and attributes only", "ko": "이름과 속성만"},
+      "body": [
+        {
+          "en": "A relation schema is the relation name and its set of attributes with names, types, and constraints. It contains no data.",
+          "ko": "릴레이션 스키마는 릴레이션 이름과 속성의 집합이다. 속성의 이름, 타입, 제약조건을 정의하며 데이터는 없다."
+        },
+        {"en": "Student(student ID, name, year, department no.) is a schema.", "ko": "학생(학생번호, 학생이름, 학년, 학과번호)이 스키마이다."}
+      ],
+      "key": {"en": "Rarely changes", "ko": "잘 바뀌지 않는다"},
+      "metrics": {"key": {"en": "Schema", "ko": "스키마"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [{"notes": {"s2a": "PK"}}, {"notes": {"s2a": "PK", "s2c": "1 ~ 4"}}, {"notes": {"s2a": "PK", "s2c": "1 ~ 4", "s2d": "FK"}}]
+    },
+    {
+      "short": {"en": "Instance", "ko": "인스턴스"},
+      "kind": "idea",
+      "title": {"en": "The data stored now", "ko": "지금 저장된 데이터"},
+      "body": [
+        {
+          "en": "An instance is the set of tuples actually stored. Each row is one entity or event, and it satisfies domain, key, and referential constraints.",
+          "ko": "인스턴스는 실제로 저장된 튜플의 집합이다. 각 행은 개체나 사건 하나이며 도메인, 키, 참조 무결성 제약을 만족한다."
+        },
+        {"en": "It changes with INSERT, UPDATE, and DELETE.", "ko": "INSERT, UPDATE, DELETE로 계속 바뀐다."}
+      ],
+      "key": {"en": "Often changes", "ko": "자주 바뀐다"},
+      "metrics": {"key": {"en": "Instance", "ko": "인스턴스"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "row", "ko": "행"}}},
+        {"notes": {"s3a": {"en": "row", "ko": "행"}, "s3b": {"en": "row", "ko": "행"}}},
+        {"notes": {"s3a": {"en": "row", "ko": "행"}, "s3b": {"en": "row", "ko": "행"}, "s3c": "INSERT"}}
+      ]
+    },
+    {
+      "short": {"en": "Domain", "ko": "도메인"},
+      "kind": "idea",
+      "title": {"en": "Values an attribute can have", "ko": "속성이 가질 수 있는 값"},
+      "body": [
+        {
+          "en": "A domain is the set of atomic values an attribute can have, related to its data type.",
+          "ko": "도메인은 한 속성이 가질 수 있는 원자값의 집합이며 데이터 타입과 관련된다."
+        },
+        {
+          "en": "Year = {1, 2, 3, 4}. A value of 5 is refused, so integrity and consistency are kept.",
+          "ko": "학년 = {1, 2, 3, 4}이다. 5는 거부되어 무결성과 일관성이 유지된다."
+        }
+      ],
+      "key": {"en": "Year 5 → refused", "ko": "5학년 → 거부"},
+      "metrics": {"key": {"en": "Domain", "ko": "도메인"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "attribute", "ko": "속성"}}},
+        {"notes": {"s4a": {"en": "attribute", "ko": "속성"}, "s4b": {"en": "allowed", "ko": "허용"}}},
+        {
+          "notes": {"s4a": {"en": "attribute", "ko": "속성"}, "s4b": {"en": "allowed", "ko": "허용"}, "s4c": {"en": "refused", "ko": "거부"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Degree, cardinality", "ko": "차수, 기수"},
+      "kind": "idea",
+      "title": {"en": "Count columns, count rows", "ko": "열을 세고, 행을 센다"},
+      "body": [
+        {
+          "en": "Degree is the number of attributes (columns). It describes the schema and changes when an attribute is added or deleted.",
+          "ko": "차수(Degree)는 속성(열)의 수이다. 스키마를 설명하며 속성을 추가하거나 삭제하면 바뀐다."
+        },
+        {
+          "en": "Cardinality is the number of tuples (rows). It describes the instance. With 4 attributes, 2 candidate keys, and 7 tuples, the degree is 4 and the cardinality is 7.",
+          "ko": "기수(Cardinality)는 튜플(행)의 수이다. 인스턴스를 설명한다. 속성 4개, 후보키 2개, 튜플 7개이면 차수는 4, 기수는 7이다."
+        }
+      ],
+      "key": {"en": "Degree 4, cardinality 7", "ko": "차수 4, 기수 7"},
+      "metrics": {"key": {"en": "Degree", "ko": "차수"}},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "4 columns", "ko": "열 4개"}}},
+        {"notes": {"s5a": {"en": "4 columns", "ko": "열 4개"}, "s5b": {"en": "7 rows", "ko": "행 7개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Maximum", "ko": "최대 튜플 수"},
+      "kind": "idea",
+      "title": {"en": "Multiply the domains", "ko": "도메인 크기를 곱한다"},
+      "body": [
+        {
+          "en": "All tuples must be different, so the maximum number of tuples is the product of the number of values in each domain.",
+          "ko": "튜플은 모두 서로 달라야 하므로 최대 튜플 수는 각 도메인의 값 개수를 곱한 것이다."
+        },
+        {
+          "en": "If three attributes have 3, 2, and 4 possible values, the maximum is 3 × 2 × 4 = 24.",
+          "ko": "세 속성의 값이 3개, 2개, 4개이면 최대 3 × 2 × 4 = 24개이다."
+        }
+      ],
+      "key": "3 × 2 × 4 = 24",
+      "metrics": {"key": {"en": "Product", "ko": "곱"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "3 values", "ko": "값 3개"}}},
+        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "2 values", "ko": "값 2개"}}},
+        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "4 values", "ko": "값 4개"}}},
+        {"at": {"t1": ["s6d", 0]}, "notes": {"s6d": "24"}}
+      ]
+    },
+    {
+      "short": {"en": "Four features", "ko": "네 가지 특징"},
+      "kind": "recap",
+      "title": {"en": "Unique, unordered, atomic", "ko": "유일, 무순서, 원자성"},
+      "body": [
+        {
+          "en": "Tuples are unique: no two are the same, identified by the primary key. Tuples have no order: the DBMS does not guarantee it, so ORDER BY is used.",
+          "ko": "튜플의 유일성: 같은 튜플은 없으며 기본키로 식별한다. 튜플의 무순서성: 저장 순서에 의미가 없고 DBMS가 보장하지 않으므로 ORDER BY로 정렬한다."
+        },
+        {
+          "en": "Attributes are atomic: one value per cell, the core of 1NF. Attributes have no order, but their names are unique.",
+          "ko": "속성의 원자성: 한 칸에 값 하나만 넣으며 1NF의 핵심 조건이다. 속성의 무순서성: 열의 순서에 의미가 없고 이름은 유일하다."
+        }
+      ],
+      "key": {"en": "Two phone numbers in a cell → violation", "ko": "한 칸에 전화번호 두 개 → 위반"},
+      "metrics": {"key": {"en": "Features", "ko": "특징"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "frames": [
+        {"notes": {"s7a": "PK"}},
+        {"notes": {"s7a": "PK", "s7b": "ORDER BY"}},
+        {"notes": {"s7a": "PK", "s7b": "ORDER BY", "s7c": "1NF"}},
+        {"notes": {"s7a": "PK", "s7b": "ORDER BY", "s7c": "1NF", "s7d": {"en": "unique name", "ko": "이름은 유일"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A relation has 4 attributes and 12 tuples. What are the degree and cardinality?",
+        "ko": "속성 4개, 튜플 12개인 릴레이션의 차수와 기수는?"
+      },
+      "choices": ["12, 4", "4, 12", "16, 4", "4, 48"],
+      "answer": 1,
+      "why": {"en": "Degree counts attributes and cardinality counts tuples.", "ko": "차수는 속성, 기수는 튜플의 수이다."}
+    },
+    {
+      "q": {"en": "Which is NOT a feature of a relation?", "ko": "릴레이션의 특징이 아닌 것은?"},
+      "choices": [
+        {"en": "Tuples are unique.", "ko": "튜플은 서로 다르다."},
+        {"en": "Tuples have a fixed order.", "ko": "튜플에는 정해진 순서가 있다."},
+        {"en": "Attribute values are atomic.", "ko": "속성값은 원자값이다."},
+        {"en": "Attributes have no order.", "ko": "속성에는 순서가 없다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The order of tuples has no meaning.", "ko": "튜플의 순서에는 의미가 없다."}
+    }
+  ]
+}

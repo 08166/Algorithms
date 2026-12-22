@@ -1,0 +1,224 @@
+{
+  "id": "partitioning",
+  "title": {"en": "Partitioning", "ko": "파티셔닝"},
+  "subtitle": {"en": "Divide a huge table into parts", "ko": "거대한 테이블을 여러 부분으로 나눈다"},
+  "learn": [
+    {"en": "Concept of partitioning", "ko": "파티셔닝의 개념"},
+    {"en": "Range, list, hash", "ko": "범위, 목록, 해시"},
+    {"en": "Composite, round robin", "ko": "합성, 라운드로빈"},
+    {"en": "Pros and cons", "ko": "장단점"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Query", "ko": "질의"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s1b", "label": {"en": "March", "ko": "3월"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s1c", "label": {"en": "January", "ko": "1월"}, "color": "gray", "x": 0, "y": 3.4},
+    {"id": "s1d", "label": {"en": "February", "ko": "2월"}, "color": "gray", "x": 0, "y": -3.4},
+    {"id": "s2a", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "January", "ko": "1월"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "February", "ko": "2월"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s2d", "label": {"en": "March", "ko": "3월"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s3a", "label": {"en": "Customer", "ko": "고객"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": {"en": "Korea", "ko": "한국"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": {"en": "Japan", "ko": "일본"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3d", "label": {"en": "USA", "ko": "미국"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s4a", "label": "ID 17", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Hash", "ko": "해시 함수"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Part 2", "ko": "파티션 2"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Rows", "ko": "행"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "P1", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": "P2", "color": "green", "x": 0, "y": 3.4},
+    {"id": "s5d", "label": "P3", "color": "green", "x": 0, "y": -3.4},
+    {"id": "s6a", "label": {"en": "Less loss", "ko": "손실 위험 감소"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "I/O spread", "ko": "입출력 분산"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Join cost", "ko": "조인 비용"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Index too", "ko": "인덱스도 함께"}, "color": "red", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "March", "ko": "3월"}, "color": "orange"},
+    {"id": "t2", "label": "03-15", "color": "orange"},
+    {"id": "t3", "label": {"en": "Japan", "ko": "일본"}, "color": "orange"},
+    {"id": "t4", "label": "17", "color": "orange"},
+    {"id": "t5", "label": {"en": "row", "ko": "행"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Too big", "ko": "너무 크다"},
+      "kind": "problem",
+      "title": {"en": "Searching all is slow", "ko": "전부 뒤지면 느리다"},
+      "body": [
+        {
+          "en": "When data grows huge, reading slows down and management becomes difficult.",
+          "ko": "데이터가 비대해지면 조회 속도가 떨어지고 관리가 어려워진다."
+        },
+        {
+          "en": "Partitioning separates a table into several parts, which improves performance, management, and availability.",
+          "ko": "파티셔닝(분할)은 테이블을 여러 부분으로 나누어 성능, 관리 용이성, 가용성을 높이는 것이다."
+        }
+      ],
+      "key": {"en": "Only March is needed → only the March part", "ko": "3월만 필요 → 3월 파티션만"},
+      "metrics": {"key": {"en": "Partition", "ko": "파티션"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "March?", "ko": "3월?"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Range", "ko": "범위 분할"},
+      "kind": "idea",
+      "title": {"en": "By continuous values", "ko": "이어지는 값으로"},
+      "body": [
+        {
+          "en": "Range partitioning divides by continuous values such as dates: January, February, March.",
+          "ko": "범위 분할은 날짜처럼 연속적인 값을 기준으로 1월, 2월, 3월로 나눈다."
+        },
+        {
+          "en": "Old months can be removed easily, but data may gather in one part.",
+          "ko": "오래된 달을 통째로 정리하기 쉽지만 한쪽에 데이터가 몰릴 수 있다."
+        }
+      ],
+      "key": {"en": "2027-03-15 → March", "ko": "2027-03-15 → 3월"},
+      "metrics": {"key": {"en": "Range", "ko": "범위"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2a", "to": "s2c", "color": "blue"},
+        {"from": "s2a", "to": "s2d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "03-15"}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "List", "ko": "목록 분할"},
+      "kind": "idea",
+      "title": {"en": "By listed values", "ko": "정해진 값의 목록으로"},
+      "body": [
+        {
+          "en": "List partitioning divides by a list of discrete values such as countries.",
+          "ko": "목록 분할은 국가처럼 떨어져 있는 값의 목록을 기준으로 나눈다."
+        },
+        {"en": "Korea, Japan, and the United States each have their own part.", "ko": "한국, 일본, 미국이 각각 파티션을 갖는다."}
+      ],
+      "key": {"en": "Country = Japan → Japan", "ko": "국가 = 일본 → 일본"},
+      "metrics": {"key": {"en": "List", "ko": "목록"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3a", "to": "s3c", "color": "blue"},
+        {"from": "s3a", "to": "s3d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "Japan", "ko": "일본"}}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "Hash", "ko": "해시 분할"},
+      "kind": "idea",
+      "title": {"en": "By the result of a function", "ko": "함수의 결과로"},
+      "body": [
+        {
+          "en": "Hash partitioning distributes data using a hash function, for example on the customer ID.",
+          "ko": "해시 분할은 고객 ID 같은 값을 해시 함수에 넣어 분산 저장한다."
+        },
+        {"en": "Data spreads evenly, but range searches are not efficient.", "ko": "고르게 퍼지지만 범위 검색에는 불리하다."}
+      ],
+      "key": "17 mod 3 = 2",
+      "metrics": {"key": {"en": "Hash", "ko": "해시"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t4": ["s4a", 0]}, "notes": {"s4a": "17"}},
+        {"at": {"t4": ["s4b", 0]}, "notes": {"s4b": "mod 3"}},
+        {"at": {"t4": ["s4c", 0]}, "notes": {"s4c": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "Composite, RR", "ko": "합성, 라운드로빈"},
+      "kind": "idea",
+      "title": {"en": "Combine, or take turns", "ko": "섞거나, 차례대로"},
+      "body": [
+        {
+          "en": "Composite partitioning combines two or more methods: for example, a range of dates and then a hash.",
+          "ko": "합성 분할은 날짜 범위로 나눈 뒤 해시로 다시 나누는 것처럼 두 가지 이상을 조합한다."
+        },
+        {"en": "Round robin distributes rows in turn, so the amounts are equal.", "ko": "라운드로빈 분할은 차례로 돌아가며 넣어 균등하게 나눈다."}
+      ],
+      "key": {"en": "Row 1 → P1, 2 → P2, 3 → P3, 4 → P1", "ko": "1행 → P1, 2행 → P2, 3행 → P3, 4행 → P1"},
+      "metrics": {"key": {"en": "Round robin", "ko": "라운드로빈"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5a", "to": "s5c", "color": "blue"},
+        {"from": "s5a", "to": "s5d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t5": ["s5a", 0]}, "notes": {"s5a": {"en": "row 1", "ko": "1행"}}},
+        {"at": {"t5": ["s5b", 0]}, "notes": {"s5b": {"en": "row 1", "ko": "1행"}}},
+        {"at": {"t5": ["s5a", 0]}, "notes": {"s5a": {"en": "row 2", "ko": "2행"}}},
+        {"at": {"t5": ["s5c", 0]}, "notes": {"s5c": {"en": "row 2", "ko": "2행"}}},
+        {"at": {"t5": ["s5a", 0]}, "notes": {"s5a": {"en": "row 3", "ko": "3행"}}},
+        {"at": {"t5": ["s5d", 0]}, "notes": {"s5d": {"en": "row 3", "ko": "3행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pros and cons", "ko": "장단점"},
+      "kind": "recap",
+      "title": {"en": "Safe and light, but joins cost", "ko": "안전하고 가볍지만 조인은 비싸다"},
+      "body": [
+        {
+          "en": "The risk of total loss is reduced, adding, deleting, and backing up by partition is easy, I/O is spread, and only the needed part is searched. It is common in distributed databases, where each node handles local transactions.",
+          "ko": "전체 손실 위험이 줄고, 파티션 단위로 추가, 삭제, 백업하기 쉬우며, 입출력이 분산되고 필요한 파티션만 찾는다. 각 노드가 로컬 트랜잭션을 처리하는 분산 데이터베이스에서 흔히 쓴다."
+        },
+        {
+          "en": "The cost of joins between tables increases, and a table and its index must be partitioned together, not separately.",
+          "ko": "대신 테이블 사이의 조인 비용이 늘고, 테이블과 인덱스를 따로 분할할 수 없어 반드시 함께 분할해야 한다."
+        }
+      ],
+      "key": {"en": "Table and index together", "ko": "테이블과 인덱스는 함께"},
+      "metrics": {"k": {"en": "point", "ko": "요점"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "part only", "ko": "일부만"}}},
+        {"notes": {"s6a": {"en": "part only", "ko": "일부만"}, "s6b": {"en": "fast", "ko": "빠름"}}},
+        {"notes": {"s6a": {"en": "part only", "ko": "일부만"}, "s6b": {"en": "fast", "ko": "빠름"}, "s6c": {"en": "up", "ko": "증가"}}},
+        {
+          "notes": {
+            "s6a": {"en": "part only", "ko": "일부만"},
+            "s6b": {"en": "fast", "ko": "빠름"},
+            "s6c": {"en": "up", "ko": "증가"},
+            "s6d": {"en": "required", "ko": "필수"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which method divides by continuous values such as dates?", "ko": "날짜처럼 연속된 값으로 나누는 방식은?"},
+      "choices": [
+        {"en": "Range", "ko": "범위 분할"},
+        {"en": "List", "ko": "목록 분할"},
+        {"en": "Hash", "ko": "해시 분할"},
+        {"en": "Round robin", "ko": "라운드로빈"}
+      ],
+      "answer": 0,
+      "why": {"en": "January, February, March are examples.", "ko": "1월, 2월, 3월이 그 예이다."}
+    },
+    {
+      "q": {"en": "Which is a disadvantage of partitioning?", "ko": "파티셔닝의 단점은?"},
+      "choices": [
+        {"en": "The risk of total loss increases.", "ko": "전체 손실 위험이 커진다."},
+        {"en": "The cost of joins between tables increases.", "ko": "테이블 사이의 조인 비용이 늘어난다."},
+        {"en": "I/O cannot be distributed.", "ko": "입출력을 분산할 수 없다."},
+        {"en": "Backup by part is impossible.", "ko": "부분 백업이 불가능하다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The others are the opposite of its strengths.", "ko": "나머지는 장점을 반대로 적은 것이다."}
+    }
+  ]
+}

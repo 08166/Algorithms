@@ -1,0 +1,254 @@
+{
+  "id": "logical-models",
+  "title": {"en": "Logical Data Models", "ko": "논리적 데이터 모델"},
+  "subtitle": {"en": "Tree, network, table, object", "ko": "트리, 망, 표, 객체"},
+  "learn": [
+    {"en": "Hierarchical model", "ko": "계층형"},
+    {"en": "Network model", "ko": "네트워크형"},
+    {"en": "Relational model", "ko": "관계형"},
+    {"en": "Object-oriented model", "ko": "객체지향형"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Department", "ko": "학과"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s1b", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s1c", "label": {"en": "Professor", "ko": "교수"}, "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s2a", "label": {"en": "Department", "ko": "학과"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Student", "ko": "학생"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Enrollment", "ko": "수강"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s3b", "label": {"en": "Enrollment", "ko": "수강"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s3c", "label": {"en": "Course", "ko": "과목"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s3d", "label": {"en": "Room", "ko": "강의실"}, "color": "orange", "x": 3.4, "y": 0},
+    {"id": "s4a", "label": {"en": "Tuple", "ko": "튜플"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Domain", "ko": "도메인"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "SQL", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Many joins", "ko": "많은 조인"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Video, text", "ko": "영상, 글"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Student", "ko": "학생 객체"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Data", "ko": "데이터"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Method", "ko": "메서드"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Hierarchical", "ko": "계층형"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "s7b", "label": {"en": "Network", "ko": "네트워크형"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s7c", "label": {"en": "Relational", "ko": "관계형"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s7d", "label": {"en": "Object", "ko": "객체지향형"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "search", "ko": "탐색"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "link", "ko": "연결"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Hierarchical", "ko": "계층형"},
+      "kind": "idea",
+      "title": {"en": "A tree of parent and child", "ko": "부모와 자식의 트리"},
+      "body": [
+        {
+          "en": "The hierarchical model is a tree with 1:N relationships between parents and children, like an organization chart or folders. It has no cycle, and an entity is called a segment.",
+          "ko": "계층형 모델은 조직도나 폴더처럼 부모와 자식이 1:N인 트리이다. 사이클이 없고 개체를 세그먼트라고 한다."
+        },
+        {
+          "en": "Only one relationship is allowed between two entities. Searching a specific path is fast.",
+          "ko": "개체 사이에는 관계가 하나만 있을 수 있다. 특정 경로의 검색은 빠르다."
+        }
+      ],
+      "key": {"en": "Department → student, professor", "ko": "학과 → 학생, 교수"},
+      "metrics": {"key": {"en": "Segment", "ko": "세그먼트"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "purple"}, {"from": "s1a", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "parent", "ko": "부모"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "child", "ko": "자식"}}},
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "child", "ko": "자식"}}}
+      ]
+    },
+    {
+      "short": {"en": "Its limits", "ko": "계층형의 한계"},
+      "kind": "problem",
+      "title": {"en": "Delete the parent, lose the child", "ko": "부모를 지우면 자식도 사라진다"},
+      "body": [
+        {
+          "en": "Deleting an upper segment also deletes the lower ones. N:M cannot be expressed, and changing the structure means rebuilding it all, so insertion and deletion are complex.",
+          "ko": "상위를 지우면 하위도 연쇄 삭제된다. N:M을 표현할 수 없고, 구조가 바뀌면 전체를 다시 구성해야 하며 삽입과 삭제가 복잡하다."
+        },
+        {
+          "en": "Its strengths are easy integrity constraints, fast search, easy implementation and modification, and independence.",
+          "ko": "무결성 제약조건을 두기 쉽고 검색이 빠르며 구현과 수정이 쉽고 독립성이 있는 것은 장점이다."
+        }
+      ],
+      "key": {"en": "No N:M", "ko": "N:M 표현 불가"},
+      "metrics": {"key": {"en": "Cascade", "ko": "연쇄 삭제"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2b", "to": "s2c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "deleted", "ko": "삭제"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "deleted", "ko": "연쇄 삭제"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "deleted", "ko": "연쇄 삭제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Network", "ko": "네트워크형"},
+      "kind": "idea",
+      "title": {"en": "A graph with owners and members", "ko": "오너와 멤버의 그래프"},
+      "body": [
+        {
+          "en": "The network model is a graph that supports N:M directly. It uses owner-member relationships, was proposed by CODASYL, and is also called the DBTG model.",
+          "ko": "네트워크형 모델은 N:M을 직접 지원하는 그래프(망) 구조이다. 오너-멤버 관계를 쓰며 CODASYL이 제안했고 DBTG 모델이라고도 한다."
+        },
+        {
+          "en": "It is flexible, expresses complex relationships, and reduces duplication, but the structure and query language are difficult and expansion is limited.",
+          "ko": "유연하고 복잡한 관계를 표현하며 중복을 줄이지만, 구조와 질의 언어가 어렵고 확장에 제한이 있으며 비용이 든다."
+        }
+      ],
+      "key": {"en": "A child can have several parents", "ko": "자식이 부모를 여럿 가질 수 있다"},
+      "metrics": {"key": "CODASYL"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3c", "to": "s3b", "color": "green"},
+        {"from": "s3b", "to": "s3d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "owner", "ko": "오너"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": {"en": "member", "ko": "멤버"}}},
+        {"at": {"t3": ["s3d", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Relational", "ko": "관계형"},
+      "kind": "idea",
+      "title": {"en": "Everything is a table", "ko": "모두 표로 나타낸다"},
+      "body": [
+        {
+          "en": "The relational model simplifies the complexity of the other two into tables. It expresses 1:1, 1:N, and N:M freely. Oracle, MySQL, PostgreSQL, and MS SQL Server use it.",
+          "ko": "관계형 모델은 앞의 두 모델의 복잡함을 표 형태로 단순화한 것이다. 1:1, 1:N, N:M을 모두 자유롭게 표현한다. Oracle, MySQL, PostgreSQL, MS SQL Server가 사용한다."
+        },
+        {
+          "en": "The basic unit is a relation. A row is a tuple, a column is an attribute, and the range of values is a domain. It uses SQL and guarantees ACID.",
+          "ko": "기본 단위는 릴레이션이다. 행은 튜플, 열은 속성, 값의 범위는 도메인이다. SQL을 사용하고 ACID를 보장한다."
+        }
+      ],
+      "key": {"en": "Relation = table", "ko": "릴레이션 = 테이블"},
+      "metrics": {"key": {"en": "Relation", "ko": "릴레이션"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "row", "ko": "행"}}},
+        {"notes": {"s4a": {"en": "row", "ko": "행"}, "s4b": {"en": "column", "ko": "열"}}},
+        {
+          "notes": {"s4a": {"en": "row", "ko": "행"}, "s4b": {"en": "column", "ko": "열"}, "s4c": {"en": "value range", "ko": "값의 범위"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Pros and cons", "ko": "관계형 장단점"},
+      "kind": "idea",
+      "title": {"en": "Strong for rules, weak for shapes", "ko": "규칙에 강하고 형태에 약하다"},
+      "body": [
+        {
+          "en": "Consistency and integrity (PK, FK, CHECK), standardization, flexibility (ALTER), easy queries, less duplication, large volumes, and an optimizer are its strengths.",
+          "ko": "일관성과 무결성(PK, FK, CHECK), 표준화, 유연성(ALTER), 쉬운 질의, 중복 최소화, 대용량 처리, 옵티마이저가 장점이다."
+        },
+        {
+          "en": "It is weak with unstructured data, slows down with many joins, has limits in horizontal scaling and very fast real-time processing, and complex modeling and cost are burdens.",
+          "ko": "비구조적 데이터에 약하고, 조인이 많으면 느려지며, 수평 확장과 매우 빠른 실시간 처리에 불리하다. 복잡한 모델링과 비용도 부담이다."
+        }
+      ],
+      "key": {"en": "Many joins → slow", "ko": "조인이 많으면 느리다"},
+      "metrics": {"key": {"en": "Relational", "ko": "관계형"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "strong", "ko": "강점"}}},
+        {"notes": {"s5a": {"en": "strong", "ko": "강점"}, "s5b": {"en": "easy", "ko": "쉬운 질의"}}},
+        {"notes": {"s5a": {"en": "strong", "ko": "강점"}, "s5b": {"en": "easy", "ko": "쉬운 질의"}, "s5c": {"en": "slow", "ko": "느림"}}},
+        {
+          "notes": {
+            "s5a": {"en": "strong", "ko": "강점"},
+            "s5b": {"en": "easy", "ko": "쉬운 질의"},
+            "s5c": {"en": "slow", "ko": "느림"},
+            "s5d": {"en": "weak", "ko": "약점"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Object-oriented", "ko": "객체지향형"},
+      "kind": "idea",
+      "title": {"en": "Data and methods together", "ko": "데이터와 메서드를 함께"},
+      "body": [
+        {
+          "en": "The object-oriented data model (OODM) stores data in objects and classes together with methods. It has inheritance, polymorphism, and encapsulation, and suits engineering and multimedia.",
+          "ko": "객체지향형 모델(OODM)은 객체와 클래스 단위로 메서드까지 함께 저장한다. 상속, 다형성, 캡슐화가 있으며 공학, 멀티미디어 분야에 알맞다."
+        },
+        {
+          "en": "It is similar to reality, reusable, and extensible, but has a steep learning curve, complex models, possible duplication, and costs in change management and performance.",
+          "ko": "현실과 비슷하고 재사용과 확장이 쉽지만, 배우기 어렵고 모델이 복잡하며 데이터 중복, 변경 관리, 성능과 비용이 부담이다."
+        }
+      ],
+      "key": {"en": "Object = data + method", "ko": "객체 = 데이터 + 메서드"},
+      "metrics": {"key": {"en": "Object", "ko": "객체"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "object", "ko": "객체"}}},
+        {"notes": {"s6a": {"en": "object", "ko": "객체"}, "s6b": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {
+          "notes": {
+            "s6a": {"en": "object", "ko": "객체"},
+            "s6b": {"en": "ID, name", "ko": "학번, 이름"},
+            "s6c": {"en": "enroll()", "ko": "수강신청()"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Remember the shape", "ko": "모양으로 기억한다"},
+      "body": [
+        {
+          "en": "Hierarchical is a tree, network is a graph, relational is a table, and object-oriented is an object.",
+          "ko": "계층형은 트리, 네트워크형은 그래프, 관계형은 표, 객체지향형은 객체이다."
+        },
+        {"en": "Only the hierarchical model cannot express N:M directly.", "ko": "넷 중 N:M을 직접 표현하지 못하는 것은 계층형이다."}
+      ],
+      "key": {"en": "Tree, graph, table, object", "ko": "트리, 그래프, 표, 객체"},
+      "metrics": {"k": {"en": "shape", "ko": "모양"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "frames": [
+        {"notes": {"s7a": {"en": "tree", "ko": "트리"}}},
+        {"notes": {"s7a": {"en": "tree", "ko": "트리"}, "s7b": {"en": "graph", "ko": "그래프"}}},
+        {"notes": {"s7a": {"en": "tree", "ko": "트리"}, "s7b": {"en": "graph", "ko": "그래프"}, "s7c": {"en": "table", "ko": "표"}}},
+        {
+          "notes": {
+            "s7a": {"en": "tree", "ko": "트리"},
+            "s7b": {"en": "graph", "ko": "그래프"},
+            "s7c": {"en": "table", "ko": "표"},
+            "s7d": {"en": "object", "ko": "객체"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which model cannot express N:M relationships directly?", "ko": "N:M 관계를 직접 표현할 수 없는 모델은?"},
+      "choices": [
+        {"en": "Hierarchical", "ko": "계층형"},
+        {"en": "Network", "ko": "네트워크형"},
+        {"en": "Relational", "ko": "관계형"},
+        {"en": "Object-oriented", "ko": "객체지향형"}
+      ],
+      "answer": 0,
+      "why": {"en": "It is a tree with 1:N relationships.", "ko": "1:N 관계의 트리이다."}
+    },
+    {
+      "q": {"en": "Which model was proposed by CODASYL?", "ko": "CODASYL이 제안한 모델은?"},
+      "choices": [{"en": "Hierarchical", "ko": "계층형"}, {"en": "Network", "ko": "네트워크형"}, {"en": "Relational", "ko": "관계형"}, "E-R"],
+      "answer": 1,
+      "why": {"en": "It is also called the DBTG model.", "ko": "DBTG 모델이라고도 한다."}
+    }
+  ]
+}

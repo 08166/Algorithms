@@ -1,0 +1,197 @@
+{
+  "id": "big-data",
+  "title": {"en": "Big Data", "ko": "빅데이터"},
+  "subtitle": {"en": "Large, fast, and varied data", "ko": "크고, 빠르고, 다양한 데이터"},
+  "learn": [
+    {"en": "3V and 5V", "ko": "3V와 5V"},
+    {"en": "Structured to unstructured", "ko": "정형에서 비정형까지"},
+    {"en": "Collection and storage technologies", "ko": "수집과 저장 기술"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Volume", "ko": "규모"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Variety", "ko": "다양성"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Velocity", "ko": "속도"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "3V", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Veracity", "ko": "정확성"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Value", "ko": "가치"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Structured", "ko": "정형"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Semi", "ko": "반정형"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Unstructured", "ko": "비정형"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Web", "ko": "웹, 센서"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s4b", "label": {"en": "Collect", "ko": "수집"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s4c", "label": "DB, ERP", "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s4d", "label": {"en": "Store", "ko": "저장소"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5a", "label": {"en": "File", "ko": "파일"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": {"en": "Server 1", "ko": "서버 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": {"en": "Server 2", "ko": "서버 2"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s6a", "label": "HDFS", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "HBase", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "MapReduce", "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "block", "ko": "블록"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "3V",
+      "kind": "idea",
+      "title": {"en": "Volume, variety, velocity", "ko": "규모, 다양성, 속도"},
+      "body": [
+        {
+          "en": "Big data is described by three Vs: Volume (size), Variety (many forms), and Velocity (speed).",
+          "ko": "빅데이터는 규모(Volume), 다양성(Variety), 속도(Velocity)의 3V로 설명한다."
+        },
+        {"en": "It is hard to process on one ordinary computer.", "ko": "일반 컴퓨터 한 대로는 처리하기 어렵다."}
+      ],
+      "key": "Volume, Variety, Velocity",
+      "metrics": {"key": "3V"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": "TB, PB"}},
+        {"notes": {"s1a": "TB, PB", "s1b": {"en": "text, video", "ko": "글, 영상"}}},
+        {"notes": {"s1a": "TB, PB", "s1b": {"en": "text, video", "ko": "글, 영상"}, "s1c": {"en": "real time", "ko": "실시간"}}}
+      ]
+    },
+    {
+      "short": "5V",
+      "kind": "idea",
+      "title": {"en": "Add veracity and value", "ko": "정확성과 가치를 더한다"},
+      "body": [
+        {"en": "Veracity (accuracy) and Value are added to make 5V.", "ko": "여기에 정확성(Veracity)과 가치(Value)를 더하면 5V가 된다."},
+        {"en": "Data that cannot be trusted or used is only a storage cost.", "ko": "믿을 수 없거나 쓸모없는 데이터는 저장 비용일 뿐이다."}
+      ],
+      "key": {"en": "3V + veracity + value", "ko": "3V + 정확성 + 가치"},
+      "metrics": {"key": "5V"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"}}},
+        {"notes": {"s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"}, "s2b": {"en": "trusted", "ko": "믿을 수 있나"}}},
+        {
+          "notes": {
+            "s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"},
+            "s2b": {"en": "trusted", "ko": "믿을 수 있나"},
+            "s2c": {"en": "useful", "ko": "쓸모 있나"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Forms", "ko": "형태"},
+      "kind": "idea",
+      "title": {"en": "Structured, semi, unstructured", "ko": "정형, 반정형, 비정형"},
+      "body": [
+        {
+          "en": "Structured data fits in a table. Semi-structured data such as XML and JSON has tags or keys.",
+          "ko": "정형 데이터는 표에 맞게 들어간다. 반정형 데이터는 XML, JSON처럼 태그나 키를 가진다."
+        },
+        {
+          "en": "Unstructured data has no fixed form, such as SNS posts, video, and free text. Big data covers all three.",
+          "ko": "비정형 데이터는 SNS 글, 영상, 자유로운 글처럼 정해진 형태가 없다. 빅데이터는 셋을 모두 다룬다."
+        }
+      ],
+      "key": {"en": "Table, JSON, video", "ko": "표, JSON, 영상"},
+      "metrics": {"key": {"en": "Form", "ko": "형태"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "table", "ko": "표"}}},
+        {"notes": {"s3a": {"en": "table", "ko": "표"}, "s3b": "JSON"}},
+        {"notes": {"s3a": {"en": "table", "ko": "표"}, "s3b": "JSON", "s3c": {"en": "video", "ko": "영상"}}}
+      ]
+    },
+    {
+      "short": {"en": "Collect", "ko": "수집"},
+      "kind": "solution",
+      "title": {"en": "Each form has its own way", "ko": "형태마다 방법이 다르다"},
+      "body": [
+        {
+          "en": "Unstructured and semi-structured data is collected through crawling and sensors.",
+          "ko": "비정형과 반정형 데이터는 크롤링과 센서로 수집한다."
+        },
+        {
+          "en": "Structured data is collected and transferred in bulk from existing systems such as databases, ERP, and CRM.",
+          "ko": "정형 데이터는 DB, ERP, CRM 같은 기존 시스템에서 대량으로 수집해 전송한다."
+        }
+      ],
+      "key": {"en": "Crawling: web. Transfer: DB.", "ko": "웹은 크롤링, DB는 전송"},
+      "metrics": {"key": {"en": "Collection", "ko": "수집"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4c", "to": "s4b", "color": "orange"},
+        {"from": "s4b", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "crawl", "ko": "크롤링"}}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "gather", "ko": "모음"}}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "Store", "ko": "분산 저장"},
+      "kind": "solution",
+      "title": {"en": "Split over many servers", "ko": "여러 서버에 나눈다"},
+      "body": [
+        {
+          "en": "HDFS, the core file system of Hadoop, automatically divides data over several servers and recovers from copies when one fails.",
+          "ko": "하둡의 핵심 파일 시스템인 HDFS는 데이터를 자동으로 여러 서버에 나누어 저장하고, 장애가 나면 복제본으로 복구한다."
+        },
+        {"en": "MapReduce processes the data in parallel on several servers.", "ko": "MapReduce는 여러 서버에서 데이터를 병렬로 처리한다."}
+      ],
+      "key": {"en": "HDFS stores, MapReduce processes", "ko": "HDFS는 저장, MapReduce는 처리"},
+      "metrics": {"key": "HDFS"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5a", "to": "s5c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "split", "ko": "분할"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "block 1", "ko": "블록 1"}}},
+        {"at": {"t2": ["s5a", 0]}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "block 2", "ko": "블록 2"}}}
+      ]
+    },
+    {
+      "short": {"en": "Distributed DB", "ko": "분산 DB"},
+      "kind": "recap",
+      "title": {"en": "Read and update in real time", "ko": "실시간으로 조회하고 갱신"},
+      "body": [
+        {
+          "en": "A distributed database is a column-based NoSQL database linked with HDFS. It supports real-time reads and updates.",
+          "ko": "분산 데이터베이스는 HDFS와 연계된 컬럼 기반 NoSQL 데이터베이스로, 실시간 조회와 업데이트를 지원한다."
+        },
+        {
+          "en": "Cassandra and HBase are examples. Distributed systems, the cloud, NoSQL, and Hadoop together collect, store, process, and analyze big data.",
+          "ko": "Cassandra, HBase가 있다. 분산 시스템, 클라우드, NoSQL, 하둡으로 빅데이터를 수집, 저장, 처리, 분석한다."
+        }
+      ],
+      "key": {"en": "File: HDFS. Table: HBase.", "ko": "파일은 HDFS, 표는 HBase"},
+      "metrics": {"key": "NoSQL"},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "file", "ko": "파일 저장"}}},
+        {"notes": {"s6a": {"en": "file", "ko": "파일 저장"}, "s6b": {"en": "real time", "ko": "실시간 조회"}}},
+        {
+          "notes": {
+            "s6a": {"en": "file", "ko": "파일 저장"},
+            "s6b": {"en": "real time", "ko": "실시간 조회"},
+            "s6c": {"en": "parallel", "ko": "병렬 처리"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is NOT one of the 3V of big data?", "ko": "빅데이터의 3V가 아닌 것은?"},
+      "choices": [{"en": "Volume", "ko": "규모"}, {"en": "Variety", "ko": "다양성"}, {"en": "Velocity", "ko": "속도"}, {"en": "Vision", "ko": "비전"}],
+      "answer": 3,
+      "why": {"en": "Veracity and Value are added for 5V.", "ko": "5V에는 정확성과 가치가 더해진다."}
+    },
+    {
+      "q": {"en": "Which is unstructured data?", "ko": "비정형 데이터에 해당하는 것은?"},
+      "choices": [{"en": "Relational table", "ko": "관계형 테이블"}, "JSON", {"en": "SNS video", "ko": "SNS 영상"}, "XML"],
+      "answer": 2,
+      "why": {"en": "Video has no fixed form.", "ko": "영상에는 정해진 형태가 없다."}
+    }
+  ]
+}

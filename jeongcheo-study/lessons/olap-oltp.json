@@ -1,0 +1,182 @@
+{
+  "id": "olap-oltp",
+  "title": {"en": "OLAP & OLTP", "ko": "OLAP과 OLTP"},
+  "subtitle": {"en": "One analyzes, one processes", "ko": "하나는 분석, 하나는 처리"},
+  "learn": [
+    {"en": "Concept of OLAP", "ko": "OLAP의 개념"},
+    {"en": "Roll-up and drill-down", "ko": "롤업과 드릴다운"},
+    {"en": "Slicing and dicing", "ko": "슬라이싱과 다이싱"},
+    {"en": "Difference from OLTP", "ko": "OLTP와의 차이"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Time", "ko": "시간"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Region", "ko": "지역"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Product", "ko": "제품"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Day", "ko": "일별"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Month", "ko": "월별"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Year", "ko": "연도별"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Year", "ko": "연도별"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Month", "ko": "월별"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Day", "ko": "일별"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "All", "ko": "전체 매출"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Region", "ko": "지역 조건"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Seoul", "ko": "서울 매출"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "All", "ko": "전체 매출"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "s5b", "label": {"en": "Year", "ko": "연도 조건"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": {"en": "Region", "ko": "지역 조건"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": "OLTP", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": "OLAP", "color": "purple", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "sales", "ko": "매출"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "OLAP",
+      "kind": "idea",
+      "title": {"en": "Look at data from several sides", "ko": "여러 관점에서 본다"},
+      "body": [
+        {
+          "en": "OLAP (Online Analytical Processing) analyzes large data in a warehouse or mart from various viewpoints such as time, region, and product.",
+          "ko": "OLAP은 DW나 마트의 대용량 데이터를 시간, 지역, 제품 같은 다양한 관점에서 분석한다."
+        },
+        {
+          "en": "It provides multidimensional analysis, aggregation, various analysis functions, real-time processing, and support for data mining.",
+          "ko": "다차원 분석, 집계, 다양한 분석 기능, 실시간 처리, 데이터 마이닝 지원 기능이 있다."
+        }
+      ],
+      "key": {"en": "Time × region × product", "ko": "시간 × 지역 × 제품"},
+      "metrics": {"key": {"en": "Dimension", "ko": "차원"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": "2025"}},
+        {"notes": {"s1a": "2025", "s1b": {"en": "Seoul", "ko": "서울"}}},
+        {"notes": {"s1a": "2025", "s1b": {"en": "Seoul", "ko": "서울"}, "s1c": {"en": "phone", "ko": "휴대폰"}}}
+      ]
+    },
+    {
+      "short": {"en": "Roll-up", "ko": "롤업"},
+      "kind": "solution",
+      "title": {"en": "Go up and summarize", "ko": "올라가며 요약한다"},
+      "body": [
+        {"en": "Roll-up aggregates data to a higher level.", "ko": "롤업(Roll-up)은 상위 수준으로 집계하고 요약하는 연산이다."},
+        {"en": "Daily sales become monthly sales, and monthly sales become yearly sales.", "ko": "일별 매출을 월별로, 월별 매출을 연도별로 합친다."}
+      ],
+      "key": {"en": "Day → month → year", "ko": "일 → 월 → 연"},
+      "metrics": {"key": {"en": "Roll-up", "ko": "롤업"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "10"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "300"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "3,600"}}
+      ]
+    },
+    {
+      "short": {"en": "Drill-down", "ko": "드릴다운"},
+      "kind": "solution",
+      "title": {"en": "Go down into detail", "ko": "내려가며 자세히 본다"},
+      "body": [
+        {
+          "en": "Drill-down divides data into a lower level, the opposite of roll-up.",
+          "ko": "드릴다운(Drill-down)은 하위 수준으로 나누어 자세히 보는 연산으로, 롤업의 반대이다."
+        },
+        {"en": "Yearly sales are opened into months, and months into days.", "ko": "연도별 매출을 월별로, 월별 매출을 일별로 펼친다."}
+      ],
+      "key": {"en": "Year → month → day", "ko": "연 → 월 → 일"},
+      "metrics": {"key": {"en": "Drill-down", "ko": "드릴다운"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "purple"}, {"from": "s3b", "to": "s3c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "3,600"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": "300"}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": "10"}}
+      ]
+    },
+    {
+      "short": {"en": "Slicing", "ko": "슬라이싱"},
+      "kind": "solution",
+      "title": {"en": "Cut with one condition", "ko": "조건 하나로 자른다"},
+      "body": [
+        {
+          "en": "Slicing fixes one dimension with one condition and cuts out that part.",
+          "ko": "슬라이싱(Slicing)은 한 차원을 특정 조건 하나로 고정해 잘라내는 연산이다."
+        },
+        {"en": "Only sales in Seoul are selected.", "ko": "서울 지역의 매출만 뽑는 경우이다."}
+      ],
+      "key": {"en": "Region = Seoul", "ko": "지역 = 서울"},
+      "metrics": {"key": {"en": "Slicing", "ko": "슬라이싱"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "gray"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "cube", "ko": "전체 데이터"}}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "= Seoul", "ko": "= 서울"}}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "all years", "ko": "모든 연도"}}}
+      ]
+    },
+    {
+      "short": {"en": "Dicing", "ko": "다이싱"},
+      "kind": "solution",
+      "title": {"en": "Cut with several conditions", "ko": "여러 조건으로 자른다"},
+      "body": [
+        {"en": "Dicing applies several conditions at the same time.", "ko": "다이싱(Dicing)은 여러 조건을 동시에 적용해 잘라내는 연산이다."},
+        {"en": "Only 2025 sales in Seoul are selected.", "ko": "2025년이면서 서울인 매출만 뽑는 경우이다."}
+      ],
+      "key": {"en": "Year = 2025 AND region = Seoul", "ko": "연도 = 2025, 지역 = 서울"},
+      "metrics": {"key": {"en": "Dicing", "ko": "다이싱"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "gray"},
+        {"from": "s5b", "to": "s5c", "color": "blue"},
+        {"from": "s5c", "to": "s5d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "cube", "ko": "전체 데이터"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": "= 2025"}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "= Seoul", "ko": "= 서울"}}},
+        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": {"en": "small cube", "ko": "작은 조각"}}}
+      ]
+    },
+    {
+      "short": {"en": "OLAP vs OLTP", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Analyze or operate", "ko": "분석인가, 운영인가"},
+      "body": [
+        {
+          "en": "OLTP processes small units of work, reading and updating in real time over a network by many users. It uses the latest transaction data and a normalized relational structure, with INSERT, UPDATE, and DELETE. Card payment and ATM withdrawal are examples.",
+          "ko": "OLTP는 여러 이용자가 네트워크에서 실시간으로 조회하고 갱신하는 작은 작업을 처리한다. 최신 거래 데이터와 정규화된 관계형 구조를 쓰며 INSERT, UPDATE, DELETE가 중심이다. 카드 결제, ATM 출금이 그 예이다."
+        },
+        {
+          "en": "OLAP is for analysis and decisions. It uses large historical data and a multidimensional model. Sales analysis by management is an example.",
+          "ko": "OLAP은 분석과 의사결정이 목적이다. 대량의 이력 데이터와 다차원 모델을 쓴다. 경영진의 매출 분석이 그 예이다."
+        }
+      ],
+      "key": {"en": "OLTP: transactions. OLAP: analysis.", "ko": "OLTP는 거래, OLAP은 분석"},
+      "metrics": {"k": {"en": "purpose", "ko": "목적"}},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "card payment", "ko": "카드 결제"}}},
+        {"notes": {"s6a": {"en": "card payment", "ko": "카드 결제"}, "s6b": {"en": "sales analysis", "ko": "매출 분석"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which operation goes from yearly to monthly data?", "ko": "연도별 데이터를 월별로 펼쳐 보는 연산은?"},
+      "choices": [{"en": "Roll-up", "ko": "롤업"}, {"en": "Drill-down", "ko": "드릴다운"}, {"en": "Slicing", "ko": "슬라이싱"}, "Commit"],
+      "answer": 1,
+      "why": {"en": "It moves to a more detailed level.", "ko": "더 자세한 수준으로 내려간다."}
+    },
+    {
+      "q": {"en": "Which is an example of OLTP?", "ko": "OLTP에 해당하는 것은?"},
+      "choices": [
+        {"en": "Yearly sales trend analysis", "ko": "연도별 매출 추이 분석"},
+        {"en": "ATM withdrawal", "ko": "ATM 출금"},
+        {"en": "Customer segmentation", "ko": "고객 세분화"},
+        {"en": "Regional profit comparison", "ko": "지역별 이익 비교"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is a small real-time transaction.", "ko": "실시간으로 처리하는 작은 거래이다."}
+    }
+  ]
+}

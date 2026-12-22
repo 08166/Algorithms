@@ -1,0 +1,226 @@
+{
+  "id": "functional-dependency",
+  "title": {"en": "Functional Dependency", "ko": "함수적 종속"},
+  "subtitle": {"en": "If X is known, Y is decided", "ko": "X를 알면 Y가 정해진다"},
+  "learn": [
+    {"en": "Determinant and dependent", "ko": "결정자와 종속자"},
+    {"en": "Full, partial, transitive, trivial", "ko": "완전, 부분, 이행, 자명"},
+    {"en": "Armstrong's axioms", "ko": "암스트롱 추론 규칙"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "X: ID", "ko": "X: 학번"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Y: name", "ko": "Y: 이름"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Customer no.", "ko": "고객번호"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": {"en": "Together", "ko": "둘을 합쳐"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s2c", "label": {"en": "Product no.", "ko": "제품번호"}, "color": "blue", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": {"en": "Quantity", "ko": "주문량"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": {"en": "Customer no.", "ko": "고객번호"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Product no.", "ko": "제품번호"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Product name", "ko": "제품명"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Product no.", "ko": "제품번호"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Product name", "ko": "제품명"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Unit price", "ko": "단가"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "A, B", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "A", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Reflexive", "ko": "반사"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Augment", "ko": "증가, 첨가"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Transitive", "ko": "이행"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": "A → BC", "color": "blue", "x": 0, "y": 0},
+    {"id": "s7b", "label": "A → B", "color": "orange", "x": 3.4, "y": 0},
+    {"id": "s7c", "label": "A → C", "color": "green", "x": 0, "y": 3.4}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "2701", "color": "orange"},
+    {"id": "t2", "label": {"en": "key", "ko": "키"}, "color": "orange"},
+    {"id": "t3", "label": "P7", "color": "orange"},
+    {"id": "t4", "label": "A", "color": "orange"},
+    {"id": "t5", "label": {"en": "split", "ko": "분해"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": "X → Y",
+      "body": [
+        {
+          "en": "When a value of X is given and the value of Y is always decided uniquely, Y is functionally dependent on X.",
+          "ko": "X의 값이 주어지면 Y의 값이 항상 하나로 결정될 때 Y는 X에 함수적으로 종속된다고 한다."
+        },
+        {
+          "en": "X is the determinant and Y is the dependent. The student ID decides the name.",
+          "ko": "X를 결정자, Y를 종속자라고 한다. 학번이 이름을 결정한다."
+        }
+      ],
+      "key": {"en": "Student ID → name", "ko": "학번 → 이름"},
+      "metrics": {"key": {"en": "Determinant", "ko": "결정자"}},
+      "show": ["s1a", "s1b"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "determinant", "ko": "결정자"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "dependent", "ko": "종속자"}}}
+      ]
+    },
+    {
+      "short": {"en": "Full", "ko": "완전 종속"},
+      "kind": "idea",
+      "title": {"en": "The whole key is needed", "ko": "키 전체가 필요하다"},
+      "body": [
+        {
+          "en": "Full functional dependency: decided by the whole primary key and not by a part of it. The condition of 2NF is met.",
+          "ko": "완전 함수 종속은 기본키 전체에 종속되고 일부만으로는 결정되지 않는 것이다. 2NF의 조건을 충족한다."
+        },
+        {
+          "en": "{customer no., product no.} → quantity. Either one alone cannot tell the quantity.",
+          "ko": "{고객번호, 제품번호} → 주문량이다. 하나만으로는 주문량을 알 수 없다."
+        }
+      ],
+      "key": {"en": "{Customer, product} → quantity", "ko": "{고객번호, 제품번호} → 주문량"},
+      "metrics": {"key": {"en": "Full", "ko": "완전 종속"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2c", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "C1"}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "C1 + P7"}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": "30"}}
+      ]
+    },
+    {
+      "short": {"en": "Partial", "ko": "부분 종속"},
+      "kind": "problem",
+      "title": {"en": "A part is enough", "ko": "일부만으로 정해진다"},
+      "body": [
+        {
+          "en": "Partial functional dependency: decided by only a part of the primary key. It is the cause of a 2NF violation.",
+          "ko": "부분 함수 종속은 기본키의 일부만으로 결정되는 것이다. 2NF 위반의 원인이다."
+        },
+        {
+          "en": "The product name is known from the product number alone. The customer number is not needed.",
+          "ko": "제품명은 제품번호만 알면 정해진다. 고객번호는 필요 없다."
+        }
+      ],
+      "key": {"en": "Product no. → product name", "ko": "제품번호 → 제품명"},
+      "metrics": {"key": {"en": "Partial", "ko": "부분 종속"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3b", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "P7"}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "mouse", "ko": "마우스"}}}
+      ]
+    },
+    {
+      "short": {"en": "Transitive", "ko": "이행 종속"},
+      "kind": "problem",
+      "title": {"en": "Through the middle", "ko": "가운데를 거쳐"},
+      "body": [
+        {
+          "en": "Transitive functional dependency: if X → Y and Y → Z, then X → Z. It is the cause of a 3NF violation.",
+          "ko": "이행 함수 종속은 X → Y이고 Y → Z이면 X → Z인 것이다. 3NF 위반의 원인이다."
+        },
+        {"en": "Product no. → product name → unit price.", "ko": "제품번호 → 제품명 → 단가가 그 예이다."}
+      ],
+      "key": "X → Y → Z",
+      "metrics": {"key": {"en": "Transitive", "ko": "이행 종속"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "P7"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "mouse", "ko": "마우스"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "15,000"}}
+      ]
+    },
+    {
+      "short": {"en": "Trivial", "ko": "자명한 종속"},
+      "kind": "idea",
+      "title": {"en": "Obvious and harmless", "ko": "당연해서 해가 없다"},
+      "body": [
+        {
+          "en": "Trivial (non-functional) dependency: the dependent is included in the determinant.",
+          "ko": "비함수적(자명한, Trivial) 종속은 종속자가 결정자에 포함된 것이다."
+        },
+        {
+          "en": "{customer no., product no.} → customer no. is always true, so it does not affect normalization.",
+          "ko": "{고객번호, 제품번호} → 고객번호는 언제나 참이라 정규화에 영향을 주지 않는다."
+        }
+      ],
+      "key": "{A, B} → A",
+      "metrics": {"key": {"en": "Trivial", "ko": "자명"}},
+      "show": ["s5a", "s5b"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": {"en": "contains A", "ko": "A 포함"}}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": {"en": "obvious", "ko": "당연"}}}
+      ]
+    },
+    {
+      "short": {"en": "Axioms 1", "ko": "추론 규칙 1"},
+      "kind": "idea",
+      "title": {"en": "Reflexive, augmentation, transitive", "ko": "반사, 첨가, 이행"},
+      "body": [
+        {
+          "en": "Reflexive: if A ⊇ B, then A → B. {ID, name} → ID. Augmentation: if A → B, then AC → BC. {ID, course} → {name, course}.",
+          "ko": "반사 규칙은 A ⊇ B이면 A → B이다({학번, 이름} → 학번). 증가(첨가) 규칙은 A → B이면 AC → BC이다({학번, 과목코드} → {이름, 과목코드})."
+        },
+        {
+          "en": "Transitive: if A → B and B → C, then A → C. ID → department → office.",
+          "ko": "이행 규칙은 A → B이고 B → C이면 A → C이다(학번 → 학과 → 학과사무실)."
+        }
+      ],
+      "key": {"en": "Armstrong's three basic rules", "ko": "암스트롱의 기본 규칙 세 가지"},
+      "metrics": {"key": {"en": "Axioms", "ko": "추론 규칙"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": "A ⊇ B"}},
+        {"notes": {"s6a": "A ⊇ B", "s6b": "AC → BC"}},
+        {"notes": {"s6a": "A ⊇ B", "s6b": "AC → BC", "s6c": "A → C"}}
+      ]
+    },
+    {
+      "short": {"en": "Axioms 2", "ko": "추론 규칙 2"},
+      "kind": "recap",
+      "title": {"en": "Split and join the right side", "ko": "오른쪽을 나누고 합친다"},
+      "body": [
+        {"en": "Decomposition: if A → BC, then A → B and A → C.", "ko": "분해 규칙은 A → BC이면 A → B이고 A → C이다."},
+        {"en": "Union: if A → B and A → C, then A → BC.", "ko": "결합 규칙은 A → B이고 A → C이면 A → BC이다."}
+      ],
+      "key": "A → BC ⇔ A → B, A → C",
+      "metrics": {"k": {"en": "rules", "ko": "규칙"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7a", "to": "s7c", "color": "blue"}],
+      "frames": [
+        {"at": {"t5": ["s7a", 0]}, "notes": {"s7a": {"en": "split", "ko": "분해"}}},
+        {"at": {"t5": ["s7b", 0]}, "notes": {"s7b": {"en": "yes", "ko": "성립"}}},
+        {"at": {"t5": ["s7a", 0]}},
+        {"at": {"t5": ["s7c", 0]}, "notes": {"s7c": {"en": "yes", "ko": "성립"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which dependency causes a 2NF violation?", "ko": "2NF 위반의 원인이 되는 종속은?"},
+      "choices": [
+        {"en": "Full", "ko": "완전 함수 종속"},
+        {"en": "Partial", "ko": "부분 함수 종속"},
+        {"en": "Trivial", "ko": "자명한 종속"},
+        {"en": "Join", "ko": "조인 종속"}
+      ],
+      "answer": 1,
+      "why": {"en": "A part of the key decides the value.", "ko": "키의 일부가 값을 결정한다."}
+    },
+    {
+      "q": {"en": "If A → B and B → C, then A → C. Which rule is this?", "ko": "A → B이고 B → C이면 A → C인 규칙은?"},
+      "choices": [
+        {"en": "Reflexive", "ko": "반사 규칙"},
+        {"en": "Augmentation", "ko": "증가 규칙"},
+        {"en": "Transitive", "ko": "이행 규칙"},
+        {"en": "Union", "ko": "결합 규칙"}
+      ],
+      "answer": 2,
+      "why": {"en": "It passes through B.", "ko": "B를 거쳐 이어진다."}
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "denormalization",
+  "title": {"en": "Denormalization", "ko": "반정규화"},
+  "subtitle": {"en": "Allow duplication for speed", "ko": "속도를 위해 중복을 허용한다"},
+  "learn": [
+    {"en": "Concept of denormalization", "ko": "반정규화의 개념"},
+    {"en": "Table, column, relationship", "ko": "테이블, 컬럼, 관계"},
+    {"en": "When to use it", "ko": "사용 시기"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s1b", "label": {"en": "Join", "ko": "조인"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s1c", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s1d", "label": {"en": "Slow", "ko": "느린 조회"}, "color": "red", "x": 3.4, "y": 0},
+    {"id": "s2a", "label": {"en": "Table", "ko": "테이블"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Column", "ko": "컬럼"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Relation", "ko": "관계"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Large range", "ko": "많은 범위"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Same range", "ko": "특정 범위"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Summary", "ko": "요약 자료"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Reading", "ko": "조회"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Updating", "ko": "갱신"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Consistency", "ko": "일관성"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Too many joins", "ko": "조인이 너무 많다"},
+      "kind": "problem",
+      "title": {"en": "Correct but slow", "ko": "바르지만 느리다"},
+      "body": [
+        {
+          "en": "A fully normalized database may need many joins to show one screen.",
+          "ko": "정규화를 충실히 하면 화면 하나를 보여 주는 데 조인이 많이 필요할 수 있다."
+        },
+        {
+          "en": "Denormalization intentionally allows duplication or merges tables to improve performance.",
+          "ko": "반정규화는 성능을 높이려고 의도적으로 중복을 허용하거나 테이블을 합치는 것이다."
+        }
+      ],
+      "key": {"en": "Read speed and response time first", "ko": "조회 성능과 응답 속도를 우선"},
+      "metrics": {"key": {"en": "Join", "ko": "조인"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1c", "to": "s1b", "color": "green"},
+        {"from": "s1b", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "1,000,000"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "many", "ko": "많음"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "3 s", "ko": "3초"}}}
+      ]
+    },
+    {
+      "short": {"en": "Three targets", "ko": "세 가지 대상"},
+      "kind": "idea",
+      "title": {"en": "Table, column, relationship", "ko": "테이블, 컬럼, 관계"},
+      "body": [
+        {
+          "en": "Table denormalization merges, splits, or adds tables. Column denormalization adds duplicate or calculated columns such as an order total.",
+          "ko": "테이블 반정규화는 테이블을 합치거나 나누거나 추가한다. 컬럼 반정규화는 주문 합계 같은 중복 열이나 계산 열을 추가한다."
+        },
+        {
+          "en": "Relationship denormalization adds a duplicate relationship to shorten the access path.",
+          "ko": "관계 반정규화는 접근 경로를 줄이도록 중복 관계를 추가한다."
+        }
+      ],
+      "key": {"en": "Order.total is stored in advance", "ko": "주문.합계를 미리 저장"},
+      "metrics": {"k": {"en": "target", "ko": "대상"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "merge, add", "ko": "병합, 추가"}}},
+        {"notes": {"s2a": {"en": "merge, add", "ko": "병합, 추가"}, "s2b": {"en": "total", "ko": "합계 열"}}},
+        {
+          "notes": {
+            "s2a": {"en": "merge, add", "ko": "병합, 추가"},
+            "s2b": {"en": "total", "ko": "합계 열"},
+            "s2c": {"en": "shortcut", "ko": "지름길"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "When?", "ko": "언제?"},
+      "kind": "solution",
+      "title": {"en": "Only after normalization", "ko": "정규화한 다음에만"},
+      "body": [
+        {
+          "en": "It is used when normalization was done faithfully but speed is a problem, and when a large range is processed often.",
+          "ko": "정규화를 충실히 했는데도 수행 속도가 문제일 때, 많은 범위를 자주 처리할 때 쓴다."
+        },
+        {
+          "en": "It is also used when only a certain range is processed often, when performance cannot improve without reducing the range, and when mostly summary data is requested.",
+          "ko": "특정 범위만 자주 처리할 때, 처리 범위를 줄이지 않고는 개선할 수 없을 때, 요약 자료만 주로 요구할 때도 쓴다."
+        }
+      ],
+      "key": {"en": "Normalize first, then denormalize", "ko": "먼저 정규화, 그다음 반정규화"},
+      "metrics": {"key": {"en": "When", "ko": "사용 시기"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "often", "ko": "자주"}}},
+        {"notes": {"s3a": {"en": "often", "ko": "자주"}, "s3b": {"en": "often", "ko": "자주"}}},
+        {
+          "notes": {"s3a": {"en": "often", "ko": "자주"}, "s3b": {"en": "often", "ko": "자주"}, "s3c": {"en": "mostly", "ko": "주로 요구"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "The price", "ko": "대가"},
+      "kind": "recap",
+      "title": {"en": "Fast reading, harder updating", "ko": "조회는 빠르게, 갱신은 어렵게"},
+      "body": [
+        {
+          "en": "The same value is stored in several places, so consistency and integrity must be managed separately.",
+          "ko": "같은 값이 여러 곳에 저장되므로 일관성과 무결성을 따로 관리해야 한다."
+        },
+        {"en": "Read speed and data consistency are weighed against each other.", "ko": "조회 속도와 데이터 일관성을 저울질해 결정한다."}
+      ],
+      "key": {"en": "Speed ↑, consistency ↓", "ko": "속도 ↑, 일관성 ↓"},
+      "metrics": {"key": {"en": "Trade-off", "ko": "맞교환"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "fast", "ko": "빠름"}}},
+        {"notes": {"s4a": {"en": "fast", "ko": "빠름"}, "s4b": {"en": "several places", "ko": "여러 곳 수정"}}},
+        {
+          "notes": {
+            "s4a": {"en": "fast", "ko": "빠름"},
+            "s4b": {"en": "several places", "ko": "여러 곳 수정"},
+            "s4c": {"en": "risk", "ko": "깨질 위험"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the main purpose of denormalization?", "ko": "반정규화의 주된 목적은?"},
+      "choices": [
+        {"en": "Removing duplication", "ko": "중복 제거"},
+        {"en": "Improving read performance", "ko": "조회 성능 향상"},
+        {"en": "Removing anomalies", "ko": "이상 현상 제거"},
+        {"en": "Strengthening security", "ko": "보안 강화"}
+      ],
+      "answer": 1,
+      "why": {"en": "Duplication is allowed for speed.", "ko": "속도를 위해 중복을 허용한다."}
+    },
+    {
+      "q": {"en": "Which is NOT a case for denormalization?", "ko": "반정규화를 고려할 상황이 아닌 것은?"},
+      "choices": [
+        {"en": "Mostly summary data is requested.", "ko": "요약 자료를 주로 요구한다."},
+        {"en": "A large range is processed often.", "ko": "많은 범위를 자주 처리한다."},
+        {"en": "Normalization has not been done yet.", "ko": "아직 정규화를 하지 않았다."},
+        {"en": "Joins make reading slow.", "ko": "조인 때문에 조회가 느리다."}
+      ],
+      "answer": 2,
+      "why": {"en": "Normalization comes first.", "ko": "정규화가 먼저이다."}
+    }
+  ]
+}

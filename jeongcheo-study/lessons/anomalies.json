@@ -1,0 +1,189 @@
+{
+  "id": "anomalies",
+  "title": {"en": "Anomalies", "ko": "이상 현상"},
+  "subtitle": {"en": "What goes wrong when one table holds too much", "ko": "한 테이블에 너무 많이 담으면 생기는 일"},
+  "learn": [
+    {"en": "Cause of anomalies", "ko": "이상 현상의 원인"},
+    {"en": "Insertion anomaly", "ko": "삽입 이상"},
+    {"en": "Deletion anomaly", "ko": "삭제 이상"},
+    {"en": "Update anomaly", "ko": "갱신 이상"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "400 C101", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": "400 C312", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": "400 C413", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": "100 C413", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "New 700", "ko": "신입생 700"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Course?", "ko": "과목코드?"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Refused", "ko": "거부"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Cancel C413", "ko": "C413 취소"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Delete row", "ko": "행 삭제"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Student 100", "ko": "100번 학생"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "400 C101", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "400 C312", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "400 C413", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "One table", "ko": "한 테이블"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s5b", "label": {"en": "Enrollment", "ko": "수강"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 0, "y": 3.4}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "700", "color": "orange"},
+    {"id": "t2", "label": "C413", "color": "orange"},
+    {"id": "t3", "label": {"en": "split", "ko": "분해"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "One table", "ko": "한 테이블"},
+      "kind": "problem",
+      "title": {"en": "Student and course together", "ko": "학생과 수강을 함께"},
+      "body": [
+        {
+          "en": "An anomaly is inconsistency or duplication that occurs in insertion, deletion, and update because of poor design.",
+          "ko": "이상 현상은 비정상적인 설계 때문에 삽입, 삭제, 갱신에서 생기는 불일치와 중복이다."
+        },
+        {
+          "en": "The cause is putting too much in one table without considering dependencies between attributes. Here the year is repeated in each enrollment.",
+          "ko": "속성 사이의 종속성을 고려하지 않고 한 테이블에 너무 많은 정보를 넣은 것이 원인이다. 여기서는 학년이 수강 행마다 반복된다."
+        }
+      ],
+      "key": {"en": "Enrollment(ID, course, grade, year)", "ko": "수강(학번, 과목코드, 성적, 학년)"},
+      "metrics": {"key": {"en": "Duplicate", "ko": "중복"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "year 2", "ko": "2학년"}}},
+        {"notes": {"s1a": {"en": "year 2", "ko": "2학년"}, "s1b": {"en": "year 2", "ko": "2학년"}}},
+        {
+          "notes": {"s1a": {"en": "year 2", "ko": "2학년"}, "s1b": {"en": "year 2", "ko": "2학년"}, "s1c": {"en": "year 2", "ko": "2학년"}}
+        },
+        {
+          "notes": {
+            "s1a": {"en": "year 2", "ko": "2학년"},
+            "s1b": {"en": "year 2", "ko": "2학년"},
+            "s1c": {"en": "year 2", "ko": "2학년"},
+            "s1d": {"en": "year 4", "ko": "4학년"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Insertion", "ko": "삽입 이상"},
+      "kind": "problem",
+      "title": {"en": "Unwanted data is required", "ko": "필요 없는 데이터까지 넣어야 한다"},
+      "body": [
+        {
+          "en": "Insertion anomaly: other unnecessary data must be entered together.",
+          "ko": "삽입 이상은 데이터를 넣을 때 불필요한 다른 데이터까지 입력해야 하는 현상이다."
+        },
+        {
+          "en": "New student 700 cannot be stored without a course, because the course code is part of the primary key.",
+          "ko": "신입생 700번은 수강 과목이 없으면 저장할 수 없다. 과목코드가 기본키의 일부이기 때문이다."
+        }
+      ],
+      "key": {"en": "700, NULL → refused", "ko": "700, NULL → 거부"},
+      "metrics": {"key": {"en": "Insertion", "ko": "삽입 이상"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "year 1", "ko": "1학년"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "NULL"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "PK"}}
+      ]
+    },
+    {
+      "short": {"en": "Deletion", "ko": "삭제 이상"},
+      "kind": "problem",
+      "title": {"en": "Needed data disappears too", "ko": "필요한 데이터까지 사라진다"},
+      "body": [
+        {"en": "Deletion anomaly: data you did not want to delete is lost together.", "ko": "삭제 이상은 원하지 않는 데이터까지 함께 지워지는 현상이다."},
+        {
+          "en": "If student 100 cancels the only course C413, the row disappears and the year of student 100 is lost as well.",
+          "ko": "100번 학생이 유일한 과목 C413을 취소하면 행이 사라져 100번의 학년 정보도 없어진다."
+        }
+      ],
+      "key": {"en": "Cancel a course → lose the student", "ko": "과목 취소 → 학생 정보 상실"},
+      "metrics": {"key": {"en": "Deletion", "ko": "삭제 이상"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": "DELETE"}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "lost", "ko": "사라짐"}}}
+      ]
+    },
+    {
+      "short": {"en": "Update", "ko": "갱신 이상"},
+      "kind": "problem",
+      "title": {"en": "Only some copies change", "ko": "일부만 바뀐다"},
+      "body": [
+        {
+          "en": "Update anomaly: only some of the duplicated values are changed, so they become inconsistent.",
+          "ko": "갱신 이상은 중복 저장된 값 중 일부만 수정되어 불일치가 생기는 현상이다."
+        },
+        {
+          "en": "When student 400 goes from year 2 to year 3, every row must be changed. If one is missed, the year is both 2 and 3.",
+          "ko": "400번이 2학년에서 3학년이 되면 모든 행을 고쳐야 한다. 하나라도 빠뜨리면 2학년이면서 3학년이 된다."
+        }
+      ],
+      "key": {"en": "Is 400 in year 2 or 3?", "ko": "400번은 2학년인가 3학년인가?"},
+      "metrics": {"key": {"en": "Update", "ko": "갱신 이상"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "year 3", "ko": "3학년"}}},
+        {"notes": {"s4a": {"en": "year 3", "ko": "3학년"}, "s4b": {"en": "year 3", "ko": "3학년"}}},
+        {
+          "notes": {"s4a": {"en": "year 3", "ko": "3학년"}, "s4b": {"en": "year 3", "ko": "3학년"}, "s4c": {"en": "year 2", "ko": "2학년"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Solution", "ko": "해결"},
+      "kind": "recap",
+      "title": {"en": "Split the table", "ko": "테이블을 나눈다"},
+      "body": [
+        {
+          "en": "Normalization splits the table: Enrollment(ID, course code, grade) and Student(ID, year).",
+          "ko": "정규화로 테이블을 나눈다. 수강(학번, 과목코드, 성적)과 학생(학번, 학년)이다."
+        },
+        {"en": "The year is stored once, so all three anomalies disappear.", "ko": "학년이 한 번만 저장되므로 세 가지 이상 현상이 모두 사라진다."}
+      ],
+      "key": {"en": "One fact in one place", "ko": "하나의 사실은 한 곳에"},
+      "metrics": {"key": {"en": "Normalization", "ko": "정규화"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "red"}, {"from": "s5a", "to": "s5c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": {"en": "split", "ko": "분해"}}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "ID, course, grade", "ko": "학번, 과목, 성적"}}},
+        {"at": {"t3": ["s5a", 0]}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "ID, year", "ko": "학번, 학년"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A new student cannot be stored without a course. Which anomaly is this?",
+        "ko": "수강 과목이 없으면 신입생을 저장할 수 없다. 어떤 이상인가?"
+      },
+      "choices": [
+        {"en": "Insertion", "ko": "삽입 이상"},
+        {"en": "Deletion", "ko": "삭제 이상"},
+        {"en": "Update", "ko": "갱신 이상"},
+        {"en": "Search", "ko": "검색 이상"}
+      ],
+      "answer": 0,
+      "why": {"en": "Unnecessary data is required.", "ko": "불필요한 데이터까지 요구한다."}
+    },
+    {
+      "q": {"en": "What is the way to solve anomalies?", "ko": "이상 현상을 해결하는 방법은?"},
+      "choices": [
+        {"en": "Normalization", "ko": "정규화"},
+        {"en": "Denormalization", "ko": "반정규화"},
+        {"en": "Clustering", "ko": "클러스터링"},
+        {"en": "Backup", "ko": "백업"}
+      ],
+      "answer": 0,
+      "why": {"en": "The table is split by dependency.", "ko": "종속성에 따라 테이블을 나눈다."}
+    }
+  ]
+}

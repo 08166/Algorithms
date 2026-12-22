@@ -1,0 +1,231 @@
+{
+  "id": "data-warehouse",
+  "title": {"en": "Data Warehouse & Data Mart", "ko": "데이터웨어하우스와 데이터 마트"},
+  "subtitle": {"en": "A store for analysis, not for daily work", "ko": "업무용이 아니라 분석용 저장소"},
+  "learn": [
+    {"en": "Data warehouse", "ko": "데이터웨어하우스"},
+    {"en": "Four features", "ko": "네 가지 특징"},
+    "ETL",
+    {"en": "Data mart", "ko": "데이터 마트"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sales DB", "ko": "판매 DB"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Stock DB", "ko": "재고 DB"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Customer DB", "ko": "고객 DB"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Sales", "ko": "판매"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": {"en": "Extract", "ko": "추출"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s2c", "label": {"en": "Stock", "ko": "재고"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": "DW", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": {"en": "Subject", "ko": "주제 지향"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Integrated", "ko": "통합"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Time", "ko": "시계열"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Non-volatile", "ko": "비휘발성"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Integrate", "ko": "통합"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Cleanse", "ko": "정제"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Analyze", "ko": "분석"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Mine", "ko": "마이닝"}, "color": "purple", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Source", "ko": "원본"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s5b", "label": {"en": "Extract", "ko": "추출"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": {"en": "Transform", "ko": "변환"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Load", "ko": "적재"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": "DW", "color": "purple", "x": 0, "y": 0},
+    {"id": "s6b", "label": {"en": "Sales mart", "ko": "영업 마트"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s6c", "label": {"en": "HR mart", "ko": "인사 마트"}, "color": "green", "x": 0, "y": 3.4}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "date", "ko": "날짜"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Mixed", "ko": "분석의 어려움"},
+      "kind": "problem",
+      "title": {"en": "Analysis slows down the business", "ko": "분석이 업무를 느리게 한다"},
+      "body": [
+        {
+          "en": "Data for analysis is scattered in several operational systems, and heavy analysis there slows down daily transactions.",
+          "ko": "분석할 데이터는 여러 운영 시스템에 흩어져 있고, 그곳에서 무거운 분석을 돌리면 일상 거래가 느려진다."
+        },
+        {"en": "Another store for analysis is needed.", "ko": "분석용 저장소가 따로 필요하다."}
+      ],
+      "key": {"en": "Operate and analyze separately", "ko": "운영과 분석을 나눈다"},
+      "metrics": {"key": {"en": "Analysis", "ko": "분석"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "busy", "ko": "업무 중"}}},
+        {"notes": {"s1a": {"en": "busy", "ko": "업무 중"}, "s1b": {"en": "busy", "ko": "업무 중"}}},
+        {"notes": {"s1a": {"en": "busy", "ko": "업무 중"}, "s1b": {"en": "busy", "ko": "업무 중"}, "s1c": {"en": "busy", "ko": "업무 중"}}}
+      ]
+    },
+    {
+      "short": {"en": "Data warehouse", "ko": "DW"},
+      "kind": "idea",
+      "title": {"en": "Gather and keep for decisions", "ko": "의사결정을 위해 모아 둔다"},
+      "body": [
+        {
+          "en": "A data warehouse is an integrated store that extracts data from several operational systems and keeps it to support decision-making.",
+          "ko": "데이터웨어하우스(DW)는 여러 운영 시스템에서 데이터를 추출해 통합 보관하는 저장소로, 의사결정을 지원한다."
+        },
+        {
+          "en": "It is loaded regularly, rarely updated, and mainly read. OLAP analyzes it in several dimensions.",
+          "ko": "정기적으로 적재되고 자주 갱신되지 않으며 주로 읽는다. OLAP으로 다차원 분석을 한다."
+        }
+      ],
+      "key": {"en": "Load regularly, read often", "ko": "정기 적재, 읽기 위주"},
+      "metrics": {"key": {"en": "Data warehouse", "ko": "DW"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2c", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "s2d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "integrate", "ko": "통합"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "kept", "ko": "보관"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "idea",
+      "title": {"en": "Subject, integrated, time, non-volatile", "ko": "주제, 통합, 시계열, 비휘발성"},
+      "body": [
+        {
+          "en": "It is subject-oriented (by subject such as customer or product) and integrated (in a consistent format).",
+          "ko": "고객, 제품 같은 주제를 중심으로 저장하고(주제 지향적), 일관된 형식으로 통합한다(통합적)."
+        },
+        {
+          "en": "It is time-variant (accumulated from past to present) and non-volatile (not deleted or updated once loaded). It has a structure optimized for analysis (multidimensional model) and handles large volumes.",
+          "ko": "과거에서 현재까지 쌓고(시계열적), 한번 적재하면 지우거나 바꾸지 않는다(비휘발성). 분석에 최적화된 다차원 모델이며 대규모로 처리한다."
+        }
+      ],
+      "key": {"en": "4 features of a DW", "ko": "DW의 4가지 특징"},
+      "metrics": {"key": {"en": "Features", "ko": "특징"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "customer", "ko": "고객, 제품"}}},
+        {"notes": {"s3a": {"en": "customer", "ko": "고객, 제품"}, "s3b": {"en": "one format", "ko": "일관 형식"}}},
+        {
+          "notes": {
+            "s3a": {"en": "customer", "ko": "고객, 제품"},
+            "s3b": {"en": "one format", "ko": "일관 형식"},
+            "s3c": {"en": "history", "ko": "과거~현재"}
+          }
+        },
+        {
+          "notes": {
+            "s3a": {"en": "customer", "ko": "고객, 제품"},
+            "s3b": {"en": "one format", "ko": "일관 형식"},
+            "s3c": {"en": "history", "ko": "과거~현재"},
+            "s3d": {"en": "kept", "ko": "유지"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Functions", "ko": "기능"},
+      "kind": "solution",
+      "title": {"en": "Integrate, cleanse, analyze, mine", "ko": "통합, 정제, 분석, 마이닝"},
+      "body": [
+        {
+          "en": "Integration removes duplicates and unifies the format. Cleansing corrects errors and inconsistencies to raise quality.",
+          "ko": "통합은 중복을 없애고 형식을 맞춘다. 정제는 오류와 불일치를 고쳐 품질을 높인다."
+        },
+        {
+          "en": "Analysis uses OLAP and BI, and data mining extracts hidden patterns and makes prediction models.",
+          "ko": "분석은 OLAP과 BI를 사용하고, 데이터 마이닝은 숨겨진 패턴과 지식을 뽑아 예측 모델을 만든다."
+        }
+      ],
+      "key": {"en": "M, male, man → M", "ko": "M, 남, 남자 → M"},
+      "metrics": {"key": {"en": "Cleansing", "ko": "정제"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "orange"},
+        {"from": "s4c", "to": "s4d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "no duplicate", "ko": "중복 제거"}}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "fix errors", "ko": "오류 수정"}}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": "OLAP, BI"}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": {"en": "pattern", "ko": "패턴"}}}
+      ]
+    },
+    {
+      "short": "ETL",
+      "kind": "solution",
+      "title": {"en": "Extract, transform, load", "ko": "추출, 변환, 적재"},
+      "body": [
+        {
+          "en": "ETL extracts data from the source, transforms it to fit the format, and loads it into the warehouse or mart.",
+          "ko": "ETL은 원본에서 데이터를 추출(Extract)하고 형식에 맞게 변환(Transform)하여 저장소에 적재(Load)하는 과정이다."
+        },
+        {"en": "For example, dates in different formats are unified into one.", "ko": "예를 들어 서로 다른 날짜 형식을 하나로 맞춘다."}
+      ],
+      "key": "E → T → L",
+      "metrics": {"key": "ETL"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "orange"},
+        {"from": "s5c", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": "1/5/27"}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": "1/5/27"}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": "2027-01-05"}},
+        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "Data mart", "ko": "데이터 마트"},
+      "kind": "recap",
+      "title": {"en": "A small warehouse for a department", "ko": "부서를 위한 작은 DW"},
+      "body": [
+        {
+          "en": "A data mart is a small warehouse specialized for a department or a task. It is a part of the company-wide warehouse.",
+          "ko": "데이터 마트는 특정 부서나 업무에 특화된 작은 규모의 DW이다. 전사 DW의 하위에 해당한다."
+        },
+        {
+          "en": "The structure is simple and costs little, and quick processing supports fast decisions.",
+          "ko": "구조가 단순하고 비용이 적으며 처리가 빨라 신속한 의사결정을 돕는다."
+        }
+      ],
+      "key": {"en": "DW: company. Mart: department.", "ko": "DW는 전사, 마트는 부서"},
+      "metrics": {"key": {"en": "Data mart", "ko": "데이터 마트"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "purple"}, {"from": "s6a", "to": "s6c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "company", "ko": "전사"}}},
+        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "sales", "ko": "영업 분석"}}},
+        {"at": {"t1": ["s6a", 0]}},
+        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "people", "ko": "인사 분석"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is NOT a feature of a data warehouse?", "ko": "데이터웨어하우스의 특징이 아닌 것은?"},
+      "choices": [
+        {"en": "Subject-oriented", "ko": "주제 지향적"},
+        {"en": "Time-variant", "ko": "시계열적"},
+        {"en": "Frequently updated", "ko": "자주 갱신됨"},
+        {"en": "Integrated", "ko": "통합적"}
+      ],
+      "answer": 2,
+      "why": {"en": "It is non-volatile.", "ko": "비휘발성이라 자주 갱신하지 않는다."}
+    },
+    {
+      "q": {"en": "What is a small warehouse for one department?", "ko": "특정 부서를 위한 작은 규모의 DW는?"},
+      "choices": [
+        {"en": "Data mart", "ko": "데이터 마트"},
+        {"en": "Data dictionary", "ko": "데이터 사전"},
+        {"en": "Data mining", "ko": "데이터 마이닝"},
+        {"en": "Data lake", "ko": "데이터 레이크"}
+      ],
+      "answer": 0,
+      "why": {"en": "It is part of the whole warehouse.", "ko": "전사 DW의 하위에 해당한다."}
+    }
+  ]
+}

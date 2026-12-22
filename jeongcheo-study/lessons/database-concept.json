@@ -1,0 +1,239 @@
+{
+  "id": "database-concept",
+  "title": {"en": "Concept of Databases", "ko": "데이터베이스의 개념"},
+  "subtitle": {"en": "Data shared by many people", "ko": "여럿이 함께 쓰는 데이터"},
+  "learn": [
+    {"en": "Definition", "ko": "정의"},
+    {"en": "Integrated, stored, operational, shared", "ko": "통합, 저장, 운영, 공용"},
+    {"en": "Four characteristics", "ko": "네 가지 특성"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sales file", "ko": "영업 파일"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Support file", "ko": "상담 파일"}, "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Sales", "ko": "영업"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "green", "x": 0, "y": 0},
+    {"id": "s2c", "label": {"en": "Support", "ko": "상담"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": {"en": "Customer", "ko": "고객 정보"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": {"en": "Integrated", "ko": "통합"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Stored", "ko": "저장"}, "color": "gray", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Operational", "ko": "운영"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Shared", "ko": "공용"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "ATM", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Block 0x3F", "ko": "0x3F 번지"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": {"en": "110-1", "ko": "계좌 110-1"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": {"en": "User A", "ko": "사용자 A"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s6b", "label": {"en": "Lock", "ko": "로크"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s6c", "label": {"en": "User B", "ko": "사용자 B"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s6d", "label": {"en": "Account", "ko": "계좌"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s7a", "label": {"en": "Insert", "ko": "삽입"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Update", "ko": "갱신"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Delete", "ko": "삭제"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "transfer", "ko": "이체"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Scattered", "ko": "흩어진 데이터"},
+      "kind": "problem",
+      "title": {"en": "The same data in many places", "ko": "같은 데이터가 여러 곳에"},
+      "body": [
+        {
+          "en": "When each department keeps its own file, the same customer is stored many times and the values differ.",
+          "ko": "부서마다 파일을 따로 두면 같은 고객이 여러 번 저장되고 값이 서로 달라진다."
+        },
+        {"en": "No one knows which one is correct.", "ko": "어느 것이 맞는지 알 수 없다."}
+      ],
+      "key": {"en": "Duplicate → inconsistent", "ko": "중복 → 불일치"},
+      "metrics": {"key": {"en": "Duplicate", "ko": "중복"}},
+      "show": ["s1a", "s1b"],
+      "frames": [
+        {"notes": {"s1a": {"en": "Seoul", "ko": "서울"}}},
+        {"notes": {"s1a": {"en": "Seoul", "ko": "서울"}, "s1b": {"en": "Busan", "ko": "부산"}}}
+      ]
+    },
+    {
+      "short": {"en": "Definition", "ko": "정의"},
+      "kind": "idea",
+      "title": {"en": "Structured and shared", "ko": "구조화해 함께 쓴다"},
+      "body": [
+        {
+          "en": "A database is a set of data systematically stored and managed so that several people can use it together.",
+          "ko": "데이터베이스는 여러 사람이 공동으로 사용하기 위해 체계적으로 저장하고 관리하는 데이터의 집합이다."
+        },
+        {"en": "Duplication is minimized and the data is structured.", "ko": "중복을 최소화하고 구조화한다."}
+      ],
+      "key": {"en": "One place, many users", "ko": "한곳에 두고 여럿이 쓴다"},
+      "metrics": {"key": {"en": "Database", "ko": "데이터베이스"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2c", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "s2d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "read", "ko": "조회"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "Seoul", "ko": "서울"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "same", "ko": "같은 값"}}}
+      ]
+    },
+    {
+      "short": {"en": "Four elements", "ko": "4가지 요소"},
+      "kind": "idea",
+      "title": {"en": "Integrated, stored, operational, shared", "ko": "통합, 저장, 운영, 공용"},
+      "body": [
+        {
+          "en": "Integrated data is gathered in one place and stays consistent. Stored data is kept in the storage device of a computer.",
+          "ko": "통합 데이터는 한곳에 모아 일관성을 유지한다. 저장 데이터는 컴퓨터의 저장 장치에 저장한다."
+        },
+        {
+          "en": "Operational data is essential for the organization to perform its own functions. Shared data is owned, managed, and used by several users.",
+          "ko": "운영 데이터는 조직의 고유 기능을 수행하는 데 꼭 필요하다. 공용 데이터는 여러 사용자가 함께 소유하고 관리하고 활용한다."
+        }
+      ],
+      "key": {"en": "Not data for one person", "ko": "한 사람의 데이터가 아니다"},
+      "metrics": {"key": {"en": "Elements", "ko": "요소"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "one place", "ko": "한곳에"}}},
+        {"notes": {"s3a": {"en": "one place", "ko": "한곳에"}, "s3b": {"en": "disk", "ko": "저장 장치"}}},
+        {
+          "notes": {
+            "s3a": {"en": "one place", "ko": "한곳에"},
+            "s3b": {"en": "disk", "ko": "저장 장치"},
+            "s3c": {"en": "essential", "ko": "꼭 필요"}
+          }
+        },
+        {
+          "notes": {
+            "s3a": {"en": "one place", "ko": "한곳에"},
+            "s3b": {"en": "disk", "ko": "저장 장치"},
+            "s3c": {"en": "essential", "ko": "꼭 필요"},
+            "s3d": {"en": "together", "ko": "함께"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Real-time", "ko": "실시간 접근성"},
+      "kind": "idea",
+      "title": {"en": "Answers the query at once", "ko": "질의에 바로 답한다"},
+      "body": [
+        {"en": "Real-time accessibility means responding to a query in real time.", "ko": "실시간 접근성은 질의에 실시간으로 응답하는 성질이다."},
+        {
+          "en": "It includes real-time response and update, simultaneous access, fast processing, and real-time analysis.",
+          "ko": "실시간 응답과 업데이트, 동시 접근, 신속한 처리, 실시간 분석을 포함한다."
+        }
+      ],
+      "key": {"en": "Balance shown at once at the ATM", "ko": "ATM에서 잔액을 바로 확인"},
+      "metrics": {"key": {"en": "Real time", "ko": "실시간"}},
+      "show": ["s4a", "s4b"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4a", "color": "green"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "balance?", "ko": "잔액?"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "search", "ko": "조회"}}},
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "50,000"}}
+      ]
+    },
+    {
+      "short": {"en": "By content", "ko": "내용에 의한 참조"},
+      "kind": "idea",
+      "title": {"en": "Find by value, not by address", "ko": "주소가 아니라 값으로"},
+      "body": [
+        {
+          "en": "Data is referenced by its content, the value, not by its storage location.",
+          "ko": "저장 위치가 아니라 내용, 즉 값으로 데이터를 참조한다."
+        },
+        {
+          "en": "Foreign keys connect related data by meaning and keep integrity. This is a feature of relational databases.",
+          "ko": "외래키로 관련 데이터를 의미에 따라 연결하고 무결성을 유지한다. 관계형 데이터베이스의 특징이다."
+        }
+      ],
+      "key": {"en": "WHERE account = '110-1'", "ko": "WHERE 계좌번호 = '110-1'"},
+      "metrics": {"key": {"en": "Value", "ko": "값"}},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "location", "ko": "위치"}}},
+        {"notes": {"s5a": {"en": "location", "ko": "위치"}, "s5b": {"en": "value", "ko": "값"}}}
+      ]
+    },
+    {
+      "short": {"en": "Concurrent", "ko": "동시 공유"},
+      "kind": "idea",
+      "title": {"en": "Many users at the same time", "ko": "여럿이 동시에"},
+      "body": [
+        {"en": "Several users can access the same data at the same time.", "ko": "여러 사용자가 같은 데이터에 동시에 접근할 수 있다."},
+        {
+          "en": "Race conditions, deadlocks, and inconsistency can occur, so concurrency control such as locking and timestamp ordering is used.",
+          "ko": "경쟁 상태(Race Condition), 교착상태(Deadlock), 불일치가 생길 수 있어 Locking, Timestamp Ordering 같은 동시성 제어를 사용한다."
+        }
+      ],
+      "key": {"en": "Sharing needs control", "ko": "공유에는 제어가 필요하다"},
+      "metrics": {"key": {"en": "Locking", "ko": "로킹"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6c", "to": "s6b", "color": "orange"},
+        {"from": "s6b", "to": "s6d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "transfer", "ko": "이체"}}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "A first", "ko": "A 먼저"}}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": {"en": "updated", "ko": "갱신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Evolution", "ko": "계속적 변화"},
+      "kind": "recap",
+      "title": {"en": "The contents keep changing", "ko": "내용은 계속 바뀐다"},
+      "body": [
+        {
+          "en": "Data changes continuously through insertion, deletion, and update, but must always be correct at the present time.",
+          "ko": "삽입, 삭제, 갱신으로 데이터가 계속 변하지만 현재의 데이터는 항상 정확해야 한다."
+        },
+        {
+          "en": "A flexible structure, data migration, version management, scalability, and continuous improvement are required.",
+          "ko": "유연한 구조, 데이터 마이그레이션, 버전 관리, 확장성과 성능 개선이 필요하다."
+        }
+      ],
+      "key": {"en": "Balance changes at every deposit", "ko": "입금할 때마다 잔액이 바뀐다"},
+      "metrics": {"key": {"en": "Evolution", "ko": "변화"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}}},
+        {"notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}, "s7b": {"en": "deposit", "ko": "입금"}}},
+        {
+          "notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}, "s7b": {"en": "deposit", "ko": "입금"}, "s7c": {"en": "close", "ko": "해지"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which characteristic means finding data by value, not location?", "ko": "저장 위치가 아니라 값으로 데이터를 찾는 특성은?"},
+      "choices": [
+        {"en": "Real-time accessibility", "ko": "실시간 접근성"},
+        {"en": "Reference by content", "ko": "내용에 의한 참조"},
+        {"en": "Concurrent sharing", "ko": "동시 공유"},
+        {"en": "Continuous evolution", "ko": "계속적 변화"}
+      ],
+      "answer": 1,
+      "why": {"en": "It uses the content of the data.", "ko": "데이터의 내용을 사용한다."}
+    },
+    {
+      "q": {"en": "Which data is essential for the functions of the organization?", "ko": "조직의 고유 기능을 수행하는 데 꼭 필요한 데이터는?"},
+      "choices": [
+        {"en": "Integrated data", "ko": "통합 데이터"},
+        {"en": "Stored data", "ko": "저장 데이터"},
+        {"en": "Operational data", "ko": "운영 데이터"},
+        {"en": "Shared data", "ko": "공용 데이터"}
+      ],
+      "answer": 2,
+      "why": {"en": "Operational data supports the organization's work.", "ko": "운영 데이터는 조직의 업무를 뒷받침한다."}
+    }
+  ]
+}

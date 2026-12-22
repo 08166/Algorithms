@@ -1,0 +1,195 @@
+{
+  "id": "dbms-functions",
+  "title": {"en": "Functions of a DBMS", "ko": "DBMS의 필수 기능"},
+  "subtitle": {"en": "Define, manipulate, control", "ko": "정의, 조작, 제어"},
+  "learn": [
+    {"en": "Definition function", "ko": "정의 기능"},
+    {"en": "Manipulation function", "ko": "조작 기능"},
+    {"en": "Control function", "ko": "제어 기능"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Definition", "ko": "정의"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Manipulation", "ko": "조작"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Control", "ko": "제어"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Logical", "ko": "논리 구조"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Mapping", "ko": "사상"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Physical", "ko": "물리 구조"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "CREATE", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "ALTER", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "DROP", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "INSERT", "color": "green", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": "SELECT", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "UPDATE", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "DELETE", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Security", "ko": "보안, 권한"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Concurrency", "ko": "병행 제어"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "GRANT", "color": "green", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": "REVOKE", "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": "COMMIT", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "ROLLBACK", "color": "orange", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "structure", "ko": "구조"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "student", "ko": "학생"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Three functions", "ko": "세 기능"},
+      "kind": "idea",
+      "title": {"en": "A DBMS must have all three", "ko": "셋을 모두 갖춰야 한다"},
+      "body": [
+        {"en": "The essential functions of a DBMS are definition, manipulation, and control.", "ko": "DBMS의 필수 기능은 정의, 조작, 제어이다."},
+        {"en": "Each corresponds to a language: DDL, DML, and DCL.", "ko": "각각 DDL, DML, DCL이라는 언어에 대응한다."}
+      ],
+      "key": {"en": "Definition, manipulation, control", "ko": "정의, 조작, 제어"},
+      "metrics": {"key": {"en": "Functions", "ko": "기능"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [{"notes": {"s1a": "DDL"}}, {"notes": {"s1a": "DDL", "s1b": "DML"}}, {"notes": {"s1a": "DDL", "s1b": "DML", "s1c": "DCL"}}]
+    },
+    {
+      "short": {"en": "Definition", "ko": "정의"},
+      "kind": "solution",
+      "title": {"en": "Make the frame", "ko": "틀을 만든다"},
+      "body": [
+        {
+          "en": "The definition function creates, changes, and deletes structures such as schemas, tables, views, and indexes.",
+          "ko": "정의 기능은 스키마, 테이블, 뷰, 인덱스 같은 구조를 만들고 바꾸고 지운다."
+        },
+        {
+          "en": "It specifies the mapping between the logical structure and the physical structure.",
+          "ko": "논리적 구조와 물리적 구조 사이의 사상(mapping)을 명시한다."
+        }
+      ],
+      "key": "CREATE, ALTER, DROP",
+      "metrics": {"key": {"en": "Mapping", "ko": "사상"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "table", "ko": "테이블"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "match", "ko": "대응"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "file", "ko": "파일"}}}
+      ]
+    },
+    {
+      "short": {"en": "DDL example", "ko": "DDL 예"},
+      "kind": "solution",
+      "title": {"en": "Table made, changed, removed", "ko": "만들고, 바꾸고, 지운다"},
+      "body": [
+        {
+          "en": "CREATE TABLE student (id INT PRIMARY KEY, name VARCHAR(20)); makes the table, and ALTER TABLE student ADD COLUMN dept VARCHAR(20); adds a column.",
+          "ko": "CREATE TABLE 학생(학번 INT PRIMARY KEY, 이름 VARCHAR(20)); 으로 테이블을 만들고, ALTER TABLE 학생 ADD COLUMN 학과 VARCHAR(20); 으로 열을 추가한다."
+        },
+        {"en": "DROP TABLE student; removes the whole table.", "ko": "DROP TABLE 학생; 은 테이블 전체를 없앤다."}
+      ],
+      "key": {"en": "DROP removes the frame itself", "ko": "DROP은 틀 자체를 없앤다"},
+      "metrics": {"key": "DDL"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "2 columns", "ko": "열 2개"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "3 columns", "ko": "열 3개"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "gone", "ko": "없어짐"}}}
+      ]
+    },
+    {
+      "short": {"en": "Manipulation", "ko": "조작"},
+      "kind": "solution",
+      "title": {"en": "Handle the contents", "ko": "내용을 다룬다"},
+      "body": [
+        {
+          "en": "The manipulation function searches, inserts, deletes, and changes data. It is the interface between the user and the database.",
+          "ko": "조작 기능은 데이터를 검색, 삽입, 삭제, 변경한다. 사용자와 데이터베이스 사이의 인터페이스이다."
+        },
+        {
+          "en": "INSERT INTO, SELECT … WHERE, UPDATE … SET, and DELETE FROM are used.",
+          "ko": "INSERT INTO, SELECT … WHERE, UPDATE … SET, DELETE FROM을 사용한다."
+        }
+      ],
+      "key": {"en": "The frame stays, contents change", "ko": "틀은 그대로, 내용이 바뀐다"},
+      "metrics": {"key": "DML"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "add", "ko": "추가"}}},
+        {"notes": {"s4a": {"en": "add", "ko": "추가"}, "s4b": {"en": "find", "ko": "검색"}}},
+        {"notes": {"s4a": {"en": "add", "ko": "추가"}, "s4b": {"en": "find", "ko": "검색"}, "s4c": {"en": "change", "ko": "수정"}}},
+        {
+          "notes": {
+            "s4a": {"en": "add", "ko": "추가"},
+            "s4b": {"en": "find", "ko": "검색"},
+            "s4c": {"en": "change", "ko": "수정"},
+            "s4d": {"en": "remove", "ko": "삭제"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Control", "ko": "제어"},
+      "kind": "solution",
+      "title": {"en": "Keep the data correct and safe", "ko": "정확하고 안전하게"},
+      "body": [
+        {"en": "The control function guarantees security, integrity, and concurrency.", "ko": "제어 기능은 보안, 무결성, 동시성을 보장한다."},
+        {"en": "Permissions are managed and transactions are controlled with DCL.", "ko": "DCL로 권한을 관리하고 트랜잭션을 제어한다."}
+      ],
+      "key": {"en": "Security, integrity, concurrency", "ko": "보안, 무결성, 병행 제어"},
+      "metrics": {"key": {"en": "Control", "ko": "제어"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "who", "ko": "누가"}}},
+        {"notes": {"s5a": {"en": "who", "ko": "누가"}, "s5b": {"en": "correct", "ko": "정확한 값"}}},
+        {
+          "notes": {"s5a": {"en": "who", "ko": "누가"}, "s5b": {"en": "correct", "ko": "정확한 값"}, "s5c": {"en": "together", "ko": "동시에"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "DCL example", "ko": "DCL 예"},
+      "kind": "recap",
+      "title": {"en": "Give and take back", "ko": "주고, 거둔다"},
+      "body": [
+        {
+          "en": "GRANT SELECT ON student TO user1; gives a permission, and REVOKE UPDATE ON student FROM user1; takes one back.",
+          "ko": "GRANT SELECT ON 학생 TO user1; 은 권한을 주고, REVOKE UPDATE ON 학생 FROM user1; 은 권한을 거둔다."
+        },
+        {"en": "COMMIT confirms the work, and ROLLBACK cancels it.", "ko": "COMMIT은 작업을 확정하고, ROLLBACK은 취소한다."}
+      ],
+      "key": "GRANT … TO, REVOKE … FROM",
+      "metrics": {"key": "DCL"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": "TO"}},
+        {"notes": {"s6a": "TO", "s6b": "FROM"}},
+        {"notes": {"s6a": "TO", "s6b": "FROM", "s6c": {"en": "confirm", "ko": "확정"}}},
+        {"notes": {"s6a": "TO", "s6b": "FROM", "s6c": {"en": "confirm", "ko": "확정"}, "s6d": {"en": "cancel", "ko": "취소"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which function specifies the mapping between logical and physical structures?",
+        "ko": "논리적 구조와 물리적 구조 사이의 사상을 명시하는 기능은?"
+      },
+      "choices": [
+        {"en": "Definition", "ko": "정의 기능"},
+        {"en": "Manipulation", "ko": "조작 기능"},
+        {"en": "Control", "ko": "제어 기능"},
+        {"en": "Search", "ko": "검색 기능"}
+      ],
+      "answer": 0,
+      "why": {"en": "Definition deals with structure.", "ko": "정의 기능은 구조를 다룬다."}
+    },
+    {
+      "q": {"en": "Which function covers security and concurrency control?", "ko": "보안과 병행 제어를 맡는 기능은?"},
+      "choices": [
+        {"en": "Definition", "ko": "정의 기능"},
+        {"en": "Manipulation", "ko": "조작 기능"},
+        {"en": "Control", "ko": "제어 기능"},
+        {"en": "Output", "ko": "출력 기능"}
+      ],
+      "answer": 2,
+      "why": {"en": "Control keeps data correct and safe.", "ko": "제어 기능은 데이터를 정확하고 안전하게 유지한다."}
+    }
+  ]
+}

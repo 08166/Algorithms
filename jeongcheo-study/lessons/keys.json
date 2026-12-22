@@ -1,0 +1,222 @@
+{
+  "id": "keys",
+  "title": {"en": "Keys", "ko": "키"},
+  "subtitle": {"en": "Attributes that tell tuples apart", "ko": "튜플을 구별하는 속성"},
+  "learn": [
+    {"en": "Uniqueness and minimality", "ko": "유일성과 최소성"},
+    {"en": "Super key and candidate key", "ko": "슈퍼키와 후보키"},
+    {"en": "Primary and alternate keys", "ko": "기본키와 대체키"},
+    {"en": "Foreign key", "ko": "외래키"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Kim", "ko": "김민수"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": {"en": "Kim", "ko": "김민수"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": "2701", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": "2702", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "ID", "ko": "학번"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "ID, name", "ko": "학번, 이름"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Name", "ko": "이름"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Super key", "ko": "슈퍼키"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Reduce", "ko": "줄이기"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Candidate", "ko": "후보키"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Candidate", "ko": "후보키"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s4b", "label": {"en": "ID", "ko": "학번"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s4c", "label": {"en": "Resident no.", "ko": "주민번호"}, "color": "gray", "x": 0, "y": 3.4},
+    {"id": "s5a", "label": {"en": "Enrollment", "ko": "수강"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "FK: ID", "ko": "FK 학번"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Student ID", "ko": "학번"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Course code", "ko": "과목코드"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Together", "ko": "합치면"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "choose", "ko": "선택"}, "color": "orange"},
+    {"id": "t3", "label": "2701", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Same name", "ko": "같은 이름"},
+      "kind": "problem",
+      "title": {"en": "Which Kim?", "ko": "어느 김민수?"},
+      "body": [
+        {
+          "en": "If two students have the same name, the name alone cannot tell them apart.",
+          "ko": "이름이 같은 학생이 두 명이면 이름만으로는 구별할 수 없다."
+        },
+        {
+          "en": "A key is an attribute or set of attributes that distinguishes tuples and expresses relationships between relations.",
+          "ko": "키는 튜플을 구별하고 릴레이션 사이의 관계를 표현하는 속성 또는 속성의 집합이다."
+        }
+      ],
+      "key": {"en": "Name duplicates, ID does not", "ko": "이름은 겹치지만 학번은 안 겹친다"},
+      "metrics": {"key": {"en": "Key", "ko": "키"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "same", "ko": "같음"}}},
+        {"notes": {"s1a": {"en": "same", "ko": "같음"}, "s1b": {"en": "same", "ko": "같음"}}},
+        {"notes": {"s1a": {"en": "same", "ko": "같음"}, "s1b": {"en": "same", "ko": "같음"}, "s1c": {"en": "different", "ko": "다름"}}},
+        {
+          "notes": {
+            "s1a": {"en": "same", "ko": "같음"},
+            "s1b": {"en": "same", "ko": "같음"},
+            "s1c": {"en": "different", "ko": "다름"},
+            "s1d": {"en": "different", "ko": "다름"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Two properties", "ko": "두 성질"},
+      "kind": "idea",
+      "title": {"en": "Uniqueness and minimality", "ko": "유일성과 최소성"},
+      "body": [
+        {"en": "Uniqueness: one key value points to exactly one tuple.", "ko": "유일성은 키값 하나가 튜플 하나만 가리키는 성질이다."},
+        {
+          "en": "Minimality: there is no unnecessary attribute, so nothing more can be removed. {ID, name} is unique, but not minimal.",
+          "ko": "최소성은 불필요한 속성이 없어 더 줄일 수 없는 성질이다. {학번, 이름}은 유일하지만 최소는 아니다."
+        }
+      ],
+      "key": {"en": "{ID, name} − name = still unique", "ko": "{학번, 이름}에서 이름을 빼도 유일"},
+      "metrics": {"key": {"en": "Minimality", "ko": "최소성"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "unique, minimal", "ko": "유일, 최소"}}},
+        {"notes": {"s2a": {"en": "unique, minimal", "ko": "유일, 최소"}, "s2b": {"en": "unique only", "ko": "유일만"}}},
+        {
+          "notes": {
+            "s2a": {"en": "unique, minimal", "ko": "유일, 최소"},
+            "s2b": {"en": "unique only", "ko": "유일만"},
+            "s2c": {"en": "neither", "ko": "둘 다 아님"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Super, candidate", "ko": "슈퍼키, 후보키"},
+      "kind": "idea",
+      "title": {"en": "Remove what is not needed", "ko": "필요 없는 것을 뺀다"},
+      "body": [
+        {
+          "en": "A super key has uniqueness but not necessarily minimality: {ID}, {ID, name}, {ID, department, phone}.",
+          "ko": "슈퍼키는 유일성을 만족하지만 최소성은 만족하지 않아도 된다. {학번}, {학번, 이름}, {학번, 학과, 연락처}가 모두 슈퍼키이다."
+        },
+        {
+          "en": "A candidate key has both uniqueness and minimality. Several are possible: {ID}, {resident number}.",
+          "ko": "후보키는 유일성과 최소성을 모두 만족한다. {학번}, {주민번호}처럼 여러 개일 수 있다."
+        }
+      ],
+      "key": {"en": "Super key ⊇ candidate key", "ko": "슈퍼키 ⊇ 후보키"},
+      "metrics": {"key": {"en": "Candidate key", "ko": "후보키"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "− name", "ko": "이름 제거"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "ID", "ko": "학번"}}}
+      ]
+    },
+    {
+      "short": {"en": "Primary, alternate", "ko": "기본키, 대체키"},
+      "kind": "idea",
+      "title": {"en": "The representative and the rest", "ko": "대표와 나머지"},
+      "body": [
+        {
+          "en": "The primary key is the one chosen from the candidate keys. It can be neither NULL nor duplicated, and is underlined in an E-R diagram. NULL means the value is not known yet.",
+          "ko": "기본키는 후보키 중에서 고른 대표이다. NULL이나 중복이 허용되지 않고 E-R 다이어그램에서 밑줄로 표시한다. NULL은 아직 알려지지 않은 값이라는 뜻이다."
+        },
+        {
+          "en": "The remaining candidate keys are alternate keys, used as auxiliary identifiers.",
+          "ko": "기본키로 선택되지 않은 나머지 후보키가 대체키이며 보조 식별자로 쓴다."
+        }
+      ],
+      "key": {"en": "Candidate = primary + alternate", "ko": "후보키 = 기본키 + 대체키"},
+      "metrics": {"key": {"en": "Primary key", "ko": "기본키"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "purple"}, {"from": "s4a", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "2 keys", "ko": "2개"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "primary", "ko": "기본키"}}},
+        {"at": {"t2": ["s4a", 0]}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "alternate", "ko": "대체키"}}}
+      ]
+    },
+    {
+      "short": {"en": "Foreign", "ko": "외래키"},
+      "kind": "idea",
+      "title": {"en": "It refers to another table", "ko": "다른 테이블을 가리킨다"},
+      "body": [
+        {
+          "en": "A foreign key refers to the primary key of another relation. It expresses 1:N and N:M relationships and keeps referential integrity.",
+          "ko": "외래키는 다른 릴레이션의 기본키를 참조하는 속성이다. 1:N, N:M 관계를 표현하고 참조 무결성을 지킨다."
+        },
+        {
+          "en": "Its value must be one of the referenced primary key values or NULL. Enrollment.ID refers to Student.ID.",
+          "ko": "값은 참조되는 기본키 값 중 하나이거나 NULL이어야 한다. 수강.학번이 학생.학번을 참조하는 것이 그 예이다."
+        }
+      ],
+      "key": {"en": "Enrollment.ID → Student.ID", "ko": "수강.학번 → 학생.학번"},
+      "metrics": {"key": {"en": "Foreign key", "ko": "외래키"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": "2701, C101"}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": "2701"}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "2701 Kim", "ko": "2701 김민수"}}}
+      ]
+    },
+    {
+      "short": {"en": "Composite", "ko": "복합키"},
+      "kind": "recap",
+      "title": {"en": "Two attributes make one key", "ko": "두 속성이 하나의 키"},
+      "body": [
+        {
+          "en": "In an enrollment table, neither the student ID nor the course code is unique alone. {student ID, course code} together is the primary key: a composite key.",
+          "ko": "수강 테이블에서는 학번도 과목코드도 혼자서는 유일하지 않다. {학번, 과목코드}를 합친 복합키가 기본키이다."
+        },
+        {
+          "en": "The student ID is also a foreign key, and there is no alternate key. In the student table there is no foreign key.",
+          "ko": "이때 학번은 외래키이기도 하며 대체키는 없다. 학생 테이블에는 외래키가 없다."
+        }
+      ],
+      "key": {"en": "{2701, C101} is only one", "ko": "{2701, C101}은 하나뿐"},
+      "metrics": {"key": {"en": "Composite key", "ko": "복합키"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "duplicates", "ko": "중복"}}},
+        {"notes": {"s6a": {"en": "duplicates", "ko": "중복"}, "s6b": {"en": "duplicates", "ko": "중복"}}},
+        {
+          "notes": {"s6a": {"en": "duplicates", "ko": "중복"}, "s6b": {"en": "duplicates", "ko": "중복"}, "s6c": {"en": "unique", "ko": "유일"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which key has both uniqueness and minimality but was not chosen as primary?",
+        "ko": "유일성과 최소성을 만족하지만 기본키로 선택되지 않은 키는?"
+      },
+      "choices": [
+        {"en": "Super key", "ko": "슈퍼키"},
+        {"en": "Alternate key", "ko": "대체키"},
+        {"en": "Foreign key", "ko": "외래키"},
+        {"en": "Composite key", "ko": "복합키"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is a remaining candidate key.", "ko": "선택되고 남은 후보키이다."}
+    },
+    {
+      "q": {"en": "Which value can a foreign key have?", "ko": "외래키가 가질 수 있는 값은?"},
+      "choices": [
+        {"en": "Any value", "ko": "아무 값이나"},
+        {"en": "A referenced primary key value or NULL", "ko": "참조하는 기본키의 값 또는 NULL"},
+        {"en": "Only NULL", "ko": "NULL만"},
+        {"en": "A value not in the referenced table", "ko": "참조 테이블에 없는 값"}
+      ],
+      "answer": 1,
+      "why": {"en": "This is referential integrity.", "ko": "이것이 참조 무결성이다."}
+    }
+  ]
+}

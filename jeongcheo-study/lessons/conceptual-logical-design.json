@@ -1,0 +1,218 @@
+{
+  "id": "conceptual-logical-design",
+  "title": {"en": "Conceptual & Logical Design", "ko": "개념적 설계와 논리적 설계"},
+  "subtitle": {"en": "Draw the E-R diagram, then turn it into tables", "ko": "E-R 다이어그램을 그리고 테이블로 바꾼다"},
+  "learn": [
+    {"en": "Order of conceptual design", "ko": "개념적 설계의 순서"},
+    {"en": "Conversion to the logical model", "ko": "논리적 모델로 변환"},
+    {"en": "Normalization and verification", "ko": "정규화와 검증"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Real world", "ko": "현실 세계"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Model", "ko": "모델링"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "E-R diagram", "ko": "E-R 다이어그램"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s2b", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s2c", "label": {"en": "Relation", "ko": "관계"}, "color": "red", "x": 0.4, "y": 2},
+    {"id": "s2d", "label": {"en": "Draw", "ko": "E-R 작성"}, "color": "green", "x": 3.2, "y": 2},
+    {"id": "s2e", "label": {"en": "Verify", "ko": "검증"}, "color": "purple", "x": 6, "y": 2},
+    {"id": "s3a", "label": "E-R", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Convert", "ko": "변환"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Tables", "ko": "테이블"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "1:N", "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "N:M", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "1NF", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "2NF", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "3NF", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Conceptual", "ko": "개념적 설계"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Logical", "ko": "논리적 설계"}, "color": "purple", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "student", "ko": "학생"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "table", "ko": "테이블"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Conceptual", "ko": "개념적 설계"},
+      "kind": "idea",
+      "title": {"en": "Model the real world", "ko": "현실을 모델로 옮긴다"},
+      "body": [
+        {
+          "en": "Conceptual design models the real world with entities, attributes, and relationships and expresses it as an E-R model.",
+          "ko": "개념적 설계는 현실 세계를 개체, 속성, 관계로 모델링하여 E-R 모델로 표현한다."
+        },
+        {"en": "The product is the conceptual structure, the E-R diagram.", "ko": "산출물은 개념적 구조, 즉 E-R 다이어그램이다."}
+      ],
+      "key": {"en": "Product: E-R diagram", "ko": "산출물: E-R 다이어그램"},
+      "metrics": {"key": "E-R"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "gray"}, {"from": "s1b", "to": "s1c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "university", "ko": "대학"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "abstract", "ko": "추상화"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "drawing", "ko": "그림"}}}
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "순서"},
+      "kind": "solution",
+      "title": {"en": "Entity, attribute, relationship", "ko": "개체, 속성, 관계"},
+      "body": [
+        {
+          "en": "Entity types are defined first (student, course, professor), then attributes, and then relationship types (a student takes a course, a professor teaches a course).",
+          "ko": "먼저 개체 타입(학생, 과목, 교수)을 정의하고, 속성을 정의한 뒤, 관계 타입(학생이 과목을 수강, 교수가 과목을 강의)을 정의한다."
+        },
+        {
+          "en": "The E-R model is drawn with rectangles, ellipses, and diamonds, and then verified.",
+          "ko": "사각형(개체), 타원(속성), 마름모(관계)로 E-R 모델을 그린 다음 검증한다."
+        }
+      ],
+      "key": {"en": "Entity → attribute → relationship → draw → verify", "ko": "개체 → 속성 → 관계 → 작성 → 검증"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "orange"},
+        {"from": "s2c", "to": "s2d", "color": "red"},
+        {"from": "s2d", "to": "s2e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "student", "ko": "학생"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "takes", "ko": "수강"}}},
+        {"at": {"t1": ["s2d", 0]}},
+        {"at": {"t1": ["s2e", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Logical", "ko": "논리적 설계"},
+      "kind": "idea",
+      "title": {"en": "Fit it to the target model", "ko": "목표 모델에 맞춘다"},
+      "body": [
+        {
+          "en": "Logical design converts the conceptual structure into an actual database model such as the relational model. The logical schema depends on the target DBMS.",
+          "ko": "논리적 설계는 개념적 구조를 관계형 같은 실제 데이터베이스 모델로 변환한다. 목표 DBMS에 종속적인 논리적 스키마를 만든다."
+        },
+        {
+          "en": "The table structure and transaction interface are designed. The product is the relation schema.",
+          "ko": "테이블 구조와 트랜잭션 인터페이스를 설계한다. 산출물은 릴레이션 스키마이다."
+        }
+      ],
+      "key": {"en": "Product: relation schema", "ko": "산출물: 릴레이션 스키마"},
+      "metrics": {"key": {"en": "Relation schema", "ko": "릴레이션 스키마"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "diagram", "ko": "그림"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "mapping", "ko": "대응"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "schema", "ko": "스키마"}}}
+      ]
+    },
+    {
+      "short": {"en": "Convert", "ko": "변환"},
+      "kind": "solution",
+      "title": {"en": "Entity to table, attribute to column", "ko": "개체는 테이블, 속성은 열"},
+      "body": [
+        {
+          "en": "An entity becomes a table, an attribute becomes a column, and a relationship becomes a foreign key.",
+          "ko": "개체(엔티티)는 테이블, 속성은 열, 관계는 외래키가 된다."
+        },
+        {
+          "en": "1:N is expressed with a foreign key, and N:M becomes a separate table. Data types and constraints of each column are also defined.",
+          "ko": "1:N은 외래키로, N:M은 별도 테이블로 표현한다. 열마다 데이터 유형과 제약조건도 정의한다."
+        }
+      ],
+      "key": {"en": "N:M → new table", "ko": "N:M → 새 테이블"},
+      "metrics": {"k": {"en": "becomes", "ko": "바뀌는 것"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "table", "ko": "테이블"}}},
+        {"notes": {"s4a": {"en": "table", "ko": "테이블"}, "s4b": {"en": "column", "ko": "열"}}},
+        {
+          "notes": {"s4a": {"en": "table", "ko": "테이블"}, "s4b": {"en": "column", "ko": "열"}, "s4c": {"en": "foreign key", "ko": "외래키"}}
+        },
+        {
+          "notes": {
+            "s4a": {"en": "table", "ko": "테이블"},
+            "s4b": {"en": "column", "ko": "열"},
+            "s4c": {"en": "foreign key", "ko": "외래키"},
+            "s4d": {"en": "new table", "ko": "새 테이블"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Normalize", "ko": "정규화"},
+      "kind": "solution",
+      "title": {"en": "Remove duplication", "ko": "중복을 없앤다"},
+      "body": [
+        {
+          "en": "Tables are divided through normalization to remove duplication and keep integrity.",
+          "ko": "정규화로 테이블을 나누어 중복을 제거하고 무결성을 지킨다."
+        },
+        {
+          "en": "1NF makes values atomic, 2NF removes partial functional dependency, and 3NF removes transitive functional dependency.",
+          "ko": "1NF는 원자값, 2NF는 부분 함수 종속 제거, 3NF는 이행 함수 종속 제거이다."
+        }
+      ],
+      "key": {"en": "Atomic → partial → transitive", "ko": "원자값 → 부분 → 이행"},
+      "metrics": {"key": {"en": "Normalization", "ko": "정규화"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "atomic", "ko": "원자값"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "no partial", "ko": "부분 종속 제거"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "no transitive", "ko": "이행 종속 제거"}}}
+      ]
+    },
+    {
+      "short": {"en": "Verify", "ko": "검증"},
+      "kind": "recap",
+      "title": {"en": "Check before physical design", "ko": "물리 설계 전에 확인한다"},
+      "body": [
+        {
+          "en": "The logical model is checked for integrity, transactions, performance, and query response, and refined.",
+          "ko": "논리적 모델의 무결성, 트랜잭션, 성능, 질의 응답을 확인하고 정제한다."
+        },
+        {
+          "en": "Conceptual design is independent of the DBMS, while logical design depends on the target DBMS.",
+          "ko": "개념적 설계는 DBMS와 무관하고, 논리적 설계는 목표 DBMS에 종속된다."
+        }
+      ],
+      "key": {"en": "E-R: independent. Schema: dependent.", "ko": "E-R은 독립, 스키마는 종속"},
+      "metrics": {"key": "DBMS"},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "E-R diagram", "ko": "E-R 다이어그램"}}},
+        {"notes": {"s6a": {"en": "E-R diagram", "ko": "E-R 다이어그램"}, "s6b": {"en": "relation schema", "ko": "릴레이션 스키마"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the product of conceptual design?", "ko": "개념적 설계의 산출물은?"},
+      "choices": [
+        {"en": "E-R diagram", "ko": "E-R 다이어그램"},
+        {"en": "Relation schema", "ko": "릴레이션 스키마"},
+        {"en": "Physical schema", "ko": "물리적 스키마"},
+        {"en": "Backup file", "ko": "백업 파일"}
+      ],
+      "answer": 0,
+      "why": {"en": "It expresses entities, attributes, and relationships.", "ko": "개체, 속성, 관계를 표현한다."}
+    },
+    {
+      "q": {"en": "How is an N:M relationship converted?", "ko": "N:M 관계는 어떻게 변환하는가?"},
+      "choices": [
+        {"en": "Into one column", "ko": "열 하나로"},
+        {"en": "Into a separate table", "ko": "별도 테이블로"},
+        {"en": "It is deleted", "ko": "삭제한다"},
+        {"en": "Into an index", "ko": "인덱스로"}
+      ],
+      "answer": 1,
+      "why": {"en": "Both keys are kept in the new table.", "ko": "새 테이블에 양쪽 키를 둔다."}
+    }
+  ]
+}

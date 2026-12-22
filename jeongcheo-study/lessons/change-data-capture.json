@@ -1,0 +1,175 @@
+{
+  "id": "change-data-capture",
+  "title": {"en": "Change Data Capture (CDC)", "ko": "변경 데이터 캡처(CDC)"},
+  "subtitle": {"en": "Send only what changed", "ko": "바뀐 것만 보낸다"},
+  "learn": [
+    {"en": "Concept of CDC", "ko": "CDC의 개념"},
+    {"en": "Trigger-based", "ko": "트리거 기반"},
+    {"en": "Log-based", "ko": "로그 기반"},
+    {"en": "Stream-based", "ko": "스트림 기반"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "All data", "ko": "전체 데이터"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Delta", "ko": "변경분"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Source DB", "ko": "원본 DB"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "CDC", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Target", "ko": "대상 시스템"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "UPDATE", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Trigger", "ko": "트리거"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Change table", "ko": "변경 테이블"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Transaction", "ko": "트랜잭션"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Log", "ko": "로그"}, "color": "gray", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Reader", "ko": "로그 읽기"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Target", "ko": "대상"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Source DB", "ko": "원본 DB"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "Kafka", "color": "orange", "x": 0.5, "y": 3.5},
+    {"id": "s5c", "label": {"en": "Search", "ko": "검색 시스템"}, "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s5d", "label": {"en": "Analysis", "ko": "분석 시스템"}, "color": "purple", "x": 0.5, "y": 7}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "delta", "ko": "변경분"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "log", "ko": "로그"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Copy it all?", "ko": "전부 복사?"},
+      "kind": "problem",
+      "title": {"en": "Most of it did not change", "ko": "대부분은 그대로다"},
+      "body": [
+        {
+          "en": "Copying a whole database each time is slow, although only a few rows have changed.",
+          "ko": "바뀐 행은 몇 개뿐인데 매번 전체를 복사하면 느리다."
+        },
+        {
+          "en": "CDC tracks and captures inserts, updates, and deletes in real time or nearly real time.",
+          "ko": "CDC는 삽입, 갱신, 삭제를 실시간 또는 거의 실시간으로 추적하고 캡처한다."
+        }
+      ],
+      "key": {"en": "1,000,000 rows, 3 changes", "ko": "100만 행 중 변경 3건"},
+      "metrics": {"key": {"en": "Change", "ko": "변경"}},
+      "show": ["s1a", "s1b"],
+      "frames": [{"notes": {"s1a": "1,000,000"}}, {"notes": {"s1a": "1,000,000", "s1b": "3"}}]
+    },
+    {
+      "short": {"en": "Delta", "ko": "변경분"},
+      "kind": "idea",
+      "title": {"en": "Capture and deliver", "ko": "잡아서 전달한다"},
+      "body": [
+        {
+          "en": "Only the changed part, the delta, is delivered to another system such as a data warehouse.",
+          "ko": "변경된 부분(델타)만 데이터 웨어하우스 같은 다른 시스템으로 전달한다."
+        },
+        {"en": "Both sides keep the same data with little traffic.", "ko": "적은 전송량으로 양쪽 데이터를 같게 유지한다."}
+      ],
+      "key": {"en": "Insert, update, delete → delta", "ko": "삽입, 갱신, 삭제 → 델타"},
+      "metrics": {"key": "CDC"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "change", "ko": "변경"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "capture", "ko": "캡처"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "apply", "ko": "반영"}}}
+      ]
+    },
+    {
+      "short": {"en": "Trigger", "ko": "트리거 기반"},
+      "kind": "solution",
+      "title": {"en": "A trigger writes it down", "ko": "트리거가 적어 둔다"},
+      "body": [
+        {"en": "When data changes, a trigger records the change in a separate table.", "ko": "데이터가 바뀌면 트리거가 별도 테이블에 변경 내용을 기록한다."},
+        {
+          "en": "It is simple, but the trigger runs with every change and adds load to the database.",
+          "ko": "단순하지만 변경할 때마다 트리거가 실행되어 데이터베이스에 부담이 된다."
+        }
+      ],
+      "key": {"en": "Change → trigger → change table", "ko": "변경 → 트리거 → 변경 테이블"},
+      "metrics": {"key": {"en": "Trigger", "ko": "트리거"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "change", "ko": "변경"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "fires", "ko": "실행"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "recorded", "ko": "기록"}}}
+      ]
+    },
+    {
+      "short": {"en": "Log", "ko": "로그 기반"},
+      "kind": "solution",
+      "title": {"en": "Read the transaction log", "ko": "트랜잭션 로그를 읽는다"},
+      "body": [
+        {
+          "en": "The transaction log already kept by the DBMS is read to find the changes.",
+          "ko": "DBMS가 이미 남기는 트랜잭션 로그를 읽어 변경을 파악한다."
+        },
+        {"en": "The tables are not touched, so overhead is low and it is efficient.", "ko": "테이블을 건드리지 않으므로 부담이 적고 효율적이다."}
+      ],
+      "key": {"en": "Low overhead", "ko": "부담이 적다"},
+      "metrics": {"key": {"en": "Log", "ko": "로그"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "gray"},
+        {"from": "s4c", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "COMMIT"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "recorded", "ko": "기록"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "find", "ko": "변경 파악"}}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": {"en": "apply", "ko": "반영"}}}
+      ]
+    },
+    {
+      "short": {"en": "Stream", "ko": "스트림 기반"},
+      "kind": "recap",
+      "title": {"en": "Flow like a river", "ko": "강물처럼 흘려보낸다"},
+      "body": [
+        {
+          "en": "Changes are delivered in real time through a streaming platform such as Kafka.",
+          "ko": "Kafka 같은 스트리밍 플랫폼으로 변경 사항을 실시간 전달한다."
+        },
+        {"en": "Several systems can receive the same change at once.", "ko": "여러 시스템이 같은 변경을 동시에 받을 수 있다."}
+      ],
+      "key": "Kafka",
+      "metrics": {"key": {"en": "Stream", "ko": "스트림"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "orange"},
+        {"from": "s5b", "to": "s5d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "change", "ko": "변경"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "stream", "ko": "스트림"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "receive", "ko": "수신"}}},
+        {"at": {"t2": ["s5b", 0]}},
+        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "receive", "ko": "수신"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which CDC method reads the transaction log and has low overhead?", "ko": "트랜잭션 로그를 읽어 부담이 적은 CDC 방식은?"},
+      "choices": [
+        {"en": "Trigger-based", "ko": "트리거 기반"},
+        {"en": "Log-based", "ko": "로그 기반"},
+        {"en": "Stream-based", "ko": "스트림 기반"},
+        {"en": "Backup-based", "ko": "백업 기반"}
+      ],
+      "answer": 1,
+      "why": {"en": "The log is already there.", "ko": "이미 남아 있는 로그를 쓴다."}
+    },
+    {
+      "q": {"en": "What does CDC deliver?", "ko": "CDC가 전달하는 것은?"},
+      "choices": [
+        {"en": "All the data", "ko": "전체 데이터"},
+        {"en": "Only the changed part", "ko": "변경된 부분만"},
+        {"en": "Only the schema", "ko": "스키마만"},
+        {"en": "Only the index", "ko": "인덱스만"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is called the delta.", "ko": "델타라고 한다."}
+    }
+  ]
+}

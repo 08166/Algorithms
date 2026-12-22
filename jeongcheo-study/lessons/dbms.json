@@ -1,0 +1,305 @@
+{
+  "id": "dbms",
+  "title": {"en": "DBMS", "ko": "DBMS의 개념과 종류"},
+  "subtitle": {"en": "A mediator between programs and data", "ko": "프로그램과 데이터 사이의 중재자"},
+  "learn": [
+    {"en": "Why a DBMS is needed", "ko": "DBMS가 필요한 이유"},
+    {"en": "Advantages and disadvantages", "ko": "장점과 단점"},
+    {"en": "NoSQL types", "ko": "NoSQL 유형"},
+    {"en": "Products and selection", "ko": "제품과 선정 기준"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Program", "ko": "프로그램"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "File", "ko": "파일"}, "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "App 1", "ko": "응용 1"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": "DBMS", "color": "purple", "x": 0, "y": 0},
+    {"id": "s2c", "label": {"en": "App 2", "ko": "응용 2"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Sharing", "ko": "데이터 공유"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Security", "ko": "보안 유지"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Recovery", "ko": "백업, 복구"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Cost", "ko": "비용"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Expert", "ko": "전문가"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Complex", "ko": "복잡성"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Key-value", "ko": "키-값"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Column", "ko": "컬럼 기반"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Document", "ko": "문서"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Graph", "ko": "그래프"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": "Oracle", "color": "red", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": "SQL Server", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": "DB2", "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "SAP HANA", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s7a", "label": "MySQL", "color": "orange", "x": -3, "y": 1.5},
+    {"id": "s7b", "label": "PostgreSQL", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s7c", "label": "SQLite", "color": "gray", "x": 0.4, "y": 4.2},
+    {"id": "s7d", "label": "MariaDB", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s8a", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s8b", "label": {"en": "Performance", "ko": "성능, 확장성"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s8c", "label": {"en": "Cost", "ko": "비용"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s8d", "label": {"en": "Ecosystem", "ko": "생태계"}, "color": "green", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "File system", "ko": "파일 시스템"},
+      "kind": "problem",
+      "title": {"en": "The program is tied to the file", "ko": "프로그램이 파일에 묶인다"},
+      "body": [
+        {
+          "en": "In the earlier file system, each program depended on the structure of its own file, and the same data was duplicated.",
+          "ko": "이전의 파일 시스템에서는 프로그램이 자기 파일의 구조에 종속되고 같은 데이터가 중복되었다."
+        },
+        {"en": "When the file format changes, the program must change too.", "ko": "파일 형식이 바뀌면 프로그램도 고쳐야 했다."}
+      ],
+      "key": {"en": "Dependency and duplication", "ko": "종속성과 중복성"},
+      "metrics": {"key": {"en": "Dependency", "ko": "종속성"}},
+      "show": ["s1a", "s1b"],
+      "frames": [
+        {"notes": {"s1a": {"en": "must change", "ko": "수정 필요"}}},
+        {"notes": {"s1a": {"en": "must change", "ko": "수정 필요"}, "s1b": {"en": "format changed", "ko": "형식 변경"}}}
+      ]
+    },
+    {
+      "short": "DBMS",
+      "kind": "solution",
+      "title": {"en": "The mediator", "ko": "중재자"},
+      "body": [
+        {
+          "en": "A DBMS manages data independently to solve dependency and duplication. It mediates so that several applications can use the same data at once.",
+          "ko": "DBMS는 데이터를 독립적으로 관리하여 종속성과 중복성을 해결한다. 여러 응용이 같은 데이터를 동시에 쓰도록 중재한다."
+        },
+        {
+          "en": "It is responsible for composition (creating tables and schemas), access (permissions and concurrency control), and maintenance (backup, recovery, performance).",
+          "ko": "데이터베이스의 구성(테이블, 스키마 생성), 접근 방법(권한, 동시성 제어), 관리 유지(백업, 복구, 성능)를 책임진다."
+        }
+      ],
+      "key": {"en": "Composition, access, maintenance", "ko": "구성, 접근, 유지"},
+      "metrics": {"key": {"en": "Mediator", "ko": "중재자"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2c", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "s2d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "mediate", "ko": "중재"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "shared", "ko": "공유"}}}
+      ]
+    },
+    {
+      "short": {"en": "Advantages", "ko": "장점"},
+      "kind": "idea",
+      "title": {"en": "What you gain", "ko": "얻는 것"},
+      "body": [
+        {
+          "en": "Duplication is removed, consistency is kept, data is shared, and security is maintained.",
+          "ko": "중복 제거, 일관성 유지, 데이터 공유, 보안 유지가 가능하다."
+        },
+        {
+          "en": "Backup and recovery make the system reliable, and standardization cuts development and maintenance costs.",
+          "ko": "백업과 복구로 시스템의 신뢰성을 확보하고, 표준화로 개발과 유지보수 비용을 줄인다."
+        }
+      ],
+      "key": {"en": "No duplicates, consistent, shared, secure", "ko": "중복 제거, 일관성, 공유, 보안"},
+      "metrics": {"key": {"en": "Advantages", "ko": "장점"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "no duplicate", "ko": "중복 제거"}}},
+        {"notes": {"s3a": {"en": "no duplicate", "ko": "중복 제거"}, "s3b": {"en": "many apps", "ko": "여러 응용"}}},
+        {
+          "notes": {
+            "s3a": {"en": "no duplicate", "ko": "중복 제거"},
+            "s3b": {"en": "many apps", "ko": "여러 응용"},
+            "s3c": {"en": "permission", "ko": "권한"}
+          }
+        },
+        {
+          "notes": {
+            "s3a": {"en": "no duplicate", "ko": "중복 제거"},
+            "s3b": {"en": "many apps", "ko": "여러 응용"},
+            "s3c": {"en": "permission", "ko": "권한"},
+            "s3d": {"en": "reliable", "ko": "신뢰성"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Disadvantages", "ko": "단점"},
+      "kind": "problem",
+      "title": {"en": "What you pay", "ko": "치르는 것"},
+      "body": [
+        {
+          "en": "Because data is centralized, one failure affects everything. Experts are few, and processing may slow down at a large scale.",
+          "ko": "데이터가 한곳에 모여 있어 장애가 나면 전체가 영향을 받는다. 전문가가 부족하고, 규모가 커지면 처리 속도가 떨어질 수 있다."
+        },
+        {"en": "Servers, licenses, and staff cost a lot, and the system is complex.", "ko": "서버, 라이선스, 인건비가 많이 들고 시스템이 복잡하다."}
+      ],
+      "key": {"en": "Central = single point of failure", "ko": "중앙 집중 = 장애에 취약"},
+      "metrics": {"key": {"en": "Disadvantages", "ko": "단점"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}}},
+        {"notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}, "s4b": {"en": "license", "ko": "라이선스"}}},
+        {
+          "notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}, "s4b": {"en": "license", "ko": "라이선스"}, "s4c": {"en": "few", "ko": "부족"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "NoSQL types", "ko": "NoSQL 유형"},
+      "kind": "idea",
+      "title": {"en": "Key-value, column, document, graph", "ko": "키-값, 컬럼, 문서, 그래프"},
+      "body": [
+        {
+          "en": "Key-value stores keep one value per unique key (Redis, DynamoDB). Column-based stores keep several (column, value) pairs in a key (Cassandra, HBase).",
+          "ko": "키-값 저장소는 유일한 키에 값 하나를 저장한다(Redis, DynamoDB). 컬럼 기반은 키 안에 (Column, Value) 조합을 여러 개 둔다(Cassandra, HBase)."
+        },
+        {
+          "en": "Document stores have documents as values (MongoDB, CouchDB). Graph databases express data as graphs used in the semantic web and ontologies (Neo4j).",
+          "ko": "문서 저장소는 값이 문서이다(MongoDB, CouchDB). 그래프 저장소는 시맨틱 웹과 온톨로지에서 쓰는 그래프로 데이터를 표현한다(Neo4j)."
+        }
+      ],
+      "key": {"en": "Match the type and the product", "ko": "유형과 제품을 짝지어 기억"},
+      "metrics": {"key": "NoSQL"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": "Redis"}},
+        {"notes": {"s5a": "Redis", "s5b": "Cassandra"}},
+        {"notes": {"s5a": "Redis", "s5b": "Cassandra", "s5c": "MongoDB"}},
+        {"notes": {"s5a": "Redis", "s5b": "Cassandra", "s5c": "MongoDB", "s5d": "Neo4j"}}
+      ]
+    },
+    {
+      "short": {"en": "Commercial", "ko": "상용"},
+      "kind": "idea",
+      "title": {"en": "Large enterprises and analysis", "ko": "대기업과 분석용"},
+      "body": [
+        {
+          "en": "Oracle is for large enterprises and data warehouses, MS SQL Server for business analysis, and IBM DB2 for large transactions.",
+          "ko": "Oracle은 대규모 엔터프라이즈와 DW, MS SQL Server는 기업용 분석, IBM DB2는 대규모 트랜잭션에 쓰인다."
+        },
+        {
+          "en": "SAP HANA is in-memory and suits real-time analysis. Teradata analyzes large data warehouses, and Informix (IBM) is for small to medium scale and IoT.",
+          "ko": "SAP HANA는 인메모리로 실시간 분석에 알맞다. Teradata는 대용량 DW 분석, Informix(IBM)는 중소규모와 IoT에 쓰인다."
+        }
+      ],
+      "key": {"en": "SAP HANA = in-memory", "ko": "SAP HANA = 인메모리"},
+      "metrics": {"key": {"en": "Commercial", "ko": "상용"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "large scale", "ko": "대규모"}}},
+        {"notes": {"s6a": {"en": "large scale", "ko": "대규모"}, "s6b": {"en": "business", "ko": "기업 분석"}}},
+        {
+          "notes": {
+            "s6a": {"en": "large scale", "ko": "대규모"},
+            "s6b": {"en": "business", "ko": "기업 분석"},
+            "s6c": {"en": "transactions", "ko": "트랜잭션"}
+          }
+        },
+        {
+          "notes": {
+            "s6a": {"en": "large scale", "ko": "대규모"},
+            "s6b": {"en": "business", "ko": "기업 분석"},
+            "s6c": {"en": "transactions", "ko": "트랜잭션"},
+            "s6d": {"en": "in-memory", "ko": "인메모리"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Open source", "ko": "오픈소스"},
+      "kind": "idea",
+      "title": {"en": "Free and light ones", "ko": "무료와 경량"},
+      "body": [
+        {
+          "en": "MySQL (managed by Oracle) is popular for the web, PostgreSQL has standard SQL plus advanced features, and SQLite is lightweight and works without a server on mobile and embedded devices.",
+          "ko": "MySQL(오라클 관리)은 웹과 중소규모, PostgreSQL은 표준 SQL에 고급 기능을 더한 것, SQLite는 별도 서버 없이 모바일과 임베디드에서 쓰는 경량 DB이다."
+        },
+        {
+          "en": "MariaDB was separated by the original MySQL developers and is compatible. Firebird is free for small to medium scale, and MongoDB is the typical NoSQL document database.",
+          "ko": "MariaDB는 MySQL 원 개발진이 분리해 만든 것으로 호환된다. Firebird는 중소규모용 무료 DB, MongoDB는 대표적인 NoSQL 문서 DB이다."
+        }
+      ],
+      "key": {"en": "No server needed: SQLite", "ko": "서버가 필요 없는 것은 SQLite"},
+      "metrics": {"key": {"en": "Open source", "ko": "오픈소스"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "frames": [
+        {"notes": {"s7a": {"en": "web", "ko": "웹"}}},
+        {"notes": {"s7a": {"en": "web", "ko": "웹"}, "s7b": {"en": "advanced", "ko": "고급 기능"}}},
+        {"notes": {"s7a": {"en": "web", "ko": "웹"}, "s7b": {"en": "advanced", "ko": "고급 기능"}, "s7c": {"en": "light", "ko": "경량"}}},
+        {
+          "notes": {
+            "s7a": {"en": "web", "ko": "웹"},
+            "s7b": {"en": "advanced", "ko": "고급 기능"},
+            "s7c": {"en": "light", "ko": "경량"},
+            "s7d": {"en": "compatible", "ko": "MySQL 호환"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Selection", "ko": "선정"},
+      "kind": "recap",
+      "title": {"en": "What to check when choosing", "ko": "고를 때 볼 것"},
+      "body": [
+        {
+          "en": "Check whether it meets requirements, its scalability, performance, and security.",
+          "ko": "요구사항 충족, 확장성, 성능, 보안을 확인한다."
+        },
+        {
+          "en": "Also check maintenance and support, cost (license, hardware, upkeep), and the ecosystem (community, documents, tools, libraries).",
+          "ko": "유지보수와 지원, 비용(라이선스, 하드웨어, 유지보수), 생태계(커뮤니티, 문서, 도구, 라이브러리)도 살핀다."
+        }
+      ],
+      "key": {"en": "The most expensive is not the best", "ko": "비싸다고 좋은 것은 아니다"},
+      "metrics": {"key": {"en": "Selection", "ko": "선정"}},
+      "show": ["s8a", "s8b", "s8c", "s8d"],
+      "frames": [
+        {"notes": {"s8a": {"en": "met?", "ko": "충족"}}},
+        {"notes": {"s8a": {"en": "met?", "ko": "충족"}, "s8b": {"en": "growth", "ko": "증가 대비"}}},
+        {
+          "notes": {"s8a": {"en": "met?", "ko": "충족"}, "s8b": {"en": "growth", "ko": "증가 대비"}, "s8c": {"en": "license", "ko": "라이선스"}}
+        },
+        {
+          "notes": {
+            "s8a": {"en": "met?", "ko": "충족"},
+            "s8b": {"en": "growth", "ko": "증가 대비"},
+            "s8c": {"en": "license", "ko": "라이선스"},
+            "s8d": {"en": "community", "ko": "커뮤니티"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is a disadvantage of a DBMS?", "ko": "DBMS의 단점은?"},
+      "choices": [
+        {"en": "Data is shared.", "ko": "데이터를 공유한다."},
+        {"en": "A failure affects the whole system.", "ko": "장애가 전체에 영향을 준다."},
+        {"en": "Consistency is kept.", "ko": "일관성이 유지된다."},
+        {"en": "Duplication is reduced.", "ko": "중복이 줄어든다."}
+      ],
+      "answer": 1,
+      "why": {"en": "Data is centralized.", "ko": "데이터가 중앙에 집중되어 있다."}
+    },
+    {
+      "q": {"en": "Which pair is correct?", "ko": "바르게 짝지은 것은?"},
+      "choices": [
+        {"en": "Redis: document", "ko": "Redis: 문서"},
+        {"en": "MongoDB: document", "ko": "MongoDB: 문서"},
+        {"en": "Neo4j: key-value", "ko": "Neo4j: 키-값"},
+        {"en": "Cassandra: graph", "ko": "Cassandra: 그래프"}
+      ],
+      "answer": 1,
+      "why": {
+        "en": "Redis is key-value, Neo4j is graph, and Cassandra is column-based.",
+        "ko": "Redis는 키-값, Neo4j는 그래프, Cassandra는 컬럼 기반이다."
+      }
+    }
+  ]
+}

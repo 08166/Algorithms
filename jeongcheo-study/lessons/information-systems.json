@@ -1,0 +1,238 @@
+{
+  "id": "information-systems",
+  "title": {"en": "Information Systems", "ko": "정보 시스템의 유형"},
+  "subtitle": {"en": "From daily sales to company-wide decisions", "ko": "하루의 거래에서 회사의 결정까지"},
+  "learn": ["TPS, MIS, DSS", "ERP, CRM, SCM, KMS", {"en": "Batch, online real-time, distributed processing", "ko": "일괄, 온라인 실시간, 분산 처리"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Collect", "ko": "수집"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": {"en": "Store", "ko": "저장"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": {"en": "Deliver", "ko": "전달"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": "TPS", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "MIS", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "DSS", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Personnel", "ko": "인사"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Accounting", "ko": "회계"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "ERP", "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Logistics", "ko": "생산, 물류"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Supplier", "ko": "공급자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Maker", "ko": "제조업체"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Distributor", "ko": "유통업체"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Daily data", "ko": "매일 자료"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Gather", "ko": "모으기"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Payroll", "ko": "급여 계산"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "User A", "ko": "사용자 A"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s6b", "label": "OLTP", "color": "purple", "x": 0, "y": 0},
+    {"id": "s6c", "label": {"en": "User B", "ko": "사용자 B"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s6d", "label": {"en": "Seat 12A", "ko": "좌석 12A"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s7a", "label": {"en": "Work", "ko": "작업"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s7b", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s7c", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 0, "y": 3.4}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "sales", "ko": "매출"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "goods", "ko": "상품"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "record", "ko": "자료"}, "color": "orange"},
+    {"id": "t5", "label": {"en": "request", "ko": "예약"}, "color": "orange"},
+    {"id": "t6", "label": {"en": "part", "ko": "조각"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Collect, store, process, deliver", "ko": "수집, 저장, 처리, 전달"},
+      "body": [
+        {
+          "en": "An information system collects, stores, processes, and delivers data to support decision-making and automate work.",
+          "ko": "정보 시스템은 자료를 수집, 저장, 처리, 전달하여 의사결정을 지원하고 업무를 자동화한다."
+        },
+        {"en": "Different systems serve different levels of an organization.", "ko": "조직의 계층마다 필요한 시스템이 다르다."}
+      ],
+      "key": {"en": "Data in, decision out", "ko": "자료가 들어가 결정이 나온다"},
+      "metrics": {"key": {"en": "System", "ko": "시스템"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "orange"},
+        {"from": "s1c", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1b", 0]}},
+        {"at": {"t1": ["s1c", 0]}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "decision", "ko": "의사결정"}}}
+      ]
+    },
+    {
+      "short": "TPS, MIS, DSS",
+      "kind": "idea",
+      "title": {"en": "Record, report, decide", "ko": "기록, 보고, 결정"},
+      "body": [
+        {
+          "en": "TPS (Transaction Processing System) processes large, repeated daily transactions in real time, such as payroll, sales, and stock. MIS (Management Information System) summarizes TPS data into reports for middle managers.",
+          "ko": "TPS(거래 처리 시스템)는 급여, 판매, 재고처럼 대량으로 반복되는 일상 거래를 실시간으로 처리한다. MIS(경영 정보 시스템)는 TPS 데이터를 요약하고 집계해 중간관리자에게 보고서를 제공한다."
+        },
+        {
+          "en": "DSS (Decision Support System) supports unstructured and semi-structured decisions with data analysis, simulation, and prediction models.",
+          "ko": "DSS(의사결정 지원 시스템)는 데이터 분석, 시뮬레이션, 예측 모델로 비정형, 준구조적 의사결정을 지원한다."
+        }
+      ],
+      "key": "TPS → MIS → DSS",
+      "metrics": {"key": {"en": "Level", "ko": "계층"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "transactions", "ko": "거래"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "report", "ko": "보고서"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "prediction", "ko": "예측"}}}
+      ]
+    },
+    {
+      "short": "ERP, KMS",
+      "kind": "idea",
+      "title": {"en": "Join the company inside", "ko": "회사 안을 하나로"},
+      "body": [
+        {
+          "en": "ERP (Enterprise Resource Planning) integrates personnel, accounting, production, and logistics into one.",
+          "ko": "ERP(전사적 자원 관리)는 인사, 회계, 생산, 물류를 하나로 통합한다."
+        },
+        {
+          "en": "KMS (Knowledge Management System) manages knowledge and know-how in the organization by sharing documents, manuals, and cases.",
+          "ko": "KMS(지식 관리 시스템)는 문서, 매뉴얼, 사례를 공유하며 조직의 지식과 노하우를 체계적으로 관리한다."
+        }
+      ],
+      "key": {"en": "ERP: resources. KMS: know-how.", "ko": "ERP는 자원, KMS는 노하우"},
+      "metrics": {"key": "ERP"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [{"notes": {"s3c": {"en": "integrate", "ko": "통합"}}}]
+    },
+    {
+      "short": "CRM, SCM",
+      "kind": "idea",
+      "title": {"en": "Customers and suppliers", "ko": "고객과 공급망"},
+      "body": [
+        {
+          "en": "CRM (Customer Relationship Management) manages relationships with customer data and provides personalized service.",
+          "ko": "CRM(고객 관계 관리)은 고객 데이터로 관계를 관리하고 맞춤형 서비스를 제공한다."
+        },
+        {
+          "en": "SCM (Supply Chain Management) manages the whole supply chain from raw material suppliers through manufacturers and distributors to customers, and optimizes stock and logistics.",
+          "ko": "SCM(공급망 관리)은 원자재 공급자, 제조업체, 유통업체, 고객으로 이어지는 공급망 전체를 관리하여 재고와 물류를 최적화한다."
+        }
+      ],
+      "key": {"en": "Supplier → maker → distributor → customer", "ko": "공급자 → 제조 → 유통 → 고객"},
+      "metrics": {"key": "SCM"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "orange"},
+        {"from": "s4c", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "material", "ko": "원자재"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "product", "ko": "생산"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "delivery", "ko": "배송"}}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": "CRM"}}
+      ]
+    },
+    {
+      "short": {"en": "Batch", "ko": "일괄 처리"},
+      "kind": "solution",
+      "title": {"en": "Gather, then do it at once", "ko": "모았다가 한꺼번에"},
+      "body": [
+        {
+          "en": "Batch processing collects data for a certain period and processes it all at once, as in payroll and tax.",
+          "ko": "일괄 처리(Batch)는 급여, 세무처럼 자료를 일정 시간 모아 한꺼번에 처리한다."
+        },
+        {
+          "en": "It is asynchronous, so resources such as tape do not wait. When an error occurs in the middle, it must be possible to cancel.",
+          "ko": "비동기적으로 처리하므로 테이프 같은 자원이 대기하지 않는다. 중간에 오류가 나면 취소할 수 있어야 한다."
+        }
+      ],
+      "key": {"en": "One run at the end of the month", "ko": "월말에 한 번 실행"},
+      "metrics": {"key": {"en": "Batch", "ko": "일괄"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "orange"}],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": {"en": "day by day", "ko": "하루하루"}}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": {"en": "30 days", "ko": "30일치"}}},
+        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": {"en": "at once", "ko": "한꺼번에"}}}
+      ]
+    },
+    {
+      "short": "OLTP",
+      "kind": "solution",
+      "title": {"en": "Process the moment it happens", "ko": "발생한 순간 처리한다"},
+      "body": [
+        {
+          "en": "Online real-time processing (OLTP) handles data as soon as it occurs, as in airline reservations and stock trading.",
+          "ko": "온라인 실시간 처리(OLTP)는 항공 예약, 주식 거래처럼 자료가 발생하는 즉시 처리한다."
+        },
+        {
+          "en": "Transaction processing (ACID) is essential for consistency and integrity, and concurrency control is needed because many people use it at once.",
+          "ko": "일관성과 무결성을 위해 트랜잭션 처리 기능(ACID)이 필수이고, 여러 사용자가 동시에 쓰므로 병행 제어가 필요하다."
+        }
+      ],
+      "key": {"en": "Two people, one seat → concurrency control", "ko": "두 사람, 한 좌석 → 병행 제어"},
+      "metrics": {"key": "ACID"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6c", "to": "s6b", "color": "orange"},
+        {"from": "s6b", "to": "s6d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t5": ["s6a", 0]}, "notes": {"s6a": {"en": "book", "ko": "예약"}}},
+        {"at": {"t5": ["s6b", 0]}, "notes": {"s6b": {"en": "lock", "ko": "잠금"}}},
+        {"at": {"t5": ["s6d", 0]}, "notes": {"s6d": {"en": "done", "ko": "예약 완료"}}}
+      ]
+    },
+    {
+      "short": {"en": "Distributed", "ko": "분산 처리"},
+      "kind": "recap",
+      "title": {"en": "Many computers act as one", "ko": "여러 컴퓨터가 하나처럼"},
+      "body": [
+        {
+          "en": "Distributed processing makes physically separated computers work like one. Each works independently, and large-scale work is fast.",
+          "ko": "분산 처리는 물리적으로 떨어진 여러 컴퓨터를 하나처럼 사용한다. 각각 독립적으로 작업하며 대규모 작업을 빠르게 처리한다."
+        },
+        {
+          "en": "Data replication, distributed transactions, and security management are needed. Cloud-based and Internet-based applications use it.",
+          "ko": "데이터 복제, 분산 트랜잭션, 보안 관리가 필요하다. 클라우드 기반, 인터넷 기반 응용에서 쓰인다."
+        }
+      ],
+      "key": {"en": "Split the work, join the result", "ko": "일을 나누고 결과를 합친다"},
+      "metrics": {"key": {"en": "Distributed", "ko": "분산"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7a", "to": "s7c", "color": "blue"}],
+      "frames": [
+        {"at": {"t6": ["s7a", 0]}, "notes": {"s7a": {"en": "split", "ko": "분할"}}},
+        {"at": {"t6": ["s7b", 0]}, "notes": {"s7b": {"en": "part 1", "ko": "1번 처리"}}},
+        {"at": {"t6": ["s7a", 0]}},
+        {"at": {"t6": ["s7c", 0]}, "notes": {"s7c": {"en": "part 2", "ko": "2번 처리"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which system gives middle managers summarized reports?", "ko": "중간관리자에게 요약 보고서를 제공하는 시스템은?"},
+      "choices": ["TPS", "MIS", "SCM", "KMS"],
+      "answer": 1,
+      "why": {"en": "MIS summarizes TPS data.", "ko": "MIS는 TPS 데이터를 요약한다."}
+    },
+    {
+      "q": {"en": "Which processing suits airline reservations?", "ko": "항공 예약에 알맞은 처리 방식은?"},
+      "choices": [
+        {"en": "Batch", "ko": "일괄 처리"},
+        {"en": "Online real-time", "ko": "온라인 실시간 처리"},
+        {"en": "Manual", "ko": "수작업"},
+        {"en": "Monthly", "ko": "월말 처리"}
+      ],
+      "answer": 1,
+      "why": {"en": "It must be processed immediately.", "ko": "발생 즉시 처리해야 한다."}
+    }
+  ]
+}

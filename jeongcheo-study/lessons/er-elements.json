@@ -1,0 +1,252 @@
+{
+  "id": "er-elements",
+  "title": {"en": "Entity, Attribute, Relationship", "ko": "개체, 속성, 관계"},
+  "subtitle": {"en": "Three parts of a data model", "ko": "데이터 모델을 이루는 세 가지"},
+  "learn": [
+    {"en": "Entity types", "ko": "개체의 종류"},
+    {"en": "Kinds of attributes", "ko": "속성의 종류"},
+    {"en": "Kinds of relationships", "ko": "관계의 종류"},
+    {"en": "Cardinality and optionality", "ko": "기수성과 선택성"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": {"en": "ID", "ko": "학번"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": {"en": "Name", "ko": "이름"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": {"en": "Dept", "ko": "학과"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Customer", "ko": "고객"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Order", "ko": "주문"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Order detail", "ko": "주문 상세"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Purchase", "ko": "구매"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Type", "ko": "개체 타입"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Set", "ko": "개체 집합"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "ID", "ko": "학번"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Phone", "ko": "전화번호"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Address", "ko": "주소"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Age", "ko": "나이"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "1:1", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "1:N", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "N:M", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Bar", "ko": "막대"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Crow's foot", "ko": "까마귀발"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Circle", "ko": "원"}, "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [],
+  "steps": [
+    {
+      "short": {"en": "Entity", "ko": "개체"},
+      "kind": "idea",
+      "title": {"en": "A thing worth storing", "ko": "저장할 가치가 있는 대상"},
+      "body": [
+        {
+          "en": "An entity is a person, thing, event, or concept that exists independently and needs to be stored. It is a set of attributes.",
+          "ko": "개체는 독립적으로 존재하며 저장이 필요한 사람, 사물, 사건, 개념이다. 속성들의 집합으로 표현한다."
+        },
+        {
+          "en": "A conceptual entity is abstract, such as a department or course. A physical entity is tangible, such as a book or student.",
+          "ko": "개념적 개체는 학과, 과목처럼 눈에 보이지 않고, 물리적 개체는 책, 학생처럼 실제로 존재한다."
+        }
+      ],
+      "key": {"en": "Student = ID + name + department", "ko": "학생 = 학번 + 이름 + 학과"},
+      "metrics": {"key": {"en": "Entity", "ko": "개체"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "entity", "ko": "개체"}}},
+        {"notes": {"s1a": {"en": "entity", "ko": "개체"}, "s1b": {"en": "attribute", "ko": "속성"}}},
+        {
+          "notes": {"s1a": {"en": "entity", "ko": "개체"}, "s1b": {"en": "attribute", "ko": "속성"}, "s1c": {"en": "attribute", "ko": "속성"}}
+        },
+        {
+          "notes": {
+            "s1a": {"en": "entity", "ko": "개체"},
+            "s1b": {"en": "attribute", "ko": "속성"},
+            "s1c": {"en": "attribute", "ko": "속성"},
+            "s1d": {"en": "attribute", "ko": "속성"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Kinds of entity", "ko": "개체의 종류"},
+      "kind": "idea",
+      "title": {"en": "Independent to associative", "ko": "독립에서 교차까지"},
+      "body": [
+        {
+          "en": "An independent entity (kernel, master) exists from the start: employee, customer, department, warehouse. A central entity (transaction) arises while doing business: order, delivery.",
+          "ko": "독립 엔터티(Kernel, Master)는 사원, 고객, 부서, 창고처럼 원래부터 존재한다. 중심 엔터티(Transaction)는 주문, 납품처럼 업무를 하면서 발생한다."
+        },
+        {
+          "en": "A dependent entity is separated from a central entity by normalization: order details, delivery details. An associative entity resolves N:M: enrollment (student and course), purchase (customer and product).",
+          "ko": "종속 엔터티(Dependent)는 주문 상세, 납품 상세처럼 정규화 과정에서 중심 엔터티에서 분리된다. 교차 엔터티(Associative)는 수강(학생과 과목), 구매(고객과 상품)처럼 N:M을 해소한다."
+        }
+      ],
+      "key": {"en": "Customer → order → order detail", "ko": "고객 → 주문 → 주문 상세"},
+      "metrics": {"key": {"en": "Entity type", "ko": "종류"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "independent", "ko": "독립"}}},
+        {"notes": {"s2a": {"en": "independent", "ko": "독립"}, "s2b": {"en": "central", "ko": "중심"}}},
+        {
+          "notes": {"s2a": {"en": "independent", "ko": "독립"}, "s2b": {"en": "central", "ko": "중심"}, "s2c": {"en": "dependent", "ko": "종속"}}
+        },
+        {
+          "notes": {
+            "s2a": {"en": "independent", "ko": "독립"},
+            "s2b": {"en": "central", "ko": "중심"},
+            "s2c": {"en": "dependent", "ko": "종속"},
+            "s2d": {"en": "associative", "ko": "교차"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Attribute", "ko": "속성"},
+      "kind": "idea",
+      "title": {"en": "The smallest logical unit", "ko": "가장 작은 논리 단위"},
+      "body": [
+        {
+          "en": "An attribute is the smallest logical unit of a database and corresponds to a field of a file. It has a name and a value, and the value may change over time.",
+          "ko": "속성은 데이터베이스를 구성하는 가장 작은 논리 단위로, 파일의 필드에 해당한다. 이름과 값으로 이루어지며 시간에 따라 변할 수 있다."
+        },
+        {
+          "en": "An entity type is the form, an entity instance is an actual value (one row), and an entity set is a collection of instances.",
+          "ko": "개체 타입은 틀, 개체 인스턴스는 실제 값(한 행), 개체 집합은 인스턴스의 모임이다."
+        }
+      ],
+      "key": {"en": "Type: form. Instance: one row.", "ko": "타입은 틀, 인스턴스는 한 행"},
+      "metrics": {"key": {"en": "Instance", "ko": "인스턴스"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"notes": {"s3a": {"en": "ID, name", "ko": "학번, 이름"}, "s3b": {"en": "2701, Kim", "ko": "2701, 김민수"}}},
+        {
+          "notes": {
+            "s3a": {"en": "ID, name", "ko": "학번, 이름"},
+            "s3b": {"en": "2701, Kim", "ko": "2701, 김민수"},
+            "s3c": {"en": "all rows", "ko": "전체 행"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Kinds of attribute", "ko": "속성의 종류"},
+      "kind": "idea",
+      "title": {"en": "Single, multi, simple, composite, derived", "ko": "단일, 다중, 단순, 복합, 유도"},
+      "body": [
+        {
+          "en": "A single-valued attribute has one value (ID number), and a multivalued one has several (phone, email). A simple attribute cannot be divided further (age).",
+          "ko": "단일값 속성은 주민등록번호, 학번처럼 값이 하나이고, 다중값 속성은 전화번호, 이메일처럼 값이 여러 개이다. 단순 속성은 학번, 나이처럼 더 나눌 수 없다."
+        },
+        {
+          "en": "A composite attribute can be divided: a name into family and given names, an address into city, district, and postal code. A derived attribute is calculated: age, total, years of service.",
+          "ko": "복합 속성은 이름을 성과 이름으로, 주소를 시, 구, 동, 우편번호로 나눌 수 있다. 유도 속성은 나이, 총점, 근속연수처럼 계산해서 얻는다."
+        }
+      ],
+      "key": {"en": "Address → city + district", "ko": "주소 → 시 + 구 + 동"},
+      "metrics": {"key": {"en": "Attribute", "ko": "속성"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "single, simple", "ko": "단일, 단순"}}},
+        {"notes": {"s4a": {"en": "single, simple", "ko": "단일, 단순"}, "s4b": {"en": "multi", "ko": "다중값"}}},
+        {
+          "notes": {
+            "s4a": {"en": "single, simple", "ko": "단일, 단순"},
+            "s4b": {"en": "multi", "ko": "다중값"},
+            "s4c": {"en": "composite", "ko": "복합"}
+          }
+        },
+        {
+          "notes": {
+            "s4a": {"en": "single, simple", "ko": "단일, 단순"},
+            "s4b": {"en": "multi", "ko": "다중값"},
+            "s4c": {"en": "composite", "ko": "복합"},
+            "s4d": {"en": "derived", "ko": "유도"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Relationship", "ko": "관계"},
+      "kind": "idea",
+      "title": "1:1, 1:N, N:M",
+      "body": [
+        {
+          "en": "A relationship is an association between entities or attributes. An attribute relationship is inside one entity (ID and name), and an entity relationship is between entities (student takes course).",
+          "ko": "관계는 개체나 속성 사이의 연관성이다. 속성 관계는 한 개체 안(학번과 이름), 개체 관계는 개체 사이(학생이 과목을 수강)의 관계이다."
+        },
+        {
+          "en": "1:1 is a person and an ID card. 1:N is a professor and courses. N:M is students and courses.",
+          "ko": "1:1은 사람과 주민등록증, 1:N은 교수와 과목, N:M은 학생과 과목이다."
+        }
+      ],
+      "key": {"en": "One professor, several courses = 1:N", "ko": "교수 한 명이 여러 과목 = 1:N"},
+      "metrics": {"key": {"en": "Relationship", "ko": "관계"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "person, ID card", "ko": "사람, 신분증"}}},
+        {"notes": {"s5a": {"en": "person, ID card", "ko": "사람, 신분증"}, "s5b": {"en": "professor, course", "ko": "교수, 과목"}}},
+        {
+          "notes": {
+            "s5a": {"en": "person, ID card", "ko": "사람, 신분증"},
+            "s5b": {"en": "professor, course", "ko": "교수, 과목"},
+            "s5c": {"en": "student, course", "ko": "학생, 과목"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Notation", "ko": "표기"},
+      "kind": "recap",
+      "title": {"en": "How many, and must it?", "ko": "몇 개인가, 꼭 있어야 하나"},
+      "body": [
+        {
+          "en": "Cardinality tells how many are connected: 1:1, 1:M, N:M. In James Martin notation, a bar means one and a crow's foot means many.",
+          "ko": "기수성(Cardinality)은 몇 개와 연결되는지를 나타낸다(1:1, 1:M, N:M). James Martin 표기에서 막대는 하나, 까마귀발은 여럿이다."
+        },
+        {
+          "en": "Optionality tells whether participation is required. A circle means optional (0), and a bar means mandatory (1).",
+          "ko": "선택성(Optionality)은 참여가 필수인지 선택인지를 나타낸다. 원은 선택(0), 막대는 필수(1)이다."
+        }
+      ],
+      "key": {"en": "Bar 1, crow's foot many, circle 0", "ko": "막대 1, 까마귀발 여럿, 원 0"},
+      "metrics": {"key": {"en": "Cardinality", "ko": "기수성"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "one, required", "ko": "하나, 필수"}}},
+        {"notes": {"s6a": {"en": "one, required", "ko": "하나, 필수"}, "s6b": {"en": "many", "ko": "여럿"}}},
+        {
+          "notes": {
+            "s6a": {"en": "one, required", "ko": "하나, 필수"},
+            "s6b": {"en": "many", "ko": "여럿"},
+            "s6c": {"en": "optional", "ko": "선택"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which entity resolves an N:M relationship?", "ko": "N:M 관계를 해소하는 엔터티는?"},
+      "choices": [
+        {"en": "Independent", "ko": "독립 엔터티"},
+        {"en": "Central", "ko": "중심 엔터티"},
+        {"en": "Associative", "ko": "교차 엔터티"},
+        {"en": "Physical", "ko": "물리적 엔터티"}
+      ],
+      "answer": 2,
+      "why": {"en": "Enrollment sits between student and course.", "ko": "수강은 학생과 과목 사이에 놓인다."}
+    },
+    {
+      "q": {"en": "Which is a derived attribute?", "ko": "유도 속성은?"},
+      "choices": [
+        {"en": "Student ID", "ko": "학번"},
+        {"en": "Phone number", "ko": "전화번호"},
+        {"en": "Address", "ko": "주소"},
+        {"en": "Age from the birth date", "ko": "생년월일로 구한 나이"}
+      ],
+      "answer": 3,
+      "why": {"en": "It is calculated from another attribute.", "ko": "다른 속성에서 계산해 얻는다."}
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "clustering-ha",
+  "title": {"en": "Clustering & High Availability", "ko": "클러스터링과 고가용성"},
+  "subtitle": {"en": "Several servers act as one", "ko": "여러 서버가 하나처럼"},
+  "learn": [
+    {"en": "Concept of clustering", "ko": "클러스터링의 개념"},
+    {"en": "Parallel processing clustering", "ko": "병렬 처리 클러스터링"},
+    {"en": "High availability", "ko": "고가용성(HA)"},
+    {"en": "Active-Active and Active-Standby", "ko": "Active-Active와 Active-Standby"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s1b", "label": {"en": "Cluster", "ko": "클러스터"}, "color": "purple", "x": 0.5, "y": 3.5},
+    {"id": "s1c", "label": {"en": "Server 1", "ko": "서버 1"}, "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s1d", "label": {"en": "Server 2", "ko": "서버 2"}, "color": "green", "x": 0.5, "y": 7},
+    {"id": "s2a", "label": {"en": "Requests", "ko": "요청"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "Server 1", "ko": "서버 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "Server 2", "ko": "서버 2"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s2d", "label": {"en": "Server 3", "ko": "서버 3"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s3a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": "Active", "color": "red", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": "Standby", "color": "green", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": "MTBF", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "MTTR", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Availability", "ko": "가용성"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Redundancy", "ko": "이중화"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Clustering", "ko": "클러스터링"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Balancing", "ko": "로드밸런싱"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "Active", "color": "green", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": "Active", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": "Active", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "Standby", "color": "gray", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Clustering", "ko": "클러스터링"},
+      "kind": "idea",
+      "title": {"en": "Two or more as one", "ko": "두 대 이상을 하나로"},
+      "body": [
+        {
+          "en": "Clustering ties two or more servers together so that they work like one.",
+          "ko": "클러스터링은 두 대 이상의 서버를 묶어 하나처럼 동작하게 하는 기술이다."
+        },
+        {"en": "Servers are duplicated and share storage to raise availability.", "ko": "서버를 이중화하고 스토리지를 공유하여 가용성을 높인다."}
+      ],
+      "key": {"en": "Users see one server", "ko": "사용자에게는 서버 한 대로 보인다"},
+      "metrics": {"key": {"en": "Cluster", "ko": "클러스터"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "purple"},
+        {"from": "s1b", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "one address", "ko": "주소 하나"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "process", "ko": "처리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Parallel", "ko": "병렬 처리"},
+      "kind": "solution",
+      "title": {"en": "All servers work", "ko": "모두 일한다"},
+      "body": [
+        {
+          "en": "Parallel processing clustering processes work at the same time on several servers to raise throughput. Load balancing is the key, and all are active.",
+          "ko": "병렬 처리 클러스터링은 여러 서버가 동시에 나누어 처리해 처리량을 높인다. 부하 분산이 핵심이며 모두 Active이다."
+        },
+        {
+          "en": "It is fast and fits large scale, but simultaneous access to the database can make shared resources a bottleneck, and management is complex.",
+          "ko": "속도가 빠르고 대규모에 알맞지만, DB에 동시에 접근해 공유 자원이 병목이 될 수 있고 관리가 복잡하다."
+        }
+      ],
+      "key": {"en": "Goal: performance", "ko": "목적: 성능"},
+      "metrics": {"key": {"en": "Parallel", "ko": "병렬"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2a", "to": "s2c", "color": "blue"},
+        {"from": "s2a", "to": "s2d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "300"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "100"}},
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "100"}},
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": "100"}}
+      ]
+    },
+    {
+      "short": {"en": "HA", "ko": "고가용성"},
+      "kind": "solution",
+      "title": {"en": "Another takes over", "ko": "다른 서버가 이어받는다"},
+      "body": [
+        {
+          "en": "In high availability (HA) clustering, another server automatically takes over when one fails. This is failover: active + standby.",
+          "ko": "고가용성(HA) 클러스터링은 한 서버에 장애가 나면 다른 서버가 자동으로 이어받는다. 이것을 Failover라고 하며 Active + Standby로 구성한다."
+        },
+        {
+          "en": "Service continues without stopping, but the standby server is idle and there is a short delay in switching.",
+          "ko": "서비스가 멈추지 않지만, 대기 서버가 놀고 있어 자원이 낭비되고 전환할 때 약간 지연된다."
+        }
+      ],
+      "key": {"en": "Goal: stability", "ko": "목적: 안정성"},
+      "metrics": {"key": "Failover"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "failure", "ko": "장애"}}},
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "switch", "ko": "전환"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "takes over", "ko": "이어받음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Availability", "ko": "가용성"},
+      "kind": "idea",
+      "title": {"en": "Uptime divided by total", "ko": "켜져 있던 비율"},
+      "body": [
+        {
+          "en": "Availability = MTBF ÷ (MTBF + MTTR). MTBF is the mean time between failures, and MTTR is the mean time to repair.",
+          "ko": "가용성 = MTBF ÷ (MTBF + MTTR)이다. MTBF는 평균 고장 간격, MTTR은 평균 복구 시간이다."
+        },
+        {"en": "With MTBF of 99 hours and MTTR of 1 hour, it is 99%.", "ko": "MTBF가 99시간, MTTR이 1시간이면 99%이다."}
+      ],
+      "key": "99 ÷ (99 + 1) = 99%",
+      "metrics": {"key": {"en": "Availability", "ko": "가용성"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "99 h", "ko": "99시간"}}},
+        {"notes": {"s4a": {"en": "99 h", "ko": "99시간"}, "s4b": {"en": "1 h", "ko": "1시간"}}},
+        {"notes": {"s4a": {"en": "99 h", "ko": "99시간"}, "s4b": {"en": "1 h", "ko": "1시간"}, "s4c": "99 %"}}
+      ]
+    },
+    {
+      "short": {"en": "Three elements", "ko": "3요소"},
+      "kind": "idea",
+      "title": {"en": "Redundancy, clustering, balancing", "ko": "이중화, 클러스터링, 로드밸런싱"},
+      "body": [
+        {
+          "en": "The three elements of high availability are redundancy, clustering, and load balancing.",
+          "ko": "고가용성의 3요소는 이중화, 클러스터링, 로드밸런싱이다."
+        },
+        {"en": "They prepare a spare, tie servers together, and spread the load.", "ko": "여분을 준비하고, 서버를 묶고, 부하를 나눈다."}
+      ],
+      "key": {"en": "Spare, tie, spread", "ko": "여분, 묶기, 나누기"},
+      "metrics": {"key": "HA"},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "spare", "ko": "여분"}}},
+        {"notes": {"s5a": {"en": "spare", "ko": "여분"}, "s5b": {"en": "as one", "ko": "하나처럼"}}},
+        {
+          "notes": {"s5a": {"en": "spare", "ko": "여분"}, "s5b": {"en": "as one", "ko": "하나처럼"}, "s5c": {"en": "spread", "ko": "부하 분산"}}
+        }
+      ]
+    },
+    {
+      "short": "AA, AS",
+      "kind": "recap",
+      "title": {"en": "All on, or one waiting", "ko": "모두 켜기, 하나는 대기"},
+      "body": [
+        {
+          "en": "Active-Active: all are active, so the load is distributed and performance rises, but the shared database may be a bottleneck. It is mainly used for parallel processing.",
+          "ko": "Active-Active는 모두 활성 상태라 부하가 분산되고 성능이 오르지만 공유 DB가 병목이 될 수 있다. 주로 병렬 처리에 쓴다."
+        },
+        {
+          "en": "Active-Standby: only one is active and the rest wait. Efficiency is low, but it is stable and simple. Failover takes time. It is mainly used for HA.",
+          "ko": "Active-Standby는 하나만 활성이고 나머지는 대기한다. 자원 효율은 낮지만 안정적이고 구조가 단순하며 전환에 시간이 걸린다. 주로 HA에 쓴다."
+        }
+      ],
+      "key": {"en": "AA: performance. AS: stability.", "ko": "AA는 성능, AS는 안정성"},
+      "metrics": {"k": {"en": "mode", "ko": "방식"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "AA: works", "ko": "AA: 동작"}}},
+        {"notes": {"s6a": {"en": "AA: works", "ko": "AA: 동작"}, "s6b": {"en": "AA: works", "ko": "AA: 동작"}}},
+        {
+          "notes": {
+            "s6a": {"en": "AA: works", "ko": "AA: 동작"},
+            "s6b": {"en": "AA: works", "ko": "AA: 동작"},
+            "s6c": {"en": "AS: works", "ko": "AS: 동작"}
+          }
+        },
+        {
+          "notes": {
+            "s6a": {"en": "AA: works", "ko": "AA: 동작"},
+            "s6b": {"en": "AA: works", "ko": "AA: 동작"},
+            "s6c": {"en": "AS: works", "ko": "AS: 동작"},
+            "s6d": {"en": "AS: waits", "ko": "AS: 대기"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is it called when a standby server takes over automatically?", "ko": "대기 서버가 자동으로 이어받는 것은?"},
+      "choices": ["Failover", "Rollback", {"en": "Partition", "ko": "파티션"}, {"en": "Load balancing", "ko": "로드밸런싱"}],
+      "answer": 0,
+      "why": {"en": "It is the core of HA.", "ko": "고가용성의 핵심이다."}
+    },
+    {
+      "q": {"en": "If MTBF is 95 hours and MTTR is 5 hours, what is the availability?", "ko": "MTBF가 95시간, MTTR이 5시간이면 가용성은?"},
+      "choices": ["90%", "95%", "99%", "5%"],
+      "answer": 1,
+      "why": "95 ÷ (95 + 5) = 0.95"
+    }
+  ]
+}

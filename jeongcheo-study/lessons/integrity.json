@@ -1,0 +1,210 @@
+{
+  "id": "integrity",
+  "title": {"en": "Integrity Constraints", "ko": "무결성 제약조건"},
+  "subtitle": {"en": "Rules that keep wrong data out", "ko": "잘못된 데이터를 막는 규칙"},
+  "learn": [
+    {"en": "Concept of integrity", "ko": "무결성의 개념"},
+    {"en": "Entity integrity", "ko": "개체 무결성"},
+    {"en": "Referential integrity", "ko": "참조 무결성"},
+    {"en": "Domain and user-defined", "ko": "도메인과 사용자 정의"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": {"en": "Referential", "ko": "참조"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": {"en": "Domain", "ko": "도메인"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": {"en": "User", "ko": "사용자 정의"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": "NULL", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "2701", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "2703", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Enrollment", "ko": "수강 등록"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Check", "ko": "참조 확인"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "CASCADE", "color": "red", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": "SET NULL", "color": "gray", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "SET DEFAULT", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "RESTRICT", "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "A", "color": "green", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "Z", "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Age 25", "ko": "나이 25"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Age 250", "ko": "나이 250"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Year 27", "ko": "입학 27"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Serial", "ko": "일련번호"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Student ID", "ko": "학번"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "9999", "color": "orange"}, {"id": "t2", "label": {"en": "ID", "ko": "학번"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Accurate, consistent, valid", "ko": "정확성, 일관성, 유효성"},
+      "body": [
+        {
+          "en": "Integrity guarantees that data is accurate, consistent, and valid. There are entity, referential, domain, and user-defined integrity.",
+          "ko": "무결성은 데이터의 정확성, 일관성, 유효성을 보장하는 성질이다. 개체, 참조, 도메인, 사용자 정의 무결성이 있다."
+        },
+        {
+          "en": "Integrity rules are the theory for domains, keys, and dependencies. Constraints are how the DBMS actually implements them to block wrong data at insertion, modification, and deletion.",
+          "ko": "무결성 규정은 도메인, 키, 종속성에 대한 이론이고, 제약조건은 삽입, 수정, 삭제 때 잘못된 데이터를 막도록 DBMS에서 실제로 구현한 것이다."
+        }
+      ],
+      "key": {"en": "Rule: theory. Constraint: DBMS.", "ko": "규정은 이론, 제약조건은 구현"},
+      "metrics": {"key": {"en": "Integrity", "ko": "무결성"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": "PK"}},
+        {"notes": {"s1a": "PK", "s1b": "FK"}},
+        {"notes": {"s1a": "PK", "s1b": "FK", "s1c": "CHECK"}},
+        {"notes": {"s1a": "PK", "s1b": "FK", "s1c": "CHECK", "s1d": "TRIGGER"}}
+      ]
+    },
+    {
+      "short": {"en": "Entity", "ko": "개체 무결성"},
+      "kind": "solution",
+      "title": {"en": "The primary key cannot be empty", "ko": "기본키는 비울 수 없다"},
+      "body": [
+        {"en": "The primary key can be neither NULL nor duplicated.", "ko": "기본키는 NULL일 수도, 중복될 수도 없다."},
+        {
+          "en": "It guarantees uniqueness, existence of a value, and consistency, so the key does not change.",
+          "ko": "고유성, 값의 존재, 일관성(기본키가 바뀌지 않음)을 보장한다."
+        }
+      ],
+      "key": {"en": "NULL refused, 2701 again refused", "ko": "NULL 거부, 2701 중복 거부"},
+      "metrics": {"key": "PK"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "refused", "ko": "거부"}}},
+        {"notes": {"s2a": {"en": "refused", "ko": "거부"}, "s2b": {"en": "duplicate", "ko": "중복 거부"}}},
+        {
+          "notes": {"s2a": {"en": "refused", "ko": "거부"}, "s2b": {"en": "duplicate", "ko": "중복 거부"}, "s2c": {"en": "stored", "ko": "저장"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Referential", "ko": "참조 무결성"},
+      "kind": "solution",
+      "title": {"en": "Only values that exist", "ko": "존재하는 값만"},
+      "body": [
+        {
+          "en": "A foreign key must match a primary key value of the referenced relation or be NULL. A value that does not exist cannot be referred to.",
+          "ko": "외래키는 참조하는 릴레이션의 기본키 값과 일치하거나 NULL이어야 한다. 존재하지 않는 값은 참조할 수 없다."
+        },
+        {"en": "If student 9999 does not exist, enrollment for 9999 is refused.", "ko": "학번 9999인 학생이 없으면 9999의 수강 등록은 거부된다."}
+      ],
+      "key": {"en": "9999 is not in Student → refused", "ko": "9999는 학생에 없음 → 거부"},
+      "metrics": {"key": "FK"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "red"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "9999"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "not found", "ko": "없음"}}},
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "refused", "ko": "거부"}}}
+      ]
+    },
+    {
+      "short": {"en": "On delete", "ko": "삭제 시 동작"},
+      "kind": "solution",
+      "title": {"en": "What happens to the child?", "ko": "참조하던 쪽은 어떻게 되나"},
+      "body": [
+        {
+          "en": "When a referenced tuple is deleted or updated, the action is decided: CASCADE deletes or updates together, and SET NULL changes the foreign key to NULL.",
+          "ko": "참조되는 튜플을 삭제하거나 갱신할 때의 동작을 정한다. CASCADE는 함께 삭제하거나 갱신하고, SET NULL은 외래키를 NULL로 바꾼다."
+        },
+        {
+          "en": "SET DEFAULT changes it to a default value, and RESTRICT or NO ACTION refuses the deletion.",
+          "ko": "SET DEFAULT는 기본값으로 바꾸고, RESTRICT와 NO ACTION은 삭제를 거부한다."
+        }
+      ],
+      "key": {"en": "CASCADE: together. RESTRICT: refuse.", "ko": "CASCADE는 함께, RESTRICT는 거부"},
+      "metrics": {"key": "ON DELETE"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "together", "ko": "함께 삭제"}}},
+        {"notes": {"s4a": {"en": "together", "ko": "함께 삭제"}, "s4b": "NULL"}},
+        {"notes": {"s4a": {"en": "together", "ko": "함께 삭제"}, "s4b": "NULL", "s4c": {"en": "default", "ko": "기본값"}}},
+        {
+          "notes": {
+            "s4a": {"en": "together", "ko": "함께 삭제"},
+            "s4b": "NULL",
+            "s4c": {"en": "default", "ko": "기본값"},
+            "s4d": {"en": "refused", "ko": "거부"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Domain", "ko": "도메인 무결성"},
+      "kind": "solution",
+      "title": {"en": "Inside the defined range", "ko": "정해진 범위 안에서"},
+      "body": [
+        {
+          "en": "An attribute value must be within the range and format of its domain. The type must match too: age is an integer, not text.",
+          "ko": "속성값은 정의된 도메인의 범위와 형식 안에 있어야 한다. 나이는 정수여야 하고 문자는 안 되는 것처럼 타입도 맞아야 한다."
+        },
+        {
+          "en": "It is implemented with CHECK, for example CHECK (age BETWEEN 0 AND 100). A grade can only be A, B, C, D, or F.",
+          "ko": "CHECK (나이 BETWEEN 0 AND 100)처럼 CHECK로 구현한다. 학점은 A, B, C, D, F만 가능하다."
+        }
+      ],
+      "key": {"en": "Grade Z → refused", "ko": "학점 Z → 거부"},
+      "metrics": {"key": "CHECK"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "ok", "ko": "허용"}}},
+        {"notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "refused", "ko": "거부"}}},
+        {"notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "refused", "ko": "거부"}, "s5c": {"en": "ok", "ko": "허용"}}},
+        {
+          "notes": {
+            "s5a": {"en": "ok", "ko": "허용"},
+            "s5b": {"en": "refused", "ko": "거부"},
+            "s5c": {"en": "ok", "ko": "허용"},
+            "s5d": {"en": "refused", "ko": "거부"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "User-defined", "ko": "사용자 정의 무결성"},
+      "kind": "recap",
+      "title": {"en": "The rules of the business", "ko": "업무의 규칙"},
+      "body": [
+        {
+          "en": "Rules that fit the business are defined by the user and implemented with CHECK, TRIGGER, and ASSERTION.",
+          "ko": "업무에 맞는 규칙을 사용자가 정한다. CHECK, TRIGGER, ASSERTION으로 구현한다."
+        },
+        {
+          "en": "For example, a student ID must be 2 digits of the entrance year plus a 4-digit serial number.",
+          "ko": "예를 들어 학번은 입학연도 2자리와 일련번호 4자리로 이루어져야 한다는 규칙이다."
+        }
+      ],
+      "key": "27 + 0001 = 270001",
+      "metrics": {"key": "TRIGGER"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "2 digits", "ko": "2자리"}}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": "0001"}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": "270001"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which integrity means the primary key cannot be NULL?", "ko": "기본키가 NULL이 될 수 없다는 무결성은?"},
+      "choices": [
+        {"en": "Entity integrity", "ko": "개체 무결성"},
+        {"en": "Referential integrity", "ko": "참조 무결성"},
+        {"en": "Domain integrity", "ko": "도메인 무결성"},
+        {"en": "User-defined integrity", "ko": "사용자 정의 무결성"}
+      ],
+      "answer": 0,
+      "why": {"en": "It concerns the primary key.", "ko": "기본키에 대한 규칙이다."}
+    },
+    {
+      "q": {"en": "Which option deletes the referring tuples together?", "ko": "참조하던 튜플까지 함께 삭제하는 옵션은?"},
+      "choices": ["RESTRICT", "SET NULL", "CASCADE", "NO ACTION"],
+      "answer": 2,
+      "why": {"en": "The deletion spreads.", "ko": "삭제가 연쇄로 이어진다."}
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "data-mining",
+  "title": {"en": "Data Mining", "ko": "데이터 마이닝"},
+  "subtitle": {"en": "Find patterns hidden in the data", "ko": "데이터에 숨은 패턴을 찾는다"},
+  "learn": [
+    {"en": "Procedure", "ko": "절차"},
+    {"en": "Mining techniques", "ko": "마이닝 기법"},
+    {"en": "Association rules and confidence", "ko": "연관 규칙과 신뢰도"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Receipts", "ko": "영수증"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Mining", "ko": "마이닝"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Pattern", "ko": "패턴"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Define", "ko": "문제 정의"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Collect", "ko": "자료 수집"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Clean", "ko": "전처리"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Model", "ko": "모델링"}, "color": "purple", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "Evaluate", "ko": "평가"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": {"en": "Apply", "ko": "적용"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Maintain", "ko": "유지보수"}, "color": "gray", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "Classify", "ko": "분류"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Cluster", "ko": "군집화"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Regression", "ko": "회귀 분석"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Prediction", "ko": "예측"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Anomaly", "ko": "이상 탐지"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Stroller", "ko": "유모차"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Car seat", "ko": "카시트"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Diaper", "ko": "기저귀"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Both", "ko": "둘 다"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Confidence", "ko": "신뢰도"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "model", "ko": "모델"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "customer", "ko": "고객"}, "color": "orange"},
+    {"id": "t5", "label": "X → Y", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Dig gold out of the pile", "ko": "더미에서 금을 캔다"},
+      "body": [
+        {
+          "en": "Data mining finds patterns, rules, and relationships in large-scale data.",
+          "ko": "데이터 마이닝은 대규모 데이터에서 패턴, 규칙, 관계를 찾아내는 것이다."
+        },
+        {"en": "The result is used for prediction and decisions.", "ko": "결과는 예측과 의사결정에 활용한다."}
+      ],
+      "key": {"en": "Data → pattern → decision", "ko": "데이터 → 패턴 → 결정"},
+      "metrics": {"key": {"en": "Pattern", "ko": "패턴"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "gray"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "1,000,000", "ko": "100만 장"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "search", "ko": "탐색"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "bread + milk", "ko": "빵 + 우유"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure 1", "ko": "절차 1"},
+      "kind": "solution",
+      "title": {"en": "Define, collect, clean", "ko": "정의, 수집, 전처리"},
+      "body": [
+        {
+          "en": "First the goal, scope, and method are defined, and then data is collected.",
+          "ko": "먼저 목표, 범위, 방법을 정의하고 자료를 수집한다."
+        },
+        {"en": "Preprocessing removes noise and outliers.", "ko": "전처리에서는 잡음과 이상치를 없앤다."}
+      ],
+      "key": {"en": "Age 999 is removed", "ko": "나이 999는 제거"},
+      "metrics": {"key": {"en": "Preprocessing", "ko": "전처리"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "goal", "ko": "목표, 범위"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "data", "ko": "자료"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "no outlier", "ko": "이상치 제거"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure 2", "ko": "절차 2"},
+      "kind": "solution",
+      "title": {"en": "Model, evaluate, apply, maintain", "ko": "모델링, 평가, 적용, 유지보수"},
+      "body": [
+        {
+          "en": "Modeling selects a suitable model and trains it. Evaluation verifies its accuracy.",
+          "ko": "모델링에서는 알맞은 모델을 골라 학습시키고, 평가에서는 정확도를 검증한다."
+        },
+        {
+          "en": "The result is applied to decisions, and the model is monitored and updated afterwards.",
+          "ko": "결과를 의사결정에 적용하고, 이후에도 모델을 모니터링하고 업데이트한다."
+        }
+      ],
+      "key": {"en": "A model gets old", "ko": "모델도 낡는다"},
+      "metrics": {"key": {"en": "Modeling", "ko": "모델링"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "purple"},
+        {"from": "s3b", "to": "s3c", "color": "orange"},
+        {"from": "s3c", "to": "s3d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "train", "ko": "학습"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "92 %"}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "decide", "ko": "결정"}}},
+        {"at": {"t3": ["s3d", 0]}, "notes": {"s3d": {"en": "update", "ko": "갱신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Group", "ko": "나누기"},
+      "kind": "idea",
+      "title": {"en": "Classification and clustering", "ko": "분류와 군집화"},
+      "body": [
+        {
+          "en": "Classification puts data into predefined groups, such as spam or normal mail.",
+          "ko": "분류는 스팸 메일과 정상 메일처럼 미리 정의된 그룹으로 나누는 기법이다."
+        },
+        {
+          "en": "Clustering gathers similar data without predefined groups, as in customer segmentation.",
+          "ko": "군집화는 미리 정한 그룹 없이 비슷한 것끼리 묶는 기법이다. 고객 세분화에 쓰인다."
+        }
+      ],
+      "key": {"en": "Groups known: classification", "ko": "그룹이 정해져 있으면 분류"},
+      "metrics": {"key": {"en": "Classification", "ko": "분류"}},
+      "show": ["s4a", "s4b"],
+      "frames": [
+        {"notes": {"s4a": {"en": "spam or not", "ko": "스팸인가"}}},
+        {"notes": {"s4a": {"en": "spam or not", "ko": "스팸인가"}, "s4b": {"en": "similar", "ko": "비슷한 고객"}}}
+      ]
+    },
+    {
+      "short": {"en": "Predict", "ko": "예측하기"},
+      "kind": "idea",
+      "title": {"en": "Regression, prediction, anomaly", "ko": "회귀, 예측, 이상 탐지"},
+      "body": [
+        {
+          "en": "Regression finds the relationship between independent and dependent variables, such as advertising cost and sales. Prediction estimates future values such as stock prices or customer churn.",
+          "ko": "회귀 분석은 광고비와 매출처럼 독립 변수와 종속 변수의 관계를 찾는다. 예측은 주식 가격이나 고객 이탈 같은 미래를 추정한다."
+        },
+        {
+          "en": "Anomaly detection finds unusual data, such as credit card fraud or network intrusion.",
+          "ko": "이상 탐지는 신용카드 사기나 네트워크 침해처럼 평소와 다른 데이터를 찾는다."
+        }
+      ],
+      "key": {"en": "Ad cost ↑ → sales ↑", "ko": "광고비 ↑ → 매출 ↑"},
+      "metrics": {"key": {"en": "Regression", "ko": "회귀"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "ad → sales", "ko": "광고비 → 매출"}}},
+        {"notes": {"s5a": {"en": "ad → sales", "ko": "광고비 → 매출"}, "s5b": {"en": "churn", "ko": "고객 이탈"}}},
+        {
+          "notes": {
+            "s5a": {"en": "ad → sales", "ko": "광고비 → 매출"},
+            "s5b": {"en": "churn", "ko": "고객 이탈"},
+            "s5c": {"en": "card fraud", "ko": "카드 사기"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "순서와 축소"},
+      "kind": "idea",
+      "title": {"en": "Sequence and dimension reduction", "ko": "연속 패턴과 차원 축소"},
+      "body": [
+        {
+          "en": "Sequential patterns find order in time. A customer who bought a stroller buys a car seat within 3 months.",
+          "ko": "연속 패턴은 시간적 순서를 찾는다. 유모차를 산 고객이 3개월 안에 카시트를 사는 경우이다."
+        },
+        {
+          "en": "Dimension reduction cuts the number of variables to simplify data and remove noise. PCA (Principal Component Analysis) converts several variables into new principal components.",
+          "ko": "차원 축소는 변수의 수를 줄여 단순하게 하고 잡음을 없앤다. PCA(주성분 분석)는 여러 변수를 새로운 주성분으로 변환한다."
+        }
+      ],
+      "key": {"en": "Sequence has time", "ko": "연속 패턴에는 시간이 있다"},
+      "metrics": {"key": {"en": "Sequence", "ko": "연속 패턴"}},
+      "show": ["s6a", "s6b"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "January", "ko": "1월"}}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "by March", "ko": "3월 안에"}}}
+      ]
+    },
+    {
+      "short": {"en": "Association", "ko": "연관 규칙"},
+      "kind": "recap",
+      "title": {"en": "Those who buy X also buy Y", "ko": "X를 사면 Y도 산다"},
+      "body": [
+        {
+          "en": "Association rules find correlations between items, as in market basket analysis. Support is the ratio of all transactions that contain the items.",
+          "ko": "연관 규칙은 장바구니 분석처럼 항목 간의 상관관계를 찾는다. 지지도는 전체 거래 중 해당 항목을 포함한 비율이다."
+        },
+        {
+          "en": "Confidence(X→Y) = support(X∪Y) / support(X). It is the ratio of customers who bought Y among those who bought X, a conditional probability. If 100 bought diapers and 70 of them bought beer, it is 70%.",
+          "ko": "신뢰도(X→Y) = 지지도(X∪Y) / 지지도(X)이다. X를 산 고객 중 Y도 산 비율로, 조건부 확률이다. 기저귀를 산 100명 중 70명이 맥주도 샀다면 70%이다."
+        }
+      ],
+      "key": "70 / 100 = 70 %",
+      "metrics": {"key": {"en": "Confidence", "ko": "신뢰도"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7b", "to": "s7c", "color": "orange"}],
+      "frames": [
+        {"at": {"t5": ["s7a", 0]}, "notes": {"s7a": {"en": "100 people", "ko": "100명"}}},
+        {"at": {"t5": ["s7b", 0]}, "notes": {"s7b": {"en": "70 people", "ko": "70명"}}},
+        {"at": {"t5": ["s7c", 0]}, "notes": {"s7c": "70 %"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which technique groups similar data without predefined groups?", "ko": "미리 정한 그룹 없이 비슷한 데이터끼리 묶는 기법은?"},
+      "choices": [
+        {"en": "Classification", "ko": "분류"},
+        {"en": "Clustering", "ko": "군집화"},
+        {"en": "Regression", "ko": "회귀 분석"},
+        {"en": "Association", "ko": "연관 규칙"}
+      ],
+      "answer": 1,
+      "why": {"en": "Classification uses predefined groups.", "ko": "분류는 미리 정의된 그룹을 사용한다."}
+    },
+    {
+      "q": {
+        "en": "200 bought bread and 50 of them also bought milk. What is the confidence of bread → milk?",
+        "ko": "빵을 산 200명 중 50명이 우유도 샀다. 빵 → 우유의 신뢰도는?"
+      },
+      "choices": ["20%", "25%", "40%", "50%"],
+      "answer": 1,
+      "why": "50 / 200 = 25%"
+    }
+  ]
+}

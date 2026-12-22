@@ -1,0 +1,256 @@
+{
+  "id": "physical-design",
+  "title": {"en": "Physical Design", "ko": "물리적 설계"},
+  "subtitle": {"en": "Decide how it is stored on disk", "ko": "디스크에 어떻게 저장할지 정한다"},
+  "learn": [
+    {"en": "Concept of physical design", "ko": "물리적 설계의 개념"},
+    {"en": "Stored records and access paths", "ko": "저장 레코드와 접근 경로"},
+    {"en": "Considerations and options", "ko": "고려사항과 옵션"},
+    {"en": "Procedure", "ko": "수행 절차"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Logical", "ko": "논리 스키마"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Design", "ko": "물리 설계"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Storage", "ko": "저장 구조"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Format", "ko": "레코드 양식"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Clustering", "ko": "레코드 집중"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Path", "ko": "접근 경로"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Student rec.", "ko": "학생 레코드"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Course rec.", "ko": "과목 레코드"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Physical DB", "ko": "물리적 DB"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Count", "ko": "레코드 수"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Tendency", "ko": "갱신 성향"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Growth", "ko": "크기 변화"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Response", "ko": "반응 시간"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Space", "ko": "공간 활용도"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Throughput", "ko": "처리량"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Table", "ko": "테이블"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s6b", "label": {"en": "File group", "ko": "파일 그룹"}, "color": "gray", "x": -2.4, "y": 2},
+    {"id": "s6c", "label": {"en": "Type, size", "ko": "유형, 크기"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s6d", "label": {"en": "Constraint", "ko": "제약조건"}, "color": "red", "x": 3.2, "y": 2},
+    {"id": "s6e", "label": {"en": "Partition", "ko": "파티셔닝"}, "color": "green", "x": 6, "y": 2},
+    {"id": "s7a", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Tuning", "ko": "성능 튜닝"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Backup", "ko": "백업, 복구"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "table", "ko": "테이블"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "setting", "ko": "설정"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Storage structure and access path", "ko": "저장 구조와 접근 경로"},
+      "body": [
+        {
+          "en": "Physical design turns the logical schema into the physical structure of the target DBMS: storage structure and access path.",
+          "ko": "물리적 설계는 논리적 스키마를 목표 DBMS에 맞는 물리적 구조, 즉 저장 구조와 접근 경로로 구현하는 단계이다."
+        },
+        {
+          "en": "It is practical work that covers performance, security, backup, and recovery. The product is the physical schema.",
+          "ko": "성능 최적화, 보안, 백업과 복구까지 다루는 실무적인 단계이다. 산출물은 물리적 스키마이다."
+        }
+      ],
+      "key": {"en": "Product: physical schema", "ko": "산출물: 물리적 스키마"},
+      "metrics": {"key": {"en": "Physical schema", "ko": "물리적 스키마"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "purple"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "table", "ko": "테이블"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "format, path", "ko": "양식, 경로"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "disk", "ko": "디스크"}}}
+      ]
+    },
+    {
+      "short": {"en": "Three tasks", "ko": "세 가지 일"},
+      "kind": "idea",
+      "title": {"en": "Record, clustering, path", "ko": "레코드, 집중, 경로"},
+      "body": [
+        {
+          "en": "The format of stored records is designed, considering data types, distribution of values, and access frequency.",
+          "ko": "저장 레코드의 양식을 설계한다. 데이터 타입, 값의 분포, 접근 빈도를 고려한다."
+        },
+        {
+          "en": "The clustering of records is analyzed and designed, and the access path is designed with indexing, clustering, and hashing.",
+          "ko": "레코드 집중(Clustering)을 분석하고 설계하며, 인덱싱, 클러스터링, 해싱으로 접근 경로를 설계한다."
+        }
+      ],
+      "key": {"en": "Format, clustering, access path", "ko": "양식, 집중, 접근 경로"},
+      "metrics": {"key": {"en": "Access path", "ko": "접근 경로"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "type, size", "ko": "타입, 크기"}}},
+        {"notes": {"s2a": {"en": "type, size", "ko": "타입, 크기"}, "s2b": {"en": "near", "ko": "가까이 저장"}}},
+        {
+          "notes": {
+            "s2a": {"en": "type, size", "ko": "타입, 크기"},
+            "s2b": {"en": "near", "ko": "가까이 저장"},
+            "s2c": {"en": "index, hash", "ko": "인덱스, 해시"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Stored record", "ko": "저장 레코드"},
+      "kind": "idea",
+      "title": {"en": "The basic unit on disk", "ko": "디스크 위의 기본 단위"},
+      "body": [
+        {
+          "en": "A stored record is the basic data unit of the physical database structure.",
+          "ko": "저장 레코드는 물리적 데이터베이스 구조의 기본 데이터 단위이다."
+        },
+        {
+          "en": "A physical database is a set of several types of stored records, which makes it different from a simple file.",
+          "ko": "물리적 데이터베이스는 여러 타입의 저장 레코드가 모인 집합이라는 점에서 단순한 파일과 다르다."
+        }
+      ],
+      "key": {"en": "Several record types together", "ko": "여러 타입의 레코드"},
+      "metrics": {"key": {"en": "Record", "ko": "레코드"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "type A", "ko": "타입 A"}}},
+        {"notes": {"s3a": {"en": "type A", "ko": "타입 A"}, "s3b": {"en": "type B", "ko": "타입 B"}}},
+        {
+          "notes": {
+            "s3a": {"en": "type A", "ko": "타입 A"},
+            "s3b": {"en": "type B", "ko": "타입 B"},
+            "s3c": {"en": "several types", "ko": "여러 타입"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Consider", "ko": "고려사항"},
+      "kind": "solution",
+      "title": {"en": "Think about future use", "ko": "앞으로의 사용을 생각한다"},
+      "body": [
+        {
+          "en": "Index structure and record size, the number of records in a file, and how transactions update and refer to data are considered.",
+          "ko": "인덱스 구조와 레코드 크기, 파일에 있는 레코드 개수, 트랜잭션의 갱신과 참조 성향을 고려한다."
+        },
+        {
+          "en": "Whether to change the conceptual schema for performance, the speed of frequent queries and transactions, and possible file size changes are also considered.",
+          "ko": "성능을 위해 개념 스키마를 바꿀지, 빈번한 질의와 트랜잭션의 속도, 운용 중 파일 크기의 변화 가능성도 고려한다."
+        }
+      ],
+      "key": {"en": "Many reads or many updates?", "ko": "조회가 많은가, 갱신이 많은가"},
+      "metrics": {"k": {"en": "check", "ko": "확인"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "structure", "ko": "구조"}}},
+        {"notes": {"s4a": {"en": "structure", "ko": "구조"}, "s4b": "1,000,000"}},
+        {"notes": {"s4a": {"en": "structure", "ko": "구조"}, "s4b": "1,000,000", "s4c": {"en": "read 90 %", "ko": "조회 90%"}}},
+        {
+          "notes": {
+            "s4a": {"en": "structure", "ko": "구조"},
+            "s4b": "1,000,000",
+            "s4c": {"en": "read 90 %", "ko": "조회 90%"},
+            "s4d": {"en": "+10 % / year", "ko": "연 10%"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Options", "ko": "옵션"},
+      "kind": "idea",
+      "title": {"en": "Time, space, throughput", "ko": "시간, 공간, 처리량"},
+      "body": [
+        {
+          "en": "Response time is how fast queries and transactions are processed. Space utilization is how efficiently storage is used.",
+          "ko": "반응 시간은 질의와 트랜잭션의 처리 속도, 공간 활용도는 저장 장치를 얼마나 효율적으로 쓰는지를 말한다."
+        },
+        {
+          "en": "Transaction throughput is the amount of work processed with many simultaneous users.",
+          "ko": "트랜잭션 처리량은 여러 사용자가 동시에 쓸 때 처리할 수 있는 작업량이다."
+        }
+      ],
+      "key": {"en": "You cannot maximize all three", "ko": "셋을 모두 최대로 할 수는 없다"},
+      "metrics": {"key": {"en": "Options", "ko": "옵션"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}}},
+        {"notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}, "s5b": "80 %"}},
+        {"notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}, "s5b": "80 %", "s5c": {"en": "500 / s", "ko": "초당 500"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure 1", "ko": "절차 1"},
+      "kind": "solution",
+      "title": {"en": "Create and place", "ko": "만들고 배치한다"},
+      "body": [
+        {
+          "en": "Tables and indexes are created, storage devices and file groups are defined (separating data and log files, RAID, SSD), and data types and sizes are set.",
+          "ko": "테이블과 인덱스를 만들고, 저장 장치와 파일 그룹을 정의하며(데이터 파일과 로그 파일 분리, RAID, SSD), 데이터 유형과 크기를 지정한다."
+        },
+        {"en": "Constraints are defined and partitioning is set.", "ko": "제약조건을 정의하고 파티셔닝을 설정한다."}
+      ],
+      "key": {"en": "Separate data and log files", "ko": "데이터 파일과 로그 파일은 분리"},
+      "metrics": {"key": {"en": "File group", "ko": "파일 그룹"}},
+      "show": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "gray"},
+        {"from": "s6c", "to": "s6d", "color": "orange"},
+        {"from": "s6d", "to": "s6e", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "create", "ko": "생성"}}},
+        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "data / log", "ko": "데이터 / 로그"}}},
+        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": "INT"}},
+        {"at": {"t1": ["s6d", 0]}, "notes": {"s6d": "CHECK"}},
+        {"at": {"t1": ["s6e", 0]}, "notes": {"s6e": {"en": "by month", "ko": "월별"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure 2", "ko": "절차 2"},
+      "kind": "recap",
+      "title": {"en": "Protect, speed up, back up", "ko": "지키고, 빠르게, 백업한다"},
+      "body": [
+        {
+          "en": "Security is set, and performance is tuned with indexing, clustering, hashing, query optimization, and caching. Backup and recovery are prepared.",
+          "ko": "보안을 설정하고, 인덱싱, 클러스터링, 해싱, 쿼리 최적화, 캐싱으로 성능을 튜닝한다. 백업과 복구를 준비한다."
+        },
+        {
+          "en": "Conceptual design uses the E-R model, logical design the logical data model, and physical design the actual database structure.",
+          "ko": "개념적 설계는 E-R 모델, 논리적 설계는 논리적 데이터 모델, 물리적 설계는 실제 데이터베이스 구조를 다룬다."
+        }
+      ],
+      "key": {"en": "E-R → logical model → actual structure", "ko": "E-R → 논리 모델 → 실제 구조"},
+      "metrics": {"key": {"en": "Tuning", "ko": "튜닝"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "red"}, {"from": "s7b", "to": "s7c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s7a", 0]}, "notes": {"s7a": {"en": "permission", "ko": "권한"}}},
+        {"at": {"t2": ["s7b", 0]}, "notes": {"s7b": {"en": "cache", "ko": "캐싱, 인덱싱"}}},
+        {"at": {"t2": ["s7c", 0]}, "notes": {"s7c": {"en": "copy", "ko": "사본"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is designed in physical design?", "ko": "물리적 설계에서 하는 일은?"},
+      "choices": [
+        {"en": "E-R diagram", "ko": "E-R 다이어그램 작성"},
+        {"en": "Access path", "ko": "접근 경로 설계"},
+        {"en": "User interview", "ko": "사용자 인터뷰"},
+        {"en": "Entity types", "ko": "개체 타입 정의"}
+      ],
+      "answer": 1,
+      "why": {"en": "Storage structure and access paths are designed.", "ko": "저장 구조와 접근 경로를 설계한다."}
+    },
+    {
+      "q": {"en": "Which is the amount of work processed with simultaneous users?", "ko": "동시 사용자 환경에서 처리할 수 있는 작업량은?"},
+      "choices": [
+        {"en": "Response time", "ko": "반응 시간"},
+        {"en": "Space utilization", "ko": "공간 활용도"},
+        {"en": "Transaction throughput", "ko": "트랜잭션 처리량"},
+        {"en": "Cardinality", "ko": "기수"}
+      ],
+      "answer": 2,
+      "why": {"en": "It is one of the options of physical design.", "ko": "물리적 설계 옵션 중 하나이다."}
+    }
+  ]
+}

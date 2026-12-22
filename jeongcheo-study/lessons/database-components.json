@@ -1,0 +1,252 @@
+{
+  "id": "database-components",
+  "title": {"en": "Components of a Database System", "ko": "데이터베이스 시스템의 구성"},
+  "subtitle": {"en": "Users, languages, DBMS, database", "ko": "사용자, 언어, DBMS, 데이터베이스"},
+  "learn": [
+    {"en": "Path of a query", "ko": "질의가 지나는 길"},
+    {"en": "Records and attributes", "ko": "레코드와 속성"},
+    {"en": "DBA, programmer, user", "ko": "DBA, 응용 프로그래머, 사용자"},
+    "DDL, DML, DCL"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s1b", "label": {"en": "DML compiler", "ko": "DML 컴파일러"}, "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s1c", "label": {"en": "Runtime", "ko": "런타임 처리기"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Data mgr", "ko": "데이터 관리자"}, "color": "gray", "x": 3.2, "y": 2},
+    {"id": "s1e", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 6, "y": 2},
+    {"id": "s2a", "label": {"en": "DBA", "ko": "관리자"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "DDL compiler", "ko": "DDL 컴파일러"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Dictionary", "ko": "데이터 사전"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Student ID", "ko": "학번"}, "color": "blue", "x": -2, "y": 0},
+    {"id": "s3b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 1.5, "y": 0},
+    {"id": "s3c", "label": "2701", "color": "green", "x": -2, "y": 3.5},
+    {"id": "s3d", "label": {"en": "Kim", "ko": "김민수"}, "color": "green", "x": 1.5, "y": 3.5},
+    {"id": "s4a", "label": {"en": "Program", "ko": "프로그램"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "DBMS", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Create", "ko": "설계, 구축"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Tune", "ko": "성능 튜닝"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Back up", "ko": "백업, 복구"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Permission", "ko": "권한, 보안"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Programmer", "ko": "응용 개발자"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "User", "ko": "일반 사용자"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": "DDL", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": "DML", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": "DCL", "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
+    {"id": "t2", "label": "DDL", "color": "orange"},
+    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Path", "ko": "질의의 길"},
+      "kind": "idea",
+      "title": {"en": "From the query to the data", "ko": "질의에서 데이터까지"},
+      "body": [
+        {
+          "en": "A general user sends a query in DML. The DML compiler translates it, the runtime database processor executes it, and the stored data manager reads the database.",
+          "ko": "일반 사용자가 DML로 질의하면 DML 컴파일러가 번역하고, 런타임 데이터베이스 처리기가 실행하며, 저장 데이터 관리자가 데이터베이스를 읽는다."
+        },
+        {"en": "The transaction manager also works with the stored data manager.", "ko": "트랜잭션 관리자도 저장 데이터 관리자와 함께 동작한다."}
+      ],
+      "key": {"en": "Compile → execute → read", "ko": "번역 → 실행 → 읽기"},
+      "metrics": {"key": "DML"},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "purple"},
+        {"from": "s1c", "to": "s1d", "color": "orange"},
+        {"from": "s1d", "to": "s1e", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "query", "ko": "질의"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "translate", "ko": "번역"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "execute", "ko": "실행"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "read", "ko": "접근"}}},
+        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": {"en": "rows", "ko": "결과"}}}
+      ]
+    },
+    {
+      "short": {"en": "DDL path", "ko": "DDL의 길"},
+      "kind": "idea",
+      "title": {"en": "The definition goes to the dictionary", "ko": "정의는 사전에 기록된다"},
+      "body": [
+        {
+          "en": "The administrator's DDL goes through the DDL compiler, and the result is recorded in the data dictionary.",
+          "ko": "관리자가 쓴 DDL은 DDL 컴파일러를 거쳐 데이터 사전에 기록된다."
+        },
+        {
+          "en": "DML inside an application program is separated by the DML precompiler and sent to the DML compiler.",
+          "ko": "응용 프로그램 안의 DML은 DML 프리컴파일러가 뽑아내 DML 컴파일러로 보낸다."
+        }
+      ],
+      "key": {"en": "DDL → data dictionary", "ko": "DDL → 데이터 사전"},
+      "metrics": {"key": {"en": "Data dictionary", "ko": "데이터 사전"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "CREATE"}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "translate", "ko": "번역"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "recorded", "ko": "기록"}}}
+      ]
+    },
+    {
+      "short": {"en": "Table", "ko": "테이블"},
+      "kind": "idea",
+      "title": {"en": "A row is a record, a column an attribute", "ko": "행은 레코드, 열은 속성"},
+      "body": [
+        {"en": "The database is the storage space, consisting of several tables.", "ko": "데이터베이스는 데이터를 저장하는 공간으로, 여러 테이블로 이루어진다."},
+        {
+          "en": "A row (record) is one item of data, and a column (attribute) is one feature.",
+          "ko": "행(레코드)은 데이터 한 건이고, 열(속성)은 데이터의 특징이다."
+        }
+      ],
+      "key": {"en": "Row: one student. Column: name.", "ko": "행은 학생 한 명, 열은 이름"},
+      "metrics": {"key": {"en": "Table", "ko": "테이블"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "attribute", "ko": "속성"}}},
+        {"notes": {"s3a": {"en": "attribute", "ko": "속성"}, "s3b": {"en": "attribute", "ko": "속성"}}},
+        {
+          "notes": {"s3a": {"en": "attribute", "ko": "속성"}, "s3b": {"en": "attribute", "ko": "속성"}, "s3c": {"en": "record", "ko": "레코드"}}
+        },
+        {
+          "notes": {
+            "s3a": {"en": "attribute", "ko": "속성"},
+            "s3b": {"en": "attribute", "ko": "속성"},
+            "s3c": {"en": "record", "ko": "레코드"},
+            "s3d": {"en": "record", "ko": "레코드"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "DBMS",
+      "kind": "idea",
+      "title": {"en": "Software that manages the database", "ko": "DB를 관리하는 소프트웨어"},
+      "body": [
+        {
+          "en": "A DBMS manages and controls the database. It handles input, modification, deletion, and search, and keeps integrity, consistency, and security.",
+          "ko": "DBMS는 데이터베이스를 관리하고 제어하는 소프트웨어이다. 입력, 수정, 삭제, 검색을 처리하고 무결성, 일관성, 보안을 유지한다."
+        },
+        {"en": "Oracle, MySQL, PostgreSQL, and SQL Server are examples.", "ko": "Oracle, MySQL, PostgreSQL, SQL Server가 있다."}
+      ],
+      "key": {"en": "All access passes the DBMS", "ko": "모든 접근은 DBMS를 거친다"},
+      "metrics": {"key": "DBMS"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "check", "ko": "권한, 무결성"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": "DBA",
+      "kind": "idea",
+      "title": {"en": "Responsible for the whole database", "ko": "전체를 책임지는 사람"},
+      "body": [
+        {
+          "en": "The DBA (Database Administrator) is responsible for design, construction, and management: creating tables and indexes, tuning SQL, and optimizing performance.",
+          "ko": "DBA(데이터베이스 관리자)는 설계, 구축, 관리를 책임진다. 테이블과 인덱스를 만들고 SQL을 튜닝하며 성능을 최적화한다."
+        },
+        {
+          "en": "The DBA also organizes the data dictionary, sets the backup and recovery strategy, manages permissions, security, and integrity, and monitors the system.",
+          "ko": "데이터 사전 구성, 백업과 복구 전략, 권한과 보안과 무결성 관리, 모니터링도 맡는다."
+        }
+      ],
+      "key": {"en": "Administrative responsibility", "ko": "행정적 책임까지 진다"},
+      "metrics": {"key": "DBA"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "table", "ko": "테이블"}}},
+        {"notes": {"s5a": {"en": "table", "ko": "테이블"}, "s5b": "SQL"}},
+        {"notes": {"s5a": {"en": "table", "ko": "테이블"}, "s5b": "SQL", "s5c": {"en": "strategy", "ko": "전략"}}},
+        {
+          "notes": {
+            "s5a": {"en": "table", "ko": "테이블"},
+            "s5b": "SQL",
+            "s5c": {"en": "strategy", "ko": "전략"},
+            "s5d": {"en": "manage", "ko": "관리"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Users", "ko": "사용자"},
+      "kind": "idea",
+      "title": {"en": "Who makes and who uses", "ko": "만드는 사람과 쓰는 사람"},
+      "body": [
+        {
+          "en": "An application programmer develops programs that use the database, from analysis and design to testing and deployment, in languages such as Java, C, Python, and COBOL.",
+          "ko": "응용 프로그래머는 Java, C, Python, COBOL 등으로 데이터베이스를 활용하는 프로그램을 분석, 설계, 개발, 테스트, 배포한다."
+        },
+        {
+          "en": "A general user actually uses it to read, enter, modify, and delete data.",
+          "ko": "일반 사용자는 실제로 데이터를 조회, 입력, 수정, 삭제하는 이용자이다."
+        }
+      ],
+      "key": {"en": "DBA, programmer, general user", "ko": "DBA, 응용 프로그래머, 일반 사용자"},
+      "metrics": {"key": {"en": "Users", "ko": "사용자"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "manages", "ko": "관리"}}},
+        {"notes": {"s6a": {"en": "manages", "ko": "관리"}, "s6b": {"en": "develops", "ko": "개발"}}},
+        {
+          "notes": {"s6a": {"en": "manages", "ko": "관리"}, "s6b": {"en": "develops", "ko": "개발"}, "s6c": {"en": "uses", "ko": "이용"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Languages", "ko": "언어"},
+      "kind": "recap",
+      "title": {"en": "Define, manipulate, control", "ko": "정의, 조작, 제어"},
+      "body": [
+        {
+          "en": "DDL creates, changes, and deletes the structure (schema): CREATE, ALTER, DROP. DML searches, inserts, modifies, and deletes data: SELECT, INSERT, UPDATE, DELETE.",
+          "ko": "DDL은 구조(스키마)를 생성, 변경, 삭제한다(CREATE, ALTER, DROP). DML은 데이터를 검색, 삽입, 수정, 삭제한다(SELECT, INSERT, UPDATE, DELETE)."
+        },
+        {
+          "en": "DCL manages access and permissions: GRANT, REVOKE, COMMIT, ROLLBACK.",
+          "ko": "DCL은 접근과 권한을 관리한다(GRANT, REVOKE, COMMIT, ROLLBACK)."
+        }
+      ],
+      "key": {"en": "Structure, contents, permission", "ko": "구조, 내용, 권한"},
+      "metrics": {"key": "SQL"},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": "CREATE"}},
+        {"notes": {"s7a": "CREATE", "s7b": "SELECT"}},
+        {"notes": {"s7a": "CREATE", "s7b": "SELECT", "s7c": "GRANT"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Where is the result of DDL recorded?", "ko": "DDL의 결과가 기록되는 곳은?"},
+      "choices": [
+        {"en": "Data dictionary", "ko": "데이터 사전"},
+        {"en": "Web server", "ko": "웹 서버"},
+        {"en": "Application", "ko": "응용 프로그램"},
+        {"en": "Cache", "ko": "캐시"}
+      ],
+      "answer": 0,
+      "why": {"en": "The structure information is kept there.", "ko": "구조 정보가 그곳에 보관된다."}
+    },
+    {
+      "q": {"en": "Who sets the backup and recovery strategy?", "ko": "백업과 복구 전략을 세우는 사람은?"},
+      "choices": [
+        {"en": "General user", "ko": "일반 사용자"},
+        "DBA",
+        {"en": "Application programmer", "ko": "응용 프로그래머"},
+        {"en": "Web designer", "ko": "웹 디자이너"}
+      ],
+      "answer": 1,
+      "why": {"en": "The DBA is responsible for the whole database.", "ko": "DBA가 데이터베이스 전체를 책임진다."}
+    }
+  ]
+}

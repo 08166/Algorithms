@@ -1,0 +1,220 @@
+{
+  "id": "data-model",
+  "title": {"en": "Data Models & E-R Notation", "ko": "데이터 모델과 E-R 표기"},
+  "subtitle": {"en": "Tools for drawing the real world", "ko": "현실을 그리는 도구"},
+  "learn": [
+    {"en": "Concept and elements of a data model", "ko": "데이터 모델의 개념과 구성"},
+    {"en": "Conceptual and logical models", "ko": "개념적 모델과 논리적 모델"},
+    {"en": "Symbols of the E-R diagram", "ko": "E-R 다이어그램의 기호"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Real world", "ko": "현실 세계"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Model", "ko": "데이터 모델"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Structure", "ko": "구조"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Operation", "ko": "연산"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Constraint", "ko": "제약조건"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Conceptual", "ko": "개념적 모델"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Logical", "ko": "논리적 모델"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Takes", "ko": "수강"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Course", "ko": "과목"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Name", "ko": "이름"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Family", "ko": "부양가족"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Student ID", "ko": "학번"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Phone", "ko": "전화번호"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Age", "ko": "나이"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Takes", "ko": "수강"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Course", "ko": "과목"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "student", "ko": "학생"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "read", "ko": "읽기"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Data model", "ko": "데이터 모델"},
+      "kind": "idea",
+      "title": {"en": "Between reality and the database", "ko": "현실과 데이터베이스 사이"},
+      "body": [
+        {
+          "en": "A data model is an intermediate step in expressing the real world in a database. It is a conceptual tool for expressing structure, relationships, meaning, and constraints.",
+          "ko": "데이터 모델은 현실 세계를 데이터베이스에 표현하는 중간 과정이다. 구조, 관계, 의미, 제약조건을 표현하는 개념적 도구이다."
+        },
+        {
+          "en": "Reality is simplified and abstracted. It gives a systematic, consistent expression, a common understanding between users and developers, and a base for design.",
+          "ko": "현실을 단순화하고 추상화한다. 체계적이고 일관된 표현, 사용자와 개발자의 공통 이해, 설계의 기반이 목적이다."
+        }
+      ],
+      "key": {"en": "Reality → model → database", "ko": "현실 → 모델 → 데이터베이스"},
+      "metrics": {"key": {"en": "Abstraction", "ko": "추상화"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "gray"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "complex", "ko": "복잡"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "simplify", "ko": "단순화"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "structure", "ko": "구조"}}}
+      ]
+    },
+    {
+      "short": {"en": "Elements", "ko": "구성 요소"},
+      "kind": "idea",
+      "title": {"en": "Structure, operation, constraint", "ko": "구조, 연산, 제약조건"},
+      "body": [
+        {
+          "en": "Structure is how data is arranged: tables, fields, keys. Operation is what can be done: search, insert, delete, update.",
+          "ko": "구조(Structure)는 테이블, 필드, 키 같은 데이터의 짜임이다. 연산(Operation)은 검색, 삽입, 삭제, 갱신 같은 처리이다."
+        },
+        {"en": "Constraint is the rule that keeps consistency and integrity.", "ko": "제약조건(Constraint)은 일관성과 무결성을 지키는 규칙이다."}
+      ],
+      "key": {"en": "Structure, operation, constraint", "ko": "구조, 연산, 제약조건"},
+      "metrics": {"key": {"en": "Elements", "ko": "구성 요소"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "table, key", "ko": "테이블, 키"}}},
+        {"notes": {"s2a": {"en": "table, key", "ko": "테이블, 키"}, "s2b": "INSERT"}},
+        {"notes": {"s2a": {"en": "table, key", "ko": "테이블, 키"}, "s2b": "INSERT", "s2c": {"en": "age ≥ 0", "ko": "나이 ≥ 0"}}}
+      ]
+    },
+    {
+      "short": {"en": "Two kinds", "ko": "두 종류"},
+      "kind": "idea",
+      "title": {"en": "For people, for the DBMS", "ko": "사람용, DBMS용"},
+      "body": [
+        {
+          "en": "The conceptual data model expresses reality with entity types described by attributes and their relationships, so that people can understand it.",
+          "ko": "개념적 데이터 모델은 속성으로 기술한 개체 타입과 관계로 현실을 표현한다. 사람이 이해하는 정보 구조이다."
+        },
+        {
+          "en": "The logical data model is a structure the DBMS understands, with tables, fields, and keys. It is independent of hardware and software and can also help communication in requirements analysis.",
+          "ko": "논리적 데이터 모델은 테이블, 필드, 키로 DBMS가 이해하는 구조이다. 하드웨어와 소프트웨어에 독립적이며 요구 분석 단계에서 소통을 돕는 보조 자료로도 쓴다."
+        }
+      ],
+      "key": {"en": "E-R is conceptual, relational is logical", "ko": "E-R은 개념적, 관계형은 논리적"},
+      "metrics": {"key": {"en": "Model", "ko": "모델"}},
+      "show": ["s3a", "s3b"],
+      "frames": [{"notes": {"s3a": "E-R"}}, {"notes": {"s3a": "E-R", "s3b": {"en": "relational", "ko": "관계형"}}}]
+    },
+    {
+      "short": {"en": "E-R symbols", "ko": "E-R 기호"},
+      "kind": "idea",
+      "title": {"en": "Rectangle, diamond, ellipse", "ko": "사각형, 마름모, 타원"},
+      "body": [
+        {
+          "en": "The E-R model was proposed by P. Chen and is used in conceptual design. It is drawn as a graph.",
+          "ko": "E-R 모델은 P. Chen이 제안했고 개념적 설계 단계에서 사용한다. 그래프 형태로 그린다."
+        },
+        {
+          "en": "A rectangle is an entity, a diamond a relationship, an ellipse an attribute, and a solid line a connection.",
+          "ko": "사각형은 개체, 마름모는 관계, 타원은 속성, 실선은 연결을 나타낸다."
+        }
+      ],
+      "key": {"en": "□ entity, ◇ relationship, ○ attribute", "ko": "□ 개체, ◇ 관계, ○ 속성"},
+      "metrics": {"key": "E-R"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "□ entity", "ko": "□ 개체"}}},
+        {"notes": {"s4a": {"en": "□ entity", "ko": "□ 개체"}, "s4b": {"en": "◇ relationship", "ko": "◇ 관계"}}},
+        {
+          "notes": {
+            "s4a": {"en": "□ entity", "ko": "□ 개체"},
+            "s4b": {"en": "◇ relationship", "ko": "◇ 관계"},
+            "s4c": {"en": "□ entity", "ko": "□ 개체"}
+          }
+        },
+        {
+          "notes": {
+            "s4a": {"en": "□ entity", "ko": "□ 개체"},
+            "s4b": {"en": "◇ relationship", "ko": "◇ 관계"},
+            "s4c": {"en": "□ entity", "ko": "□ 개체"},
+            "s4d": {"en": "○ attribute", "ko": "○ 속성"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Special symbols", "ko": "특수 기호"},
+      "kind": "idea",
+      "title": {"en": "Double, underlined, dotted", "ko": "이중, 밑줄, 점선"},
+      "body": [
+        {
+          "en": "A double rectangle is a weak entity type, which depends on another entity to exist. An underlined ellipse is a primary key attribute.",
+          "ko": "이중 사각형은 약한 개체 타입으로, 다른 개체에 의존해야 존재할 수 있다. 밑줄 타원은 기본키 속성이다."
+        },
+        {
+          "en": "A double ellipse is a multivalued attribute, and a dotted ellipse is a derived attribute such as age calculated from the birth date.",
+          "ko": "이중 타원은 다중값 속성, 점선 타원은 생년월일에서 계산한 나이 같은 유도 속성이다."
+        }
+      ],
+      "key": {"en": "Dotted = calculated", "ko": "점선 = 계산해서 얻는다"},
+      "metrics": {"key": {"en": "Symbol", "ko": "기호"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "double □", "ko": "이중 사각형"}}},
+        {"notes": {"s5a": {"en": "double □", "ko": "이중 사각형"}, "s5b": {"en": "underline", "ko": "밑줄 타원"}}},
+        {
+          "notes": {
+            "s5a": {"en": "double □", "ko": "이중 사각형"},
+            "s5b": {"en": "underline", "ko": "밑줄 타원"},
+            "s5c": {"en": "double ○", "ko": "이중 타원"}
+          }
+        },
+        {
+          "notes": {
+            "s5a": {"en": "double □", "ko": "이중 사각형"},
+            "s5b": {"en": "underline", "ko": "밑줄 타원"},
+            "s5c": {"en": "double ○", "ko": "이중 타원"},
+            "s5d": {"en": "dotted ○", "ko": "점선 타원"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Read it", "ko": "읽기"},
+      "kind": "recap",
+      "title": {"en": "A student takes a course", "ko": "학생이 과목을 수강한다"},
+      "body": [
+        {
+          "en": "Read along the lines: student, takes, course. The noun is an entity and the verb is a relationship.",
+          "ko": "선을 따라 '학생이 과목을 수강한다'로 읽는다. 명사는 개체, 동사는 관계가 된다."
+        },
+        {"en": "The result is turned into tables in logical design.", "ko": "이 그림은 논리적 설계에서 테이블로 바뀐다."}
+      ],
+      "key": {"en": "Noun = entity, verb = relationship", "ko": "명사 = 개체, 동사 = 관계"},
+      "metrics": {"key": {"en": "Reading", "ko": "읽는 법"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "noun", "ko": "명사"}}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": {"en": "verb", "ko": "동사"}}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": {"en": "noun", "ko": "명사"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which symbol means a relationship in an E-R diagram?", "ko": "E-R 다이어그램에서 관계를 나타내는 기호는?"},
+      "choices": [
+        {"en": "Rectangle", "ko": "사각형"},
+        {"en": "Diamond", "ko": "마름모"},
+        {"en": "Ellipse", "ko": "타원"},
+        {"en": "Dotted line", "ko": "점선"}
+      ],
+      "answer": 1,
+      "why": {"en": "A rectangle is an entity and an ellipse is an attribute.", "ko": "사각형은 개체, 타원은 속성이다."}
+    },
+    {
+      "q": {"en": "Which are the three elements of a data model?", "ko": "데이터 모델의 구성 요소 세 가지는?"},
+      "choices": [
+        {"en": "Structure, operation, constraint", "ko": "구조, 연산, 제약조건"},
+        {"en": "Table, server, network", "ko": "테이블, 서버, 네트워크"},
+        {"en": "Input, process, output", "ko": "입력, 처리, 출력"},
+        {"en": "User, DBA, DBMS", "ko": "사용자, DBA, DBMS"}
+      ],
+      "answer": 0,
+      "why": {"en": "They define data, processing, and rules.", "ko": "데이터의 짜임, 처리, 규칙을 정한다."}
+    }
+  ]
+}

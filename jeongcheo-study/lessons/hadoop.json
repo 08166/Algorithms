@@ -1,0 +1,244 @@
+{
+  "id": "hadoop",
+  "title": {"en": "Hadoop", "ko": "하둡"},
+  "subtitle": {"en": "Ordinary computers work as one big storage", "ko": "평범한 컴퓨터를 하나의 큰 저장소로"},
+  "learn": ["HDFS", "MapReduce", "YARN", {"en": "Ecosystem", "ko": "에코시스템"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "HDFS", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "YARN", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "MapReduce", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Request", "ko": "요청"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "red", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": "cat dog cat", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "Map", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Pairs", "ko": "키-값 쌍"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Pairs", "ko": "키-값 쌍"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "Reduce", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Result", "ko": "최종 결과"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Job", "ko": "작업"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "YARN", "color": "purple", "x": 0.5, "y": 3.5},
+    {"id": "s5c", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s5d", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 0.5, "y": 7},
+    {"id": "s6a", "label": "Sqoop", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": "Hive", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": "Pig", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "HBase", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s7a", "label": {"en": "Split", "ko": "분할"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s7b", "label": {"en": "Copy", "ko": "복제"}, "color": "gray", "x": -2.4, "y": 2},
+    {"id": "s7c", "label": "Map", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s7d", "label": "Reduce", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s7e", "label": {"en": "Save", "ko": "병합, 저장"}, "color": "green", "x": 6, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "words", "ko": "단어"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "count", "ko": "개수"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "job", "ko": "작업"}, "color": "orange"},
+    {"id": "t5", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Distributed parallel processing", "ko": "분산 병렬 처리"},
+      "body": [
+        {
+          "en": "Hadoop is a Java-based open source framework. It uses several ordinary computers like one large storage.",
+          "ko": "하둡은 Java 기반의 오픈소스 프레임워크이다. 일반 컴퓨터 여러 대를 하나의 대형 스토리지처럼 사용한다."
+        },
+        {
+          "en": "It is cheap, fast, and stable. It consists of HDFS, YARN, and MapReduce.",
+          "ko": "저렴하고 빠르며 안정적이다. HDFS, YARN, MapReduce로 구성된다."
+        }
+      ],
+      "key": {"en": "Store, manage, process", "ko": "저장, 관리, 처리"},
+      "metrics": {"key": {"en": "Hadoop", "ko": "하둡"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "store", "ko": "저장"}}},
+        {"notes": {"s1a": {"en": "store", "ko": "저장"}, "s1b": {"en": "manage", "ko": "자원 관리"}}},
+        {
+          "notes": {"s1a": {"en": "store", "ko": "저장"}, "s1b": {"en": "manage", "ko": "자원 관리"}, "s1c": {"en": "process", "ko": "처리"}}
+        }
+      ]
+    },
+    {
+      "short": "HDFS",
+      "kind": "solution",
+      "title": {"en": "Copies protect the data", "ko": "복제본이 지킨다"},
+      "body": [
+        {
+          "en": "HDFS stores data on several nodes and keeps copies. When a node fails, the data is recovered from another node.",
+          "ko": "HDFS는 여러 노드에 나누어 저장하고 복제본을 둔다. 한 노드에 장애가 나면 다른 노드에서 복구한다."
+        },
+        {
+          "en": "It gives high processing speed, stability through replication and checksums, and scalability by adding nodes.",
+          "ko": "처리 속도가 빠르고, 복제와 체크섬으로 안정적이며, 노드를 추가해 확장할 수 있다."
+        }
+      ],
+      "key": {"en": "Node 1 fails → read node 2", "ko": "노드 1 장애 → 노드 2에서 읽기"},
+      "metrics": {"key": {"en": "Replication", "ko": "복제"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2a", "to": "s2c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "block 1", "ko": "블록 1"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "failed", "ko": "장애"}}},
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "copy", "ko": "복제본"}}}
+      ]
+    },
+    {
+      "short": "Map",
+      "kind": "solution",
+      "title": {"en": "Split into key and value", "ko": "키와 값으로 나눈다"},
+      "body": [
+        {
+          "en": "MapReduce is a parallel processing model developed by Google. Map processes data in a distributed way as key-value pairs and makes intermediate results.",
+          "ko": "MapReduce는 Google이 개발한 병렬 처리 프로그래밍 모델이다. Map은 데이터를 키-값 쌍으로 분산 처리하여 중간 결과를 만든다."
+        },
+        {"en": "When counting words, each word becomes (word, 1).", "ko": "단어를 셀 때 각 단어는 (단어, 1)이 된다."}
+      ],
+      "key": "cat dog cat → (cat,1)(dog,1)(cat,1)",
+      "metrics": {"key": "Map"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "text", "ko": "글"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "split", "ko": "나눔"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": "(cat,1)(dog,1)(cat,1)"}}
+      ]
+    },
+    {
+      "short": "Reduce",
+      "kind": "solution",
+      "title": {"en": "Group and total", "ko": "묶어서 합친다"},
+      "body": [
+        {
+          "en": "Reduce groups the intermediate results by key and makes the final result.",
+          "ko": "Reduce는 중간 결과를 키별로 묶어 최종 결과를 만든다."
+        },
+        {
+          "en": "It was the only execution engine in early Hadoop. Later Tez and Spark appeared.",
+          "ko": "초기 하둡의 유일한 실행 엔진이었고, 이후 Tez와 Spark가 나왔다."
+        }
+      ],
+      "key": "(cat,1)(cat,1) → (cat,2)",
+      "metrics": {"key": "Reduce"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "green"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "3 pairs", "ko": "3쌍"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "group", "ko": "그룹화"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "cat 2, dog 1"}}
+      ]
+    },
+    {
+      "short": "YARN",
+      "kind": "solution",
+      "title": {"en": "Who uses which resource", "ko": "누가 어떤 자원을 쓸지"},
+      "body": [
+        {
+          "en": "YARN is the platform for resource management and job scheduling. HDFS stores the data, and YARN coordinates the execution of applications.",
+          "ko": "YARN은 자원 관리와 작업 스케줄링을 맡는 플랫폼이다. HDFS가 저장하고 YARN이 애플리케이션의 실행을 조율한다."
+        },
+        {
+          "en": "It has been used since Hadoop 2.0. In 1.0, MapReduce handled both resource management and job execution.",
+          "ko": "하둡 2.0부터 사용한다. 1.0에서는 MapReduce가 자원 관리와 작업 실행을 모두 맡았다."
+        }
+      ],
+      "key": {"en": "1.0: MapReduce alone. 2.0: YARN.", "ko": "1.0은 MapReduce 혼자, 2.0은 YARN"},
+      "metrics": {"key": "YARN"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "purple"},
+        {"from": "s5b", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": {"en": "submit", "ko": "제출"}}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": {"en": "assign", "ko": "자원 배정"}}},
+        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": {"en": "run", "ko": "실행"}}},
+        {"at": {"t4": ["s5b", 0]}},
+        {"at": {"t4": ["s5d", 0]}, "notes": {"s5d": {"en": "run", "ko": "실행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Ecosystem", "ko": "에코시스템"},
+      "kind": "idea",
+      "title": {"en": "Tools around Hadoop", "ko": "하둡 주변의 도구"},
+      "body": [
+        {
+          "en": "Hadoop Common is the common library. Sqoop moves data between an RDBMS and Hadoop, and Hive is an SQL-based warehouse tool.",
+          "ko": "Hadoop Common은 공통 라이브러리이다. Sqoop은 RDBMS와 하둡 사이에서 데이터를 옮기고, Hive는 SQL 기반의 DW 도구이다."
+        },
+        {
+          "en": "Pig is a data flow language, HBase is a distributed NoSQL database, and Spark and Tez are engines that replace MapReduce.",
+          "ko": "Pig는 데이터 흐름 언어, HBase는 분산형 NoSQL DB, Spark와 Tez는 MapReduce를 대체하는 엔진이다."
+        }
+      ],
+      "key": {"en": "Hive = SQL, Sqoop = transfer", "ko": "Hive는 SQL, Sqoop은 이동"},
+      "metrics": {"key": {"en": "Ecosystem", "ko": "도구"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}}},
+        {"notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}, "s6b": "SQL"}},
+        {"notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}, "s6b": "SQL", "s6c": {"en": "data flow", "ko": "데이터 흐름"}}},
+        {
+          "notes": {
+            "s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"},
+            "s6b": "SQL",
+            "s6c": {"en": "data flow", "ko": "데이터 흐름"},
+            "s6d": "NoSQL"
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Flow", "ko": "작동 방식"},
+      "kind": "recap",
+      "title": {"en": "From split to save", "ko": "분할에서 저장까지"},
+      "body": [
+        {
+          "en": "Data is divided into blocks and copied to several nodes. Map processes them in parallel, Reduce groups and totals them, and the merged result is saved in HDFS.",
+          "ko": "데이터를 블록으로 나누어 여러 노드에 복제한다. Map이 분산 처리하고 Reduce가 묶어 집계한 뒤, 병합한 결과를 HDFS에 저장한다."
+        },
+        {
+          "en": "It is used for big data analysis, search engine indexing, game logs, detecting unusual financial transactions, healthcare, and manufacturing sensors.",
+          "ko": "빅데이터 분석, 검색 엔진의 색인, 게임 로그, 금융의 이상 거래 탐지, 헬스케어, 제조 센서에 활용한다."
+        }
+      ],
+      "key": {"en": "Split → copy → map → reduce → save", "ko": "분할 → 복제 → Map → Reduce → 저장"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s7a", "s7b", "s7c", "s7d", "s7e"],
+      "flows": [
+        {"from": "s7a", "to": "s7b", "color": "blue"},
+        {"from": "s7b", "to": "s7c", "color": "gray"},
+        {"from": "s7c", "to": "s7d", "color": "purple"},
+        {"from": "s7d", "to": "s7e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t5": ["s7a", 0]}, "notes": {"s7a": {"en": "block", "ko": "블록"}}},
+        {"at": {"t5": ["s7b", 0]}, "notes": {"s7b": {"en": "nodes", "ko": "여러 노드"}}},
+        {"at": {"t5": ["s7c", 0]}, "notes": {"s7c": {"en": "parallel", "ko": "병렬"}}},
+        {"at": {"t5": ["s7d", 0]}, "notes": {"s7d": {"en": "total", "ko": "집계"}}},
+        {"at": {"t5": ["s7e", 0]}, "notes": {"s7e": "HDFS"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which part of Hadoop manages resources and schedules jobs?", "ko": "하둡에서 자원 관리와 작업 스케줄링을 맡는 것은?"},
+      "choices": ["HDFS", "YARN", "Hive", "Sqoop"],
+      "answer": 1,
+      "why": {"en": "YARN has been used since 2.0.", "ko": "YARN은 2.0부터 사용한다."}
+    },
+    {
+      "q": {"en": "Which step groups intermediate results by key?", "ko": "중간 결과를 키별로 묶는 단계는?"},
+      "choices": ["Map", {"en": "Split", "ko": "분할"}, "Reduce", {"en": "Replication", "ko": "복제"}],
+      "answer": 2,
+      "why": {"en": "Map makes the key-value pairs.", "ko": "Map은 키-값 쌍을 만든다."}
+    }
+  ]
+}

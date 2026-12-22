@@ -1,0 +1,203 @@
+{
+  "id": "data-information",
+  "title": {"en": "Data, Information, Knowledge", "ko": "자료, 정보, 지식"},
+  "subtitle": {"en": "A raw value gains meaning step by step", "ko": "값이 단계마다 의미를 얻는다"},
+  "learn": [
+    {"en": "Data, information, knowledge", "ko": "자료, 정보, 지식"},
+    {"en": "Data processing system", "ko": "자료 처리 시스템"},
+    {"en": "Control and feedback", "ko": "제어와 피드백"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "85", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Test", "ko": "시험"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Kim", "ko": "김민수"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Data", "ko": "자료"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Data", "ko": "자료"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Knowledge", "ko": "지식"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Data", "ko": "자료"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Data", "ko": "자료"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s5b", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s5c", "label": {"en": "Control", "ko": "제어"}, "color": "red", "x": 0, "y": -3.4},
+    {"id": "s5d", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s6a", "label": {"en": "Data", "ko": "자료"}, "color": "blue", "x": 1.5, "y": -2},
+    {"id": "s6b", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 1.5, "y": 1.5},
+    {"id": "s6c", "label": {"en": "Feedback", "ko": "피드백"}, "color": "orange", "x": -2, "y": 1.5},
+    {"id": "s6d", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 1.5, "y": 4.9}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "85", "color": "orange"},
+    {"id": "t2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "rule", "ko": "규칙"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "value", "ko": "값"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Data", "ko": "자료"},
+      "kind": "idea",
+      "title": {"en": "A fact not yet processed", "ko": "가공하지 않은 사실"},
+      "body": [
+        {
+          "en": "Data is a fact or value that has not been processed. It is unordered and unstructured, and has no meaning alone.",
+          "ko": "자료(Data)는 가공되지 않은 사실이나 값이다. 무작위이고 비체계적이며 그 자체로는 의미가 없다."
+        },
+        {"en": "'85', 'test', and 'Kim' are data.", "ko": "85, 시험, 이름 같은 값이 자료이다."}
+      ],
+      "key": {"en": "85 → 85 what?", "ko": "85 → 무엇이 85인가?"},
+      "metrics": {"key": {"en": "Data", "ko": "자료"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "number", "ko": "숫자"}}},
+        {"notes": {"s1a": {"en": "number", "ko": "숫자"}, "s1b": {"en": "word", "ko": "단어"}}},
+        {"notes": {"s1a": {"en": "number", "ko": "숫자"}, "s1b": {"en": "word", "ko": "단어"}, "s1c": {"en": "name", "ko": "이름"}}}
+      ]
+    },
+    {
+      "short": {"en": "Information", "ko": "정보"},
+      "kind": "idea",
+      "title": {"en": "Processed to have meaning", "ko": "가공해 의미를 준 것"},
+      "body": [
+        {
+          "en": "Information is data processed so that it has meaning. It is structured and used for decisions.",
+          "ko": "정보(Information)는 자료를 가공하고 처리하여 의미를 부여한 것이다. 구조화되어 있고 의사결정에 활용한다."
+        },
+        {"en": "'Kim's test score is 85' is information.", "ko": "'김민수의 시험 점수는 85점'은 정보이다."}
+      ],
+      "key": {"en": "Data + processing = information", "ko": "자료 + 가공 = 정보"},
+      "metrics": {"key": {"en": "Information", "ko": "정보"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "85"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "link", "ko": "연결, 계산"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "score 85", "ko": "시험 85점"}}}
+      ]
+    },
+    {
+      "short": {"en": "Knowledge", "ko": "지식"},
+      "kind": "idea",
+      "title": {"en": "Information used for judgment", "ko": "판단에 쓰는 정보"},
+      "body": [
+        {
+          "en": "Knowledge organizes information and combines it with experience, rules, and context. It makes inference, judgment, and prediction possible.",
+          "ko": "지식(Knowledge)은 정보를 조직화하고 체계화하여 경험, 규칙, 맥락과 결합한 것이다. 추론, 판단, 예측을 할 수 있게 한다."
+        },
+        {"en": "'An average of 80 or more passes, so Kim passes' is knowledge.", "ko": "'평균 80점 이상이면 합격이므로 김민수는 합격'이 지식이다."}
+      ],
+      "key": {"en": "Rule + information → judgment", "ko": "규칙 + 정보 → 판단"},
+      "metrics": {"key": {"en": "Knowledge", "ko": "지식"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "85"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "score 85", "ko": "시험 85점"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "pass", "ko": "합격"}}}
+      ]
+    },
+    {
+      "short": {"en": "System", "ko": "처리 시스템"},
+      "kind": "idea",
+      "title": {"en": "Input, process, output", "ko": "입력, 처리, 출력"},
+      "body": [
+        {
+          "en": "A data processing system processes input data and outputs information. It is a part of an information system.",
+          "ko": "자료 처리 시스템은 입력된 자료를 가공해 정보를 출력한다. 정보 시스템의 하위 개념이다."
+        },
+        {
+          "en": "Data belongs to the input stage, processing covers calculation and conversion, and information is the output.",
+          "ko": "자료는 입력 단계, 처리는 가공과 연산과 변환, 정보는 출력에 해당한다."
+        }
+      ],
+      "key": {"en": "Data → process → information", "ko": "자료 → 처리 → 정보"},
+      "metrics": {"key": {"en": "Processing", "ko": "처리"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "input", "ko": "입력"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "convert", "ko": "가공, 변환"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "output", "ko": "출력"}}}
+      ]
+    },
+    {
+      "short": {"en": "Control", "ko": "제어"},
+      "kind": "solution",
+      "title": {"en": "Watch that it goes right", "ko": "올바르게 가는지 감시한다"},
+      "body": [
+        {"en": "Control manages the system so that processing goes correctly.", "ko": "제어는 처리가 올바르게 진행되도록 관리하고 통제하는 것이다."},
+        {"en": "Limiting the range of input and watching for errors are examples.", "ko": "입력 범위를 제한하거나 오류를 감시하는 일이 그 예이다."}
+      ],
+      "key": {"en": "150 points is refused", "ko": "150점은 거부한다"},
+      "metrics": {"key": {"en": "Control", "ko": "제어"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5c", "to": "s5b", "color": "red"},
+        {"from": "s5b", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": "0 ~ 100"}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "checked", "ko": "확인"}}},
+        {"at": {"t3": ["s5d", 0]}, "notes": {"s5d": "85"}}
+      ]
+    },
+    {
+      "short": {"en": "Feedback", "ko": "피드백"},
+      "kind": "recap",
+      "title": {"en": "The output returns to the input", "ko": "결과가 입력으로 돌아온다"},
+      "body": [
+        {
+          "en": "Feedback sends the resulting information back to the input stage and uses it again.",
+          "ko": "피드백은 출력된 정보를 다시 입력 단계로 되돌려 활용하는 것이다."
+        },
+        {
+          "en": "Sales results, for example, become the input for the next production plan.",
+          "ko": "예를 들어 판매 결과가 다음 생산 계획의 입력이 된다."
+        }
+      ],
+      "key": {"en": "Output → input", "ko": "출력 → 입력"},
+      "metrics": {"key": {"en": "Feedback", "ko": "피드백"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "s6a", "color": "orange"},
+        {"from": "s6b", "to": "s6d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "plan", "ko": "계획"}}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "calculate", "ko": "계산"}}},
+        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "result", "ko": "결과"}}},
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "revised", "ko": "수정"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which one is knowledge?", "ko": "지식에 해당하는 것은?"},
+      "choices": [
+        "85",
+        {"en": "Test", "ko": "시험"},
+        {"en": "Kim's score is 85.", "ko": "김민수의 점수는 85점이다."},
+        {"en": "80 or more passes, so Kim passes.", "ko": "80점 이상이면 합격이므로 김민수는 합격이다."}
+      ],
+      "answer": 3,
+      "why": {"en": "A rule is combined with information to judge.", "ko": "정보에 규칙을 결합해 판단했다."}
+    },
+    {
+      "q": {"en": "What returns the output to the input stage?", "ko": "출력을 다시 입력 단계로 되돌리는 것은?"},
+      "choices": [
+        {"en": "Control", "ko": "제어"},
+        {"en": "Feedback", "ko": "피드백"},
+        {"en": "Batch", "ko": "일괄 처리"},
+        {"en": "Storage", "ko": "저장"}
+      ],
+      "answer": 1,
+      "why": {"en": "Control manages whether processing is correct.", "ko": "제어는 처리가 올바른지 관리한다."}
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "id": "normalization",
+  "title": {"en": "Normalization: 1NF to 3NF", "ko": "정규화: 1NF에서 3NF까지"},
+  "subtitle": {"en": "Split tables step by step", "ko": "테이블을 단계별로 나눈다"},
+  "learn": [
+    {"en": "Purpose, pros and cons", "ko": "목적과 장단점"},
+    {"en": "1NF: atomic values", "ko": "1NF: 원자값"},
+    {"en": "2NF: no partial dependency", "ko": "2NF: 부분 종속 제거"},
+    {"en": "3NF: no transitive dependency", "ko": "3NF: 이행 종속 제거"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Big table", "ko": "큰 테이블"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Analyze", "ko": "종속 분석"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Small tables", "ko": "작은 테이블"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Flexible", "ko": "유연한 구조"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Joins", "ko": "조인 연산"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Reading", "ko": "조회 성능"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "1NF", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s3b", "label": "2NF", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "s3c", "label": "3NF", "color": "green", "x": 0.4, "y": 2},
+    {"id": "s3d", "label": "BCNF", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s3e", "label": "4NF, 5NF", "color": "purple", "x": 6, "y": 2},
+    {"id": "s4a", "label": {"en": "DB, OS", "ko": "DB, 운영체제"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s4b", "label": "C101 DB", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s4c", "label": {"en": "C102 OS", "ko": "C102 운영체제"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s5a", "label": {"en": "Enrollment", "ko": "수강"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s5b", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": {"en": "Course", "ko": "과목"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s5d", "label": {"en": "Enrollment", "ko": "수강"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s6a", "label": {"en": "Before", "ko": "분해 전"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s6b", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s6c", "label": {"en": "Department", "ko": "학과"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s7a", "label": "1NF", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": "2NF", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": "3NF", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "table", "ko": "테이블"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "split", "ko": "분리"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Split by dependency", "ko": "종속에 따라 나눈다"},
+      "body": [
+        {
+          "en": "Normalization analyzes functional dependencies in the logical design stage and splits a relation into several to remove anomalies.",
+          "ko": "정규화는 논리적 설계 단계에서 함수적 종속을 분석하여 이상 현상이 없도록 릴레이션을 여러 개로 분해하는 과정이다."
+        },
+        {
+          "en": "It makes dependencies clear, prevents duplication, saves storage, and keeps consistency and integrity.",
+          "ko": "종속 관계를 명확히 하고 중복을 막아 저장 공간을 아끼며 일관성과 무결성을 지킨다."
+        }
+      ],
+      "key": {"en": "Less duplication, more consistency", "ko": "중복은 줄고 일관성은 높아진다"},
+      "metrics": {"key": {"en": "Normalization", "ko": "정규화"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "red"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "duplicates", "ko": "중복"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "X → Y"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "consistent", "ko": "일관성"}}}
+      ]
+    },
+    {
+      "short": {"en": "Trade-off", "ko": "장단점"},
+      "kind": "idea",
+      "title": {"en": "Consistent, but more joins", "ko": "일관되지만 조인이 는다"},
+      "body": [
+        {
+          "en": "The higher the normal form, the better the consistency and the more flexible and stable the structure.",
+          "ko": "정규화 수준이 높을수록 일관성이 좋아지고 구조가 유연하고 안정적이다."
+        },
+        {
+          "en": "But physical access becomes complex, joins increase, and read performance may drop.",
+          "ko": "대신 물리적 접근이 복잡해지고 조인 연산이 늘어 조회 성능이 떨어질 수 있다."
+        }
+      ],
+      "key": {"en": "Update is easy, reading needs joins", "ko": "갱신은 쉽고 조회에는 조인이 필요"},
+      "metrics": {"k": {"en": "result", "ko": "결과"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "up", "ko": "향상"}}},
+        {"notes": {"s2a": {"en": "up", "ko": "향상"}, "s2b": {"en": "stable", "ko": "안정"}}},
+        {"notes": {"s2a": {"en": "up", "ko": "향상"}, "s2b": {"en": "stable", "ko": "안정"}, "s2c": {"en": "more", "ko": "증가"}}},
+        {
+          "notes": {
+            "s2a": {"en": "up", "ko": "향상"},
+            "s2b": {"en": "stable", "ko": "안정"},
+            "s2c": {"en": "more", "ko": "증가"},
+            "s2d": {"en": "may drop", "ko": "저하 가능"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "순서"},
+      "kind": "idea",
+      "title": {"en": "Remove one thing at a time", "ko": "한 번에 하나씩 없앤다"},
+      "body": [
+        {
+          "en": "Unnormalized → atomic values: 1NF → remove partial dependency: 2NF → remove transitive dependency: 3NF.",
+          "ko": "비정규 → 원자값이면 1NF → 부분 종속을 제거하면 2NF → 이행 종속을 제거하면 3NF이다."
+        },
+        {
+          "en": "Then: every determinant is a candidate key: BCNF → remove multivalued dependency: 4NF → remove join dependency: 5NF.",
+          "ko": "이어서 결정자가 모두 후보키이면 BCNF → 다치 종속을 제거하면 4NF → 조인 종속을 제거하면 5NF이다."
+        }
+      ],
+      "key": {"en": "Atomic, partial, transitive, determinant, multivalued, join", "ko": "원자, 부분, 이행, 결정자, 다치, 조인"},
+      "metrics": {"key": {"en": "Normal form", "ko": "정규형"}},
+      "show": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "blue"},
+        {"from": "s3c", "to": "s3d", "color": "green"},
+        {"from": "s3d", "to": "s3e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "atomic", "ko": "원자값"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "partial", "ko": "부분 제거"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "transitive", "ko": "이행 제거"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": {"en": "determinant", "ko": "결정자"}}},
+        {"at": {"t2": ["s3e", 0]}, "notes": {"s3e": {"en": "multi, join", "ko": "다치, 조인"}}}
+      ]
+    },
+    {
+      "short": "1NF",
+      "kind": "solution",
+      "title": {"en": "One value in one cell", "ko": "한 칸에 값 하나"},
+      "body": [
+        {
+          "en": "1NF: the domain of every attribute has only atomic values. Repeating groups and comma lists are removed.",
+          "ko": "1NF는 모든 속성의 도메인이 원자값으로만 이루어진 것이다. 반복 그룹과 쉼표로 이은 목록을 없앤다."
+        },
+        {
+          "en": "'DB, OS' in one cell becomes two rows: C101 DB and C102 OS. A separate table is also possible.",
+          "ko": "한 칸의 'DB, 운영체제'를 C101 DB와 C102 운영체제 두 행으로 편다. 별도 테이블로 나누기도 한다."
+        }
+      ],
+      "key": {"en": "'DB, OS' → two rows", "ko": "'DB, 운영체제' → 두 행"},
+      "metrics": {"key": "1NF"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "red"}, {"from": "s4a", "to": "s4c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "two values", "ko": "값 2개"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "one", "ko": "값 1개"}}},
+        {"at": {"t3": ["s4a", 0]}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "one", "ko": "값 1개"}}}
+      ]
+    },
+    {
+      "short": "2NF",
+      "kind": "solution",
+      "title": {"en": "Depend on the whole key", "ko": "키 전체에 종속되게"},
+      "body": [
+        {
+          "en": "2NF: 1NF, and every non-key attribute depends fully on the whole primary key. It matters only when the key is composite.",
+          "ko": "2NF는 1NF이면서 기본키가 아닌 모든 속성이 기본키 전체에 완전 종속된 것이다. 복합키가 있을 때만 의미가 있다."
+        },
+        {
+          "en": "Enrollment(ID, name, course code, course, professor) is split into Student(ID, name), Course(course code, course, professor), and Enrollment(ID, course code).",
+          "ko": "수강(학번, 이름, 과목코드, 수강과목, 교수명)을 학생(학번, 이름), 과목(과목코드, 수강과목, 교수명), 수강(학번, 과목코드)으로 나눈다."
+        }
+      ],
+      "key": {"en": "ID → name is partial → split", "ko": "학번 → 이름은 부분 종속 → 분리"},
+      "metrics": {"key": "2NF"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "red"},
+        {"from": "s5a", "to": "s5c", "color": "red"},
+        {"from": "s5a", "to": "s5d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "partial", "ko": "부분 종속"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"at": {"t1": ["s5a", 0]}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "code, course", "ko": "코드, 과목명"}}},
+        {"at": {"t1": ["s5a", 0]}},
+        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": {"en": "ID, code", "ko": "학번, 코드"}}}
+      ]
+    },
+    {
+      "short": "3NF",
+      "kind": "solution",
+      "title": {"en": "No dependency between non-keys", "ko": "키가 아닌 것끼리 종속되지 않게"},
+      "body": [
+        {
+          "en": "3NF: 2NF, and no non-key attribute depends on another non-key attribute. The transitive dependency is removed.",
+          "ko": "3NF는 2NF이면서 기본키가 아닌 속성이 다른 일반 속성에 의존하지 않는 것이다. 이행 종속을 제거한다."
+        },
+        {
+          "en": "ID → department → office. It is split around the middle attribute: Student(ID, name, department) and Department(department, office).",
+          "ko": "학번 → 학과 → 학과사무실이다. 가운데 속성을 중심으로 학생(학번, 이름, 학과)과 학과(학과, 학과사무실)로 나눈다."
+        }
+      ],
+      "key": {"en": "Split at the department", "ko": "학과를 기준으로 분리"},
+      "metrics": {"key": "3NF"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "red"}, {"from": "s6a", "to": "s6c", "color": "red"}],
+      "frames": [
+        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "ID, dept, office", "ko": "학번, 학과, 사무실"}}},
+        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "ID, name, dept", "ko": "학번, 이름, 학과"}}},
+        {"at": {"t1": ["s6a", 0]}},
+        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "dept, office", "ko": "학과, 사무실"}}}
+      ]
+    },
+    {
+      "short": {"en": "Check", "ko": "확인"},
+      "kind": "recap",
+      "title": {"en": "Three questions", "ko": "세 가지 질문"},
+      "body": [
+        {
+          "en": "Is there only one value in each cell? Does a part of the key decide something? Does a non-key decide something?",
+          "ko": "한 칸에 값이 하나인가? 키의 일부가 무언가를 결정하는가? 키가 아닌 것이 무언가를 결정하는가?"
+        },
+        {"en": "In practice, normalization is usually done up to 3NF or BCNF.", "ko": "실무에서는 보통 3NF나 BCNF까지 진행한다."}
+      ],
+      "key": {"en": "Cell, part of the key, non-key", "ko": "칸, 키의 일부, 일반 속성"},
+      "metrics": {"key": {"en": "Check", "ko": "점검"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7b", "to": "s7c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s7a", 0]}, "notes": {"s7a": {"en": "one value?", "ko": "값 하나?"}}},
+        {"at": {"t2": ["s7b", 0]}, "notes": {"s7b": {"en": "part of key?", "ko": "키 일부?"}}},
+        {"at": {"t2": ["s7c", 0]}, "notes": {"s7c": {"en": "non-key?", "ko": "일반 속성?"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is removed to go from 1NF to 2NF?", "ko": "1NF에서 2NF로 갈 때 제거하는 것은?"},
+      "choices": [
+        {"en": "Repeating groups", "ko": "반복 그룹"},
+        {"en": "Partial functional dependency", "ko": "부분 함수 종속"},
+        {"en": "Transitive functional dependency", "ko": "이행 함수 종속"},
+        {"en": "Join dependency", "ko": "조인 종속"}
+      ],
+      "answer": 1,
+      "why": {"en": "Transitive dependency is removed for 3NF.", "ko": "이행 종속 제거는 3NF이다."}
+    },
+    {
+      "q": {"en": "Which is a disadvantage of normalization?", "ko": "정규화의 단점은?"},
+      "choices": [
+        {"en": "More duplication", "ko": "중복 증가"},
+        {"en": "More joins", "ko": "조인 연산 증가"},
+        {"en": "Less consistency", "ko": "일관성 저하"},
+        {"en": "More anomalies", "ko": "이상 현상 증가"}
+      ],
+      "answer": 1,
+      "why": {"en": "Data is spread over several tables.", "ko": "데이터가 여러 테이블에 나뉘기 때문이다."}
+    }
+  ]
+}
