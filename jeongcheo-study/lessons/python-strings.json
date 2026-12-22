@@ -1,0 +1,182 @@
+{
+  "id": "python-strings",
+  "title": {"en": "Python Strings", "ko": "Python 문자열"},
+  "subtitle": {"en": "Positions from the front and from the back", "ko": "앞에서 세는 번호, 뒤에서 세는 번호"},
+  "learn": [
+    {"en": "Indexing", "ko": "인덱싱"},
+    {"en": "Negative index", "ko": "음수 인덱스"},
+    {"en": "Slicing", "ko": "슬라이싱"},
+    {"en": "Step", "ko": "간격"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a0", "label": "R", "color": "blue", "x": -5.0, "y": 2},
+    {"id": "a1", "label": "U", "color": "blue", "x": -2.7, "y": 2},
+    {"id": "a2", "label": "S", "color": "blue", "x": -0.40000000000000036, "y": 2},
+    {"id": "a3", "label": "T", "color": "blue", "x": 1.8999999999999995, "y": 2},
+    {"id": "a4", "label": "!", "color": "blue", "x": 4.199999999999999, "y": 2},
+    {"id": "b1", "label": "s[1:4]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "1, 2, 3", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "\"UST\"", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "s[:2]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "s[2:]", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "s[:]", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "s[-2:]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": "s[:-1]", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "s[-4:-1]", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": "s[0:5:2]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "s[::-1]", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "s[4:1:-1]", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "f1", "label": "s[9]", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "f2", "label": "s[2:9]", "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Index", "ko": "인덱싱"},
+      "kind": "idea",
+      "title": {"en": "Numbers start at 0", "ko": "번호는 0부터 시작한다"},
+      "body": [
+        {"en": "For s = \"RUST!\", s[0] is R and s[3] is T.", "ko": "s = \"RUST!\"일 때 s[0]은 R, s[3]은 T이다."},
+        {"en": "len(s) is 5, so the last index is 4.", "ko": "len(s)가 5이므로 마지막 인덱스는 4이다."}
+      ],
+      "key": {"en": "Last index = len(s) − 1", "ko": "마지막 인덱스 = len(s) − 1"},
+      "metrics": {"k": "s[i]"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [{"notes": {"a0": "0", "a1": "1", "a2": "2", "a3": "3", "a4": "4"}}]
+    },
+    {
+      "short": {"en": "Negative", "ko": "음수 인덱스"},
+      "kind": "idea",
+      "title": {"en": "−1 is the last character", "ko": "−1은 마지막 글자"},
+      "body": [
+        {
+          "en": "A negative index counts from the end. s[-1] is ! and s[-2] is T.",
+          "ko": "음수 인덱스는 뒤에서부터 센다. s[-1]은 !, s[-2]는 T이다."
+        },
+        {"en": "s[-5] is the first character, the same as s[0].", "ko": "s[-5]는 첫 글자이며 s[0]과 같다."}
+      ],
+      "key": "s[-1] = s[len(s) - 1]",
+      "metrics": {"k": "s[-i]"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [{"notes": {"a0": "-5", "a1": "-4", "a2": "-3", "a3": "-2", "a4": "-1"}}]
+    },
+    {
+      "short": {"en": "Slice", "ko": "슬라이싱"},
+      "kind": "solution",
+      "title": {"en": "The end index is not included", "ko": "끝 인덱스는 포함하지 않는다"},
+      "body": [
+        {"en": "s[start:end] takes the characters from start up to end − 1.", "ko": "s[시작:끝]은 시작부터 끝 − 1까지의 글자를 꺼낸다."},
+        {
+          "en": "s[1:4] takes the indexes 1, 2, and 3, giving \"UST\". Its length is 4 − 1 = 3.",
+          "ko": "s[1:4]는 인덱스 1, 2, 3을 꺼내 \"UST\"가 된다. 길이는 4 − 1 = 3이다."
+        }
+      ],
+      "key": {"en": "[x:y] → x to y − 1", "ko": "[x:y] → x부터 y − 1까지"},
+      "metrics": {"key": "[x:y]"},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "not 4", "ko": "4는 제외"}}},
+        {"at": {"t": ["b3", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Omit", "ko": "생략"},
+      "kind": "idea",
+      "title": {"en": "Leaving out the start or the end", "ko": "시작이나 끝을 생략하면"},
+      "body": [
+        {
+          "en": "Without a start the slice begins at the front, and without an end it goes to the last character.",
+          "ko": "시작을 생략하면 처음부터, 끝을 생략하면 마지막 글자까지 꺼낸다."
+        },
+        {
+          "en": "s[:2] is \"RU\", s[2:] is \"ST!\", and s[:] is the whole string.",
+          "ko": "s[:2]는 \"RU\", s[2:]는 \"ST!\", s[:]는 전체 문자열이다."
+        }
+      ],
+      "key": "s[:n] + s[n:] = s",
+      "metrics": {"key": "[:y], [x:]"},
+      "show": ["c1", "c2", "c3"],
+      "frames": [
+        {"notes": {"c1": "\"RU\""}},
+        {"notes": {"c1": "\"RU\"", "c2": "\"ST!\""}},
+        {"notes": {"c1": "\"RU\"", "c2": "\"ST!\"", "c3": "\"RUST!\""}}
+      ]
+    },
+    {
+      "short": {"en": "Negative slice", "ko": "음수 범위"},
+      "kind": "problem",
+      "title": {"en": "Slicing from the back", "ko": "뒤에서부터 자르기"},
+      "body": [
+        {
+          "en": "s[-2:] is the last two characters \"T!\", and s[:-1] leaves out the last one, giving \"RUST\".",
+          "ko": "s[-2:]는 뒤의 두 글자 \"T!\"이고, s[:-1]은 마지막 글자를 뺀 \"RUST\"이다."
+        },
+        {"en": "s[-4:-1] starts at U and stops before !, giving \"UST\".", "ko": "s[-4:-1]은 U에서 시작해 ! 앞에서 멈추므로 \"UST\"이다."}
+      ],
+      "key": {"en": "The end is excluded here too", "ko": "음수여도 끝은 포함하지 않는다"},
+      "metrics": {"key": "[-x:]"},
+      "show": ["d1", "d2", "d3"],
+      "frames": [
+        {"notes": {"d1": "\"T!\""}},
+        {"notes": {"d1": "\"T!\"", "d2": "\"RUST\""}},
+        {"notes": {"d1": "\"T!\"", "d2": "\"RUST\"", "d3": "\"UST\""}}
+      ]
+    },
+    {
+      "short": {"en": "Step", "ko": "간격"},
+      "kind": "idea",
+      "title": {"en": "Skipping and reversing", "ko": "건너뛰기와 뒤집기"},
+      "body": [
+        {
+          "en": "The third number is the step. s[0:5:2] takes the indexes 0, 2, and 4: \"RS!\".",
+          "ko": "세 번째 수는 간격이다. s[0:5:2]는 인덱스 0, 2, 4를 꺼내 \"RS!\"가 된다."
+        },
+        {
+          "en": "A step of −1 goes backward. s[::-1] is \"!TSUR\", and s[4:1:-1] is \"!TS\".",
+          "ko": "간격이 −1이면 거꾸로 간다. s[::-1]은 \"!TSUR\", s[4:1:-1]은 \"!TS\"이다."
+        }
+      ],
+      "key": {"en": "[::-1] reverses", "ko": "[::-1]은 뒤집기"},
+      "metrics": {"key": "[x:y:z]"},
+      "show": ["e1", "e2", "e3"],
+      "frames": [
+        {"notes": {"e1": "\"RS!\""}},
+        {"notes": {"e1": "\"RS!\"", "e2": "\"!TSUR\""}},
+        {"notes": {"e1": "\"RS!\"", "e2": "\"!TSUR\"", "e3": "\"!TS\""}}
+      ]
+    },
+    {
+      "short": {"en": "Range", "ko": "범위 밖"},
+      "kind": "recap",
+      "title": {"en": "Out of range", "ko": "범위를 벗어나면"},
+      "body": [
+        {"en": "An index outside the string raises IndexError.", "ko": "인덱스가 문자열 범위를 벗어나면 IndexError가 발생한다."},
+        {
+          "en": "A slice does not fail. It takes only what exists, so s[2:9] is \"ST!\".",
+          "ko": "슬라이싱은 오류가 나지 않는다. 있는 만큼만 꺼내므로 s[2:9]는 \"ST!\"이다."
+        }
+      ],
+      "key": {"en": "Index: error. Slice: shorter result.", "ko": "인덱싱은 오류, 슬라이싱은 있는 만큼"},
+      "metrics": {"key": "IndexError"},
+      "show": ["f1", "f2"],
+      "frames": [{"notes": {"f1": "IndexError"}}, {"notes": {"f1": "IndexError", "f2": "\"ST!\""}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "For w = \"NETWORK\", what is w[3:6]?", "ko": "w = \"NETWORK\"일 때 w[3:6]은?"},
+      "choices": ["TWO", "WOR", "WORK", "ORK"],
+      "answer": 1,
+      "why": {"en": "Indexes 3, 4, and 5.", "ko": "인덱스 3, 4, 5의 글자이다."}
+    },
+    {
+      "q": {"en": "For w = \"NETWORK\", what is w[-3:]?", "ko": "w = \"NETWORK\"일 때 w[-3:]은?"},
+      "choices": ["ORK", "NET", "KRO", "RK"],
+      "answer": 0,
+      "why": {"en": "From the third character from the end to the last.", "ko": "뒤에서 세 번째부터 끝까지이다."}
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "python-methods",
+  "title": {"en": "Python Classes & Methods", "ko": "Python 클래스와 메서드"},
+  "subtitle": {"en": "self, cls, or neither", "ko": "self, cls, 아니면 둘 다 없음"},
+  "learn": [
+    {"en": "What a method is", "ko": "메서드의 개념"},
+    {"en": "Instance methods", "ko": "인스턴스 메서드"},
+    {"en": "Class methods", "ko": "클래스 메서드"},
+    {"en": "Static methods and decorators", "ko": "정적 메서드와 데코레이터"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": {"en": ".method( )", "ko": ".메서드( )"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "a3", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": "Dog(\"Coco\")", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "__init__", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "self.name", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "d.hello( )", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "self", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "\"I am Coco\"", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": {"en": "Function", "ko": "함수"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": "@decorator", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": {"en": "New function", "ko": "새 함수"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": {"en": "Extend", "ko": "기능 확장"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "e2", "label": {"en": "Reuse", "ko": "재사용"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "e3", "label": {"en": "Access check", "ko": "권한 검사"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "e4", "label": {"en": "Clean code", "ko": "간결함"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "f1", "label": "Dog.add( )", "color": "blue", "x": 3.2, "y": 0},
+    {"id": "f2", "label": "d.add( )", "color": "orange", "x": 0, "y": 3.2},
+    {"id": "f3", "label": "count", "color": "green", "x": 3.2, "y": 3.2},
+    {"id": "g1", "label": "Calc.area(3, 4)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": "@staticmethod", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g3", "label": "12", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "h1", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "h2", "label": {"en": "Class", "ko": "클래스"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "h3", "label": {"en": "Static", "ko": "정적"}, "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Method", "ko": "메서드"},
+      "kind": "idea",
+      "title": {"en": "A function that belongs to an object", "ko": "객체에 속한 함수"},
+      "body": [
+        {
+          "en": "A method works with the data of its object or performs an action related to it. It is called as object.method(arguments).",
+          "ko": "메서드는 객체의 데이터를 다루거나 객체와 관련된 동작을 수행한다. 객체.메서드(인자) 형태로 호출한다."
+        },
+        {
+          "en": "Each type has its own methods: a list has append, and a string has split. A method may change the state of the object or return information about it.",
+          "ko": "자료형마다 메서드가 다르다. 리스트에는 append, 문자열에는 split이 있다. 메서드는 객체의 상태를 바꾸거나 객체의 정보를 반환한다."
+        }
+      ],
+      "key": {"en": "object.method()", "ko": "객체.메서드()"},
+      "metrics": {"key": {"en": "Method", "ko": "메서드"}},
+      "show": ["a1", "a2", "a3"],
+      "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["a1", 0]}, "notes": {"a1": {"en": "data", "ko": "데이터"}}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a2": {"en": "action", "ko": "동작"}}},
+        {"at": {"t": ["a3", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Constructor", "ko": "생성자"},
+      "kind": "solution",
+      "title": {"en": "__init__ runs when an object is created", "ko": "객체를 만들 때 __init__이 실행된다"},
+      "body": [
+        {
+          "en": "class Dog: with def __init__(self, name): self.name = name defines the constructor.",
+          "ko": "class Dog: 안에 def __init__(self, name): self.name = name을 적으면 생성자가 된다."
+        },
+        {
+          "en": "d = Dog(\"Coco\") calls it automatically and stores the name in the instance variable self.name.",
+          "ko": "d = Dog(\"Coco\")를 실행하면 자동으로 호출되어 인스턴스 변수 self.name에 이름을 저장한다."
+        }
+      ],
+      "key": {"en": "self = the object itself", "ko": "self는 객체 자신"},
+      "metrics": {"key": "__init__"},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "automatic", "ko": "자동 호출"}}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": "\"Coco\""}}
+      ]
+    },
+    {
+      "short": {"en": "Instance", "ko": "인스턴스"},
+      "kind": "idea",
+      "title": {"en": "The first parameter is self", "ko": "첫 매개변수는 self"},
+      "body": [
+        {
+          "en": "An instance method reads and changes the attributes of one object, without affecting other objects.",
+          "ko": "인스턴스 메서드는 한 객체의 속성을 읽고 바꾸며 다른 객체에는 영향을 주지 않는다."
+        },
+        {
+          "en": "Inside the class call self.hello(), outside call d.hello(). Python passes d to self automatically.",
+          "ko": "클래스 안에서는 self.hello(), 밖에서는 d.hello()로 호출한다. d는 Python이 self에 자동으로 넘긴다."
+        }
+      ],
+      "key": {"en": "Inside: self.method(). Outside: object.method().", "ko": "안에서는 self.메서드(), 밖에서는 객체.메서드()"},
+      "metrics": {"key": "self"},
+      "show": ["c1", "c2", "c3"],
+      "flows": [{"from": "c1", "to": "c2", "color": "blue"}, {"from": "c2", "to": "c3", "color": "purple"}],
+      "frames": [{"at": {"t": ["c1", 0]}}, {"at": {"t": ["c2", 0]}, "notes": {"c2": "= d"}}, {"at": {"t": ["c3", 0]}}]
+    },
+    {
+      "short": {"en": "Decorator", "ko": "데코레이터"},
+      "kind": "idea",
+      "title": {"en": "Add a feature around a function", "ko": "함수를 감싸 기능을 더한다"},
+      "body": [
+        {
+          "en": "A decorator receives a function or class, adds a feature, and returns it. The original code is not edited.",
+          "ko": "데코레이터는 함수나 클래스를 받아 기능을 더한 뒤 돌려준다. 원래 코드는 고치지 않는다."
+        },
+        {"en": "Write @name on the line just above the function or class.", "ko": "함수나 클래스 바로 위 줄에 @이름을 적는다."}
+      ],
+      "key": {"en": "@name above def", "ko": "def 위에 @이름"},
+      "metrics": {"key": "@"},
+      "show": ["d1", "d2", "d3"],
+      "flows": [{"from": "d1", "to": "d2", "color": "blue"}, {"from": "d2", "to": "d3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["d1", 0]}, "notes": {"d1": {"en": "original", "ko": "원래 함수"}}},
+        {"at": {"t": ["d2", 0]}, "notes": {"d2": {"en": "wraps", "ko": "감쌈"}}},
+        {"at": {"t": ["d3", 0]}, "notes": {"d3": {"en": "+ feature", "ko": "+ 기능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Uses", "ko": "쓰임"},
+      "kind": "idea",
+      "title": {"en": "What decorators are used for", "ko": "데코레이터가 쓰이는 곳"},
+      "body": [
+        {
+          "en": "They extend functions, for example by checking arguments, logging, or measuring time, and one decorator can be reused on many functions.",
+          "ko": "인자 검사, 로깅, 실행 시간 측정 같은 기능을 더하고, 한 번 만든 데코레이터를 여러 함수에 다시 쓴다."
+        },
+        {
+          "en": "Web services use them to check login and permissions. Repeated code disappears, so the purpose of each function stays clear.",
+          "ko": "웹 서비스에서는 로그인과 권한을 검사할 때 쓴다. 중복 코드가 줄어 함수의 목적이 분명해진다."
+        }
+      ],
+      "key": {"en": "Logging, authentication, timing", "ko": "로깅, 인증, 시간 측정"},
+      "metrics": {"key": {"en": "Reuse", "ko": "재사용"}},
+      "show": ["e1", "e2", "e3", "e4"],
+      "frames": [
+        {"notes": {"e1": {"en": "logging", "ko": "로깅"}}},
+        {"notes": {"e1": {"en": "logging", "ko": "로깅"}, "e2": {"en": "many uses", "ko": "여러 함수"}}},
+        {
+          "notes": {"e1": {"en": "logging", "ko": "로깅"}, "e2": {"en": "many uses", "ko": "여러 함수"}, "e3": {"en": "login", "ko": "로그인"}}
+        },
+        {
+          "notes": {
+            "e1": {"en": "logging", "ko": "로깅"},
+            "e2": {"en": "many uses", "ko": "여러 함수"},
+            "e3": {"en": "login", "ko": "로그인"},
+            "e4": {"en": "no repeats", "ko": "중복 감소"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Class method", "ko": "클래스 메서드"},
+      "kind": "solution",
+      "title": {"en": "cls and shared variables", "ko": "cls와 공유 변수"},
+      "body": [
+        {
+          "en": "With @classmethod the first parameter is cls, the class itself. It is used to read and change class variables, which every object shares.",
+          "ko": "@classmethod를 붙이면 첫 매개변수가 클래스 자신을 뜻하는 cls가 된다. 모든 객체가 공유하는 클래스 변수를 읽고 바꿀 때 쓴다."
+        },
+        {
+          "en": "If add() runs cls.count += 1, then Dog.add() followed by d.add() makes count 2. It can be called without creating an object.",
+          "ko": "add()가 cls.count += 1을 실행하면 Dog.add()와 d.add()를 차례로 호출했을 때 count는 2가 된다. 객체를 만들지 않고도 호출할 수 있다."
+        }
+      ],
+      "key": {"en": "Class variable: one copy for all objects", "ko": "클래스 변수는 모든 객체가 공유한다"},
+      "metrics": {"key": "@classmethod, cls"},
+      "show": ["f1", "f2", "f3"],
+      "flows": [{"from": "f1", "to": "f3", "color": "blue"}, {"from": "f2", "to": "f3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["f1", 0]}},
+        {"at": {"t": ["f3", 0]}, "notes": {"f3": "1"}},
+        {"at": {"t": ["f2", 0]}},
+        {"at": {"t": ["f3", 0]}, "notes": {"f3": "2"}}
+      ]
+    },
+    {
+      "short": {"en": "Static", "ko": "정적 메서드"},
+      "kind": "solution",
+      "title": {"en": "Neither self nor cls", "ko": "self도 cls도 없다"},
+      "body": [
+        {
+          "en": "@staticmethod makes a method that works without an object. It has no self, so it cannot reach instance variables.",
+          "ko": "@staticmethod를 붙이면 객체 없이 동작하는 메서드가 된다. self가 없어 인스턴스 변수에 접근할 수 없다."
+        },
+        {
+          "en": "It is an ordinary function kept inside a related class. Calc.area(3, 4) returns 12.",
+          "ko": "관련 있는 클래스 안에 넣어 관리하는 일반 함수와 같다. Calc.area(3, 4)는 12를 반환한다."
+        }
+      ],
+      "key": {"en": "Utility function inside a class", "ko": "클래스 안의 유틸리티 함수"},
+      "metrics": {"key": "@staticmethod"},
+      "show": ["g1", "g2", "g3"],
+      "flows": [{"from": "g1", "to": "g2", "color": "blue"}, {"from": "g2", "to": "g3", "color": "orange"}],
+      "frames": [{"at": {"t": ["g1", 0]}}, {"at": {"t": ["g2", 0]}, "notes": {"g2": "3 * 4"}}, {"at": {"t": ["g3", 0]}}]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Three kinds of methods", "ko": "세 가지 메서드"},
+      "body": [
+        {
+          "en": "An instance method takes self and uses the state of an object. A class method takes cls and uses the state of the class.",
+          "ko": "인스턴스 메서드는 self를 받아 객체의 상태를 쓰고, 클래스 메서드는 cls를 받아 클래스의 상태를 쓴다."
+        },
+        {
+          "en": "A static method takes neither. Class and static methods can be called by class name or by object.",
+          "ko": "정적 메서드는 둘 다 받지 않는다. 클래스 메서드와 정적 메서드는 클래스명으로도 객체명으로도 호출할 수 있다."
+        }
+      ],
+      "key": {"en": "self / cls / none", "ko": "self / cls / 없음"},
+      "metrics": {"key": "self, cls"},
+      "show": ["h1", "h2", "h3"],
+      "frames": [
+        {"notes": {"h1": "self"}},
+        {"notes": {"h1": "self", "h2": "cls"}},
+        {"notes": {"h1": "self", "h2": "cls", "h3": {"en": "none", "ko": "없음"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the first parameter of a class method usually called?", "ko": "클래스 메서드의 첫 매개변수로 쓰는 이름은?"},
+      "choices": ["self", "cls", "this", "super"],
+      "answer": 1,
+      "why": {"en": "cls refers to the class itself.", "ko": "cls는 클래스 자신을 가리킨다."}
+    },
+    {
+      "q": {"en": "Which is true of static methods?", "ko": "정적 메서드에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "They need self", "ko": "self가 필요하다"},
+        {"en": "They change instance variables", "ko": "인스턴스 변수를 바꾼다"},
+        {"en": "They work without an object", "ko": "객체 없이 호출할 수 있다"},
+        {"en": "They use @classmethod", "ko": "@classmethod를 붙인다"}
+      ],
+      "answer": 2,
+      "why": {"en": "They are marked with @staticmethod.", "ko": "@staticmethod를 붙인다."}
+    }
+  ]
+}

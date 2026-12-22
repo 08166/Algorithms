@@ -1,0 +1,235 @@
+{
+  "id": "script-languages",
+  "title": {"en": "Scripting Languages", "ko": "스크립트 언어"},
+  "subtitle": {"en": "Code that runs without a separate build", "ko": "따로 빌드하지 않고 바로 실행하는 코드"},
+  "learn": [
+    {"en": "How a script runs", "ko": "스크립트가 실행되는 방식"},
+    {"en": "Server-side languages", "ko": "서버 측 언어"},
+    {"en": "PHP operators", "ko": "PHP 연산자"},
+    {"en": "Client-side languages", "ko": "클라이언트 측 언어"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": {"en": "Source", "ko": "소스 코드"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": {"en": "Interpreter", "ko": "인터프리터"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "a3", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": {"en": "Script", "ko": "스크립트"}, "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "b2", "label": {"en": "Compiled", "ko": "컴파일 언어"}, "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "c1", "label": {"en": "Browser", "ko": "브라우저"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "c3", "label": {"en": "Script", "ko": "스크립트"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "ASP", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "d2", "label": "JSP", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "d3", "label": "PHP", "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "d4", "label": "Python", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "e1", "label": "==", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "e2", "label": "===", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "f1", "label": "<>", "color": "blue", "x": -4, "y": 2},
+    {"id": "f2", "label": "!==", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "f3", "label": "xor", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "f4", "label": "@", "color": "gray", "x": 4.4, "y": 2},
+    {"id": "g1", "label": "JavaScript", "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "g2", "label": "VBScript", "color": "gray", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "run", "ko": "실행"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Run", "ko": "실행"},
+      "kind": "idea",
+      "title": {"en": "Read and run, line by line", "ko": "한 줄씩 읽고 바로 실행"},
+      "body": [
+        {
+          "en": "A scripting language is run by an interpreter straight from the source, without producing an executable file first.",
+          "ko": "스크립트 언어는 실행 파일을 먼저 만들지 않고, 인터프리터가 소스 코드를 바로 실행하는 언어이다."
+        },
+        {
+          "en": "The interpreter reads one statement, runs it, and moves on to the next.",
+          "ko": "인터프리터는 문장 하나를 읽어 실행하고 다음 문장으로 넘어간다."
+        }
+      ],
+      "key": {"en": "Source → interpreter → result", "ko": "소스 코드 → 인터프리터 → 결과"},
+      "metrics": {"key": {"en": "Interpreter", "ko": "인터프리터"}},
+      "show": ["a1", "a2", "a3"],
+      "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["a1", 0]}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a2": {"en": "line by line", "ko": "한 줄씩"}}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a3": {"en": "at once", "ko": "바로 출력"}}}
+      ]
+    },
+    {
+      "short": {"en": "Trade-off", "ko": "장단점"},
+      "kind": "problem",
+      "title": {"en": "Quick to change, slower to run", "ko": "고치기는 빠르고 실행은 느리다"},
+      "body": [
+        {
+          "en": "There is no compile step, so changes can be tried at once. Scripts suit automation and controlling other programs, and they are easy to learn.",
+          "ko": "컴파일 단계가 없어 고친 내용을 바로 확인할 수 있다. 작업 자동화와 다른 프로그램 제어에 알맞고 배우기 쉽다."
+        },
+        {
+          "en": "Because the code is interpreted while running, it is usually slower than a compiled language.",
+          "ko": "실행하면서 해석하므로 보통 컴파일 언어보다 느리다."
+        }
+      ],
+      "key": {"en": "No compile step, lower speed", "ko": "컴파일은 없고 속도는 느리다"},
+      "metrics": {"k": {"en": "Speed", "ko": "실행 속도"}},
+      "show": ["b1", "b2"],
+      "frames": [
+        {"notes": {"b1": {"en": "no build", "ko": "빌드 없음"}}},
+        {"notes": {"b1": {"en": "no build", "ko": "빌드 없음"}, "b2": {"en": "faster", "ko": "더 빠름"}}}
+      ]
+    },
+    {
+      "short": {"en": "Server side", "ko": "서버 측"},
+      "kind": "idea",
+      "title": {"en": "The server runs it and sends the page", "ko": "서버가 실행하고 결과 페이지를 보낸다"},
+      "body": [
+        {
+          "en": "A server-side script runs on the web server. It can read a database and build a different page for each request.",
+          "ko": "서버 측 스크립트는 웹 서버에서 실행된다. 데이터베이스를 읽어 요청마다 다른 페이지를 만들 수 있다."
+        },
+        {
+          "en": "The browser receives only the result, usually HTML, so the source of the script is not shown to the user.",
+          "ko": "브라우저는 HTML 같은 결과만 받으므로 스크립트 소스는 사용자에게 보이지 않는다."
+        }
+      ],
+      "key": {"en": "Runs on the server, sends HTML", "ko": "서버에서 실행하고 HTML을 보낸다"},
+      "metrics": {"key": {"en": "Server", "ko": "서버"}},
+      "show": ["c1", "c2", "c3"],
+      "flows": [
+        {"from": "c1", "to": "c2", "color": "blue"},
+        {"from": "c2", "to": "c3", "color": "purple"},
+        {"from": "c2", "to": "c1", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["c1", 0]}, "notes": {"c1": {"en": "request", "ko": "요청"}}},
+        {"at": {"t": ["c3", 0]}, "notes": {"c3": {"en": "runs", "ko": "실행"}}},
+        {"at": {"t": ["c1", 0]}, "notes": {"c1": "HTML"}}
+      ]
+    },
+    {
+      "short": {"en": "Languages", "ko": "종류"},
+      "kind": "idea",
+      "title": "ASP, JSP, PHP, Python",
+      "body": [
+        {
+          "en": "ASP is from Microsoft and runs on Windows with IIS. JSP is based on Java, runs in a servlet container such as Tomcat, and works on many operating systems.",
+          "ko": "ASP는 Microsoft가 만들었고 Windows의 IIS에서 동작한다. JSP는 Java 기반이며 Tomcat 같은 서블릿 컨테이너에서 실행되고 여러 운영체제에서 쓸 수 있다."
+        },
+        {
+          "en": "PHP is open source, is written inside HTML, and works well with MySQL. Python is an object-oriented interpreted language used for the web and much more.",
+          "ko": "PHP는 오픈 소스이고 HTML 안에 넣어 쓰며 MySQL과 잘 연동된다. Python은 웹을 비롯해 여러 분야에 쓰는 객체지향 인터프리터 언어이다."
+        }
+      ],
+      "key": {"en": "ASP: Windows. JSP: Java.", "ko": "ASP는 Windows, JSP는 Java"},
+      "metrics": {"key": {"en": "Server side", "ko": "서버 측"}},
+      "show": ["d1", "d2", "d3", "d4"],
+      "frames": [
+        {"notes": {"d1": "Windows, IIS"}},
+        {"notes": {"d1": "Windows, IIS", "d2": "Java, Tomcat"}},
+        {"notes": {"d1": "Windows, IIS", "d2": "Java, Tomcat", "d3": {"en": "in HTML", "ko": "HTML에 삽입"}}},
+        {
+          "notes": {
+            "d1": "Windows, IIS",
+            "d2": "Java, Tomcat",
+            "d3": {"en": "in HTML", "ko": "HTML에 삽입"},
+            "d4": {"en": "general", "ko": "범용"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "PHP equality", "ko": "PHP 비교"},
+      "kind": "problem",
+      "title": {"en": "Same value or same type too?", "ko": "값만 같은가, 자료형까지 같은가"},
+      "body": [
+        {
+          "en": "In PHP == compares the values after converting types, so 5 == \"5\" is true.",
+          "ko": "PHP에서 ==는 자료형을 맞춘 뒤 값을 비교하므로 5 == \"5\"는 참이다."
+        },
+        {
+          "en": "=== is true only when both the value and the type are the same, so 5 === \"5\" is false.",
+          "ko": "===는 값과 자료형이 모두 같아야 참이므로 5 === \"5\"는 거짓이다."
+        }
+      ],
+      "key": {"en": "===: value and type", "ko": "===는 값과 자료형을 모두 비교"},
+      "metrics": {"key": "==, ==="},
+      "show": ["e1", "e2"],
+      "frames": [
+        {"notes": {"e1": "5 == \"5\""}},
+        {"notes": {"e1": {"en": "true", "ko": "참"}}},
+        {"notes": {"e1": {"en": "true", "ko": "참"}, "e2": {"en": "false", "ko": "거짓"}}}
+      ]
+    },
+    {
+      "short": {"en": "PHP others", "ko": "그 외 연산자"},
+      "kind": "idea",
+      "title": {"en": "Operators that differ from C", "ko": "C와 다른 PHP 연산자"},
+      "body": [
+        {
+          "en": "<> means the same as !=, and !== is true when the value or the type differs. ** is the power operator.",
+          "ko": "<>는 !=와 같은 뜻이고, !==는 값이나 자료형이 다르면 참이다. **는 거듭제곱이다."
+        },
+        {
+          "en": "xor is true when exactly one side is true. Putting @ before an expression hides its error message.",
+          "ko": "xor는 한쪽만 참일 때 참이다. 식 앞에 @를 붙이면 그 식의 오류 메시지를 숨긴다."
+        }
+      ],
+      "key": {"en": "@ hides error messages", "ko": "@는 오류 메시지를 숨긴다"},
+      "metrics": {"key": "<>, !==, xor, @"},
+      "show": ["f1", "f2", "f3", "f4"],
+      "frames": [
+        {"notes": {"f1": {"en": "same as !=", "ko": "!=와 같음"}}},
+        {"notes": {"f1": {"en": "same as !=", "ko": "!=와 같음"}, "f2": {"en": "or type", "ko": "자료형도"}}},
+        {
+          "notes": {
+            "f1": {"en": "same as !=", "ko": "!=와 같음"},
+            "f2": {"en": "or type", "ko": "자료형도"},
+            "f3": {"en": "only one", "ko": "한쪽만 참"}
+          }
+        },
+        {
+          "notes": {
+            "f1": {"en": "same as !=", "ko": "!=와 같음"},
+            "f2": {"en": "or type", "ko": "자료형도"},
+            "f3": {"en": "only one", "ko": "한쪽만 참"},
+            "f4": {"en": "hide error", "ko": "오류 숨김"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Client side", "ko": "클라이언트 측"},
+      "kind": "recap",
+      "title": {"en": "The browser runs it", "ko": "브라우저가 실행한다"},
+      "body": [
+        {
+          "en": "JavaScript is delivered with the page and interpreted by the browser. It changes the screen without asking the server, and declares variables with var, let, or const.",
+          "ko": "JavaScript는 페이지와 함께 전달되어 브라우저가 해석한다. 서버에 묻지 않고 화면을 바꾸며 var, let, const로 변수를 선언한다."
+        },
+        {
+          "en": "VBScript is a Microsoft language with Visual Basic syntax. It worked only in Internet Explorer and is hardly used now.",
+          "ko": "VBScript는 Visual Basic 문법을 쓰는 Microsoft 언어이다. Internet Explorer에서만 동작했고 지금은 거의 쓰지 않는다."
+        }
+      ],
+      "key": {"en": "Client side: JavaScript, VBScript", "ko": "클라이언트 측은 JavaScript, VBScript"},
+      "metrics": {"key": {"en": "Browser", "ko": "브라우저"}},
+      "show": ["g1", "g2"],
+      "frames": [{"notes": {"g1": "let, const"}}, {"notes": {"g1": "let, const", "g2": {"en": "IE only", "ko": "IE 전용"}}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is not a server-side scripting language?", "ko": "서버 측 스크립트 언어가 아닌 것은?"},
+      "choices": ["PHP", "JSP", "VBScript", "ASP"],
+      "answer": 2,
+      "why": {"en": "In web pages, VBScript was run by the browser.", "ko": "VBScript는 웹 페이지에서 브라우저가 실행하던 클라이언트 측 언어이다."}
+    },
+    {
+      "q": {"en": "In PHP, what is the result of 7 === \"7\"?", "ko": "PHP에서 7 === \"7\"의 결과는?"},
+      "choices": [{"en": "true", "ko": "참"}, {"en": "false", "ko": "거짓"}, "7", {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "The values match, but one is an integer and the other is a string.", "ko": "값은 같지만 하나는 정수, 하나는 문자열이다."}
+    }
+  ]
+}

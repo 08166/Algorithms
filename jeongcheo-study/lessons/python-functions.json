@@ -1,0 +1,229 @@
+{
+  "id": "python-functions",
+  "title": {"en": "Python Functions", "ko": "Python 함수"},
+  "subtitle": {"en": "Define once, call many times", "ko": "한 번 정의하고 여러 번 호출한다"},
+  "learn": [
+    {"en": "def and return", "ko": "def와 return"},
+    {"en": "Arguments and parameters", "ko": "인자와 매개변수"},
+    {"en": "Functions without return", "ko": "return이 없는 함수"},
+    {"en": "Combining functions", "ko": "함수 이어 쓰기"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "def add(a, b):", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": {"en": "Body", "ko": "본문"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "a3", "label": "return a + b", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": "add(3, 4)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "a = 3, b = 4", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "7", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": {"en": "Argument", "ko": "인자"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "c2", "label": {"en": "Parameter", "ko": "매개변수"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "d1", "label": "r = show(5)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": "print(5)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "r", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": "range(n + 1)", "color": "blue", "x": -4, "y": 2},
+    {"id": "e2", "label": "for i", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "e3", "label": "s += i", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "e4", "label": "return s", "color": "green", "x": 4.4, "y": 2},
+    {"id": "f1", "label": "[90, 74, 82]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "f2", "label": "average( )", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "f3", "label": "grade( )", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "g1", "label": {"en": "Reuse", "ko": "재사용"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": {"en": "Structure", "ko": "구조화"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g3", "label": {"en": "Maintenance", "ko": "유지보수"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "def", "ko": "정의"},
+      "kind": "idea",
+      "title": {"en": "def name(parameters):", "ko": "def 함수명(매개변수):"},
+      "body": [
+        {
+          "en": "A function is a named block of code that performs one task. It begins with def and a colon, and its body is indented.",
+          "ko": "함수는 특정 작업을 수행하도록 묶은 코드 블록이다. def로 시작해 콜론을 붙이고 본문은 들여 쓴다."
+        },
+        {"en": "return hands the result back to the caller.", "ko": "return은 결과값을 호출한 곳으로 돌려준다."}
+      ],
+      "key": {"en": "def → body → return", "ko": "def → 본문 → return"},
+      "metrics": {"key": "def, return"},
+      "show": ["a1", "a2", "a3"],
+      "frames": [
+        {"notes": {"a1": {"en": "definition", "ko": "정의"}}},
+        {"notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}}},
+        {
+          "notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}, "a3": {"en": "result", "ko": "결과값"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Call", "ko": "호출"},
+      "kind": "solution",
+      "title": {"en": "The body runs only when called", "ko": "호출해야 본문이 실행된다"},
+      "body": [
+        {
+          "en": "Defining a function does not run it. add(3, 4) sends the values to a and b in order.",
+          "ko": "정의만으로는 실행되지 않는다. add(3, 4)를 호출하면 값이 순서대로 a와 b에 전달된다."
+        },
+        {"en": "The body runs, and the call is replaced by the returned value 7.", "ko": "본문이 실행되고, 호출한 자리가 반환값 7로 바뀐다."}
+      ],
+      "key": "print(add(3, 4)) → 7",
+      "metrics": {"key": {"en": "Call", "ko": "호출"}},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "passed", "ko": "값 전달"}}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "returned", "ko": "반환"}}}
+      ]
+    },
+    {
+      "short": {"en": "Parameter", "ko": "매개변수"},
+      "kind": "idea",
+      "title": {"en": "Argument and parameter", "ko": "인자와 매개변수"},
+      "body": [
+        {
+          "en": "The value written in the call is the argument, and the variable that receives it is the parameter.",
+          "ko": "호출할 때 넘기는 값이 인자(argument)이고, 함수 안에서 그 값을 받는 변수가 매개변수(parameter)이다."
+        },
+        {
+          "en": "In add(3, 4), 3 and 4 are arguments; in def add(a, b), a and b are parameters.",
+          "ko": "add(3, 4)의 3과 4는 인자, def add(a, b)의 a와 b는 매개변수이다."
+        }
+      ],
+      "key": {"en": "Argument: sent. Parameter: receives.", "ko": "인자는 주는 값, 매개변수는 받는 변수"},
+      "metrics": {"key": "argument, parameter"},
+      "show": ["c1", "c2"],
+      "flows": [{"from": "c1", "to": "c2", "color": "blue"}],
+      "frames": [{"at": {"t": ["c1", 0]}, "notes": {"c1": "3, 4"}}, {"at": {"t": ["c2", 0]}, "notes": {"c2": "a, b"}}]
+    },
+    {
+      "short": {"en": "None", "ko": "None"},
+      "kind": "problem",
+      "title": {"en": "A function without return", "ko": "return이 없는 함수"},
+      "body": [
+        {
+          "en": "Suppose show(x) only runs print(x). r = show(5) prints 5 on the screen.",
+          "ko": "show(x)가 print(x)만 한다고 하자. r = show(5)를 실행하면 화면에 5가 출력된다."
+        },
+        {
+          "en": "Printing is not returning. With no return, the value of r is None.",
+          "ko": "출력과 반환은 다르다. return이 없으므로 r의 값은 None이다."
+        }
+      ],
+      "key": {"en": "No return → None", "ko": "return이 없으면 None"},
+      "metrics": {"key": "None"},
+      "show": ["d1", "d2", "d3"],
+      "flows": [{"from": "d1", "to": "d2", "color": "blue"}, {"from": "d2", "to": "d3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["d1", 0]}},
+        {"at": {"t": ["d2", 0]}, "notes": {"d2": {"en": "prints 5", "ko": "5 출력"}}},
+        {"at": {"t": ["d3", 0]}, "notes": {"d3": "None"}}
+      ]
+    },
+    {
+      "short": {"en": "Accumulate", "ko": "누적"},
+      "kind": "solution",
+      "title": {"en": "Add from 1 to n", "ko": "1부터 n까지 더하기"},
+      "body": [
+        {
+          "en": "def total(n): starts with s = 0, repeats for i in range(n + 1): s += i, and then returns s.",
+          "ko": "def total(n):은 s = 0으로 시작해 for i in range(n + 1): s += i를 반복한 뒤 s를 반환한다."
+        },
+        {
+          "en": "n + 1 is needed because range excludes the end. total(5) is 1 + 2 + 3 + 4 + 5 = 15.",
+          "ko": "range는 끝을 포함하지 않으므로 n + 1을 쓴다. total(5)는 1 + 2 + 3 + 4 + 5 = 15이다."
+        }
+      ],
+      "key": {"en": "return is outside the loop", "ko": "return은 반복문 밖에 둔다"},
+      "metrics": {"k": "total(5)"},
+      "show": ["e1", "e2", "e3", "e4"],
+      "flows": [
+        {"from": "e1", "to": "e2", "color": "blue"},
+        {"from": "e2", "to": "e3", "color": "orange"},
+        {"from": "e3", "to": "e4", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["e1", 0]}, "notes": {"e1": "0 … 5"}},
+        {"at": {"t": ["e2", 0]}, "notes": {"e2": "i = 5"}},
+        {"at": {"t": ["e3", 0]}, "notes": {"e3": "10 + 5"}},
+        {"at": {"t": ["e4", 0]}, "notes": {"e4": "15"}}
+      ]
+    },
+    {
+      "short": {"en": "Combine", "ko": "이어 쓰기"},
+      "kind": "solution",
+      "title": {"en": "One result feeds the next", "ko": "결과를 다음 함수에 넘긴다"},
+      "body": [
+        {
+          "en": "average(scores) returns sum(scores) / len(scores). For [90, 74, 82] it is 246 / 3 = 82.0.",
+          "ko": "average(scores)는 sum(scores) / len(scores)를 반환한다. [90, 74, 82]이면 246 / 3 = 82.0이다."
+        },
+        {
+          "en": "grade(82.0) checks the score with if and elif and returns \"B\" for 80 or more and below 90.",
+          "ko": "grade(82.0)은 if와 elif로 점수를 검사해 80 이상 90 미만이면 \"B\"를 반환한다."
+        }
+      ],
+      "key": "grade(average(scores)) → \"B\"",
+      "metrics": {"key": "sum() / len()"},
+      "show": ["f1", "f2", "f3"],
+      "flows": [{"from": "f1", "to": "f2", "color": "blue"}, {"from": "f2", "to": "f3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["f1", 0]}, "notes": {"f1": "scores"}},
+        {"at": {"t": ["f2", 0]}, "notes": {"f2": "82.0"}},
+        {"at": {"t": ["f3", 0]}, "notes": {"f3": "\"B\""}}
+      ]
+    },
+    {
+      "short": {"en": "Benefits", "ko": "장점"},
+      "kind": "recap",
+      "title": {"en": "Why use functions?", "ko": "함수를 쓰는 이유"},
+      "body": [
+        {
+          "en": "Code that is defined once can be called from many places, so repetition disappears.",
+          "ko": "한 번 정의한 코드를 여러 곳에서 호출할 수 있어 중복이 없어진다."
+        },
+        {
+          "en": "Dividing a program into functions makes it easier to read, and a correction is made in one place.",
+          "ko": "프로그램을 함수로 나누면 읽기 쉽고, 고칠 때 한 곳만 고치면 된다."
+        }
+      ],
+      "key": {"en": "Reuse, readability, maintenance", "ko": "재사용, 가독성, 유지보수"},
+      "metrics": {"key": {"en": "Modularity", "ko": "모듈화"}},
+      "show": ["g1", "g2", "g3"],
+      "frames": [
+        {"notes": {"g1": {"en": "many calls", "ko": "여러 번 호출"}}},
+        {"notes": {"g1": {"en": "many calls", "ko": "여러 번 호출"}, "g2": {"en": "readable", "ko": "읽기 쉬움"}}},
+        {
+          "notes": {
+            "g1": {"en": "many calls", "ko": "여러 번 호출"},
+            "g2": {"en": "readable", "ko": "읽기 쉬움"},
+            "g3": {"en": "one place", "ko": "한 곳만 수정"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "def f(x): x * 2 is defined without return. What is the value of f(3)?",
+        "ko": "def f(x): x * 2처럼 return 없이 정의했다. f(3)의 값은?"
+      },
+      "choices": ["6", "3", "None", {"en": "Error", "ko": "오류"}],
+      "answer": 2,
+      "why": {"en": "Without return, the result is None.", "ko": "return이 없으면 결과는 None이다."}
+    },
+    {
+      "q": {"en": "In def area(w, h), what are w and h called?", "ko": "def area(w, h)에서 w와 h를 무엇이라 하는가?"},
+      "choices": [
+        {"en": "Arguments", "ko": "인자"},
+        {"en": "Parameters", "ko": "매개변수"},
+        {"en": "Return values", "ko": "반환값"},
+        {"en": "Global variables", "ko": "전역 변수"}
+      ],
+      "answer": 1,
+      "why": {"en": "They receive the arguments of the call.", "ko": "호출할 때 넘긴 인자를 받는 변수이다."}
+    }
+  ]
+}

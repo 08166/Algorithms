@@ -1,0 +1,168 @@
+{
+  "id": "python-map-split",
+  "title": {"en": "Python map & split", "ko": "Python map과 split"},
+  "subtitle": {"en": "Cut a string, then convert every piece", "ko": "문자열을 자르고 조각마다 변환한다"},
+  "learn": [{"en": "map and lambda", "ko": "map과 lambda"}, "split", {"en": "Unpacking input", "ko": "입력값 언패킹"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "[2, 3, 5]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": "map(f, …)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "a3", "label": "[20, 30, 50]", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": "def f(x):", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "b2", "label": "lambda x: x * 10", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "c1", "label": "print(m)", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "c2", "label": "list(m)", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "d1", "label": "\"a b c\"", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": "\"2026-12-25\"", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "\"a,b,c\"", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": "\"7x15\"", "color": "blue", "x": -4, "y": 2},
+    {"id": "e2", "label": "split(\"x\")", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "e3", "label": "map(int, …)", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "e4", "label": "a, b", "color": "green", "x": 4.4, "y": 2},
+    {"id": "f1", "label": "\"7\" + \"15\"", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "f2", "label": "7 + 15", "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "map", "ko": "map"},
+      "kind": "idea",
+      "title": {"en": "Apply a function to every element", "ko": "모든 원소에 함수를 적용한다"},
+      "body": [
+        {
+          "en": "map(function, iterable) applies the function to each element of a list, tuple, string, or other iterable.",
+          "ko": "map(함수, 반복 가능한 객체)는 리스트, 튜플, 문자열 같은 객체의 원소마다 함수를 적용한다."
+        },
+        {
+          "en": "With a function that multiplies by 10, [2, 3, 5] becomes 20, 30, 50.",
+          "ko": "10을 곱하는 함수를 적용하면 [2, 3, 5]가 20, 30, 50이 된다."
+        }
+      ],
+      "key": {"en": "map(function, iterable)", "ko": "map(함수, 객체)"},
+      "metrics": {"key": "iterable"},
+      "show": ["a1", "a2", "a3"],
+      "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "orange"}],
+      "frames": [{"at": {"t": ["a1", 0]}}, {"at": {"t": ["a2", 0]}, "notes": {"a2": "x * 10"}}, {"at": {"t": ["a3", 0]}}]
+    },
+    {
+      "short": {"en": "lambda", "ko": "lambda"},
+      "kind": "solution",
+      "title": {"en": "A small function without a name", "ko": "이름 없는 작은 함수"},
+      "body": [
+        {
+          "en": "lambda x: x * 10 is a function in one line. The part before the colon is the parameter, and the part after it is the returned value.",
+          "ko": "lambda x: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수, 뒤가 반환값이다."
+        },
+        {
+          "en": "map(lambda x: x * 10, [2, 3, 5]) works without a separate def.",
+          "ko": "map(lambda x: x * 10, [2, 3, 5])처럼 쓰면 def로 따로 정의하지 않아도 된다."
+        }
+      ],
+      "key": {"en": "lambda parameter: value", "ko": "lambda 매개변수: 반환값"},
+      "metrics": {"key": "lambda"},
+      "show": ["b1", "b2"],
+      "frames": [{"notes": {"b1": "return x * 10"}}, {"notes": {"b1": "return x * 10", "b2": {"en": "one line", "ko": "한 줄"}}}]
+    },
+    {
+      "short": {"en": "map object", "ko": "map 객체"},
+      "kind": "problem",
+      "title": {"en": "The result is not a list", "ko": "결과는 리스트가 아니다"},
+      "body": [
+        {
+          "en": "map returns an iterator. Printing it shows <map object at 0x…>, not the values.",
+          "ko": "map은 이터레이터를 반환한다. 그대로 출력하면 값이 아니라 <map object at 0x…>가 나온다."
+        },
+        {
+          "en": "Convert it with list() to see the values. After one pass the iterator is used up.",
+          "ko": "값을 보려면 list()로 바꾼다. 한 번 끝까지 읽은 이터레이터는 다시 쓸 수 없다."
+        }
+      ],
+      "key": "list(map(…))",
+      "metrics": {"key": "<map object>"},
+      "show": ["c1", "c2"],
+      "frames": [{"notes": {"c1": "<map object …>"}}, {"notes": {"c1": "<map object …>", "c2": "[20, 30, 50]"}}]
+    },
+    {
+      "short": {"en": "split", "ko": "split"},
+      "kind": "idea",
+      "title": {"en": "Cut a string into a list", "ko": "문자열을 잘라 리스트로 만든다"},
+      "body": [
+        {
+          "en": "string.split(sep, maxsplit) cuts at the separator. Without a separator it cuts at spaces. The result is always a list of strings.",
+          "ko": "문자열.split(구분자, 최대 횟수)는 구분자에서 자른다. 구분자를 생략하면 공백에서 자른다. 결과는 항상 문자열의 리스트이다."
+        },
+        {
+          "en": "maxsplit limits the number of cuts, so \"a,b,c\".split(\",\", 1) cuts only once.",
+          "ko": "최대 횟수는 자르는 횟수를 제한한다. \"a,b,c\".split(\",\", 1)은 한 번만 자른다."
+        }
+      ],
+      "key": {"en": "Default separator: space", "ko": "기본 구분자는 공백"},
+      "metrics": {"key": "split()"},
+      "show": ["d1", "d2", "d3"],
+      "frames": [
+        {"notes": {"d1": "['a','b','c']"}},
+        {"notes": {"d1": "['a','b','c']", "d2": {"en": "split(\"-\"): 3", "ko": "split(\"-\"): 3개"}}},
+        {"notes": {"d1": "['a','b','c']", "d2": {"en": "split(\"-\"): 3", "ko": "split(\"-\"): 3개"}, "d3": "['a', 'b,c']"}}
+      ]
+    },
+    {
+      "short": {"en": "Input", "ko": "입력"},
+      "kind": "solution",
+      "title": "a, b = map(int, input().split(\"x\"))",
+      "body": [
+        {
+          "en": "Suppose the user types 7x15. input() returns the string, and split(\"x\") makes ['7', '15'].",
+          "ko": "사용자가 7x15를 입력했다고 하자. input()이 문자열을 반환하고 split(\"x\")가 ['7', '15']로 나눈다."
+        },
+        {
+          "en": "map(int, …) turns each piece into an integer, and unpacking stores 7 in a and 15 in b.",
+          "ko": "map(int, …)가 조각마다 정수로 바꾸고, 언패킹으로 a에는 7, b에는 15가 들어간다."
+        }
+      ],
+      "key": {"en": "input → split → map → unpack", "ko": "입력 → 자르기 → 변환 → 언패킹"},
+      "metrics": {"key": "input()"},
+      "show": ["e1", "e2", "e3", "e4"],
+      "flows": [
+        {"from": "e1", "to": "e2", "color": "blue"},
+        {"from": "e2", "to": "e3", "color": "orange"},
+        {"from": "e3", "to": "e4", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["e1", 0]}, "notes": {"e1": "input()"}},
+        {"at": {"t": ["e2", 0]}, "notes": {"e2": "['7', '15']"}},
+        {"at": {"t": ["e3", 0]}, "notes": {"e3": "7, 15"}},
+        {"at": {"t": ["e4", 0]}, "notes": {"e4": "a=7, b=15"}}
+      ]
+    },
+    {
+      "short": {"en": "Check", "ko": "확인"},
+      "kind": "recap",
+      "title": {"en": "Without int, + joins strings", "ko": "int가 없으면 +는 문자열을 잇는다"},
+      "body": [
+        {
+          "en": "The pieces made by split are strings, so \"7\" + \"15\" is \"715\".",
+          "ko": "split으로 나눈 조각은 문자열이므로 \"7\" + \"15\"는 \"715\"이다."
+        },
+        {"en": "After conversion with map(int, …), 7 + 15 is 22.", "ko": "map(int, …)로 바꾼 뒤에는 7 + 15가 22이다."}
+      ],
+      "key": {"en": "Convert before calculating", "ko": "계산 전에 정수로 바꾼다"},
+      "metrics": {"key": "int()"},
+      "show": ["f1", "f2"],
+      "frames": [{"notes": {"f1": "\"715\""}}, {"notes": {"f1": "\"715\"", "f2": "22"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "a, b = map(int, \"5k20\".split(\"k\")); what is a * b?", "ko": "a, b = map(int, \"5k20\".split(\"k\"))일 때 a * b는?"},
+      "choices": ["520", "25", "100", {"en": "Error", "ko": "오류"}],
+      "answer": 2,
+      "why": {"en": "a is 5 and b is 20.", "ko": "a는 5, b는 20이다."}
+    },
+    {
+      "q": {"en": "What does split() return?", "ko": "split()의 반환형은?"},
+      "choices": ["str", "tuple", "set", "list"],
+      "answer": 3,
+      "why": {"en": "It returns a list of strings.", "ko": "문자열의 리스트를 반환한다."}
+    }
+  ]
+}

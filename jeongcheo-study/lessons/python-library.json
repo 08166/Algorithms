@@ -1,0 +1,222 @@
+{
+  "id": "python-library",
+  "title": {"en": "Python Standard Library", "ko": "Python 표준 라이브러리"},
+  "subtitle": {"en": "Import a module, then call its functions", "ko": "모듈을 불러와 그 안의 함수를 쓴다"},
+  "learn": [
+    {"en": "import and from", "ko": "import와 from"},
+    {"en": "Built-in functions", "ko": "내장 함수"},
+    {"en": "Common modules", "ko": "자주 쓰는 모듈"},
+    {"en": "Scrapy", "ko": "Scrapy"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "import math", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": "math", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "a3", "label": "math.sqrt(9)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": "import math", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "b2", "label": "from math …", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "c1", "label": "abs(-7)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "pow(2, 5)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "print(…)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "os", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": "sys", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "re", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": "math", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "e2", "label": "statistics", "color": "green", "x": -2.4, "y": 2},
+    {"id": "e3", "label": "random", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "e4", "label": "datetime", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "e5", "label": "json", "color": "gray", "x": 6, "y": 2},
+    {"id": "f1", "label": "urllib", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "f2", "label": "socket", "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "f3", "label": "threading", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "f4", "label": "multiprocessing", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "g1", "label": {"en": "Web page", "ko": "웹 페이지"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": "Scrapy", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g3", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "p", "label": {"en": "page", "ko": "페이지"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "import", "ko": "import"},
+      "kind": "idea",
+      "title": {"en": "Bring in a module", "ko": "모듈을 불러온다"},
+      "body": [
+        {
+          "en": "A module is a file that holds functions, classes, and variables. The standard library is the set of modules installed with Python.",
+          "ko": "모듈은 함수, 클래스, 변수를 담은 파일이다. 표준 라이브러리는 Python과 함께 설치되는 모듈 모음이다."
+        },
+        {
+          "en": "After import math, call a function as module.function(). math.sqrt(9) is 3.0.",
+          "ko": "import math를 실행한 뒤 모듈.함수() 형태로 호출한다. math.sqrt(9)는 3.0이다."
+        }
+      ],
+      "key": {"en": "module.function()", "ko": "모듈.함수()"},
+      "metrics": {"key": "import"},
+      "show": ["a1", "a2", "a3"],
+      "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "purple"}],
+      "frames": [
+        {"at": {"t": ["a1", 0]}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a2": {"en": "loaded", "ko": "불러옴"}}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a3": "3.0"}}
+      ]
+    },
+    {
+      "short": {"en": "from", "ko": "from"},
+      "kind": "solution",
+      "title": {"en": "Bring in only what you need", "ko": "필요한 함수만 불러온다"},
+      "body": [
+        {
+          "en": "from math import sqrt brings in just that name, so it is called as sqrt(9).",
+          "ko": "from math import sqrt는 그 이름만 가져오므로 sqrt(9)로 호출한다."
+        },
+        {"en": "import math as m gives the module a shorter name.", "ko": "import math as m은 모듈에 짧은 별명을 붙인다."}
+      ],
+      "key": {"en": "from module import function", "ko": "from 모듈 import 함수"},
+      "metrics": {"key": "from … import"},
+      "show": ["b1", "b2"],
+      "frames": [{"notes": {"b1": "math.sqrt(9)"}}, {"notes": {"b1": "math.sqrt(9)", "b2": "sqrt(9)"}}]
+    },
+    {
+      "short": {"en": "Built-in", "ko": "내장 함수"},
+      "kind": "idea",
+      "title": {"en": "No import needed", "ko": "import 없이 쓰는 함수"},
+      "body": [
+        {
+          "en": "Built-in functions are always available. abs(-7) is 7 and pow(2, 5) is 32.",
+          "ko": "내장 함수는 언제나 바로 쓸 수 있다. abs(-7)은 7, pow(2, 5)는 32이다."
+        },
+        {"en": "print, input, len, sum, and type are also built-in functions.", "ko": "print, input, len, sum, type도 내장 함수이다."}
+      ],
+      "key": {"en": "abs, pow, print, len", "ko": "abs, pow, print, len"},
+      "metrics": {"key": {"en": "Built-in", "ko": "내장 함수"}},
+      "show": ["c1", "c2", "c3"],
+      "frames": [
+        {"notes": {"c1": "7"}},
+        {"notes": {"c1": "7", "c2": "32"}},
+        {"notes": {"c1": "7", "c2": "32", "c3": {"en": "output", "ko": "출력"}}}
+      ]
+    },
+    {
+      "short": {"en": "System", "ko": "시스템"},
+      "kind": "idea",
+      "title": "os, sys, re",
+      "body": [
+        {
+          "en": "os works with the operating system, for example os.getcwd() gives the current folder. sys deals with the interpreter: sys.argv holds the arguments and sys.exit() ends the program.",
+          "ko": "os는 운영체제 기능을 다룬다. os.getcwd()는 현재 폴더를 알려 준다. sys는 인터프리터를 다루며 sys.argv는 실행 인자, sys.exit()는 종료이다."
+        },
+        {
+          "en": "re handles regular expressions, with functions such as findall and sub.",
+          "ko": "re는 정규 표현식을 다루며 findall, sub 같은 함수가 있다."
+        }
+      ],
+      "key": {"en": "re = regular expression", "ko": "re는 정규 표현식"},
+      "metrics": {"key": "os, sys, re"},
+      "show": ["d1", "d2", "d3"],
+      "frames": [
+        {"notes": {"d1": {"en": "folder", "ko": "폴더"}}},
+        {"notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit"}},
+        {"notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit", "d3": "findall, sub"}}
+      ]
+    },
+    {
+      "short": {"en": "Data", "ko": "데이터"},
+      "kind": "idea",
+      "title": {"en": "Numbers, dates, and formats", "ko": "수, 날짜, 데이터 형식"},
+      "body": [
+        {
+          "en": "math has cos and log, statistics has mean and median, and random has choice and random.",
+          "ko": "math에는 cos, log가 있고, statistics에는 mean, median, random에는 choice, random이 있다."
+        },
+        {
+          "en": "datetime handles dates and times. json and csv read and write those formats, and sqlite3 works with a small database.",
+          "ko": "datetime은 날짜와 시간을 다룬다. json과 csv는 해당 형식을 읽고 쓰며, sqlite3는 작은 데이터베이스를 다룬다."
+        }
+      ],
+      "key": "statistics.mean([2, 4, 9]) = 5",
+      "metrics": {"key": "math, random"},
+      "show": ["e1", "e2", "e3", "e4", "e5"],
+      "frames": [
+        {"notes": {"e1": "cos, log"}},
+        {"notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}}},
+        {"notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice"}},
+        {"notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}}},
+        {
+          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}, "e5": "JSON"}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Network", "ko": "통신, 동시 실행"},
+      "kind": "idea",
+      "title": {"en": "Communication and concurrency", "ko": "통신과 동시 실행"},
+      "body": [
+        {
+          "en": "urllib opens web addresses, socket handles low-level communication, and email builds mail messages.",
+          "ko": "urllib은 웹 주소를 열고, socket은 저수준 통신을 다루며, email은 메일 내용을 만든다."
+        },
+        {
+          "en": "threading runs work in threads and multiprocessing runs it in separate processes. logging records what the program did.",
+          "ko": "threading은 스레드로, multiprocessing은 별도 프로세스로 작업을 실행한다. logging은 프로그램의 기록을 남긴다."
+        }
+      ],
+      "key": {"en": "threading: thread. multiprocessing: process.", "ko": "threading은 스레드, multiprocessing은 프로세스"},
+      "metrics": {"key": "urllib, socket"},
+      "show": ["f1", "f2", "f3", "f4"],
+      "frames": [
+        {"notes": {"f1": "URL"}},
+        {"notes": {"f1": "URL", "f2": {"en": "network", "ko": "통신"}}},
+        {"notes": {"f1": "URL", "f2": {"en": "network", "ko": "통신"}, "f3": {"en": "thread", "ko": "스레드"}}},
+        {
+          "notes": {
+            "f1": "URL",
+            "f2": {"en": "network", "ko": "통신"},
+            "f3": {"en": "thread", "ko": "스레드"},
+            "f4": {"en": "process", "ko": "프로세스"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Scrapy", "ko": "Scrapy"},
+      "kind": "recap",
+      "title": {"en": "A framework for web crawling", "ko": "웹 크롤링 프레임워크"},
+      "body": [
+        {
+          "en": "Scrapy is a Python framework that visits web pages and extracts data. It is light, fast, and easy to extend.",
+          "ko": "Scrapy는 웹 페이지를 돌며 데이터를 뽑아내는 Python 프레임워크이다. 가볍고 빠르며 확장하기 쉽다."
+        },
+        {
+          "en": "It is not part of the standard library, so it must be installed with pip.",
+          "ko": "표준 라이브러리가 아니므로 pip로 따로 설치해야 한다."
+        }
+      ],
+      "key": {"en": "Scrapy = web crawling", "ko": "Scrapy는 웹 크롤링"},
+      "metrics": {"key": "Scrapy"},
+      "show": ["g1", "g2", "g3"],
+      "flows": [{"from": "g1", "to": "g2", "color": "blue"}, {"from": "g2", "to": "g3", "color": "orange"}],
+      "frames": [
+        {"at": {"p": ["g1", 0]}},
+        {"at": {"p": ["g2", 0]}, "notes": {"g2": {"en": "crawl", "ko": "크롤링"}}},
+        {"at": {"p": ["g3", 0]}, "notes": {"g3": {"en": "extracted", "ko": "추출"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which module handles regular expressions?", "ko": "정규 표현식을 다루는 모듈은?"},
+      "choices": ["os", "re", "sys", "csv"],
+      "answer": 1,
+      "why": {"en": "re stands for regular expression.", "ko": "re는 regular expression의 줄임말이다."}
+    },
+    {
+      "q": {"en": "Which can be used without import?", "ko": "import 없이 쓸 수 있는 함수는?"},
+      "choices": ["sqrt()", "getcwd()", "choice()", "abs()"],
+      "answer": 3,
+      "why": {"en": "abs is a built-in function.", "ko": "abs는 내장 함수이다."}
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "python-control",
+  "title": {"en": "Python range, if, while", "ko": "Python range, if, while"},
+  "subtitle": {"en": "Numbers in order, conditions from the top", "ko": "차례로 나오는 수, 위에서부터 보는 조건"},
+  "learn": [{"en": "Three forms of range", "ko": "range의 세 가지 형태"}, {"en": "for and range", "ko": "for와 range"}, "if, elif, else", "while"],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "range(4)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": "range(2, 6)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "a3", "label": "range(1, 10, 3)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": "range(3)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "i", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "print(i)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "range(1, 8)", "color": "blue", "x": -4, "y": 2},
+    {"id": "c2", "label": "n % 3 == 0", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "c3", "label": "count += 1", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "c4", "label": "return count", "color": "green", "x": 4.4, "y": 2},
+    {"id": "d1", "label": "if t >= 30", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": "elif t >= 20", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "else", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": "t >= 30", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "t >= 20", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "\"warm\"", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "f2", "label": "n = n // 2", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "f1", "label": "n > 0 ?", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "f3", "label": {"en": "End", "ko": "종료"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "g1", "label": "for", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "g2", "label": "while", "color": "orange", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t", "label": "i", "color": "orange"},
+    {"id": "n", "label": "n", "color": "orange"},
+    {"id": "v", "label": "t", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "range", "ko": "range"},
+      "kind": "idea",
+      "title": {"en": "start, stop, step", "ko": "시작, 끝, 간격"},
+      "body": [
+        {
+          "en": "range(stop) counts from 0, range(start, stop) from start, and range(start, stop, step) jumps by step. The stop value is never included.",
+          "ko": "range(끝)은 0부터, range(시작, 끝)은 시작부터 세고, range(시작, 끝, 간격)은 간격만큼 건너뛴다. 끝 값은 포함하지 않는다."
+        },
+        {
+          "en": "It returns a range object that produces each number when it is needed. Use list(range(4)) to see them all.",
+          "ko": "range는 필요할 때 수를 하나씩 만들어 내는 range 객체를 반환한다. 전체를 보려면 list(range(4))로 바꾼다."
+        }
+      ],
+      "key": {"en": "Goes up to stop − 1", "ko": "끝 − 1까지"},
+      "metrics": {"key": "range()"},
+      "show": ["a1", "a2", "a3"],
+      "frames": [
+        {"notes": {"a1": "0, 1, 2, 3"}},
+        {"notes": {"a1": "0, 1, 2, 3", "a2": "2, 3, 4, 5"}},
+        {"notes": {"a1": "0, 1, 2, 3", "a2": "2, 3, 4, 5", "a3": "1, 4, 7"}}
+      ]
+    },
+    {
+      "short": {"en": "for", "ko": "for"},
+      "kind": "solution",
+      "title": {"en": "for repeats once per number", "ko": "수 하나마다 한 번씩 반복한다"},
+      "body": [
+        {
+          "en": "for i in range(3): puts 0, 1, and 2 in i in turn and runs the body each time.",
+          "ko": "for i in range(3):은 i에 0, 1, 2를 차례로 넣으며 본문을 실행한다."
+        },
+        {"en": "The body runs three times, and the loop ends when the numbers run out.", "ko": "본문은 세 번 실행되고, 수가 떨어지면 반복이 끝난다."}
+      ],
+      "key": {"en": "range(3) → 3 times", "ko": "range(3) → 3번"},
+      "metrics": {"key": "for i in range()"},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": "0"}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": "0"}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": "1"}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": "0, 1"}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": "2"}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": "0, 1, 2"}}
+      ]
+    },
+    {
+      "short": {"en": "Count", "ko": "개수 세기"},
+      "kind": "solution",
+      "title": {"en": "Count the multiples of 3", "ko": "3의 배수 세기"},
+      "body": [
+        {
+          "en": "for n in range(1, 8): checks each number from 1 to 7. n % 3 == 0 means that the remainder is 0, so n is a multiple of 3.",
+          "ko": "for n in range(1, 8):은 1부터 7까지 하나씩 검사한다. n % 3 == 0은 나머지가 0이라는 뜻이므로 n은 3의 배수이다."
+        },
+        {
+          "en": "count goes up only when the condition is true, for 3 and 6. The result is 2.",
+          "ko": "조건이 참인 3과 6에서만 count가 늘어나 결과는 2이다."
+        }
+      ],
+      "key": {"en": "To include end: range(start, end + 1)", "ko": "끝까지 포함하려면 range(시작, 끝 + 1)"},
+      "metrics": {"key": "%"},
+      "show": ["c1", "c2", "c3", "c4"],
+      "flows": [
+        {"from": "c1", "to": "c2", "color": "blue"},
+        {"from": "c2", "to": "c3", "color": "orange"},
+        {"from": "c3", "to": "c4", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"n": ["c1", 0]}, "notes": {"c1": "1 … 7"}},
+        {"at": {"n": ["c2", 0]}, "notes": {"c2": "n = 3, 6"}},
+        {"at": {"n": ["c3", 0]}, "notes": {"c3": "0 → 2"}},
+        {"at": {"n": ["c4", 0]}, "notes": {"c4": "2"}}
+      ]
+    },
+    {
+      "short": {"en": "if", "ko": "if"},
+      "kind": "idea",
+      "title": "if, elif, else",
+      "body": [
+        {
+          "en": "if checks a condition, elif checks another when the earlier ones were false, and else handles everything that remains.",
+          "ko": "if는 조건을 검사하고, elif는 앞의 조건이 거짓일 때 다른 조건을 검사하며, else는 나머지를 처리한다."
+        },
+        {
+          "en": "elif may appear many times, and both elif and else may be left out.",
+          "ko": "elif는 여러 번 쓸 수 있고, elif와 else는 생략할 수 있다."
+        }
+      ],
+      "key": {"en": "else has no condition", "ko": "else에는 조건을 적지 않는다"},
+      "metrics": {"key": "elif"},
+      "show": ["d1", "d2", "d3"],
+      "frames": [
+        {"notes": {"d1": "\"hot\""}},
+        {"notes": {"d1": "\"hot\"", "d2": "\"warm\""}},
+        {"notes": {"d1": "\"hot\"", "d2": "\"warm\"", "d3": "\"cool\""}}
+      ]
+    },
+    {
+      "short": {"en": "First true", "ko": "첫 참"},
+      "kind": "problem",
+      "title": {"en": "Only the first true block runs", "ko": "처음 참인 블록만 실행된다"},
+      "body": [
+        {
+          "en": "For t = 26, t >= 30 is false, so the next condition is checked. t >= 20 is true and \"warm\" is chosen.",
+          "ko": "t = 26이면 t >= 30이 거짓이라 다음 조건으로 넘어간다. t >= 20이 참이므로 \"warm\"이 선택된다."
+        },
+        {
+          "en": "The conditions below are not checked any more. So the order of the conditions matters.",
+          "ko": "그 아래 조건은 더 검사하지 않는다. 그래서 조건을 적는 순서가 중요하다."
+        }
+      ],
+      "key": {"en": "From the top, once", "ko": "위에서부터 한 블록만"},
+      "metrics": {"k": "t = 26"},
+      "show": ["e1", "e2", "e3"],
+      "flows": [{"from": "e1", "to": "e2", "color": "red"}, {"from": "e2", "to": "e3", "color": "green"}],
+      "frames": [
+        {"at": {"v": ["e1", 0]}, "notes": {"e1": {"en": "false", "ko": "거짓"}}},
+        {"at": {"v": ["e2", 0]}, "notes": {"e2": {"en": "true", "ko": "참"}}},
+        {"at": {"v": ["e3", 0]}, "notes": {"e3": {"en": "chosen", "ko": "선택"}}}
+      ]
+    },
+    {
+      "short": {"en": "while", "ko": "while"},
+      "kind": "solution",
+      "title": {"en": "Repeat while the condition is true", "ko": "조건이 참인 동안 반복한다"},
+      "body": [
+        {
+          "en": "while n > 0: runs the body as long as the condition is true and leaves the loop when it becomes false.",
+          "ko": "while n > 0:은 조건이 참인 동안 본문을 반복하고, 거짓이 되면 반복을 끝내고 다음 문장으로 간다."
+        },
+        {
+          "en": "Starting from n = 5, n = n // 2 gives 2, 1, and 0. If n never changed, the loop would not end.",
+          "ko": "n = 5에서 시작해 n = n // 2를 하면 2, 1, 0이 된다. n이 바뀌지 않으면 반복이 끝나지 않는다."
+        }
+      ],
+      "key": "5 → 2 → 1 → 0",
+      "metrics": {"key": "while"},
+      "show": ["f1", "f2", "f3"],
+      "flows": [
+        {"from": "f1", "to": "f2", "color": "orange"},
+        {"from": "f2", "to": "f1", "color": "blue"},
+        {"from": "f1", "to": "f3", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"n": ["f1", 0]}, "notes": {"f1": "n = 5"}},
+        {"at": {"n": ["f2", 0]}, "notes": {"f2": "n = 2"}},
+        {"at": {"n": ["f1", 0]}, "notes": {"f1": "n = 2"}},
+        {"at": {"n": ["f2", 0]}, "notes": {"f2": "n = 1"}},
+        {"at": {"n": ["f1", 0]}, "notes": {"f1": "n = 1"}},
+        {"at": {"n": ["f2", 0]}, "notes": {"f2": "n = 0"}},
+        {"at": {"n": ["f1", 0]}, "notes": {"f1": {"en": "0: false", "ko": "0: 거짓"}}},
+        {"at": {"n": ["f3", 0]}}
+      ]
+    },
+    {
+      "short": "for, while",
+      "kind": "recap",
+      "title": {"en": "Which loop to use?", "ko": "어떤 반복문을 쓸까"},
+      "body": [
+        {
+          "en": "Use for when the number of repetitions or the data is known, and while when it is not decided in advance.",
+          "ko": "반복 횟수나 데이터가 정해져 있으면 for, 횟수가 미리 정해지지 않았으면 while을 쓴다."
+        },
+        {
+          "en": "break leaves a loop at once, and continue skips to the next repetition.",
+          "ko": "break는 반복을 바로 끝내고, continue는 다음 반복으로 건너뛴다."
+        }
+      ],
+      "key": {"en": "for: known count. while: condition.", "ko": "for는 횟수, while은 조건"},
+      "metrics": {"key": "break, continue"},
+      "show": ["g1", "g2"],
+      "frames": [
+        {"notes": {"g1": {"en": "count known", "ko": "횟수 정해짐"}}},
+        {"notes": {"g1": {"en": "count known", "ko": "횟수 정해짐"}, "g2": {"en": "condition", "ko": "조건으로 판단"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is sum(range(2, 9, 3))?", "ko": "sum(range(2, 9, 3))의 값은?"},
+      "choices": ["15", "14", "10", "24"],
+      "answer": 0,
+      "why": {"en": "2 + 5 + 8 = 15.", "ko": "2 + 5 + 8 = 15이다."}
+    },
+    {
+      "q": {
+        "en": "x = 75. if x >= 60: \"C\", elif x >= 70: \"B\". What is chosen?",
+        "ko": "x = 75이다. if x >= 60: \"C\", elif x >= 70: \"B\"이면 무엇이 선택되는가?"
+      },
+      "choices": ["B", "C", {"en": "Both", "ko": "둘 다"}, {"en": "None", "ko": "없음"}],
+      "answer": 1,
+      "why": {"en": "The first true condition is x >= 60.", "ko": "처음 참이 되는 조건이 x >= 60이다."}
+    }
+  ]
+}

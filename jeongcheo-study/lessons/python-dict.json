@@ -1,0 +1,199 @@
+{
+  "id": "python-dict",
+  "title": {"en": "Python Dictionaries", "ko": "Python 딕셔너리"},
+  "subtitle": {"en": "Find a value by its key", "ko": "키로 값을 찾는다"},
+  "learn": [{"en": "Key and value", "ko": "키와 값"}, {"en": "Access and get", "ko": "접근과 get"}, "keys, values, items", "pop, update"],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": {"en": "Key", "ko": "키"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "a2", "label": {"en": "Value", "ko": "값"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "b1", "label": "\"kim\"", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": {"en": "Hash", "ko": "해시"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "95", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "str, int, tuple", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "list", "color": "red", "x": 0, "y": 1.8},
+    {"id": "c3", "label": {"en": "Same key", "ko": "같은 키"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "d[\"park\"]", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "d2", "label": "d.get(\"park\", 0)", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "e1", "label": "keys( )", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "values( )", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "items( )", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "f1", "label": "d[\"lee\"] = 80", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "f2", "label": "pop(\"kim\")", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "f3", "label": "update({…})", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "g1", "label": {"en": "Order", "ko": "순서"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "g2", "label": {"en": "Index", "ko": "인덱스"}, "color": "red", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "key", "ko": "키"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Structure", "ko": "구조"},
+      "kind": "idea",
+      "title": {"en": "{key: value, …}", "ko": "{키: 값, …}"},
+      "body": [
+        {
+          "en": "A dictionary stores pairs of a key and a value in braces, such as d = {\"kim\": 95, \"lee\": 70}.",
+          "ko": "딕셔너리는 d = {\"kim\": 95, \"lee\": 70}처럼 중괄호 안에 키와 값을 짝지어 저장한다."
+        },
+        {
+          "en": "A key and its value are joined by a colon, pairs are separated by commas, and values may be of any type.",
+          "ko": "키와 값은 콜론으로, 쌍과 쌍은 쉼표로 구분한다. 값에는 어떤 자료형이든 넣을 수 있다."
+        }
+      ],
+      "key": {"en": "{ } with a colon = dict", "ko": "콜론이 있는 { }는 딕셔너리"},
+      "metrics": {"key": {"en": "key: value", "ko": "키: 값"}},
+      "show": ["a1", "a2"],
+      "frames": [{"notes": {"a1": "\"kim\""}}, {"notes": {"a1": "\"kim\"", "a2": "95"}}]
+    },
+    {
+      "short": {"en": "Lookup", "ko": "검색"},
+      "kind": "solution",
+      "title": {"en": "A hash table finds it at once", "ko": "해시 테이블로 바로 찾는다"},
+      "body": [
+        {
+          "en": "d[\"kim\"] changes the key into a hash value and goes straight to the place where 95 is stored.",
+          "ko": "d[\"kim\"]은 키를 해시값으로 바꾸어 95가 저장된 곳으로 바로 간다."
+        },
+        {
+          "en": "Searching stays fast even with many pairs, but the table needs more memory than a list.",
+          "ko": "쌍이 많아도 검색이 빠르지만, 해시 테이블을 쓰므로 리스트보다 메모리를 많이 쓴다."
+        }
+      ],
+      "key": {"en": "Fast search, more memory", "ko": "검색은 빠르고 메모리는 많이 쓴다"},
+      "metrics": {"key": {"en": "Hash table", "ko": "해시 테이블"}},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "purple"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "hash(key)", "ko": "hash(키)"}}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Keys", "ko": "키의 규칙"},
+      "kind": "problem",
+      "title": {"en": "What can be a key?", "ko": "무엇이 키가 될 수 있는가"},
+      "body": [
+        {
+          "en": "A key must be immutable, such as a string, a number, or a tuple. A list used as a key raises TypeError.",
+          "ko": "키는 문자열, 숫자, 튜플처럼 변경 불가능한 값이어야 한다. 리스트를 키로 쓰면 TypeError가 발생한다."
+        },
+        {
+          "en": "Keys are unique. If the same key is written again, the later value replaces the earlier one.",
+          "ko": "키는 중복될 수 없다. 같은 키를 다시 쓰면 나중 값이 앞의 값을 덮어쓴다."
+        }
+      ],
+      "key": {"en": "Key: immutable and unique", "ko": "키는 변경 불가, 중복 불가"},
+      "metrics": {"key": "TypeError"},
+      "show": ["c1", "c2", "c3"],
+      "frames": [
+        {"notes": {"c1": {"en": "OK", "ko": "가능"}}},
+        {"notes": {"c1": {"en": "OK", "ko": "가능"}, "c2": {"en": "not allowed", "ko": "불가"}}},
+        {
+          "notes": {"c1": {"en": "OK", "ko": "가능"}, "c2": {"en": "not allowed", "ko": "불가"}, "c3": {"en": "overwrites", "ko": "덮어씀"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Missing key", "ko": "없는 키"},
+      "kind": "problem",
+      "title": {"en": "[ ] stops, get does not", "ko": "[ ]는 멈추고 get은 넘어간다"},
+      "body": [
+        {
+          "en": "For d = {\"kim\": 95, \"lee\": 70}, d[\"park\"] raises KeyError because there is no such key.",
+          "ko": "d = {\"kim\": 95, \"lee\": 70}에서 d[\"park\"]은 그런 키가 없어 KeyError가 발생한다."
+        },
+        {
+          "en": "d.get(\"park\", 0) returns the default value 0 instead. Without a default, get returns None.",
+          "ko": "d.get(\"park\", 0)은 대신 기본값 0을 반환한다. 기본값을 적지 않으면 None을 반환한다."
+        }
+      ],
+      "key": {"en": "get(key, default)", "ko": "get(키, 기본값)"},
+      "metrics": {"key": "KeyError"},
+      "show": ["d1", "d2"],
+      "frames": [{"notes": {"d1": "KeyError"}}, {"notes": {"d1": "KeyError", "d2": "0"}}]
+    },
+    {
+      "short": {"en": "Views", "ko": "목록 메서드"},
+      "kind": "idea",
+      "title": "keys, values, items",
+      "body": [
+        {
+          "en": "keys() returns all keys, values() returns all values, and items() returns the pairs as tuples.",
+          "ko": "keys()는 모든 키, values()는 모든 값, items()는 키와 값의 쌍을 튜플로 묶어 반환한다."
+        },
+        {
+          "en": "for k, v in d.items(): visits each pair. print(d.keys()) shows dict_keys(['kim', 'lee']).",
+          "ko": "for k, v in d.items():로 쌍을 차례로 방문한다. print(d.keys())는 dict_keys(['kim', 'lee'])로 나온다."
+        }
+      ],
+      "key": {"en": "items() → (key, value)", "ko": "items() → (키, 값)"},
+      "metrics": {"key": "dict_keys"},
+      "show": ["e1", "e2", "e3"],
+      "frames": [
+        {"notes": {"e1": "'kim', 'lee'"}},
+        {"notes": {"e1": "'kim', 'lee'", "e2": "95, 70"}},
+        {"notes": {"e1": "'kim', 'lee'", "e2": "95, 70", "e3": "('kim', 95)…"}}
+      ]
+    },
+    {
+      "short": {"en": "Change", "ko": "변경"},
+      "kind": "idea",
+      "title": {"en": "Assign, pop, update", "ko": "대입, pop, update"},
+      "body": [
+        {
+          "en": "d[\"lee\"] = 80 changes the value if the key exists and adds a new pair if it does not.",
+          "ko": "d[\"lee\"] = 80은 키가 있으면 값을 바꾸고 없으면 새 쌍을 추가한다."
+        },
+        {
+          "en": "pop(\"kim\") removes the pair and returns 95. update({\"choi\": 60}) merges the pairs of another dictionary.",
+          "ko": "pop(\"kim\")은 쌍을 지우고 값 95를 반환한다. update({\"choi\": 60})는 다른 딕셔너리의 쌍을 합친다."
+        }
+      ],
+      "key": {"en": "pop returns the value", "ko": "pop은 값을 반환한다"},
+      "metrics": {"key": "pop, update"},
+      "show": ["f1", "f2", "f3"],
+      "frames": [
+        {"notes": {"f1": "70 → 80"}},
+        {"notes": {"f1": "70 → 80", "f2": {"en": "returns 95", "ko": "95를 반환"}}},
+        {"notes": {"f1": "70 → 80", "f2": {"en": "returns 95", "ko": "95를 반환"}, "f3": {"en": "merged", "ko": "합침"}}}
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "순서"},
+      "kind": "recap",
+      "title": {"en": "No index, no slicing", "ko": "인덱스도 슬라이싱도 없다"},
+      "body": [
+        {
+          "en": "Values are read by key, not by position, so d[0] looks for the key 0 and slicing is impossible.",
+          "ko": "위치가 아니라 키로 읽으므로 d[0]은 키 0을 찾으며, 슬라이싱은 할 수 없다."
+        },
+        {
+          "en": "Before Python 3.7 the order of the pairs was not guaranteed. From 3.7 the order of insertion is kept.",
+          "ko": "Python 3.7 전에는 쌍의 순서가 보장되지 않았다. 3.7부터는 넣은 순서가 유지된다."
+        }
+      ],
+      "key": {"en": "3.7 and later: insertion order", "ko": "3.7부터 삽입 순서 유지"},
+      "metrics": {"key": {"en": "d[key]", "ko": "d[키]"}},
+      "show": ["g1", "g2"],
+      "frames": [
+        {"notes": {"g1": {"en": "from 3.7", "ko": "3.7부터 유지"}}},
+        {"notes": {"g1": {"en": "from 3.7", "ko": "3.7부터 유지"}, "g2": {"en": "none", "ko": "없음"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which cannot be a dictionary key?", "ko": "딕셔너리의 키로 쓸 수 없는 것은?"},
+      "choices": ["\"age\"", "(1, 2)", "[1, 2]", "3.14"],
+      "answer": 2,
+      "why": {"en": "A list is mutable.", "ko": "리스트는 변경 가능한 자료형이다."}
+    },
+    {
+      "q": {"en": "d = {\"x\": 1}; what does d.get(\"y\") return?", "ko": "d = {\"x\": 1}일 때 d.get(\"y\")의 결과는?"},
+      "choices": ["0", "None", "KeyError", "\"y\""],
+      "answer": 1,
+      "why": {"en": "Without a default value, get returns None.", "ko": "기본값이 없으면 get은 None을 반환한다."}
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "python-scope",
+  "title": {"en": "Python Variable Scope", "ko": "Python 변수의 범위"},
+  "subtitle": {"en": "Inside a function, outside a function", "ko": "함수 안의 변수, 함수 밖의 변수"},
+  "learn": [
+    {"en": "Global variables", "ko": "전역 변수"},
+    {"en": "Local variables", "ko": "지역 변수"},
+    {"en": "The global keyword", "ko": "global 키워드"},
+    {"en": "globals() and locals()", "ko": "globals()와 locals()"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a0", "label": "x = 1", "color": "blue", "x": 0, "y": 0},
+    {"id": "a1", "label": "f( )", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "a2", "label": "g( )", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "b1", "label": {"en": "Call", "ko": "호출"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "y = 5", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": {"en": "End", "ko": "종료"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": {"en": "x = 1 (global)", "ko": "x = 1 (전역)"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "c2", "label": {"en": "x = 9 (local)", "ko": "x = 9 (지역)"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "d1", "label": {"en": "No global", "ko": "global 없음"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "d2", "label": "global x", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "e1", "label": "n = 10", "color": "blue", "x": -4, "y": 2},
+    {"id": "e2", "label": "f( )", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "e3", "label": "g( )", "color": "green", "x": 1.6, "y": 2},
+    {"id": "e4", "label": "n", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "f1", "label": "globals( )", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "f2", "label": "locals( )", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "g1", "label": {"en": "Global", "ko": "전역"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "g2", "label": {"en": "Local", "ko": "지역"}, "color": "orange", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Global", "ko": "전역 변수"},
+      "kind": "idea",
+      "title": {"en": "Usable in the whole program", "ko": "프로그램 전체에서 쓴다"},
+      "body": [
+        {
+          "en": "A global variable is created outside functions, and any function can read it.",
+          "ko": "전역 변수는 함수 밖에서 만든 변수이며, 어느 함수에서나 읽을 수 있다."
+        },
+        {
+          "en": "Because several parts of the program share it, a change in one place affects the others.",
+          "ko": "프로그램의 여러 부분이 공유하므로 한 곳에서 바꾸면 다른 곳에도 영향을 준다."
+        }
+      ],
+      "key": {"en": "Created outside functions", "ko": "함수 밖에서 만든다"},
+      "metrics": {"key": {"en": "Global", "ko": "전역"}},
+      "show": ["a0", "a1", "a2"],
+      "flows": [{"from": "a0", "to": "a1", "color": "blue"}, {"from": "a0", "to": "a2", "color": "blue"}],
+      "frames": [
+        {"notes": {"a0": {"en": "shared", "ko": "공유"}}},
+        {"notes": {"a1": {"en": "reads 1", "ko": "1을 읽음"}}},
+        {"notes": {"a2": {"en": "reads 1", "ko": "1을 읽음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Local", "ko": "지역 변수"},
+      "kind": "idea",
+      "title": {"en": "Lives only during the call", "ko": "호출하는 동안만 존재한다"},
+      "body": [
+        {
+          "en": "A local variable is created inside a function when it is called and disappears when the function ends.",
+          "ko": "지역 변수는 함수가 호출될 때 함수 안에서 만들어지고, 함수가 끝나면 사라진다."
+        },
+        {"en": "Using it outside the function raises NameError.", "ko": "함수 밖에서 쓰면 NameError가 발생한다."}
+      ],
+      "key": {"en": "Created inside, used inside", "ko": "안에서 만들고 안에서만 쓴다"},
+      "metrics": {"key": "NameError"},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "created", "ko": "생성"}}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "removed", "ko": "소멸"}}}
+      ]
+    },
+    {
+      "short": {"en": "Same name", "ko": "같은 이름"},
+      "kind": "problem",
+      "title": {"en": "The local variable comes first", "ko": "지역 변수가 먼저다"},
+      "body": [
+        {
+          "en": "If a function runs x = 9 while a global x = 1 exists, a new local x is created. Inside the function x is 9.",
+          "ko": "전역 변수 x = 1이 있는데 함수 안에서 x = 9를 실행하면 새 지역 변수 x가 만들어진다. 함수 안에서 x는 9이다."
+        },
+        {
+          "en": "The global x is still 1 after the call. To avoid this confusion, use different names.",
+          "ko": "호출이 끝나도 전역 변수 x는 그대로 1이다. 헷갈리지 않게 이름을 다르게 짓는 것이 좋다."
+        }
+      ],
+      "key": {"en": "Assignment inside = local", "ko": "함수 안에서 대입하면 지역 변수"},
+      "metrics": {"k": "x"},
+      "show": ["c1", "c2"],
+      "frames": [
+        {"notes": {"c1": {"en": "still 1", "ko": "그대로 1"}}},
+        {"notes": {"c1": {"en": "still 1", "ko": "그대로 1"}, "c2": {"en": "used inside", "ko": "안에서 사용"}}}
+      ]
+    },
+    {
+      "short": {"en": "global", "ko": "global"},
+      "kind": "solution",
+      "title": {"en": "Change the global variable", "ko": "전역 변수를 바꾸려면"},
+      "body": [
+        {
+          "en": "n += 1 inside a function raises UnboundLocalError when n is global, because the assignment makes n local.",
+          "ko": "n이 전역 변수일 때 함수 안에서 n += 1을 하면 UnboundLocalError가 발생한다. 대입 때문에 n이 지역 변수로 취급되기 때문이다."
+        },
+        {
+          "en": "Write global n first, and then n += 1 changes the global variable. Reading needs no global.",
+          "ko": "global n을 먼저 적으면 n += 1이 전역 변수를 바꾼다. 읽기만 할 때는 global이 필요 없다."
+        }
+      ],
+      "key": {"en": "global name → then assign", "ko": "global 변수명 → 그다음 대입"},
+      "metrics": {"key": "global"},
+      "show": ["d1", "d2"],
+      "frames": [
+        {"notes": {"d1": {"en": "error", "ko": "오류"}}},
+        {"notes": {"d1": {"en": "error", "ko": "오류"}, "d2": {"en": "changed", "ko": "변경됨"}}}
+      ]
+    },
+    {
+      "short": {"en": "Trace", "ko": "실행 추적"},
+      "kind": "solution",
+      "title": {"en": "Follow the value of n", "ko": "n의 값을 따라가기"},
+      "body": [
+        {
+          "en": "n = 10. f() runs n = 3; return n. g() runs global n; n = n + 5; return n.",
+          "ko": "n = 10이다. f()는 n = 3; return n을, g()는 global n; n = n + 5; return n을 실행한다."
+        },
+        {
+          "en": "f() returns 3 but leaves the global n at 10. g() returns 15 and changes the global n to 15.",
+          "ko": "f()는 3을 반환하지만 전역 변수 n은 10 그대로이다. g()는 15를 반환하고 전역 변수 n도 15로 바꾼다."
+        }
+      ],
+      "key": "f() → 3, g() → 15, n → 15",
+      "metrics": {"k": "n"},
+      "show": ["e1", "e2", "e3", "e4"],
+      "flows": [
+        {"from": "e1", "to": "e2", "color": "blue"},
+        {"from": "e2", "to": "e3", "color": "orange"},
+        {"from": "e3", "to": "e4", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["e1", 0]}, "notes": {"e1": "10"}},
+        {"at": {"t": ["e2", 0]}, "notes": {"e2": {"en": "returns 3", "ko": "3 반환"}}},
+        {"at": {"t": ["e3", 0]}, "notes": {"e3": {"en": "returns 15", "ko": "15 반환"}}},
+        {"at": {"t": ["e4", 0]}, "notes": {"e4": "15"}}
+      ]
+    },
+    {
+      "short": {"en": "Inspect", "ko": "확인 함수"},
+      "kind": "idea",
+      "title": {"en": "globals() and locals()", "ko": "globals()와 locals()"},
+      "body": [
+        {
+          "en": "globals() returns the global variables as a dictionary, and locals() returns the local ones.",
+          "ko": "globals()는 전역 변수를, locals()는 지역 변수를 딕셔너리로 반환한다."
+        },
+        {
+          "en": "Inside a function, globals()['x'] reads the global x even when a local x exists.",
+          "ko": "함수 안에 지역 변수 x가 있어도 globals()['x']로 전역 변수 x를 읽을 수 있다."
+        }
+      ],
+      "key": {"en": "Both return a dict", "ko": "둘 다 딕셔너리를 반환한다"},
+      "metrics": {"key": "globals()['x']"},
+      "show": ["f1", "f2"],
+      "frames": [
+        {"notes": {"f1": {"en": "global x", "ko": "전역 x"}}},
+        {"notes": {"f1": {"en": "global x", "ko": "전역 x"}, "f2": {"en": "local x", "ko": "지역 x"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Global and local", "ko": "전역과 지역"},
+      "body": [
+        {
+          "en": "A global variable lasts until the program ends, and can be read anywhere.",
+          "ko": "전역 변수는 프로그램이 끝날 때까지 남고 어디서나 읽을 수 있다."
+        },
+        {
+          "en": "A local variable belongs to one call of one function, so it does not disturb other code.",
+          "ko": "지역 변수는 한 함수의 한 번의 호출에 속하므로 다른 코드에 영향을 주지 않는다."
+        }
+      ],
+      "key": {"en": "Prefer local variables", "ko": "되도록 지역 변수를 쓴다"},
+      "metrics": {"key": {"en": "Scope", "ko": "범위"}},
+      "show": ["g1", "g2"],
+      "frames": [
+        {"notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}}},
+        {"notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}, "g2": {"en": "during a call", "ko": "호출 동안"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "k = 7; def f(): k = 2. After calling f(), what is k?", "ko": "k = 7; def f(): k = 2이다. f()를 호출한 뒤 k의 값은?"},
+      "choices": ["2", "7", "None", {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "k = 2 creates a local variable.", "ko": "k = 2는 지역 변수를 만든다."}
+    },
+    {
+      "q": {
+        "en": "Which keyword is needed to assign to a global variable inside a function?",
+        "ko": "함수 안에서 전역 변수에 값을 대입하려면 필요한 키워드는?"
+      },
+      "choices": ["static", "extern", "global", "def"],
+      "answer": 2,
+      "why": {"en": "Declare it with global before assigning.", "ko": "대입하기 전에 global로 선언한다."}
+    }
+  ]
+}

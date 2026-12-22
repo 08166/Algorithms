@@ -1,0 +1,198 @@
+{
+  "id": "python-list",
+  "title": {"en": "Python Lists", "ko": "Python 리스트"},
+  "subtitle": {"en": "An ordered row whose elements can change", "ko": "순서가 있고 원소를 바꿀 수 있는 줄"},
+  "learn": [{"en": "Structure of a list", "ko": "리스트의 구조"}, "append, extend, insert", "remove, pop, index", "sort, reverse, sorted"],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a0", "label": "10", "color": "blue", "x": -4, "y": 2},
+    {"id": "a1", "label": "\"A\"", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "a2", "label": "3.5", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "a3", "label": "[1, 2]", "color": "blue", "x": 4.4, "y": 2},
+    {"id": "b1", "label": "a[1]", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "a[1] = 9", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "len(a)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "append(4)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "insert(1, 9)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "extend([5, 6])", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "append([3, 4])", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "d2", "label": "extend([3, 4])", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "e1", "label": "remove(7)", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "pop(0)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "index(8)", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "f1", "label": "sort( )", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "f2", "label": "reverse( )", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "f3", "label": "sorted(a)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "g1", "label": "for x in a:", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": "print(x)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g3", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": "x", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Structure", "ko": "구조"},
+      "kind": "idea",
+      "title": {"en": "[value1, value2, …]", "ko": "[값1, 값2, …]"},
+      "body": [
+        {
+          "en": "A list puts elements in square brackets, separated by commas. The order of insertion is kept, and the index starts at 0.",
+          "ko": "리스트는 대괄호 안에 원소를 쉼표로 구분해 적는다. 넣은 순서가 유지되고 인덱스는 0부터 시작한다."
+        },
+        {
+          "en": "Different types may be mixed, and a list may contain another list.",
+          "ko": "서로 다른 자료형을 섞어 넣을 수 있고, 리스트 안에 리스트를 넣을 수도 있다."
+        }
+      ],
+      "key": {"en": "[ ]: ordered, mutable", "ko": "[ ]는 순서 있음, 변경 가능"},
+      "metrics": {"key": "list"},
+      "show": ["a0", "a1", "a2", "a3"],
+      "frames": [
+        {"notes": {"a0": {"en": "index 0", "ko": "인덱스 0"}}},
+        {"notes": {"a0": {"en": "index 0", "ko": "인덱스 0"}, "a1": "str"}},
+        {"notes": {"a0": {"en": "index 0", "ko": "인덱스 0"}, "a1": "str", "a2": "float"}},
+        {"notes": {"a0": {"en": "index 0", "ko": "인덱스 0"}, "a1": "str", "a2": "float", "a3": "list"}}
+      ]
+    },
+    {
+      "short": {"en": "Access", "ko": "접근과 수정"},
+      "kind": "solution",
+      "title": {"en": "Read, replace, count", "ko": "읽고, 바꾸고, 세기"},
+      "body": [
+        {"en": "For a = [4, 7, 8], a[1] is 7 and a[1:] is [7, 8].", "ko": "a = [4, 7, 8]일 때 a[1]은 7, a[1:]은 [7, 8]이다."},
+        {
+          "en": "a[1] = 9 replaces the element, giving [4, 9, 8]. len(a) returns the number of elements, 3.",
+          "ko": "a[1] = 9는 원소를 바꾸어 [4, 9, 8]이 된다. len(a)는 원소의 개수 3을 반환한다."
+        }
+      ],
+      "key": {"en": "Assign by index = replace", "ko": "인덱스에 대입하면 원소가 바뀐다"},
+      "metrics": {"key": "a[i], len()"},
+      "show": ["b1", "b2", "b3"],
+      "frames": [{"notes": {"b1": "7"}}, {"notes": {"b1": "7", "b2": "[4, 9, 8]"}}, {"notes": {"b1": "7", "b2": "[4, 9, 8]", "b3": "3"}}]
+    },
+    {
+      "short": {"en": "Add", "ko": "추가"},
+      "kind": "idea",
+      "title": "append, insert, extend",
+      "body": [
+        {
+          "en": "append adds one element at the end, and insert(position, value) puts it at that index and moves the rest back.",
+          "ko": "append는 끝에 원소 하나를 추가하고, insert(위치, 값)는 그 인덱스에 넣으며 뒤의 원소를 민다."
+        },
+        {
+          "en": "extend adds every element of another list. For [1, 2, 3], the three calls give the results shown, each from the original.",
+          "ko": "extend는 다른 리스트의 모든 원소를 추가한다. [1, 2, 3]에 각각 따로 실행하면 그림과 같은 결과가 된다."
+        }
+      ],
+      "key": {"en": "insert(index, value)", "ko": "insert(인덱스, 값)"},
+      "metrics": {"k": "[1, 2, 3]"},
+      "show": ["c1", "c2", "c3"],
+      "frames": [
+        {"notes": {"c1": "[1,2,3,4]"}},
+        {"notes": {"c1": "[1,2,3,4]", "c2": "[1,9,2,3]"}},
+        {"notes": {"c1": "[1,2,3,4]", "c2": "[1,9,2,3]", "c3": "[1,2,3,5,6]"}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "problem",
+      "title": {"en": "append or extend?", "ko": "append와 extend의 차이"},
+      "body": [
+        {
+          "en": "Start from a = [1, 2]. append([3, 4]) adds the list itself as one element, so the length becomes 3.",
+          "ko": "a = [1, 2]에서 시작한다. append([3, 4])는 리스트 자체를 원소 하나로 넣으므로 길이가 3이 된다."
+        },
+        {
+          "en": "extend([3, 4]) takes the elements out and adds them one by one, so the length becomes 4.",
+          "ko": "extend([3, 4])는 원소를 꺼내 하나씩 추가하므로 길이가 4가 된다."
+        }
+      ],
+      "key": {"en": "append: +1. extend: + number of elements.", "ko": "append는 1개, extend는 원소 수만큼 늘어난다"},
+      "metrics": {"key": "len(a)"},
+      "show": ["d1", "d2"],
+      "frames": [{"notes": {"d1": "[1,2,[3,4]]"}}, {"notes": {"d1": "[1,2,[3,4]]", "d2": "[1,2,3,4]"}}]
+    },
+    {
+      "short": {"en": "Remove, find", "ko": "제거와 검색"},
+      "kind": "idea",
+      "title": "remove, pop, index",
+      "body": [
+        {
+          "en": "For a = [7, 8, 7], remove(7) deletes the first 7 it finds. pop(0) deletes the element at index 0 and returns it; pop() takes the last one.",
+          "ko": "a = [7, 8, 7]일 때 remove(7)은 처음 나오는 7 하나를 지운다. pop(0)은 인덱스 0의 원소를 지우면서 반환하고, pop()은 마지막 원소를 꺼낸다."
+        },
+        {"en": "index(8) returns the first index where 8 appears, which is 1.", "ko": "index(8)은 8이 처음 나오는 인덱스 1을 반환한다."}
+      ],
+      "key": {"en": "remove: by value. pop: by index.", "ko": "remove는 값으로, pop은 위치로 지운다"},
+      "metrics": {"key": "remove, pop"},
+      "show": ["e1", "e2", "e3"],
+      "frames": [
+        {"notes": {"e1": "[8, 7]"}},
+        {"notes": {"e1": "[8, 7]", "e2": {"en": "returns 7", "ko": "7을 반환"}}},
+        {"notes": {"e1": "[8, 7]", "e2": {"en": "returns 7", "ko": "7을 반환"}, "e3": "1"}}
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "정렬"},
+      "kind": "idea",
+      "title": "sort, reverse, sorted",
+      "body": [
+        {
+          "en": "For a = [5, 2, 9], sort() arranges the list in ascending order, and reverse() only turns the current order around.",
+          "ko": "a = [5, 2, 9]일 때 sort()는 리스트를 오름차순으로 정렬하고, reverse()는 지금 순서를 뒤집기만 한다."
+        },
+        {
+          "en": "There is no separate method for descending order: use sort(reverse=True). sorted(a) leaves a as it is and returns a new sorted list.",
+          "ko": "내림차순 전용 메서드는 없으므로 sort(reverse=True)를 쓴다. sorted(a)는 a를 그대로 두고 정렬된 새 리스트를 반환한다."
+        }
+      ],
+      "key": {"en": "Descending: sort(reverse=True)", "ko": "내림차순은 sort(reverse=True)"},
+      "metrics": {"key": "reverse=True"},
+      "show": ["f1", "f2", "f3"],
+      "frames": [
+        {"notes": {"f1": "[2, 5, 9]"}},
+        {"notes": {"f1": "[2, 5, 9]", "f2": "[9, 2, 5]"}},
+        {"notes": {"f1": "[2, 5, 9]", "f2": "[9, 2, 5]", "f3": {"en": "new list", "ko": "새 리스트"}}}
+      ]
+    },
+    {
+      "short": {"en": "Loop", "ko": "순회"},
+      "kind": "recap",
+      "title": {"en": "Visit each element in order", "ko": "원소를 차례로 방문한다"},
+      "body": [
+        {
+          "en": "for x in a: takes the elements from the front one at a time and puts each in x.",
+          "ko": "for x in a:는 앞에서부터 원소를 하나씩 꺼내 x에 넣는다."
+        },
+        {
+          "en": "A list stores references in consecutive memory, so its memory use grows with the number of elements.",
+          "ko": "리스트는 원소의 참조를 연속된 메모리에 저장하며, 원소 수에 비례해 메모리를 쓴다."
+        }
+      ],
+      "key": {"en": "for element in list:", "ko": "for 원소 in 리스트:"},
+      "metrics": {"key": "for … in"},
+      "show": ["g1", "g2", "g3"],
+      "flows": [{"from": "g1", "to": "g2", "color": "blue"}, {"from": "g2", "to": "g3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["g1", 0]}, "notes": {"g1": "[4, 9]"}},
+        {"at": {"t": ["g2", 0]}, "notes": {"g2": "x = 4"}},
+        {"at": {"t": ["g3", 0]}, "notes": {"g3": "4"}},
+        {"at": {"t": ["g2", 0]}, "notes": {"g2": "x = 9"}},
+        {"at": {"t": ["g3", 0]}, "notes": {"g3": "4, 9"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "a = [1, 2]; a.append([3, 4]). What is len(a)?", "ko": "a = [1, 2]; a.append([3, 4])를 실행했다. len(a)는?"},
+      "choices": ["2", "3", "4", {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "The list is added as a single element.", "ko": "리스트가 원소 하나로 들어간다."}
+    },
+    {
+      "q": {"en": "Which removes the element at index 2 and returns it?", "ko": "인덱스 2의 원소를 지우면서 반환하는 것은?"},
+      "choices": ["a.remove(2)", "a.index(2)", "a.pop(2)", "a.insert(2)"],
+      "answer": 2,
+      "why": {"en": "remove(2) deletes the value 2.", "ko": "remove(2)는 값 2를 지운다."}
+    }
+  ]
+}

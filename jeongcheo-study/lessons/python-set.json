@@ -1,0 +1,177 @@
+{
+  "id": "python-set",
+  "title": {"en": "Python Sets", "ko": "Python 집합"},
+  "subtitle": {"en": "No duplicates, no order", "ko": "중복도 없고 순서도 없다"},
+  "learn": [
+    {"en": "Structure of a set", "ko": "집합의 구조"},
+    {"en": "add and remove", "ko": "add와 remove"},
+    {"en": "Set operations", "ko": "집합 연산"},
+    {"en": "Limits", "ko": "제약"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "{2, 5, 2, 8}", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "a2", "label": "set", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "a3", "label": "{8, 2, 5}", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "b1", "label": "add(9)", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "add(5)", "color": "gray", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "remove(2)", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "a = {1, 2, 3}", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "c2", "label": "b = {3, 4}", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "d1", "label": "a | b", "color": "green", "x": -3, "y": 1.5},
+    {"id": "d2", "label": "a & b", "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "d3", "label": "a - b", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "d4", "label": "b - a", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "e1", "label": "s[0]", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "s[0:2]", "color": "red", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "list(s)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "f1", "label": "{ }", "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "f2", "label": "set( )", "color": "red", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Structure", "ko": "구조"},
+      "kind": "idea",
+      "title": {"en": "{value1, value2, …}", "ko": "{값1, 값2, …}"},
+      "body": [
+        {
+          "en": "A set holds unique elements in braces. A value written twice is stored only once.",
+          "ko": "집합은 중괄호 안에 고유한 원소를 담는다. 같은 값을 두 번 적어도 하나만 저장된다."
+        },
+        {
+          "en": "The elements have no order, so they may be printed in a different order from the one written.",
+          "ko": "원소에 순서가 없으므로 출력 순서가 적은 순서와 다를 수 있다."
+        }
+      ],
+      "key": "len({2, 5, 2, 8}) = 3",
+      "metrics": {"key": "set"},
+      "show": ["a1", "a2", "a3"],
+      "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "purple"}],
+      "frames": [
+        {"at": {"t": ["a1", 0]}, "notes": {"a1": {"en": "4 values", "ko": "값 4개"}}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a2": {"en": "drop 2", "ko": "중복 2 제거"}}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a3": {"en": "3 values", "ko": "값 3개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Change", "ko": "변경"},
+      "kind": "idea",
+      "title": {"en": "add and remove", "ko": "add와 remove"},
+      "body": [
+        {
+          "en": "A set is mutable. For s = {2, 5}, add(9) puts in a new element, while add(5) changes nothing.",
+          "ko": "집합은 변경 가능하다. s = {2, 5}일 때 add(9)는 새 원소를 넣고, add(5)는 이미 있으므로 아무것도 바꾸지 않는다."
+        },
+        {
+          "en": "remove(2) deletes 2. Removing a value that is not there raises KeyError.",
+          "ko": "remove(2)는 2를 지운다. 없는 값을 지우려 하면 KeyError가 발생한다."
+        }
+      ],
+      "key": {"en": "add: one element at a time", "ko": "add는 원소 하나씩"},
+      "metrics": {"key": "add, remove"},
+      "show": ["b1", "b2", "b3"],
+      "frames": [
+        {"notes": {"b1": "{2, 5, 9}"}},
+        {"notes": {"b1": "{2, 5, 9}", "b2": {"en": "no change", "ko": "변화 없음"}}},
+        {"notes": {"b1": "{2, 5, 9}", "b2": {"en": "no change", "ko": "변화 없음"}, "b3": "{5}"}}
+      ]
+    },
+    {
+      "short": {"en": "Operands", "ko": "두 집합"},
+      "kind": "problem",
+      "title": {"en": "What do they share?", "ko": "무엇이 겹치는가"},
+      "body": [
+        {
+          "en": "Take a = {1, 2, 3} and b = {3, 4}. Only 3 belongs to both.",
+          "ko": "a = {1, 2, 3}, b = {3, 4}로 둔다. 두 집합에 모두 있는 원소는 3뿐이다."
+        },
+        {
+          "en": "Sets are useful when such common or different parts must be found, or when duplicates must be removed.",
+          "ko": "집합은 이처럼 겹치거나 다른 부분을 찾을 때, 또는 중복을 없앨 때 쓴다."
+        }
+      ],
+      "key": {"en": "Common element: 3", "ko": "공통 원소는 3"},
+      "metrics": {"k": "a, b"},
+      "show": ["c1", "c2"],
+      "frames": [
+        {"notes": {"c1": {"en": "1, 2 only", "ko": "1, 2만"}}},
+        {"notes": {"c1": {"en": "1, 2 only", "ko": "1, 2만"}, "c2": {"en": "4 only", "ko": "4만"}}}
+      ]
+    },
+    {
+      "short": {"en": "Operations", "ko": "집합 연산"},
+      "kind": "solution",
+      "title": {"en": "Union, intersection, difference", "ko": "합집합, 교집합, 차집합"},
+      "body": [
+        {"en": "a.union(b) is a | b, and a.intersection(b) is a & b.", "ko": "a.union(b)는 a | b, a.intersection(b)는 a & b와 같다."},
+        {
+          "en": "a.difference(b) is a - b: what is only in a. The result of b - a is different.",
+          "ko": "a.difference(b)는 a - b이며 a에만 있는 원소이다. b - a와는 결과가 다르다."
+        }
+      ],
+      "key": {"en": "union |, intersection &, difference -", "ko": "합 |, 교 &, 차 -"},
+      "metrics": {"key": "|, &, -"},
+      "show": ["d1", "d2", "d3", "d4"],
+      "frames": [
+        {"notes": {"d1": "{1, 2, 3, 4}"}},
+        {"notes": {"d1": "{1, 2, 3, 4}", "d2": "{3}"}},
+        {"notes": {"d1": "{1, 2, 3, 4}", "d2": "{3}", "d3": "{1, 2}"}},
+        {"notes": {"d1": "{1, 2, 3, 4}", "d2": "{3}", "d3": "{1, 2}", "d4": "{4}"}}
+      ]
+    },
+    {
+      "short": {"en": "Limits", "ko": "제약"},
+      "kind": "problem",
+      "title": {"en": "No index because no order", "ko": "순서가 없으니 인덱스도 없다"},
+      "body": [
+        {
+          "en": "s[0] and s[0:2] both raise TypeError. Convert with list(s) or sorted(s) when positions are needed.",
+          "ko": "s[0]과 s[0:2]는 모두 TypeError를 일으킨다. 위치가 필요하면 list(s)나 sorted(s)로 바꾼다."
+        },
+        {
+          "en": "Elements must be immutable, and numbers, strings, and tuples may be mixed.",
+          "ko": "원소는 변경 불가능한 값이어야 하며 숫자, 문자열, 튜플을 섞어 넣을 수 있다."
+        }
+      ],
+      "key": {"en": "Indexing and slicing: not supported", "ko": "인덱싱, 슬라이싱 불가"},
+      "metrics": {"key": "TypeError"},
+      "show": ["e1", "e2", "e3"],
+      "frames": [
+        {"notes": {"e1": "TypeError"}},
+        {"notes": {"e1": "TypeError", "e2": "TypeError"}},
+        {"notes": {"e1": "TypeError", "e2": "TypeError", "e3": {"en": "OK", "ko": "가능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Notes", "ko": "주의"},
+      "kind": "recap",
+      "title": {"en": "{ } is not an empty set", "ko": "{ }는 빈 집합이 아니다"},
+      "body": [
+        {"en": "{ } creates an empty dictionary. An empty set is written as set().", "ko": "{ }는 빈 딕셔너리를 만든다. 빈 집합은 set()으로 만든다."},
+        {
+          "en": "Like a dictionary, a set uses a hash table: checking whether x in s is fast, but memory use is high.",
+          "ko": "집합도 딕셔너리처럼 해시 테이블을 쓴다. x in s 검사는 빠르지만 메모리를 많이 쓴다."
+        }
+      ],
+      "key": {"en": "Empty set = set()", "ko": "빈 집합은 set()"},
+      "metrics": {"key": "set()"},
+      "show": ["f1", "f2"],
+      "frames": [{"notes": {"f1": "dict"}}, {"notes": {"f1": "dict", "f2": "set"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "A = {1, 1, 4}; B = {4, 6}. What is len(A | B)?", "ko": "A = {1, 1, 4}, B = {4, 6}일 때 len(A | B)는?"},
+      "choices": ["2", "3", "4", "5"],
+      "answer": 1,
+      "why": {"en": "The union is {1, 4, 6}.", "ko": "합집합은 {1, 4, 6}이다."}
+    },
+    {
+      "q": {"en": "Which creates an empty set?", "ko": "빈 집합을 만드는 것은?"},
+      "choices": ["{ }", "[ ]", "set()", "( )"],
+      "answer": 2,
+      "why": {"en": "{ } is an empty dictionary.", "ko": "{ }는 빈 딕셔너리이다."}
+    }
+  ]
+}

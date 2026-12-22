@@ -1,0 +1,199 @@
+{
+  "id": "python-basics",
+  "title": {"en": "Python Basics", "ko": "Python 기초"},
+  "subtitle": {"en": "Types belong to values, not to names", "ko": "자료형은 이름이 아니라 값에 붙는다"},
+  "learn": [
+    {"en": "Features of Python", "ko": "Python의 특징"},
+    {"en": "Dynamic typing", "ko": "동적 타이핑"},
+    {"en": "Naming rules", "ko": "변수 이름 규칙"},
+    {"en": "Indentation", "ko": "들여쓰기"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": {"en": "Interpreted", "ko": "인터프리터"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "a2", "label": {"en": "OOP", "ko": "객체지향"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "a3", "label": {"en": "Dynamic type", "ko": "동적 타이핑"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "a4", "label": {"en": "Portable", "ko": "플랫폼 독립"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "b1", "label": "x", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "10", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "\"ten\"", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": ">>> 3 + 4", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "Python", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "7", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "total_1", "color": "green", "x": -4, "y": 2},
+    {"id": "d2", "label": "1total", "color": "red", "x": -1.2, "y": 2},
+    {"id": "d3", "label": "my name", "color": "red", "x": 1.6, "y": 2},
+    {"id": "d4", "label": "class", "color": "red", "x": 4.4, "y": 2},
+    {"id": "e1", "label": "Score", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "e2", "label": "score", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "f1", "label": "if x > 0:", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "f2", "label": "print(x)", "color": "green", "x": 0, "y": 1.8},
+    {"id": "f3", "label": "print(0)", "color": "gray", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": "x", "color": "orange"}, {"id": "r", "label": {"en": "expr", "ko": "식"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "idea",
+      "title": {"en": "What kind of language is it?", "ko": "Python은 어떤 언어인가"},
+      "body": [
+        {
+          "en": "Python was released by Guido van Rossum in 1991. It is an interpreted, object-oriented language that runs on many platforms.",
+          "ko": "Python은 귀도 반 로섬이 1991년에 발표했다. 인터프리터 방식의 객체지향 언어이며 여러 플랫폼에서 실행된다."
+        },
+        {
+          "en": "Its syntax is short and it has many libraries, so it is used for the web, data analysis, and automation.",
+          "ko": "문법이 간결하고 라이브러리가 많아 웹, 데이터 분석, 자동화에 널리 쓴다."
+        }
+      ],
+      "key": {"en": "Interpreted + object-oriented + dynamic", "ko": "인터프리터 + 객체지향 + 동적 타이핑"},
+      "metrics": {"key": "1991"},
+      "show": ["a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a1": {"en": "no build", "ko": "빌드 없음"}}},
+        {"notes": {"a1": {"en": "no build", "ko": "빌드 없음"}, "a2": "class"}},
+        {"notes": {"a1": {"en": "no build", "ko": "빌드 없음"}, "a2": "class", "a3": {"en": "at run time", "ko": "실행 중 결정"}}},
+        {
+          "notes": {
+            "a1": {"en": "no build", "ko": "빌드 없음"},
+            "a2": "class",
+            "a3": {"en": "at run time", "ko": "실행 중 결정"},
+            "a4": {"en": "many OS", "ko": "여러 OS"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Dynamic", "ko": "동적 타이핑"},
+      "kind": "solution",
+      "title": {"en": "The type is decided while running", "ko": "자료형은 실행 중에 정해진다"},
+      "body": [
+        {
+          "en": "There is no type in a declaration. x = 10 makes x refer to an int.",
+          "ko": "변수에 자료형을 적지 않는다. x = 10을 실행하면 x는 int 값을 가리킨다."
+        },
+        {
+          "en": "After x = \"ten\" the same name refers to a str. The name only points to a value.",
+          "ko": "이어서 x = \"ten\"을 실행하면 같은 이름이 str 값을 가리킨다. 이름은 값을 가리킬 뿐이다."
+        }
+      ],
+      "key": {"en": "type(x): int → str", "ko": "type(x)는 int에서 str로 바뀐다"},
+      "metrics": {"key": "type(x)"},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": "int"}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b3": {"en": "next: str", "ko": "다음은 str"}}}
+      ]
+    },
+    {
+      "short": {"en": "Interactive", "ko": "대화형"},
+      "kind": "idea",
+      "title": {"en": "Type a line, see the answer", "ko": "한 줄 입력하면 바로 답"},
+      "body": [
+        {
+          "en": "In interactive mode, Python shows the prompt >>> and prints the value of each expression.",
+          "ko": "대화형 모드에서는 >>> 프롬프트가 나오고, 입력한 식의 값을 바로 보여 준다."
+        },
+        {"en": "A longer program is saved in a .py file and run as a whole.", "ko": "긴 프로그램은 .py 파일로 저장해 한 번에 실행한다."}
+      ],
+      "key": {"en": "Prompt: >>>", "ko": "프롬프트는 >>>"},
+      "metrics": {"key": ">>>"},
+      "show": ["c1", "c2", "c3"],
+      "flows": [{"from": "c1", "to": "c2", "color": "blue"}, {"from": "c2", "to": "c3", "color": "orange"}],
+      "frames": [
+        {"at": {"r": ["c1", 0]}},
+        {"at": {"r": ["c2", 0]}, "notes": {"c2": {"en": "evaluate", "ko": "계산"}}},
+        {"at": {"r": ["c3", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Names", "ko": "이름 규칙"},
+      "kind": "problem",
+      "title": {"en": "Which names are allowed?", "ko": "쓸 수 있는 이름은?"},
+      "body": [
+        {
+          "en": "A name uses letters, digits, and the underscore, and cannot start with a digit. Spaces are not allowed.",
+          "ko": "이름에는 문자, 숫자, 밑줄(_)을 쓰고 숫자로 시작할 수 없다. 공백도 넣을 수 없다."
+        },
+        {
+          "en": "Reserved words such as class, if, for, and def cannot be used as names.",
+          "ko": "class, if, for, def 같은 예약어는 이름으로 쓸 수 없다."
+        }
+      ],
+      "key": {"en": "No digit first, no space, no reserved word", "ko": "숫자로 시작, 공백, 예약어는 불가"},
+      "metrics": {"k": {"en": "Name", "ko": "이름"}},
+      "show": ["d1", "d2", "d3", "d4"],
+      "frames": [
+        {"notes": {"d1": {"en": "OK", "ko": "가능"}}},
+        {"notes": {"d1": {"en": "OK", "ko": "가능"}, "d2": {"en": "digit first", "ko": "숫자로 시작"}}},
+        {
+          "notes": {"d1": {"en": "OK", "ko": "가능"}, "d2": {"en": "digit first", "ko": "숫자로 시작"}, "d3": {"en": "space", "ko": "공백"}}
+        },
+        {
+          "notes": {
+            "d1": {"en": "OK", "ko": "가능"},
+            "d2": {"en": "digit first", "ko": "숫자로 시작"},
+            "d3": {"en": "space", "ko": "공백"},
+            "d4": {"en": "reserved", "ko": "예약어"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Case", "ko": "대소문자"},
+      "kind": "idea",
+      "title": {"en": "Upper and lower case differ", "ko": "대문자와 소문자를 구분한다"},
+      "body": [
+        {"en": "Score and score are two different variables.", "ko": "Score와 score는 서로 다른 변수이다."},
+        {
+          "en": "A misspelled name is not found, and the program stops with NameError.",
+          "ko": "이름을 잘못 적으면 찾을 수 없어 NameError가 발생한다."
+        }
+      ],
+      "key": "Score ≠ score",
+      "metrics": {"key": "NameError"},
+      "show": ["e1", "e2"],
+      "frames": [{"notes": {"e1": "90"}}, {"notes": {"e1": "90", "e2": "70"}}]
+    },
+    {
+      "short": {"en": "Indent", "ko": "들여쓰기"},
+      "kind": "recap",
+      "title": {"en": "Indentation makes the block", "ko": "들여쓰기가 블록을 만든다"},
+      "body": [
+        {
+          "en": "Python has no braces. After a colon, the lines with the same indentation form one block.",
+          "ko": "Python에는 중괄호가 없다. 콜론(:) 다음에 같은 깊이로 들여 쓴 줄이 한 블록이 된다."
+        },
+        {
+          "en": "When x is 5, the indented print(x) runs because the condition is true, and print(0), which is not indented, runs in any case.",
+          "ko": "x가 5이면 조건이 참이라 들여 쓴 print(x)가 실행되고, 들여 쓰지 않은 print(0)은 조건과 상관없이 실행된다."
+        }
+      ],
+      "key": {"en": "Colon + indentation = block", "ko": "콜론 + 들여쓰기 = 블록"},
+      "metrics": {"key": "IndentationError"},
+      "show": ["f1", "f2", "f3"],
+      "flows": [{"from": "f1", "to": "f2", "color": "blue"}, {"from": "f2", "to": "f3", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["f1", 0]}, "notes": {"f1": "x = 5"}},
+        {"at": {"t": ["f2", 0]}, "notes": {"f2": {"en": "indented", "ko": "들여 씀"}}},
+        {"at": {"t": ["f3", 0]}, "notes": {"f3": {"en": "always", "ko": "항상 실행"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which can be a Python variable name?", "ko": "Python 변수 이름으로 쓸 수 있는 것은?"},
+      "choices": ["2nd", "for", "_count", "unit price"],
+      "answer": 2,
+      "why": {"en": "A name may start with an underscore.", "ko": "이름은 밑줄로 시작할 수 있다."}
+    },
+    {
+      "q": {"en": "After a = 3 and a = \"3\", what is the type of a?", "ko": "a = 3 다음에 a = \"3\"을 실행했다. a의 자료형은?"},
+      "choices": ["int", "str", "float", {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "The name now refers to a string.", "ko": "이름이 이제 문자열을 가리킨다."}
+    }
+  ]
+}
