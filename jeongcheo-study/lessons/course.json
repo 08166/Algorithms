@@ -1,0 +1,41 @@
+[
+  {
+    "title": "운영체제",
+    "color": "orange",
+    "lessons": [
+      {"id": "process-state", "title": "프로그램이 실행되는 과정"},
+      {"id": "cpu-scheduling", "title": "CPU 스케줄링"},
+      {"id": "page-replacement", "title": "페이지 교체"},
+      {"id": "deadlock", "title": "교착 상태"},
+      {"id": "disk-scheduling", "title": "디스크 스케줄링"}
+    ]
+  },
+  {
+    "title": "네트워크",
+    "color": "blue",
+    "lessons": [
+      {"id": "osi-layers", "title": "OSI 7계층"},
+      {"id": "ip-subnet", "title": "IP 주소와 서브넷"},
+      {"id": "tcp-udp", "title": "TCP와 UDP"}
+    ]
+  },
+  {
+    "title": "데이터베이스",
+    "color": "purple",
+    "lessons": [
+      {"id": "transaction", "title": "트랜잭션과 락"},
+      {"id": "normalization", "title": "정규화"},
+      {"id": "join", "title": "조인"},
+      {"id": "index", "title": "인덱스"}
+    ]
+  },
+  {
+    "title": "프로그래밍 언어",
+    "color": "green",
+    "lessons": [
+      {"id": "variable-memory", "title": "변수와 메모리"},
+      {"id": "pointer", "title": "포인터"},
+      {"id": "recursion", "title": "재귀 함수"}
+    ]
+  }
+]

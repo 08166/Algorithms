@@ -1,0 +1,189 @@
+{
+  "id": "process-state",
+  "title": "프로그램이 실행되는 과정",
+  "subtitle": "아이콘을 두 번 누른 뒤, 컴퓨터 안에서는 무슨 일이 벌어질까?",
+  "learn": ["프로그램과 프로세스의 차이", "프로세스의 다섯 가지 상태", "디스패치, 시간 만료, 블록, 웨이크업", "문맥 교환과 PCB"],
+  "metrics": [{"id": "music", "label": "음악 앱"}, {"id": "doc", "label": "문서 앱"}, {"id": "event", "label": "일어난 일"}],
+  "nodes": [
+    {"id": "new", "label": "생성", "color": "gray", "x": -3.25, "y": 2},
+    {"id": "ready", "label": "준비 (대기줄)", "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
+    {"id": "run", "label": "실행 (CPU)", "color": "blue", "x": 3, "y": 0},
+    {"id": "wait", "label": "대기 (입출력)", "color": "purple", "x": 4, "y": 4},
+    {"id": "exit", "label": "종료", "color": "green", "x": 3, "y": -2.5}
+  ],
+  "tokens": [{"id": "m", "label": "음악", "color": "green"}, {"id": "t", "label": "문서", "color": "red"}],
+  "steps": [
+    {
+      "short": "생성",
+      "kind": "idea",
+      "title": "아이콘을 두 번 눌렀어요",
+      "body": [
+        "저장 장치에 있는 프로그램은 요리책과 같아요. 가만히 있을 뿐 아무 일도 하지 않아요.",
+        "실행하면 운영체제가 메모리에 자리를 만들고 일을 시작할 준비를 해요. 이렇게 실행 중인 프로그램이 프로세스예요."
+      ],
+      "key": "프로세스는 실행 중인 프로그램이고, PCB를 가진 프로그램이라고도 해요.",
+      "metrics": {"music": "생성", "event": "실행 요청"},
+      "show": ["new"],
+      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": "음악 앱 시작"}}]
+    },
+    {
+      "short": "준비",
+      "kind": "idea",
+      "title": "CPU를 쓰려면 줄을 서요",
+      "body": ["CPU는 한 번에 하나씩만 처리해요. 그래서 새 프로세스는 바로 실행되지 않고 준비 줄에 서요.", "음악 앱에 이어 문서 앱도 켰더니 뒤에 섰어요."],
+      "key": "준비(Ready) 상태는 CPU만 받으면 바로 실행할 수 있는 상태예요.",
+      "metrics": {"music": "준비", "doc": "준비", "event": "줄 서기"},
+      "show": ["new", "ready"],
+      "frames": [
+        {"at": {"m": ["new", 0]}},
+        {"at": {"m": ["ready", 2], "t": ["new", 0]}},
+        {"at": {"m": ["ready", 2], "t": ["ready", 1]}}
+      ],
+      "flows": [{"from": "new", "to": "ready", "color": "green"}]
+    },
+    {
+      "short": "디스패치",
+      "kind": "idea",
+      "title": "내 차례가 왔어요",
+      "body": ["운영체제가 줄 맨 앞의 음악 앱을 CPU로 보내요. 이제 음악 앱이 실제로 일을 해요."],
+      "key": "준비에서 실행으로 바뀌는 것을 디스패치(Dispatch)라고 해요.",
+      "metrics": {"music": "실행", "doc": "준비", "event": "디스패치"},
+      "show": ["new", "ready", "run"],
+      "frames": [
+        {"at": {"m": ["ready", 2], "t": ["ready", 1]}},
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": "음악 앱 실행 중"}}
+      ],
+      "flows": [{"from": "ready", "to": "run", "color": "green", "label": "디스패치"}]
+    },
+    {
+      "short": "시간 만료",
+      "kind": "idea",
+      "title": "시간이 다 되면 다시 줄 뒤로",
+      "body": [
+        "혼자 CPU를 오래 쓰지 못하도록 정해진 시간만 줘요. 시간이 끝나면 음악 앱은 준비 줄로 돌아가고 문서 앱이 들어가요.",
+        "이 교대가 아주 빨라서 우리 눈에는 두 앱이 동시에 도는 것처럼 보여요."
+      ],
+      "key": "실행에서 준비로 돌아가는 것은 시간 만료(Timer Run Out)예요.",
+      "metrics": {"music": "준비", "doc": "실행", "event": "시간 만료"},
+      "show": ["new", "ready", "run"],
+      "frames": [
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}},
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": "시간 끝!"}},
+        {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
+        {"at": {"m": ["ready", 2], "t": ["run", 0]}}
+      ],
+      "flows": [{"from": "run", "to": "ready", "color": "orange", "label": "시간 만료"}]
+    },
+    {
+      "short": "블록",
+      "kind": "problem",
+      "title": "파일을 읽는 동안은 할 일이 없어요",
+      "body": [
+        "문서 앱이 저장 장치에서 파일을 읽어 달라고 했어요. 저장 장치는 CPU보다 훨씬 느려요.",
+        "기다리는 동안 CPU를 붙잡고 있으면 낭비라서, 문서 앱은 대기 자리로 비켜 주고 음악 앱이 CPU를 써요."
+      ],
+      "key": "실행에서 대기로 바뀌는 것을 블록(Block)이라고 해요. 입출력 요청 때문에 일어나요.",
+      "metrics": {"music": "실행", "doc": "대기", "event": "입출력 요청"},
+      "show": ["new", "ready", "run", "wait"],
+      "frames": [
+        {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "파일 읽어 줘"}},
+        {"at": {"m": ["ready", 2], "t": ["wait", 0]}},
+        {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": "파일 기다리는 중"}}
+      ],
+      "flows": [{"from": "run", "to": "wait", "color": "red", "label": "블록"}]
+    },
+    {
+      "short": "웨이크업",
+      "kind": "solution",
+      "title": "파일이 왔어요, 그런데 다시 줄부터",
+      "body": [
+        "파일을 다 읽으면 문서 앱이 깨어나요. 하지만 CPU는 음악 앱이 쓰고 있으니 바로 실행되지 않고 준비 줄로 가요.",
+        "대기에서 실행으로 바로 가는 길은 없어요. 시험에서 자주 헷갈리는 부분이에요."
+      ],
+      "key": "대기에서 준비로 바뀌는 것을 웨이크업(Wake Up)이라고 해요.",
+      "metrics": {"music": "실행", "doc": "준비", "event": "입출력 완료"},
+      "show": ["new", "ready", "run", "wait"],
+      "frames": [
+        {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": "파일 도착!"}},
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}}
+      ],
+      "flows": [{"from": "wait", "to": "ready", "color": "red", "label": "웨이크업"}]
+    },
+    {
+      "short": "문맥 교환",
+      "kind": "idea",
+      "title": "책갈피를 꽂아 두고 교대해요",
+      "body": [
+        "교대할 때는 음악 앱이 어디까지 했는지 적어 두고, 문서 앱이 멈췄던 곳을 다시 펼쳐요. 책갈피와 같아요.",
+        "이 책갈피가 PCB예요. 프로세스 번호, 상태, 다음에 실행할 위치 같은 정보가 들어 있어요."
+      ],
+      "key": "이전 상태를 저장하고 다음 상태를 불러오는 일이 문맥 교환(Context Switching)이에요. 너무 잦으면 낭비가 커져요.",
+      "metrics": {"music": "준비", "doc": "실행", "event": "문맥 교환"},
+      "show": ["new", "ready", "run", "wait"],
+      "frames": [
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": "음악 상태 저장"}},
+        {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
+        {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "문서 상태 복원"}}
+      ],
+      "flows": [{"from": "ready", "to": "run", "color": "green"}]
+    },
+    {
+      "short": "종료",
+      "kind": "solution",
+      "title": "일을 마치면 자리를 비워요",
+      "body": ["할 일이 모두 끝나면 종료 상태가 돼요. 운영체제는 쓰던 메모리와 PCB를 거두어 다른 프로그램이 쓰게 해요."],
+      "metrics": {"music": "종료", "doc": "종료", "event": "자원 반납"},
+      "show": ["new", "ready", "run", "wait", "exit"],
+      "frames": [
+        {"at": {"m": ["ready", 2], "t": ["run", 0]}},
+        {"at": {"m": ["ready", 2], "t": ["exit", 0]}},
+        {"at": {"m": ["run", 0]}},
+        {"at": {"m": ["exit", 0]}, "notes": {"exit": "자리 반납"}}
+      ],
+      "flows": [{"from": "run", "to": "exit", "color": "green"}]
+    },
+    {
+      "short": "정리",
+      "kind": "recap",
+      "title": "전체 흐름 한 번에 보기",
+      "body": [
+        "생성, 준비, 실행, 종료가 기본 흐름이에요.",
+        "시간이 끝나면 실행에서 준비로, 입출력을 기다릴 때는 실행에서 대기로 가요.",
+        "대기가 끝나면 항상 준비를 거쳐 다시 실행돼요."
+      ],
+      "key": "아래 문제로 확인해 보세요.",
+      "metrics": {"music": "종료", "event": "전체 흐름"},
+      "show": ["new", "ready", "run", "wait", "exit"],
+      "frames": [
+        {"at": {"m": ["new", 0]}},
+        {"at": {"m": ["ready", 2]}},
+        {"at": {"m": ["run", 0]}},
+        {"at": {"m": ["wait", 0]}},
+        {"at": {"m": ["ready", 2]}},
+        {"at": {"m": ["run", 0]}},
+        {"at": {"m": ["exit", 0]}}
+      ],
+      "flows": [
+        {"from": "new", "to": "ready", "color": "green"},
+        {"from": "ready", "to": "run", "color": "green"},
+        {"from": "run", "to": "wait", "color": "red"},
+        {"from": "wait", "to": "ready", "color": "red"},
+        {"from": "run", "to": "exit", "color": "green"}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "입출력이 끝난 프로세스는 대기 상태에서 어디로 갈까?",
+      "choices": ["실행", "준비", "종료", "생성"],
+      "answer": 1,
+      "why": "웨이크업된 프로세스는 준비 상태로 가서 다시 차례를 기다려요."
+    },
+    {
+      "q": "준비 상태의 프로세스에 CPU를 할당해 실행 상태로 바꾸는 것은?",
+      "choices": ["블록", "웨이크업", "디스패치", "시간 만료"],
+      "answer": 2,
+      "why": "준비에서 실행으로 바뀌는 것이 디스패치예요."
+    }
+  ]
+}

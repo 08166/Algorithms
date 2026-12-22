@@ -1,0 +1,205 @@
+{
+  "id": "cpu-scheduling",
+  "title": "CPU 스케줄링",
+  "subtitle": "창구는 하나, 손님은 셋. 누구부터 처리해야 모두가 덜 기다릴까?",
+  "learn": ["FCFS, SJF, 라운드 로빈의 차이", "평균 대기 시간 계산법", "기아 현상과 HRN 공식", "선점과 비선점의 구분"],
+  "metrics": [
+    {"id": "algo", "label": "방식"},
+    {"id": "p1", "label": "P1 대기"},
+    {"id": "p2", "label": "P2 대기"},
+    {"id": "p3", "label": "P3 대기"},
+    {"id": "avg", "label": "평균 대기"}
+  ],
+  "nodes": [
+    {"id": "queue", "label": "준비 큐 (대기줄)", "color": "gray", "x": -1.5, "y": 3, "w": 3},
+    {"id": "cpu", "label": "CPU (창구)", "color": "blue", "x": 3, "y": 2},
+    {"id": "done", "label": "완료", "color": "green", "x": 1.5, "y": -2, "w": 3}
+  ],
+  "tokens": [
+    {"id": "p1", "label": "P1", "color": "orange"},
+    {"id": "p2", "label": "P2", "color": "purple"},
+    {"id": "p3", "label": "P3", "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": "상황",
+      "kind": "problem",
+      "title": "창구는 하나뿐이에요",
+      "body": [
+        "은행 창구가 하나인데 손님 셋이 동시에 왔어요. 컴퓨터에서는 창구가 CPU, 손님이 프로세스(실행 중인 프로그램)예요.",
+        "일 처리에 걸리는 시간은 P1이 10초, P2가 2초, P3가 3초예요. 누구를 먼저 부를지 정하는 규칙이 CPU 스케줄링이에요."
+      ],
+      "key": "기다리는 줄은 준비 큐, 줄에서 CPU로 보내는 일은 디스패치(Dispatch)라고 해요.",
+      "show": ["queue", "cpu"],
+      "frames": [{"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}}]
+    },
+    {
+      "short": "FCFS",
+      "kind": "idea",
+      "title": "먼저 온 순서대로: FCFS",
+      "body": ["가장 단순한 규칙이에요. 줄 맨 앞의 P1이 창구에 앉으면 10초가 다 끝날 때까지 비켜 주지 않아요.", "P2는 2초면 끝날 일인데도 10초를 기다려야 해요."],
+      "metrics": {"algo": "FCFS", "p1": "0초"},
+      "show": ["queue", "cpu", "done"],
+      "flows": [{"from": "queue", "to": "cpu", "color": "orange"}],
+      "gantt": [{"label": "P1 10초", "len": 10, "color": "orange"}],
+      "frames": [
+        {"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}},
+        {
+          "at": {"p1": ["cpu", 0], "p2": ["queue", 2], "p3": ["queue", 1]},
+          "notes": {"cpu": "10초 동안 P1만"},
+          "bars": 1
+        }
+      ]
+    },
+    {
+      "short": "FCFS 결과",
+      "kind": "problem",
+      "title": "평균 7.3초나 기다렸어요",
+      "body": [
+        "대기 시간은 P1이 0초, P2가 10초, P3가 12초예요. 평균은 (0 + 10 + 12) ÷ 3 = 약 7.3초예요.",
+        "긴 작업 하나가 앞을 막으면 뒤의 짧은 작업이 모두 늦어져요."
+      ],
+      "key": "FCFS는 FIFO라고도 하고, 비선점 방식이에요.",
+      "metrics": {"algo": "FCFS", "p1": "0초", "p2": "10초", "p3": "12초", "avg": "7.3초"},
+      "show": ["queue", "cpu", "done"],
+      "gantt": [
+        {"label": "P1 10초", "len": 10, "color": "orange"},
+        {"label": "P2 2초", "len": 2, "color": "purple"},
+        {"label": "P3 3초", "len": 3, "color": "red"}
+      ],
+      "frames": [
+        {"at": {"p1": ["cpu", 0], "p2": ["queue", 2], "p3": ["queue", 1]}, "bars": 1},
+        {"at": {"p1": ["done", 2], "p2": ["cpu", 0], "p3": ["queue", 2]}, "bars": 2},
+        {"at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["cpu", 0]}, "bars": 3},
+        {"at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["done", 0]}, "bars": 3}
+      ],
+      "flows": [{"from": "queue", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}]
+    },
+    {
+      "short": "SJF",
+      "kind": "solution",
+      "title": "짧은 일부터: SJF",
+      "body": [
+        "이번에는 금방 끝나는 순서대로 P2, P3, P1을 불러요.",
+        "대기 시간은 P2가 0초, P3가 2초, P1이 5초예요. 평균은 (0 + 2 + 5) ÷ 3 = 약 2.3초로 확 줄었어요."
+      ],
+      "key": "SJF는 비선점이고, 평균 대기 시간이 가장 짧아요.",
+      "metrics": {"algo": "SJF", "p1": "5초", "p2": "0초", "p3": "2초", "avg": "2.3초"},
+      "show": ["queue", "cpu", "done"],
+      "flows": [{"from": "queue", "to": "cpu", "color": "purple"}],
+      "gantt": [
+        {"label": "P2 2초", "len": 2, "color": "purple"},
+        {"label": "P3 3초", "len": 3, "color": "red"},
+        {"label": "P1 10초", "len": 10, "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"p2": ["queue", 2], "p3": ["queue", 1], "p1": ["queue", 0]}},
+        {"at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]}, "bars": 1},
+        {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 2},
+        {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["cpu", 0]}, "bars": 3},
+        {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}, "bars": 3}
+      ]
+    },
+    {
+      "short": "기아와 HRN",
+      "kind": "problem",
+      "title": "긴 손님은 영영 못 앉을 수도 있어요",
+      "body": [
+        "짧은 손님이 계속 새로 오면 P1은 끝없이 밀려나요. 이것을 기아(Starvation) 현상이라고 해요.",
+        "그래서 기다린 시간만큼 점수를 올려 주는 방식이 HRN이에요. P1이 20초를 기다렸다면 (20 + 10) ÷ 10 = 3점이고, 점수가 높은 쪽을 먼저 불러요."
+      ],
+      "key": "HRN 우선순위 = (대기 시간 + 서비스 시간) ÷ 서비스 시간",
+      "metrics": {"algo": "SJF의 약점", "p1": "20초…"},
+      "show": ["queue", "cpu", "done"],
+      "flows": [{"from": "queue", "to": "cpu", "color": "purple"}],
+      "frames": [
+        {"at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]}},
+        {"at": {"p3": ["cpu", 0], "p2": ["queue", 2], "p1": ["queue", 1]}, "notes": {"queue": "짧은 손님이 또 왔어요"}},
+        {"at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]}, "notes": {"queue": "P1은 또 밀렸어요"}}
+      ]
+    },
+    {
+      "short": "라운드 로빈",
+      "kind": "solution",
+      "title": "2초씩 돌아가며: 라운드 로빈",
+      "body": [
+        "모두에게 똑같이 2초씩만 줘요. P1은 2초를 쓰고 일이 남았으니 줄 맨 뒤로 돌아가고, 다음 P2가 앉아요.",
+        "이렇게 나눠 주는 시간을 시간 할당량(Time Slice)이라고 해요."
+      ],
+      "key": "라운드 로빈은 시간이 되면 CPU를 빼앗는 선점 방식이고, 시분할 시스템을 위한 방식이에요.",
+      "metrics": {"algo": "RR (2초)"},
+      "show": ["queue", "cpu", "done"],
+      "flows": [{"from": "cpu", "to": "queue", "color": "orange"}],
+      "gantt": [{"label": "P1 2초", "len": 2, "color": "orange"}, {"label": "P2 2초", "len": 2, "color": "purple"}],
+      "frames": [
+        {"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}},
+        {
+          "at": {"p1": ["cpu", 0], "p2": ["queue", 2], "p3": ["queue", 1]},
+          "notes": {"cpu": "2초만!"},
+          "bars": 1
+        },
+        {
+          "at": {"p1": ["queue", 1], "p2": ["cpu", 0], "p3": ["queue", 2]},
+          "notes": {"queue": "P1은 맨 뒤로"},
+          "bars": 2
+        }
+      ]
+    },
+    {
+      "short": "RR 결과",
+      "kind": "idea",
+      "title": "모두가 빨리 첫 응답을 받아요",
+      "body": [
+        "대기 시간은 P1이 5초, P2가 2초, P3가 6초예요. 평균은 (5 + 2 + 6) ÷ 3 = 약 4.3초예요.",
+        "평균은 SJF보다 길지만, 셋 다 4초 안에 한 번은 창구에 앉았어요. 여러 프로그램이 동시에 도는 것처럼 느껴지는 이유예요."
+      ],
+      "key": "할당량이 너무 크면 FCFS와 같아지고, 너무 작으면 문맥 교환이 잦아져 낭비가 커져요.",
+      "metrics": {"algo": "RR (2초)", "p1": "5초", "p2": "2초", "p3": "6초", "avg": "4.3초"},
+      "show": ["queue", "cpu", "done"],
+      "gantt": [
+        {"label": "P1 2초", "len": 2, "color": "orange"},
+        {"label": "P2 2초", "len": 2, "color": "purple"},
+        {"label": "P3 2초", "len": 2, "color": "red"},
+        {"label": "P1 2초", "len": 2, "color": "orange"},
+        {"label": "P3 1초", "len": 1, "color": "red"},
+        {"label": "P1 6초", "len": 6, "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"p1": ["cpu", 0], "p2": ["queue", 2], "p3": ["queue", 1]}, "bars": 1},
+        {"at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]}, "bars": 2},
+        {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 3},
+        {"at": {"p2": ["done", 2], "p1": ["cpu", 0], "p3": ["queue", 2]}, "bars": 4},
+        {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 5},
+        {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["cpu", 0]}, "bars": 6},
+        {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}, "bars": 6}
+      ],
+      "flows": [{"from": "queue", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}]
+    },
+    {
+      "short": "정리",
+      "kind": "recap",
+      "title": "빼앗을 수 있으면 선점",
+      "body": [
+        "비선점은 앉은 손님이 끝날 때까지 기다리는 방식이에요. FCFS, SJF, HRN이 여기에 속해요.",
+        "선점은 중간에 창구를 빼앗을 수 있는 방식이에요. 라운드 로빈, SRT, 다단계 큐, 다단계 피드백 큐가 여기에 속해요."
+      ],
+      "key": "SRT는 SJF를 선점 방식으로 바꾼 거예요. 아래 문제로 확인해 보세요.",
+      "show": ["queue", "cpu", "done"],
+      "frames": [{"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "다음 중 선점 스케줄링 방식은?",
+      "choices": ["FCFS", "SJF", "HRN", "라운드 로빈"],
+      "answer": 3,
+      "why": "라운드 로빈은 시간 할당량이 끝나면 CPU를 빼앗아 다음 프로세스에 주므로 선점 방식이에요."
+    },
+    {
+      "q": "대기 시간이 15초, 서비스 시간이 5초인 작업의 HRN 우선순위는?",
+      "choices": ["3", "4", "5", "20"],
+      "answer": 1,
+      "why": "(15 + 5) ÷ 5 = 4예요."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "transaction",
+  "title": "트랜잭션과 락",
+  "subtitle": "계좌 이체 도중에 전원이 나가면 내 돈은 어떻게 될까?",
+  "learn": ["트랜잭션이 필요한 이유", "COMMIT과 ROLLBACK", "ACID 네 가지 성질", "갱신 분실, 락, 교착 상태"],
+  "metrics": [
+    {"id": "a", "label": "A 계좌"},
+    {"id": "b", "label": "B 계좌"},
+    {"id": "sum", "label": "합계"},
+    {"id": "state", "label": "상태"}
+  ],
+  "nodes": [
+    {"id": "u1", "label": "철수", "color": "orange", "x": -2, "y": 2},
+    {"id": "u2", "label": "영희", "color": "purple", "x": 1, "y": 5},
+    {"id": "db", "label": "DBMS", "color": "blue", "x": 1.5, "y": 1.5},
+    {"id": "a", "label": "A 계좌", "color": "green", "x": 3, "y": -2},
+    {"id": "b", "label": "B 계좌", "color": "green", "x": 5.5, "y": 1}
+  ],
+  "tokens": [
+    {"id": "won", "label": "3만", "color": "orange"},
+    {"id": "l1", "label": "철수 락", "color": "orange"},
+    {"id": "l2", "label": "영희 락", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": "이체",
+      "kind": "idea",
+      "title": "이체는 사실 두 가지 일이에요",
+      "body": ["철수가 A 계좌에서 B 계좌로 3만 원을 보내요. 컴퓨터는 이 일을 둘로 나눠서 해요. A에서 3만 원 빼기, 그리고 B에 3만 원 더하기예요."],
+      "key": "하나로 묶어서 처리해야 하는 작업 단위를 트랜잭션(Transaction)이라고 해요.",
+      "metrics": {"a": "10만", "b": "5만", "sum": "15만", "state": "시작 전"},
+      "show": ["u1", "db", "a", "b"],
+      "flows": [{"from": "u1", "to": "db", "color": "orange"}],
+      "frames": [{"at": {"won": ["a", 0]}}]
+    },
+    {
+      "short": "장애",
+      "kind": "problem",
+      "title": "딱 중간에 전원이 나갔어요",
+      "body": ["A에서 3만 원을 뺐는데, B에 더하기 전에 서버가 꺼졌어요.", "합계가 15만 원에서 12만 원으로 줄었어요. 3만 원이 공중으로 사라진 거예요."],
+      "metrics": {"a": "7만", "b": "5만", "sum": "12만 ⚠", "state": "장애"},
+      "show": ["u1", "db", "a", "b"],
+      "flows": [{"from": "a", "to": "db", "color": "red"}],
+      "frames": [
+        {"at": {"won": ["a", 0]}},
+        {"at": {"won": ["db", 0]}},
+        {"at": {"won": ["db", 0]}, "notes": {"db": "전원 꺼짐!"}}
+      ]
+    },
+    {
+      "short": "ROLLBACK",
+      "kind": "solution",
+      "title": "없던 일로 되돌리기: ROLLBACK",
+      "body": ["DBMS는 두 가지 일을 한 묶음으로 봐요. 하나라도 실패하면 전부 취소하고 처음 상태로 되돌려요.", "이체는 실패했지만 돈은 그대로 있어요."],
+      "key": "모두 되거나 모두 안 되거나(All or Nothing). 이 성질이 원자성(Atomicity)이에요.",
+      "metrics": {"a": "10만", "b": "5만", "sum": "15만", "state": "ROLLBACK"},
+      "show": ["u1", "db", "a", "b"],
+      "flows": [{"from": "db", "to": "a", "color": "orange"}],
+      "frames": [{"at": {"won": ["db", 0]}}, {"at": {"won": ["a", 0]}, "notes": {"db": "전부 취소"}}]
+    },
+    {
+      "short": "COMMIT",
+      "kind": "solution",
+      "title": "끝까지 성공하면 확정: COMMIT",
+      "body": ["다시 시도해서 이번에는 두 가지 일이 모두 끝났어요. COMMIT은 결과를 확정하는 도장이에요.", "도장을 찍은 뒤에는 전원이 꺼져도 결과가 남아요."],
+      "key": "확정된 결과가 계속 남는 성질은 지속성(Durability)이에요. 이체 전후의 합계가 맞는 성질은 일관성(Consistency)이고요.",
+      "metrics": {"a": "7만", "b": "8만", "sum": "15만", "state": "COMMIT"},
+      "show": ["u1", "db", "a", "b"],
+      "flows": [{"from": "db", "to": "b", "color": "green"}],
+      "frames": [
+        {"at": {"won": ["a", 0]}},
+        {"at": {"won": ["db", 0]}},
+        {"at": {"won": ["b", 0]}},
+        {"at": {"won": ["b", 0]}, "notes": {"db": "확정!"}}
+      ]
+    },
+    {
+      "short": "갱신 분실",
+      "kind": "problem",
+      "title": "둘이 동시에 출금하면?",
+      "body": [
+        "A 계좌에 7만 원이 있어요. 철수와 영희가 동시에 잔액을 읽고, 둘 다 7만 원이라고 알고 있어요.",
+        "각자 2만 원을 뽑고 7 − 2 = 5만 원이라고 써요. 4만 원이 나갔는데 잔액은 5만 원이에요."
+      ],
+      "key": "한쪽의 수정이 덮어써져 사라지는 문제가 갱신 분실(Lost Update)이에요.",
+      "metrics": {"a": "5만 ⚠", "b": "8만", "sum": "13만 ⚠", "state": "동시 실행"},
+      "show": ["u1", "u2", "db", "a", "b"],
+      "flows": [
+        {"from": "u1", "to": "db", "color": "orange"},
+        {"from": "u2", "to": "db", "color": "purple"},
+        {"from": "db", "to": "a", "color": "red"}
+      ],
+      "frames": [
+        {"notes": {"u1": "잔액 7만이네"}},
+        {"notes": {"u1": "잔액 7만이네", "u2": "나도 7만"}},
+        {"notes": {"u1": "5만으로 저장", "u2": "나도 7만"}},
+        {"notes": {"u2": "5만으로 저장", "a": "3만이어야 맞아요"}}
+      ]
+    },
+    {
+      "short": "락",
+      "kind": "solution",
+      "title": "문을 잠그고 한 명씩: 락",
+      "body": [
+        "철수가 A 계좌를 쓰는 동안 자물쇠를 걸어요. 영희는 철수가 끝날 때까지 기다려요.",
+        "철수가 5만 원으로 바꾸고 자물쇠를 풀면, 영희는 새 잔액 5만 원을 읽고 3만 원으로 바꿔요. 이제 맞아요."
+      ],
+      "key": "로킹(Locking)은 병행 제어 기법이에요. 서로 끼어들지 못하는 성질은 독립성(Isolation)이고요.",
+      "metrics": {"a": "3만", "b": "8만", "sum": "11만", "state": "차례대로"},
+      "show": ["u1", "u2", "db", "a", "b"],
+      "flows": [{"from": "u1", "to": "db", "color": "orange"}, {"from": "db", "to": "a", "color": "orange"}],
+      "frames": [
+        {"at": {"l1": ["a", 0]}, "notes": {"u1": "5만으로 저장"}},
+        {"at": {"l1": ["a", 0]}, "notes": {"u2": "기다리는 중"}},
+        {"at": {"l2": ["a", 0]}, "notes": {"u2": "5만을 읽음"}},
+        {"at": {"l2": ["a", 0]}, "notes": {"u2": "3만으로 저장"}},
+        {"notes": {"a": "3만, 정확해요"}}
+      ]
+    },
+    {
+      "short": "교착 상태",
+      "kind": "problem",
+      "title": "서로 기다리다 멈췄어요",
+      "body": [
+        "철수는 A를 잠근 채 B를 기다리고, 영희는 B를 잠근 채 A를 기다려요. 둘 다 양보하지 않으니 영원히 멈춰요.",
+        "DBMS는 이런 상황을 찾아내면 한쪽을 ROLLBACK해서 풀어 줘요."
+      ],
+      "key": "교착 상태(Deadlock)의 네 가지 조건은 상호 배제, 점유와 대기, 비선점, 환형 대기예요.",
+      "metrics": {"a": "3만", "b": "8만", "sum": "11만", "state": "교착 상태"},
+      "show": ["u1", "u2", "db", "a", "b"],
+      "flows": [{"from": "a", "to": "b", "color": "orange"}, {"from": "b", "to": "a", "color": "purple"}],
+      "frames": [
+        {"at": {"l1": ["a", 0]}},
+        {"at": {"l1": ["a", 0], "l2": ["b", 0]}},
+        {"at": {"l1": ["a", 0], "l2": ["b", 0]}, "notes": {"u1": "B를 기다림"}},
+        {"at": {"l1": ["a", 0], "l2": ["b", 0]}, "notes": {"u1": "B를 기다림", "u2": "A를 기다림"}}
+      ]
+    },
+    {
+      "short": "정리",
+      "kind": "recap",
+      "title": "네 글자로 기억하기: ACID",
+      "body": [
+        "원자성(Atomicity): 모두 되거나 모두 안 되거나.",
+        "일관성(Consistency): 전후로 데이터가 앞뒤가 맞는다.",
+        "독립성(Isolation): 실행 중에 서로 끼어들지 못한다.",
+        "지속성(Durability): 확정된 결과는 계속 남는다."
+      ],
+      "key": "아래 문제로 확인해 보세요.",
+      "metrics": {"a": "3만", "b": "8만", "sum": "11만", "state": "완료"},
+      "show": ["u1", "u2", "db", "a", "b"],
+      "frames": [{}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "이체 중 장애가 나서 출금까지 모두 취소됐다. 어떤 성질 때문일까?",
+      "choices": ["원자성", "일관성", "독립성", "지속성"],
+      "answer": 0,
+      "why": "일부만 반영되는 일을 막고 전부 취소하는 성질은 원자성이에요."
+    },
+    {
+      "q": "교착 상태의 발생 조건이 아닌 것은?",
+      "choices": ["상호 배제", "점유와 대기", "선점", "환형 대기"],
+      "answer": 2,
+      "why": "조건은 비선점이에요. 자원을 빼앗을 수 있으면(선점) 교착 상태가 풀릴 수 있어요."
+    }
+  ]
+}
