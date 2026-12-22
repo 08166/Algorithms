@@ -1,40 +1,37 @@
+mod browser;
+mod content;
 mod lesson;
 mod menu;
 mod model;
+mod player;
 mod scene;
+mod theme;
 
 use leptos::{ev, prelude::*};
+use content::Lang;
 use lesson::LessonPage;
 use menu::Menu;
-use std::collections::HashSet;
-
-const DONE_KEY: &str = "done-lessons";
-
-/// 주소 끝의 `#/레슨id/단계` 를 읽는다. 예: #/cpu-scheduling/3
-fn read_hash() -> (String, usize) {
-    let hash = window().location().hash().unwrap_or_default();
-    let mut parts = hash.trim_start_matches("#/").split('/');
-    let id = parts.next().unwrap_or_default().to_string();
-    let step = parts.next().and_then(|s| s.parse().ok()).unwrap_or(1);
-    (id, step)
-}
-
-/// 끝까지 본 레슨을 브라우저에 저장해 진행도를 유지한다
-fn storage() -> Option<leptos::web_sys::Storage> {
-    window().local_storage().ok().flatten()
-}
-
-fn read_done() -> HashSet<String> {
-    let saved = storage().and_then(|s| s.get_item(DONE_KEY).ok().flatten());
-    saved.unwrap_or_default().split(',').filter(|s| !s.is_empty()).map(String::from).collect()
-}
 
 #[component]
 fn App() -> impl IntoView {
-    let lessons = StoredValue::new(model::load_lessons());
-    let courses = StoredValue::new(model::load_courses());
-    let (hash, set_hash) = signal(read_hash());
-    let listener = window_event_listener(ev::hashchange, move |_| set_hash.set(read_hash()));
+    let lang = RwSignal::new(browser::read_lang());
+    Effect::new(move |_| {
+        let lang = lang.get();
+        browser::write_lang(lang);
+        if let Some(root) = document().document_element() { let _ = root.set_attribute("lang", lang.code()); }
+        document().set_title(&content::load_ui(lang).site);
+    });
+    // 언어를 바꾸면 그 언어의 내용으로 화면 전체를 다시 그린다
+    view! { {move || view! { <Site lang=lang now=lang.get() /> }} }
+}
+
+#[component]
+fn Site(lang: RwSignal<Lang>, now: Lang) -> impl IntoView {
+    let lessons = StoredValue::new(content::load_lessons(now));
+    let courses = StoredValue::new(content::load_courses(now));
+    let ui = StoredValue::new(content::load_ui(now));
+    let (hash, set_hash) = signal(browser::read_hash());
+    let listener = window_event_listener(ev::hashchange, move |_| set_hash.set(browser::read_hash()));
     on_cleanup(move || listener.remove());
 
     // 주소에 레슨이 없거나 잘못됐으면 첫 레슨을 보여 준다
@@ -44,16 +41,15 @@ fn App() -> impl IntoView {
     });
     let current = Memo::new(move |_| lessons.with_value(|all| all[index.get()].id.clone()));
 
-    let (done, set_done) = signal(read_done());
+    let (done, set_done) = signal(browser::read_done());
     let finish = Callback::new(move |id: String| {
         set_done.update(|d| { d.insert(id); });
-        let list = done.get_untracked().into_iter().collect::<Vec<_>>().join(",");
-        if let Some(s) = storage() { let _ = s.set_item(DONE_KEY, &list); }
+        done.with_untracked(browser::write_done);
     });
 
     view! {
         <div class="grid min-h-screen lg:grid-cols-[250px_1fr]">
-            <Menu courses=courses lessons=lessons current=current done=done />
+            <Menu courses=courses lessons=lessons current=current done=done ui=ui.get_value() lang=lang />
             <main class="min-w-0 p-4">
                 {move || {
                     let i = index.get();
@@ -63,13 +59,18 @@ fn App() -> impl IntoView {
                     let place = courses.with_value(|all| {
                         all.iter().enumerate().find_map(|(c, course)| {
                             let n = course.lessons.iter().position(|e| e.id == lesson.id)?;
-                            Some(format!("{:02}. {} / 레슨 {}", c + 1, course.title, n + 1))
+                            Some(format!("{:02}. {} / {} {}", c + 1, course.title, ui.with_value(|u| u.lesson.clone()), n + 1))
                         })
                     });
                     let last = lesson.steps.len();
-                    let step = Memo::new(move |_| hash.get().1.clamp(1, last) - 1);
+                    // 잘못된 주소로 첫 레슨이 열렸을 때는 1단계부터 시작한다
+                    let id = lesson.id.clone();
+                    let step = Memo::new(move |_| {
+                        let (wanted, step) = hash.get();
+                        if wanted == id { step.clamp(1, last) - 1 } else { 0 }
+                    });
                     view! {
-                        <LessonPage lesson=lesson place=place.unwrap_or_default() next_lesson=next step=step finish=finish />
+                        <LessonPage lesson=lesson place=place.unwrap_or_default() next_lesson=next step=step finish=finish ui=ui.get_value() />
                     }
                 }}
             </main>

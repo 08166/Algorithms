@@ -1,4 +1,4 @@
-use crate::model::{Flow, Frame, Lesson, Node};
+use crate::{model::{Flow, Frame, Lesson, Node}, theme};
 use leptos::{prelude::*, svg, wasm_bindgen::JsCast, web_sys::SvgsvgElement};
 
 const CX: f64 = 46.0; // 격자 한 칸의 가로 절반
@@ -8,6 +8,11 @@ const H: f64 = 26.0; // 블록 높이
 /// 바닥 격자 좌표를 화면 좌표로 바꾼다 (아이소메트릭 투영)
 fn iso(x: f64, y: f64) -> (f64, f64) {
     ((x - y) * CX, (x + y) * CY)
+}
+
+/// 글자 폭 어림값. 한글은 영문보다 넓다
+fn text_width(text: &str, size: f64) -> f64 {
+    text.chars().map(|c| if c.is_ascii() { size * 0.62 } else { size }).sum()
 }
 
 fn points(list: &[(f64, f64)]) -> String {
@@ -48,8 +53,8 @@ fn block(l: StoredValue<Lesson>, step: Memo<usize>, frame: Memo<Frame>, n: Node)
     let wall_r = points(&[up(front), up(right), right, front]);
     let (cx, cy) = center(&n);
     let label_y = cy + H + n.w.max(1.0) * CY + 22.0;
-    let width = n.label.chars().count() as f64 * 13.0 + 20.0;
-    let color = n.color.hex();
+    let width = text_width(&n.label, 13.0) + 20.0;
+    let color = theme::hex(n.color);
 
     let id = n.id.clone();
     let shown = move || l.with_value(|l| l.steps[step.get()].show.contains(&id));
@@ -68,7 +73,7 @@ fn block(l: StoredValue<Lesson>, step: Memo<usize>, frame: Memo<Frame>, n: Node)
                 <text y="3" font-size="13" font-weight="700" class="fill-ink">{n.label.clone()}</text>
             </g>
             {move || note.get().map(|t| {
-                let w = t.chars().count() as f64 * 12.0 + 18.0;
+                let w = text_width(&t, 12.0) + 18.0;
                 view! {
                     <g transform=format!("translate({cx:.1} {:.1})", cy - 48.0) text-anchor="middle">
                         <rect x=-w / 2.0 y="-15" width=w height="24" rx="6" class="fill-ink" />
@@ -86,6 +91,7 @@ pub fn Scene(
     step: Memo<usize>,
     frame: Memo<Frame>,
     paused: ReadSignal<bool>,
+    label: String,
 ) -> impl IntoView {
     let svg_ref = NodeRef::<svg::Svg>::new();
     Effect::new(move |_| {
@@ -119,7 +125,7 @@ pub fn Scene(
                     let path = format!("M{:.1} {:.1}L{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, q.0, q.1, r.0, r.1);
                     let dots = ["0s", "-1.1s"].map(|begin| {
                         view! {
-                            <circle r="6" fill=f.color.hex() stroke="#1f1d1a" stroke-width="1.5">
+                            <circle r="6" fill=theme::hex(f.color) stroke="#1f1d1a" stroke-width="1.5">
                                 <animateMotion dur="2.2s" begin=begin repeatCount="indefinite" path=path.clone() />
                             </circle>
                         }
@@ -143,7 +149,7 @@ pub fn Scene(
                     let t = f.label.clone()?;
                     let [p, q, r] = route(l, f);
                     let (a, b) = if (p.0 - q.0).abs() > (q.0 - r.0).abs() { (p, q) } else { (q, r) };
-                    let w = t.chars().count() as f64 * 12.0 + 18.0;
+                    let w = text_width(&t, 12.0) + 18.0;
                     Some(view! {
                         <g transform=format!("translate({:.1} {:.1})", (a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0) text-anchor="middle">
                             <rect x=-w / 2.0 y="-13" width=w height="24" rx="12" class="fill-card stroke-ink" />
@@ -174,7 +180,7 @@ pub fn Scene(
             let last = Memo::new(move |old: Option<&(f64, f64)>| {
                 place.get().or(old.copied()).unwrap_or(start)
             });
-            let w = (t.label.chars().count() as f64 * 11.0 + 12.0).max(34.0);
+            let w = (text_width(&t.label, 13.0) + 14.0).max(34.0);
             view! {
                 <g
                     class="move"
@@ -182,7 +188,7 @@ pub fn Scene(
                     style:opacity=move || if place.get().is_some() { "1" } else { "0" }
                     text-anchor="middle"
                 >
-                    <rect x=-w / 2.0 y="-15" width=w height="26" rx="13" fill=t.color.hex() stroke="#1f1d1a" stroke-width="2" />
+                    <rect x=-w / 2.0 y="-15" width=w height="26" rx="13" fill=theme::hex(t.color) stroke="#1f1d1a" stroke-width="2" />
                     <text y="3" font-size="13" font-weight="700" fill="#1f1d1a">{t.label}</text>
                 </g>
             }
@@ -190,7 +196,7 @@ pub fn Scene(
         .collect_view();
 
     view! {
-        <svg node_ref=svg_ref viewBox="-350 -105 700 400" class="w-full" role="img" aria-label="단계별 동작 그림">
+        <svg node_ref=svg_ref viewBox="-350 -105 700 400" class="w-full" role="img" aria-label=label>
             <g class="stroke-line" stroke-opacity="0.6">{grid}</g>
             {flows}
             {blocks}

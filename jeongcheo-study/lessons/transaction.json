@@ -1,89 +1,148 @@
 {
   "id": "transaction",
-  "title": "트랜잭션과 락",
-  "subtitle": "계좌 이체 도중에 전원이 나가면 내 돈은 어떻게 될까?",
-  "learn": ["트랜잭션이 필요한 이유", "COMMIT과 ROLLBACK", "ACID 네 가지 성질", "갱신 분실, 락, 교착 상태"],
+  "title": {"en": "Transactions and Concurrency Control", "ko": "트랜잭션과 병행 제어"},
+  "subtitle": {"en": "ACID properties, recovery, lost updates, locking, and deadlock.", "ko": "ACID 특성과 회복, 갱신 분실, 로킹, 교착 상태"},
+  "learn": [
+    {"en": "Transactions and their states", "ko": "트랜잭션과 트랜잭션의 상태"},
+    {"en": "COMMIT, ROLLBACK, and recovery", "ko": "COMMIT, ROLLBACK, 회복"},
+    {"en": "The ACID properties", "ko": "ACID 특성"},
+    {"en": "Lost update, two-phase locking, deadlock", "ko": "갱신 분실, 2단계 로킹, 교착 상태"}
+  ],
   "metrics": [
-    {"id": "a", "label": "A 계좌"},
-    {"id": "b", "label": "B 계좌"},
-    {"id": "sum", "label": "합계"},
-    {"id": "state", "label": "상태"}
+    {"id": "a", "label": "A"},
+    {"id": "b", "label": "B"},
+    {"id": "sum", "label": "A + B"},
+    {"id": "state", "label": {"en": "State", "ko": "상태"}}
   ],
   "nodes": [
-    {"id": "u1", "label": "철수", "color": "orange", "x": -2, "y": 2},
-    {"id": "u2", "label": "영희", "color": "purple", "x": 1, "y": 5},
+    {"id": "u1", "label": "T1", "color": "orange", "x": -2, "y": 2},
+    {"id": "u2", "label": "T2", "color": "purple", "x": 1, "y": 5},
     {"id": "db", "label": "DBMS", "color": "blue", "x": 1.5, "y": 1.5},
-    {"id": "a", "label": "A 계좌", "color": "green", "x": 3, "y": -2},
-    {"id": "b", "label": "B 계좌", "color": "green", "x": 5.5, "y": 1}
+    {"id": "a", "label": {"en": "Account A", "ko": "계좌 A"}, "color": "green", "x": 3, "y": -2},
+    {"id": "b", "label": {"en": "Account B", "ko": "계좌 B"}, "color": "green", "x": 5.5, "y": 1}
   ],
   "tokens": [
-    {"id": "won", "label": "3만", "color": "orange"},
-    {"id": "l1", "label": "철수 락", "color": "orange"},
-    {"id": "l2", "label": "영희 락", "color": "purple"}
+    {"id": "won", "label": "30", "color": "orange"},
+    {"id": "l1", "label": "X(T1)", "color": "orange"},
+    {"id": "l2", "label": "X(T2)", "color": "purple"}
   ],
   "steps": [
     {
-      "short": "이체",
+      "short": {"en": "Transaction", "ko": "트랜잭션"},
       "kind": "idea",
-      "title": "이체는 사실 두 가지 일이에요",
-      "body": ["철수가 A 계좌에서 B 계좌로 3만 원을 보내요. 컴퓨터는 이 일을 둘로 나눠서 해요. A에서 3만 원 빼기, 그리고 B에 3만 원 더하기예요."],
-      "key": "하나로 묶어서 처리해야 하는 작업 단위를 트랜잭션(Transaction)이라고 해요.",
-      "metrics": {"a": "10만", "b": "5만", "sum": "15만", "state": "시작 전"},
+      "title": {"en": "A unit of work", "ko": "논리적 작업 단위"},
+      "body": [
+        {
+          "en": "A transaction is a logical unit of work that takes the database from one consistent state to another. T1 transfers 30 from account A to account B.",
+          "ko": "트랜잭션은 데이터베이스를 하나의 일관된 상태에서 다른 일관된 상태로 변환하는 논리적 작업 단위이다. T1은 계좌 A에서 계좌 B로 30을 이체한다."
+        },
+        "T1: read(A); A := A − 30; write(A); read(B); B := B + 30; write(B)"
+      ],
+      "key": {
+        "en": "Transaction states: Active, Partially Committed, Committed, Failed, Aborted.",
+        "ko": "트랜잭션의 상태: 활동(Active), 부분 완료(Partially Committed), 완료(Committed), 실패(Failed), 철회(Aborted)"
+      },
+      "metrics": {"a": "100", "b": "50", "sum": "150", "state": {"en": "Active", "ko": "활동"}},
       "show": ["u1", "db", "a", "b"],
       "flows": [{"from": "u1", "to": "db", "color": "orange"}],
       "frames": [{"at": {"won": ["a", 0]}}]
     },
     {
-      "short": "장애",
+      "short": {"en": "Failure", "ko": "장애"},
       "kind": "problem",
-      "title": "딱 중간에 전원이 나갔어요",
-      "body": ["A에서 3만 원을 뺐는데, B에 더하기 전에 서버가 꺼졌어요.", "합계가 15만 원에서 12만 원으로 줄었어요. 3만 원이 공중으로 사라진 거예요."],
-      "metrics": {"a": "7만", "b": "5만", "sum": "12만 ⚠", "state": "장애"},
+      "title": {"en": "Failure between two writes", "ko": "두 쓰기 연산 사이의 장애"},
+      "body": [
+        {
+          "en": "The system crashes after write(A) but before write(B).",
+          "ko": "write(A) 이후, write(B) 이전에 시스템 장애가 발생한다."
+        },
+        {
+          "en": "The invariant A + B = 150 no longer holds. The database is left in an inconsistent state.",
+          "ko": "불변 조건 A + B = 150이 깨져 데이터베이스가 일관성 없는 상태로 남는다."
+        }
+      ],
+      "metrics": {"a": "70", "b": "50", "sum": "120 ≠ 150", "state": {"en": "Failed", "ko": "실패"}},
       "show": ["u1", "db", "a", "b"],
       "flows": [{"from": "a", "to": "db", "color": "red"}],
       "frames": [
-        {"at": {"won": ["a", 0]}},
+        {"at": {"won": ["a", 0]}, "notes": {"u1": "write(A)"}},
         {"at": {"won": ["db", 0]}},
-        {"at": {"won": ["db", 0]}, "notes": {"db": "전원 꺼짐!"}}
+        {"at": {"won": ["db", 0]}, "notes": {"db": {"en": "system crash", "ko": "시스템 장애"}}}
       ]
     },
     {
       "short": "ROLLBACK",
       "kind": "solution",
-      "title": "없던 일로 되돌리기: ROLLBACK",
-      "body": ["DBMS는 두 가지 일을 한 묶음으로 봐요. 하나라도 실패하면 전부 취소하고 처음 상태로 되돌려요.", "이체는 실패했지만 돈은 그대로 있어요."],
-      "key": "모두 되거나 모두 안 되거나(All or Nothing). 이 성질이 원자성(Atomicity)이에요.",
-      "metrics": {"a": "10만", "b": "5만", "sum": "15만", "state": "ROLLBACK"},
+      "title": {"en": "Atomicity: ROLLBACK", "ko": "원자성: ROLLBACK"},
+      "body": [
+        {
+          "en": "The recovery manager uses the log to undo every change made by the incomplete transaction. A is restored to 100.",
+          "ko": "회복 관리자는 로그를 이용해 완료되지 않은 트랜잭션의 모든 변경을 취소(Undo)한다. A는 100으로 복원된다."
+        },
+        {
+          "en": "With write-ahead logging (WAL), the log record reaches stable storage before the data page does.",
+          "ko": "로그 우선 기록(WAL) 규약에서는 데이터 페이지보다 로그 레코드를 먼저 안정 저장소에 기록한다."
+        }
+      ],
+      "key": {
+        "en": "Atomicity: either all operations of the transaction are reflected in the database, or none are.",
+        "ko": "원자성(Atomicity): 트랜잭션의 모든 연산이 데이터베이스에 반영되거나 전혀 반영되지 않아야 한다."
+      },
+      "metrics": {"a": "100", "b": "50", "sum": "150", "state": {"en": "Aborted", "ko": "철회"}},
       "show": ["u1", "db", "a", "b"],
       "flows": [{"from": "db", "to": "a", "color": "orange"}],
-      "frames": [{"at": {"won": ["db", 0]}}, {"at": {"won": ["a", 0]}, "notes": {"db": "전부 취소"}}]
+      "frames": [
+        {"at": {"won": ["db", 0]}},
+        {"at": {"won": ["a", 0]}, "notes": {"db": {"en": "undo from log", "ko": "로그로 Undo"}}}
+      ]
     },
     {
       "short": "COMMIT",
       "kind": "solution",
-      "title": "끝까지 성공하면 확정: COMMIT",
-      "body": ["다시 시도해서 이번에는 두 가지 일이 모두 끝났어요. COMMIT은 결과를 확정하는 도장이에요.", "도장을 찍은 뒤에는 전원이 꺼져도 결과가 남아요."],
-      "key": "확정된 결과가 계속 남는 성질은 지속성(Durability)이에요. 이체 전후의 합계가 맞는 성질은 일관성(Consistency)이고요.",
-      "metrics": {"a": "7만", "b": "8만", "sum": "15만", "state": "COMMIT"},
+      "title": {"en": "Durability: COMMIT", "ko": "지속성: COMMIT"},
+      "body": [
+        {
+          "en": "T1 is restarted and both writes succeed. COMMIT makes the changes permanent.",
+          "ko": "T1을 재시작하여 두 쓰기 연산이 모두 성공한다. COMMIT은 변경을 영구적으로 확정한다."
+        },
+        {
+          "en": "If the system crashes after the commit, the recovery manager redoes the changes from the log.",
+          "ko": "COMMIT 이후 장애가 발생하면 회복 관리자가 로그를 이용해 변경을 재수행(Redo)한다."
+        }
+      ],
+      "key": {
+        "en": "Durability: committed changes survive failures. Consistency: a transaction run in isolation preserves integrity constraints.",
+        "ko": "지속성(Durability): 완료된 변경은 장애가 발생해도 유지된다. 일관성(Consistency): 단독으로 수행된 트랜잭션은 무결성 제약을 유지한다."
+      },
+      "metrics": {"a": "70", "b": "80", "sum": "150", "state": {"en": "Committed", "ko": "완료"}},
       "show": ["u1", "db", "a", "b"],
       "flows": [{"from": "db", "to": "b", "color": "green"}],
       "frames": [
         {"at": {"won": ["a", 0]}},
         {"at": {"won": ["db", 0]}},
         {"at": {"won": ["b", 0]}},
-        {"at": {"won": ["b", 0]}, "notes": {"db": "확정!"}}
+        {"at": {"won": ["b", 0]}, "notes": {"db": "COMMIT"}}
       ]
     },
     {
-      "short": "갱신 분실",
+      "short": {"en": "Lost update", "ko": "갱신 분실"},
       "kind": "problem",
-      "title": "둘이 동시에 출금하면?",
+      "title": {"en": "The lost update problem", "ko": "갱신 분실 문제"},
       "body": [
-        "A 계좌에 7만 원이 있어요. 철수와 영희가 동시에 잔액을 읽고, 둘 다 7만 원이라고 알고 있어요.",
-        "각자 2만 원을 뽑고 7 − 2 = 5만 원이라고 써요. 4만 원이 나갔는데 잔액은 5만 원이에요."
+        {
+          "en": "T1 and T2 each withdraw 20 from A concurrently. Both read A = 70, and both write 50.",
+          "ko": "T1과 T2가 동시에 A에서 20씩 인출한다. 둘 다 A = 70을 읽고 둘 다 50을 기록한다."
+        },
+        {
+          "en": "T2 overwrites T1's update. The correct result of any serial schedule is A = 30.",
+          "ko": "T2가 T1의 갱신을 덮어쓴다. 직렬 스케줄의 올바른 결과는 A = 30이다."
+        }
       ],
-      "key": "한쪽의 수정이 덮어써져 사라지는 문제가 갱신 분실(Lost Update)이에요.",
-      "metrics": {"a": "5만 ⚠", "b": "8만", "sum": "13만 ⚠", "state": "동시 실행"},
+      "key": {
+        "en": "Anomalies of uncontrolled concurrency: lost update, dirty read (uncommitted dependency), inconsistency, and cascading rollback.",
+        "ko": "병행 제어를 하지 않을 때의 문제: 갱신 분실, 비완료 의존성(Dirty Read), 모순성, 연쇄 복귀"
+      },
+      "metrics": {"a": "50", "b": "80", "sum": "130", "state": {"en": "Not serializable", "ko": "직렬 불가능"}},
       "show": ["u1", "u2", "db", "a", "b"],
       "flows": [
         {"from": "u1", "to": "db", "color": "orange"},
@@ -91,79 +150,130 @@
         {"from": "db", "to": "a", "color": "red"}
       ],
       "frames": [
-        {"notes": {"u1": "잔액 7만이네"}},
-        {"notes": {"u1": "잔액 7만이네", "u2": "나도 7만"}},
-        {"notes": {"u1": "5만으로 저장", "u2": "나도 7만"}},
-        {"notes": {"u2": "5만으로 저장", "a": "3만이어야 맞아요"}}
+        {"notes": {"u1": "read(A) = 70"}},
+        {"notes": {"u1": "read(A) = 70", "u2": "read(A) = 70"}},
+        {"notes": {"u1": "write(A) = 50", "u2": "read(A) = 70"}},
+        {"notes": {"u2": "write(A) = 50", "a": {"en": "expected 30", "ko": "올바른 값 30"}}}
       ]
     },
     {
-      "short": "락",
+      "short": {"en": "Locking", "ko": "로킹"},
       "kind": "solution",
-      "title": "문을 잠그고 한 명씩: 락",
+      "title": {"en": "Isolation: two-phase locking", "ko": "독립성: 2단계 로킹"},
       "body": [
-        "철수가 A 계좌를 쓰는 동안 자물쇠를 걸어요. 영희는 철수가 끝날 때까지 기다려요.",
-        "철수가 5만 원으로 바꾸고 자물쇠를 풀면, 영희는 새 잔액 5만 원을 읽고 3만 원으로 바꿔요. 이제 맞아요."
+        {
+          "en": "T1 acquires an exclusive lock on A with lock-X(A). T2 requests the same lock and must wait until T1 releases it.",
+          "ko": "T1이 lock-X(A)로 A에 대한 배타 로크를 획득한다. T2는 같은 로크를 요청하고 T1이 해제할 때까지 대기한다."
+        },
+        {
+          "en": "T2 then reads the committed value 50 and writes 30. The schedule is equivalent to the serial schedule T1, T2.",
+          "ko": "이후 T2는 완료된 값 50을 읽고 30을 기록한다. 이 스케줄은 직렬 스케줄 T1, T2와 동등하다."
+        }
       ],
-      "key": "로킹(Locking)은 병행 제어 기법이에요. 서로 끼어들지 못하는 성질은 독립성(Isolation)이고요.",
-      "metrics": {"a": "3만", "b": "8만", "sum": "11만", "state": "차례대로"},
+      "key": {
+        "en": "Two-phase locking (2PL): a growing phase that only acquires locks, then a shrinking phase that only releases them. It guarantees conflict serializability.",
+        "ko": "2단계 로킹(2PL): 로크를 획득만 하는 확장 단계와 해제만 하는 축소 단계로 구성되며, 충돌 직렬 가능성을 보장한다."
+      },
+      "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Serializable", "ko": "직렬 가능"}},
       "show": ["u1", "u2", "db", "a", "b"],
       "flows": [{"from": "u1", "to": "db", "color": "orange"}, {"from": "db", "to": "a", "color": "orange"}],
       "frames": [
-        {"at": {"l1": ["a", 0]}, "notes": {"u1": "5만으로 저장"}},
-        {"at": {"l1": ["a", 0]}, "notes": {"u2": "기다리는 중"}},
-        {"at": {"l2": ["a", 0]}, "notes": {"u2": "5만을 읽음"}},
-        {"at": {"l2": ["a", 0]}, "notes": {"u2": "3만으로 저장"}},
-        {"notes": {"a": "3만, 정확해요"}}
+        {"at": {"l1": ["a", 0]}, "notes": {"u1": "write(A) = 50"}},
+        {"at": {"l1": ["a", 0]}, "notes": {"u2": {"en": "waiting for X(A)", "ko": "X(A) 대기"}}},
+        {"at": {"l2": ["a", 0]}, "notes": {"u2": "read(A) = 50"}},
+        {"at": {"l2": ["a", 0]}, "notes": {"u2": "write(A) = 30"}},
+        {"notes": {"a": "A = 30"}}
       ]
     },
     {
-      "short": "교착 상태",
+      "short": {"en": "Deadlock", "ko": "교착 상태"},
       "kind": "problem",
-      "title": "서로 기다리다 멈췄어요",
+      "title": {"en": "Deadlock", "ko": "교착 상태"},
       "body": [
-        "철수는 A를 잠근 채 B를 기다리고, 영희는 B를 잠근 채 A를 기다려요. 둘 다 양보하지 않으니 영원히 멈춰요.",
-        "DBMS는 이런 상황을 찾아내면 한쪽을 ROLLBACK해서 풀어 줘요."
+        {
+          "en": "T1 holds X(A) and requests X(B). T2 holds X(B) and requests X(A). Neither can proceed. 2PL does not prevent this.",
+          "ko": "T1은 X(A)를 보유한 채 X(B)를, T2는 X(B)를 보유한 채 X(A)를 요청한다. 둘 다 진행할 수 없다. 2PL은 교착 상태를 예방하지 못한다."
+        },
+        {
+          "en": "The DBMS detects a cycle in the wait-for graph, selects a victim, and rolls it back.",
+          "ko": "DBMS는 대기 그래프에서 사이클을 탐지하고, 희생 트랜잭션을 선택해 롤백한다."
+        }
       ],
-      "key": "교착 상태(Deadlock)의 네 가지 조건은 상호 배제, 점유와 대기, 비선점, 환형 대기예요.",
-      "metrics": {"a": "3만", "b": "8만", "sum": "11만", "state": "교착 상태"},
+      "key": {
+        "en": "Four necessary conditions: mutual exclusion, hold and wait, no preemption, and circular wait.",
+        "ko": "교착 상태의 4가지 필요조건: 상호 배제, 점유와 대기, 비선점, 환형 대기"
+      },
+      "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Deadlocked", "ko": "교착 상태"}},
       "show": ["u1", "u2", "db", "a", "b"],
       "flows": [{"from": "a", "to": "b", "color": "orange"}, {"from": "b", "to": "a", "color": "purple"}],
       "frames": [
         {"at": {"l1": ["a", 0]}},
         {"at": {"l1": ["a", 0], "l2": ["b", 0]}},
-        {"at": {"l1": ["a", 0], "l2": ["b", 0]}, "notes": {"u1": "B를 기다림"}},
-        {"at": {"l1": ["a", 0], "l2": ["b", 0]}, "notes": {"u1": "B를 기다림", "u2": "A를 기다림"}}
+        {"at": {"l1": ["a", 0], "l2": ["b", 0]}, "notes": {"u1": {"en": "requests X(B)", "ko": "X(B) 요청"}}},
+        {
+          "at": {"l1": ["a", 0], "l2": ["b", 0]},
+          "notes": {"u1": {"en": "requests X(B)", "ko": "X(B) 요청"}, "u2": {"en": "requests X(A)", "ko": "X(A) 요청"}}
+        }
       ]
     },
     {
-      "short": "정리",
+      "short": {"en": "Summary", "ko": "정리"},
       "kind": "recap",
-      "title": "네 글자로 기억하기: ACID",
+      "title": {"en": "The ACID properties", "ko": "ACID 특성"},
       "body": [
-        "원자성(Atomicity): 모두 되거나 모두 안 되거나.",
-        "일관성(Consistency): 전후로 데이터가 앞뒤가 맞는다.",
-        "독립성(Isolation): 실행 중에 서로 끼어들지 못한다.",
-        "지속성(Durability): 확정된 결과는 계속 남는다."
+        {
+          "en": "Atomicity: all or nothing. Ensured by the recovery system (undo).",
+          "ko": "원자성(Atomicity): 전부 반영되거나 전혀 반영되지 않는다. 회복 시스템(Undo)이 보장한다."
+        },
+        {
+          "en": "Consistency: integrity constraints hold before and after the transaction.",
+          "ko": "일관성(Consistency): 트랜잭션 전후로 무결성 제약이 유지된다."
+        },
+        {
+          "en": "Isolation: concurrent transactions do not see each other's intermediate results. Ensured by concurrency control.",
+          "ko": "독립성(Isolation): 동시에 수행되는 트랜잭션은 서로의 중간 결과를 볼 수 없다. 병행 제어가 보장한다."
+        },
+        {
+          "en": "Durability: committed results persist. Ensured by the recovery system (redo).",
+          "ko": "지속성(Durability): 완료된 결과는 영구히 유지된다. 회복 시스템(Redo)이 보장한다."
+        }
       ],
-      "key": "아래 문제로 확인해 보세요.",
-      "metrics": {"a": "3만", "b": "8만", "sum": "11만", "state": "완료"},
+      "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Committed", "ko": "완료"}},
       "show": ["u1", "u2", "db", "a", "b"],
       "frames": [{}]
     }
   ],
   "quiz": [
     {
-      "q": "이체 중 장애가 나서 출금까지 모두 취소됐다. 어떤 성질 때문일까?",
-      "choices": ["원자성", "일관성", "독립성", "지속성"],
+      "q": {
+        "en": "A failure occurs mid-transaction and all of its changes are undone. Which property is this?",
+        "ko": "트랜잭션 도중 장애가 발생하여 모든 변경이 취소되었다. 어떤 특성에 해당하는가?"
+      },
+      "choices": [
+        {"en": "Atomicity", "ko": "원자성"},
+        {"en": "Consistency", "ko": "일관성"},
+        {"en": "Isolation", "ko": "독립성"},
+        {"en": "Durability", "ko": "지속성"}
+      ],
       "answer": 0,
-      "why": "일부만 반영되는 일을 막고 전부 취소하는 성질은 원자성이에요."
+      "why": {
+        "en": "Atomicity guarantees that partial results are never left in the database.",
+        "ko": "원자성은 부분적인 결과가 데이터베이스에 남지 않도록 보장한다."
+      }
     },
     {
-      "q": "교착 상태의 발생 조건이 아닌 것은?",
-      "choices": ["상호 배제", "점유와 대기", "선점", "환형 대기"],
+      "q": {"en": "Which is NOT a necessary condition for deadlock?", "ko": "교착 상태의 필요조건이 아닌 것은?"},
+      "choices": [
+        {"en": "Mutual exclusion", "ko": "상호 배제"},
+        {"en": "Hold and wait", "ko": "점유와 대기"},
+        {"en": "Preemption", "ko": "선점"},
+        {"en": "Circular wait", "ko": "환형 대기"}
+      ],
       "answer": 2,
-      "why": "조건은 비선점이에요. 자원을 빼앗을 수 있으면(선점) 교착 상태가 풀릴 수 있어요."
+      "why": {
+        "en": "The condition is no preemption. If resources can be preempted, deadlock cannot persist.",
+        "ko": "필요조건은 비선점이다. 자원을 선점할 수 있으면 교착 상태가 유지되지 않는다."
+      }
     }
   ]
 }

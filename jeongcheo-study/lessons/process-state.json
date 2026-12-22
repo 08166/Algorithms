@@ -1,159 +1,285 @@
 {
   "id": "process-state",
-  "title": "프로그램이 실행되는 과정",
-  "subtitle": "아이콘을 두 번 누른 뒤, 컴퓨터 안에서는 무슨 일이 벌어질까?",
-  "learn": ["프로그램과 프로세스의 차이", "프로세스의 다섯 가지 상태", "디스패치, 시간 만료, 블록, 웨이크업", "문맥 교환과 PCB"],
-  "metrics": [{"id": "music", "label": "음악 앱"}, {"id": "doc", "label": "문서 앱"}, {"id": "event", "label": "일어난 일"}],
-  "nodes": [
-    {"id": "new", "label": "생성", "color": "gray", "x": -3.25, "y": 2},
-    {"id": "ready", "label": "준비 (대기줄)", "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
-    {"id": "run", "label": "실행 (CPU)", "color": "blue", "x": 3, "y": 0},
-    {"id": "wait", "label": "대기 (입출력)", "color": "purple", "x": 4, "y": 4},
-    {"id": "exit", "label": "종료", "color": "green", "x": 3, "y": -2.5}
+  "title": {"en": "Process States and Transitions", "ko": "프로세스 상태와 상태 전이"},
+  "subtitle": {
+    "en": "The five-state process model, its transitions, and the context switch.",
+    "ko": "5-상태 프로세스 모델과 상태 전이, 그리고 문맥 교환"
+  },
+  "learn": [
+    {"en": "Program vs. process, and the PCB", "ko": "프로그램과 프로세스의 차이, PCB"},
+    {"en": "The five process states", "ko": "프로세스의 5가지 상태"},
+    {"en": "Dispatch, timeout, block, wakeup", "ko": "디스패치, 시간 할당량 만료, 블록, 웨이크업"},
+    {"en": "Context switching and its overhead", "ko": "문맥 교환과 오버헤드"}
   ],
-  "tokens": [{"id": "m", "label": "음악", "color": "green"}, {"id": "t", "label": "문서", "color": "red"}],
+  "metrics": [
+    {"id": "music", "label": {"en": "P1 state", "ko": "P1 상태"}},
+    {"id": "doc", "label": {"en": "P2 state", "ko": "P2 상태"}},
+    {"id": "event", "label": {"en": "Transition", "ko": "상태 전이"}}
+  ],
+  "nodes": [
+    {"id": "new", "label": {"en": "New", "ko": "생성"}, "color": "gray", "x": -3.25, "y": 2},
+    {"id": "ready", "label": {"en": "Ready Queue", "ko": "준비 큐"}, "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
+    {"id": "run", "label": {"en": "Running", "ko": "실행"}, "color": "blue", "x": 3, "y": 0},
+    {"id": "wait", "label": {"en": "Waiting", "ko": "대기"}, "color": "purple", "x": 4, "y": 4},
+    {"id": "exit", "label": {"en": "Terminated", "ko": "종료"}, "color": "green", "x": 3, "y": -2.5}
+  ],
+  "tokens": [{"id": "m", "label": "P1", "color": "green"}, {"id": "t", "label": "P2", "color": "red"}],
   "steps": [
     {
-      "short": "생성",
+      "short": {"en": "New", "ko": "생성"},
       "kind": "idea",
-      "title": "아이콘을 두 번 눌렀어요",
+      "title": {"en": "Process creation", "ko": "프로세스 생성"},
       "body": [
-        "저장 장치에 있는 프로그램은 요리책과 같아요. 가만히 있을 뿐 아무 일도 하지 않아요.",
-        "실행하면 운영체제가 메모리에 자리를 만들고 일을 시작할 준비를 해요. 이렇게 실행 중인 프로그램이 프로세스예요."
+        {
+          "en": "A program is a passive entity: an executable file stored on disk. A process is an active entity: a program in execution, with a program counter, registers, a stack, a heap, and a data section.",
+          "ko": "프로그램은 디스크에 저장된 실행 파일로, 수동적 개체이다. 프로세스는 실행 중인 프로그램으로, 프로그램 카운터, 레지스터, 스택, 힙, 데이터 영역을 가진 능동적 개체이다."
+        },
+        {
+          "en": "When a process is created, the kernel allocates a Process Control Block (PCB) and assigns a unique process identifier (PID).",
+          "ko": "프로세스가 생성되면 커널은 프로세스 제어 블록(PCB)을 할당하고 고유한 프로세스 식별자(PID)를 부여한다."
+        }
       ],
-      "key": "프로세스는 실행 중인 프로그램이고, PCB를 가진 프로그램이라고도 해요.",
-      "metrics": {"music": "생성", "event": "실행 요청"},
+      "key": {
+        "en": "The PCB stores the process state, PID, program counter, CPU registers, scheduling information, memory-management information, and I/O status.",
+        "ko": "PCB에는 프로세스 상태, PID, 프로그램 카운터, CPU 레지스터, 스케줄링 정보, 메모리 관리 정보, 입출력 상태 정보가 저장된다."
+      },
+      "metrics": {"music": {"en": "New", "ko": "생성"}, "event": {"en": "create", "ko": "생성"}},
       "show": ["new"],
-      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": "음악 앱 시작"}}]
+      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": {"en": "PCB allocated", "ko": "PCB 할당"}}}]
     },
     {
-      "short": "준비",
+      "short": {"en": "Admit", "ko": "승인"},
       "kind": "idea",
-      "title": "CPU를 쓰려면 줄을 서요",
-      "body": ["CPU는 한 번에 하나씩만 처리해요. 그래서 새 프로세스는 바로 실행되지 않고 준비 줄에 서요.", "음악 앱에 이어 문서 앱도 켰더니 뒤에 섰어요."],
-      "key": "준비(Ready) 상태는 CPU만 받으면 바로 실행할 수 있는 상태예요.",
-      "metrics": {"music": "준비", "doc": "준비", "event": "줄 서기"},
+      "title": {"en": "New → Ready", "ko": "생성 → 준비"},
+      "body": [
+        {
+          "en": "The long-term (job) scheduler admits the process into main memory and places it in the ready queue.",
+          "ko": "장기 스케줄러(작업 스케줄러)가 프로세스를 주기억장치에 적재하고 준비 큐에 넣는다."
+        },
+        {
+          "en": "A ready process has every resource it needs except the CPU. The ready queue is typically implemented as a linked list of PCBs.",
+          "ko": "준비 상태의 프로세스는 CPU를 제외한 모든 자원을 확보한 상태이다. 준비 큐는 일반적으로 PCB의 연결 리스트로 구현한다."
+        }
+      ],
+      "key": {
+        "en": "Ready: the process is waiting to be assigned to a processor.",
+        "ko": "준비(Ready) 상태: 프로세스가 프로세서에 할당되기를 기다리는 상태"
+      },
+      "metrics": {"music": {"en": "Ready", "ko": "준비"}, "doc": {"en": "Ready", "ko": "준비"}, "event": {"en": "admit", "ko": "승인"}},
       "show": ["new", "ready"],
+      "flows": [{"from": "new", "to": "ready", "color": "green"}],
       "frames": [
         {"at": {"m": ["new", 0]}},
         {"at": {"m": ["ready", 2], "t": ["new", 0]}},
         {"at": {"m": ["ready", 2], "t": ["ready", 1]}}
-      ],
-      "flows": [{"from": "new", "to": "ready", "color": "green"}]
+      ]
     },
     {
-      "short": "디스패치",
+      "short": {"en": "Dispatch", "ko": "디스패치"},
       "kind": "idea",
-      "title": "내 차례가 왔어요",
-      "body": ["운영체제가 줄 맨 앞의 음악 앱을 CPU로 보내요. 이제 음악 앱이 실제로 일을 해요."],
-      "key": "준비에서 실행으로 바뀌는 것을 디스패치(Dispatch)라고 해요.",
-      "metrics": {"music": "실행", "doc": "준비", "event": "디스패치"},
+      "title": {"en": "Ready → Running", "ko": "준비 → 실행"},
+      "body": [
+        {
+          "en": "The short-term (CPU) scheduler selects a process from the ready queue, and the dispatcher gives it control of the CPU.",
+          "ko": "단기 스케줄러(CPU 스케줄러)가 준비 큐에서 프로세스를 선택하고, 디스패처가 CPU 제어권을 넘겨준다."
+        },
+        {
+          "en": "Dispatching involves switching context, switching to user mode, and jumping to the proper location in the program. The time this takes is the dispatch latency.",
+          "ko": "디스패치는 문맥 교환, 사용자 모드로의 전환, 프로그램의 적절한 위치로의 분기를 포함한다. 이때 걸리는 시간을 디스패치 지연 시간이라고 한다."
+        }
+      ],
+      "key": {
+        "en": "On each processor core, only one process can be running at any instant.",
+        "ko": "각 프로세서 코어에서는 한 순간에 하나의 프로세스만 실행 상태일 수 있다."
+      },
+      "metrics": {
+        "music": {"en": "Running", "ko": "실행"},
+        "doc": {"en": "Ready", "ko": "준비"},
+        "event": {"en": "dispatch", "ko": "디스패치"}
+      },
       "show": ["new", "ready", "run"],
+      "flows": [{"from": "ready", "to": "run", "color": "green", "label": {"en": "dispatch", "ko": "디스패치"}}],
       "frames": [
         {"at": {"m": ["ready", 2], "t": ["ready", 1]}},
-        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": "음악 앱 실행 중"}}
-      ],
-      "flows": [{"from": "ready", "to": "run", "color": "green", "label": "디스패치"}]
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "P1 executing", "ko": "P1 실행 중"}}}
+      ]
     },
     {
-      "short": "시간 만료",
+      "short": {"en": "Timeout", "ko": "시간 만료"},
       "kind": "idea",
-      "title": "시간이 다 되면 다시 줄 뒤로",
+      "title": {"en": "Running → Ready", "ko": "실행 → 준비"},
       "body": [
-        "혼자 CPU를 오래 쓰지 못하도록 정해진 시간만 줘요. 시간이 끝나면 음악 앱은 준비 줄로 돌아가고 문서 앱이 들어가요.",
-        "이 교대가 아주 빨라서 우리 눈에는 두 앱이 동시에 도는 것처럼 보여요."
+        {
+          "en": "In a time-sharing system, a hardware timer interrupts the CPU when the running process has used up its time quantum. The process is preempted and returned to the ready queue.",
+          "ko": "시분할 시스템에서는 실행 중인 프로세스가 시간 할당량을 모두 사용하면 하드웨어 타이머가 인터럽트를 발생시킨다. 프로세스는 CPU를 선점당하고 준비 큐로 돌아간다."
+        },
+        {"en": "The scheduler then dispatches the next process, P2.", "ko": "이어서 스케줄러가 다음 프로세스인 P2를 디스패치한다."}
       ],
-      "key": "실행에서 준비로 돌아가는 것은 시간 만료(Timer Run Out)예요.",
-      "metrics": {"music": "준비", "doc": "실행", "event": "시간 만료"},
+      "key": {
+        "en": "Running → Ready is an involuntary transition, caused by a timer interrupt or by the arrival of a higher-priority process.",
+        "ko": "실행 → 준비 전이는 타이머 인터럽트나 더 높은 우선순위 프로세스의 도착으로 일어나는 비자발적 전이이다."
+      },
+      "metrics": {
+        "music": {"en": "Ready", "ko": "준비"},
+        "doc": {"en": "Running", "ko": "실행"},
+        "event": {"en": "timeout", "ko": "시간 할당량 만료"}
+      },
       "show": ["new", "ready", "run"],
+      "flows": [{"from": "run", "to": "ready", "color": "orange", "label": {"en": "timeout", "ko": "시간 만료"}}],
       "frames": [
         {"at": {"m": ["run", 0], "t": ["ready", 2]}},
-        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": "시간 끝!"}},
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "timer interrupt", "ko": "타이머 인터럽트"}}},
         {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
         {"at": {"m": ["ready", 2], "t": ["run", 0]}}
-      ],
-      "flows": [{"from": "run", "to": "ready", "color": "orange", "label": "시간 만료"}]
+      ]
     },
     {
-      "short": "블록",
+      "short": {"en": "Block", "ko": "블록"},
       "kind": "problem",
-      "title": "파일을 읽는 동안은 할 일이 없어요",
+      "title": {"en": "Running → Waiting", "ko": "실행 → 대기"},
       "body": [
-        "문서 앱이 저장 장치에서 파일을 읽어 달라고 했어요. 저장 장치는 CPU보다 훨씬 느려요.",
-        "기다리는 동안 CPU를 붙잡고 있으면 낭비라서, 문서 앱은 대기 자리로 비켜 주고 음악 앱이 CPU를 써요."
+        {
+          "en": "P2 issues a blocking I/O system call such as read(). It cannot continue until the I/O completes, so it is moved from the CPU to the device's wait queue.",
+          "ko": "P2가 read()와 같은 블로킹 입출력 시스템 호출을 한다. 입출력이 끝날 때까지 진행할 수 없으므로 CPU를 반납하고 해당 장치의 대기 큐로 이동한다."
+        },
+        {
+          "en": "The CPU is immediately dispatched to P1. Overlapping one process's I/O with another's computation is the purpose of multiprogramming.",
+          "ko": "CPU는 곧바로 P1에 할당된다. 한 프로세스의 입출력과 다른 프로세스의 연산을 겹쳐 수행하는 것이 다중 프로그래밍의 목적이다."
+        }
       ],
-      "key": "실행에서 대기로 바뀌는 것을 블록(Block)이라고 해요. 입출력 요청 때문에 일어나요.",
-      "metrics": {"music": "실행", "doc": "대기", "event": "입출력 요청"},
+      "key": {
+        "en": "Running → Waiting is a voluntary transition: the process itself gives up the CPU.",
+        "ko": "실행 → 대기는 프로세스가 스스로 일으키는 자발적 전이이다. (블록, Block)"
+      },
+      "metrics": {
+        "music": {"en": "Running", "ko": "실행"},
+        "doc": {"en": "Waiting", "ko": "대기"},
+        "event": {"en": "block", "ko": "블록"}
+      },
       "show": ["new", "ready", "run", "wait"],
+      "flows": [{"from": "run", "to": "wait", "color": "red", "label": {"en": "block", "ko": "블록"}}],
       "frames": [
-        {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "파일 읽어 줘"}},
+        {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "read()"}},
         {"at": {"m": ["ready", 2], "t": ["wait", 0]}},
-        {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": "파일 기다리는 중"}}
-      ],
-      "flows": [{"from": "run", "to": "wait", "color": "red", "label": "블록"}]
+        {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": {"en": "I/O in progress", "ko": "입출력 진행 중"}}}
+      ]
     },
     {
-      "short": "웨이크업",
+      "short": {"en": "Wakeup", "ko": "웨이크업"},
       "kind": "solution",
-      "title": "파일이 왔어요, 그런데 다시 줄부터",
+      "title": {"en": "Waiting → Ready", "ko": "대기 → 준비"},
       "body": [
-        "파일을 다 읽으면 문서 앱이 깨어나요. 하지만 CPU는 음악 앱이 쓰고 있으니 바로 실행되지 않고 준비 줄로 가요.",
-        "대기에서 실행으로 바로 가는 길은 없어요. 시험에서 자주 헷갈리는 부분이에요."
+        {
+          "en": "When the I/O completes, the device controller raises an interrupt. The interrupt handler moves P2 from the wait queue to the ready queue.",
+          "ko": "입출력이 완료되면 장치 컨트롤러가 인터럽트를 발생시킨다. 인터럽트 처리기는 P2를 대기 큐에서 준비 큐로 옮긴다."
+        },
+        {
+          "en": "P2 does not resume immediately. It must be selected by the scheduler again.",
+          "ko": "P2는 바로 실행을 재개하지 않으며, 스케줄러에 의해 다시 선택되어야 한다."
+        }
       ],
-      "key": "대기에서 준비로 바뀌는 것을 웨이크업(Wake Up)이라고 해요.",
-      "metrics": {"music": "실행", "doc": "준비", "event": "입출력 완료"},
+      "key": {
+        "en": "There is no direct transition from Waiting to Running, nor from Ready to Waiting.",
+        "ko": "대기 → 실행, 준비 → 대기로의 직접 전이는 존재하지 않는다."
+      },
+      "metrics": {
+        "music": {"en": "Running", "ko": "실행"},
+        "doc": {"en": "Ready", "ko": "준비"},
+        "event": {"en": "wakeup", "ko": "웨이크업"}
+      },
       "show": ["new", "ready", "run", "wait"],
+      "flows": [{"from": "wait", "to": "ready", "color": "red", "label": {"en": "wakeup", "ko": "웨이크업"}}],
       "frames": [
-        {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": "파일 도착!"}},
+        {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": {"en": "I/O interrupt", "ko": "입출력 완료 인터럽트"}}},
         {"at": {"m": ["run", 0], "t": ["ready", 2]}}
-      ],
-      "flows": [{"from": "wait", "to": "ready", "color": "red", "label": "웨이크업"}]
+      ]
     },
     {
-      "short": "문맥 교환",
+      "short": {"en": "Context switch", "ko": "문맥 교환"},
       "kind": "idea",
-      "title": "책갈피를 꽂아 두고 교대해요",
+      "title": {"en": "Context switch", "ko": "문맥 교환"},
       "body": [
-        "교대할 때는 음악 앱이 어디까지 했는지 적어 두고, 문서 앱이 멈췄던 곳을 다시 펼쳐요. 책갈피와 같아요.",
-        "이 책갈피가 PCB예요. 프로세스 번호, 상태, 다음에 실행할 위치 같은 정보가 들어 있어요."
+        {
+          "en": "To switch the CPU to another process, the kernel saves the context of the current process in its PCB and restores the saved context of the next process.",
+          "ko": "CPU를 다른 프로세스로 전환하려면 커널은 현재 프로세스의 문맥을 PCB에 저장하고, 다음 프로세스의 저장된 문맥을 복원한다."
+        },
+        {
+          "en": "Context-switch time is pure overhead, because the system does no useful work while switching. Cache and TLB contents may also be lost.",
+          "ko": "문맥 교환 시간은 시스템이 유용한 작업을 하지 못하는 순수한 오버헤드이다. 캐시와 TLB의 내용이 무효화되는 비용도 따른다."
+        }
       ],
-      "key": "이전 상태를 저장하고 다음 상태를 불러오는 일이 문맥 교환(Context Switching)이에요. 너무 잦으면 낭비가 커져요.",
-      "metrics": {"music": "준비", "doc": "실행", "event": "문맥 교환"},
+      "key": {
+        "en": "Context = CPU registers, program counter, process state, and memory-management information held in the PCB.",
+        "ko": "문맥(Context) = PCB에 저장되는 CPU 레지스터, 프로그램 카운터, 프로세스 상태, 메모리 관리 정보"
+      },
+      "metrics": {
+        "music": {"en": "Ready", "ko": "준비"},
+        "doc": {"en": "Running", "ko": "실행"},
+        "event": {"en": "context switch", "ko": "문맥 교환"}
+      },
       "show": ["new", "ready", "run", "wait"],
+      "flows": [{"from": "ready", "to": "run", "color": "green"}],
       "frames": [
-        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": "음악 상태 저장"}},
+        {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "save PCB1", "ko": "PCB1에 저장"}}},
         {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
-        {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "문서 상태 복원"}}
-      ],
-      "flows": [{"from": "ready", "to": "run", "color": "green"}]
+        {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": {"en": "restore PCB2", "ko": "PCB2에서 복원"}}}
+      ]
     },
     {
-      "short": "종료",
+      "short": {"en": "Exit", "ko": "종료"},
       "kind": "solution",
-      "title": "일을 마치면 자리를 비워요",
-      "body": ["할 일이 모두 끝나면 종료 상태가 돼요. 운영체제는 쓰던 메모리와 PCB를 거두어 다른 프로그램이 쓰게 해요."],
-      "metrics": {"music": "종료", "doc": "종료", "event": "자원 반납"},
+      "title": {"en": "Running → Terminated", "ko": "실행 → 종료"},
+      "body": [
+        {
+          "en": "A process terminates when it executes its last statement and calls exit(). The kernel reclaims its memory, open files, and I/O buffers.",
+          "ko": "프로세스는 마지막 문장을 실행하고 exit()를 호출하면 종료된다. 커널은 메모리, 열린 파일, 입출력 버퍼를 회수한다."
+        },
+        {
+          "en": "On UNIX, the process-table entry remains until the parent calls wait(). In the meantime the process is called a zombie.",
+          "ko": "UNIX에서는 부모 프로세스가 wait()를 호출할 때까지 프로세스 테이블 항목이 남으며, 그동안의 프로세스를 좀비 프로세스라고 한다."
+        }
+      ],
+      "metrics": {
+        "music": {"en": "Terminated", "ko": "종료"},
+        "doc": {"en": "Terminated", "ko": "종료"},
+        "event": {"en": "exit", "ko": "종료"}
+      },
       "show": ["new", "ready", "run", "wait", "exit"],
+      "flows": [{"from": "run", "to": "exit", "color": "green"}],
       "frames": [
         {"at": {"m": ["ready", 2], "t": ["run", 0]}},
         {"at": {"m": ["ready", 2], "t": ["exit", 0]}},
         {"at": {"m": ["run", 0]}},
-        {"at": {"m": ["exit", 0]}, "notes": {"exit": "자리 반납"}}
-      ],
-      "flows": [{"from": "run", "to": "exit", "color": "green"}]
+        {"at": {"m": ["exit", 0]}, "notes": {"exit": {"en": "resources freed", "ko": "자원 회수"}}}
+      ]
     },
     {
-      "short": "정리",
+      "short": {"en": "Summary", "ko": "정리"},
       "kind": "recap",
-      "title": "전체 흐름 한 번에 보기",
+      "title": {"en": "The complete state diagram", "ko": "전체 상태 전이도"},
       "body": [
-        "생성, 준비, 실행, 종료가 기본 흐름이에요.",
-        "시간이 끝나면 실행에서 준비로, 입출력을 기다릴 때는 실행에서 대기로 가요.",
-        "대기가 끝나면 항상 준비를 거쳐 다시 실행돼요."
+        {
+          "en": "Admit: New → Ready. Dispatch: Ready → Running. Timeout: Running → Ready.",
+          "ko": "승인: 생성 → 준비, 디스패치: 준비 → 실행, 시간 할당량 만료: 실행 → 준비"
+        },
+        {
+          "en": "Block: Running → Waiting. Wakeup: Waiting → Ready. Exit: Running → Terminated.",
+          "ko": "블록: 실행 → 대기, 웨이크업: 대기 → 준비, 종료: 실행 → 종료"
+        }
       ],
-      "key": "아래 문제로 확인해 보세요.",
-      "metrics": {"music": "종료", "event": "전체 흐름"},
+      "key": {
+        "en": "With a medium-term scheduler (swapping), two suspended states are added: Suspended Ready and Suspended Blocked.",
+        "ko": "중기 스케줄러(스와핑)를 고려하면 보류 준비(Suspended Ready)와 보류 대기(Suspended Blocked) 상태가 추가된다."
+      },
+      "metrics": {"music": {"en": "Terminated", "ko": "종료"}, "event": {"en": "full cycle", "ko": "전체 과정"}},
       "show": ["new", "ready", "run", "wait", "exit"],
+      "flows": [
+        {"from": "new", "to": "ready", "color": "green"},
+        {"from": "ready", "to": "run", "color": "green"},
+        {"from": "run", "to": "wait", "color": "red"},
+        {"from": "wait", "to": "ready", "color": "red"},
+        {"from": "run", "to": "exit", "color": "green"}
+      ],
       "frames": [
         {"at": {"m": ["new", 0]}},
         {"at": {"m": ["ready", 2]}},
@@ -162,28 +288,37 @@
         {"at": {"m": ["ready", 2]}},
         {"at": {"m": ["run", 0]}},
         {"at": {"m": ["exit", 0]}}
-      ],
-      "flows": [
-        {"from": "new", "to": "ready", "color": "green"},
-        {"from": "ready", "to": "run", "color": "green"},
-        {"from": "run", "to": "wait", "color": "red"},
-        {"from": "wait", "to": "ready", "color": "red"},
-        {"from": "run", "to": "exit", "color": "green"}
       ]
     }
   ],
   "quiz": [
     {
-      "q": "입출력이 끝난 프로세스는 대기 상태에서 어디로 갈까?",
-      "choices": ["실행", "준비", "종료", "생성"],
+      "q": {"en": "Which state does a process enter when its I/O operation completes?", "ko": "입출력이 완료된 프로세스가 전이하는 상태는?"},
+      "choices": [
+        {"en": "Running", "ko": "실행"},
+        {"en": "Ready", "ko": "준비"},
+        {"en": "Terminated", "ko": "종료"},
+        {"en": "New", "ko": "생성"}
+      ],
       "answer": 1,
-      "why": "웨이크업된 프로세스는 준비 상태로 가서 다시 차례를 기다려요."
+      "why": {
+        "en": "Wakeup moves the process from Waiting to Ready. It must be dispatched again before it can run.",
+        "ko": "웨이크업은 대기에서 준비로의 전이이다. 실행되려면 다시 디스패치되어야 한다."
+      }
     },
     {
-      "q": "준비 상태의 프로세스에 CPU를 할당해 실행 상태로 바꾸는 것은?",
-      "choices": ["블록", "웨이크업", "디스패치", "시간 만료"],
+      "q": {
+        "en": "Which transition allocates the CPU to a process in the ready queue?",
+        "ko": "준비 큐의 프로세스에 CPU를 할당하는 상태 전이는?"
+      },
+      "choices": [
+        {"en": "Block", "ko": "블록(Block)"},
+        {"en": "Wakeup", "ko": "웨이크업(Wakeup)"},
+        {"en": "Dispatch", "ko": "디스패치(Dispatch)"},
+        {"en": "Timeout", "ko": "시간 할당량 만료(Timeout)"}
+      ],
       "answer": 2,
-      "why": "준비에서 실행으로 바뀌는 것이 디스패치예요."
+      "why": {"en": "Dispatch is the transition from Ready to Running.", "ko": "디스패치는 준비에서 실행으로의 전이이다."}
     }
   ]
 }

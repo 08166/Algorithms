@@ -1,41 +1,41 @@
 [
   {
-    "title": "운영체제",
+    "title": {"en": "Operating Systems", "ko": "운영체제"},
     "color": "orange",
     "lessons": [
-      {"id": "process-state", "title": "프로그램이 실행되는 과정"},
-      {"id": "cpu-scheduling", "title": "CPU 스케줄링"},
-      {"id": "page-replacement", "title": "페이지 교체"},
-      {"id": "deadlock", "title": "교착 상태"},
-      {"id": "disk-scheduling", "title": "디스크 스케줄링"}
+      {"id": "process-state", "title": {"en": "Process States", "ko": "프로세스 상태"}},
+      {"id": "cpu-scheduling", "title": {"en": "CPU Scheduling", "ko": "CPU 스케줄링"}},
+      {"id": "page-replacement", "title": {"en": "Page Replacement", "ko": "페이지 교체"}},
+      {"id": "deadlock", "title": {"en": "Deadlock", "ko": "교착 상태"}},
+      {"id": "disk-scheduling", "title": {"en": "Disk Scheduling", "ko": "디스크 스케줄링"}}
     ]
   },
   {
-    "title": "네트워크",
+    "title": {"en": "Computer Networks", "ko": "컴퓨터 네트워크"},
     "color": "blue",
     "lessons": [
-      {"id": "osi-layers", "title": "OSI 7계층"},
-      {"id": "ip-subnet", "title": "IP 주소와 서브넷"},
-      {"id": "tcp-udp", "title": "TCP와 UDP"}
+      {"id": "osi-layers", "title": {"en": "OSI 7 Layers", "ko": "OSI 7계층"}},
+      {"id": "ip-subnet", "title": {"en": "IP Addressing & Subnetting", "ko": "IP 주소와 서브네팅"}},
+      {"id": "tcp-udp", "title": {"en": "TCP and UDP", "ko": "TCP와 UDP"}}
     ]
   },
   {
-    "title": "데이터베이스",
+    "title": {"en": "Databases", "ko": "데이터베이스"},
     "color": "purple",
     "lessons": [
-      {"id": "transaction", "title": "트랜잭션과 락"},
-      {"id": "normalization", "title": "정규화"},
-      {"id": "join", "title": "조인"},
-      {"id": "index", "title": "인덱스"}
+      {"id": "transaction", "title": {"en": "Transactions", "ko": "트랜잭션"}},
+      {"id": "normalization", "title": {"en": "Normalization", "ko": "정규화"}},
+      {"id": "join", "title": {"en": "Joins", "ko": "조인"}},
+      {"id": "index", "title": {"en": "Indexes", "ko": "인덱스"}}
     ]
   },
   {
-    "title": "프로그래밍 언어",
+    "title": {"en": "Programming Languages", "ko": "프로그래밍 언어"},
     "color": "green",
     "lessons": [
-      {"id": "variable-memory", "title": "변수와 메모리"},
-      {"id": "pointer", "title": "포인터"},
-      {"id": "recursion", "title": "재귀 함수"}
+      {"id": "variable-memory", "title": {"en": "Variables & Memory Layout", "ko": "변수와 메모리 구조"}},
+      {"id": "pointer", "title": {"en": "Pointers", "ko": "포인터"}},
+      {"id": "recursion", "title": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"}}
     ]
   }
 ]
