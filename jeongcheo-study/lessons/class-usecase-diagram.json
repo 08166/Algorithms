@@ -1,0 +1,220 @@
+{
+  "id": "class-usecase-diagram",
+  "title": {"en": "Class and Use Case Diagrams", "ko": "클래스와 유스케이스 다이어그램"},
+  "subtitle": {
+    "en": "Read a class box line by line, then build a use case diagram for a cafe.",
+    "ko": "클래스 상자를 한 줄씩 읽고, 카페 주문 시스템의 유스케이스를 그려 보기"
+  },
+  "learn": [
+    {"en": "The three compartments of a class", "ko": "클래스 상자의 세 칸"},
+    {"en": "Actor, use case, system boundary", "ko": "액터, 유스케이스, 시스템 경계"},
+    {"en": "Include, extend, generalization", "ko": "포함, 확장, 일반화"}
+  ],
+  "metrics": [
+    {"id": "what", "label": {"en": "What", "ko": "대상"}},
+    {"id": "sym", "label": {"en": "Notation", "ko": "표기"}},
+    {"id": "key", "label": {"en": "Point", "ko": "요점"}}
+  ],
+  "nodes": [
+    {"id": "nm", "label": {"en": "Name", "ko": "클래스 이름"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "at1", "label": {"en": "Attribute", "ko": "속성"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "op", "label": {"en": "Operation", "ko": "오퍼레이션"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "cu", "label": {"en": "Customer", "ko": "고객(액터)"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "or", "label": {"en": "Order", "ko": "주문하기"}, "color": "blue", "x": 0.2, "y": 1.8},
+    {"id": "st", "label": {"en": "Staff", "ko": "점원(액터)"}, "color": "gray", "x": 3.6, "y": 1.8},
+    {"id": "mn", "label": {"en": "See menu", "ko": "메뉴 보기"}, "color": "blue", "x": 0.2, "y": -1.8},
+    {"id": "lg", "label": {"en": "Log in", "ko": "로그인"}, "color": "green", "x": 4.4, "y": 1.8},
+    {"id": "cp", "label": {"en": "Use coupon", "ko": "쿠폰 사용"}, "color": "orange", "x": 0.2, "y": 6},
+    {"id": "me", "label": {"en": "Member", "ko": "회원"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "g1", "label": {"en": "Personal", "ko": "개인 회원"}, "color": "blue", "x": -2.4, "y": -1.5},
+    {"id": "g2", "label": {"en": "Company", "ko": "법인 회원"}, "color": "green", "x": 1, "y": 2.4},
+    {"id": "s1", "label": {"en": "Actors", "ko": "액터 식별"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "s2", "label": {"en": "Use cases", "ko": "유스케이스 식별"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s3", "label": {"en": "Relations", "ko": "관계 정의"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s4", "label": {"en": "Structure", "ko": "구조화"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Class box", "ko": "클래스 상자"},
+      "kind": "idea",
+      "title": {"en": "Three compartments", "ko": "클래스 상자의 세 칸"},
+      "body": [
+        {
+          "en": "A class is drawn as a box with three compartments: name, attributes, and operations.",
+          "ko": "클래스는 세 칸으로 나눈 상자로 그린다. 위에서부터 이름, 속성, 오퍼레이션을 적는다."
+        },
+        {
+          "en": "A class diagram abstracts the relations between objects into a logical structure, and is used from analysis through implementation.",
+          "ko": "클래스 다이어그램은 객체 사이의 관계를 추상화한 논리적 구조이며, 분석부터 구현까지 계속 쓰인다."
+        }
+      ],
+      "key": {"en": "Name / attributes / operations", "ko": "이름 / 속성 / 오퍼레이션"},
+      "metrics": {"what": {"en": "Class", "ko": "클래스"}, "sym": {"en": "Box with 3 parts", "ko": "세 칸 상자"}},
+      "show": ["nm", "at1", "op"],
+      "flows": [{"from": "nm", "to": "at1", "color": "purple"}, {"from": "at1", "to": "op", "color": "blue"}],
+      "frames": [{"notes": {"nm": "Coffee"}}, {"notes": {"at1": "size : int"}}, {"notes": {"op": "+ getPrice() : int"}}]
+    },
+    {
+      "short": {"en": "One line", "ko": "한 줄 읽기"},
+      "kind": "solution",
+      "title": {"en": "Reading one operation", "ko": "오퍼레이션 한 줄 읽기"},
+      "body": [
+        {
+          "en": "In '+ resize(int, int) : void', + is the access modifier, resize is the name, (int, int) is the parameter list, and void is the return type.",
+          "ko": "'+ resize(int, int) : void'에서 +는 접근 제어자, resize는 이름, (int, int)는 매개변수, void는 반환 타입이다."
+        },
+        {
+          "en": "An attribute is written as 'name : type', such as '- price : int'.",
+          "ko": "속성은 '- price : int'처럼 '이름 : 타입'으로 적는다."
+        }
+      ],
+      "key": {"en": "Access, name, (parameters) : return type", "ko": "접근 제어자, 이름, (매개변수) : 반환 타입"},
+      "metrics": {"what": {"en": "Operation", "ko": "오퍼레이션"}, "sym": "+ name(type) : type"},
+      "show": ["nm", "at1", "op"],
+      "flows": [{"from": "nm", "to": "at1", "color": "purple"}, {"from": "at1", "to": "op", "color": "blue"}],
+      "frames": [
+        {"notes": {"op": "+ : public"}},
+        {"notes": {"op": {"en": "(int, int): parameters", "ko": "(int, int): 매개변수"}}},
+        {"notes": {"op": {"en": ": void, return type", "ko": ": void, 반환 타입"}}},
+        {"notes": {"at1": "- price : int"}}
+      ]
+    },
+    {
+      "short": {"en": "Use case", "ko": "유스케이스"},
+      "kind": "idea",
+      "title": {"en": "Use case diagram", "ko": "유스케이스 다이어그램"},
+      "body": [
+        {
+          "en": "It describes the user's needs in terms of functions at an early stage of object-oriented analysis.",
+          "ko": "객체지향 분석의 초기 단계에서 사용자의 요구를 기능 측면에서 나타낸다."
+        },
+        {
+          "en": "Actor: a person or external system that uses the service. Use case: one function seen by the user. System boundary: the rectangle that shows the range of the system.",
+          "ko": "액터(Actor)는 서비스를 이용하는 외부의 사람이나 시스템, 유스케이스(Use Case)는 사용자가 보는 기능 하나, 시스템 경계(System Boundary)는 시스템의 범위를 나타내는 사각형이다."
+        }
+      ],
+      "key": {"en": "Person: actor. Oval: use case. Rectangle: boundary.", "ko": "사람 모양은 액터, 타원은 유스케이스, 사각형은 시스템 경계"},
+      "metrics": {"what": {"en": "Function for the user", "ko": "사용자가 보는 기능"}, "sym": {"en": "Person, oval, rectangle", "ko": "사람, 타원, 사각형"}},
+      "show": ["cu", "or", "st", "mn"],
+      "flows": [
+        {"from": "cu", "to": "mn", "color": "gray", "uml": "association"},
+        {"from": "cu", "to": "or", "color": "gray", "uml": "association"},
+        {"from": "st", "to": "or", "color": "gray", "uml": "association"}
+      ],
+      "frames": [
+        {"at": {"r": ["cu", 0]}, "notes": {"cu": {"en": "outside the system", "ko": "시스템 외부"}}},
+        {"at": {"r": ["or", 0]}, "notes": {"or": {"en": "inside the system", "ko": "시스템 내부"}}},
+        {"at": {"r": ["st", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Include, extend", "ko": "포함, 확장"},
+      "kind": "solution",
+      "title": {"en": "Include and extend", "ko": "포함 관계와 확장 관계"},
+      "body": [
+        {
+          "en": "Association is the solid line between an actor and a use case. Include: the base use case always performs the other one, such as logging in before ordering.",
+          "ko": "연관(Association)은 액터와 유스케이스 사이의 실선이다. 포함(Include)은 주문하려면 로그인이 필요한 것처럼, 다른 유스케이스를 반드시 함께 실행하는 관계이다."
+        },
+        {
+          "en": "Extend: an additional function is performed only under a certain condition, such as using a coupon. Both are drawn as dashed arrows.",
+          "ko": "확장(Extend)은 쿠폰 사용처럼 특정 조건에서만 추가 기능을 실행하는 관계이다. 둘 다 점선 화살표로 그린다."
+        }
+      ],
+      "key": {"en": "Include: always. Extend: only when the condition is met.", "ko": "포함은 반드시, 확장은 조건을 만족할 때만"},
+      "metrics": {
+        "sym": {"en": "Dashed + «include», «extend»", "ko": "점선 + «include», «extend»"},
+        "key": {"en": "Always / sometimes", "ko": "반드시 / 조건부"}
+      },
+      "show": ["cu", "or", "lg", "cp"],
+      "flows": [
+        {"from": "cu", "to": "or", "color": "gray", "uml": "association"},
+        {"from": "or", "to": "lg", "color": "green", "label": "«include»", "uml": "dependency"},
+        {"from": "cp", "to": "or", "color": "orange", "label": "«extend»", "uml": "dependency"}
+      ],
+      "frames": [
+        {"at": {"r": ["cu", 0]}},
+        {"at": {"r": ["or", 0]}},
+        {"at": {"r": ["lg", 0]}, "notes": {"lg": {"en": "always", "ko": "반드시"}}},
+        {"at": {"r": ["or", 0]}},
+        {"at": {"r": ["cp", 0]}, "notes": {"cp": {"en": "only with a coupon", "ko": "쿠폰이 있을 때만"}}}
+      ]
+    },
+    {
+      "short": {"en": "Generalize", "ko": "일반화"},
+      "kind": "idea",
+      "title": {"en": "Generalization", "ko": "일반화 관계"},
+      "body": [
+        {
+          "en": "Similar actors or use cases are grouped under a more abstract one. The lower one inherits the functions of the upper one.",
+          "ko": "비슷한 액터나 유스케이스를 더 추상적인 것으로 묶는다. 하위는 상위의 기능을 물려받는다."
+        },
+        {"en": "The arrow points from the lower element to the upper element.", "ko": "화살표는 하위에서 상위로 향한다."}
+      ],
+      "key": {"en": "Lower → upper", "ko": "하위 → 상위"},
+      "metrics": {"sym": {"en": "Hollow triangle", "ko": "빈 삼각형 화살표"}},
+      "show": ["me", "g1", "g2"],
+      "flows": [
+        {"from": "g1", "to": "me", "color": "blue", "uml": "generalization"},
+        {"from": "g2", "to": "me", "color": "green", "uml": "generalization"}
+      ],
+      "frames": [
+        {"notes": {"g1": {"en": "is a member", "ko": "회원의 한 종류"}}},
+        {"notes": {"g2": {"en": "is a member", "ko": "회원의 한 종류"}}},
+        {"notes": {"me": {"en": "common functions", "ko": "공통 기능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Steps", "ko": "작성 절차"},
+      "kind": "recap",
+      "title": {"en": "How to draw a use case diagram", "ko": "유스케이스 다이어그램 작성 절차"},
+      "body": [
+        {
+          "en": "Identify the actors, including other systems and devices. Identify the use cases that each actor requests.",
+          "ko": "액터를 식별한다. 다른 시스템과 장치도 액터가 될 수 있다. 다음으로 액터가 요구하는 유스케이스를 식별한다."
+        },
+        {
+          "en": "Define the relations, then structure the use cases by extracting common services and conditional parts.",
+          "ko": "관계를 정의하고, 공통 서비스와 조건에 따른 부분을 뽑아 유스케이스를 구조화한다."
+        }
+      ],
+      "key": {"en": "Actor → use case → relation → structure", "ko": "액터 식별 → 유스케이스 식별 → 관계 정의 → 구조화"},
+      "metrics": {"what": {"en": "4 steps", "ko": "4단계"}},
+      "show": ["s1", "s2", "s3", "s4"],
+      "flows": [
+        {"from": "s1", "to": "s2", "color": "gray"},
+        {"from": "s2", "to": "s3", "color": "blue"},
+        {"from": "s3", "to": "s4", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"r": ["s1", 0]}, "notes": {"s1": {"en": "customer, staff", "ko": "고객, 점원"}}},
+        {"at": {"r": ["s2", 0]}, "notes": {"s2": {"en": "order", "ko": "주문"}}},
+        {"at": {"r": ["s3", 0]}},
+        {"at": {"r": ["s4", 0]}, "notes": {"s4": {"en": "include, extend", "ko": "포함, 확장"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A receipt is printed only when the customer asks for it during payment. What is the relation to 'Pay'?",
+        "ko": "결제할 때 고객이 원하는 경우에만 영수증을 출력한다. '결제'와의 관계는?"
+      },
+      "choices": [
+        {"en": "Include", "ko": "포함"},
+        {"en": "Extend", "ko": "확장"},
+        {"en": "Generalization", "ko": "일반화"},
+        {"en": "Association", "ko": "연관"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is performed only under a condition.", "ko": "특정 조건에서만 실행된다."}
+    },
+    {
+      "q": {"en": "In '# getName() : String', what does # mean?", "ko": "'# getName() : String'에서 #이 뜻하는 것은?"},
+      "choices": ["public", "private", "protected", "package"],
+      "answer": 2,
+      "why": "+ public, - private, # protected, ~ package"
+    }
+  ]
+}

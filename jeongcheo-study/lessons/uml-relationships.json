@@ -1,0 +1,276 @@
+{
+  "id": "uml-relationships",
+  "title": {"en": "Relationships in UML", "ko": "UML의 관계"},
+  "subtitle": {"en": "Seven lines and arrows, and what each promises about two classes.", "ko": "일곱 가지 선과 화살표가 두 클래스에 대해 말해 주는 것"},
+  "learn": [
+    {"en": "Association and dependency", "ko": "연관과 의존"},
+    {"en": "Generalization and realization", "ko": "일반화와 실체화"},
+    {"en": "Aggregation and composition", "ko": "집합과 포함"}
+  ],
+  "metrics": [
+    {"id": "sym", "label": {"en": "Notation", "ko": "표기"}},
+    {"id": "str", "label": {"en": "Meaning", "ko": "의미"}},
+    {"id": "ex", "label": {"en": "Example", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "a", "label": {"en": "Doctor", "ko": "의사"}, "color": "blue", "x": -2.6, "y": 1.8},
+    {"id": "b", "label": {"en": "Patient", "ko": "환자"}, "color": "green", "x": 2.6, "y": 1.8},
+    {"id": "p", "label": {"en": "Person", "ko": "사람"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c", "label": {"en": "Printer", "ko": "프린터"}, "color": "orange", "x": 0.2, "y": 1.8},
+    {"id": "k", "label": {"en": "Paper", "ko": "용지"}, "color": "gray", "x": 3.6, "y": 1.8},
+    {"id": "up", "label": {"en": "Payment", "ko": "결제 수단"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "d1", "label": {"en": "Card", "ko": "카드"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "d2", "label": {"en": "Cash", "ko": "현금"}, "color": "green", "x": 1, "y": 3},
+    {"id": "d3", "label": {"en": "Point", "ko": "포인트"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "te", "label": {"en": "Team", "ko": "팀"}, "color": "orange", "x": 1, "y": -1.5},
+    {"id": "m1", "label": {"en": "Player A", "ko": "선수 A"}, "color": "blue", "x": -2.4, "y": -1.5},
+    {"id": "m2", "label": {"en": "Player B", "ko": "선수 B"}, "color": "blue", "x": 1, "y": 2.4},
+    {"id": "bu", "label": {"en": "Building", "ko": "건물"}, "color": "red", "x": 1, "y": -1.5},
+    {"id": "r1", "label": {"en": "Room 101", "ko": "101호"}, "color": "blue", "x": -2.4, "y": -1.5},
+    {"id": "r2", "label": {"en": "Room 102", "ko": "102호"}, "color": "blue", "x": 1, "y": 2.4},
+    {"id": "k1", "label": {"en": "Card", "ko": "카드"}, "color": "blue", "x": -5.4, "y": 0.6},
+    {"id": "k2", "label": {"en": "Payment", "ko": "결제 수단"}, "color": "blue", "x": -1.8, "y": 0.6},
+    {"id": "k3", "label": {"en": "Video", "ko": "동영상"}, "color": "green", "x": -2.4, "y": 3.6},
+    {"id": "k4", "label": {"en": "Playable", "ko": "재생 가능"}, "color": "green", "x": 1.2, "y": 3.6},
+    {"id": "k5", "label": {"en": "Player", "ko": "선수"}, "color": "orange", "x": -1.4, "y": -3.4},
+    {"id": "k6", "label": {"en": "Team", "ko": "팀"}, "color": "orange", "x": 2.2, "y": -3.4},
+    {"id": "k7", "label": {"en": "Room", "ko": "방"}, "color": "red", "x": 1.6, "y": -0.4},
+    {"id": "k8", "label": {"en": "Building", "ko": "건물"}, "color": "red", "x": 5.2, "y": -0.4},
+    {"id": "fl", "label": {"en": "Playable", "ko": "재생 가능"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "e1", "label": {"en": "Video", "ko": "동영상"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "e2", "label": {"en": "Music", "ko": "음악"}, "color": "green", "x": 1, "y": 3},
+    {"id": "e3", "label": {"en": "Game", "ko": "게임"}, "color": "orange", "x": 4, "y": 2.5}
+  ],
+  "tokens": [{"id": "x", "label": {"en": "uses", "ko": "사용"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Association", "ko": "연관"},
+      "kind": "idea",
+      "title": {"en": "Association", "ko": "연관 관계"},
+      "body": [
+        {
+          "en": "Objects of one class are connected to objects of another. A plain solid line means that both know each other, and an arrow means that only one side knows the other.",
+          "ko": "한 클래스의 객체가 다른 클래스의 객체와 연결된 관계이다. 실선만 있으면 서로를 알고(양방향), 화살표가 있으면 한쪽만 상대를 안다(단방향)."
+        },
+        {"en": "The line can carry an association name, role names, and multiplicity.", "ko": "선 위에 관계명, 역할명, 다중성을 적을 수 있다."}
+      ],
+      "key": {"en": "Solid line: a lasting connection", "ko": "실선, 지속되는 연결"},
+      "metrics": {
+        "sym": {"en": "Solid line", "ko": "실선"},
+        "str": {"en": "Connected", "ko": "연결됨"},
+        "ex": {"en": "Doctor, patient", "ko": "의사와 환자"}
+      },
+      "show": ["a", "b"],
+      "flows": [{"from": "a", "to": "b", "color": "blue", "label": {"en": "treats", "ko": "진료"}, "uml": "association"}],
+      "frames": [
+        {"notes": {"a": "1..*", "b": "1..*"}},
+        {"notes": {"a": {"en": "role: doctor in charge", "ko": "역할: 담당의"}, "b": {"en": "role: patient", "ko": "역할: 피진료자"}}}
+      ]
+    },
+    {
+      "short": {"en": "Dependency", "ko": "의존"},
+      "kind": "idea",
+      "title": {"en": "Dependency", "ko": "의존 관계"},
+      "body": [
+        {
+          "en": "One class uses another only for a short time, for example as a parameter of a method. It is weaker than association.",
+          "ko": "메서드의 매개변수로 쓰는 경우처럼, 다른 클래스를 잠깐 동안만 사용하는 관계이다. 연관보다 약하다."
+        },
+        {
+          "en": "A person owns a printer (association), but the printer uses paper only while printing (dependency).",
+          "ko": "사람은 프린터를 소유하지만(연관), 프린터는 인쇄할 때만 용지를 쓴다(의존)."
+        }
+      ],
+      "key": {"en": "Dashed arrow, from the user to what is used", "ko": "점선 화살표, 사용하는 쪽에서 사용되는 쪽으로"},
+      "metrics": {
+        "sym": {"en": "Dashed arrow", "ko": "점선 화살표"},
+        "str": {"en": "Temporary use", "ko": "일시적 사용"},
+        "ex": {"en": "Printer, paper", "ko": "프린터와 용지"}
+      },
+      "show": ["p", "c", "k"],
+      "flows": [
+        {"from": "p", "to": "c", "color": "blue", "uml": "directed"},
+        {"from": "c", "to": "k", "color": "gray", "uml": "dependency"}
+      ],
+      "frames": [
+        {"at": {"x": ["p", 0]}, "notes": {"p": {"en": "owns: association", "ko": "소유: 연관"}}},
+        {"at": {"x": ["c", 0]}, "notes": {"c": {"en": "while printing", "ko": "인쇄하는 동안"}}},
+        {"at": {"x": ["k", 0]}, "notes": {"k": {"en": "dependency", "ko": "의존"}}}
+      ]
+    },
+    {
+      "short": {"en": "Generalization", "ko": "일반화"},
+      "kind": "solution",
+      "title": {"en": "Generalization", "ko": "일반화 관계"},
+      "body": [
+        {
+          "en": "This expresses inheritance in UML. A subclass receives the attributes and methods of the superclass.",
+          "ko": "상속을 UML로 나타낸 것이다. 하위 클래스가 상위 클래스의 속성과 메서드를 물려받는다."
+        },
+        {"en": "It expresses 'is a': a card is a means of payment.", "ko": "'is a' 관계를 나타낸다. 카드는 결제 수단의 한 종류이다."}
+      ],
+      "key": {"en": "Solid line + hollow triangle, toward the superclass", "ko": "실선 + 속이 빈 삼각형, 상위 클래스 쪽으로"},
+      "metrics": {
+        "sym": {"en": "Solid + hollow triangle", "ko": "실선 + 빈 삼각형"},
+        "str": {"en": "is a", "ko": "한 종류이다"},
+        "ex": {"en": "Card is a payment", "ko": "카드는 결제 수단"}
+      },
+      "show": ["up", "d1", "d2", "d3"],
+      "flows": [
+        {"from": "d1", "to": "up", "color": "blue", "uml": "generalization"},
+        {"from": "d2", "to": "up", "color": "green", "uml": "generalization"},
+        {"from": "d3", "to": "up", "color": "orange", "uml": "generalization"}
+      ],
+      "frames": [
+        {"notes": {"up": "pay()"}},
+        {"notes": {"d1": {"en": "is a", "ko": "한 종류"}, "d2": {"en": "is a", "ko": "한 종류"}, "d3": {"en": "is a", "ko": "한 종류"}}}
+      ]
+    },
+    {
+      "short": {"en": "Realization", "ko": "실체화"},
+      "kind": "solution",
+      "title": {"en": "Realization", "ko": "실체화 관계"},
+      "body": [
+        {
+          "en": "A class actually implements the operations defined in an interface.",
+          "ko": "인터페이스에 정의된 오퍼레이션을 클래스가 실제로 구현하는 관계이다."
+        },
+        {
+          "en": "Video, music, and games are not one family, but all of them can do play().",
+          "ko": "동영상, 음악, 게임은 한 계통이 아니지만 모두 play()를 할 수 있다."
+        }
+      ],
+      "key": {"en": "Dashed line + hollow triangle, toward the interface", "ko": "점선 + 속이 빈 삼각형, 인터페이스 쪽으로"},
+      "metrics": {
+        "sym": {"en": "Dashed + hollow triangle", "ko": "점선 + 빈 삼각형"},
+        "str": {"en": "can do", "ko": "할 수 있다"},
+        "ex": {"en": "Playable", "ko": "재생 가능"}
+      },
+      "show": ["fl", "e1", "e2", "e3"],
+      "flows": [
+        {"from": "e1", "to": "fl", "color": "blue", "uml": "realization"},
+        {"from": "e2", "to": "fl", "color": "green", "uml": "realization"},
+        {"from": "e3", "to": "fl", "color": "orange", "uml": "realization"}
+      ],
+      "frames": [
+        {"notes": {"fl": "«interface» play()"}},
+        {"notes": {"e1": {"en": "play() implemented", "ko": "play() 구현"}}},
+        {"notes": {"e2": {"en": "play() implemented", "ko": "play() 구현"}}},
+        {"notes": {"e3": {"en": "play() implemented", "ko": "play() 구현"}}}
+      ]
+    },
+    {
+      "short": {"en": "Aggregation", "ko": "집합"},
+      "kind": "solution",
+      "title": {"en": "Aggregation", "ko": "집합 관계"},
+      "body": [
+        {
+          "en": "The whole contains parts, but a part can exist on its own. This is a weak whole-part relation.",
+          "ko": "전체가 부분을 포함하지만, 부분은 전체와 독립적으로 존재할 수 있다. 약한 전체-부분 관계이다."
+        },
+        {"en": "When a team is disbanded, the players still exist.", "ko": "팀이 해체되어도 선수는 남는다."}
+      ],
+      "key": {"en": "Hollow diamond on the side of the whole", "ko": "전체 쪽에 속이 빈 마름모(◇)"},
+      "metrics": {
+        "sym": {"en": "Hollow diamond ◇", "ko": "빈 마름모 ◇"},
+        "str": {"en": "Independent life", "ko": "독립적인 생명 주기"},
+        "ex": {"en": "Team, player", "ko": "팀과 선수"}
+      },
+      "show": ["te", "m1", "m2"],
+      "flows": [
+        {"from": "m1", "to": "te", "color": "blue", "uml": "aggregation"},
+        {"from": "m2", "to": "te", "color": "blue", "uml": "aggregation"}
+      ],
+      "frames": [
+        {"notes": {"te": {"en": "whole", "ko": "전체"}, "m1": {"en": "part", "ko": "부분"}, "m2": {"en": "part", "ko": "부분"}}},
+        {"notes": {"te": {"en": "disbanded", "ko": "해체"}}},
+        {"notes": {"m1": {"en": "still exists", "ko": "존재"}, "m2": {"en": "still exists", "ko": "존재"}}}
+      ]
+    },
+    {
+      "short": {"en": "Composition", "ko": "포함"},
+      "kind": "solution",
+      "title": {"en": "Composition", "ko": "포함 관계"},
+      "body": [
+        {
+          "en": "The part belongs completely to the whole and shares its life cycle. This is a strong whole-part relation.",
+          "ko": "부분이 전체에 완전히 속하며 생명 주기를 함께한다. 강한 전체-부분 관계이다."
+        },
+        {"en": "When the building is demolished, its rooms disappear too.", "ko": "건물을 철거하면 그 안의 방도 사라진다."}
+      ],
+      "key": {"en": "Filled diamond on the side of the whole", "ko": "전체 쪽에 속이 채워진 마름모(◆)"},
+      "metrics": {
+        "sym": {"en": "Filled diamond ◆", "ko": "채워진 마름모 ◆"},
+        "str": {"en": "Same life", "ko": "같은 생명 주기"},
+        "ex": {"en": "Building, room", "ko": "건물과 방"}
+      },
+      "show": ["bu", "r1", "r2"],
+      "flows": [
+        {"from": "r1", "to": "bu", "color": "blue", "uml": "composition"},
+        {"from": "r2", "to": "bu", "color": "blue", "uml": "composition"}
+      ],
+      "frames": [
+        {"notes": {"bu": {"en": "whole", "ko": "전체"}, "r1": {"en": "part", "ko": "부분"}, "r2": {"en": "part", "ko": "부분"}}},
+        {"notes": {"bu": {"en": "demolished", "ko": "철거"}}},
+        {"notes": {"bu": {"en": "gone", "ko": "소멸"}, "r1": {"en": "gone", "ko": "소멸"}, "r2": {"en": "gone", "ko": "소멸"}}}
+      ]
+    },
+    {
+      "short": {"en": "Recap", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Telling them apart", "ko": "표기로 구별하기"},
+      "body": [
+        {
+          "en": "Solid line: association, generalization, aggregation, composition. Dashed line: dependency, realization.",
+          "ko": "실선: 연관, 일반화, 집합, 포함. 점선: 의존, 실체화."
+        },
+        {
+          "en": "Triangle: generalization (solid), realization (dashed). Diamond: aggregation (hollow), composition (filled).",
+          "ko": "삼각형: 일반화(실선), 실체화(점선). 마름모: 집합(빈 것), 포함(채운 것)."
+        }
+      ],
+      "key": {"en": "Line first, then the head.", "ko": "선의 종류를 먼저 보고, 끝 모양을 본다."},
+      "metrics": {"sym": {"en": "Line + head", "ko": "선 + 끝 모양"}},
+      "show": ["k1", "k2", "k3", "k4", "k5", "k6", "k7", "k8"],
+      "flows": [
+        {"from": "k1", "to": "k2", "color": "blue", "uml": "generalization"},
+        {"from": "k3", "to": "k4", "color": "green", "uml": "realization"},
+        {"from": "k5", "to": "k6", "color": "orange", "uml": "aggregation"},
+        {"from": "k7", "to": "k8", "color": "red", "uml": "composition"}
+      ],
+      "frames": [
+        {"notes": {"k2": {"en": "solid + triangle: generalization", "ko": "실선 + 삼각형: 일반화"}}},
+        {"notes": {"k4": {"en": "dashed + triangle: realization", "ko": "점선 + 삼각형: 실체화"}}},
+        {"notes": {"k6": {"en": "hollow diamond: aggregation", "ko": "빈 마름모: 집합"}}},
+        {"notes": {"k8": {"en": "filled diamond: composition", "ko": "채운 마름모: 포함"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "When an order is deleted, its order lines are deleted as well. Which relation is this?",
+        "ko": "주문을 삭제하면 주문 항목도 함께 삭제된다. 어떤 관계인가?"
+      },
+      "choices": [
+        {"en": "Aggregation", "ko": "집합"},
+        {"en": "Composition", "ko": "포함"},
+        {"en": "Dependency", "ko": "의존"},
+        {"en": "Association", "ko": "연관"}
+      ],
+      "answer": 1,
+      "why": {"en": "They share the life cycle.", "ko": "생명 주기를 함께한다."}
+    },
+    {
+      "q": {"en": "What does a dashed line with a hollow triangle mean?", "ko": "점선에 속이 빈 삼각형이 붙은 표기의 뜻은?"},
+      "choices": [
+        {"en": "Generalization", "ko": "일반화"},
+        {"en": "Dependency", "ko": "의존"},
+        {"en": "Realization", "ko": "실체화"},
+        {"en": "Aggregation", "ko": "집합"}
+      ],
+      "answer": 2,
+      "why": {"en": "With a solid line it would be generalization.", "ko": "실선이면 일반화이다."}
+    }
+  ]
+}

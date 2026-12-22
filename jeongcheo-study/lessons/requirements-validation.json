@@ -1,0 +1,255 @@
+{
+  "id": "requirements-validation",
+  "title": {"en": "Validation Techniques and FTR", "ko": "요구사항 확인 기법과 FTR"},
+  "subtitle": {
+    "en": "Prototype, model check, review, acceptance test, and formal technical review.",
+    "ko": "프로토타이핑, 모델 검증, 검토, 인수 테스트, 정형 기술 검토"
+  },
+  "learn": [
+    {"en": "Prototyping cycle", "ko": "프로토타이핑의 절차"},
+    {"en": "Static and dynamic analysis", "ko": "정적 분석과 동적 분석"},
+    {"en": "Kinds of acceptance tests", "ko": "인수 테스트의 종류"},
+    {"en": "Guidelines for FTR", "ko": "FTR의 지침"}
+  ],
+  "metrics": [
+    {"id": "when", "label": {"en": "When", "ko": "시기"}},
+    {"id": "who", "label": {"en": "Who", "ko": "주체"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "r", "label": {"en": "Collect", "ko": "수집, 분석"}, "color": "green", "x": -4, "y": 2},
+    {"id": "d", "label": {"en": "Design", "ko": "설계"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "b", "label": {"en": "Build", "ko": "개발"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "f", "label": {"en": "Feedback", "ko": "검토, 피드백"}, "color": "orange", "x": 4.4, "y": 2},
+    {"id": "x", "label": {"en": "Refine", "ko": "정제"}, "color": "red", "x": 1.6, "y": 5.6},
+    {"id": "st", "label": {"en": "Static", "ko": "정적 분석"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "dy", "label": {"en": "Dynamic", "ko": "동적 분석"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "doc", "label": {"en": "SRS", "ko": "요구사항 문서"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "p1", "label": {"en": "Reviewer 1", "ko": "검토자 1"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "p2", "label": {"en": "Reviewer 2", "ko": "검토자 2"}, "color": "green", "x": 1, "y": 3},
+    {"id": "p3", "label": {"en": "Reviewer 3", "ko": "검토자 3"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "al", "label": {"en": "Alpha", "ko": "알파 테스트"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "be", "label": {"en": "Beta", "ko": "베타 테스트"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "co", "label": {"en": "Contract, rule", "ko": "계약, 규정"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "op", "label": {"en": "User, operation", "ko": "사용자, 운영"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "p", "label": {"en": "prototype", "ko": "시제품"}, "color": "orange"},
+    {"id": "c", "label": {"en": "comment", "ko": "의견"}, "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Prototyping", "ko": "프로토타이핑"},
+      "kind": "solution",
+      "title": {"en": "Prototyping", "ko": "프로토타이핑"},
+      "body": [
+        {
+          "en": "A trial product is made from the requirements and shown to the user, so that wrong requirements are found before the real development.",
+          "ko": "도출한 요구사항으로 시제품(Prototype)을 만들어 사용자에게 보인다. 그래서 실제로 구현하기 전에 잘못된 요구를 찾아낸다."
+        },
+        {
+          "en": "Collect and analyze, design, build, review and feedback, refine, and verify the requirements.",
+          "ko": "수집과 분석, 설계, 개발, 검토와 피드백, 프로토타입 정제, 요구사항 검증의 순서로 진행한다."
+        }
+      ],
+      "key": {"en": "Easier to understand than a document", "ko": "문서보다 눈으로 보아 이해하기 쉽다."},
+      "metrics": {
+        "when": {"en": "Before implementation", "ko": "구현 전"},
+        "who": {"en": "User and developer", "ko": "사용자와 개발자"},
+        "key": {"en": "Trial product", "ko": "시제품"}
+      },
+      "show": ["r", "d", "b", "f", "x"],
+      "flows": [
+        {"from": "r", "to": "d", "color": "green"},
+        {"from": "d", "to": "b", "color": "blue"},
+        {"from": "b", "to": "f", "color": "purple"},
+        {"from": "f", "to": "x", "color": "orange"},
+        {"from": "x", "to": "b", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"p": ["r", 0]}},
+        {"at": {"p": ["d", 0]}},
+        {"at": {"p": ["b", 0]}},
+        {"at": {"p": ["f", 0]}, "notes": {"f": {"en": "button is missing", "ko": "버튼이 없다"}}},
+        {"at": {"p": ["x", 0]}},
+        {"at": {"p": ["b", 0]}, "notes": {"b": {"en": "version 2", "ko": "2번째 버전"}}}
+      ]
+    },
+    {
+      "short": {"en": "Limits", "ko": "단점"},
+      "kind": "problem",
+      "title": {"en": "Limits of prototyping", "ko": "프로토타이핑의 단점"},
+      "body": [
+        {
+          "en": "Users may look only at the appearance (UI) and not at the core functions.",
+          "ko": "사용자의 관심이 핵심 기능보다 겉모습(UI)에 쏠릴 수 있다."
+        },
+        {
+          "en": "It costs extra money and people, and when only a part is built, the completeness of the whole system may be overestimated.",
+          "ko": "추가 비용과 인력이 든다. 일부만 만든 시제품을 보고 전체 시스템의 완성도를 실제보다 높게 볼 위험이 있다."
+        }
+      ],
+      "metrics": {"key": {"en": "Cost, overestimation", "ko": "비용, 과대평가"}},
+      "show": ["r", "d", "b", "f"],
+      "flows": [
+        {"from": "r", "to": "d", "color": "green"},
+        {"from": "d", "to": "b", "color": "blue"},
+        {"from": "b", "to": "f", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"p": ["f", 0]}, "notes": {"f": {"en": "looks finished", "ko": "다 된 것 같다"}}},
+        {"at": {"p": ["f", 0]}, "notes": {"f": {"en": "only one screen", "ko": "화면 하나뿐"}}}
+      ]
+    },
+    {
+      "short": {"en": "Model", "ko": "모델 검증"},
+      "kind": "idea",
+      "title": {"en": "Static and dynamic analysis", "ko": "정적 분석과 동적 분석"},
+      "body": [
+        {
+          "en": "Static analysis examines the structure and logic of documents, models, or source code without running the program: code review, walkthrough, formal verification.",
+          "ko": "정적 분석은 프로그램을 실행하지 않고 명세서, 모델, 소스 코드의 구조와 논리를 살핀다. 코드 리뷰, 워크스루, 정형 검증이 있다."
+        },
+        {
+          "en": "Dynamic analysis runs the program and observes its behavior: debugging, test execution, simulation. It finds run-time errors and memory leaks.",
+          "ko": "동적 분석은 프로그램을 실행하면서 동작을 살핀다. 디버깅, 테스트 실행, 시뮬레이션이 있다. 실행 중 오류와 메모리 누수를 찾는다."
+        }
+      ],
+      "key": {"en": "Does it run? No: static. Yes: dynamic.", "ko": "실행하지 않으면 정적, 실행하면 동적"},
+      "metrics": {"when": {"en": "Design / after coding", "ko": "설계 단계 / 구현 이후"}},
+      "show": ["st", "dy"],
+      "flows": [{"from": "st", "to": "dy", "color": "blue"}],
+      "frames": [{"notes": {"st": {"en": "code review", "ko": "코드 리뷰"}}}, {"notes": {"dy": {"en": "debugging", "ko": "디버깅"}}}]
+    },
+    {
+      "short": {"en": "Review", "ko": "검토"},
+      "kind": "solution",
+      "title": {"en": "Requirements review", "ko": "요구사항 검토"},
+      "body": [
+        {
+          "en": "This is the most common way to validate requirements. Several reviewers read the document together.",
+          "ko": "요구사항을 확인하는 가장 일반적인 방법이다. 여러 검토자가 함께 문서를 살핀다."
+        },
+        {
+          "en": "They look for errors, incorrect assumptions, ambiguities, and deviations from standards.",
+          "ko": "오류, 잘못된 가정, 불명확성, 표준과의 차이를 점검한다."
+        }
+      ],
+      "key": {"en": "Error, wrong assumption, ambiguity, deviation", "ko": "오류, 잘못된 가정, 불명확성, 표준과의 차이"},
+      "metrics": {"who": {"en": "Several reviewers", "ko": "여러 검토자"}, "key": {"en": "Document", "ko": "문서"}},
+      "show": ["doc", "p1", "p2", "p3"],
+      "flows": [
+        {"from": "p1", "to": "doc", "color": "blue"},
+        {"from": "p2", "to": "doc", "color": "green"},
+        {"from": "p3", "to": "doc", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"c": ["p1", 0]}, "notes": {"p1": {"en": "ambiguous", "ko": "불명확"}}},
+        {"at": {"c": ["p2", 0]}, "notes": {"p2": {"en": "wrong assumption", "ko": "잘못된 가정"}}},
+        {"at": {"c": ["p3", 0]}, "notes": {"p3": {"en": "not standard", "ko": "표준과 다름"}}},
+        {"at": {"c": ["doc", 0]}, "notes": {"doc": {"en": "corrected", "ko": "수정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Acceptance", "ko": "인수 테스트"},
+      "kind": "solution",
+      "title": {"en": "Acceptance test", "ko": "인수 테스트"},
+      "body": [
+        {
+          "en": "It checks at the end of development whether the software satisfies the customer. Alpha test: users test in the development environment with developers. Beta test: end users test in the real environment.",
+          "ko": "개발의 마지막 단계에서 고객의 요구를 만족하는지 확인한다. 알파 테스트는 개발 환경에서 사용자가 개발자와 함께, 베타 테스트는 실제 환경에서 최종 사용자가 수행한다."
+        },
+        {
+          "en": "Contract test: conditions of the contract. Regulation test: laws and rules. User test: usability. Operational test: whether it can be operated.",
+          "ko": "계약 인수는 계약 조건, 규정 인수는 법과 규제, 사용자 인수는 사용성, 운영 인수는 운영 가능 여부를 확인한다."
+        }
+      ],
+      "key": {"en": "Alpha: with the developer. Beta: without the developer.", "ko": "알파는 개발자와 함께, 베타는 실제 환경에서"},
+      "metrics": {"when": {"en": "Last stage", "ko": "마지막 단계"}, "who": {"en": "User, customer", "ko": "사용자, 고객"}},
+      "show": ["al", "be", "co", "op"],
+      "frames": [
+        {"notes": {"al": {"en": "development site", "ko": "개발 환경"}}},
+        {"notes": {"be": {"en": "real site", "ko": "실제 환경"}}},
+        {"notes": {"co": {"en": "contract, law", "ko": "계약, 법"}}},
+        {"notes": {"op": {"en": "usability, operation", "ko": "사용성, 운영"}}}
+      ]
+    },
+    {
+      "short": "FTR",
+      "kind": "solution",
+      "title": {"en": "Formal technical review", "ko": "정형 기술 검토(FTR)"},
+      "body": [
+        {
+          "en": "FTR is a static technique in which experts follow a fixed procedure to check requirements, standards, and defects.",
+          "ko": "FTR(Formal Technical Review)은 전문가들이 정해진 절차에 따라 요구사항 일치, 표준 준수, 결함을 살피는 정적 분석 기법이다."
+        },
+        {
+          "en": "Purposes: quality, productivity, knowledge sharing, compliance with standards, and cost reduction.",
+          "ko": "목적은 품질 향상, 생산성 향상, 지식 공유, 표준 준수, 비용 절감이다."
+        }
+      ],
+      "key": {"en": "It reviews the product, not the person.", "ko": "사람이 아니라 산출물을 검토한다."},
+      "metrics": {"who": {"en": "Experts", "ko": "전문가"}, "key": {"en": "Static", "ko": "정적 기법"}},
+      "show": ["doc", "p1", "p2", "p3"],
+      "flows": [
+        {"from": "p1", "to": "doc", "color": "blue"},
+        {"from": "p2", "to": "doc", "color": "green"},
+        {"from": "p3", "to": "doc", "color": "orange"}
+      ],
+      "frames": [{"at": {"c": ["p1", 0]}}, {"at": {"c": ["doc", 0]}, "notes": {"doc": {"en": "defect recorded", "ko": "결함 기록"}}}]
+    },
+    {
+      "short": {"en": "Guidelines", "ko": "FTR 지침"},
+      "kind": "recap",
+      "title": {"en": "Guidelines for FTR", "ko": "정형 기술 검토의 지침"},
+      "body": [
+        {
+          "en": "Keep the agenda and scope, limit the number of participants, prepare a checklist, and focus on the product.",
+          "ko": "의제와 범위를 유지하고, 참가자 수를 제한하고, 체크리스트를 만들고, 제품 검토에 집중한다."
+        },
+        {
+          "en": "Limit debate and rebuttal, state the problem area clearly, and review the process and the results again.",
+          "ko": "논쟁과 반박을 제한하고, 문제 영역을 명확히 표현하고, 검토 과정과 결과를 다시 검토한다."
+        }
+      ],
+      "key": {"en": "Limit participants and limit debate.", "ko": "참가자 수와 논쟁은 제한한다."},
+      "metrics": {"key": {"en": "Agenda, checklist", "ko": "의제, 체크리스트"}},
+      "show": ["doc", "p1", "p2", "p3"],
+      "flows": [
+        {"from": "p1", "to": "doc", "color": "blue"},
+        {"from": "p2", "to": "doc", "color": "green"},
+        {"from": "p3", "to": "doc", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"p1": {"en": "small group", "ko": "소수 인원"}}},
+        {"notes": {"p2": {"en": "checklist", "ko": "체크리스트"}}},
+        {"notes": {"p3": {"en": "no long debate", "ko": "논쟁 제한"}}},
+        {"notes": {"doc": {"en": "written result", "ko": "결과 문서화"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which activity is dynamic analysis?", "ko": "동적 분석에 해당하는 것은?"},
+      "choices": [
+        {"en": "Walkthrough", "ko": "워크스루"},
+        {"en": "Code review", "ko": "코드 리뷰"},
+        {"en": "Simulation", "ko": "시뮬레이션"},
+        {"en": "Formal verification", "ko": "정형 검증"}
+      ],
+      "answer": 2,
+      "why": {"en": "The program is executed. The others are static.", "ko": "프로그램을 실행한다. 나머지는 정적 분석이다."}
+    },
+    {
+      "q": {"en": "Which one follows the FTR guidelines?", "ko": "FTR의 지침에 맞는 것은?"},
+      "choices": [
+        {"en": "Invite as many people as possible", "ko": "되도록 많은 사람을 부른다"},
+        {"en": "Evaluate the developer's ability", "ko": "개발자의 역량을 평가한다"},
+        {"en": "Continue debating until everyone agrees", "ko": "모두 동의할 때까지 논쟁한다"},
+        {"en": "Focus on the product", "ko": "제품 검토에 집중한다"}
+      ],
+      "answer": 3,
+      "why": {"en": "Participants and debate are limited, and the person is not evaluated.", "ko": "참가자 수와 논쟁을 제한하며, 사람을 평가하지 않는다."}
+    }
+  ]
+}

@@ -43,6 +43,12 @@
     "structural-patterns": {"en": "Structural Patterns", "ko": "구조 패턴"},
     "behavioral-patterns": {"en": "Behavioral Patterns I", "ko": "행위 패턴 1"},
     "behavioral-patterns-2": {"en": "Behavioral Patterns II", "ko": "행위 패턴 2"},
+    "requirements": {"en": "Requirements Development", "ko": "요구사항 개발"},
+    "requirements-validation": {"en": "Validation Techniques and FTR", "ko": "요구사항 확인 기법과 FTR"},
+    "uml": {"en": "UML and Modeling", "ko": "UML과 모델링"},
+    "uml-diagrams": {"en": "UML Diagrams", "ko": "UML 다이어그램의 종류"},
+    "class-usecase-diagram": {"en": "Class and Use Case Diagrams", "ko": "클래스와 유스케이스 다이어그램"},
+    "uml-relationships": {"en": "Relationships in UML", "ko": "UML의 관계"},
     "disk-scheduling": {"en": "Disk Scheduling", "ko": "디스크 스케줄링"},
     "dev-environment": {"en": "Basic Development Environment", "ko": "기본 개발환경 구축"},
     "transaction": {"en": "Transactions and Concurrency Control", "ko": "트랜잭션과 병행 제어"},
@@ -52,7 +58,6 @@
     "variable-memory": {"en": "Variables & Memory Layout", "ko": "변수와 메모리 구조"},
     "pointer": {"en": "Pointers", "ko": "포인터"},
     "recursion": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"},
-    "uml": {"en": "Requirements and UML", "ko": "요구사항 확인과 UML"},
     "software-test": {"en": "Software Testing", "ko": "소프트웨어 테스트"},
     "methodology": {"en": "Development Methodologies", "ko": "소프트웨어 개발 방법론"},
     "secure-coding": {"en": "Secure Software Development", "ko": "소프트웨어 개발 보안"},
@@ -121,7 +126,13 @@
             "creational-patterns",
             "structural-patterns",
             "behavioral-patterns",
-            "behavioral-patterns-2"
+            "behavioral-patterns-2",
+            "requirements",
+            "requirements-validation",
+            "uml",
+            "uml-diagrams",
+            "class-usecase-diagram",
+            "uml-relationships"
           ]
         },
         {
@@ -161,7 +172,6 @@
           "title": {"en": "1. Software Development", "ko": "1과목 소프트웨어 개발"},
           "color": "red",
           "lessons": [
-            "uml",
             "design-modeling",
             "structured-analysis",
             "module-coupling",
@@ -180,6 +190,12 @@
             "structural-patterns",
             "behavioral-patterns",
             "behavioral-patterns-2",
+            "requirements",
+            "requirements-validation",
+            "uml",
+            "uml-diagrams",
+            "class-usecase-diagram",
+            "uml-relationships",
             "software-test"
           ]
         },

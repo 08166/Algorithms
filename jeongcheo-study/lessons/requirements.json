@@ -1,0 +1,321 @@
+{
+  "id": "requirements",
+  "title": {"en": "Requirements Development", "ko": "요구사항 개발"},
+  "subtitle": {"en": "From what the customer says to a document everyone agrees on.", "ko": "고객의 말이 모두가 합의한 문서가 되기까지"},
+  "learn": [
+    {"en": "Functional and non-functional requirements", "ko": "기능적 요구사항과 비기능적 요구사항"},
+    {"en": "Elicitation, analysis, specification, validation", "ko": "도출, 분석, 명세, 확인"},
+    {"en": "Formal and informal specification", "ko": "정형 명세와 비정형 명세"},
+    {"en": "Verification and validation", "ko": "검증과 확인"}
+  ],
+  "metrics": [
+    {"id": "q", "label": {"en": "Question", "ko": "질문"}},
+    {"id": "out", "label": {"en": "Output", "ko": "산출물"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "cu", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "bl", "label": {"en": "Baseline", "ko": "베이스라인"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "dv", "label": {"en": "Developer", "ko": "개발자"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "rq", "label": {"en": "Requirements", "ko": "요구사항"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "fn", "label": {"en": "Functional", "ko": "기능적"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "nf", "label": {"en": "Non-functional", "ko": "비기능적"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "ur", "label": {"en": "User req.", "ko": "사용자 요구"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "sr", "label": {"en": "System req.", "ko": "시스템 요구"}, "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "e", "label": {"en": "Elicit", "ko": "도출"}, "color": "green", "x": -4, "y": 2},
+    {"id": "a", "label": {"en": "Analyze", "ko": "분석"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s", "label": {"en": "Specify", "ko": "명세"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "v", "label": {"en": "Validate", "ko": "확인"}, "color": "orange", "x": 4.4, "y": 2},
+    {"id": "m", "label": {"en": "Manage", "ko": "관리"}, "color": "gray", "x": -2, "y": 6},
+    {"id": "fo", "label": {"en": "Formal", "ko": "정형 명세"}, "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "inf", "label": {"en": "Informal", "ko": "비정형 명세"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "ve", "label": {"en": "Verification", "ko": "검증"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "va", "label": {"en": "Validation", "ko": "확인"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "cr", "label": {"en": "Change request", "ko": "변경 요청"}, "color": "red", "x": -4, "y": 2},
+    {"id": "im", "label": {"en": "Impact", "ko": "영향 분석"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "ap", "label": {"en": "Approval", "ko": "승인"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "up", "label": {"en": "Update", "ko": "반영"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "r", "label": {"en": "request", "ko": "요구"}, "color": "orange"},
+    {"id": "d", "label": {"en": "document", "ko": "문서"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Engineering", "ko": "요구공학"},
+      "kind": "idea",
+      "title": {"en": "Requirements engineering", "ko": "요구공학"},
+      "body": [
+        {
+          "en": "Requirements engineering is the systematic work of eliciting, analyzing, specifying, validating, and managing what users need.",
+          "ko": "요구공학(Requirements Engineering)은 사용자의 요구를 도출, 분석, 명세, 확인, 관리하는 체계적인 활동이다."
+        },
+        {
+          "en": "A baseline is the set of requirements that the stakeholders have explicitly agreed on. Later changes are managed against it.",
+          "ko": "베이스라인(Baseline, 기준선)은 이해관계자가 명시적으로 합의한 요구사항이다. 이후의 변경은 이 기준에 비추어 관리한다."
+        }
+      ],
+      "key": {"en": "Baseline = agreed requirements", "ko": "베이스라인 = 합의된 요구사항"},
+      "metrics": {"key": {"en": "Agreement", "ko": "합의"}},
+      "show": ["cu", "bl", "dv"],
+      "flows": [{"from": "cu", "to": "bl", "color": "green"}, {"from": "dv", "to": "bl", "color": "blue"}],
+      "frames": [
+        {"at": {"r": ["cu", 0]}},
+        {"at": {"r": ["bl", 0]}, "notes": {"bl": {"en": "agreed", "ko": "합의"}}},
+        {"at": {"r": ["bl", 0]}, "notes": {"bl": {"en": "basis for changes", "ko": "변경의 기준"}}}
+      ]
+    },
+    {
+      "short": {"en": "What, how well", "ko": "기능, 비기능"},
+      "kind": "idea",
+      "title": {"en": "Functional and non-functional", "ko": "기능적, 비기능적 요구사항"},
+      "body": [
+        {
+          "en": "A functional requirement states what the system does: log in, sign up, process an order.",
+          "ko": "기능적 요구사항은 시스템이 무엇을 하는지를 나타낸다. 로그인, 회원 가입, 주문 처리가 예이다."
+        },
+        {
+          "en": "A non-functional requirement states how well it does it and under which constraints: performance, security, availability, quality.",
+          "ko": "비기능적 요구사항은 그 일을 어떤 수준과 제약으로 하는지를 나타낸다. 성능, 보안, 가용성, 품질이 예이다."
+        }
+      ],
+      "key": {"en": "Functional: what. Non-functional: how well.", "ko": "기능적은 무엇을, 비기능적은 어떻게"},
+      "metrics": {"q": {"en": "What / how well", "ko": "무엇을 / 어떻게"}},
+      "show": ["rq", "fn", "nf"],
+      "flows": [{"from": "rq", "to": "fn", "color": "blue"}, {"from": "rq", "to": "nf", "color": "orange"}],
+      "frames": [
+        {"notes": {"fn": {"en": "order a product", "ko": "상품 주문"}}},
+        {"notes": {"nf": {"en": "within 2 seconds", "ko": "2초 이내 응답"}}}
+      ]
+    },
+    {
+      "short": {"en": "User, system", "ko": "사용자, 시스템"},
+      "kind": "idea",
+      "title": {"en": "User and system requirements", "ko": "사용자 요구사항과 시스템 요구사항"},
+      "body": [
+        {
+          "en": "A user requirement describes what the user wants to do with the system.",
+          "ko": "사용자 요구사항은 사용자가 시스템으로 하고 싶은 일을 적는다."
+        },
+        {
+          "en": "A system requirement describes the functions and performance needed to realize it. So it can contain both functional and non-functional requirements.",
+          "ko": "시스템 요구사항은 그것을 구현하기 위해 시스템이 갖출 기능과 성능을 적는다. 그래서 기능적 요구사항과 비기능적 요구사항이 모두 들어갈 수 있다."
+        }
+      ],
+      "key": {"en": "System requirements are not the same as non-functional requirements.", "ko": "시스템 요구사항이 곧 비기능적 요구사항은 아니다."},
+      "metrics": {"q": {"en": "Whose view", "ko": "누구의 관점"}},
+      "show": ["ur", "sr"],
+      "flows": [{"from": "ur", "to": "sr", "color": "green"}],
+      "frames": [
+        {"notes": {"ur": {"en": "I want to search", "ko": "검색하고 싶다"}}},
+        {"notes": {"sr": {"en": "results in 2 seconds", "ko": "2초 안에 결과 출력"}}}
+      ]
+    },
+    {
+      "short": {"en": "Process", "ko": "프로세스"},
+      "kind": "solution",
+      "title": {"en": "The four stages in SWEBOK", "ko": "SWEBOK의 요구사항 개발 과정"},
+      "body": [
+        {
+          "en": "Elicitation, analysis, specification, and validation follow one another, and management supports all four.",
+          "ko": "도출(Elicitation), 분석(Analysis), 명세(Specification), 확인(Validation)의 순서로 이어지며, 요구사항 관리가 전 과정을 받친다."
+        },
+        {"en": "The final goal is a requirements document that is accurate and consistent.", "ko": "최종 목표는 정확하고 일관된 요구사항 문서이다."}
+      ],
+      "key": {"en": "Elicit → analyze → specify → validate", "ko": "도출 → 분석 → 명세 → 확인"},
+      "metrics": {"out": {"en": "SRS", "ko": "요구사항 명세서(SRS)"}},
+      "show": ["e", "a", "s", "v", "m"],
+      "flows": [
+        {"from": "e", "to": "a", "color": "green"},
+        {"from": "a", "to": "s", "color": "blue"},
+        {"from": "s", "to": "v", "color": "purple"},
+        {"from": "m", "to": "a", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"r": ["e", 0]}},
+        {"at": {"r": ["a", 0]}},
+        {"at": {"d": ["s", 0]}},
+        {"at": {"d": ["v", 0]}},
+        {"at": {"d": ["v", 0]}, "notes": {"m": {"en": "whole process", "ko": "전 과정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Elicitation", "ko": "도출"},
+      "kind": "solution",
+      "title": {"en": "Elicitation", "ko": "요구사항 도출"},
+      "body": [
+        {
+          "en": "Understand the problem, find where requirements come from and how to collect them, and identify the stakeholders.",
+          "ko": "해결할 문제를 이해하고, 요구가 어디에서 나오며 어떻게 모을지 정한다. 이해관계자도 이때 식별한다."
+        },
+        {
+          "en": "Techniques: interview, survey, workshop, brainstorming, scenario, storyboard, prototyping, use case, benchmarking, RFP.",
+          "ko": "기법: 인터뷰, 설문, 워크숍, 브레인스토밍, 시나리오, 스토리보드, 프로토타이핑, 유스케이스, 벤치마킹, 제안요청서(RFP)."
+        }
+      ],
+      "key": {
+        "en": "Rules of brainstorming: no criticism, free ideas, many ideas, build on others.",
+        "ko": "브레인스토밍 규칙: 비판 금지, 자유분방, 다수 환영, 연쇄 개선"
+      },
+      "metrics": {"q": {"en": "Where and how", "ko": "어디서, 어떻게"}, "key": {"en": "Stakeholder", "ko": "이해관계자"}},
+      "show": ["e", "a", "s", "v"],
+      "flows": [
+        {"from": "e", "to": "a", "color": "green"},
+        {"from": "a", "to": "s", "color": "blue"},
+        {"from": "s", "to": "v", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "interview", "ko": "인터뷰"}}},
+        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "survey", "ko": "설문"}}},
+        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "brainstorming", "ko": "브레인스토밍"}}}
+      ]
+    },
+    {
+      "short": {"en": "Analysis", "ko": "분석"},
+      "kind": "solution",
+      "title": {"en": "Analysis", "ko": "요구사항 분석"},
+      "body": [
+        {
+          "en": "Refine the collected requirements, find contradictions, duplicates, and omissions, and fix the scope of development.",
+          "ko": "모은 요구를 정제해 모순, 중복, 누락을 찾아내고 실제 개발 범위를 정한다."
+        },
+        {
+          "en": "It goes through problem recognition, elaboration, evaluation and synthesis, review, and documentation. It is difficult because requirements are vague and keep changing.",
+          "ko": "문제 인식, 전개, 평가와 종합, 검토, 문서화의 단계로 수행한다. 요구가 모호하고 계속 바뀌므로 어려운 작업이다."
+        }
+      ],
+      "key": {"en": "Remove contradiction, duplication, and omission", "ko": "모순, 중복, 누락을 정리"},
+      "metrics": {"q": {"en": "Is it consistent?", "ko": "모순은 없는가"}, "key": {"en": "Scope", "ko": "개발 범위"}},
+      "show": ["e", "a", "s", "v"],
+      "flows": [
+        {"from": "e", "to": "a", "color": "green"},
+        {"from": "a", "to": "s", "color": "blue"},
+        {"from": "s", "to": "v", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"r": ["a", 0]}, "notes": {"a": {"en": "duplicate found", "ko": "중복 발견"}}},
+        {"at": {"r": ["a", 0]}, "notes": {"a": {"en": "scope fixed", "ko": "범위 확정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Specification", "ko": "명세"},
+      "kind": "solution",
+      "title": {"en": "Specification", "ko": "요구사항 명세"},
+      "body": [
+        {
+          "en": "Write the result as a clear document (SRS). Functional requirements are written without omission.",
+          "ko": "분석 결과를 명확한 문서(SRS)로 만든다. 기능적 요구사항은 빠짐없이 적는다."
+        },
+        {
+          "en": "Six attributes of a good specification: accuracy, clarity, completeness, consistency, modifiability, traceability.",
+          "ko": "좋은 명세의 여섯 가지 속성: 정확성, 명확성, 완전성, 일관성, 수정 용이성, 추적성."
+        }
+      ],
+      "key": {"en": "Accuracy, clarity, completeness, consistency, modifiability, traceability", "ko": "정확성, 명확성, 완전성, 일관성, 수정 용이성, 추적성"},
+      "metrics": {"out": {"en": "SRS", "ko": "요구사항 명세서(SRS)"}, "key": {"en": "6 attributes", "ko": "속성 6가지"}},
+      "show": ["e", "a", "s", "v"],
+      "flows": [
+        {"from": "e", "to": "a", "color": "green"},
+        {"from": "a", "to": "s", "color": "blue"},
+        {"from": "s", "to": "v", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"d": ["s", 0]}, "notes": {"s": {"en": "one meaning only", "ko": "한 가지로만 해석"}}},
+        {"at": {"d": ["s", 0]}, "notes": {"s": {"en": "source is traceable", "ko": "출처 추적 가능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Formal", "ko": "정형, 비정형"},
+      "kind": "idea",
+      "title": {"en": "Formal and informal specification", "ko": "정형 명세와 비정형 명세"},
+      "body": [
+        {
+          "en": "Formal specification is based on mathematics: Z, VDM, Petri-Net, LOTOS, CSP, CCS, FSM. It is accurate and concise but hard for ordinary users.",
+          "ko": "정형 명세는 수학에 바탕을 둔다. Z, VDM, Petri-Net, LOTOS, CSP, CCS, FSM이 있다. 정확하고 간결하지만 일반 사용자가 이해하기 어렵다."
+        },
+        {
+          "en": "Informal specification is based on natural language: decision table, E-R modeling, state chart, use case. It is easy to write and understand but can be ambiguous.",
+          "ko": "비정형 명세는 자연어에 바탕을 둔다. 의사결정표, E-R 모델링, State Chart, 유스케이스가 있다. 작성하고 이해하기 쉽지만 모호할 수 있다."
+        }
+      ],
+      "key": {"en": "Formal: mathematics. Informal: natural language.", "ko": "정형은 수학, 비정형은 자연어"},
+      "metrics": {"key": {"en": "Math / language", "ko": "수학 / 자연어"}},
+      "show": ["fo", "inf"],
+      "frames": [{"notes": {"fo": "Z, VDM, Petri-Net"}}, {"notes": {"inf": {"en": "decision table, use case", "ko": "의사결정표, 유스케이스"}}}]
+    },
+    {
+      "short": {"en": "V and V", "ko": "검증, 확인"},
+      "kind": "solution",
+      "title": {"en": "Verification and validation", "ko": "검증과 확인"},
+      "body": [
+        {
+          "en": "Verification asks whether we are building the product right: does the output satisfy the specification? Developers do it at every stage.",
+          "ko": "검증(Verification)은 제품을 올바르게 만들고 있는지 묻는다. 산출물이 명세를 만족하는지 개발자가 단계마다 살핀다."
+        },
+        {
+          "en": "Validation asks whether we are building the right product: does the result fit what the user needs? The user takes part, mostly near the end.",
+          "ko": "확인(Validation)은 올바른 제품을 만들었는지 묻는다. 결과가 사용자의 요구에 맞는지 주로 마지막 단계에서 사용자가 참여해 살핀다."
+        }
+      ],
+      "key": {"en": "Verification: the specification. Validation: the user.", "ko": "검증의 기준은 명세, 확인의 기준은 사용자이다."},
+      "metrics": {"q": {"en": "Built right? / right thing?", "ko": "제대로? / 올바른 것을?"}},
+      "show": ["ve", "va"],
+      "flows": [{"from": "ve", "to": "va", "color": "blue"}],
+      "frames": [
+        {"notes": {"ve": {"en": "design review, inspection", "ko": "설계서 검토, 인스펙션"}}},
+        {"notes": {"va": {"en": "acceptance test", "ko": "인수 테스트"}}}
+      ]
+    },
+    {
+      "short": {"en": "Management", "ko": "관리, 할당"},
+      "kind": "recap",
+      "title": {"en": "Management and allocation", "ko": "요구사항 관리와 할당"},
+      "body": [
+        {
+          "en": "A change goes through request, classification and approval, impact analysis, update, and tracking with version control.",
+          "ko": "변경은 요청 접수, 분류와 승인, 영향 분석, 반영과 검토, 추적과 형상 관리를 거친다."
+        },
+        {
+          "en": "A tool tracks and evaluates changes, but it cannot prevent them. Allocation assigns each requirement to a component of the architecture.",
+          "ko": "관리 도구는 변경을 추적하고 평가하도록 도울 뿐, 변경 자체를 막지는 못한다. 할당(Allocation)은 각 요구사항을 맡을 아키텍처 구성 요소를 정하는 일이다."
+        }
+      ],
+      "key": {"en": "Changes are controlled, not forbidden.", "ko": "변경은 막는 것이 아니라 통제하는 것이다."},
+      "metrics": {"key": {"en": "Traceability", "ko": "추적성"}},
+      "show": ["cr", "im", "ap", "up"],
+      "flows": [
+        {"from": "cr", "to": "im", "color": "red"},
+        {"from": "im", "to": "ap", "color": "orange"},
+        {"from": "ap", "to": "up", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"r": ["cr", 0]}},
+        {"at": {"r": ["im", 0]}, "notes": {"im": {"en": "design, code, test", "ko": "설계, 코드, 테스트"}}},
+        {"at": {"r": ["ap", 0]}},
+        {"at": {"d": ["up", 0]}, "notes": {"up": {"en": "new version", "ko": "새 버전"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "'The page must open within one second even with 1,000 users.' What kind of requirement is this?",
+        "ko": "'사용자 1,000명이 접속해도 1초 안에 화면이 열려야 한다.' 어떤 요구사항인가?"
+      },
+      "choices": [
+        {"en": "Functional", "ko": "기능적 요구사항"},
+        {"en": "Non-functional", "ko": "비기능적 요구사항"},
+        {"en": "Baseline", "ko": "베이스라인"},
+        {"en": "Allocation", "ko": "할당"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is about performance, not about what the system does.", "ko": "무엇을 하는지가 아니라 성능에 대한 조건이다."}
+    },
+    {
+      "q": {"en": "Which one is based on natural language?", "ko": "자연어에 바탕을 둔 명세 기법은?"},
+      "choices": ["Z", "VDM", "Petri-Net", {"en": "Decision table", "ko": "의사결정표"}],
+      "answer": 3,
+      "why": {"en": "The other three are formal specification.", "ko": "나머지 셋은 정형 명세이다."}
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "uml-diagrams",
+  "title": {"en": "UML Diagrams", "ko": "UML 다이어그램의 종류"},
+  "subtitle": {
+    "en": "Structural diagrams show the shape of a system, and behavioral diagrams show it in motion.",
+    "ko": "구조 다이어그램은 시스템의 모양을, 행위 다이어그램은 움직임을 보여 준다"
+  },
+  "learn": [
+    {"en": "Six structural diagrams", "ko": "구조 다이어그램 6가지"},
+    {"en": "Use case, activity, state machine", "ko": "유스케이스, 활동, 상태 머신"},
+    {"en": "Sequence and communication", "ko": "시퀀스, 통신 다이어그램"}
+  ],
+  "metrics": [
+    {"id": "kind", "label": {"en": "Kind", "ko": "구분"}},
+    {"id": "shows", "label": {"en": "Shows", "ko": "표현 대상"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "u", "label": "UML", "color": "purple", "x": 1, "y": -1.5},
+    {"id": "s", "label": {"en": "Structural", "ko": "구조(정적)"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "b", "label": {"en": "Behavioral", "ko": "행위(동적)"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "cl", "label": {"en": "Class", "ko": "클래스"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "ob", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "cs", "label": {"en": "Composite", "ko": "복합체 구조"}, "color": "purple", "x": -3, "y": 1.5},
+    {"id": "de", "label": {"en": "Deployment", "ko": "배치"}, "color": "gray", "x": 0.4, "y": -1.2},
+    {"id": "co", "label": {"en": "Component", "ko": "컴포넌트"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "pk", "label": {"en": "Package", "ko": "패키지"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "a1", "label": {"en": "Start", "ko": "시작"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "a2", "label": {"en": "Pay", "ko": "결제"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "a3", "label": {"en": "Success?", "ko": "승인?"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "a4", "label": {"en": "Ship", "ko": "배송"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "w", "label": {"en": "Waiting", "ko": "대기"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "r", "label": {"en": "Running", "ko": "실행"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "e", "label": {"en": "Ended", "ko": "종료"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "o1", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "o2", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "o3", "label": {"en": "Stock", "ko": "재고"}, "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
+    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Two groups", "ko": "두 갈래"},
+      "kind": "idea",
+      "title": {"en": "Structural and behavioral", "ko": "구조 다이어그램과 행위 다이어그램"},
+      "body": [
+        {
+          "en": "A structural diagram shows the static structure: what the parts are and how they are related.",
+          "ko": "구조 다이어그램(Structural Diagram)은 정적인 구조를 나타낸다. 무엇으로 이루어졌고 어떤 관계인지를 보인다."
+        },
+        {
+          "en": "A behavioral diagram shows the dynamic behavior: interaction, message flow, and events over time.",
+          "ko": "행위 다이어그램(Behavioral Diagram)은 동적인 동작을 나타낸다. 시간에 따른 상호작용, 메시지 흐름, 이벤트를 보인다."
+        }
+      ],
+      "key": {"en": "Structure: static. Behavior: dynamic.", "ko": "구조는 정적, 행위는 동적"},
+      "metrics": {"kind": {"en": "2 groups", "ko": "두 갈래"}},
+      "show": ["u", "s", "b"],
+      "flows": [{"from": "u", "to": "s", "color": "blue"}, {"from": "u", "to": "b", "color": "orange"}],
+      "frames": [
+        {"notes": {"s": {"en": "class, deployment", "ko": "클래스, 배치"}}},
+        {"notes": {"b": {"en": "sequence, state", "ko": "시퀀스, 상태"}}}
+      ]
+    },
+    {
+      "short": {"en": "Class, object", "ko": "클래스, 객체"},
+      "kind": "solution",
+      "title": {"en": "Class and object diagrams", "ko": "클래스, 객체 다이어그램"},
+      "body": [
+        {
+          "en": "A class diagram shows classes, their attributes and methods, and the relations between them. It is the most important diagram in analysis and design.",
+          "ko": "클래스 다이어그램은 클래스와 그 속성, 메서드, 클래스 사이의 관계를 나타낸다. 분석과 설계에서 가장 중요하게 쓰인다."
+        },
+        {
+          "en": "An object diagram shows instances of the classes and their states at a certain moment.",
+          "ko": "객체 다이어그램은 특정 시점에 클래스의 인스턴스가 어떤 상태와 관계에 있는지를 나타낸다."
+        }
+      ],
+      "key": {"en": "Class: definition. Object: a snapshot of instances.", "ko": "클래스는 정의, 객체는 특정 시점의 인스턴스"},
+      "metrics": {"kind": {"en": "Structural", "ko": "구조"}, "shows": {"en": "Class, instance", "ko": "클래스, 인스턴스"}},
+      "show": ["cl", "ob"],
+      "flows": [{"from": "cl", "to": "ob", "color": "blue", "label": {"en": "instance", "ko": "인스턴스"}}],
+      "frames": [
+        {"notes": {"cl": {"en": "name, age", "ko": "이름, 나이"}}},
+        {"notes": {"cl": {"en": "name, age", "ko": "이름, 나이"}, "ob": {"en": "'Kim', 25", "ko": "'김', 25"}}}
+      ]
+    },
+    {
+      "short": {"en": "Four more", "ko": "나머지 구조"},
+      "kind": "solution",
+      "title": {"en": "Composite, deployment, component, package", "ko": "복합체 구조, 배치, 컴포넌트, 패키지"},
+      "body": [
+        {
+          "en": "Composite structure: the internal structure of a complex element. Deployment: which hardware each software part is placed on.",
+          "ko": "복합체 구조 다이어그램은 복잡한 요소의 내부 구조를 나타낸다. 배치 다이어그램은 소프트웨어가 어떤 하드웨어에 놓이는지 물리적 구조를 나타낸다."
+        },
+        {
+          "en": "Component: the structure and relations of components. Package: elements such as classes grouped together, and the dependencies between the groups.",
+          "ko": "컴포넌트 다이어그램은 컴포넌트의 구조와 관계를 나타낸다. 패키지 다이어그램은 클래스 같은 요소를 묶은 그룹과 그 의존성을 나타낸다."
+        }
+      ],
+      "key": {"en": "Physical location: deployment. Grouping: package.", "ko": "물리적 위치는 배치, 그룹화는 패키지"},
+      "metrics": {"kind": {"en": "Structural", "ko": "구조"}, "key": {"en": "Inside, hardware, module, group", "ko": "내부, 장비, 모듈, 그룹"}},
+      "show": ["cs", "de", "co", "pk"],
+      "frames": [
+        {"notes": {"cs": {"en": "internal parts", "ko": "내부 구조"}}},
+        {"notes": {"de": {"en": "server, network", "ko": "서버, 네트워크"}}},
+        {"notes": {"co": {"en": "reusable module", "ko": "재사용 모듈"}}},
+        {"notes": {"pk": {"en": "group", "ko": "그룹화"}}}
+      ]
+    },
+    {
+      "short": {"en": "Activity", "ko": "활동"},
+      "kind": "solution",
+      "title": {"en": "Activity diagram", "ko": "활동 다이어그램"},
+      "body": [
+        {
+          "en": "It shows the flow of a process or a business procedure: sequence, branches, and parallel flows.",
+          "ko": "업무 절차나 프로세스의 흐름을 나타낸다. 순차 흐름, 분기, 병렬 흐름을 그린다."
+        },
+        {
+          "en": "Its elements are the start and end nodes, actions, decisions, merges, and synchronization.",
+          "ko": "시작과 종료 노드, 액션, 조건 분기, 병합, 동기화로 이루어진다."
+        }
+      ],
+      "key": {"en": "Like a flowchart, with parallel flows", "ko": "순서도와 비슷하며 병렬 흐름도 그린다."},
+      "metrics": {
+        "kind": {"en": "Behavioral", "ko": "행위"},
+        "shows": {"en": "Work flow", "ko": "업무 흐름"},
+        "key": {"en": "Branch, merge, sync", "ko": "분기, 병합, 동기화"}
+      },
+      "show": ["a1", "a2", "a3", "a4"],
+      "flows": [
+        {"from": "a1", "to": "a2", "color": "gray"},
+        {"from": "a2", "to": "a3", "color": "blue"},
+        {"from": "a3", "to": "a4", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t": ["a1", 0]}},
+        {"at": {"t": ["a2", 0]}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a3": {"en": "yes", "ko": "승인됨"}}},
+        {"at": {"t": ["a4", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "State", "ko": "상태 머신"},
+      "kind": "solution",
+      "title": {"en": "State machine diagram", "ko": "상태 머신 다이어그램"},
+      "body": [
+        {"en": "It shows how one object changes from state to state during its life.", "ko": "한 객체의 상태 변화와 생명 주기를 나타낸다."},
+        {
+          "en": "It consists of states, events, and transitions. An event triggers a transition, which is drawn as an arrow.",
+          "ko": "상태(State), 이벤트(Event), 전이(Transition)로 이루어진다. 이벤트가 일어나면 전이하며 화살표로 그린다."
+        }
+      ],
+      "key": {"en": "State, event, transition", "ko": "상태, 이벤트, 전이"},
+      "metrics": {"kind": {"en": "Behavioral", "ko": "행위"}, "shows": {"en": "Life of one object", "ko": "한 객체의 생명 주기"}},
+      "show": ["w", "r", "e"],
+      "flows": [{"from": "w", "to": "r", "color": "gray"}, {"from": "r", "to": "e", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["w", 0]}, "notes": {"w": {"en": "event: start", "ko": "이벤트: 시작"}}},
+        {"at": {"t": ["r", 0]}, "notes": {"r": {"en": "event: finish", "ko": "이벤트: 완료"}}},
+        {"at": {"t": ["e", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Sequence", "ko": "시퀀스"},
+      "kind": "solution",
+      "title": {"en": "Sequence diagram", "ko": "시퀀스 다이어그램"},
+      "body": [
+        {
+          "en": "It shows, along time from top to bottom, the order in which objects exchange messages to realize a use case.",
+          "ko": "유스케이스를 실현하기 위해 객체들이 메시지를 주고받는 순서를 위에서 아래로 흐르는 시간에 따라 나타낸다."
+        },
+        {
+          "en": "Its elements are the object, lifeline, activation, message, and time.",
+          "ko": "객체(Object), 생명선(Lifeline), 실행(Activation), 메시지(Message), 시간(Time)으로 이루어진다."
+        }
+      ],
+      "key": {"en": "Order of messages over time", "ko": "시간에 따른 메시지의 순서"},
+      "metrics": {
+        "kind": {"en": "Behavioral, interaction", "ko": "행위, 상호작용"},
+        "shows": {"en": "Order in time", "ko": "시간 순서"},
+        "key": {"en": "Lifeline", "ko": "생명선"}
+      },
+      "show": ["o1", "o2", "o3"],
+      "flows": [{"from": "o1", "to": "o2", "color": "orange"}, {"from": "o2", "to": "o3", "color": "orange"}],
+      "frames": [
+        {"at": {"m": ["o1", 0]}, "notes": {"o1": {"en": "1. order", "ko": "1. 주문"}}},
+        {"at": {"m": ["o2", 0]}, "notes": {"o2": {"en": "2. check stock", "ko": "2. 재고 확인"}}},
+        {"at": {"m": ["o3", 0]}, "notes": {"o3": {"en": "3. in stock", "ko": "3. 있음"}}},
+        {"at": {"m": ["o2", 0]}},
+        {"at": {"m": ["o1", 0]}, "notes": {"o1": {"en": "4. complete", "ko": "4. 완료"}}}
+      ]
+    },
+    {
+      "short": {"en": "Communication", "ko": "통신"},
+      "kind": "recap",
+      "title": {"en": "Communication diagram", "ko": "통신 다이어그램"},
+      "body": [
+        {
+          "en": "It shows the same messages as a sequence diagram, but focuses on the links between objects. It was called the collaboration diagram in UML 1.x.",
+          "ko": "시퀀스 다이어그램과 같은 메시지를 나타내지만, 객체 사이의 연결 관계에 초점을 둔다. UML 1.x에서는 협력 다이어그램(Collaboration Diagram)이라고 했다."
+        },
+        {
+          "en": "Its elements are the object, link, and message with a sequence number. The two can be converted into each other.",
+          "ko": "객체, 링크(Link), 순서 번호가 붙은 메시지로 이루어진다. 두 다이어그램은 서로 변환할 수 있다."
+        }
+      ],
+      "key": {"en": "Sequence: time. Communication: relation.", "ko": "시퀀스는 시간, 통신은 관계 중심"},
+      "metrics": {
+        "kind": {"en": "Behavioral, interaction", "ko": "행위, 상호작용"},
+        "shows": {"en": "Links between objects", "ko": "객체 사이의 관계"},
+        "key": {"en": "Link, number", "ko": "링크, 순서 번호"}
+      },
+      "show": ["o1", "o2", "o3"],
+      "flows": [{"from": "o1", "to": "o2", "color": "orange"}, {"from": "o2", "to": "o3", "color": "orange"}],
+      "frames": [
+        {"notes": {"o1": {"en": "1: order()", "ko": "1: 주문()"}}},
+        {"notes": {"o2": {"en": "1.1: check()", "ko": "1.1: 확인()"}}},
+        {"notes": {"o3": {"en": "link", "ko": "링크"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which diagram shows on which server each software part runs?", "ko": "소프트웨어가 어떤 서버에서 실행되는지 보여 주는 다이어그램은?"},
+      "choices": [
+        {"en": "Package", "ko": "패키지"},
+        {"en": "Deployment", "ko": "배치"},
+        {"en": "Component", "ko": "컴포넌트"},
+        {"en": "Object", "ko": "객체"}
+      ],
+      "answer": 1,
+      "why": {"en": "It shows the physical arrangement of hardware and software.", "ko": "하드웨어와 소프트웨어의 물리적 배치를 나타낸다."}
+    },
+    {
+      "q": {"en": "Which one belongs to behavioral diagrams?", "ko": "행위 다이어그램에 속하는 것은?"},
+      "choices": [
+        {"en": "Class", "ko": "클래스"},
+        {"en": "Package", "ko": "패키지"},
+        {"en": "State machine", "ko": "상태 머신"},
+        {"en": "Composite structure", "ko": "복합체 구조"}
+      ],
+      "answer": 2,
+      "why": {"en": "It shows changes over time.", "ko": "시간에 따른 상태 변화를 나타낸다."}
+    }
+  ]
+}
