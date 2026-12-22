@@ -1,0 +1,212 @@
+{
+  "id": "html-tags",
+  "title": {"en": "HTML Tags for Content", "ko": "HTML 내용 태그"},
+  "subtitle": {"en": "Lists, text, media, links, tables", "ko": "목록, 글자, 멀티미디어, 링크, 표"},
+  "learn": [
+    {"en": "List tags", "ko": "목록 태그"},
+    {"en": "Text tags and HTML5 changes", "ko": "글자 태그와 HTML5의 변화"},
+    {"en": "Links and images", "ko": "링크와 이미지"},
+    {"en": "Table tags", "ko": "표 태그"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "<ul>", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "<ol>", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "<dl>", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "<h1>", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": "<sup>", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": "<sub>", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": "<!-- -->", "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "<i>", "color": "gray", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "<em>", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "<b>", "color": "gray", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "<strong>", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "<img>", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": "<map>", "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "<video>", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "<applet>", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "<a href>", "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "_self", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": "_blank", "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s6a", "label": "<table>", "color": "purple", "x": -4, "y": 2},
+    {"id": "s6b", "label": "<tr>", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "<th>", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": "<td>", "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "cell", "ko": "셀"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Lists", "ko": "목록"},
+      "kind": "idea",
+      "title": "ul, ol, and dl",
+      "body": [
+        {
+          "en": "<ul> makes a list without order, shown with bullets, and <ol> makes a numbered list. Each item is written in <li>.",
+          "ko": "<ul>은 순서가 없는 기호 목록, <ol>은 순서가 있는 숫자 목록을 만든다. 각 항목은 <li>로 적는다."
+        },
+        {
+          "en": "<dl> makes a list of definitions, in which <dt> is the term and <dd> its description.",
+          "ko": "<dl>은 용어 정의 목록을 만들며, <dt>에 용어를, <dd>에 용어의 설명을 적는다."
+        }
+      ],
+      "key": {"en": "ul, ol → li. dl → dt + dd.", "ko": "ul, ol 안에는 li, dl 안에는 dt와 dd"},
+      "metrics": {"key": "<li>"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "bullets", "ko": "기호"}}},
+        {"notes": {"s1a": {"en": "bullets", "ko": "기호"}, "s1b": "1, 2, 3"}},
+        {"notes": {"s1a": {"en": "bullets", "ko": "기호"}, "s1b": "1, 2, 3", "s1c": "dt + dd"}}
+      ]
+    },
+    {
+      "short": {"en": "Text", "ko": "글자"},
+      "kind": "idea",
+      "title": {"en": "Tags that change characters", "ko": "글자를 꾸미는 태그"},
+      "body": [
+        {
+          "en": "<h1> to <h6> are headings, and h1 is the largest. <sup> is superscript and <sub> subscript. <cite> marks a source, and <code> shows program code. <!-- --> is a comment.",
+          "ko": "<h1>부터 <h6>은 제목이며 h1이 가장 크다. <sup>은 위첨자, <sub>는 아래첨자, <cite>는 인용, <code>는 프로그램 소스 코드 표시, <!-- -->는 주석이다."
+        },
+        {
+          "en": "<font> sets the typeface and color, <i> italics, <b> bold, <u> underline, and <strike> a line through the text.",
+          "ko": "<font>는 글꼴의 모양과 색, <i>는 이탤릭체, <b>는 굵은 글씨, <u>는 밑줄, <strike>는 취소선을 적용한다."
+        }
+      ],
+      "key": {"en": "h1 is the largest", "ko": "h1이 가장 크다"},
+      "metrics": {"key": "<h1> ~ <h6>"},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "heading", "ko": "제목"}}},
+        {"notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²"}},
+        {"notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²", "s2c": "H₂O"}},
+        {"notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²", "s2c": "H₂O", "s2d": {"en": "comment", "ko": "주석"}}}
+      ]
+    },
+    {
+      "short": "HTML5",
+      "kind": "problem",
+      "title": {"en": "Meaning in HTML, looks in CSS", "ko": "의미는 HTML, 모양은 CSS"},
+      "body": [
+        {
+          "en": "<font> is replaced by CSS font-family and color. <u> is replaced by text-decoration: underline, and <strike> by <s> or text-decoration: line-through.",
+          "ko": "<font>는 CSS의 font-family와 color로, <u>는 text-decoration: underline으로, <strike>는 <s>나 text-decoration: line-through로 대신한다."
+        },
+        {
+          "en": "<i> and <b> are for simple styling. To emphasize meaning, use <em> and <strong>.",
+          "ko": "<i>와 <b>는 단순한 스타일에 쓰고, 의미를 강조할 때는 <em>과 <strong>을 쓰는 것이 좋다."
+        }
+      ],
+      "key": "i → em, b → strong",
+      "metrics": {"key": "<em>, <strong>"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "style", "ko": "모양"}}},
+        {"notes": {"s3a": {"en": "style", "ko": "모양"}, "s3b": {"en": "emphasis", "ko": "강조"}}},
+        {"notes": {"s3a": {"en": "style", "ko": "모양"}, "s3b": {"en": "emphasis", "ko": "강조"}, "s3c": {"en": "style", "ko": "모양"}}},
+        {
+          "notes": {
+            "s3a": {"en": "style", "ko": "모양"},
+            "s3b": {"en": "emphasis", "ko": "강조"},
+            "s3c": {"en": "style", "ko": "모양"},
+            "s3d": {"en": "importance", "ko": "중요"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Media", "ko": "멀티미디어"},
+      "kind": "solution",
+      "title": {"en": "Insert images and media", "ko": "이미지와 멀티미디어를 넣는다"},
+      "body": [
+        {
+          "en": "<img> inserts an image. <map> makes an image map, and <area> divides its regions so that each part can have a link. <embed> and <object> insert multimedia.",
+          "ko": "<img>는 이미지를 넣는다. <map>은 이미지맵을 만들고 <area>는 그 안의 영역을 나누어 부분마다 링크를 걸 수 있게 한다. <embed>와 <object>는 멀티미디어 개체를 넣는다."
+        },
+        {
+          "en": "In HTML5, <embed>, <video>, or <audio> is recommended instead of <object>. <applet>, which inserted Java applets, was removed because of security problems.",
+          "ko": "HTML5에서는 <object> 대신 <embed>, <video>, <audio>를 권장한다. 자바 애플릿을 넣던 <applet>은 보안 문제로 폐지되었다."
+        }
+      ],
+      "key": {"en": "<applet>: removed", "ko": "<applet>은 폐지"},
+      "metrics": {"key": "<video>, <audio>"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "image", "ko": "이미지"}}},
+        {"notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>"}},
+        {"notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>", "s4c": "HTML5"}},
+        {"notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>", "s4c": "HTML5", "s4d": {"en": "removed", "ko": "폐지"}}}
+      ]
+    },
+    {
+      "short": {"en": "Link", "ko": "링크"},
+      "kind": "solution",
+      "title": {"en": "<a> connects documents", "ko": "<a>는 문서를 연결한다"},
+      "body": [
+        {
+          "en": "The anchor tag <a> makes a hyperlink to another page, an email address, a file, or a position in the same document. href gives the address and is the essential attribute.",
+          "ko": "앵커 태그 <a>는 다른 웹 페이지, 이메일, 파일, 같은 문서의 특정 위치로 이동하는 하이퍼링크를 만든다. href는 연결할 주소를 지정하는 필수 속성이다."
+        },
+        {
+          "en": "target=\"_blank\" opens a new window or tab and _self uses the current one. title sets the tooltip shown when the mouse is over the link.",
+          "ko": "target=\"_blank\"는 새 창(탭)에서, _self는 현재 창에서 연다. title은 마우스를 올렸을 때 나타나는 툴팁을 지정한다."
+        }
+      ],
+      "key": {"en": "href: where. target: how to open.", "ko": "href는 어디로, target은 어떻게 열지"},
+      "metrics": {"key": "href, target"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5a", "to": "s5c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "click", "ko": "클릭"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "same tab", "ko": "현재 창"}}},
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "click", "ko": "클릭"}}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "new tab", "ko": "새 창"}}}
+      ]
+    },
+    {
+      "short": {"en": "Table", "ko": "표"},
+      "kind": "idea",
+      "title": "table → tr → th, td",
+      "body": [
+        {
+          "en": "<table> marks the start and end of a table. <tr> makes a row, and inside it <td> makes a data cell.",
+          "ko": "<table>은 표의 시작과 끝, <tr>은 행, 그 안의 <td>는 데이터 셀이다."
+        },
+        {
+          "en": "<th> makes a heading cell, shown bold and centered. <caption> is the title of the table.",
+          "ko": "<th>는 제목 셀로 굵게 가운데 정렬된다. <caption>은 표의 제목을 표시한다."
+        }
+      ],
+      "key": {"en": "Row first, then cells", "ko": "행을 먼저 만들고 셀을 넣는다"},
+      "metrics": {"key": "<tr>, <th>, <td>"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "purple"},
+        {"from": "s6b", "to": "s6c", "color": "blue"},
+        {"from": "s6c", "to": "s6d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "table", "ko": "표"}}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": {"en": "row", "ko": "행"}}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": {"en": "heading", "ko": "제목 셀"}}},
+        {"at": {"t2": ["s6d", 0]}, "notes": {"s6d": {"en": "data", "ko": "데이터 셀"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which tag makes a numbered list?", "ko": "번호가 있는 목록을 만드는 태그는?"},
+      "choices": ["<ul>", "<ol>", "<dl>", "<dt>"],
+      "answer": 1,
+      "why": {"en": "<ul> uses bullets and <dl> is a list of definitions.", "ko": "<ul>은 기호 목록, <dl>은 정의 목록이다."}
+    },
+    {
+      "q": {"en": "Which attribute opens a link in a new tab?", "ko": "링크를 새 탭에서 열게 하는 속성은?"},
+      "choices": ["href=\"_new\"", "title=\"tab\"", "target=\"_blank\"", "target=\"_self\""],
+      "answer": 2,
+      "why": {"en": "_self opens it in the current tab.", "ko": "_self는 현재 창에서 연다."}
+    }
+  ]
+}

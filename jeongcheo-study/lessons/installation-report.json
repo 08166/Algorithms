@@ -1,0 +1,190 @@
+{
+  "id": "installation-report",
+  "title": {"en": "System Installation Report", "ko": "시스템 설치 보고서"},
+  "subtitle": {"en": "Proof that the installation is complete", "ko": "설치가 끝났다는 기록"},
+  "learn": [
+    {"en": "Purpose of the report", "ko": "보고서의 목적"},
+    {"en": "Items to write", "ko": "작성 항목"},
+    {"en": "Platform and system results", "ko": "플랫폼과 시스템 설치 결과"},
+    {"en": "Account security", "ko": "계정 정보 보안"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Install", "ko": "설치"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Check", "ko": "확인"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Report", "ko": "보고서"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Overview", "ko": "개요"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s2b", "label": {"en": "Work", "ko": "작업 내역"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s2c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s2d", "label": {"en": "Problem", "ko": "문제점"}, "color": "red", "x": 4.4, "y": 2},
+    {"id": "s3a", "label": {"en": "Overview", "ko": "개요"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Summary", "ko": "요약"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Details", "ko": "상세"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Platform", "ko": "플랫폼"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "System", "ko": "시스템"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Account ledger", "ko": "계정 관리대장"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Keep safely", "ko": "안전 보관"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "result", "ko": "결과"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "report", "ko": "보고"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "test", "ko": "테스트"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "ledger", "ko": "대장"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Purpose", "ko": "목적"},
+      "kind": "idea",
+      "title": {"en": "Confirm success, ensure stability", "ko": "설치 성공을 확인하고 안정성을 보장한다"},
+      "body": [
+        {
+          "en": "The system installation report confirms whether the installation succeeded and helps ensure stable operation afterward.",
+          "ko": "시스템 설치 보고서는 설치 성공 여부를 확인하고 향후 운영 안정성을 보장하기 위한 문서이다."
+        },
+        {
+          "en": "It is written after the operating system and the development tools are installed, to show that the system was set up successfully.",
+          "ko": "운영체제와 개발도구를 설치한 뒤 시스템이 성공적으로 설치되었는지 확인하려고 작성한다."
+        }
+      ],
+      "key": {"en": "Install → check → report", "ko": "설치 → 확인 → 보고서"},
+      "metrics": {"key": {"en": "Confirmation", "ko": "설치 확인"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "OS, tools", "ko": "OS, 도구"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "success?", "ko": "성공 여부"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "operation", "ko": "운영 근거"}}}
+      ]
+    },
+    {
+      "short": {"en": "Contents", "ko": "구성"},
+      "kind": "idea",
+      "title": {"en": "What the report contains", "ko": "보고서에 담는 내용"},
+      "body": [
+        {
+          "en": "It contains the system overview, installation environment, work summary, detailed work, installation results, and problems with their solutions.",
+          "ko": "시스템 개요, 설치 환경, 작업 요약, 상세 작업, 설치 결과, 문제점 및 해결 방법을 담는다."
+        },
+        {
+          "en": "Items unrelated to installation, such as a marketing schedule, are not included.",
+          "ko": "마케팅 일정처럼 설치와 관계없는 내용은 넣지 않는다."
+        }
+      ],
+      "key": {"en": "Overview → work → result → problem", "ko": "개요 → 작업 → 결과 → 문제점"},
+      "metrics": {"key": {"en": "Contents", "ko": "구성"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "orange"},
+        {"from": "s2c", "to": "s2d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "environment", "ko": "설치 환경"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "summary, detail", "ko": "요약, 상세"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "pass/fail", "ko": "성공/실패"}}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": {"en": "solution", "ko": "해결 방법"}}}
+      ]
+    },
+    {
+      "short": {"en": "Work", "ko": "작업 내역"},
+      "kind": "solution",
+      "title": {"en": "Overview, summary, and details", "ko": "개요, 요약, 상세 내역"},
+      "body": [
+        {
+          "en": "The overview describes the general features of the system and its configuration and operating environment. The summary gives the server address, the work done and its results, and the records of the operating environment, DB, and applications.",
+          "ko": "시스템 개요에는 전반적인 특징과 구성, 운영 환경을 적는다. 작업 요약에는 서버 주소, 작업 내역과 결과, 운영 환경과 DB, 애플리케이션별 작업 내역을 적는다."
+        },
+        {
+          "en": "The details list the installation status of the OS, database, and applications together with the account information.",
+          "ko": "상세 작업 내역에는 운영체제, 데이터베이스, 애플리케이션의 설치 현황과 계정 정보를 적는다."
+        }
+      ],
+      "key": {"en": "Details include accounts", "ko": "상세 내역에는 계정 정보도 적는다"},
+      "metrics": {"key": {"en": "Server address", "ko": "서버 주소"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "features", "ko": "특징, 환경"}}},
+        {"notes": {"s3a": {"en": "features", "ko": "특징, 환경"}, "s3b": {"en": "address, result", "ko": "주소, 결과"}}},
+        {
+          "notes": {
+            "s3a": {"en": "features", "ko": "특징, 환경"},
+            "s3b": {"en": "address, result", "ko": "주소, 결과"},
+            "s3c": {"en": "status, account", "ko": "현황, 계정"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Results", "ko": "설치 결과"},
+      "kind": "solution",
+      "title": {"en": "Platform result and system result", "ko": "플랫폼 결과와 시스템 결과"},
+      "body": [
+        {
+          "en": "The platform result reviews each product: type (software, DB, VPN), equipment (UNIX, NT), software name, installation date, test result (success or failure), and corrections.",
+          "ko": "플랫폼 설치 결과는 제품별로 구분(S/W, DB, VPN 등), 장비(UNIX, NT 등), S/W명, 설치 일자, 설치 테스트 결과(성공/실패), 수정 사항을 적는다."
+        },
+        {
+          "en": "The system result verifies that every component was installed as planned and records the system name, date, test, and person in charge.",
+          "ko": "시스템 설치 결과는 모든 구성 요소가 계획대로 설치되었는지 검증하고 시스템명, 설치 일시, 설치 테스트, 담당자를 적는다."
+        }
+      ],
+      "key": {"en": "Part by part → as a whole", "ko": "제품별 확인 → 전체 검증"},
+      "metrics": {"key": {"en": "Test result", "ko": "테스트 결과"}},
+      "show": ["s4a", "s4b"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "each product", "ko": "제품별"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "as planned?", "ko": "계획대로?"}}}
+      ]
+    },
+    {
+      "short": {"en": "Check", "ko": "정기 점검"},
+      "kind": "problem",
+      "title": {"en": "Protect accounts and passwords", "ko": "계정과 패스워드를 보호한다"},
+      "body": [
+        {
+          "en": "After installation, the system is inspected regularly and the work is documented.",
+          "ko": "설치한 뒤에도 정기적으로 점검하고 작업 내역을 문서로 남긴다."
+        },
+        {
+          "en": "The ledger of OS accounts and passwords is managed by the administrator and encrypted to protect confidentiality.",
+          "ko": "OS 계정과 패스워드 관리대장은 관리자가 관리하고, 기밀성을 보장하기 위해 암호화해 안전하게 보관한다."
+        }
+      ],
+      "key": {"en": "Password ledger: administrator, encrypted", "ko": "관리대장은 관리자가 암호화해 보관"},
+      "metrics": {"key": {"en": "Confidentiality", "ko": "기밀성"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "orange"}, {"from": "s5b", "to": "s5c", "color": "blue"}],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": {"en": "admin only", "ko": "관리자만"}}},
+        {"at": {"t4": ["s5b", 0]}},
+        {"at": {"t4": ["s5c", 0]}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which item does NOT belong in a system installation report?", "ko": "시스템 설치 보고서에 들어갈 내용이 아닌 것은?"},
+      "choices": [
+        {"en": "Installation date and test result", "ko": "설치 일자와 테스트 결과"},
+        {"en": "Server address and work summary", "ko": "서버 주소와 작업 요약"},
+        {"en": "Sales target for the next quarter", "ko": "다음 분기 매출 목표"},
+        {"en": "Problems and solutions", "ko": "문제점과 해결 방법"}
+      ],
+      "answer": 2,
+      "why": {"en": "The report covers only the installation.", "ko": "보고서는 설치와 관련된 내용만 다룬다."}
+    },
+    {
+      "q": {"en": "How should the account and password ledger be kept?", "ko": "계정과 패스워드 관리대장은 어떻게 보관해야 하는가?"},
+      "choices": [
+        {"en": "Shared with every developer", "ko": "모든 개발자와 공유"},
+        {"en": "Encrypted and managed by the administrator", "ko": "암호화해 관리자가 관리"},
+        {"en": "Printed in the report", "ko": "보고서에 인쇄"},
+        {"en": "Deleted after installation", "ko": "설치 후 삭제"}
+      ],
+      "answer": 1,
+      "why": {"en": "Encryption protects its confidentiality.", "ko": "암호화로 기밀성을 보장한다."}
+    }
+  ]
+}

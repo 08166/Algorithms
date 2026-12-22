@@ -1,0 +1,172 @@
+{
+  "id": "html-form-layout",
+  "title": {"en": "Input Forms & Semantic Layout", "ko": "입력 폼과 레이아웃"},
+  "subtitle": {"en": "Receiving data and dividing the page", "ko": "데이터를 입력받고, 화면을 나누기"},
+  "learn": [
+    {"en": "type of <input>", "ko": "<input>의 type 속성"},
+    {"en": "Sending a form", "ko": "폼 전송"},
+    {"en": "Semantic layout tags", "ko": "시맨틱 레이아웃 태그"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "text", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": "password", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": "radio", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": "checkbox", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Input", "ko": "입력"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s3b", "label": "submit", "color": "orange", "x": 0, "y": 0},
+    {"id": "s3c", "label": "hidden", "color": "gray", "x": 0, "y": -3.4},
+    {"id": "s3d", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s4a", "label": "email", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "number", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "date", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "header", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s5b", "label": "nav", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s5c", "label": "section", "color": "green", "x": 0.4, "y": 2},
+    {"id": "s5d", "label": "aside", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s5e", "label": "footer", "color": "gray", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "input",
+      "kind": "idea",
+      "title": {"en": "type decides the kind of field", "ko": "type이 입력 방식을 정한다"},
+      "body": [
+        {
+          "en": "<input> creates a form element that receives data from the user. The type attribute sets the format and behavior of the field.",
+          "ko": "<input>은 사용자로부터 데이터를 입력받는 폼 요소를 만든다. type 속성은 입력 필드의 형식과 동작을 정하는 핵심 속성이다."
+        },
+        {
+          "en": "text receives one line of ordinary text. password hides the characters with dots.",
+          "ko": "text는 한 줄의 일반 텍스트를 입력받고, password는 입력한 글자를 점 같은 기호로 가려 표시한다."
+        }
+      ],
+      "key": "type=\"text\", type=\"password\"",
+      "metrics": {"key": "type"},
+      "show": ["s1a", "s1b"],
+      "frames": [{"notes": {"s1a": "hello"}}, {"notes": {"s1a": "hello", "s1b": "•••••"}}]
+    },
+    {
+      "short": {"en": "Choice", "ko": "선택"},
+      "kind": "solution",
+      "title": {"en": "One, or several", "ko": "하나만, 또는 여러 개"},
+      "body": [
+        {
+          "en": "radio lets the user choose only one of several options. The buttons must share the same name.",
+          "ko": "radio는 여러 항목 중 하나만 선택하게 한다. 같은 묶음은 name을 같게 지정한다."
+        },
+        {"en": "checkbox lets the user choose several at the same time.", "ko": "checkbox는 여러 항목을 동시에 선택할 수 있게 한다."}
+      ],
+      "key": {"en": "radio: one. checkbox: many.", "ko": "radio는 하나, checkbox는 여러 개"},
+      "metrics": {"key": "radio, checkbox"},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": {"en": "only one", "ko": "하나만"}}},
+        {"notes": {"s2a": {"en": "only one", "ko": "하나만"}, "s2b": {"en": "many", "ko": "여러 개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Submit", "ko": "전송"},
+      "kind": "solution",
+      "title": {"en": "Send the form to the server", "ko": "폼을 서버로 보낸다"},
+      "body": [
+        {
+          "en": "submit makes a button that sends the data entered in the form to the server. reset clears the entered data.",
+          "ko": "submit은 폼에 입력한 데이터를 서버로 보내는 버튼을 만들고, reset은 입력한 내용을 모두 초기화한다."
+        },
+        {
+          "en": "button makes a button that performs an action defined by the developer. hidden sends data to the server without showing it to the user.",
+          "ko": "button은 개발자가 정한 기능을 수행하는 버튼이고, hidden은 화면에 보이지 않는 값을 서버로 보낸다."
+        }
+      ],
+      "key": {"en": "hidden is sent too", "ko": "hidden 값도 함께 전송된다"},
+      "metrics": {"key": "submit, hidden"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3c", "to": "s3b", "color": "gray"},
+        {"from": "s3b", "to": "s3d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "name, age"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "click", "ko": "클릭"}}},
+        {"at": {"t1": ["s3d", 0]}, "notes": {"s3d": {"en": "received", "ko": "수신"}}}
+      ]
+    },
+    {
+      "short": {"en": "HTML5 types", "ko": "HTML5 타입"},
+      "kind": "idea",
+      "title": {"en": "The browser checks the format", "ko": "브라우저가 형식을 검사한다"},
+      "body": [
+        {"en": "HTML5 added types such as email, number, and date.", "ko": "HTML5에서 email, number, date 등의 타입이 추가되었다."},
+        {
+          "en": "The browser checks whether the entered value fits the format before sending it.",
+          "ko": "브라우저가 전송하기 전에 입력값이 형식에 맞는지 검사한다."
+        }
+      ],
+      "key": {"en": "email needs @", "ko": "email에는 @가 있어야 한다"},
+      "metrics": {"key": "email, number, date"},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": "a@b.com"}},
+        {"notes": {"s4a": "a@b.com", "s4b": "20"}},
+        {"notes": {"s4a": "a@b.com", "s4b": "20", "s4c": "2027-02-12"}}
+      ]
+    },
+    {
+      "short": {"en": "Layout", "ko": "레이아웃"},
+      "kind": "idea",
+      "title": {"en": "Tags whose names tell the role", "ko": "이름이 역할을 말해 주는 태그"},
+      "body": [
+        {
+          "en": "header is the top of the page, with the logo, menu, and search box. nav holds the main menu used to move between pages. footer is the bottom, with the copyright, address, and contact.",
+          "ko": "header는 사이트나 문서의 머리글로 로고, 메뉴, 검색창 등이 들어간다. nav는 페이지 이동에 쓰는 주요 메뉴, footer는 바닥글로 저작권, 주소, 연락처 등이 들어간다."
+        },
+        {
+          "en": "section groups content by theme. article is content that is complete in itself, such as a news item or blog post. aside is supplementary content such as advertisements or a sidebar.",
+          "ko": "section은 주제별로 묶은 영역, article은 기사나 블로그 글처럼 독립적으로 완결된 콘텐츠, aside는 광고나 사이드바처럼 본문과 간접적으로 관련된 부가 영역이다."
+        }
+      ],
+      "key": "header, nav, section, article, aside, footer",
+      "metrics": {"key": {"en": "Semantic", "ko": "시맨틱"}},
+      "show": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "frames": [
+        {"notes": {"s5a": {"en": "logo", "ko": "로고"}}},
+        {"notes": {"s5a": {"en": "logo", "ko": "로고"}, "s5b": {"en": "menu", "ko": "메뉴"}}},
+        {"notes": {"s5a": {"en": "logo", "ko": "로고"}, "s5b": {"en": "menu", "ko": "메뉴"}, "s5c": "+ article"}},
+        {
+          "notes": {
+            "s5a": {"en": "logo", "ko": "로고"},
+            "s5b": {"en": "menu", "ko": "메뉴"},
+            "s5c": "+ article",
+            "s5d": {"en": "sidebar", "ko": "부가 정보"}
+          }
+        },
+        {
+          "notes": {
+            "s5a": {"en": "logo", "ko": "로고"},
+            "s5b": {"en": "menu", "ko": "메뉴"},
+            "s5c": "+ article",
+            "s5d": {"en": "sidebar", "ko": "부가 정보"},
+            "s5e": {"en": "copyright", "ko": "저작권"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which type allows only one choice in a group?", "ko": "묶음 안에서 하나만 선택할 수 있는 type은?"},
+      "choices": ["checkbox", "radio", "text", "reset"],
+      "answer": 1,
+      "why": {"en": "checkbox allows several choices.", "ko": "checkbox는 여러 개를 고를 수 있다."}
+    },
+    {
+      "q": {"en": "Which tag is most suitable for one complete news article?", "ko": "하나의 완결된 뉴스 기사에 가장 알맞은 태그는?"},
+      "choices": ["<nav>", "<aside>", "<article>", "<footer>"],
+      "answer": 2,
+      "why": {"en": "article is for independent content.", "ko": "article은 독립적인 콘텐츠에 쓴다."}
+    }
+  ]
+}

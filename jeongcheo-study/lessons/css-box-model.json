@@ -1,0 +1,217 @@
+{
+  "id": "css-box-model",
+  "title": {"en": "CSS Box Model", "ko": "CSS 박스 모델"},
+  "subtitle": {"en": "Every element is a rectangle", "ko": "모든 요소는 사각형 상자이다"},
+  "learn": [
+    {"en": "Four areas", "ko": "네 영역"},
+    {"en": "Size calculation", "ko": "크기 계산"},
+    {"en": "Margin collapse", "ko": "마진 겹침"},
+    {"en": "Rendering steps", "ko": "렌더링 단계"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "Content", "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": "Padding", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": "Border", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": "Margin", "color": "gray", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": "Content", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "Padding", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "Margin", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "solid", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "dashed", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "dotted", "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "double", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Box A", "ko": "박스 A"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Gap", "ko": "간격"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Box B", "ko": "박스 B"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "content-box", "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "border-box", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": "DOM", "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "CSSOM", "color": "green", "x": -0.8, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Render tree", "ko": "렌더 트리"}, "color": "purple", "x": -0.8, "y": 2},
+    {"id": "s6d", "label": {"en": "Layout", "ko": "레이아웃"}, "color": "orange", "x": 2.4, "y": 2},
+    {"id": "s6e", "label": {"en": "Paint", "ko": "페인팅"}, "color": "red", "x": 5.6, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "outward", "ko": "바깥쪽"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "page", "ko": "페이지"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Four areas", "ko": "네 영역"},
+      "kind": "idea",
+      "title": "Content → padding → border → margin",
+      "body": [
+        {
+          "en": "Every element of an HTML document is rendered as a rectangular box. From the inside, it consists of content, padding, border, and margin.",
+          "ko": "HTML 문서의 모든 요소는 사각형 박스로 렌더링된다. 안쪽부터 content, padding, border, margin의 네 영역으로 이루어진다."
+        },
+        {
+          "en": "Content is where text and images go. Padding is the inner space, the border is the outline, and the margin is the outer space.",
+          "ko": "content에는 글자나 이미지가 들어가고, padding은 안쪽 여백, border는 테두리, margin은 바깥 여백이다."
+        }
+      ],
+      "key": {"en": "From inside to outside", "ko": "안쪽에서 바깥쪽으로"},
+      "metrics": {"key": {"en": "Box model", "ko": "박스 모델"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "green"},
+        {"from": "s1c", "to": "s1d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "text, image", "ko": "글자, 이미지"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "inner space", "ko": "안쪽 여백"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "outline", "ko": "테두리"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "outer space", "ko": "바깥 여백"}}}
+      ]
+    },
+    {
+      "short": "Content, padding",
+      "kind": "idea",
+      "title": {"en": "Size and inner space", "ko": "크기와 안쪽 여백"},
+      "body": [
+        {
+          "en": "width and height set the size of the content area. Padding is the space between the content and the border, and the background color extends to the padding.",
+          "ko": "width와 height는 콘텐츠 영역의 크기를 정한다. padding은 콘텐츠와 테두리 사이의 여백이며, 배경색은 padding 영역까지 칠해진다."
+        },
+        {
+          "en": "Each side can be set separately with padding-top, padding-right, padding-bottom, and padding-left.",
+          "ko": "padding-top, padding-right, padding-bottom, padding-left로 방향마다 따로 지정할 수 있다."
+        }
+      ],
+      "key": {"en": "Background fills the padding too", "ko": "배경색은 padding까지"},
+      "metrics": {"key": "padding"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "background", "ko": "배경색 있음"}}},
+        {"notes": {"s2a": {"en": "background", "ko": "배경색 있음"}, "s2b": {"en": "background", "ko": "배경색 있음"}}},
+        {
+          "notes": {
+            "s2a": {"en": "background", "ko": "배경색 있음"},
+            "s2b": {"en": "background", "ko": "배경색 있음"},
+            "s2c": {"en": "transparent", "ko": "투명"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Border", "ko": "테두리"},
+      "kind": "idea",
+      "title": {"en": "Width, style, and color", "ko": "두께, 스타일, 색"},
+      "body": [
+        {
+          "en": "A border is set with border-width, border-style, and border-color, or in a short form in this order: border: 2px solid black;",
+          "ko": "테두리는 border-width, border-style, border-color로 정하거나 border: 2px solid black;처럼 두께, 스타일, 색 순서로 줄여 적는다."
+        },
+        {
+          "en": "Styles include solid (a line), dashed (short lines), dotted (dots), and double (two lines).",
+          "ko": "스타일에는 solid(실선), dashed(파선), dotted(점선), double(이중선)이 있다."
+        }
+      ],
+      "key": {"en": "width → style → color", "ko": "두께 → 스타일 → 색"},
+      "metrics": {"key": "border"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": "──"}},
+        {"notes": {"s3a": "──", "s3b": "- - -"}},
+        {"notes": {"s3a": "──", "s3b": "- - -", "s3c": "• • •"}},
+        {"notes": {"s3a": "──", "s3b": "- - -", "s3c": "• • •", "s3d": "═══"}}
+      ]
+    },
+    {
+      "short": {"en": "Margin", "ko": "마진"},
+      "kind": "problem",
+      "title": {"en": "Vertical margins collapse", "ko": "위아래 마진은 겹친다"},
+      "body": [
+        {
+          "en": "Margin is the space between an element and other elements. It can be set for each side, from margin-top to margin-left.",
+          "ko": "margin은 요소와 다른 요소 사이의 간격이다. margin-top부터 margin-left까지 방향마다 지정할 수 있다."
+        },
+        {
+          "en": "When the vertical margins of two blocks meet, they collapse and only the larger one remains. 30px and 20px become 30px, not 50px.",
+          "ko": "위아래로 놓인 두 블록의 margin이 만나면 합쳐져 큰 값만 남는다(collapse). 30px과 20px이 만나면 50px이 아니라 30px이 된다."
+        }
+      ],
+      "key": "max(30, 20) = 30px",
+      "metrics": {"key": {"en": "Collapse", "ko": "겹침"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "bottom 30", "ko": "아래 30"}}},
+        {"notes": {"s4a": {"en": "bottom 30", "ko": "아래 30"}, "s4b": "30px"}},
+        {"notes": {"s4a": {"en": "bottom 30", "ko": "아래 30"}, "s4b": "30px", "s4c": {"en": "top 20", "ko": "위 20"}}}
+      ]
+    },
+    {
+      "short": "box-sizing",
+      "kind": "solution",
+      "title": {"en": "What does width include?", "ko": "width에 무엇이 포함되는가"},
+      "body": [
+        {
+          "en": "content-box (default) counts only the content in width. With width 200, padding 20, and border 5, the box becomes 200 + 40 + 10 = 250px wide.",
+          "ko": "content-box(기본값)는 width에 콘텐츠만 포함한다. width 200, padding 20, border 5이면 실제 너비는 200 + 40 + 10 = 250px이 된다."
+        },
+        {
+          "en": "border-box counts content + padding + border in width, so the box stays 200px and the content shrinks to 150px. Margin is not included in either.",
+          "ko": "border-box는 width에 콘텐츠 + padding + border를 포함하므로 상자는 200px 그대로이고 콘텐츠가 150px로 줄어든다. margin은 어느 쪽에도 포함되지 않는다."
+        }
+      ],
+      "key": {"en": "border-box: the box keeps its width", "ko": "border-box는 지정한 너비를 유지한다"},
+      "metrics": {"k": "width: 200px"},
+      "show": ["s5a", "s5b"],
+      "frames": [{"notes": {"s5a": "250px"}}, {"notes": {"s5a": "250px", "s5b": "200px"}}]
+    },
+    {
+      "short": {"en": "Rendering", "ko": "렌더링"},
+      "kind": "solution",
+      "title": {"en": "How the browser draws the page", "ko": "브라우저가 화면을 그리는 과정"},
+      "body": [
+        {
+          "en": "The browser reads HTML to build the DOM tree and reads CSS to build the CSSOM. The two are combined into the render tree.",
+          "ko": "브라우저는 HTML을 읽어 DOM 트리를, CSS를 읽어 CSSOM을 만들고, 둘을 합쳐 렌더 트리(Render Tree)를 생성한다."
+        },
+        {
+          "en": "Layout calculates the size and position of each box, and painting draws the pixels on the screen. CSSOM (CSS Object Model) is a set of APIs with which JavaScript reads and changes styles.",
+          "ko": "레이아웃(Layout) 단계에서 각 박스의 크기와 위치를 계산하고, 페인팅(Painting) 단계에서 픽셀 단위로 화면에 그린다. CSSOM(CSS Object Model)은 JavaScript가 스타일을 읽고 바꿀 수 있게 하는 API의 모음이다."
+        }
+      ],
+      "key": {"en": "DOM + CSSOM → render tree → layout → paint", "ko": "DOM + CSSOM → 렌더 트리 → 레이아웃 → 페인팅"},
+      "metrics": {"key": {"en": "Render tree", "ko": "렌더 트리"}},
+      "show": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "flows": [
+        {"from": "s6a", "to": "s6c", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "green"},
+        {"from": "s6c", "to": "s6d", "color": "purple"},
+        {"from": "s6d", "to": "s6e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": "HTML"}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": "+ CSSOM"}},
+        {"at": {"t2": ["s6d", 0]}, "notes": {"s6d": {"en": "size, position", "ko": "크기, 위치"}}},
+        {"at": {"t2": ["s6e", 0]}, "notes": {"s6e": {"en": "pixels", "ko": "픽셀"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "box-sizing: border-box; width: 300px; padding: 10px; border: 5px. How wide is the box without margin?",
+        "ko": "box-sizing: border-box; width: 300px; padding: 10px; border: 5px이다. margin을 뺀 상자의 너비는?"
+      },
+      "choices": ["300px", "310px", "320px", "330px"],
+      "answer": 0,
+      "why": {"en": "Padding and border are already included in width.", "ko": "padding과 border가 width에 이미 포함되어 있다."}
+    },
+    {
+      "q": {"en": "What is the correct order of rendering?", "ko": "렌더링 순서로 옳은 것은?"},
+      "choices": [
+        {"en": "Paint → layout → DOM", "ko": "페인팅 → 레이아웃 → DOM"},
+        {"en": "DOM and CSSOM → render tree → layout → paint", "ko": "DOM과 CSSOM → 렌더 트리 → 레이아웃 → 페인팅"},
+        {"en": "Layout → render tree → paint → DOM", "ko": "레이아웃 → 렌더 트리 → 페인팅 → DOM"},
+        {"en": "Render tree → DOM → paint → layout", "ko": "렌더 트리 → DOM → 페인팅 → 레이아웃"}
+      ],
+      "answer": 1,
+      "why": {"en": "Sizes are calculated before pixels are drawn.", "ko": "크기와 위치를 계산한 다음 픽셀을 그린다."}
+    }
+  ]
+}

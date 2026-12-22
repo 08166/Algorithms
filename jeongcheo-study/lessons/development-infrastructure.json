@@ -1,0 +1,251 @@
+{
+  "id": "development-infrastructure",
+  "title": {"en": "Development Infrastructure", "ko": "응용 시스템 개발 인프라"},
+  "subtitle": {"en": "Own it, rent it, or mix both", "ko": "직접 갖추거나, 빌리거나, 섞거나"},
+  "learn": [
+    {"en": "On-premise, cloud, hybrid", "ko": "온프레미스, 클라우드, 하이브리드"},
+    {"en": "Questions to ask", "ko": "구축할 때 확인할 질문"},
+    {"en": "Staging", "ko": "스테이징"},
+    {"en": "Benefits of the cloud", "ko": "클라우드의 장점"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Network", "ko": "네트워크"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Tools", "ko": "도구"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Intranet", "ko": "내부망"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Blocked", "ko": "차단"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Internet", "ko": "외부망"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Request", "ko": "신청"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Rent", "ko": "임대"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Scale", "ko": "확장"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "On-premise", "ko": "온프레미스"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Hybrid", "ko": "하이브리드"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Cloud", "ko": "클라우드"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Local", "ko": "로컬"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Staging", "ko": "스테이징"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Production", "ko": "운영"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Automation", "ko": "자동화"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Cost", "ko": "비용"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Standard", "ko": "표준화"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s7a", "label": {"en": "Dev tools", "ko": "개발자 도구"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s7b", "label": {"en": "Collaboration", "ko": "협업 도구"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s7c", "label": {"en": "Automation", "ko": "자동화"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s7d", "label": {"en": "Redundancy", "ko": "이중화"}, "color": "green", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "server", "ko": "서버"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "service", "ko": "서비스"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "source", "ko": "소스"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Infrastructure", "ko": "인프라"},
+      "kind": "idea",
+      "title": {"en": "Servers, networks, and tools", "ko": "서버, 네트워크, 도구를 갖춘다"},
+      "body": [
+        {
+          "en": "Development infrastructure means preparing the servers, networks, and tools needed to develop a system.",
+          "ko": "개발환경 인프라는 시스템을 개발하는 데 필요한 서버, 네트워크, 도구 등을 갖추는 것이다."
+        },
+        {
+          "en": "The services needed for the whole system must be selected efficiently.",
+          "ko": "개발하려는 전체 시스템에 필요한 서비스를 효율적으로 선택해 구축해야 한다."
+        }
+      ],
+      "key": {"en": "Choose what the system needs", "ko": "시스템에 필요한 것을 고른다"},
+      "metrics": {"key": {"en": "Infrastructure", "ko": "인프라"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "run", "ko": "실행"}}},
+        {"notes": {"s1a": {"en": "run", "ko": "실행"}, "s1b": {"en": "connect", "ko": "연결"}}},
+        {"notes": {"s1a": {"en": "run", "ko": "실행"}, "s1b": {"en": "connect", "ko": "연결"}, "s1c": {"en": "develop", "ko": "개발"}}}
+      ]
+    },
+    {
+      "short": {"en": "On-premise", "ko": "온프레미스"},
+      "kind": "solution",
+      "title": {"en": "A closed environment inside the company", "ko": "회사 안의 독립된 환경"},
+      "body": [
+        {
+          "en": "The environment is used only on the internal network (intranet) and is independent of the outside. It is chosen when data and information security is important.",
+          "ko": "회사 내부망(인트라넷)에서만 쓰는 독립된 개발환경이다. 데이터와 정보의 보안이 중요할 때 선택한다."
+        },
+        {
+          "en": "The company buys and installs the equipment, so it takes much cost and time at the start.",
+          "ko": "장비를 직접 구매해 설치하므로 초기 비용과 시간이 많이 든다."
+        }
+      ],
+      "key": {"en": "High security, high initial cost", "ko": "보안은 높고 초기 비용이 크다"},
+      "metrics": {"key": "On-Premise"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "own servers", "ko": "자체 서버"}}},
+        {"notes": {"s2a": {"en": "own servers", "ko": "자체 서버"}, "s2b": {"en": "no access", "ko": "접근 불가"}}}
+      ]
+    },
+    {
+      "short": {"en": "Cloud", "ko": "클라우드"},
+      "kind": "solution",
+      "title": {"en": "Rent servers instead of buying", "ko": "사지 않고 빌려 쓴다"},
+      "body": [
+        {
+          "en": "An external cloud service such as AWS, Google GCP, or MS Azure is used. No equipment is bought; it is rented.",
+          "ko": "AWS, 구글 GCP, MS Azure 같은 외부 클라우드 서비스를 이용한다. 장비를 사지 않고 임대한다."
+        },
+        {
+          "en": "The initial cost is low, the setup is fast, and the scale can be changed as needed.",
+          "ko": "초기 비용이 적고 구축이 빠르며 필요에 따라 규모를 확장하거나 줄일 수 있다."
+        }
+      ],
+      "key": {"en": "Low initial cost, fast, scalable", "ko": "초기 비용이 적고 빠르며 확장이 쉽다"},
+      "metrics": {"key": "AWS, GCP, Azure"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "minutes", "ko": "바로"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "pay per use", "ko": "쓴 만큼"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "as needed", "ko": "필요한 만큼"}}}
+      ]
+    },
+    {
+      "short": {"en": "Hybrid", "ko": "하이브리드"},
+      "kind": "solution",
+      "title": {"en": "Mix the two", "ko": "두 방식을 섞는다"},
+      "body": [
+        {
+          "en": "Hybrid combines on-premise and cloud. Sensitive data stay inside, and services that need scale go to the cloud.",
+          "ko": "하이브리드는 온프레미스와 클라우드를 함께 쓴다. 민감한 데이터는 내부에 두고 확장이 필요한 서비스는 클라우드에 둔다."
+        },
+        {"en": "Security, cost, and scalability can be used in balance.", "ko": "보안, 비용, 확장성을 균형 있게 활용할 수 있다."}
+      ],
+      "key": {"en": "On-premise: security. Cloud: cost, scale.", "ko": "온프레미스는 보안, 클라우드는 비용과 확장성"},
+      "metrics": {"key": "Hybrid"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4c", "to": "s4b", "color": "green"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "security", "ko": "보안"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "balance", "ko": "균형"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "scale", "ko": "확장성"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "both", "ko": "둘 다"}}}
+      ]
+    },
+    {
+      "short": {"en": "Environments", "ko": "환경 분리"},
+      "kind": "problem",
+      "title": {"en": "Keep development and operation apart", "ko": "개발과 운영을 나눈다"},
+      "body": [
+        {
+          "en": "The local development environment and the operating environment must be separated so that they do not conflict.",
+          "ko": "개발환경(로컬)과 운영환경(실제 서비스)을 구분해 서로 충돌하지 않게 해야 한다."
+        },
+        {
+          "en": "The servers are divided by stage. In staging, safe source is kept apart from experimental source and checked before release.",
+          "ko": "개발 서버는 단계별로 나눈다. 스테이징(Staging)에서 안전한 소스와 실험 중인 소스를 분리하고, 배포 전에 확인한다."
+        }
+      ],
+      "key": {"en": "Local → staging → production", "ko": "로컬 → 스테이징 → 운영"},
+      "metrics": {"key": {"en": "Staging", "ko": "스테이징"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": {"en": "experiment", "ko": "실험"}}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "verify", "ko": "검증"}}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "service", "ko": "실제 서비스"}}}
+      ]
+    },
+    {
+      "short": {"en": "Questions", "ko": "고려사항"},
+      "kind": "solution",
+      "title": {"en": "Questions to ask when building", "ko": "구축할 때 확인할 질문"},
+      "body": [
+        {
+          "en": "Is the target system fully understood? Can tests and deployment be automated for stable operation? Is the cost kept within limits?",
+          "ko": "목표 시스템을 충분히 이해했는가? 안정적인 운영을 위해 테스트와 배포를 자동화할 수 있는가? 비용이 지나치게 늘지 않는가?"
+        },
+        {
+          "en": "Can it grow when the service grows (scalability)? If open source is used, is its community active? Is it standardized so that several developers can take part at the same time?",
+          "ko": "서비스가 커져도 확장할 수 있는가(Scalability)? 오픈소스를 쓴다면 커뮤니티가 활발한가? 여러 개발자가 동시에 참여할 수 있도록 표준화되어 있는가?"
+        }
+      ],
+      "key": {"en": "Security, cost, scalability, standards, automation", "ko": "보안, 비용, 확장성, 표준화, 자동화"},
+      "metrics": {"key": {"en": "Scalability", "ko": "확장성"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "test, deploy", "ko": "테스트, 배포"}}},
+        {"notes": {"s6a": {"en": "test, deploy", "ko": "테스트, 배포"}, "s6b": {"en": "limits", "ko": "적정선"}}},
+        {
+          "notes": {
+            "s6a": {"en": "test, deploy", "ko": "테스트, 배포"},
+            "s6b": {"en": "limits", "ko": "적정선"},
+            "s6c": {"en": "growth", "ko": "서비스 성장"}
+          }
+        },
+        {
+          "notes": {
+            "s6a": {"en": "test, deploy", "ko": "테스트, 배포"},
+            "s6b": {"en": "limits", "ko": "적정선"},
+            "s6c": {"en": "growth", "ko": "서비스 성장"},
+            "s6d": {"en": "teamwork", "ko": "동시 참여"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Cloud services", "ko": "클라우드 기반"},
+      "kind": "recap",
+      "title": {"en": "More than servers and storage", "ko": "서버와 저장 공간만이 아니다"},
+      "body": [
+        {
+          "en": "The cloud offers not only servers and storage but also developer tools, collaboration tools, and automation services.",
+          "ko": "클라우드는 서버와 저장 공간만 빌려주는 것이 아니라 개발자 도구, 협업 도구, 자동화 서비스까지 제공한다."
+        },
+        {
+          "en": "Users pay for the scope and amount they use. Providers operate redundant data centers to guarantee stable service.",
+          "ko": "사용자는 필요한 범위와 사용량만큼 비용을 내고, 제공자는 이중화된 데이터 센터를 운영해 안정적인 서비스를 보장한다."
+        }
+      ],
+      "key": {"en": "Pay per use, redundant centers", "ko": "사용량 과금, 이중화된 데이터 센터"},
+      "metrics": {"key": {"en": "Pay per use", "ko": "사용량 과금"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "frames": [
+        {"notes": {"s7a": {"en": "build", "ko": "개발"}}},
+        {"notes": {"s7a": {"en": "build", "ko": "개발"}, "s7b": {"en": "team", "ko": "팀"}}},
+        {"notes": {"s7a": {"en": "build", "ko": "개발"}, "s7b": {"en": "team", "ko": "팀"}, "s7c": {"en": "deploy", "ko": "배포"}}},
+        {
+          "notes": {
+            "s7a": {"en": "build", "ko": "개발"},
+            "s7b": {"en": "team", "ko": "팀"},
+            "s7c": {"en": "deploy", "ko": "배포"},
+            "s7d": {"en": "stable", "ko": "안정성"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which statement about cloud infrastructure is correct?", "ko": "클라우드 방식의 인프라에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "Equipment is bought and installed.", "ko": "장비를 직접 구매해 설치한다."},
+        {"en": "It is usable only on the intranet.", "ko": "내부망에서만 쓸 수 있다."},
+        {"en": "Scale can be adjusted as needed.", "ko": "필요에 따라 규모를 조절할 수 있다."},
+        {"en": "The initial cost is always the highest.", "ko": "초기 비용이 항상 가장 크다."}
+      ],
+      "answer": 2,
+      "why": {"en": "The other three describe on-premise.", "ko": "나머지는 온프레미스에 가까운 설명이다."}
+    },
+    {
+      "q": {"en": "What is staging for?", "ko": "스테이징 환경의 목적은?"},
+      "choices": [
+        {"en": "Checking in a separate place before release", "ko": "배포 전에 분리된 곳에서 검증하기"},
+        {"en": "Reducing the number of users", "ko": "사용자 수 줄이기"},
+        {"en": "Storing passwords", "ko": "패스워드 보관하기"},
+        {"en": "Buying equipment", "ko": "장비 구매하기"}
+      ],
+      "answer": 0,
+      "why": {"en": "It separates verified source from experimental source.", "ko": "검증된 소스와 실험 중인 소스를 분리해 확인한다."}
+    }
+  ]
+}

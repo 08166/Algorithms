@@ -1,0 +1,264 @@
+{
+  "id": "while-loop",
+  "title": {"en": "while & do~while", "ko": "while과 do~while"},
+  "subtitle": {"en": "Check first, or run first", "ko": "먼저 검사하거나, 먼저 실행하거나"},
+  "learn": [
+    "while",
+    {"en": "Infinite loops and break", "ko": "무한 반복과 break"},
+    "do~while",
+    {"en": "The same thing in Python", "ko": "Python에서 같은 일 하기"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "i = 1", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "i <= 5 ?", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "print, i++", "ko": "출력, i++"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "i <= 5 ?", "color": "orange", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "Body", "ko": "본문"}, "color": "gray", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "Next", "ko": "다음 문장"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": "while (1)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "i == 5 ?", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Next", "ko": "다음 문장"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Input", "ko": "입력"}, "color": "blue", "x": 1.5, "y": -2},
+    {"id": "s4b", "label": "num != 0 ?", "color": "orange", "x": 1.5, "y": 1.5},
+    {"id": "s4c", "label": {"en": "Print", "ko": "출력"}, "color": "green", "x": -2, "y": 1.5},
+    {"id": "s4d", "label": {"en": "End", "ko": "종료"}, "color": "red", "x": 1.5, "y": 4.9},
+    {"id": "s5a", "label": {"en": "print, i++", "ko": "출력, i++"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "i <= 5 ?", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Next", "ko": "다음 문장"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "while True:", "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "print(i)", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "if i > 5:", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": "break", "color": "red", "x": 4.4, "y": 2},
+    {"id": "s7a", "label": "for", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": "while", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": "do~while", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "i", "color": "orange"},
+    {"id": "t2", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
+    {"id": "t3", "label": "num", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "while",
+      "kind": "idea",
+      "title": {"en": "Repeat while the condition is true", "ko": "조건이 참인 동안 반복한다"},
+      "body": [
+        {
+          "en": "while is used when the number of repetitions is not fixed. The condition is checked, and if it is true, the body runs and the condition is checked again.",
+          "ko": "while문은 반복 횟수가 정해지지 않았을 때 쓴다. 조건을 검사해 참이면 본문을 실행하고 다시 조건을 검사한다."
+        },
+        {
+          "en": "The variable in the condition must change inside the body, as with i++.",
+          "ko": "i++처럼 조건에 쓰인 변수의 값이 본문 안에서 바뀌어야 한다."
+        }
+      ],
+      "key": {"en": "Check → run → check", "ko": "검사 → 실행 → 검사"},
+      "metrics": {"k": "i <= 5"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "orange"},
+        {"from": "s1c", "to": "s1b", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "1: true", "ko": "1: 참"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "print 1", "ko": "1 출력"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "2: true", "ko": "2: 참"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "print 2", "ko": "2 출력"}}}
+      ]
+    },
+    {
+      "short": {"en": "Zero times", "ko": "0번 실행"},
+      "kind": "problem",
+      "title": {"en": "False from the start", "ko": "처음부터 거짓이면"},
+      "body": [
+        {
+          "en": "while checks the condition before the body. If it is false at first, the body never runs.",
+          "ko": "while문은 본문보다 조건을 먼저 검사한다. 처음부터 거짓이면 본문은 한 번도 실행되지 않는다."
+        },
+        {
+          "en": "With i = 9, while (i <= 5) goes straight to the next statement.",
+          "ko": "i = 9이면 while (i <= 5)는 바로 다음 문장으로 넘어간다."
+        }
+      ],
+      "key": {"en": "Minimum: 0 times", "ko": "최소 0번"},
+      "metrics": {"k": "i = 9"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2c", "color": "orange"}],
+      "frames": [{"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "false", "ko": "거짓"}}}, {"at": {"t1": ["s2c", 0]}}]
+    },
+    {
+      "short": {"en": "break", "ko": "break"},
+      "kind": "solution",
+      "title": {"en": "Leaving an infinite loop", "ko": "무한 반복에서 빠져나오기"},
+      "body": [
+        {
+          "en": "while (1) in C and while True: in Python are always true, so they repeat forever.",
+          "ko": "C의 while (1)과 Python의 while True:는 조건이 항상 참이므로 끝없이 반복한다."
+        },
+        {
+          "en": "if (i == 5) break; ends the loop when i reaches 5. break leaves only the nearest enclosing loop.",
+          "ko": "if (i == 5) break;는 i가 5가 되면 반복을 끝낸다. break는 자신을 감싼 가장 가까운 반복문만 빠져나간다."
+        }
+      ],
+      "key": {"en": "while (1) needs break", "ko": "while (1)에는 break가 필요하다"},
+      "metrics": {"key": "break"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3a", "color": "orange"},
+        {"from": "s3b", "to": "s3c", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "true", "ko": "참"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "no", "ko": "아니오"}}},
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "true", "ko": "참"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "yes", "ko": "예"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "exit", "ko": "탈출"}}}
+      ]
+    },
+    {
+      "short": {"en": "Input", "ko": "입력"},
+      "kind": "solution",
+      "title": {"en": "Repeat until the user enters 0", "ko": "0을 입력할 때까지 반복한다"},
+      "body": [
+        {
+          "en": "Read num with scanf, and repeat with while (num != 0). In the body, print the value and read the next one.",
+          "ko": "scanf로 num을 입력받고 while (num != 0)으로 반복한다. 본문에서는 값을 출력하고 다음 값을 입력받는다."
+        },
+        {
+          "en": "The number of repetitions depends on the user, so while fits better than for.",
+          "ko": "몇 번 반복할지는 사용자의 입력에 달려 있으므로 for문보다 while문이 알맞다."
+        }
+      ],
+      "key": {"en": "Input 3, 7, 0 → 2 repetitions", "ko": "3, 7, 0 입력 → 2번 반복"},
+      "metrics": {"k": "num"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "orange"},
+        {"from": "s4c", "to": "s4a", "color": "green"},
+        {"from": "s4b", "to": "s4d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "3"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "true", "ko": "참"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "3"}},
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "0"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "false", "ko": "거짓"}}},
+        {"at": {"t3": ["s4d", 0]}}
+      ]
+    },
+    {
+      "short": "do~while",
+      "kind": "idea",
+      "title": {"en": "Run first, then check", "ko": "먼저 실행하고 나중에 검사한다"},
+      "body": [
+        {
+          "en": "do { … } while (condition); runs the body once and then checks the condition, so the body always runs at least once.",
+          "ko": "do { … } while (조건식);은 본문을 한 번 실행한 뒤 조건을 검사하므로 본문이 최소 한 번은 반드시 실행된다."
+        },
+        {
+          "en": "A semicolon must follow while (condition). In the for or while statement there is none.",
+          "ko": "while (조건식) 뒤에는 반드시 세미콜론을 붙인다. 일반 while문에는 붙이지 않는다."
+        }
+      ],
+      "key": {"en": "Minimum: 1 time", "ko": "최소 1번"},
+      "metrics": {"k": "i"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "green"},
+        {"from": "s5b", "to": "s5a", "color": "orange"},
+        {"from": "s5b", "to": "s5c", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "print 5", "ko": "5 출력"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "6: false", "ko": "6: 거짓"}}},
+        {"at": {"t1": ["s5c", 0]}}
+      ]
+    },
+    {
+      "short": "Python",
+      "kind": "solution",
+      "title": {"en": "Imitating do~while", "ko": "do~while을 흉내 내기"},
+      "body": [
+        {
+          "en": "Python has no do~while. The same behavior is written with while True: and an if … break at the end of the body.",
+          "ko": "Python에는 do~while문이 없다. while True:와 본문 끝의 if … break로 같은 동작을 만든다."
+        },
+        {
+          "en": "i = 1, then print(i), i += 1, and if i > 5: break. It prints 1 to 5 and stops when i becomes 6.",
+          "ko": "i = 1에서 시작해 print(i), i += 1, if i > 5: break를 반복한다. 1부터 5까지 출력하고 i가 6이 되면 멈춘다."
+        }
+      ],
+      "key": {"en": "The check is at the end of the body", "ko": "검사를 본문 끝에 둔다"},
+      "metrics": {"key": "while True"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "green"},
+        {"from": "s6c", "to": "s6d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "always", "ko": "항상"}}},
+        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": "i += 1"}},
+        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "i = 6: true", "ko": "i = 6: 참"}}},
+        {"at": {"t1": ["s6d", 0]}, "notes": {"s6d": {"en": "end", "ko": "종료"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Three loops", "ko": "세 반복문 비교"},
+      "body": [
+        {
+          "en": "for suits a known count, while a condition, and do~while a task that must run at least once, such as showing a menu.",
+          "ko": "for문은 횟수가 정해진 반복, while문은 조건에 따른 반복, do~while문은 메뉴 표시처럼 적어도 한 번은 실행해야 하는 일에 알맞다."
+        },
+        {
+          "en": "while checks before the body, and do~while checks after it. Python marks blocks with a colon and indentation instead of braces.",
+          "ko": "while문은 본문 전에, do~while문은 본문 뒤에 조건을 검사한다. Python은 중괄호 대신 콜론과 들여쓰기로 블록을 나타낸다."
+        }
+      ],
+      "key": {"en": "Before: while. After: do~while.", "ko": "선검사 while, 후검사 do~while"},
+      "metrics": {"key": {"en": "Check time", "ko": "검사 시점"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "known count", "ko": "정해진 횟수"}}},
+        {"notes": {"s7a": {"en": "known count", "ko": "정해진 횟수"}, "s7b": {"en": "0 or more", "ko": "0번 이상"}}},
+        {
+          "notes": {
+            "s7a": {"en": "known count", "ko": "정해진 횟수"},
+            "s7b": {"en": "0 or more", "ko": "0번 이상"},
+            "s7c": {"en": "1 or more", "ko": "1번 이상"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "int i = 10; do { printf(\"%d\", i); i++; } while (i < 5); What is printed?",
+        "ko": "int i = 10; do { printf(\"%d\", i); i++; } while (i < 5); 의 출력은?"
+      },
+      "choices": [{"en": "Nothing", "ko": "없음"}, "10", "1011", {"en": "Infinite loop", "ko": "무한 반복"}],
+      "answer": 1,
+      "why": {"en": "The body runs once before the condition is checked.", "ko": "조건을 검사하기 전에 본문이 한 번 실행된다."}
+    },
+    {
+      "q": {"en": "Which statement about break is correct?", "ko": "break에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It ends every nested loop.", "ko": "중첩된 모든 반복문을 끝낸다."},
+        {"en": "It skips to the next repetition.", "ko": "다음 반복으로 건너뛴다."},
+        {"en": "It ends the nearest enclosing loop.", "ko": "자신을 감싼 가장 가까운 반복문을 끝낸다."},
+        {"en": "It ends the program.", "ko": "프로그램을 끝낸다."}
+      ],
+      "answer": 2,
+      "why": {"en": "Skipping to the next repetition is continue.", "ko": "다음 반복으로 건너뛰는 것은 continue이다."}
+    }
+  ]
+}

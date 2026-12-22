@@ -1,0 +1,199 @@
+{
+  "id": "dom-events",
+  "title": {"en": "Event Handling", "ko": "HTML 이벤트 처리"},
+  "subtitle": {"en": "When the user acts, code runs", "ko": "사용자가 움직이면 코드가 실행된다"},
+  "learn": [
+    {"en": "What an event is", "ko": "이벤트란"},
+    {"en": "Main events", "ko": "주요 이벤트"},
+    {"en": "Three ways to register", "ko": "세 가지 등록 방식"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Action", "ko": "사용자 동작"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": {"en": "Event", "ko": "이벤트"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": {"en": "Handler", "ko": "핸들러"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": {"en": "Result", "ko": "화면 변화"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": "onmouseover", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s2b", "label": "onmousedown", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s2c", "label": "onmouseup", "color": "green", "x": 0.4, "y": 2},
+    {"id": "s2d", "label": "onclick", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "s2e", "label": "onmouseout", "color": "gray", "x": 6, "y": 2},
+    {"id": "s3a", "label": "onchange", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "onload", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "onkeydown", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "onkeyup", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Submit", "ko": "전송 클릭"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "check( )", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Canceled", "ko": "취소됨"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "HTML onclick", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "btn.onclick", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "addEventListener", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "event", "ko": "이벤트"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "mouse", "ko": "마우스"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "form", "ko": "폼"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Event", "ko": "이벤트"},
+      "kind": "idea",
+      "title": {"en": "Connect actions with code", "ko": "동작과 코드를 연결한다"},
+      "body": [
+        {
+          "en": "Event handling runs JavaScript in response to user actions such as clicking, typing, moving the mouse, and pressing keys.",
+          "ko": "이벤트 처리는 클릭, 입력, 마우스 이동, 키보드 입력 같은 사용자의 동작에 따라 JavaScript 코드를 실행하는 기능이다."
+        },
+        {
+          "en": "Code written in <script> runs only once when the document loads. To react to the user, an event must be connected to an HTML element.",
+          "ko": "<script> 안의 코드는 문서를 불러올 때 한 번만 실행된다. 사용자와 상호작용하려면 HTML 요소에 이벤트를 연결해야 한다."
+        }
+      ],
+      "key": {"en": "Event → handler → result", "ko": "이벤트 → 핸들러 → 결과"},
+      "metrics": {"key": {"en": "Handler", "ko": "핸들러"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "orange"},
+        {"from": "s1c", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "click", "ko": "클릭"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "onclick"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "runs", "ko": "실행"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "changed", "ko": "바뀜"}}}
+      ]
+    },
+    {
+      "short": {"en": "Mouse", "ko": "마우스"},
+      "kind": "idea",
+      "title": {"en": "Click, press, release, enter, leave", "ko": "클릭, 누름, 뗌, 올림, 벗어남"},
+      "body": [
+        {
+          "en": "onclick occurs on a click. onmousedown is the moment the button is pressed and onmouseup the moment it is released, which is useful for dragging.",
+          "ko": "onclick은 클릭할 때 발생한다. onmousedown은 버튼을 누르는 순간, onmouseup은 떼는 순간이라 드래그 기능을 만들 때 쓴다."
+        },
+        {
+          "en": "onmouseover occurs when the pointer comes onto the element and onmouseout when it leaves. They are used to highlight menus and show tooltips.",
+          "ko": "onmouseover는 포인터가 요소 위로 올라올 때, onmouseout은 벗어날 때 발생하며 메뉴 강조나 툴팁 표시에 쓴다."
+        }
+      ],
+      "key": {"en": "down + up = click", "ko": "누름 + 뗌 = 클릭"},
+      "metrics": {"key": "onclick"},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "orange"},
+        {"from": "s2c", "to": "s2d", "color": "green"},
+        {"from": "s2d", "to": "s2e", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "enter", "ko": "올라옴"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "press", "ko": "누름"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "release", "ko": "뗌"}}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": {"en": "click", "ko": "클릭"}}},
+        {"at": {"t2": ["s2e", 0]}, "notes": {"s2e": {"en": "leave", "ko": "벗어남"}}}
+      ]
+    },
+    {
+      "short": {"en": "Input, load", "ko": "입력, 로드"},
+      "kind": "solution",
+      "title": {"en": "Value changed, page ready, key pressed", "ko": "값 변경, 로드 완료, 키 입력"},
+      "body": [
+        {
+          "en": "onchange occurs when the value of input, select, or textarea changes and the focus leaves it. For select, it occurs as soon as another item is chosen. onload occurs when the document or an image is completely loaded, so it is used for initialization.",
+          "ko": "onchange는 input, select, textarea의 값이 바뀌고 포커스를 잃을 때 발생한다(select는 항목을 고르면 바로). onload는 문서 전체나 이미지가 모두 로드되었을 때 발생해 초기화 작업에 쓴다."
+        },
+        {
+          "en": "onkeydown occurs when a key is pressed and onkeyup when it is released. They are used for checking input in real time and for shortcuts.",
+          "ko": "onkeydown은 키를 누를 때, onkeyup은 뗄 때 발생하며 입력값을 실시간으로 검사하거나 단축키를 만들 때 쓴다."
+        }
+      ],
+      "key": {"en": "onload: after everything is ready", "ko": "onload는 모두 준비된 뒤"},
+      "metrics": {"key": "onchange, onload"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "value", "ko": "값 변경"}}},
+        {"notes": {"s3a": {"en": "value", "ko": "값 변경"}, "s3b": {"en": "loaded", "ko": "로드 완료"}}},
+        {
+          "notes": {"s3a": {"en": "value", "ko": "값 변경"}, "s3b": {"en": "loaded", "ko": "로드 완료"}, "s3c": {"en": "press", "ko": "누름"}}
+        },
+        {
+          "notes": {
+            "s3a": {"en": "value", "ko": "값 변경"},
+            "s3b": {"en": "loaded", "ko": "로드 완료"},
+            "s3c": {"en": "press", "ko": "누름"},
+            "s3d": {"en": "release", "ko": "뗌"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Default action", "ko": "기본 동작"},
+      "kind": "problem",
+      "title": {"en": "Stop the original action", "ko": "원래 동작을 막는다"},
+      "body": [
+        {
+          "en": "Some elements have a default action: a link moves to another page, and a submit button sends the form.",
+          "ko": "링크는 다른 페이지로 이동하고 전송 버튼은 폼을 보내는 것처럼, 일부 요소에는 기본 동작이 있다."
+        },
+        {
+          "en": "If the handler returns false, as in onsubmit=\"return check()\", the default action is canceled. A form with an error is therefore not sent.",
+          "ko": "onsubmit=\"return check()\"처럼 핸들러가 false를 반환하면 기본 동작이 취소된다. 그래서 잘못 입력한 폼이 전송되지 않는다."
+        }
+      ],
+      "key": {"en": "return false → canceled", "ko": "return false → 기본 동작 취소"},
+      "metrics": {"key": "return false"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "false"}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "not sent", "ko": "전송 안 함"}}}
+      ]
+    },
+    {
+      "short": {"en": "Register", "ko": "등록"},
+      "kind": "recap",
+      "title": {"en": "Three ways to connect an event", "ko": "이벤트를 연결하는 세 가지 방법"},
+      "body": [
+        {
+          "en": "1) HTML attribute: <button onclick=\"alert('Hi')\">. 2) Property in JavaScript: btn.onclick = function() { … }; where only one handler remains.",
+          "ko": "1) HTML 속성: <button onclick=\"alert('Hi')\">. 2) JavaScript 속성: btn.onclick = function() { … }; 이 방식은 핸들러가 하나만 남는다."
+        },
+        {
+          "en": "3) Standard: btn.addEventListener(\"click\", function() { … }); Several handlers can be registered for one element, and maintenance is easy, so it is recommended.",
+          "ko": "3) 표준 방식: btn.addEventListener(\"click\", function() { … }); 한 요소에 여러 핸들러를 등록할 수 있고 유지보수가 쉬워 권장한다."
+        }
+      ],
+      "key": {"en": "addEventListener: \"click\", without on", "ko": "addEventListener에는 on을 뺀 \"click\""},
+      "metrics": {"key": "addEventListener"},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "in the tag", "ko": "태그 안에"}}},
+        {"notes": {"s5a": {"en": "in the tag", "ko": "태그 안에"}, "s5b": {"en": "one only", "ko": "하나만"}}},
+        {
+          "notes": {
+            "s5a": {"en": "in the tag", "ko": "태그 안에"},
+            "s5b": {"en": "one only", "ko": "하나만"},
+            "s5c": {"en": "many", "ko": "여러 개"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which way can register several handlers for one event on one element?", "ko": "한 요소의 한 이벤트에 여러 핸들러를 등록할 수 있는 방식은?"},
+      "choices": ["onclick=\"…\"", "btn.onclick = …", "addEventListener()", "innerHTML"],
+      "answer": 2,
+      "why": {"en": "The property way keeps only the last function.", "ko": "속성 방식은 마지막 함수 하나만 남는다."}
+    },
+    {
+      "q": {"en": "Which event occurs when the whole document has finished loading?", "ko": "문서 전체를 다 불러왔을 때 발생하는 이벤트는?"},
+      "choices": ["onchange", "onload", "onclick", "onkeyup"],
+      "answer": 1,
+      "why": {"en": "It is used for initialization.", "ko": "초기화 작업에 쓴다."}
+    }
+  ]
+}

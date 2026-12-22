@@ -1,0 +1,272 @@
+{
+  "id": "test-specification",
+  "title": {"en": "Test Principles in Practice", "ko": "테스트 원칙의 적용과 명세"},
+  "subtitle": {"en": "Where to look, and what to write down", "ko": "어디를 보고, 무엇을 남길까"},
+  "learn": [
+    {"en": "Seven principles in use", "ko": "7원칙의 적용"},
+    {"en": "Defect clustering", "ko": "결함 집중"},
+    {"en": "Order of defect management", "ko": "결함 관리 순서"},
+    {"en": "Test documents", "ko": "테스트 명세"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Test", "ko": "테스트"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Defects", "ko": "결함"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Analysis", "ko": "분석"}, "color": "green", "x": -4, "y": 2},
+    {"id": "s2b", "label": {"en": "Design", "ko": "설계"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s2c", "label": {"en": "Coding", "ko": "구현"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s2d", "label": {"en": "Operation", "ko": "운영"}, "color": "red", "x": 4.4, "y": 2},
+    {"id": "s3a", "label": {"en": "Complex", "ko": "복잡한 모듈"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "New", "ko": "새 기능"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Linked", "ko": "연동 부분"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "The rest", "ko": "나머지"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Find", "ko": "발견"}, "color": "red", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Visualize", "ko": "가시화"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Remove", "ko": "제거"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Prevent", "ko": "예방"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Same cases", "ko": "같은 케이스"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Context", "ko": "상황"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "No errors", "ko": "오류 없음"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Plan", "ko": "계획서"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": {"en": "Case", "ko": "케이스"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": {"en": "Scenario", "ko": "시나리오"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": {"en": "Result", "ko": "결과서"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s7a", "label": {"en": "Defect", "ko": "결함 내용"}, "color": "red", "x": -4, "y": 2},
+    {"id": "s7b", "label": {"en": "Steps", "ko": "재현 순서"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s7c", "label": {"en": "Review", "ko": "검토, 평가"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s7d", "label": {"en": "Next test", "ko": "다음 테스트"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "case", "ko": "케이스"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "defect", "ko": "결함"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "document", "ko": "문서"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "record", "ko": "기록"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Purpose", "ko": "목적"},
+      "kind": "idea",
+      "title": {"en": "Show defects, not perfection", "ko": "결함을 찾는 것이지 무결함의 증명이 아니다"},
+      "body": [
+        {
+          "en": "Testing checks whether the implemented application satisfies the user's requirements and finds defects. It covers non-functional elements as well as functions.",
+          "ko": "소프트웨어 테스트는 구현한 애플리케이션이 사용자의 요구사항을 만족하는지 확인하고 결함을 찾는 활동이다. 기능뿐 아니라 비기능 요소까지 검증한다."
+        },
+        {
+          "en": "Finding nothing does not prove that there is no defect. Every input, condition, and scenario cannot be tested, so work starts with the risky parts.",
+          "ko": "문제가 발견되지 않았다고 결함이 없다고 증명할 수는 없다. 모든 입력값, 조건, 시나리오를 다 검증할 수 없으므로 위험이 큰 부분부터 우선순위를 정한다."
+        }
+      ],
+      "key": {"en": "Principles 1, 2", "ko": "원칙 1, 2"},
+      "metrics": {"key": {"en": "Presence of defects", "ko": "결함의 존재"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "functions, others", "ko": "기능, 비기능"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "risky first", "ko": "위험한 것부터"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "found", "ko": "발견"}}}
+      ]
+    },
+    {
+      "short": {"en": "Early", "ko": "초기 테스트"},
+      "kind": "solution",
+      "title": {"en": "Start at the planning stage", "ko": "계획 단계부터 시작한다"},
+      "body": [
+        {
+          "en": "If tests run in parallel with analysis and design, errors in the documents can be found early.",
+          "ko": "요구사항 분석과 설계 단계부터 테스트를 병행하면 문서에 있는 오류를 초기에 발견할 수 있다."
+        },
+        {
+          "en": "A defect found early costs much less time and money than one found after development. With test designs prepared in advance, tests start as soon as development ends, which shortens the schedule.",
+          "ko": "초기에 찾은 결함은 개발이 끝난 뒤 찾은 결함보다 해결 비용과 시간이 훨씬 적게 든다. 테스트 설계를 미리 해 두면 개발이 끝나자마자 실행할 수 있어 전체 일정도 줄어든다."
+        }
+      ],
+      "key": {"en": "Later discovery → higher cost", "ko": "늦게 찾을수록 비용이 커진다"},
+      "metrics": {"key": {"en": "Principle 3", "ko": "원칙 3"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "green"},
+        {"from": "s2b", "to": "s2c", "color": "blue"},
+        {"from": "s2c", "to": "s2d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "cost: low", "ko": "비용 낮음"}}},
+        {"at": {"t2": ["s2b", 0]}},
+        {"at": {"t2": ["s2c", 0]}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": {"en": "cost: high", "ko": "비용 높음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Clustering", "ko": "결함 집중"},
+      "kind": "problem",
+      "title": {"en": "Defects gather in a few modules", "ko": "결함은 일부 모듈에 몰려 있다"},
+      "body": [
+        {
+          "en": "Just as a fisher finds many fish in the same spot, tests that focus on parts with many defects are more effective (the fishing rule). Complex modules, newly developed functions, and parts linked with several modules are examples.",
+          "ko": "물고기가 많은 곳을 알면 더 많이 잡듯이 결함이 많이 나오는 부분에 집중하면 효율이 높다(낚시의 법칙). 복잡도가 높은 모듈, 새로 개발한 기능, 여러 모듈과 연결된 부분이 그런 곳이다."
+        },
+        {
+          "en": "The Pareto principle says that 80% of the results come from 20% of the causes: 80% of the defects are found in 20% of the modules.",
+          "ko": "파레토의 법칙은 전체 결과의 80%가 원인의 20%에서 나온다는 것이다. 테스트에서는 결함의 80%가 모듈의 20%에서 발견된다고 본다."
+        }
+      ],
+      "key": {"en": "Principle 4: 80:20", "ko": "원칙 4: 80:20"},
+      "metrics": {"key": {"en": "Pareto", "ko": "파레토"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "many", "ko": "많음"}}},
+        {"notes": {"s3a": {"en": "many", "ko": "많음"}, "s3b": {"en": "many", "ko": "많음"}}},
+        {"notes": {"s3a": {"en": "many", "ko": "많음"}, "s3b": {"en": "many", "ko": "많음"}, "s3c": {"en": "many", "ko": "많음"}}},
+        {
+          "notes": {
+            "s3a": {"en": "many", "ko": "많음"},
+            "s3b": {"en": "many", "ko": "많음"},
+            "s3c": {"en": "many", "ko": "많음"},
+            "s3d": {"en": "few", "ko": "적음"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Management", "ko": "결함 관리"},
+      "kind": "solution",
+      "title": {"en": "Find → show → remove → prevent", "ko": "발견 → 가시화 → 제거 → 예방"},
+      "body": [
+        {
+          "en": "Defects should be managed over the long term in the order of discovery, visualization, removal, and prevention.",
+          "ko": "결함은 발견, 가시화, 제거, 예방의 순서로 장기적으로 관리할 수 있어야 한다."
+        },
+        {
+          "en": "Visualization records where and how often defects occur, so the next prevention work has a basis.",
+          "ko": "가시화는 결함이 어디에서 얼마나 생기는지 드러내는 일이며, 이 기록이 예방의 근거가 된다."
+        }
+      ],
+      "key": {"en": "Prevention is the last step", "ko": "마지막 단계는 예방"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "red"},
+        {"from": "s4b", "to": "s4c", "color": "orange"},
+        {"from": "s4c", "to": "s4d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "record", "ko": "기록"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "fix", "ko": "수정"}}},
+        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": {"en": "next time", "ko": "다음 개발"}}}
+      ]
+    },
+    {
+      "short": {"en": "Principles 5~7", "ko": "원칙 5~7"},
+      "kind": "problem",
+      "title": {"en": "Change the cases, fit the context", "ko": "케이스를 바꾸고, 상황에 맞춘다"},
+      "body": [
+        {
+          "en": "Repeating the same cases finds no new defects, so cases are improved regularly or new approaches are added (pesticide paradox). Methods differ with the type of software, goal, schedule, budget, and risk; a running system and a new project need different strategies.",
+          "ko": "같은 테스트 케이스만 반복하면 새 결함을 찾기 어려우므로 주기적으로 고치거나 새로운 방식을 도입한다(살충제 패러독스). 소프트웨어의 종류, 목표, 일정, 예산, 위험 수준에 따라 기법을 고른다. 운영 중인 시스템과 신규 개발은 전략이 다르다."
+        },
+        {
+          "en": "Even with every defect fixed, software that misses the requirements or the business purpose is not of high quality (absence-of-errors fallacy).",
+          "ko": "결함을 모두 고쳤더라도 사용자의 요구나 비즈니스 목적을 충족하지 못하면 품질이 높다고 할 수 없다(오류-부재의 궤변)."
+        }
+      ],
+      "key": {"en": "No errors ≠ successful software", "ko": "에러가 없는 것 ≠ 성공한 소프트웨어"},
+      "metrics": {"key": {"en": "Principles 5~7", "ko": "원칙 5~7"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "update", "ko": "갱신"}}},
+        {"notes": {"s5a": {"en": "update", "ko": "갱신"}, "s5b": {"en": "choose", "ko": "기법 선택"}}},
+        {
+          "notes": {
+            "s5a": {"en": "update", "ko": "갱신"},
+            "s5b": {"en": "choose", "ko": "기법 선택"},
+            "s5c": {"en": "still not enough", "ko": "충분하지 않음"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Documents", "ko": "테스트 명세"},
+      "kind": "idea",
+      "title": {"en": "What remains after a test", "ko": "테스트가 끝나면 남기는 문서"},
+      "body": [
+        {
+          "en": "When testing is completed, documents are written consistently from the test plan and test case design to the scenario and results of each stage.",
+          "ko": "테스트가 완료되면 테스트 계획과 테스트 케이스 설계부터 단계별 시나리오와 테스트 결과까지 포함한 문서를 일관성 있게 작성한다."
+        },
+        {
+          "en": "A summary document shows the quality of the software, judged by the plan, the cost, and the results. The quality indicators include the success rate, the number and importance of defects, and the coverage.",
+          "ko": "계획, 소요 비용, 결과로 판단할 수 있는 대상 소프트웨어의 품질 상태를 요약 문서로 만든다. 품질 지표로 테스트 성공률, 발생한 결함의 수와 중요도, 테스트 커버리지가 있다."
+        }
+      ],
+      "key": {"en": "Plan → case → scenario → result", "ko": "계획 → 케이스 → 시나리오 → 결과"},
+      "metrics": {"key": {"en": "Quality indicators", "ko": "품질 지표"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "cost", "ko": "소요 비용"}}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "design", "ko": "설계"}}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "by stage", "ko": "단계별"}}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": {"en": "quality", "ko": "품질 상태"}}}
+      ]
+    },
+    {
+      "short": {"en": "Result", "ko": "결과서"},
+      "kind": "recap",
+      "title": {"en": "Record defects so they can be repeated", "ko": "결함을 재현할 수 있게 적는다"},
+      "body": [
+        {
+          "en": "The result report focuses on defects: what the defect is and the exact order of steps that reproduces it.",
+          "ko": "테스트 결과서는 결함에 관련된 내용을 중점적으로 기록하며, 결함의 내용과 재현 순서를 상세하게 적는다."
+        },
+        {
+          "en": "At the end of each stage, the execution procedure is reviewed and the results are evaluated. The procedure is then optimized and applied to the next test.",
+          "ko": "단계별 테스트를 종료할 때 테스트 실행 절차를 검토하고 결과를 평가한다. 그 결과에 따라 절차를 최적화해 다음 테스트에 적용한다."
+        }
+      ],
+      "key": {"en": "Review → optimize → next test", "ko": "검토 → 최적화 → 다음 테스트"},
+      "metrics": {"key": {"en": "Reproduce", "ko": "재현 순서"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "flows": [
+        {"from": "s7a", "to": "s7b", "color": "red"},
+        {"from": "s7b", "to": "s7c", "color": "orange"},
+        {"from": "s7c", "to": "s7d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s7a", 0]}, "notes": {"s7a": {"en": "what", "ko": "무엇"}}},
+        {"at": {"t4": ["s7b", 0]}, "notes": {"s7b": {"en": "how", "ko": "어떻게"}}},
+        {"at": {"t4": ["s7c", 0]}, "notes": {"s7c": {"en": "optimize", "ko": "최적화"}}},
+        {"at": {"t4": ["s7d", 0]}, "notes": {"s7d": {"en": "apply", "ko": "적용"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which principle does 80:20 describe?", "ko": "80:20으로 설명되는 테스트 원칙은?"},
+      "choices": [
+        {"en": "Pesticide paradox", "ko": "살충제 패러독스"},
+        {"en": "Defect clustering", "ko": "결함 집중"},
+        {"en": "Early testing", "ko": "초기 테스트"},
+        {"en": "Absence-of-errors fallacy", "ko": "오류-부재의 궤변"}
+      ],
+      "answer": 1,
+      "why": {"en": "Most defects are found in a small part of the modules.", "ko": "결함의 대부분이 적은 수의 모듈에서 발견된다."}
+    },
+    {
+      "q": {"en": "What is the correct order of defect management?", "ko": "결함 관리의 순서로 옳은 것은?"},
+      "choices": [
+        {"en": "Find, remove, visualize, prevent", "ko": "발견, 제거, 가시화, 예방"},
+        {"en": "Prevent, find, remove, visualize", "ko": "예방, 발견, 제거, 가시화"},
+        {"en": "Find, visualize, remove, prevent", "ko": "발견, 가시화, 제거, 예방"},
+        {"en": "Visualize, find, prevent, remove", "ko": "가시화, 발견, 예방, 제거"}
+      ],
+      "answer": 2,
+      "why": {"en": "Defects are recorded before removal and prevented afterward.", "ko": "드러내 기록한 뒤 제거하고, 다음에 예방한다."}
+    }
+  ]
+}

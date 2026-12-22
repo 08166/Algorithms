@@ -1,0 +1,203 @@
+{
+  "id": "css-selectors",
+  "title": {"en": "CSS Syntax & Selectors", "ko": "CSS 문법과 선택자"},
+  "subtitle": {"en": "Choose the target, then decide the style", "ko": "대상을 고르고 모양을 정한다"},
+  "learn": [
+    {"en": "Why CSS is separate", "ko": "CSS를 분리하는 이유"},
+    {"en": "Selector and declaration", "ko": "선택자와 선언"},
+    {"en": "Five selectors", "ko": "다섯 가지 선택자"},
+    {"en": "Specificity", "ko": "우선순위"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "style.css", "color": "green", "x": 0, "y": 0},
+    {"id": "s1b", "label": {"en": "Page 1", "ko": "페이지 1"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s1c", "label": {"en": "Page 2", "ko": "페이지 2"}, "color": "blue", "x": 0, "y": 3.4},
+    {"id": "s2a", "label": "p", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "color", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "red", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "*", "color": "gray", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "p", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": ".title", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "#main", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "h1", "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": "h2", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": "p", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "center", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": "!important", "color": "red", "x": -5.2, "y": 2},
+    {"id": "s5b", "label": {"en": "Inline", "ko": "인라인"}, "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s5c", "label": "#id", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s5d", "label": ".class", "color": "green", "x": 3.2, "y": 2},
+    {"id": "s5e", "label": {"en": "tag", "ko": "태그"}, "color": "gray", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "style", "ko": "스타일"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "CSS",
+      "kind": "idea",
+      "title": {"en": "Separate the structure and the look", "ko": "구조와 표현을 나눈다"},
+      "body": [
+        {
+          "en": "CSS (Cascading Style Sheets) is a style sheet language that defines how HTML or XML documents are displayed: fonts, colors, layout, and backgrounds.",
+          "ko": "CSS(Cascading Style Sheets)는 HTML이나 XML 문서의 표시 방법을 정의하는 스타일 시트 언어이다. 글꼴, 색상, 레이아웃, 배경 등 디자인과 표현을 담당한다."
+        },
+        {
+          "en": "A style defined once applies to the whole document, so changes are simple and the look stays consistent. CSS is a W3C standard, the international body for web standards, and works by common rules in many browsers.",
+          "ko": "스타일을 한 번 정의하면 문서 전체에 적용되어 수정이 간편하고 일관성이 유지된다. 웹 표준을 만드는 국제 컨소시엄 W3C가 관리하는 표준이라 여러 브라우저에서 같은 규칙으로 동작한다."
+        }
+      ],
+      "key": {"en": "One change, every page", "ko": "한 곳만 고치면 모두 바뀐다"},
+      "metrics": {"key": "W3C"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "green"}, {"from": "s1a", "to": "s1c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "edit once", "ko": "한 번 수정"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "applied", "ko": "적용"}}},
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "applied", "ko": "적용"}}}
+      ]
+    },
+    {
+      "short": {"en": "Syntax", "ko": "문법"},
+      "kind": "idea",
+      "title": {"en": "selector { property: value; }", "ko": "선택자 { 속성: 값; }"},
+      "body": [
+        {
+          "en": "The selector chooses the elements to style, and the declarations go inside the braces.",
+          "ko": "선택자(Selector)는 스타일을 적용할 대상을 고르고, 중괄호 안에 스타일을 선언한다."
+        },
+        {
+          "en": "A property and its value are separated by a colon, and each declaration ends with a semicolon. p { color: red; text-align: center; } makes every paragraph red and centered.",
+          "ko": "속성과 값은 콜론으로 구분하고 선언마다 세미콜론으로 끝낸다. p { color: red; text-align: center; }는 모든 문단의 글자를 빨간색으로, 가운데 정렬한다."
+        }
+      ],
+      "key": {"en": "Colon between, semicolon at the end", "ko": "사이는 콜론, 끝은 세미콜론"},
+      "metrics": {"key": "p { color: red; }"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "selector", "ko": "선택자"}}},
+        {"notes": {"s2a": {"en": "selector", "ko": "선택자"}, "s2b": {"en": "property", "ko": "속성"}}},
+        {
+          "notes": {"s2a": {"en": "selector", "ko": "선택자"}, "s2b": {"en": "property", "ko": "속성"}, "s2c": {"en": "value", "ko": "값"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Selectors", "ko": "선택자"},
+      "kind": "solution",
+      "title": {"en": "Universal, type, class, id", "ko": "공통, 태그, 클래스, 아이디"},
+      "body": [
+        {
+          "en": "* selects every element, for example * { margin: 0; }. A tag name such as p selects all elements of that tag.",
+          "ko": "*는 모든 요소를 선택하는 공통 선택자로 * { margin: 0; }처럼 쓴다. p 같은 태그 선택자는 그 태그를 쓴 요소를 모두 선택한다."
+        },
+        {
+          "en": ".name selects the elements with that class, and several elements may share it. #name selects the one element with that id, which must be unique in the document.",
+          "ko": ".이름은 그 클래스를 지정한 요소를 선택하며 여러 요소가 함께 쓸 수 있다. #이름은 그 아이디를 가진 요소 하나를 선택하며, 아이디는 문서 안에서 유일해야 한다."
+        }
+      ],
+      "key": {"en": "class: many. id: one.", "ko": "클래스는 여러 개, 아이디는 하나"},
+      "metrics": {"key": {"en": ". and #", "ko": ".과 #"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "all", "ko": "전체"}}},
+        {"notes": {"s3a": {"en": "all", "ko": "전체"}, "s3b": {"en": "tag", "ko": "태그"}}},
+        {"notes": {"s3a": {"en": "all", "ko": "전체"}, "s3b": {"en": "tag", "ko": "태그"}, "s3c": {"en": "class", "ko": "클래스"}}},
+        {
+          "notes": {
+            "s3a": {"en": "all", "ko": "전체"},
+            "s3b": {"en": "tag", "ko": "태그"},
+            "s3c": {"en": "class", "ko": "클래스"},
+            "s3d": {"en": "id", "ko": "아이디"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Group", "ko": "그룹"},
+      "kind": "solution",
+      "title": {"en": "One style for several selectors", "ko": "여러 선택자에 같은 스타일"},
+      "body": [
+        {
+          "en": "A group selector lists selectors with commas and applies the same style to all of them at once.",
+          "ko": "그룹 선택자는 선택자를 쉼표로 나열해 한 번에 같은 스타일을 적용한다."
+        },
+        {
+          "en": "h1, h2, p { text-align: center; } centers all three kinds of elements.",
+          "ko": "h1, h2, p { text-align: center; }는 세 종류의 요소를 모두 가운데로 정렬한다."
+        }
+      ],
+      "key": {"en": "Separate with commas", "ko": "쉼표로 구분한다"},
+      "metrics": {"key": "h1, h2, p"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "blue"},
+        {"from": "s4c", "to": "s4d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}},
+        {"at": {"t1": ["s4b", 0]}},
+        {"at": {"t1": ["s4c", 0]}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": {"en": "all three", "ko": "셋 모두"}}}
+      ]
+    },
+    {
+      "short": {"en": "Specificity", "ko": "우선순위"},
+      "kind": "problem",
+      "title": {"en": "When rules conflict", "ko": "규칙이 겹치면"},
+      "body": [
+        {
+          "en": "When several rules apply to one element, the priority is decided by specificity. The more specific the selector, the higher the priority.",
+          "ko": "한 요소에 여러 규칙이 겹치면 구체성(Specificity)에 따라 적용할 스타일이 정해진다. 선택자가 구체적일수록 우선순위가 높다."
+        },
+        {
+          "en": "!important > inline style (style=\"…\") > id > class, attribute ([type=text]), pseudo-class (:hover) > tag, pseudo-element. The universal selector * is the lowest.",
+          "ko": "!important > 인라인 스타일(style=\"…\") > 아이디 > 클래스, 속성([type=text]), 의사 클래스(:hover) > 태그, 의사 요소 순이다. 공통 선택자 *가 가장 낮다."
+        }
+      ],
+      "key": {"en": "!important > inline > id > class > tag", "ko": "!important > 인라인 > 아이디 > 클래스 > 태그"},
+      "metrics": {"key": {"en": "Specificity", "ko": "구체성"}},
+      "show": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "frames": [
+        {"notes": {"s5a": {"en": "1st", "ko": "1순위"}}},
+        {"notes": {"s5a": {"en": "1st", "ko": "1순위"}, "s5b": {"en": "2nd", "ko": "2순위"}}},
+        {"notes": {"s5a": {"en": "1st", "ko": "1순위"}, "s5b": {"en": "2nd", "ko": "2순위"}, "s5c": {"en": "3rd", "ko": "3순위"}}},
+        {
+          "notes": {
+            "s5a": {"en": "1st", "ko": "1순위"},
+            "s5b": {"en": "2nd", "ko": "2순위"},
+            "s5c": {"en": "3rd", "ko": "3순위"},
+            "s5d": {"en": "4th", "ko": "4순위"}
+          }
+        },
+        {
+          "notes": {
+            "s5a": {"en": "1st", "ko": "1순위"},
+            "s5b": {"en": "2nd", "ko": "2순위"},
+            "s5c": {"en": "3rd", "ko": "3순위"},
+            "s5d": {"en": "4th", "ko": "4순위"},
+            "s5e": {"en": "5th", "ko": "5순위"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "<p id=\"a\" class=\"b\"> has p { color: red; }, .b { color: green; }, #a { color: blue; }. What color is the text?",
+        "ko": "<p id=\"a\" class=\"b\">에 p { color: red; }, .b { color: green; }, #a { color: blue; }가 모두 있다. 글자색은?"
+      },
+      "choices": [{"en": "Red", "ko": "빨간색"}, {"en": "Green", "ko": "초록색"}, {"en": "Blue", "ko": "파란색"}, {"en": "Black", "ko": "검은색"}],
+      "answer": 2,
+      "why": {"en": "The id selector has the highest specificity of the three.", "ko": "셋 중 아이디 선택자의 우선순위가 가장 높다."}
+    },
+    {
+      "q": {"en": "Which selector styles several elements that share a name?", "ko": "같은 이름을 붙인 여러 요소에 스타일을 적용할 때 알맞은 선택자는?"},
+      "choices": ["#menu", ".menu", "*menu", "<menu>"],
+      "answer": 1,
+      "why": {"en": "A class can be used by many elements, while an id is unique.", "ko": "클래스는 여러 요소가 쓸 수 있고 아이디는 하나뿐이다."}
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "dom",
+  "title": {"en": "DOM", "ko": "DOM (문서 객체 모델)"},
+  "subtitle": {"en": "The document as a tree of objects", "ko": "문서를 객체의 트리로 본다"},
+  "learn": [
+    {"en": "Tree structure", "ko": "트리 구조"},
+    {"en": "Types of nodes", "ko": "노드의 종류"},
+    {"en": "Finding elements", "ko": "요소 찾기"},
+    {"en": "Changing elements", "ko": "요소 바꾸기"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "HTML", "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": {"en": "Parsing", "ko": "파싱"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": "DOM", "color": "green", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": "JavaScript", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": "html", "color": "purple", "x": 0, "y": 0},
+    {"id": "s2b", "label": "body", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s2c", "label": "head", "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "s2d", "label": "h1", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s2e", "label": "p", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s3a", "label": {"en": "Document", "ko": "문서"}, "color": "purple", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Element", "ko": "요소"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Text", "ko": "텍스트"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "getElementById", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": "getElementsByTagName", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "querySelector", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "querySelectorAll", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "innerHTML", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "setAttribute", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": "style", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": "classList", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Click", "ko": "클릭"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "hi( )", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": {"en": "Find #msg", "ko": "#msg 찾기"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": {"en": "New text", "ko": "새 글자"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "document", "ko": "문서"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "visit", "ko": "방문"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "event", "ko": "이벤트"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "DOM",
+      "kind": "idea",
+      "title": {"en": "The browser builds a tree", "ko": "브라우저가 트리를 만든다"},
+      "body": [
+        {
+          "en": "The DOM (Document Object Model) represents an HTML or XML document as a tree of objects. The browser parses the document when it loads and creates the DOM.",
+          "ko": "DOM(Document Object Model)은 HTML이나 XML 문서를 트리 구조의 객체 모델로 표현한 것이다. 브라우저가 문서를 불러올 때 파싱해 DOM을 만든다."
+        },
+        {
+          "en": "It is a standard interface that defines every element and lets programs access and change it. The DOM is the data structure, and JavaScript is the language that controls it.",
+          "ko": "문서 안의 모든 요소를 정의하고 각 요소에 접근해 조작할 수 있게 하는 표준 인터페이스이다. DOM은 자료구조이고, JavaScript는 그것을 제어하는 언어이다."
+        }
+      ],
+      "key": {"en": "HTML → parsing → DOM", "ko": "HTML → 파싱 → DOM"},
+      "metrics": {"key": {"en": "Tree", "ko": "트리"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "orange"},
+        {"from": "s1d", "to": "s1c", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "text", "ko": "문자열"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "browser", "ko": "브라우저"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "tree", "ko": "트리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Tree", "ko": "트리"},
+      "kind": "idea",
+      "title": {"en": "html is the root element", "ko": "html이 최상위 요소"},
+      "body": [
+        {
+          "en": "Below html there are head and body. title is under head, and h1 and p are under body.",
+          "ko": "html 아래에 head와 body가 있고, head 아래에 title, body 아래에 h1과 p가 놓인다."
+        },
+        {"en": "The words inside a tag become a text node at the end of the branch.", "ko": "태그 안의 글자는 가지 끝의 텍스트 노드가 된다."}
+      ],
+      "key": {"en": "Parent → child → text", "ko": "부모 → 자식 → 텍스트"},
+      "metrics": {"key": {"en": "Root", "ko": "루트"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "purple"},
+        {"from": "s2a", "to": "s2c", "color": "purple"},
+        {"from": "s2b", "to": "s2d", "color": "green"},
+        {"from": "s2b", "to": "s2e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "root", "ko": "루트"}}},
+        {"at": {"t2": ["s2c", 0]}},
+        {"at": {"t2": ["s2a", 0]}},
+        {"at": {"t2": ["s2b", 0]}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": {"en": "text", "ko": "텍스트"}}},
+        {"at": {"t2": ["s2b", 0]}},
+        {"at": {"t2": ["s2e", 0]}, "notes": {"s2e": {"en": "text", "ko": "텍스트"}}}
+      ]
+    },
+    {
+      "short": {"en": "Nodes", "ko": "노드"},
+      "kind": "idea",
+      "title": {"en": "Four kinds of nodes", "ko": "네 가지 노드"},
+      "body": [
+        {
+          "en": "Document node: the top object, document. Element node: an HTML tag such as body, p, and div.",
+          "ko": "문서 노드(Document Node)는 최상위 객체 document이고, 요소 노드(Element Node)는 body, p, div 같은 HTML 태그이다."
+        },
+        {
+          "en": "Attribute node: an attribute of an element such as id, class, and href. Text node: the actual text inside a tag.",
+          "ko": "속성 노드(Attribute Node)는 id, class, href 같은 요소의 속성이고, 텍스트 노드(Text Node)는 태그 안의 실제 텍스트이다."
+        }
+      ],
+      "key": {"en": "document, element, attribute, text", "ko": "문서, 요소, 속성, 텍스트"},
+      "metrics": {"key": {"en": "Node", "ko": "노드"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": "document"}},
+        {"notes": {"s3a": "document", "s3b": "<p>, <div>"}},
+        {"notes": {"s3a": "document", "s3b": "<p>, <div>", "s3c": "id, href"}},
+        {"notes": {"s3a": "document", "s3b": "<p>, <div>", "s3c": "id, href", "s3d": "Hello"}}
+      ]
+    },
+    {
+      "short": {"en": "Find", "ko": "찾기"},
+      "kind": "solution",
+      "title": {"en": "Access methods", "ko": "접근 메서드"},
+      "body": [
+        {
+          "en": "getElementById(id) returns the element with that id. getElementsByTagName(tag) returns all elements of that tag.",
+          "ko": "getElementById(id)는 해당 id의 요소를, getElementsByTagName(tag)은 해당 태그의 모든 요소를 반환한다."
+        },
+        {
+          "en": "querySelector(selector) uses a CSS selector and returns only the first match. querySelectorAll(selector) returns all matches.",
+          "ko": "querySelector(selector)는 CSS 선택자로 찾아 첫 번째 요소만, querySelectorAll(selector)은 일치하는 모든 요소를 반환한다."
+        }
+      ],
+      "key": {"en": "querySelector: the first one", "ko": "querySelector는 첫 번째 하나"},
+      "metrics": {"key": {"en": "CSS selector", "ko": "CSS 선택자"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "one", "ko": "하나"}}},
+        {"notes": {"s4a": {"en": "one", "ko": "하나"}, "s4b": {"en": "all", "ko": "모두"}}},
+        {"notes": {"s4a": {"en": "one", "ko": "하나"}, "s4b": {"en": "all", "ko": "모두"}, "s4c": {"en": "first", "ko": "첫 번째"}}},
+        {
+          "notes": {
+            "s4a": {"en": "one", "ko": "하나"},
+            "s4b": {"en": "all", "ko": "모두"},
+            "s4c": {"en": "first", "ko": "첫 번째"},
+            "s4d": {"en": "all", "ko": "모두"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Change", "ko": "바꾸기"},
+      "kind": "solution",
+      "title": {"en": "Content, attribute, and style", "ko": "내용, 속성, 스타일"},
+      "body": [
+        {
+          "en": "Elements: createElement(), innerHTML, and remove() add, change, and delete. Attributes: setAttribute() and getAttribute() write and read.",
+          "ko": "요소 조작은 createElement(), innerHTML, remove()로 추가, 변경, 삭제한다. 속성 조작은 setAttribute()로 바꾸고 getAttribute()로 읽는다."
+        },
+        {
+          "en": "Styles: element.style.color = \"red\" changes CSS directly, and classList.add(\"active\") adds a class. value reads or changes what is typed in input and textarea.",
+          "ko": "스타일은 element.style.color = \"red\"로 직접 바꾸거나 classList.add(\"active\")로 클래스를 추가한다. value는 input과 textarea에 입력된 값을 읽거나 바꾼다."
+        }
+      ],
+      "key": {"en": "innerHTML: content. value: input.", "ko": "innerHTML은 태그 안의 내용, value는 입력값"},
+      "metrics": {"key": "innerHTML"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "content", "ko": "내용"}}},
+        {"notes": {"s5a": {"en": "content", "ko": "내용"}, "s5b": {"en": "attribute", "ko": "속성"}}},
+        {"notes": {"s5a": {"en": "content", "ko": "내용"}, "s5b": {"en": "attribute", "ko": "속성"}, "s5c": "CSS"}},
+        {
+          "notes": {
+            "s5a": {"en": "content", "ko": "내용"},
+            "s5b": {"en": "attribute", "ko": "속성"},
+            "s5c": "CSS",
+            "s5d": {"en": "class", "ko": "클래스"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Example", "ko": "예"},
+      "kind": "solution",
+      "title": {"en": "Change the text with a button", "ko": "버튼으로 글자 바꾸기"},
+      "body": [
+        {
+          "en": "<button onclick=\"hi()\"> calls hi() when it is clicked. In the function, document.getElementById(\"msg\") finds the element whose id is msg.",
+          "ko": "<button onclick=\"hi()\">를 누르면 hi()가 호출된다. 함수 안에서 document.getElementById(\"msg\")로 id가 msg인 요소를 찾는다."
+        },
+        {
+          "en": ".innerHTML = \"Hello\" changes its content, and the browser draws only the changed part again.",
+          "ko": ".innerHTML = \"안녕하세요\"로 내용을 바꾸면 브라우저가 바뀐 부분을 다시 그린다."
+        }
+      ],
+      "key": {"en": "Find, then change", "ko": "찾은 다음 바꾼다"},
+      "metrics": {"key": "onclick"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "runs", "ko": "실행"}}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "element", "ko": "요소"}}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": {"en": "shown", "ko": "화면에 표시"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which method returns only the first element that matches a CSS selector?", "ko": "CSS 선택자와 일치하는 첫 요소만 반환하는 메서드는?"},
+      "choices": ["getElementsByTagName()", "querySelectorAll()", "querySelector()", "setAttribute()"],
+      "answer": 2,
+      "why": {"en": "querySelectorAll() returns every match.", "ko": "querySelectorAll()은 모두 반환한다."}
+    },
+    {
+      "q": {"en": "In <p id=\"x\">Hi</p>, what kind of node is Hi?", "ko": "<p id=\"x\">Hi</p>에서 Hi는 어떤 노드인가?"},
+      "choices": [
+        {"en": "Element node", "ko": "요소 노드"},
+        {"en": "Attribute node", "ko": "속성 노드"},
+        {"en": "Text node", "ko": "텍스트 노드"},
+        {"en": "Document node", "ko": "문서 노드"}
+      ],
+      "answer": 2,
+      "why": {"en": "p is the element node, and id is the attribute node.", "ko": "p는 요소 노드, id는 속성 노드이다."}
+    }
+  ]
+}

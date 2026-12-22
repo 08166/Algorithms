@@ -1,0 +1,206 @@
+{
+  "id": "html-structure",
+  "title": {"en": "HTML Structure & Head", "ko": "HTML 기본 구조와 head"},
+  "subtitle": {"en": "Tags that hold the document together", "ko": "문서의 틀을 잡는 태그"},
+  "learn": [
+    {"en": "What HTML is", "ko": "HTML이란"},
+    {"en": "Document structure", "ko": "문서 구조"},
+    "<!DOCTYPE html>",
+    {"en": "Tags in head", "ko": "head 안의 태그"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "<p>", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "Hello", "color": "gray", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "</p>", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "<html>", "color": "purple", "x": 0, "y": 0},
+    {"id": "s2b", "label": "<head>", "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": "<body>", "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": {"en": "Declared", "ko": "선언함"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Omitted", "ko": "생략"}, "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": "<title>", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s4b", "label": "<meta>", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s4c", "label": "<style>", "color": "green", "x": 0.4, "y": 2},
+    {"id": "s4d", "label": "<link>", "color": "green", "x": 3.2, "y": 2},
+    {"id": "s4e", "label": "<script>", "color": "orange", "x": 6, "y": 2},
+    {"id": "s5a", "label": "<p>", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s5b", "label": "<br>", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s5c", "label": "<hr>", "color": "gray", "x": 0.4, "y": 2},
+    {"id": "s5d", "label": "<div>", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "s5e", "label": "<center>", "color": "red", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "read", "ko": "해석"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "HTML",
+      "kind": "idea",
+      "title": {"en": "A markup language, not a programming language", "ko": "프로그래밍 언어가 아닌 마크업 언어"},
+      "body": [
+        {
+          "en": "HTML (HyperText Markup Language) defines the structure of a web document with tags. It decides what elements such as text, images, links, and tables are and where they go.",
+          "ko": "HTML(HyperText Markup Language)은 태그로 웹 문서의 구조를 정의하는 마크업 언어이다. 텍스트, 이미지, 링크, 표 같은 요소를 무엇으로, 어디에 배치할지 구조화한다."
+        },
+        {
+          "en": "Most tags come in pairs: a start tag and an end tag surround the content.",
+          "ko": "대부분의 태그는 시작 태그와 종료 태그가 한 쌍을 이루어 내용을 감싼다."
+        }
+      ],
+      "key": "<p>Hello</p>",
+      "metrics": {"key": {"en": "Tag", "ko": "태그"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "start", "ko": "시작"}}},
+        {"notes": {"s1a": {"en": "start", "ko": "시작"}, "s1b": {"en": "content", "ko": "내용"}}},
+        {"notes": {"s1a": {"en": "start", "ko": "시작"}, "s1b": {"en": "content", "ko": "내용"}, "s1c": {"en": "end", "ko": "종료"}}}
+      ]
+    },
+    {
+      "short": {"en": "Structure", "ko": "구조"},
+      "kind": "idea",
+      "title": {"en": "html contains head and body", "ko": "html 안에 head와 body"},
+      "body": [
+        {
+          "en": "A document is written in the order <!DOCTYPE html>, <html>, <head>, <body>. <html> marks the start and end of the document.",
+          "ko": "문서는 <!DOCTYPE html>, <html>, <head>, <body> 순서로 적는다. <html>은 HTML 문서의 시작과 끝을 나타낸다."
+        },
+        {
+          "en": "head holds information about the document such as meta, title, CSS, and JS. body holds the content the user actually sees.",
+          "ko": "head에는 meta, title, CSS, JS 같은 문서 정보가 들어가고, body에는 사용자에게 실제로 보이는 내용이 들어간다."
+        }
+      ],
+      "key": {"en": "head: information. body: screen.", "ko": "head는 정보, body는 화면"},
+      "metrics": {"key": "head, body"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "purple"}, {"from": "s2a", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "document", "ko": "문서"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "information", "ko": "정보"}}},
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "screen", "ko": "화면"}}}
+      ]
+    },
+    {
+      "short": "DOCTYPE",
+      "kind": "problem",
+      "title": {"en": "Without it, old rendering", "ko": "없으면 옛 방식으로 그린다"},
+      "body": [
+        {
+          "en": "<!DOCTYPE html> declares that the page is an HTML5 document. In the HTML5 standard, it is required on the first line.",
+          "ko": "<!DOCTYPE html>은 웹 페이지가 HTML5 문서임을 나타내는 선언이다. HTML5 표준에서는 문서 맨 앞에 반드시 적는다."
+        },
+        {
+          "en": "The browser then interprets the document by the HTML5 standard. If it is omitted, the browser renders in quirks mode, which may cause unexpected results.",
+          "ko": "브라우저는 이 선언을 보고 HTML5 표준에 따라 해석한다. 생략하면 호환 모드로 렌더링되어 예기치 않게 동작할 수 있다."
+        }
+      ],
+      "key": {"en": "First line of the document", "ko": "문서의 첫 줄"},
+      "metrics": {"key": "<!DOCTYPE html>"},
+      "show": ["s3a", "s3b"],
+      "frames": [
+        {"notes": {"s3a": {"en": "standard", "ko": "표준 모드"}}},
+        {"notes": {"s3a": {"en": "standard", "ko": "표준 모드"}, "s3b": {"en": "quirks", "ko": "호환 모드"}}}
+      ]
+    },
+    {
+      "short": {"en": "head tags", "ko": "head 태그"},
+      "kind": "solution",
+      "title": {"en": "Information and resources", "ko": "문서 정보와 외부 자원"},
+      "body": [
+        {
+          "en": "<title> sets the title shown on the browser tab. <meta> holds document information such as the author, search keywords, and character encoding (charset).",
+          "ko": "<title>은 브라우저 탭에 표시할 문서의 제목이다. <meta>에는 작성자, 검색 키워드, 문자 인코딩(charset) 같은 문서 정보를 적는다."
+        },
+        {
+          "en": "<style> defines CSS inside the document, <link> loads an external CSS file and other resources, and <script> writes JavaScript or loads a JS file.",
+          "ko": "<style>은 문서 안에서 CSS를 정의하고, <link>는 외부 CSS 파일이나 다른 자원을 불러오며, <script>는 JavaScript 코드를 넣거나 외부 JS 파일을 불러온다."
+        }
+      ],
+      "key": {"en": "<h1> belongs in body, not head", "ko": "<h1>은 head가 아니라 body에 쓴다"},
+      "metrics": {"key": "meta, link"},
+      "show": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "frames": [
+        {"notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}}},
+        {"notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}, "s4b": "charset"}},
+        {"notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}, "s4b": "charset", "s4c": {"en": "inner CSS", "ko": "내부 CSS"}}},
+        {
+          "notes": {
+            "s4a": {"en": "tab title", "ko": "탭 제목"},
+            "s4b": "charset",
+            "s4c": {"en": "inner CSS", "ko": "내부 CSS"},
+            "s4d": {"en": "outer CSS", "ko": "외부 CSS"}
+          }
+        },
+        {
+          "notes": {
+            "s4a": {"en": "tab title", "ko": "탭 제목"},
+            "s4b": "charset",
+            "s4c": {"en": "inner CSS", "ko": "내부 CSS"},
+            "s4d": {"en": "outer CSS", "ko": "외부 CSS"},
+            "s4e": "JS"
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Paragraph tags", "ko": "문단 태그"},
+      "kind": "solution",
+      "title": {"en": "Tags that shape the body", "ko": "본문의 틀을 만드는 태그"},
+      "body": [
+        {
+          "en": "<p> makes a paragraph, <br> breaks a line, <hr> draws a horizontal line, <div> divides the document into areas, and <center> aligns content in the center.",
+          "ko": "<p>는 문단, <br>은 줄바꿈, <hr>은 수평선, <div>는 문서를 구역으로 나누는 태그, <center>는 가운데 정렬 태그이다."
+        },
+        {
+          "en": "Changes in HTML5: size, width, and align of <hr> are replaced by CSS, and <center> by text-align: center.",
+          "ko": "HTML5에서는 <hr>의 size, width, align 속성 대신 CSS를 쓰고, <center> 대신 text-align: center를 쓴다."
+        }
+      ],
+      "key": {"en": "Appearance moved to CSS", "ko": "모양 지정은 CSS로 옮겨 갔다"},
+      "metrics": {"key": "<p>, <br>, <div>"},
+      "show": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "frames": [
+        {"notes": {"s5a": {"en": "paragraph", "ko": "문단"}}},
+        {"notes": {"s5a": {"en": "paragraph", "ko": "문단"}, "s5b": {"en": "line break", "ko": "줄바꿈"}}},
+        {
+          "notes": {"s5a": {"en": "paragraph", "ko": "문단"}, "s5b": {"en": "line break", "ko": "줄바꿈"}, "s5c": {"en": "line", "ko": "수평선"}}
+        },
+        {
+          "notes": {
+            "s5a": {"en": "paragraph", "ko": "문단"},
+            "s5b": {"en": "line break", "ko": "줄바꿈"},
+            "s5c": {"en": "line", "ko": "수평선"},
+            "s5d": {"en": "area", "ko": "구역"}
+          }
+        },
+        {
+          "notes": {
+            "s5a": {"en": "paragraph", "ko": "문단"},
+            "s5b": {"en": "line break", "ko": "줄바꿈"},
+            "s5c": {"en": "line", "ko": "수평선"},
+            "s5d": {"en": "area", "ko": "구역"},
+            "s5e": {"en": "use CSS", "ko": "CSS로 대체"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which tag loads an external CSS file?", "ko": "외부 CSS 파일을 불러오는 태그는?"},
+      "choices": ["<style>", "<link>", "<meta>", "<title>"],
+      "answer": 1,
+      "why": {"en": "<style> is used for CSS written inside the document.", "ko": "<style>은 문서 안에 직접 적는 CSS에 쓴다."}
+    },
+    {
+      "q": {"en": "What is the role of <!DOCTYPE html>?", "ko": "<!DOCTYPE html>의 역할은?"},
+      "choices": [
+        {"en": "Sets the page title", "ko": "페이지 제목 지정"},
+        {"en": "Declares an HTML5 document", "ko": "HTML5 문서임을 선언"},
+        {"en": "Draws a line", "ko": "선 그리기"},
+        {"en": "Runs JavaScript", "ko": "JavaScript 실행"}
+      ],
+      "answer": 1,
+      "why": {"en": "It makes the browser use the standard mode.", "ko": "브라우저가 표준 모드로 해석하게 한다."}
+    }
+  ]
+}

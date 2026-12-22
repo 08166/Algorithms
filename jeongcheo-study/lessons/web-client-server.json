@@ -1,0 +1,180 @@
+{
+  "id": "web-client-server",
+  "title": {"en": "Web Client & Server", "ko": "웹 클라이언트와 서버"},
+  "subtitle": {"en": "A URL goes out, a page comes back", "ko": "URL을 보내면 페이지가 돌아온다"},
+  "learn": [
+    {"en": "Role of the server and client", "ko": "서버와 클라이언트의 역할"},
+    {"en": "Web site and web page", "ko": "웹 사이트와 웹 페이지"},
+    "HTML, CSS, JavaScript"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Browser", "ko": "브라우저"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Internet", "ko": "인터넷"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "Apache", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": "IIS", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": "nginx", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": "GWS", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "Chrome", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "Firefox", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "Edge", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Web site", "ko": "웹 사이트"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s4b", "label": {"en": "Page 1", "ko": "페이지 1"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s4c", "label": {"en": "Page 2", "ko": "페이지 2"}, "color": "blue", "x": 0, "y": 3.4},
+    {"id": "s5a", "label": "HTML", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "CSS", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "JavaScript", "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "HTML", "color": "orange"}, {"id": "t2", "label": {"en": "link", "ko": "링크"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Request", "ko": "요청"},
+      "kind": "idea",
+      "title": {"en": "The browser asks, the server answers", "ko": "브라우저가 요청하고 서버가 응답한다"},
+      "body": [
+        {
+          "en": "The web client sends a request for the page of the entered URL. The web server finds the HTML document and delivers it to the client.",
+          "ko": "웹 클라이언트는 입력한 URL의 페이지를 요청한다. 웹 서버는 해당 HTML 문서를 찾아 클라이언트로 전달한다."
+        },
+        {"en": "The browser reads the document it received and draws the page.", "ko": "브라우저는 받은 문서를 읽어 화면에 페이지를 그린다."}
+      ],
+      "key": {"en": "URL → request → HTML", "ko": "URL → 요청 → HTML"},
+      "metrics": {"key": "URL"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "purple"},
+        {"from": "s1c", "to": "s1b", "color": "green"},
+        {"from": "s1b", "to": "s1a", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "URL"}},
+        {"at": {"t1": ["s1b", 0]}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "find page", "ko": "문서 찾기"}}},
+        {"at": {"t1": ["s1b", 0]}},
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "draw", "ko": "화면 표시"}}}
+      ]
+    },
+    {
+      "short": {"en": "Server", "ko": "서버"},
+      "kind": "idea",
+      "title": {"en": "The side that provides", "ko": "콘텐츠를 제공하는 쪽"},
+      "body": [
+        {
+          "en": "The main work of the server is to deliver HTML documents to clients.",
+          "ko": "서버의 주된 일은 HTML 문서를 클라이언트로 전달하는 것이다."
+        },
+        {
+          "en": "It also receives content from clients, such as uploaded files and form data. Examples are Apache, IIS, nginx, and GWS.",
+          "ko": "파일 업로드나 폼 데이터처럼 클라이언트가 보낸 콘텐츠를 전달받는 것도 웹 서버의 기능이다. Apache, IIS, nginx, GWS 등이 있다."
+        }
+      ],
+      "key": {"en": "Servers receive data too", "ko": "서버는 데이터를 받기도 한다"},
+      "metrics": {"key": {"en": "Web server", "ko": "웹 서버"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "open source", "ko": "오픈소스"}}},
+        {"notes": {"s2a": {"en": "open source", "ko": "오픈소스"}, "s2b": "Microsoft"}},
+        {"notes": {"s2a": {"en": "open source", "ko": "오픈소스"}, "s2b": "Microsoft", "s2c": {"en": "open source", "ko": "오픈소스"}}},
+        {
+          "notes": {
+            "s2a": {"en": "open source", "ko": "오픈소스"},
+            "s2b": "Microsoft",
+            "s2c": {"en": "open source", "ko": "오픈소스"},
+            "s2d": "Google"
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Client", "ko": "클라이언트"},
+      "kind": "idea",
+      "title": {"en": "The side that uses the service", "ko": "서비스를 이용하는 쪽"},
+      "body": [
+        {
+          "en": "A client is an application or service that connects through the network to a remote service on a server.",
+          "ko": "클라이언트는 네트워크를 통해 서버라는 다른 컴퓨터 시스템의 원격 서비스에 접속하는 응용 프로그램이나 서비스이다."
+        },
+        {
+          "en": "A web browser is the typical web client. It sends the URL entered by the user to the web server as a request. Examples are Chrome, Firefox, IE, and its successor Edge.",
+          "ko": "웹 브라우저가 대표적인 웹 클라이언트이다. 사용자가 입력한 URL에 해당하는 페이지를 웹 서버에 요청한다. 크롬, 파이어폭스, IE, 그 뒤를 이은 엣지 등이 있다."
+        }
+      ],
+      "key": {"en": "Browser = web client", "ko": "브라우저 = 웹 클라이언트"},
+      "metrics": {"key": {"en": "Browser", "ko": "브라우저"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": "Google"}},
+        {"notes": {"s3a": "Google", "s3b": "Mozilla"}},
+        {"notes": {"s3a": "Google", "s3b": "Mozilla", "s3c": "Microsoft"}}
+      ]
+    },
+    {
+      "short": {"en": "Site, page", "ko": "사이트, 페이지"},
+      "kind": "idea",
+      "title": {"en": "A site is a collection of pages", "ko": "사이트는 페이지의 모음"},
+      "body": [
+        {
+          "en": "A web site is a set of related web pages that can be viewed through a URL on the Internet.",
+          "ko": "웹 사이트는 인터넷에서 URL로 볼 수 있는 웹 페이지들을 의미 있게 묶은 것이다."
+        },
+        {
+          "en": "A web page is an individual document on the WWW (World Wide Web).",
+          "ko": "웹 페이지는 WWW(World Wide Web)에 있는 개개의 문서이다."
+        }
+      ],
+      "key": {"en": "Site ⊃ pages", "ko": "사이트 ⊃ 페이지"},
+      "metrics": {"key": "WWW"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "purple"}, {"from": "s4a", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "URL"}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "document", "ko": "문서"}}},
+        {"at": {"t2": ["s4a", 0]}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "document", "ko": "문서"}}}
+      ]
+    },
+    {
+      "short": {"en": "Three roles", "ko": "세 가지 역할"},
+      "kind": "recap",
+      "title": {"en": "Structure, style, and behavior", "ko": "구조, 표현, 동작"},
+      "body": [
+        {
+          "en": "HTML defines the structure of the document. CSS decides the design and layout. JavaScript adds dynamic behavior.",
+          "ko": "HTML은 문서의 구조를 정의하고, CSS는 디자인과 레이아웃을 정하며, JavaScript는 동적인 기능을 추가한다."
+        },
+        {"en": "Together they complete a web page.", "ko": "셋이 모여 웹 페이지의 전체 틀이 완성된다."}
+      ],
+      "key": {"en": "HTML: bones. CSS: clothes. JS: movement.", "ko": "HTML은 뼈대, CSS는 옷, JS는 움직임"},
+      "metrics": {"key": "HTML, CSS, JS"},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "Structure", "ko": "구조"}}},
+        {"notes": {"s5a": {"en": "Structure", "ko": "구조"}, "s5b": {"en": "Style", "ko": "표현"}}},
+        {
+          "notes": {"s5a": {"en": "Structure", "ko": "구조"}, "s5b": {"en": "Style", "ko": "표현"}, "s5c": {"en": "Behavior", "ko": "동작"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which statement about a web server is correct?", "ko": "웹 서버에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It only sends and never receives data.", "ko": "보내기만 하고 데이터를 받지는 않는다."},
+        {"en": "It can also receive content from clients.", "ko": "클라이언트가 보낸 콘텐츠도 받을 수 있다."},
+        {"en": "Chrome is a web server.", "ko": "크롬은 웹 서버이다."},
+        {"en": "It is a collection of web pages.", "ko": "웹 페이지들의 모음이다."}
+      ],
+      "answer": 1,
+      "why": {"en": "Uploads and forms are received by the server.", "ko": "업로드와 폼 데이터는 서버가 받는다."}
+    },
+    {
+      "q": {"en": "Which one decides the color and layout of a page?", "ko": "페이지의 색상과 레이아웃을 정하는 것은?"},
+      "choices": ["HTML", "URL", "CSS", "HTTP"],
+      "answer": 2,
+      "why": {"en": "CSS is in charge of style.", "ko": "CSS가 표현을 담당한다."}
+    }
+  ]
+}

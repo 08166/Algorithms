@@ -1,0 +1,220 @@
+{
+  "id": "javascript-basics",
+  "title": {"en": "JavaScript Basics", "ko": "JavaScript 기초"},
+  "subtitle": {"en": "The language that moves the page", "ko": "페이지를 움직이게 하는 언어"},
+  "learn": [
+    {"en": "Role of JavaScript", "ko": "JavaScript의 역할"},
+    {"en": "Inline and external scripts", "ko": "내부와 외부 스크립트"},
+    "var, let, const",
+    {"en": "Names and operators", "ko": "이름과 연산자"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "JavaScript", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Browser", "ko": "브라우저"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "Node.js", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "console.log", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "document.write", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "window.alert", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "app.js", "color": "orange", "x": 0, "y": 0},
+    {"id": "s3b", "label": {"en": "Page 1", "ko": "페이지 1"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": {"en": "Page 2", "ko": "페이지 2"}, "color": "blue", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": "var", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "let", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "const", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "$price", "color": "green", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "_total", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": "2nd", "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": "let", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": "( )", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s6b", "label": "* / %", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s6c", "label": "< >", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s6d", "label": "&& ||", "color": "green", "x": 3.2, "y": 2},
+    {"id": "s6e", "label": "=", "color": "gray", "x": 6, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "priority", "ko": "순위"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "JavaScript",
+      "kind": "idea",
+      "title": {"en": "In charge of behavior", "ko": "동작을 담당한다"},
+      "body": [
+        {
+          "en": "JavaScript is an object-oriented language used mainly in web browsers. It handles user events such as clicks, typing, and mouse movement, and builds dynamic pages with built-in objects such as Math, Date, and Array and various APIs.",
+          "ko": "JavaScript는 주로 웹 브라우저에서 쓰는 객체지향 프로그래밍 언어이다. 클릭, 입력, 마우스 움직임 같은 이벤트를 처리하고 Math, Date, Array 같은 내장 객체와 API로 동적인 웹 페이지를 만든다."
+        },
+        {
+          "en": "With Node.js, it also runs on servers, so it is used for both the front end and the back end. Java and JavaScript are completely different languages: Java is a compiled language used for applications, and JavaScript is an interpreted language that controls web pages.",
+          "ko": "Node.js 환경에서는 서버에서도 실행되어 프론트엔드와 백엔드 모두에 쓰인다. 이름은 비슷하지만 Java는 컴파일해 애플리케이션을 만드는 언어, JavaScript는 인터프리터로 실행되어 웹 페이지를 제어하는 언어로 완전히 다르다."
+        }
+      ],
+      "key": "Java ≠ JavaScript",
+      "metrics": {"key": "Node.js"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1b": {"en": "front end", "ko": "프론트엔드"}}},
+        {"notes": {"s1b": {"en": "front end", "ko": "프론트엔드"}, "s1c": {"en": "back end", "ko": "백엔드"}}}
+      ]
+    },
+    {
+      "short": "script",
+      "kind": "idea",
+      "title": {"en": "Where to write it", "ko": "어디에 적는가"},
+      "body": [
+        {
+          "en": "JavaScript is written inside <script> … </script>. In head, it is code to run before the page loads. In body, it is code that works with elements on the screen.",
+          "ko": "JavaScript는 <script> … </script> 안에 적는다. head에는 페이지를 불러오기 전에 실행할 코드를, body에는 화면 요소와 상호작용하는 코드를 적는다."
+        },
+        {
+          "en": "Output methods: console.log() prints to the console for debugging, document.write() writes into the document, and window.alert() shows a warning window.",
+          "ko": "출력에 쓰는 메서드로 console.log()(콘솔 출력, 디버깅용), document.write()(문서에 직접 쓰기), window.alert()(경고 창 띄우기)가 있다."
+        }
+      ],
+      "key": {"en": "Debugging: console.log()", "ko": "디버깅에는 console.log()"},
+      "metrics": {"key": "<script>"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "console", "ko": "콘솔"}}},
+        {"notes": {"s2a": {"en": "console", "ko": "콘솔"}, "s2b": {"en": "document", "ko": "문서"}}},
+        {
+          "notes": {"s2a": {"en": "console", "ko": "콘솔"}, "s2b": {"en": "document", "ko": "문서"}, "s2c": {"en": "pop-up", "ko": "경고 창"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "External file", "ko": "외부 파일"},
+      "kind": "solution",
+      "title": {"en": "Separate HTML and JS", "ko": "HTML과 JS를 분리한다"},
+      "body": [
+        {
+          "en": "Writing the script inside HTML is quick for examples and small functions, but as the code grows, HTML and JS get mixed and become hard to manage.",
+          "ko": "HTML 안에 직접 적으면 간단한 기능을 빠르게 만들 수 있지만, 코드가 길어지면 HTML과 JS가 뒤섞여 관리하기 어렵다."
+        },
+        {
+          "en": "With <script src=\"app.js\"></script>, a separate .js file is loaded. It is easier to read and maintain, several pages can reuse it, and one correction reaches every page.",
+          "ko": "<script src=\"app.js\"></script>로 별도의 .js 파일을 불러오면 읽고 유지보수하기 쉽고, 여러 페이지에서 재사용하며, 파일 하나만 고치면 모든 페이지에 반영된다."
+        }
+      ],
+      "key": {"en": "One file, many pages", "ko": "파일 하나를 여러 페이지에서"},
+      "metrics": {"key": "src"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3a", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "edit", "ko": "수정"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "applied", "ko": "반영"}}},
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "applied", "ko": "반영"}}}
+      ]
+    },
+    {
+      "short": {"en": "Variables", "ko": "변수"},
+      "kind": "idea",
+      "title": "var, let, const",
+      "body": [
+        {
+          "en": "JavaScript is dynamically typed, so no type is written. The type is decided when a value is assigned. A value assigned without a declaration becomes a global variable (an error in strict mode).",
+          "ko": "JavaScript는 동적 타입 언어라 자료형을 적지 않으며, 값을 대입하는 순간 자료형이 정해진다. 선언 없이 값을 대입하면 전역 변수가 된다(엄격 모드에서는 오류)."
+        },
+        {
+          "en": "var: redeclaration and reassignment are possible, which causes mistakes, so it is not recommended. let: reassignment only, valid inside the block. const: neither, and it must be initialized when declared.",
+          "ko": "var는 재선언과 재할당이 모두 가능해 오류를 일으키기 쉬워 권장하지 않는다. let은 재할당만 가능하고 블록 안에서만 유효하다. const는 둘 다 불가능하고 선언과 동시에 초기화해야 한다."
+        }
+      ],
+      "key": {"en": "Changes → let. Fixed → const.", "ko": "바뀌는 값은 let, 고정된 값은 const"},
+      "metrics": {"key": "let, const"},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "both OK", "ko": "둘 다 가능"}}},
+        {"notes": {"s4a": {"en": "both OK", "ko": "둘 다 가능"}, "s4b": {"en": "reassign", "ko": "재할당만"}}},
+        {
+          "notes": {
+            "s4a": {"en": "both OK", "ko": "둘 다 가능"},
+            "s4b": {"en": "reassign", "ko": "재할당만"},
+            "s4c": {"en": "neither", "ko": "둘 다 불가"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Names", "ko": "변수명"},
+      "kind": "problem",
+      "title": {"en": "Rules for variable names", "ko": "변수 이름의 규칙"},
+      "body": [
+        {
+          "en": "Letters, digits, _, and $ can be used, and uppercase and lowercase are distinguished. A name must not begin with a digit.",
+          "ko": "영문자, 숫자, _, $를 쓸 수 있고 대소문자를 구분한다. 숫자로 시작할 수 없다."
+        },
+        {
+          "en": "Spaces, other special characters, and reserved words are not allowed. Non-English letters such as Korean are possible but not recommended.",
+          "ko": "공백과 그 밖의 특수문자, 예약어는 쓸 수 없다. 한글도 쓸 수 있지만 권장하지 않는다."
+        }
+      ],
+      "key": {"en": "_ and $ may come first", "ko": "_와 $는 첫 글자로 쓸 수 있다"},
+      "metrics": {"key": {"en": "Identifier", "ko": "식별자"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "OK", "ko": "가능"}}},
+        {"notes": {"s5a": {"en": "OK", "ko": "가능"}, "s5b": {"en": "OK", "ko": "가능"}}},
+        {
+          "notes": {"s5a": {"en": "OK", "ko": "가능"}, "s5b": {"en": "OK", "ko": "가능"}, "s5c": {"en": "digit first", "ko": "숫자로 시작"}}
+        },
+        {
+          "notes": {
+            "s5a": {"en": "OK", "ko": "가능"},
+            "s5b": {"en": "OK", "ko": "가능"},
+            "s5c": {"en": "digit first", "ko": "숫자로 시작"},
+            "s5d": {"en": "reserved", "ko": "예약어"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Operators", "ko": "연산자"},
+      "kind": "recap",
+      "title": {"en": "From parentheses to assignment", "ko": "괄호부터 대입까지"},
+      "body": [
+        {
+          "en": "The priority is: ( ) [ ] → ++ -- → * / % → + - → << >> >>> → comparison → & ^ | → && || → assignment.",
+          "ko": "우선순위는 ( ) [ ] → ++ -- → * / % → + - → << >> >>> → 비교 → & ^ | → && || → 대입 순이다."
+        },
+        {
+          "en": "There is >>>, the shift that fills the left with 0, but no <<<. A left shift always fills the empty right side with 0, so a separate operator is not needed.",
+          "ko": "왼쪽을 0으로 채우는 >>>는 있지만 <<<는 없다. 왼쪽 시프트는 빈 오른쪽 자리를 항상 0으로 채우므로 따로 둘 필요가 없다."
+        }
+      ],
+      "key": {"en": "Arithmetic → shift → compare → logic → assign", "ko": "산술 → 시프트 → 비교 → 논리 → 대입"},
+      "metrics": {"key": {"en": "Priority", "ko": "우선순위"}},
+      "show": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6d", "color": "purple"},
+        {"from": "s6d", "to": "s6e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": "1"}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": "2"}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": "3"}},
+        {"at": {"t2": ["s6d", 0]}, "notes": {"s6d": "4"}},
+        {"at": {"t2": ["s6e", 0]}, "notes": {"s6e": "5"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which declaration causes an error?", "ko": "오류가 나는 선언은?"},
+      "choices": ["let a; a = 3;", "const b;", "var c = 1; var c = 2;", "let d = 1; d = 2;"],
+      "answer": 1,
+      "why": {"en": "const must be initialized when declared.", "ko": "const는 선언과 동시에 초기화해야 한다."}
+    },
+    {
+      "q": {"en": "Which is NOT a JavaScript operator?", "ko": "JavaScript의 연산자가 아닌 것은?"},
+      "choices": [">>>", "<<", ">>", "<<<"],
+      "answer": 3,
+      "why": {"en": "A left shift already fills with 0.", "ko": "왼쪽 시프트는 이미 0으로 채우므로 <<<는 없다."}
+    }
+  ]
+}

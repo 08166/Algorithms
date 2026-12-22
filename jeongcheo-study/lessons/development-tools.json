@@ -1,0 +1,306 @@
+{
+  "id": "development-tools",
+  "title": {"en": "Development Tools & IDE", "ko": "개발도구와 IDE"},
+  "subtitle": {"en": "One environment for the whole job", "ko": "개발의 전 과정을 한곳에서"},
+  "learn": [
+    {"en": "Types of development tools", "ko": "개발도구의 종류"},
+    {"en": "Core functions of an IDE", "ko": "IDE의 핵심 기능"},
+    {"en": "Debugging", "ko": "디버깅"},
+    {"en": "Dependency management", "ko": "의존성 관리"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "IDE", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s1b", "label": {"en": "SCM", "ko": "형상 관리"}, "color": "green", "x": -2.4, "y": 2},
+    {"id": "s1c", "label": {"en": "Build", "ko": "빌드/배포"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Framework", "ko": "프레임워크"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "s1e", "label": {"en": "DB modeling", "ko": "DB 모델링"}, "color": "red", "x": 6, "y": 2},
+    {"id": "s2a", "label": {"en": "OS match", "ko": "OS 호환"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Version", "ko": "버전"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "License", "ko": "라이선스"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Patch", "ko": "최신 패치"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Edit", "ko": "편집"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "Compile", "ko": "컴파일"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": {"en": "Debug", "ko": "디버깅"}, "color": "red", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Commit", "ko": "버전 관리"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "Editing", "ko": "편집 지원"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Quality", "ko": "테스트/품질"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Profiling", "ko": "프로파일링"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Extension", "ko": "확장성"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Run", "ko": "실행"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s5b", "label": {"en": "Breakpoint", "ko": "중단점"}, "color": "red", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": {"en": "Step", "ko": "단계 실행"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Watch", "ko": "변수 감시"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": "pom.xml", "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s6b", "label": "Maven", "color": "orange", "x": 0, "y": 0},
+    {"id": "s6c", "label": {"en": "Repository", "ko": "중앙 저장소"}, "color": "purple", "x": 0, "y": -3.4},
+    {"id": "s6d", "label": {"en": "Project", "ko": "프로젝트"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s7a", "label": "Eclipse", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s7b", "label": "Visual Studio", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s7c", "label": "Xcode", "color": "gray", "x": 0.4, "y": 2},
+    {"id": "s7d", "label": "IntelliJ", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s7e", "label": "Android", "color": "green", "x": 6, "y": 2},
+    {"id": "s8a", "label": "JVM", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s8b", "label": "JRE", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s8c", "label": "JDK", "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "line", "ko": "실행 줄"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "library", "ko": "라이브러리"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Tools", "ko": "개발도구"},
+      "kind": "idea",
+      "title": {"en": "Tools that make development easier", "ko": "프로그램을 쉽게 만들도록 돕는 도구"},
+      "body": [
+        {
+          "en": "Development tools help developers build programs easily with the functions and libraries offered by engines and frameworks. In a broad sense, they are all the tools used in making software: compilers, debuggers, build tools, version control, performance analysis, and test tools.",
+          "ko": "개발도구는 엔진이나 프레임워크가 제공하는 함수와 라이브러리를 활용해 프로그램을 쉽게 만들도록 돕는 도구이다. 넓게는 컴파일러, 디버거, 빌드 도구, 버전 관리 도구, 성능 분석 도구, 테스트 도구처럼 소프트웨어 개발에 쓰는 모든 도구를 뜻한다."
+        },
+        {
+          "en": "Types: IDE (Eclipse, Visual Studio, Xcode), configuration management (Git, SVN), build and deployment (Ant, Jenkins), framework (Spring, Django), and DB modeling (ERwin, DA#).",
+          "ko": "종류로 IDE(Eclipse, Visual Studio, Xcode), 형상 관리 도구(Git, SVN), 빌드/배포 도구(Ant, Jenkins), 프레임워크(Spring, Django), DB 모델링 도구(ERwin, DA#)가 있다."
+        }
+      ],
+      "key": {"en": "ERwin, DA# = DB modeling", "ko": "ERwin, DA#은 DB 모델링"},
+      "metrics": {"key": {"en": "5 types", "ko": "5가지 종류"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "frames": [
+        {"notes": {"s1a": "Eclipse"}},
+        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN"}},
+        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins"}},
+        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins", "s1d": "Spring, Django"}},
+        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins", "s1d": "Spring, Django", "s1e": "ERwin, DA#"}}
+      ]
+    },
+    {
+      "short": {"en": "Checks", "ko": "고려사항"},
+      "kind": "problem",
+      "title": {"en": "Before installing a tool", "ko": "도구를 설치하기 전에"},
+      "body": [
+        {
+          "en": "Check compatibility and conflicts with the operating system, and the version in use. For commercial tools, check the number of licenses.",
+          "ko": "운영체제와의 호환성과 충돌 여부, 사용 중인 도구의 버전을 확인한다. 상용 도구는 라이선스 수량도 확인한다."
+        },
+        {
+          "en": "Consider security by applying the latest patches, and check that each tool works normally with the operating system.",
+          "ko": "보안성을 위해 최신 패치가 적용되었는지 보고, 각 도구가 운영체제와 정상적으로 연동되는지 확인한다."
+        }
+      ],
+      "key": {"en": "Compatibility, version, license, patch", "ko": "호환성, 버전, 라이선스, 패치"},
+      "metrics": {"key": {"en": "Compatibility", "ko": "호환성"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "conflict?", "ko": "충돌 여부"}}},
+        {"notes": {"s2a": {"en": "conflict?", "ko": "충돌 여부"}, "s2b": {"en": "check", "ko": "확인"}}},
+        {
+          "notes": {"s2a": {"en": "conflict?", "ko": "충돌 여부"}, "s2b": {"en": "check", "ko": "확인"}, "s2c": {"en": "quantity", "ko": "수량"}}
+        },
+        {
+          "notes": {
+            "s2a": {"en": "conflict?", "ko": "충돌 여부"},
+            "s2b": {"en": "check", "ko": "확인"},
+            "s2c": {"en": "quantity", "ko": "수량"},
+            "s2d": {"en": "security", "ko": "보안성"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "IDE",
+      "kind": "idea",
+      "title": {"en": "Integrated Development Environment", "ko": "통합 개발 환경"},
+      "body": [
+        {
+          "en": "An IDE offers the tools needed for development in a single environment: code editor + compiler or interpreter + debugger + build and run + version control such as Git.",
+          "ko": "IDE는 개발에 필요한 여러 도구를 하나의 환경에서 제공한다. 코드 편집기 + 컴파일러/인터프리터 + 디버거 + 빌드/실행 + 버전 관리(Git 등)로 이루어진다."
+        },
+        {
+          "en": "Its aims are higher productivity, fewer errors, and a consistent development procedure.",
+          "ko": "생산성 향상, 오류 감소, 일관된 개발 절차 지원이 목적이다."
+        }
+      ],
+      "key": {"en": "Edit → build → debug", "ko": "편집 → 빌드 → 디버깅"},
+      "metrics": {"key": "IDE"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "orange"},
+        {"from": "s3c", "to": "s3d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3b", 0]}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "fix", "ko": "수정"}}},
+        {"at": {"t1": ["s3d", 0]}, "notes": {"s3d": "Git"}}
+      ]
+    },
+    {
+      "short": {"en": "Functions", "ko": "핵심 기능"},
+      "kind": "solution",
+      "title": {"en": "From writing to testing", "ko": "작성부터 테스트까지"},
+      "body": [
+        {
+          "en": "Editing: syntax highlighting, IntelliSense, formatting, and code snippets. Build: language and project build scripts, one-click execution. Configuration: Git and SVN integration, change history, branches, and merge.",
+          "ko": "편집 지원은 문법 강조, 지능형 완성(IntelliSense), 코드 포맷팅, 코드 스니펫이다. 컴파일/빌드/실행은 언어와 프로젝트별 빌드 스크립트를 통합해 단일 명령으로 실행한다. 형상 관리는 Git/SVN과 연동해 변경 이력, 브랜치, 병합을 다룬다."
+        },
+        {
+          "en": "Quality: unit tests such as JUnit, static analysis (lint), and coverage. Performance: CPU and memory profiling. Extension: plugins, framework support, LSP (Language Server Protocol), integrated terminal, remote or container development, and emulators.",
+          "ko": "테스트/품질은 JUnit 같은 단위 테스트, 정적 분석(Lint), 코드 커버리지 측정이다. 프로파일링은 CPU와 메모리 사용을 계측한다. 확장성으로 플러그인, 프레임워크 지원, LSP(Language Server Protocol), 통합 터미널, 원격/컨테이너 개발, 에뮬레이터/시뮬레이터가 있다."
+        }
+      ],
+      "key": {"en": "Data center redundancy is not an IDE function", "ko": "데이터 센터 이중화는 IDE 기능이 아니다"},
+      "metrics": {"key": "IntelliSense"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": "IntelliSense"}},
+        {"notes": {"s4a": "IntelliSense", "s4b": "JUnit, lint"}},
+        {"notes": {"s4a": "IntelliSense", "s4b": "JUnit, lint", "s4c": {"en": "CPU, memory", "ko": "CPU, 메모리"}}},
+        {
+          "notes": {
+            "s4a": "IntelliSense",
+            "s4b": "JUnit, lint",
+            "s4c": {"en": "CPU, memory", "ko": "CPU, 메모리"},
+            "s4d": {"en": "plugin, LSP", "ko": "플러그인, LSP"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Debugging", "ko": "디버깅"},
+      "kind": "solution",
+      "title": {"en": "Stop, step, and watch", "ko": "멈추고, 한 단계씩, 값을 본다"},
+      "body": [
+        {
+          "en": "A breakpoint stops the program at a chosen line. From there, Step In enters a function, Step Over runs it as one step, and Step Out returns to the caller.",
+          "ko": "중단점(Breakpoint)은 정한 줄에서 실행을 멈춘다. 그다음 Step In은 함수 안으로 들어가고, Step Over는 함수를 한 단계로 실행하며, Step Out은 함수를 빠져나온다."
+        },
+        {
+          "en": "Watch shows how variables and memory change at each step, so the place where the value goes wrong can be found.",
+          "ko": "변수와 메모리 감시(Watch)로 단계마다 값이 어떻게 바뀌는지 보면서 값이 잘못되는 지점을 찾는다."
+        }
+      ],
+      "key": {"en": "Breakpoint → step → watch", "ko": "중단점 → 단계 실행 → 감시"},
+      "metrics": {"key": {"en": "Breakpoint", "ko": "중단점"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "red"},
+        {"from": "s5c", "to": "s5d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "stops", "ko": "멈춤"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": "in, over, out"}},
+        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "value", "ko": "값 확인"}}}
+      ]
+    },
+    {
+      "short": {"en": "Dependency", "ko": "의존성 관리"},
+      "kind": "solution",
+      "title": {"en": "Libraries fetched automatically", "ko": "라이브러리를 자동으로 가져온다"},
+      "body": [
+        {
+          "en": "A dependency management tool automatically manages the external libraries and modules a project needs. It downloads them, matches the versions, and tracks paths, compatibility, and conflicts.",
+          "ko": "의존성 관리 도구는 프로젝트에 필요한 외부 라이브러리나 모듈을 자동으로 관리한다. 직접 내려받아 버전을 맞추는 번거로움을 줄이고 버전, 경로, 호환성, 충돌을 추적한다."
+        },
+        {
+          "en": "Dependencies are declared in a settings file such as pom.xml or build.gradle, and the tool downloads them from a central repository over the network. Examples are Maven and Gradle (Java, Android), npm (Node.js), and pip (Python).",
+          "ko": "pom.xml, build.gradle 같은 설정 파일에 의존성을 선언하면 네트워크로 중앙 저장소에서 자동으로 내려받는다. Maven(Java), Gradle(Java, Android), npm(Node.js), pip(Python)이 있다."
+        }
+      ],
+      "key": {"en": "Declare, do not download by hand", "ko": "직접 받지 않고 선언한다"},
+      "metrics": {"key": "pom.xml"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6b", "color": "purple"},
+        {"from": "s6b", "to": "s6d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "declare", "ko": "선언"}}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "request", "ko": "요청"}}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "find", "ko": "검색"}}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "download", "ko": "내려받기"}}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": {"en": "added", "ko": "추가"}}}
+      ]
+    },
+    {
+      "short": {"en": "IDE types", "ko": "IDE 종류"},
+      "kind": "recap",
+      "title": {"en": "Which IDE for which work?", "ko": "어떤 개발에 어떤 IDE인가"},
+      "body": [
+        {
+          "en": "Eclipse: an open-source IDE mainly for Java, with many plugins. Visual Studio: Microsoft, C/C++, C#, and .NET. Xcode: Apple, macOS and iOS apps.",
+          "ko": "Eclipse는 Java 기반의 대표적인 오픈소스 IDE로 플러그인이 다양하다. Visual Studio는 마이크로소프트의 IDE로 C/C++, C#, .NET을 지원한다. Xcode는 애플의 macOS와 iOS 앱 개발용이다."
+        },
+        {
+          "en": "IntelliJ IDEA: JetBrains, strong completion and productivity for Java. Android Studio: Google, Android apps. PhpStorm: PHP only.",
+          "ko": "IntelliJ IDEA는 JetBrains의 IDE로 자동 완성이 강력해 Java 개발에 많이 쓴다. Android Studio는 구글의 안드로이드 앱 개발용, PhpStorm은 PHP 전용이다."
+        }
+      ],
+      "key": {"en": "Xcode: iOS. Android Studio: Android.", "ko": "Xcode는 iOS, Android Studio는 안드로이드"},
+      "metrics": {"key": "Eclipse"},
+      "show": ["s7a", "s7b", "s7c", "s7d", "s7e"],
+      "frames": [
+        {"notes": {"s7a": "Java"}},
+        {"notes": {"s7a": "Java", "s7b": "C#, .NET"}},
+        {"notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS"}},
+        {"notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS", "s7d": "JetBrains"}},
+        {"notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS", "s7d": "JetBrains", "s7e": "Google"}}
+      ]
+    },
+    {
+      "short": {"en": "JRE", "ko": "JRE"},
+      "kind": "idea",
+      "title": {"en": "The environment that runs Java", "ko": "Java를 실행하는 환경"},
+      "body": [
+        {
+          "en": "JRE (Java Runtime Environment) is the runtime environment for Java programs. It consists of the JVM (Java Virtual Machine) and libraries.",
+          "ko": "JRE(Java Runtime Environment)는 Java 프로그램을 실행하기 위한 런타임 환경으로 JVM(Java Virtual Machine)과 라이브러리로 구성된다."
+        },
+        {
+          "en": "It is for running programs rather than developing them. To develop, use the JDK, which adds tools such as the compiler.",
+          "ko": "개발보다는 Java 프로그램을 실행하기 위한 것이다. 개발하려면 컴파일러 같은 도구가 더해진 JDK를 쓴다."
+        }
+      ],
+      "key": {"en": "JRE = JVM + libraries", "ko": "JRE = JVM + 라이브러리"},
+      "metrics": {"key": "JRE"},
+      "show": ["s8a", "s8b", "s8c"],
+      "frames": [
+        {"notes": {"s8a": {"en": "virtual machine", "ko": "가상 머신"}}},
+        {"notes": {"s8a": {"en": "virtual machine", "ko": "가상 머신"}, "s8b": {"en": "+ libraries", "ko": "+ 라이브러리"}}},
+        {
+          "notes": {
+            "s8a": {"en": "virtual machine", "ko": "가상 머신"},
+            "s8b": {"en": "+ libraries", "ko": "+ 라이브러리"},
+            "s8c": {"en": "+ compiler", "ko": "+ 컴파일러"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is a DB modeling tool?", "ko": "DB 모델링 도구에 해당하는 것은?"},
+      "choices": ["Jenkins", "ERwin", "SVN", "Django"],
+      "answer": 1,
+      "why": {
+        "en": "Jenkins is for builds, SVN for configuration management, and Django is a framework.",
+        "ko": "Jenkins는 빌드/배포, SVN은 형상 관리, Django는 프레임워크이다."
+      }
+    },
+    {
+      "q": {
+        "en": "In a debugger, which command executes a function call without entering it?",
+        "ko": "디버거에서 함수 안으로 들어가지 않고 호출을 한 단계로 실행하는 것은?"
+      },
+      "choices": ["Step In", "Step Over", "Step Out", "Breakpoint"],
+      "answer": 1,
+      "why": {"en": "Step In enters the function, and Step Out returns from it.", "ko": "Step In은 함수 안으로 들어가고 Step Out은 함수에서 빠져나온다."}
+    }
+  ]
+}

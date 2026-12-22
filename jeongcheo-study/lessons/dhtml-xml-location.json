@@ -1,0 +1,231 @@
+{
+  "id": "dhtml-xml-location",
+  "title": {"en": "DHTML, XML & Location", "ko": "DHTML, XML, Location 객체"},
+  "subtitle": {"en": "Moving pages, portable data, current address", "ko": "움직이는 페이지, 옮기는 데이터, 현재 주소"},
+  "learn": [
+    {"en": "DHTML and CGI", "ko": "DHTML과 CGI"},
+    "XML",
+    {"en": "HTML and XML compared", "ko": "HTML과 XML 비교"},
+    {"en": "Location object", "ko": "Location 객체"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "HTML", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": "CSS", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": "JavaScript", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": "DOM", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Request", "ko": "요청"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "CGI program", "ko": "CGI 프로그램"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "<student>", "color": "purple", "x": 0, "y": 0},
+    {"id": "s3b", "label": "<name>", "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": "<age>", "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": "HTML", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": "<P> = <p>", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "XML", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "<P> ≠ <p>", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "href", "color": "purple", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "hostname", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": "pathname", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": "search", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Current page", "ko": "현재 페이지"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "href = URL", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "New page", "ko": "새 페이지"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "browser", "ko": "브라우저"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "DHTML",
+      "kind": "idea",
+      "title": "HTML + CSS + JavaScript + DOM",
+      "body": [
+        {
+          "en": "DHTML (Dynamic HTML) combines HTML, CSS, JavaScript, and the DOM to change a static page dynamically. Part of the page is updated without loading the whole page again, and it interacts with the user in real time.",
+          "ko": "DHTML(Dynamic HTML)은 HTML, CSS, JavaScript, DOM을 조합해 정적인 웹 페이지를 동적으로 바꾸는 기술이다. 페이지 전체를 다시 불러오지 않고 일부만 갱신하며 사용자와 실시간으로 상호작용한다."
+        },
+        {"en": "It was used in the early web for menus and animations.", "ko": "초기 웹에서 메뉴와 애니메이션을 만드는 데 많이 쓰였다."}
+      ],
+      "key": {"en": "It is a combination, not a new language", "ko": "새로운 언어가 아니라 기술의 조합"},
+      "metrics": {"key": "DHTML"},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "structure", "ko": "구조"}}},
+        {"notes": {"s1a": {"en": "structure", "ko": "구조"}, "s1b": {"en": "style", "ko": "표현"}}},
+        {
+          "notes": {"s1a": {"en": "structure", "ko": "구조"}, "s1b": {"en": "style", "ko": "표현"}, "s1c": {"en": "behavior", "ko": "동작"}}
+        },
+        {
+          "notes": {
+            "s1a": {"en": "structure", "ko": "구조"},
+            "s1b": {"en": "style", "ko": "표현"},
+            "s1c": {"en": "behavior", "ko": "동작"},
+            "s1d": {"en": "access", "ko": "접근"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "CGI",
+      "kind": "problem",
+      "title": {"en": "Work moved from the server to the client", "ko": "서버의 일을 클라이언트로"},
+      "body": [
+        {
+          "en": "CGI (Common Gateway Interface) is a standard interface for exchanging data between a web server and external programs. A program is executed for each user request, so the load on the server is heavy.",
+          "ko": "CGI(Common Gateway Interface)는 웹 서버와 외부 프로그램이 데이터를 주고받는 표준 인터페이스이다. 요청이 올 때마다 프로그램을 실행하므로 서버의 부하가 크다."
+        },
+        {
+          "en": "With DHTML, the client handles work that CGI used to do, which reduces the load on the server.",
+          "ko": "DHTML은 CGI로 처리하던 작업을 클라이언트에서 처리해 서버의 부하를 줄인다."
+        }
+      ],
+      "key": {"en": "CGI: server. DHTML: client.", "ko": "CGI는 서버, DHTML은 클라이언트에서"},
+      "metrics": {"key": "CGI"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "orange"},
+        {"from": "s2c", "to": "s2b", "color": "red"},
+        {"from": "s2b", "to": "s2a", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "receive", "ko": "수신"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "run", "ko": "실행"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "result", "ko": "결과"}}},
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "page", "ko": "페이지"}}}
+      ]
+    },
+    {
+      "short": "XML",
+      "kind": "idea",
+      "title": {"en": "Tags you define yourself", "ko": "태그를 직접 정의한다"},
+      "body": [
+        {
+          "en": "XML (eXtensible Markup Language) is a markup language for storing and exchanging data. Users define the tags themselves.",
+          "ko": "XML(eXtensible Markup Language)은 데이터를 저장하고 전달하기 위한 마크업 언어로, 태그를 사용자가 직접 정의할 수 있다."
+        },
+        {
+          "en": "Tag names are case sensitive, so <Name> and <name> are different. The document is a hierarchical tree, and start and end tags must match. The syntax is strict.",
+          "ko": "태그 이름은 대소문자를 구분해 <Name>과 <name>은 다르다. 문서는 계층적 트리 구조이고 시작 태그와 종료 태그가 반드시 짝을 이루어야 하는 등 문법이 엄격하다."
+        }
+      ],
+      "key": "<name>Kim</name>",
+      "metrics": {"key": "XML"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "purple"}, {"from": "s3a", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "root", "ko": "루트"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": "Kim"}},
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": "21"}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "HTML and XML", "ko": "HTML과 XML"},
+      "body": [
+        {
+          "en": "HTML is for displaying web documents, and its tags are fixed. It does not distinguish uppercase and lowercase.",
+          "ko": "HTML은 웹 문서를 표현하는 것이 목적이고 태그가 정해져 있으며 대소문자를 구분하지 않는다."
+        },
+        {
+          "en": "XML is for storing and exchanging data, its tags can be defined by the user, and it distinguishes uppercase and lowercase.",
+          "ko": "XML은 데이터를 저장하고 교환하는 것이 목적이고 태그를 사용자가 정의할 수 있으며 대소문자를 구분한다."
+        }
+      ],
+      "key": {"en": "HTML: display. XML: data.", "ko": "HTML은 표현, XML은 데이터"},
+      "metrics": {"key": {"en": "Purpose", "ko": "목적"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "fixed tags", "ko": "정해진 태그"}}},
+        {"notes": {"s4a": {"en": "fixed tags", "ko": "정해진 태그"}, "s4b": {"en": "same", "ko": "같음"}}},
+        {
+          "notes": {
+            "s4a": {"en": "fixed tags", "ko": "정해진 태그"},
+            "s4b": {"en": "same", "ko": "같음"},
+            "s4c": {"en": "own tags", "ko": "사용자 정의"}
+          }
+        },
+        {
+          "notes": {
+            "s4a": {"en": "fixed tags", "ko": "정해진 태그"},
+            "s4b": {"en": "same", "ko": "같음"},
+            "s4c": {"en": "own tags", "ko": "사용자 정의"},
+            "s4d": {"en": "different", "ko": "다름"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "Location",
+      "kind": "solution",
+      "title": {"en": "The parts of the current URL", "ko": "현재 URL의 구성"},
+      "body": [
+        {
+          "en": "The Location object holds the URL of the current document and lets a program read and change it. For https://shop.com/cart/view?id=7, href is the whole URL and hostname is shop.com.",
+          "ko": "Location 객체는 현재 문서의 URL 정보를 담고 있으며 이를 읽거나 바꿀 수 있다. https://shop.com/cart/view?id=7에서 href는 전체 URL, hostname은 shop.com이다."
+        },
+        {
+          "en": "pathname is /cart/view, and search is the query string ?id=7.",
+          "ko": "pathname은 경로 /cart/view, search는 쿼리 문자열 ?id=7이다."
+        }
+      ],
+      "key": {"en": "search includes the ?", "ko": "search에는 ?가 포함된다"},
+      "metrics": {"k": "location"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}}},
+        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}, "s5b": "shop.com"}},
+        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}, "s5b": "shop.com", "s5c": "/cart/view"}},
+        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}, "s5b": "shop.com", "s5c": "/cart/view", "s5d": "?id=7"}}
+      ]
+    },
+    {
+      "short": {"en": "Move", "ko": "이동"},
+      "kind": "solution",
+      "title": {"en": "Assign to href to move", "ko": "href에 대입하면 이동한다"},
+      "body": [
+        {
+          "en": "console.log(window.location.href) prints the current URL.",
+          "ko": "console.log(window.location.href)는 현재 페이지의 URL을 출력한다."
+        },
+        {
+          "en": "window.location.href = \"https://example.com\" replaces the URL, and the browser loads that page.",
+          "ko": "window.location.href = \"https://example.com\"처럼 새 주소를 대입하면 브라우저가 그 페이지로 이동한다."
+        }
+      ],
+      "key": {"en": "Read = current. Assign = move.", "ko": "읽으면 현재 주소, 대입하면 이동"},
+      "metrics": {"key": "location.href"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": {"en": "assign", "ko": "대입"}}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": {"en": "loaded", "ko": "이동 완료"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "For https://a.com/b/c?d=1, what is location.pathname?", "ko": "https://a.com/b/c?d=1에서 location.pathname의 값은?"},
+      "choices": ["a.com", "/b/c", "?d=1", "/b/c?d=1"],
+      "answer": 1,
+      "why": {"en": "The query string belongs to search.", "ko": "쿼리 문자열은 search에 해당한다."}
+    },
+    {
+      "q": {"en": "Which statement about XML is wrong?", "ko": "XML에 대한 설명으로 틀린 것은?"},
+      "choices": [
+        {"en": "Users can define tags.", "ko": "태그를 사용자가 정의할 수 있다."},
+        {"en": "It has a tree structure.", "ko": "트리 구조이다."},
+        {"en": "It does not distinguish case.", "ko": "대소문자를 구분하지 않는다."},
+        {"en": "Start and end tags must match.", "ko": "시작 태그와 종료 태그가 짝을 이루어야 한다."}
+      ],
+      "answer": 2,
+      "why": {"en": "XML distinguishes uppercase and lowercase.", "ko": "XML은 대소문자를 구분한다."}
+    }
+  ]
+}

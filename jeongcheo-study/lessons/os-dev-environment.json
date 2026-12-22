@@ -1,0 +1,244 @@
+{
+  "id": "os-dev-environment",
+  "title": {"en": "Operating Systems for Development", "ko": "운영체제별 개발환경"},
+  "subtitle": {"en": "What to choose, install, and look after", "ko": "무엇을 고르고, 설치하고, 관리할까"},
+  "learn": [
+    {"en": "Windows and UNIX environments", "ko": "윈도우와 유닉스 환경"},
+    {"en": "Checks before installation", "ko": "설치 전 확인 사항"},
+    {"en": "Operation standards", "ko": "운용 기준"},
+    "RPO and RTO"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Tools, language", "ko": "도구, 언어"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "OS", "ko": "운영체제"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Program", "ko": "프로그램"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "ASP, ASP.NET", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": "IIS", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": "PHP, JSP", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": "Apache", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Purpose", "ko": "목적"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "HW, SW", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Products", "ko": "제품"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "Windows", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": "Red Hat", "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": "Debian", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": "Gentoo, Arch", "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "License", "ko": "라이선스"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s5b", "label": {"en": "Compatible", "ko": "호환성"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": "EOS", "color": "red", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Patch", "ko": "보안 패치"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "PC", "ko": "개발 PC"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Last backup", "ko": "마지막 백업"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Recovered", "ko": "복구"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "check", "ko": "점검"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "time", "ko": "시간"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Development", "ko": "개발"},
+      "kind": "idea",
+      "title": {"en": "Building on a platform", "ko": "플랫폼 위에 프로그램을 만든다"},
+      "body": [
+        {
+          "en": "Development means building an interface or a program that runs on a platform or operating system, using functions and libraries from an engine or framework and a programming language.",
+          "ko": "개발은 엔진이나 프레임워크가 제공하는 함수, 라이브러리 같은 개발도구와 프로그래밍 언어로 특정 플랫폼이나 운영체제에서 동작하는 프로그램을 만드는 과정이다."
+        },
+        {
+          "en": "The web server, database, and language depend on the operating system, so it is chosen first.",
+          "ko": "운영체제에 따라 웹 서버, 데이터베이스, 프로그래밍 언어가 달라지므로 운영체제를 먼저 정한다."
+        }
+      ],
+      "key": {"en": "OS → web server → DB", "ko": "운영체제 → 웹 서버 → DB"},
+      "metrics": {"key": {"en": "Platform", "ko": "플랫폼"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "libraries", "ko": "라이브러리"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "platform", "ko": "플랫폼"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "runs", "ko": "동작"}}}
+      ]
+    },
+    {
+      "short": {"en": "Windows, UNIX", "ko": "윈도우, 유닉스"},
+      "kind": "idea",
+      "title": {"en": "The two environments compared", "ko": "두 환경의 비교"},
+      "body": [
+        {
+          "en": "Windows (Windows 10, Windows Server) uses ASP, ASP.NET, and the Windows versions of PHP and JSP. The web server is IIS or Apache for Windows, and the database is MS-SQL.",
+          "ko": "윈도우(Windows 10, Windows Server 등)에서는 ASP, ASP.NET, 윈도우용 PHP와 JSP를 쓴다. 웹 서버는 IIS나 Apache for Windows, 데이터베이스는 MS-SQL이다."
+        },
+        {
+          "en": "UNIX (AIX, HP-UX, Solaris, and Linux such as Red Hat and Fedora) uses PHP and JSP. The web server is Apache, and the database is MySQL or Oracle.",
+          "ko": "유닉스 계열(AIX, HP-UX, Solaris, Red Hat과 Fedora 같은 Linux)에서는 PHP와 JSP를 쓴다. 웹 서버는 Apache, 데이터베이스는 MySQL이나 Oracle이다."
+        }
+      ],
+      "key": {"en": "ASP, IIS, MS-SQL = Windows", "ko": "ASP, IIS, MS-SQL은 윈도우"},
+      "metrics": {"key": "IIS ↔ Apache"},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "Windows", "ko": "윈도우"}}},
+        {"notes": {"s2a": {"en": "Windows", "ko": "윈도우"}, "s2b": "MS-SQL"}},
+        {"notes": {"s2a": {"en": "Windows", "ko": "윈도우"}, "s2b": "MS-SQL", "s2c": {"en": "UNIX", "ko": "유닉스"}}},
+        {
+          "notes": {"s2a": {"en": "Windows", "ko": "윈도우"}, "s2b": "MS-SQL", "s2c": {"en": "UNIX", "ko": "유닉스"}, "s2d": "MySQL, Oracle"}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Preparation", "ko": "준비"},
+      "kind": "solution",
+      "title": {"en": "Information needed first", "ko": "구축 전에 필요한 정보"},
+      "body": [
+        {
+          "en": "Understand the purpose of the project and the design of the environment, and select hardware and software that fit the program to be developed.",
+          "ko": "프로젝트의 목적과 구축 설계를 명확히 이해하고, 개발할 프로그램에 맞는 하드웨어와 소프트웨어를 선정한다."
+        },
+        {
+          "en": "Know the performance, license, and ease of use of the products that will be used.",
+          "ko": "개발에 쓸 제품의 성능, 라이선스, 사용 편의성도 파악해 두어야 한다."
+        }
+      ],
+      "key": {"en": "Purpose → fitting HW, SW", "ko": "목적 → 알맞은 HW, SW"},
+      "metrics": {"key": {"en": "Purpose", "ko": "목적"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "design", "ko": "구축 설계"}}},
+        {"notes": {"s3a": {"en": "design", "ko": "구축 설계"}, "s3b": {"en": "selection", "ko": "선정"}}},
+        {
+          "notes": {"s3a": {"en": "design", "ko": "구축 설계"}, "s3b": {"en": "selection", "ko": "선정"}, "s3c": {"en": "license", "ko": "라이선스"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Families", "ko": "계열"},
+      "kind": "idea",
+      "title": {"en": "Windows and Linux families", "ko": "윈도우 계열과 리눅스 계열"},
+      "body": [
+        {
+          "en": "Windows is a commercial system from Microsoft. It is centered on a GUI, easy to use, and common on personal PCs and company servers. Editions include Home, Pro, and Pro for Workstations.",
+          "ko": "윈도우는 마이크로소프트의 상용 운영체제이다. GUI 중심이라 쓰기 쉽고 개인용 PC와 기업용 서버에 많이 쓴다. Home, Pro, Pro for Workstations 등이 있다."
+        },
+        {
+          "en": "Linux and UNIX are centered on the CLI and preferred for servers. They support multiple users and tasks and are stable and secure. Red Hat family: Red Hat, Fedora, CentOS. Debian family: Debian, Ubuntu, Kali, Raspbian. Others: Gentoo, Arch, Slackware.",
+          "ko": "리눅스/유닉스는 주로 오픈소스 기반이고 CLI 중심이라 서버에서 선호한다. 다중 사용자와 다중 작업을 지원하며 안정성과 보안성이 높다. Red Hat 계열은 Red Hat, Fedora, CentOS, Debian 계열은 Debian, Ubuntu, Kali, Raspbian이고 Gentoo, Arch, Slackware도 있다."
+        }
+      ],
+      "key": {"en": "Windows: GUI. Linux: CLI.", "ko": "윈도우는 GUI, 리눅스는 CLI"},
+      "metrics": {"key": "GUI, CLI"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "GUI, paid", "ko": "GUI, 상용"}}},
+        {"notes": {"s4a": {"en": "GUI, paid", "ko": "GUI, 상용"}, "s4b": "Fedora"}},
+        {"notes": {"s4a": {"en": "GUI, paid", "ko": "GUI, 상용"}, "s4b": "Fedora", "s4c": "Ubuntu, Kali"}},
+        {
+          "notes": {
+            "s4a": {"en": "GUI, paid", "ko": "GUI, 상용"},
+            "s4b": "Fedora",
+            "s4c": "Ubuntu, Kali",
+            "s4d": {"en": "others", "ko": "기타"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Installation", "ko": "설치"},
+      "kind": "problem",
+      "title": {"en": "Check before and after installing", "ko": "설치 전과 후에 확인할 것"},
+      "body": [
+        {
+          "en": "For a commercial system, check the license and the number of copies. Check that it is compatible with the IDE and major tools, and that it has not reached EOS (End of Service), the point at which the manufacturer stops support.",
+          "ko": "상용 운영체제는 라이선스와 수량을 확인한다. IDE와 주요 개발 도구가 호환되는지, 제조사의 지원이 끝난 EOS(End of Service) 제품이 아닌지도 확인한다."
+        },
+        {
+          "en": "Check that the latest security patches are applied. After installation, inspect the security vulnerability items and take action.",
+          "ko": "최신 보안 패치가 적용되어 있는지 점검하고, 설치 후에는 보안 취약점 점검 항목에 따라 필요한 조치를 한다."
+        }
+      ],
+      "key": {"en": "Patch right after installation", "ko": "보안 패치는 설치 직후에"},
+      "metrics": {"key": "EOS"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "orange"},
+        {"from": "s5c", "to": "s5d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "quantity", "ko": "수량"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "IDE, tools", "ko": "IDE, 도구"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "support ended", "ko": "지원 종료"}}},
+        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "latest", "ko": "최신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Operation", "ko": "운용"},
+      "kind": "solution",
+      "title": {"en": "Servers and development PCs", "ko": "서버와 개발 PC의 운용 기준"},
+      "body": [
+        {
+          "en": "Defend against intrusion and viruses, check regularly so that the system does not stop, and manage security so that resources are not wasted and important data are not lost.",
+          "ko": "외부 침입과 바이러스에 대응하고, 시스템이 멈추지 않도록 주기적으로 점검하며, 자원이 낭비되거나 중요한 데이터가 유실되지 않도록 관리한다."
+        },
+        {
+          "en": "Server: know the architecture, keep the network diagram and equipment manuals and the start/stop manual, set the backup and update cycle, and prepare for failures. PC: regular backup, security updates, routine tasks, and contacts for problems.",
+          "ko": "서버는 운용 아키텍처와 기능 파악, 네트워크 구성 현황과 장비 매뉴얼 및 가동, 중지 매뉴얼 확보, 백업과 보안 업데이트 주기 설정, 문제 발생 시 대처 방안이 기준이다. 개발 PC는 정기 백업, 보안 업데이트, 시스템 작업의 정례화, 문의처 확보가 기준이다."
+        }
+      ],
+      "key": {"en": "Both: backup and updates", "ko": "공통: 백업과 업데이트"},
+      "metrics": {"key": {"en": "Regular check", "ko": "주기적 점검"}},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}}},
+        {"notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}, "s6b": {"en": "backup, contact", "ko": "백업, 문의처"}}}
+      ]
+    },
+    {
+      "short": "RPO, RTO",
+      "kind": "recap",
+      "title": {"en": "How much, and how long?", "ko": "얼마나 잃고, 얼마 만에 복구하나"},
+      "body": [
+        {
+          "en": "RPO (Recovery Point Objective) is the amount of data loss that can be accepted. If it is one hour, up to one hour of data may be lost.",
+          "ko": "RPO(복구 시점 목표)는 허용할 수 있는 데이터 손실의 범위이다. 1시간이면 최대 1시간 분량의 데이터 손실까지 허용한다는 뜻이다."
+        },
+        {
+          "en": "RTO (Recovery Time Objective) is the time allowed from failure to recovery. Both are key indicators of business continuity planning (BCP), and the backup cycle and strategy depend on them.",
+          "ko": "RTO(복구 시간 목표)는 장애가 난 뒤 서비스를 복구하기까지 허용된 시간이다. 둘 다 업무 연속성 계획(BCP)의 핵심 지표이며, 백업 주기와 전략이 이 값에 따라 달라진다."
+        }
+      ],
+      "key": {"en": "RPO: data. RTO: time.", "ko": "RPO는 데이터, RTO는 시간"},
+      "metrics": {"key": "RPO, RTO"},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7b", "to": "s7c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s7a", 0]}},
+        {"at": {"t3": ["s7b", 0]}, "notes": {"s7b": {"en": "RPO: data lost", "ko": "RPO: 잃은 데이터"}}},
+        {"at": {"t3": ["s7c", 0]}, "notes": {"s7c": {"en": "RTO: time taken", "ko": "RTO: 걸린 시간"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which combination is typical of a Windows development environment?", "ko": "윈도우 개발환경의 대표적인 조합은?"},
+      "choices": ["ASP, IIS, MS-SQL", "JSP, Apache, Oracle", "PHP, Apache, MySQL", "JSP, Tomcat, Solaris"],
+      "answer": 0,
+      "why": {"en": "ASP, IIS, and MS-SQL are Microsoft products.", "ko": "ASP, IIS, MS-SQL은 모두 마이크로소프트의 제품이다."}
+    },
+    {
+      "q": {"en": "What does an RTO of 4 hours mean?", "ko": "RTO가 4시간이라는 것은 무슨 뜻인가?"},
+      "choices": [
+        {"en": "Up to 4 hours of data may be lost.", "ko": "최대 4시간 분량의 데이터를 잃어도 된다."},
+        {"en": "Service must be restored within 4 hours.", "ko": "4시간 안에 서비스를 복구해야 한다."},
+        {"en": "A backup is made every 4 hours.", "ko": "4시간마다 백업한다."},
+        {"en": "Support ends in 4 hours.", "ko": "4시간 뒤 지원이 끝난다."}
+      ],
+      "answer": 1,
+      "why": {"en": "Data loss is RPO, and recovery time is RTO.", "ko": "데이터 손실은 RPO, 복구 시간은 RTO이다."}
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "framework-ioc",
+  "title": {"en": "Frameworks & Inversion of Control", "ko": "프레임워크와 제어의 역흐름"},
+  "subtitle": {"en": "A structure that calls your code", "ko": "내 코드를 불러 주는 뼈대"},
+  "learn": [
+    {"en": "What a framework provides", "ko": "프레임워크가 제공하는 것"},
+    {"en": "Four characteristics", "ko": "네 가지 특징"},
+    {"en": "Inversion of control", "ko": "제어의 역흐름"},
+    "MVC"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Libraries", "ko": "라이브러리"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": "API", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": {"en": "Settings", "ko": "설정 정보"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": {"en": "Structure", "ko": "표준 구조"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Caller", "ko": "사용하는 쪽"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Interface", "ko": "인터페이스"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Component", "ko": "컴포넌트"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "pay( )", "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": "CardPay", "color": "orange", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": "BankPay", "color": "green", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": {"en": "Request", "ko": "요청"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Framework", "ko": "프레임워크"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "My method", "ko": "내 메서드"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 1.5, "y": -3.2},
+    {"id": "s5b", "label": {"en": "Controller", "ko": "컨트롤러"}, "color": "purple", "x": 1.5, "y": 0},
+    {"id": "s5c", "label": {"en": "View", "ko": "뷰"}, "color": "green", "x": -2, "y": 3.5},
+    {"id": "s5d", "label": {"en": "Model", "ko": "모델"}, "color": "blue", "x": 1.5, "y": 3.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Framework", "ko": "프레임워크"},
+      "kind": "idea",
+      "title": {"en": "Frame + Work", "ko": "틀 + 작업"},
+      "body": [
+        {
+          "en": "A framework gives the rules and structure for software development. Ralph Johnson described it as a set of cooperating classes that makes the design and implementation of the concrete parts of software reusable.",
+          "ko": "프레임워크는 소프트웨어 개발에 필요한 규칙과 구조를 제공한다. 랄프 존슨은 소프트웨어의 구체적인 부분에 해당하는 설계와 구현을 재사용할 수 있도록 서로 협업하는 클래스들로 제공하는 것이라고 했다."
+        },
+        {
+          "en": "An application framework is a set of classes and libraries that implements the standard structure of an application on an operating system, providing code libraries, APIs, and settings.",
+          "ko": "애플리케이션 프레임워크는 운영체제에서 응용 프로그램의 표준 구조를 구현하는 클래스와 라이브러리의 모음으로, 코드 라이브러리, API, 설정 정보 등을 제공한다."
+        }
+      ],
+      "key": {"en": "In a broad sense, tools and guides too", "ko": "넓게는 개발을 지원하는 도구와 가이드까지 포함"},
+      "metrics": {"key": {"en": "Reusable structure", "ko": "재사용 구조"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "code", "ko": "코드"}}},
+        {"notes": {"s1a": {"en": "code", "ko": "코드"}, "s1b": {"en": "interface", "ko": "인터페이스"}}},
+        {
+          "notes": {"s1a": {"en": "code", "ko": "코드"}, "s1b": {"en": "interface", "ko": "인터페이스"}, "s1c": {"en": "defaults", "ko": "기본값"}}
+        },
+        {
+          "notes": {
+            "s1a": {"en": "code", "ko": "코드"},
+            "s1b": {"en": "interface", "ko": "인터페이스"},
+            "s1c": {"en": "defaults", "ko": "기본값"},
+            "s1d": {"en": "design", "ko": "설계"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Modularity", "ko": "모듈화"},
+      "kind": "solution",
+      "title": {"en": "Capsules connected by interfaces", "ko": "인터페이스로 캡슐화한다"},
+      "body": [
+        {
+          "en": "Modularity: encapsulation through interfaces keeps the effect of design and implementation changes small and improves quality.",
+          "ko": "모듈화(Modularity)는 인터페이스로 캡슐화해 설계와 구현이 바뀔 때의 영향을 최소화하고 소프트웨어의 품질을 높이는 것이다."
+        },
+        {
+          "en": "Reusability: components that can be used repeatedly through interfaces raise the productivity of developers and the quality of software.",
+          "ko": "재사용성(Reusability)은 인터페이스를 통해 반복해서 쓸 수 있는 컴포넌트를 제공해 개발자의 생산성과 소프트웨어의 품질을 높이는 것이다."
+        }
+      ],
+      "key": {"en": "Change inside, no effect outside", "ko": "안쪽이 바뀌어도 바깥은 그대로"},
+      "metrics": {"key": {"en": "Modularity, Reusability", "ko": "모듈화, 재사용성"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "unchanged", "ko": "그대로"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "fixed", "ko": "고정"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "can change", "ko": "변경 가능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Extensibility", "ko": "확장성"},
+      "kind": "solution",
+      "title": {"en": "Extended through polymorphism", "ko": "다형성으로 확장한다"},
+      "body": [
+        {
+          "en": "Extensibility: interfaces are extended through polymorphism, so an application can add functions and services easily and respond flexibly to change.",
+          "ko": "확장성(Extensibility)은 다형성을 이용해 인터페이스를 확장함으로써 기능과 서비스를 쉽게 추가하고 변화에 유연하게 대응하는 것이다."
+        },
+        {
+          "en": "Polymorphism means that objects of different classes respond differently to the same message or method call. The framework offers a common interface, and developers implement it as needed.",
+          "ko": "다형성은 같은 이름의 메시지나 함수 호출에 객체의 타입마다 다르게 응답하는 성질이다. 프레임워크가 공통 인터페이스를 제공하면 개발자가 요구에 맞게 다르게 구현한다."
+        }
+      ],
+      "key": {"en": "One interface, many implementations", "ko": "인터페이스 하나, 구현 여러 개"},
+      "metrics": {"key": {"en": "Polymorphism", "ko": "다형성"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "card", "ko": "카드 결제"}}},
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "transfer", "ko": "계좌 이체"}}}
+      ]
+    },
+    {
+      "short": {"en": "IoC", "ko": "제어의 역흐름"},
+      "kind": "idea",
+      "title": {"en": "The framework holds the control", "ko": "제어권은 프레임워크에 있다"},
+      "body": [
+        {
+          "en": "With a library, my code calls the library. With a framework, the framework controls the flow and calls the objects and methods I extended. This is inversion of control.",
+          "ko": "라이브러리는 내 코드가 필요할 때 호출한다. 프레임워크에서는 프레임워크가 흐름을 제어하면서 내가 확장한 객체와 메서드를 호출한다. 이를 제어의 역흐름(Inversion of Control)이라 한다."
+        },
+        {
+          "en": "Because the control belongs to the framework, the structure of the applications stays consistent.",
+          "ko": "제어 권한이 프레임워크에 있으므로 애플리케이션의 구조가 일관되게 유지된다."
+        }
+      ],
+      "key": {"en": "Library: I call. Framework: it calls me.", "ko": "라이브러리는 내가 부르고, 프레임워크는 나를 부른다"},
+      "metrics": {"key": "IoC"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "gray"},
+        {"from": "s4b", "to": "s4c", "color": "purple"},
+        {"from": "s4c", "to": "s4b", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "controls", "ko": "흐름 제어"}}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "called", "ko": "호출됨"}}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "result", "ko": "결과"}}}
+      ]
+    },
+    {
+      "short": "MVC",
+      "kind": "solution",
+      "title": {"en": "Model, View, Controller", "ko": "모델, 뷰, 컨트롤러"},
+      "body": [
+        {
+          "en": "MVC is a design pattern that separates the user interface from the business logic. It is the most widely used architecture in web application frameworks.",
+          "ko": "MVC는 사용자 인터페이스와 비즈니스 로직을 분리해 개발하는 설계 패턴으로, 웹 애플리케이션 프레임워크에서 가장 널리 쓰인다."
+        },
+        {
+          "en": "The model handles data and business logic, the view is the screen shown to the user, and the controller receives input and connects the model and the view.",
+          "ko": "모델은 데이터와 비즈니스 로직을 처리하고, 뷰는 사용자에게 보이는 화면이며, 컨트롤러는 입력을 받아 모델과 뷰를 연결한다."
+        }
+      ],
+      "key": {"en": "The controller does not store data itself", "ko": "데이터 저장은 컨트롤러가 직접 하지 않는다"},
+      "metrics": {"key": "MVC"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "gray"},
+        {"from": "s5b", "to": "s5d", "color": "purple"},
+        {"from": "s5d", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "input", "ko": "입력"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "connect", "ko": "연결"}}},
+        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "process", "ko": "데이터 처리"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "result", "ko": "결과"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "screen", "ko": "화면"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which describes inversion of control?", "ko": "제어의 역흐름에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "My code calls the framework whenever it wants.", "ko": "내 코드가 원할 때 프레임워크를 호출한다."},
+        {"en": "The framework calls the code written by the developer.", "ko": "프레임워크가 개발자가 작성한 코드를 호출한다."},
+        {"en": "The database controls the screen.", "ko": "데이터베이스가 화면을 제어한다."},
+        {"en": "Tests run in reverse order.", "ko": "테스트를 거꾸로 실행한다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The flow is controlled by the framework.", "ko": "흐름의 제어권이 프레임워크에 있다."}
+    },
+    {
+      "q": {"en": "In MVC, which part receives user input and connects the other two?", "ko": "MVC에서 사용자의 입력을 받아 나머지 둘을 연결하는 것은?"},
+      "choices": [
+        {"en": "Model", "ko": "모델"},
+        {"en": "View", "ko": "뷰"},
+        {"en": "Controller", "ko": "컨트롤러"},
+        {"en": "Database", "ko": "데이터베이스"}
+      ],
+      "answer": 2,
+      "why": {"en": "The controller links the model and the view.", "ko": "컨트롤러가 모델과 뷰를 연결한다."}
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "if-statement",
+  "title": {"en": "Conditional Statements: if", "ko": "조건문 if"},
+  "subtitle": {"en": "One condition, two paths", "ko": "조건 하나, 갈림길 둘"},
+  "learn": [
+    {"en": "if and if~else", "ko": "if문과 if~else문"},
+    {"en": "Checking several conditions", "ko": "여러 조건을 차례로 검사하기"},
+    {"en": "C, Java and Python syntax", "ko": "C, Java, Python 문법 비교"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "score = 95", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "score >= 90", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Run block", "ko": "블록 실행"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "score >= 90", "color": "orange", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "Block", "ko": "블록"}, "color": "gray", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "Next", "ko": "다음 문장"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": "score >= 80", "color": "orange", "x": 0, "y": 0},
+    {"id": "s3b", "label": {"en": "Pass", "ko": "합격"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": {"en": "Fail", "ko": "불합격"}, "color": "red", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": ">= 90", "color": "red", "x": -4, "y": 2},
+    {"id": "s4b", "label": ">= 80", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": ">= 70", "color": "gray", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "else", "color": "gray", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": ">= 70 first", "ko": ">= 70 먼저"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": {"en": ">= 90 first", "ko": ">= 90 먼저"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": "C", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "Java", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "Python", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"}, {"id": "t2", "label": "score", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Branch", "ko": "분기"},
+      "kind": "idea",
+      "title": {"en": "A condition splits the flow", "ko": "조건이 실행 흐름을 나눈다"},
+      "body": [
+        {
+          "en": "A control statement changes the order in which statements run. if evaluates a condition and branches the flow.",
+          "ko": "제어문은 문장이 실행되는 순서를 바꾼다. if문은 조건식을 평가해 실행 흐름을 분기시킨다."
+        },
+        {
+          "en": "The condition is a comparison or logical expression whose result is true or false.",
+          "ko": "조건식은 결과가 참(true) 또는 거짓(false)이 되는 비교식이나 논리식이다."
+        }
+      ],
+      "key": {"en": "Condition → true or false", "ko": "조건식 → 참 또는 거짓"},
+      "metrics": {"key": {"en": "Branch", "ko": "분기"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "true", "ko": "참"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "grade A", "ko": "A 학점"}}}
+      ]
+    },
+    {
+      "short": "if",
+      "kind": "solution",
+      "title": {"en": "if: run only when true", "ko": "참일 때만 실행한다"},
+      "body": [
+        {
+          "en": "If the condition is true, the statements in the block run. If it is false, the block is skipped and the next statement runs.",
+          "ko": "조건이 참이면 블록 안의 문장을 실행하고, 거짓이면 블록을 건너뛰고 다음 문장을 실행한다."
+        },
+        {
+          "en": "With score = 60, score >= 90 is false, so nothing inside the block is executed.",
+          "ko": "score = 60이면 score >= 90이 거짓이므로 블록 안의 문장은 실행되지 않는다."
+        }
+      ],
+      "key": {"en": "False → skip the block", "ko": "거짓이면 블록을 건너뛴다"},
+      "metrics": {"k": "score = 60"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2c", "color": "orange"}],
+      "frames": [{"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "false", "ko": "거짓"}}}, {"at": {"t1": ["s2c", 0]}}]
+    },
+    {
+      "short": "if~else",
+      "kind": "solution",
+      "title": {"en": "if~else: always one of the two", "ko": "둘 중 하나는 반드시 실행된다"},
+      "body": [
+        {
+          "en": "if~else specifies what to do when the condition is true and what to do when it is false.",
+          "ko": "if~else문은 조건이 참일 때와 거짓일 때 실행할 문장을 각각 지정한다."
+        },
+        {
+          "en": "With score = 75, score >= 80 is false, so the else block runs and prints Fail.",
+          "ko": "score = 75이면 score >= 80이 거짓이므로 else 블록이 실행되어 불합격이 출력된다."
+        }
+      ],
+      "key": {"en": "Exactly one block runs", "ko": "정확히 한 블록만 실행된다"},
+      "metrics": {"k": "score = 75"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3a", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "false", "ko": "거짓"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": "else"}}
+      ]
+    },
+    {
+      "short": "else if",
+      "kind": "solution",
+      "title": {"en": "if~else if~else: check in order", "ko": "여러 조건을 차례로 검사한다"},
+      "body": [
+        {
+          "en": "Several conditions are checked from the top. Only the block of the first true condition runs, and the rest are skipped.",
+          "ko": "여러 조건을 위에서부터 차례로 검사해 처음으로 참이 되는 조건의 블록만 실행하고 나머지는 건너뛴다."
+        },
+        {
+          "en": "If every condition is false, else runs. With score = 85, >= 90 is false and >= 80 is true, so the grade is B.",
+          "ko": "모든 조건이 거짓이면 else 블록을 실행한다. score = 85이면 >= 90은 거짓, >= 80은 참이므로 B 학점이다."
+        }
+      ],
+      "key": {"en": "First true condition only", "ko": "처음 참인 조건 하나만"},
+      "metrics": {"k": "score = 85"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "red"},
+        {"from": "s4b", "to": "s4c", "color": "green"},
+        {"from": "s4c", "to": "s4d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "false", "ko": "거짓"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "B", "ko": "B 학점"}}}
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "순서"},
+      "kind": "problem",
+      "title": {"en": "The order of the conditions matters", "ko": "조건을 적는 순서가 결과를 바꾼다"},
+      "body": [
+        {
+          "en": "If >= 70 is written first, a score of 95 already makes it true. The result is C, and >= 90 is never checked.",
+          "ko": ">= 70을 맨 위에 적으면 95점도 그 조건에서 참이 된다. 결과는 C이고 >= 90은 검사되지도 않는다."
+        },
+        {"en": "For ranges, write the narrowest condition first: 90, 80, 70.", "ko": "범위를 나눌 때는 90, 80, 70처럼 좁은 조건부터 적는다."}
+      ],
+      "key": {"en": "Strict condition first", "ko": "까다로운 조건을 먼저"},
+      "metrics": {"k": "score = 95"},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}}},
+        {"notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}, "s5b": {"en": "A: correct", "ko": "A, 올바름"}}}
+      ]
+    },
+    {
+      "short": {"en": "Syntax", "ko": "문법"},
+      "kind": "recap",
+      "title": {"en": "The same branch in three languages", "ko": "세 언어의 같은 분기"},
+      "body": [
+        {
+          "en": "C and Java put the condition in parentheses and the block in braces: if (a > b) { … } else if (…) { … } else { … }.",
+          "ko": "C와 Java는 조건식을 괄호로, 블록을 중괄호로 묶는다. if (a > b) { … } else if (…) { … } else { … } 형태이다."
+        },
+        {
+          "en": "Python ends the condition with a colon, marks the block by indentation, and uses elif instead of else if.",
+          "ko": "Python은 조건식 뒤에 콜론을 붙이고 들여쓰기로 블록을 나타내며, else if 대신 elif를 쓴다."
+        }
+      ],
+      "key": "else if ↔ elif",
+      "metrics": {"key": "elif"},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": "{ } else if"}},
+        {"notes": {"s6a": "{ } else if", "s6b": "{ } else if"}},
+        {"notes": {"s6a": "{ } else if", "s6b": "{ } else if", "s6c": ": elif"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "In C, x = 5. if (x > 7) printf(\"A\"); else if (x > 3) printf(\"B\"); else if (x > 1) printf(\"C\"); What is printed?",
+        "ko": "C에서 x = 5이다. if (x > 7) printf(\"A\"); else if (x > 3) printf(\"B\"); else if (x > 1) printf(\"C\"); 의 출력은?"
+      },
+      "choices": ["A", "B", "BC", "C"],
+      "answer": 1,
+      "why": {"en": "x > 3 is the first true condition, so the rest are skipped.", "ko": "x > 3이 처음 참이 되는 조건이므로 나머지는 건너뛴다."}
+    },
+    {
+      "q": {"en": "Which keyword does Python use for an additional condition?", "ko": "Python에서 조건을 추가로 검사할 때 쓰는 키워드는?"},
+      "choices": ["elseif", "else if", "elif", "elsif"],
+      "answer": 2,
+      "why": {"en": "Python uses if, elif, else.", "ko": "Python은 if, elif, else를 쓴다."}
+    }
+  ]
+}
