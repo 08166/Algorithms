@@ -1,4 +1,4 @@
-use crate::{model::{Flow, Frame, Lesson, Node}, theme};
+use crate::{model::{Flow, Frame, Lesson, Node, Uml}, theme};
 use leptos::{prelude::*, svg, wasm_bindgen::JsCast, web_sys::SvgsvgElement};
 
 const CX: f64 = 46.0; // 격자 한 칸의 가로 절반
@@ -53,6 +53,18 @@ fn anchors(from: &Node, to: &Node) -> ((f64, f64), (f64, f64)) {
     let face = |x: f64, n: &Node| x.min(n.x + n.w - 0.5).max(n.x + 0.5);
     let (a, b) = if to.w >= from.w { (mid(from), face(mid(from), to)) } else { (face(mid(to), from), mid(to)) };
     ((a, from.y + 0.5), (b, to.y + 0.5))
+}
+
+/// 선 끝에 붙일 모양
+fn line_end(uml: Option<Uml>) -> Option<&'static str> {
+    match uml {
+        None => Some("url(#arrow)"),
+        Some(Uml::Association) => None,
+        Some(Uml::Directed | Uml::Dependency) => Some("url(#open)"),
+        Some(Uml::Generalization | Uml::Realization) => Some("url(#triangle)"),
+        Some(Uml::Aggregation) => Some("url(#diamond)"),
+        Some(Uml::Composition) => Some("url(#filled)"),
+    }
 }
 
 /// 바닥 격자를 따라 한 번 꺾어 가는 길: 출발, 꺾는 곳, 도착.
@@ -252,16 +264,18 @@ pub fn Scene(
                 .iter()
                 .map(|f| {
                     let path = smooth(route(l, &s.show, f));
-                    let dots = ["0s", "-1.1s"].map(|begin| {
+                    // 표기법을 보여 주는 선에는 움직이는 점을 얹지 않는다
+                    let dots = f.uml.is_none().then(|| ["0s", "-1.1s"].map(|begin| {
                         view! {
                             <circle r="4.6" fill=theme::hex(f.color) stroke=OUTLINE stroke-width="1.3">
                                 <animateMotion dur="2.2s" begin=begin repeatCount="indefinite" path=path.clone() />
                             </circle>
                         }
-                    });
+                    }));
+                    let dash = f.uml.is_some_and(Uml::dashed).then_some("7 5");
                     view! {
-                        <path d=path.clone() class="stroke-ink" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
-                        <g class="flow">{dots.into_iter().collect_view()}</g>
+                        <path d=path.clone() class="stroke-ink" stroke-width="1.6" fill="none" stroke-dasharray=dash marker-end=line_end(f.uml) />
+                        <g class="flow">{dots.into_iter().flatten().collect_view()}</g>
                     }
                 })
                 .collect_view()
@@ -360,6 +374,18 @@ pub fn Scene(
                 </mask>
                 <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
                     <path d="M0 0.5L10 5L0 9.5z" class="fill-ink" />
+                </marker>
+                <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M1 1L11 6L1 11" class="stroke-ink" stroke-width="1.5" fill="none" />
+                </marker>
+                <marker id="triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="17" markerHeight="17" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M1 1L11 6L1 11z" class="fill-card stroke-ink" stroke-width="1.2" />
+                </marker>
+                <marker id="diamond" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="24" markerHeight="14.4" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M1 6L10 1L19 6L10 11z" class="fill-card stroke-ink" stroke-width="1.2" />
+                </marker>
+                <marker id="filled" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="24" markerHeight="14.4" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M1 6L10 1L19 6L10 11z" class="fill-ink stroke-ink" stroke-width="1.2" />
                 </marker>
             </defs>
             <g mask="url(#floor)" class="stroke-gridline" stroke-opacity="0.55">{grid}</g>

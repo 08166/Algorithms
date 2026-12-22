@@ -180,6 +180,27 @@ pub struct Flow {
     pub to: String,
     pub color: Color,
     pub label: Option<String>,
+    /// UML 관계를 그릴 때만 쓴다. 없으면 흐름을 나타내는 화살표이다
+    pub uml: Option<Uml>,
+}
+
+/// UML 관계의 표기. 선의 종류와 끝 모양을 정한다
+#[derive(Deserialize, Clone, Copy, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum Uml {
+    Association,
+    Directed,
+    Dependency,
+    Generalization,
+    Realization,
+    Aggregation,
+    Composition,
+}
+
+impl Uml {
+    pub fn dashed(self) -> bool {
+        matches!(self, Uml::Dependency | Uml::Realization)
+    }
 }
 
 #[derive(Deserialize, Clone)]
