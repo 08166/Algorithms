@@ -73,6 +73,11 @@ pub fn read_dark() -> bool {
     }
 }
 
+/// 운영체제에서 동작 줄이기를 켰는지
+pub fn prefers_less_motion() -> bool {
+    window().match_media("(prefers-reduced-motion: reduce)").ok().flatten().is_some_and(|m| m.matches())
+}
+
 pub fn write_dark(dark: bool) {
     write(THEME_KEY, if dark { "dark" } else { "light" });
 }

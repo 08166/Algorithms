@@ -328,27 +328,21 @@ pub fn Scene(
         .with_value(|l| l.tokens.clone())
         .into_iter()
         .map(|t| {
-            // 처음 나타날 때 엉뚱한 곳에서 날아오지 않도록 첫 자리를 구해 둔다
-            let start = lesson.with_value(|l| {
-                let first = l.steps.iter().flat_map(|s| &s.frames).find_map(|f| f.at.get(&t.id));
-                first.map_or((0.0, 0.0), |(n, slot)| spot(find(l, n), *slot))
-            });
             let id = t.id.clone();
-            let place = Memo::new(move |_| {
-                lesson.with_value(|l| {
-                    frame.with(|f| f.at.get(&id).map(|(n, slot)| spot(find(l, n), *slot)))
-                })
-            });
-            // 화면에서 빠질 때는 마지막 자리에서 흐려지도록 이전 위치를 기억한다
-            let last = Memo::new(move |old: Option<&(f64, f64)>| {
-                place.get().or(old.copied()).unwrap_or(start)
+            // (자리, 보이는지, 방금 나타났는지). 사라질 때는 마지막 자리에서 흐려지고,
+            // 다시 나타날 때는 미끄러져 오지 않고 새 자리에서 바로 보인다
+            let place = Memo::new(move |old: Option<&((f64, f64), bool, bool)>| {
+                let (last, visible, _) = old.copied().unwrap_or_default();
+                let at = lesson.with_value(|l| frame.with(|f| f.at.get(&id).map(|(n, slot)| spot(find(l, n), *slot))));
+                at.map_or((last, false, false), |p| (p, true, !visible))
             });
             let w = (text_width(&t.label, 13.0) + 14.0).max(34.0);
             view! {
                 <g
                     class="move"
-                    style:transform=move || { let (x, y) = last.get(); format!("translate({x:.1}px,{y:.1}px)") }
-                    style:opacity=move || if place.get().is_some() { "1" } else { "0" }
+                    style:transform=move || { let (x, y) = place.get().0; format!("translate({x:.1}px,{y:.1}px)") }
+                    style:opacity=move || if place.get().1 { "1" } else { "0" }
+                    style:transition-property=move || if place.get().2 { "opacity" } else { "" }
                     text-anchor="middle"
                 >
                     <rect x=-w / 2.0 y="-15" width=w height="26" rx="13" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.6" />

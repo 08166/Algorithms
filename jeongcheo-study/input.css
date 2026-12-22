@@ -69,7 +69,8 @@
 }
 
 @layer base {
-  body { word-break: keep-all; overflow-wrap: anywhere; @apply bg-paper font-sans text-[13px] leading-[1.4] text-ink antialiased; }
+  /* 코드의 !=, ->가 한 글자로 합쳐지면 배우기 어려워 합자를 끈다 */
+  body { font-variant-ligatures: none; word-break: keep-all; overflow-wrap: anywhere; @apply bg-paper font-sans text-[13px] leading-[1.4] text-ink antialiased; }
   button, summary { @apply cursor-pointer disabled:cursor-default; }
   svg.icon { @apply size-3.5 shrink-0 fill-none stroke-current; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 }
@@ -92,7 +93,7 @@
 }
 
 /* 토큰이 블록 사이를 미끄러지듯 움직이게 한다 */
-.move { transition: transform 0.8s ease, opacity 0.4s ease; }
+.move { transition: transform 0.6s ease, opacity 0.3s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .move { transition: none; }

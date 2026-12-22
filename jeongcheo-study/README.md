@@ -43,7 +43,7 @@ trunk serve --open
 | `src/model.rs` | 학습 내용의 형식 |
 | `src/content.rs` | JSON 읽기, 언어 선택, 내용 검사 |
 | `src/browser.rs` | 주소창과 브라우저 저장소 |
-| `src/player.rs` | 장면 재생, 일시 정지, 다시 보기 |
+| `src/player.rs` | 장면 재생과 자동 반복, 일시 정지, 다시 보기 |
 | `src/theme.rs` | 색 |
 | `src/scene.rs` | 입체 다이어그램 |
 | `src/reading.rs`, `src/lesson.rs` | 레슨의 글 화면, 다이어그램 화면 |
