@@ -1,6 +1,6 @@
 {
   "id": "cpu-scheduling",
-  "title": {"en": "CPU Scheduling", "ko": "CPU 스케줄링"},
+  "title": {"en": "Process Scheduling", "ko": "프로세스 스케줄링"},
   "subtitle": {
     "en": "FCFS, SJF, HRRN, and Round Robin compared on the same workload.",
     "ko": "동일한 작업 부하에서 FCFS, SJF, HRN, 라운드 로빈 비교"
@@ -20,7 +20,7 @@
     {"id": "att", "label": {"en": "Avg. turnaround", "ko": "평균 반환 시간"}}
   ],
   "nodes": [
-    {"id": "queue", "label": {"en": "Ready Queue", "ko": "준비 큐"}, "color": "gray", "x": -1.5, "y": 3, "w": 3},
+    {"id": "queue", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "gray", "x": -1.5, "y": 3, "w": 3},
     {"id": "cpu", "label": "CPU", "color": "blue", "x": 3, "y": 2},
     {"id": "done", "label": {"en": "Completed", "ko": "완료"}, "color": "green", "x": 1.5, "y": -2, "w": 3}
   ],
@@ -41,7 +41,7 @@
         },
         {
           "en": "The CPU scheduler decides which process in the ready queue is allocated the CPU next. Context-switch time is ignored here.",
-          "ko": "CPU 스케줄러는 준비 큐의 프로세스 중 다음에 CPU를 할당할 프로세스를 결정한다. 여기서는 문맥 교환 시간을 무시한다."
+          "ko": "CPU 스케줄러는 준비 상태 큐의 프로세스 중 다음에 CPU를 할당할 프로세스를 결정한다. 여기서는 문맥 교환 시간을 무시한다."
         }
       ],
       "key": {
@@ -50,7 +50,8 @@
       },
       "metrics": {},
       "show": ["queue", "cpu"],
-      "frames": [{"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}}]
+      "frames": [{"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}}],
+      "source": "CH 01, SECTION 04, p. 1-38"
     },
     {
       "short": "FCFS",
@@ -74,7 +75,8 @@
           "bars": 1,
           "notes": {"cpu": {"en": "P1: 10 ms burst", "ko": "P1: 10ms 버스트"}}
         }
-      ]
+      ],
+      "source": "CH 01, SECTION 04, p. 1-40"
     },
     {
       "short": {"en": "FCFS result", "ko": "FCFS 결과"},
@@ -104,7 +106,8 @@
         {"at": {"p1": ["done", 2], "p2": ["cpu", 0], "p3": ["queue", 2]}, "bars": 2},
         {"at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["cpu", 0]}, "bars": 3},
         {"at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["done", 0]}, "bars": 3}
-      ]
+      ],
+      "source": "CH 01, SECTION 04, p. 1-40"
     },
     {
       "short": "SJF",
@@ -138,7 +141,8 @@
         {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 2},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["cpu", 0]}, "bars": 3},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}, "bars": 3}
-      ]
+      ],
+      "source": "CH 01, SECTION 04, p. 1-41"
     },
     {
       "short": "HRRN",
@@ -171,7 +175,8 @@
           "at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]},
           "notes": {"queue": {"en": "P1 starves", "ko": "P1 기아 상태"}}
         }
-      ]
+      ],
+      "source": "CH 01, SECTION 04, p. 1-42"
     },
     {
       "short": {"en": "Round Robin", "ko": "라운드 로빈"},
@@ -180,11 +185,11 @@
       "body": [
         {
           "en": "RR is designed for time-sharing systems. Each process receives the CPU for at most one time quantum q. Here q = 2 ms.",
-          "ko": "라운드 로빈은 시분할 시스템을 위해 설계되었다. 각 프로세스는 최대 한 번의 시간 할당량 q 동안만 CPU를 사용한다. 여기서 q = 2ms이다."
+          "ko": "라운드 로빈은 시분할 시스템을 위해 설계되었다. 각 프로세스는 최대 한 번의 할당 시간 q 동안만 CPU를 사용한다. 여기서 q = 2ms이다."
         },
         {
           "en": "When the quantum expires, the process is preempted and placed at the tail of the ready queue.",
-          "ko": "할당량이 만료되면 프로세스는 선점되어 준비 큐의 맨 뒤로 이동한다."
+          "ko": "할당량이 만료되면 프로세스는 선점되어 준비 상태 큐의 맨 뒤로 이동한다."
         }
       ],
       "key": {
@@ -203,7 +208,8 @@
           "bars": 2,
           "notes": {"queue": {"en": "P1 to tail", "ko": "P1은 큐의 맨 뒤로"}}
         }
-      ]
+      ],
+      "source": "CH 01, SECTION 04, p. 1-39"
     },
     {
       "short": {"en": "RR result", "ko": "RR 결과"},
@@ -242,7 +248,8 @@
         {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 5},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["cpu", 0]}, "bars": 6},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}, "bars": 6}
-      ]
+      ],
+      "source": "CH 01, SECTION 04, p. 1-39"
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -264,7 +271,8 @@
       },
       "metrics": {},
       "show": ["queue", "cpu", "done"],
-      "frames": [{"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}}]
+      "frames": [{"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}}],
+      "source": "CH 01, SECTION 04, p. 1-39"
     }
   ],
   "quiz": [
@@ -274,7 +282,7 @@
       "answer": 3,
       "why": {
         "en": "RR preempts the running process when its time quantum expires.",
-        "ko": "라운드 로빈은 시간 할당량이 만료되면 실행 중인 프로세스를 선점한다."
+        "ko": "라운드 로빈은 할당 시간이 만료되면 실행 중인 프로세스를 선점한다."
       }
     },
     {

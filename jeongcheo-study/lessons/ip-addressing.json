@@ -1,0 +1,457 @@
+{
+  "id": "ip-addressing",
+  "title": {"en": "IP Addressing", "ko": "IP 주소 체계"},
+  "subtitle": {"en": "IPv4 structure, subnet masks, subnetting, and IPv6.", "ko": "IPv4 주소 구조, 서브넷 마스크, 서브네팅, IPv6"},
+  "learn": [
+    {"en": "Address classes", "ko": "주소 클래스"},
+    {"en": "ANDing an address with a mask", "ko": "주소와 마스크의 AND 연산"},
+    {"en": "Splitting a network into subnets", "ko": "네트워크의 서브넷 분할"},
+    {"en": "IPv6 and the transition from IPv4", "ko": "IPv6와 전환 기술"}
+  ],
+  "metrics": [
+    {"id": "net", "label": {"en": "Network", "ko": "네트워크 주소"}},
+    {"id": "bc", "label": {"en": "Broadcast", "ko": "브로드캐스트 주소"}},
+    {"id": "host", "label": {"en": "Usable hosts", "ko": "사용 가능 호스트"}}
+  ],
+  "nodes": [
+    {"id": "ip", "label": {"en": "IP address", "ko": "IP 주소"}, "color": "orange", "x": -1, "y": -0.5, "w": 5},
+    {"id": "mask", "label": {"en": "Subnet mask", "ko": "서브넷 마스크"}, "color": "gray", "x": -1, "y": 2, "w": 5},
+    {"id": "net", "label": {"en": "Network address", "ko": "네트워크 주소"}, "color": "green", "x": -1, "y": 4.5, "w": 5},
+    {"id": "s", "label": {"en": "Sender", "ko": "송신자"}, "color": "orange", "x": -3.5, "y": 2},
+    {"id": "a", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "blue", "x": 0.5, "y": -0.5},
+    {"id": "b", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 2.5, "y": 2},
+    {"id": "c", "label": {"en": "Host C", "ko": "호스트 C"}, "color": "blue", "x": 1, "y": 5},
+    {"id": "v6", "label": {"en": "IPv6 address", "ko": "IPv6 주소"}, "color": "blue", "x": -3, "y": 2, "w": 8},
+    {"id": "l", "label": {"en": "IPv6 network", "ko": "IPv6 통신망"}, "color": "green", "x": -3.8, "y": 2},
+    {"id": "m", "label": {"en": "IPv4 network", "ko": "IPv4 통신망"}, "color": "gray", "x": 0, "y": 2},
+    {"id": "r", "label": {"en": "IPv6 network", "ko": "IPv6 통신망"}, "color": "green", "x": 3.8, "y": 2}
+  ],
+  "tokens": [
+    {"id": "i0", "label": "192", "color": "orange"},
+    {"id": "i1", "label": "168", "color": "orange"},
+    {"id": "i2", "label": "10", "color": "orange"},
+    {"id": "i3", "label": "70", "color": "orange"},
+    {"id": "m0", "label": "255", "color": "gray"},
+    {"id": "m1", "label": "255", "color": "gray"},
+    {"id": "m2", "label": "255", "color": "gray"},
+    {"id": "m3", "label": "0", "color": "gray"},
+    {"id": "m4", "label": "192", "color": "purple"},
+    {"id": "n0", "label": "192", "color": "green"},
+    {"id": "n1", "label": "168", "color": "green"},
+    {"id": "n2", "label": "10", "color": "green"},
+    {"id": "n3", "label": "0", "color": "green"},
+    {"id": "n4", "label": "64", "color": "purple"},
+    {"id": "b4", "label": "127", "color": "red"},
+    {"id": "c24", "label": "/24", "color": "blue"},
+    {"id": "c26", "label": "/26", "color": "purple"},
+    {"id": "u1", "label": "1", "color": "orange"},
+    {"id": "u2", "label": "2", "color": "orange"},
+    {"id": "u3", "label": "3", "color": "orange"},
+    {"id": "k6", "label": "IPv6", "color": "blue"},
+    {"id": "k4", "label": "IPv4", "color": "gray"},
+    {"id": "x0", "label": "2001", "color": "orange"},
+    {"id": "x1", "label": "db8", "color": "orange"},
+    {"id": "x2", "label": "0", "color": "orange"},
+    {"id": "x3", "label": "0", "color": "orange"},
+    {"id": "x4", "label": "0", "color": "orange"},
+    {"id": "x5", "label": "0", "color": "orange"},
+    {"id": "x6", "label": "0", "color": "orange"},
+    {"id": "x7", "label": "1", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "IPv4",
+      "kind": "idea",
+      "title": {"en": "Structure of an IPv4 address", "ko": "IPv4 주소의 구조"},
+      "body": [
+        {
+          "en": "An IPv4 address is a 32-bit number written as four 8-bit octets in decimal, separated by dots.",
+          "ko": "IPv4 주소는 32비트이며, 8비트씩 4개의 옥텟으로 나누어 점으로 구분된 10진수로 표기한다."
+        },
+        {
+          "en": "It consists of a network ID, which identifies the network, and a host ID, which identifies a device on it.",
+          "ko": "통신망을 식별하는 네트워크 ID와 그 안의 장치를 식별하는 호스트 ID로 구성된다."
+        }
+      ],
+      "key": {
+        "en": "Each octet ranges from 0 to 255. 32 bits give 2^32, about 4.3 billion addresses.",
+        "ko": "각 옥텟의 범위는 0~255이다. 32비트로 약 43억 개(2^32)의 주소를 표현한다."
+      },
+      "metrics": {},
+      "show": ["ip"],
+      "frames": [
+        {
+          "at": {"i0": ["ip", 0], "i1": ["ip", 1], "i2": ["ip", 2], "i3": ["ip", 3]},
+          "notes": {"ip": {"en": "8 bits × 4 = 32 bits", "ko": "8비트 × 4 = 32비트"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-88"
+    },
+    {
+      "short": {"en": "Classes", "ko": "클래스"},
+      "kind": "idea",
+      "title": {"en": "Address classes", "ko": "주소 클래스"},
+      "body": [
+        {
+          "en": "The first octet determines the class. A: 0 to 127, B: 128 to 191, C: 192 to 223, D: 224 to 239 (multicast), E: 240 to 255 (reserved).",
+          "ko": "첫 번째 옥텟으로 클래스를 구분한다. A: 0~127, B: 128~191, C: 192~223, D: 224~239(멀티캐스트), E: 240~255(예약)"
+        },
+        {
+          "en": "The default masks are 255.0.0.0 for class A, 255.255.0.0 for B, and 255.255.255.0 for C.",
+          "ko": "기본 서브넷 마스크는 A 클래스 255.0.0.0, B 클래스 255.255.0.0, C 클래스 255.255.255.0이다."
+        }
+      ],
+      "key": {
+        "en": "192.168.10.70 belongs to class C: 24 bits for the network and 8 bits for the host.",
+        "ko": "192.168.10.70은 C 클래스에 속한다. 네트워크 24비트, 호스트 8비트이다."
+      },
+      "metrics": {"host": "2^8 − 2 = 254"},
+      "show": ["ip", "mask"],
+      "frames": [
+        {
+          "at": {"i0": ["ip", 0], "i1": ["ip", 1], "i2": ["ip", 2], "i3": ["ip", 3]},
+          "notes": {"ip": {"en": "192: class C", "ko": "192: C 클래스"}}
+        },
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m3": ["mask", 3],
+            "c24": ["mask", 4]
+          },
+          "notes": {"mask": {"en": "24 one bits", "ko": "1이 24비트"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-90"
+    },
+    {
+      "short": {"en": "Mask", "ko": "마스크"},
+      "kind": "solution",
+      "title": {"en": "The subnet mask", "ko": "서브넷 마스크"},
+      "body": [
+        {
+          "en": "A bitwise AND of the address and the mask gives the network address. Mask bits of 1 keep the network part, and bits of 0 clear the host part.",
+          "ko": "주소와 마스크를 비트 단위로 AND 연산하면 네트워크 주소를 얻는다. 마스크의 1은 네트워크 부분을 유지하고, 0은 호스트 부분을 지운다."
+        },
+        "192.168.10.70 AND 255.255.255.0 = 192.168.10.0"
+      ],
+      "key": {
+        "en": "The all-zeros host is the network address and the all-ones host is the broadcast address, so neither is assigned to a device.",
+        "ko": "호스트 비트가 모두 0이면 네트워크 주소, 모두 1이면 브로드캐스트 주소이므로 장치에 할당하지 않는다."
+      },
+      "metrics": {"net": "192.168.10.0", "bc": "192.168.10.255", "host": "254"},
+      "show": ["ip", "mask", "net"],
+      "frames": [
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m3": ["mask", 3],
+            "c24": ["mask", 4]
+          }
+        },
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m3": ["mask", 3],
+            "c24": ["mask", 4],
+            "n0": ["net", 0],
+            "n1": ["net", 1],
+            "n2": ["net", 2],
+            "n3": ["net", 3]
+          },
+          "notes": {"net": "70 AND 0 = 0"}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-88"
+    },
+    {
+      "short": {"en": "Subnetting", "ko": "서브네팅"},
+      "kind": "solution",
+      "title": {"en": "Borrowing host bits", "ko": "호스트 비트 차용"},
+      "body": [
+        {
+          "en": "Subnetting borrows bits from the host ID to divide one network into several smaller ones. When every subnet has the same size it is called FLSM. Borrowing 2 bits changes /24 to /26 and gives 2^2 = 4 subnets.",
+          "ko": "서브네팅은 호스트 ID의 비트를 빌려 하나의 네트워크를 여러 개로 나눈다. 모든 서브넷의 크기가 같으면 FLSM이라 한다. 2비트를 빌리면 /24가 /26이 되고 2^2 = 4개의 서브넷이 생긴다."
+        },
+        {"en": "The last octet of the mask becomes 11000000, which is 192.", "ko": "마스크의 마지막 옥텟은 11000000, 즉 192가 된다."}
+      ],
+      "key": {
+        "en": "Each subnet has 2^6 = 64 addresses, of which 62 are usable. CIDR writes the mask as a prefix length such as /26.",
+        "ko": "각 서브넷은 2^6 = 64개의 주소를 가지며, 그중 62개를 사용할 수 있다. CIDR은 마스크를 /26처럼 프리픽스 길이로 적는 표기이다."
+      },
+      "metrics": {"host": "2^6 − 2 = 62"},
+      "show": ["ip", "mask"],
+      "frames": [
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m3": ["mask", 3],
+            "c24": ["mask", 4]
+          }
+        },
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m4": ["mask", 3],
+            "c26": ["mask", 4]
+          },
+          "notes": {"mask": {"en": "borrow 2 bits", "ko": "2비트 차용"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-88~1-89"
+    },
+    {
+      "short": {"en": "Find subnet", "ko": "서브넷 계산"},
+      "kind": "solution",
+      "title": {"en": "Finding the subnet of a host", "ko": "호스트가 속한 서브넷 계산"},
+      "body": [
+        {
+          "en": "70 is 01000110 in binary. 01000110 AND 11000000 = 01000000, which is 64. The network address is 192.168.10.64.",
+          "ko": "70은 2진수로 01000110이다. 01000110 AND 11000000 = 01000000, 즉 64이다. 네트워크 주소는 192.168.10.64이다."
+        },
+        {
+          "en": "Setting all 6 host bits to 1 gives 127, so the broadcast address is 192.168.10.127.",
+          "ko": "호스트 6비트를 모두 1로 하면 127이므로 브로드캐스트 주소는 192.168.10.127이다."
+        }
+      ],
+      "key": {
+        "en": "Subnets start at 0, 64, 128, and 192. The host range here is .65 to .126.",
+        "ko": "서브넷은 0, 64, 128, 192에서 시작한다. 이 서브넷의 호스트 범위는 .65~.126이다."
+      },
+      "metrics": {"net": "192.168.10.64", "bc": "192.168.10.127", "host": "62"},
+      "show": ["ip", "mask", "net"],
+      "frames": [
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m4": ["mask", 3],
+            "c26": ["mask", 4]
+          }
+        },
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m4": ["mask", 3],
+            "c26": ["mask", 4],
+            "n0": ["net", 0],
+            "n1": ["net", 1],
+            "n2": ["net", 2],
+            "n4": ["net", 3]
+          },
+          "notes": {"net": "70 AND 192 = 64"}
+        },
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m4": ["mask", 3],
+            "c26": ["mask", 4],
+            "n0": ["net", 0],
+            "n1": ["net", 1],
+            "n2": ["net", 2],
+            "n4": ["net", 3],
+            "b4": ["net", 4]
+          },
+          "notes": {"net": {"en": "64 to 127", "ko": "64~127"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-89"
+    },
+    {
+      "short": {"en": "Cast types", "ko": "전송 유형"},
+      "kind": "idea",
+      "title": {"en": "Unicast, multicast, broadcast, anycast", "ko": "유니캐스트, 멀티캐스트, 브로드캐스트, 애니캐스트"},
+      "body": [
+        {
+          "en": "Unicast: one sender to one receiver. Multicast: to every member of a group.",
+          "ko": "유니캐스트: 송신자 하나가 수신자 하나에게 전송. 멀티캐스트: 그룹에 속한 모든 수신자에게 전송"
+        },
+        {
+          "en": "Broadcast: to every host on the network (IPv4 only). Anycast: to the nearest member of a group (IPv6).",
+          "ko": "브로드캐스트: 같은 통신망의 모든 호스트에게 전송(IPv4에만 있음). 애니캐스트: 그룹에서 가장 가까운 수신자 하나에게 전송(IPv6)"
+        }
+      ],
+      "key": {
+        "en": "IPv4: unicast, multicast, broadcast. IPv6: unicast, multicast, anycast.",
+        "ko": "IPv4: 유니캐스트, 멀티캐스트, 브로드캐스트. IPv6: 유니캐스트, 멀티캐스트, 애니캐스트"
+      },
+      "metrics": {},
+      "show": ["s", "a", "b", "c"],
+      "flows": [
+        {"from": "s", "to": "a", "color": "orange"},
+        {"from": "s", "to": "b", "color": "orange"},
+        {"from": "s", "to": "c", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"u1": ["s", 0]}, "notes": {"a": {"en": "unicast", "ko": "유니캐스트"}}},
+        {"at": {"u1": ["a", 0]}, "notes": {"a": {"en": "unicast", "ko": "유니캐스트"}}},
+        {"at": {"u1": ["s", -0.35], "u2": ["s", 0.35]}},
+        {"at": {"u1": ["a", 0], "u2": ["b", 0]}, "notes": {"s": {"en": "multicast", "ko": "멀티캐스트"}}},
+        {"at": {"u1": ["s", -0.5], "u2": ["s", 0], "u3": ["s", 0.5]}},
+        {"at": {"u1": ["a", 0], "u2": ["b", 0], "u3": ["c", 0]}, "notes": {"s": {"en": "broadcast", "ko": "브로드캐스트"}}},
+        {"at": {"u1": ["s", 0]}},
+        {"at": {"u1": ["a", 0]}, "notes": {"a": {"en": "anycast: nearest", "ko": "애니캐스트: 가장 가까운 곳"}}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-90~1-91"
+    },
+    {
+      "short": "IPv6",
+      "kind": "idea",
+      "title": {"en": "Structure of an IPv6 address", "ko": "IPv6 주소의 구조"},
+      "body": [
+        {
+          "en": "An IPv6 address has 128 bits, written as eight groups of four hexadecimal digits separated by colons. Leading zeros may be omitted, and one run of zero groups may be written as ::.",
+          "ko": "IPv6 주소는 128비트이며, 16진수 4자리씩 8개 그룹을 콜론으로 구분한다. 각 그룹의 앞쪽 0은 생략할 수 있고, 연속된 0 그룹은 한 번만 ::로 줄여 쓴다."
+        },
+        {
+          "en": "The basic header has a fixed length of 40 bytes. Optional functions, including security, move to extension headers.",
+          "ko": "기본 헤더는 40바이트로 고정되어 있다. 보안을 비롯한 부가 기능은 확장 헤더로 옮겼다."
+        }
+      ],
+      "key": {"en": "IPv6 has no broadcast and no address classes.", "ko": "IPv6에는 브로드캐스트와 주소 클래스가 없다."},
+      "metrics": {"host": "2^128"},
+      "show": ["v6"],
+      "frames": [
+        {
+          "at": {
+            "x0": ["v6", 0],
+            "x1": ["v6", 1],
+            "x2": ["v6", 2],
+            "x3": ["v6", 3],
+            "x4": ["v6", 4],
+            "x5": ["v6", 5],
+            "x6": ["v6", 6],
+            "x7": ["v6", 7]
+          },
+          "notes": {"v6": {"en": "16 bits × 8 = 128 bits", "ko": "16비트 × 8 = 128비트"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-91~1-92"
+    },
+    {
+      "short": {"en": "Transition", "ko": "전환 기술"},
+      "kind": "solution",
+      "title": {"en": "From IPv4 to IPv6", "ko": "IPv4에서 IPv6로 전환"},
+      "body": [
+        {
+          "en": "Dual stack: a device runs IPv4 and IPv6 together. Tunneling: an IPv6 packet is carried inside an IPv4 packet across an IPv4 network.",
+          "ko": "듀얼 스택: 한 장치에서 IPv4와 IPv6를 함께 사용한다. 터널링: IPv6 패킷을 IPv4 패킷 안에 넣어 IPv4 통신망을 통과시킨다."
+        },
+        {
+          "en": "Header translation: a converter changes the header between the two versions.",
+          "ko": "헤더 변환: 변환 장치가 두 버전 사이에서 헤더를 바꾼다."
+        }
+      ],
+      "metrics": {},
+      "show": ["l", "m", "r"],
+      "flows": [{"from": "l", "to": "m", "color": "blue"}, {"from": "m", "to": "r", "color": "blue"}],
+      "frames": [
+        {"at": {"k6": ["l", 0]}, "notes": {"l": {"en": "IPv6 packet", "ko": "IPv6 패킷"}}},
+        {"at": {"k4": ["m", 0]}, "notes": {"m": "IPv4[ IPv6 ]"}},
+        {"at": {"k6": ["r", 0]}, "notes": {"r": {"en": "IPv4 header removed", "ko": "IPv4 헤더 제거"}}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-91"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Network address = address AND mask. Broadcast address = host bits all 1. Usable hosts = 2^h − 2, where h is the number of host bits.",
+          "ko": "네트워크 주소 = 주소 AND 마스크, 브로드캐스트 주소 = 호스트 비트가 모두 1, 사용 가능 호스트 수 = 2^h − 2 (h: 호스트 비트 수)"
+        },
+        {
+          "en": "Transition from IPv4 to IPv6 uses dual stack, tunneling, and header translation.",
+          "ko": "IPv4에서 IPv6로의 전환 기술에는 듀얼 스택, 터널링, 헤더 변환이 있다."
+        }
+      ],
+      "key": {
+        "en": "IPv4 has 32 bits and a variable header. IPv6 has 128 bits and a fixed 40-byte header.",
+        "ko": "IPv4는 32비트에 가변 길이 헤더, IPv6는 128비트에 40바이트 고정 헤더를 사용한다."
+      },
+      "metrics": {"net": "192.168.10.64", "bc": "192.168.10.127", "host": "62"},
+      "show": ["ip", "mask", "net"],
+      "frames": [
+        {
+          "at": {
+            "i0": ["ip", 0],
+            "i1": ["ip", 1],
+            "i2": ["ip", 2],
+            "i3": ["ip", 3],
+            "m0": ["mask", 0],
+            "m1": ["mask", 1],
+            "m2": ["mask", 2],
+            "m4": ["mask", 3],
+            "c26": ["mask", 4],
+            "n0": ["net", 0],
+            "n1": ["net", 1],
+            "n2": ["net", 2],
+            "n4": ["net", 3]
+          }
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-88~1-92"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the network address of 192.168.1.130/26?", "ko": "192.168.1.130/26의 네트워크 주소는?"},
+      "choices": ["192.168.1.0", "192.168.1.64", "192.168.1.128", "192.168.1.192"],
+      "answer": 2,
+      "why": "130 AND 192 = 128"
+    },
+    {
+      "q": {"en": "How many bits are in an IPv6 address?", "ko": "IPv6 주소의 비트 수는?"},
+      "choices": ["32", "64", "128", "256"],
+      "answer": 2,
+      "why": {"en": "Eight groups of 16 bits make 128 bits.", "ko": "16비트씩 8개 그룹으로 128비트이다."}
+    }
+  ]
+}

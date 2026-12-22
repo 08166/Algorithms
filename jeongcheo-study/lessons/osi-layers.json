@@ -1,0 +1,254 @@
+{
+  "id": "osi-layers",
+  "title": {"en": "OSI Reference Model", "ko": "OSI 참조 모델"},
+  "subtitle": {"en": "Encapsulation and decapsulation through the seven layers.", "ko": "7개 계층을 거치는 캡슐화와 역캡슐화"},
+  "learn": [
+    {"en": "The function of each layer", "ko": "각 계층의 기능"},
+    {"en": "Encapsulation and PDUs", "ko": "캡슐화와 프로토콜 데이터 단위(PDU)"},
+    {"en": "What switches and routers process", "ko": "스위치와 라우터가 처리하는 계층"}
+  ],
+  "metrics": [{"id": "layer", "label": {"en": "Layer", "ko": "계층"}}, {"id": "pdu", "label": {"en": "PDU", "ko": "데이터 단위"}}],
+  "nodes": [
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -2.5, "y": 1, "w": 5},
+    {"id": "r", "label": {"en": "Router", "ko": "라우터"}, "color": "gray", "x": 4, "y": 1},
+    {"id": "d", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "green", "x": 2, "y": 3.5, "w": 5}
+  ],
+  "tokens": [
+    {"id": "h2", "label": "H2", "color": "purple"},
+    {"id": "h3", "label": "H3", "color": "blue"},
+    {"id": "h4", "label": "H4", "color": "green"},
+    {"id": "data", "label": "Data", "color": "orange"},
+    {"id": "t2", "label": "T2", "color": "purple"},
+    {"id": "f", "label": "Frame", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "7 layers", "ko": "7계층"},
+      "kind": "idea",
+      "title": {"en": "The seven layers", "ko": "7개의 계층"},
+      "body": [
+        {
+          "en": "The OSI model, published by ISO, divides communication into seven layers. Each layer uses the service of the layer below and serves the layer above.",
+          "ko": "ISO가 제정한 OSI 참조 모델은 통신 기능을 7개 계층으로 나눈다. 각 계층은 하위 계층의 서비스를 이용하고 상위 계층에 서비스를 제공한다."
+        },
+        {
+          "en": "From layer 7 down to 1: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
+          "ko": "7계층부터 1계층까지: 응용, 표현, 세션, 전송, 네트워크, 데이터 링크, 물리"
+        }
+      ],
+      "key": {
+        "en": "Peer layers communicate by a protocol. Adjacent layers communicate through an interface.",
+        "ko": "동일 계층 간에는 프로토콜로, 인접 계층 간에는 인터페이스로 통신한다."
+      },
+      "metrics": {},
+      "show": ["s", "r", "d"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}, {"from": "r", "to": "d", "color": "orange"}],
+      "frames": [{"at": {"data": ["s", 3]}}],
+      "source": "CH 02, SECTION 02, p. 1-75~1-76"
+    },
+    {
+      "short": {"en": "L7 to L5", "ko": "7~5계층"},
+      "kind": "idea",
+      "title": {"en": "Application, Presentation, Session", "ko": "응용, 표현, 세션 계층"},
+      "body": [
+        {
+          "en": "The application layer provides services such as HTTP, FTP, and SMTP to user processes. The presentation layer handles code conversion, encryption, and compression.",
+          "ko": "응용 계층은 HTTP, FTP, SMTP 등의 서비스를 사용자 프로세스에 제공한다. 표현 계층은 코드 변환, 암호화, 압축을 담당한다."
+        },
+        {
+          "en": "The session layer establishes and releases the dialog between applications. It inserts synchronization points so that a transfer can resume from the last point after a failure.",
+          "ko": "세션 계층은 응용 간 대화의 설정과 해제를 담당한다. 전송 중에 동기점(Synchronization Point)을 두어, 오류가 나면 마지막 동기점부터 다시 전송할 수 있게 한다."
+        }
+      ],
+      "key": {
+        "en": "Application-layer protocols: HTTP, FTP, SMTP, Telnet, DNS.",
+        "ko": "응용 계층 프로토콜: HTTP, FTP, SMTP, Telnet, DNS"
+      },
+      "metrics": {"layer": "7, 6, 5", "pdu": {"en": "Data, message", "ko": "데이터, 메시지"}},
+      "show": ["s"],
+      "frames": [{"at": {"data": ["s", 3]}, "notes": {"s": {"en": "user data", "ko": "사용자 데이터"}}}],
+      "source": "CH 02, SECTION 02, p. 1-77"
+    },
+    {
+      "short": {"en": "L4", "ko": "4계층"},
+      "kind": "idea",
+      "title": {"en": "Transport layer", "ko": "전송 계층"},
+      "body": [
+        {
+          "en": "The transport layer provides end-to-end delivery between processes. It adds a header (H4) with the source and destination port numbers.",
+          "ko": "전송 계층은 프로세스 간의 종단 간(End-to-End) 전달을 제공한다. 송신 포트와 수신 포트 번호가 담긴 헤더(H4)를 추가한다."
+        },
+        {
+          "en": "TCP also provides segmentation, error control, and flow control at this layer.",
+          "ko": "TCP는 이 계층에서 분할, 오류 제어, 흐름 제어도 제공한다."
+        }
+      ],
+      "key": {"en": "Protocols: TCP, UDP.", "ko": "프로토콜: TCP, UDP"},
+      "metrics": {"layer": {"en": "4 Transport", "ko": "4 전송"}, "pdu": {"en": "Segment", "ko": "세그먼트"}},
+      "show": ["s"],
+      "frames": [
+        {"at": {"data": ["s", 3]}},
+        {"at": {"data": ["s", 3], "h4": ["s", 2]}, "notes": {"s": {"en": "port numbers", "ko": "포트 번호"}}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-76"
+    },
+    {
+      "short": {"en": "L3", "ko": "3계층"},
+      "kind": "idea",
+      "title": {"en": "Network layer", "ko": "네트워크 계층"},
+      "body": [
+        {
+          "en": "The network layer routes packets across networks from the source host to the destination host.",
+          "ko": "네트워크 계층은 송신 호스트에서 수신 호스트까지 여러 통신망을 거쳐 패킷을 전달하며 경로를 설정한다."
+        },
+        {
+          "en": "Its header (H3) carries the source and destination IP addresses.",
+          "ko": "헤더(H3)에는 송신 IP 주소와 수신 IP 주소가 담긴다."
+        }
+      ],
+      "key": {"en": "Protocols: IP, ICMP, IGMP, X.25.", "ko": "프로토콜: IP, ICMP, IGMP, X.25"},
+      "metrics": {"layer": {"en": "3 Network", "ko": "3 네트워크"}, "pdu": {"en": "Packet", "ko": "패킷"}},
+      "show": ["s"],
+      "frames": [
+        {"at": {"data": ["s", 3], "h4": ["s", 2]}},
+        {
+          "at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1]},
+          "notes": {"s": {"en": "IP addresses", "ko": "IP 주소"}}
+        }
+      ],
+      "source": "CH 02, SECTION 02, p. 1-76"
+    },
+    {
+      "short": {"en": "L2, L1", "ko": "2, 1계층"},
+      "kind": "idea",
+      "title": {"en": "Data link and physical layers", "ko": "데이터 링크 계층과 물리 계층"},
+      "body": [
+        {
+          "en": "The data link layer transfers frames between adjacent nodes. It adds MAC addresses in the header (H2) and an error-detecting code in the trailer (T2).",
+          "ko": "데이터 링크 계층은 인접 노드 간에 프레임을 전송한다. 헤더(H2)에 MAC 주소를, 트레일러(T2)에 오류 검출 부호를 추가한다."
+        },
+        {
+          "en": "The physical layer transmits the bits as signals. It defines the mechanical, electrical, functional, and procedural characteristics of the medium. Protocols: HDLC, PPP, LLC, LAPB, LAPD at layer 2, and RS-232C, V.24, X.21 at layer 1.",
+          "ko": "물리 계층은 비트를 신호로 전송한다. 전송 매체의 기계적, 전기적, 기능적, 절차적 특성을 정의한다. 2계층 프로토콜은 HDLC, PPP, LLC, LAPB, LAPD이고, 1계층 프로토콜은 RS-232C, V.24, X.21이다."
+        }
+      ],
+      "key": {
+        "en": "Encapsulation: each layer adds its own control information to the data from the layer above.",
+        "ko": "캡슐화: 각 계층이 상위 계층의 데이터에 자신의 제어 정보를 추가하는 과정"
+      },
+      "metrics": {"layer": "2 → 1", "pdu": {"en": "Frame → bits", "ko": "프레임 → 비트"}},
+      "show": ["s"],
+      "frames": [
+        {"at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1]}},
+        {
+          "at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1], "h2": ["s", 0], "t2": ["s", 4]},
+          "notes": {"s": "MAC + FCS"}
+        }
+      ],
+      "source": "CH 02, SECTION 02, p. 1-76"
+    },
+    {
+      "short": {"en": "Router", "ko": "라우터"},
+      "kind": "solution",
+      "title": {"en": "Forwarding at a router", "ko": "라우터의 전달"},
+      "body": [
+        {
+          "en": "The router removes the incoming frame header and reads the destination IP address in H3. It then builds a new frame for the next link.",
+          "ko": "라우터는 수신한 프레임의 헤더를 제거하고 H3의 수신 IP 주소를 읽는다. 이어서 다음 링크를 위한 새로운 프레임을 만든다."
+        },
+        {
+          "en": "The MAC addresses change at every hop. The IP addresses stay the same unless NAT is used.",
+          "ko": "MAC 주소는 홉마다 바뀌지만, NAT를 사용하지 않는 한 IP 주소는 바뀌지 않는다."
+        }
+      ],
+      "key": {
+        "en": "L1: repeater, hub. L2: bridge, switch. L3: router. L4 and above: gateway (up to L7).",
+        "ko": "1계층: 리피터, 허브. 2계층: 브리지, 스위치. 3계층: 라우터. 전 계층(주로 4~7계층): 게이트웨이"
+      },
+      "metrics": {"layer": "1 → 3 → 1", "pdu": {"en": "Frame", "ko": "프레임"}},
+      "show": ["s", "r", "d"],
+      "flows": [{"from": "s", "to": "r", "color": "purple"}, {"from": "r", "to": "d", "color": "purple"}],
+      "frames": [
+        {"at": {"f": ["s", 4]}},
+        {"at": {"f": ["r", 0]}, "notes": {"r": {"en": "reads H3, new H2", "ko": "H3 확인, H2 교체"}}},
+        {"at": {"f": ["d", 0]}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-77"
+    },
+    {
+      "short": {"en": "Receiver", "ko": "수신"},
+      "kind": "solution",
+      "title": {"en": "Decapsulation", "ko": "역캡슐화"},
+      "body": [
+        {
+          "en": "The receiver processes the layers in reverse order. Each layer reads and removes the header added by its peer.",
+          "ko": "수신 측은 역순으로 처리한다. 각 계층은 송신 측의 동일 계층이 추가한 헤더를 읽고 제거한다."
+        },
+        {
+          "en": "Layer 2 checks for errors, layer 3 checks the IP address, and layer 4 uses the port number to select the process.",
+          "ko": "2계층은 오류를 검사하고, 3계층은 IP 주소를 확인하며, 4계층은 포트 번호로 프로세스를 선택한다."
+        }
+      ],
+      "metrics": {"layer": "1 → 7", "pdu": {"en": "Bits → data", "ko": "비트 → 데이터"}},
+      "show": ["d"],
+      "frames": [
+        {"at": {"data": ["d", 3], "h4": ["d", 2], "h3": ["d", 1], "h2": ["d", 0], "t2": ["d", 4]}},
+        {
+          "at": {"data": ["d", 3], "h4": ["d", 2], "h3": ["d", 1]},
+          "notes": {"d": {"en": "L2: error check", "ko": "2계층: 오류 검사"}}
+        },
+        {"at": {"data": ["d", 3], "h4": ["d", 2]}, "notes": {"d": {"en": "L3: IP address", "ko": "3계층: IP 주소"}}},
+        {"at": {"data": ["d", 3]}, "notes": {"d": {"en": "L4: port → process", "ko": "4계층: 포트 → 프로세스"}}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-76"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "PDU by layer", "ko": "계층별 데이터 단위"},
+      "body": [
+        {
+          "en": "Layers 7 and 6: data. Layer 5: message. Layer 4: segment. Layer 3: packet. Layer 2: frame. Layer 1: bit.",
+          "ko": "7~6계층: 데이터, 5계층: 메시지, 4계층: 세그먼트, 3계층: 패킷, 2계층: 프레임, 1계층: 비트"
+        },
+        {
+          "en": "The TCP/IP model combines layers 7 to 5 into one application layer and layers 2 and 1 into the link layer (also called network access).",
+          "ko": "TCP/IP 모델은 7~5계층을 응용 계층 하나로, 2~1계층을 링크 계층(네트워크 액세스 계층)으로 통합한다."
+        }
+      ],
+      "key": {
+        "en": "Transport is end to end, network is host to host, and data link is node to node.",
+        "ko": "전송 계층은 종단 간, 네트워크 계층은 호스트 간, 데이터 링크 계층은 인접 노드 간 전달을 담당한다."
+      },
+      "metrics": {},
+      "show": ["s", "r", "d"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}, {"from": "r", "to": "d", "color": "orange"}],
+      "frames": [{"at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1], "h2": ["s", 0], "t2": ["s", 4]}}],
+      "source": "CH 02, SECTION 02, p. 1-76"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which layer performs encryption, compression, and code conversion?", "ko": "암호화, 압축, 코드 변환을 담당하는 계층은?"},
+      "choices": [
+        {"en": "Session", "ko": "세션 계층"},
+        {"en": "Presentation", "ko": "표현 계층"},
+        {"en": "Transport", "ko": "전송 계층"},
+        {"en": "Application", "ko": "응용 계층"}
+      ],
+      "answer": 1,
+      "why": {"en": "The presentation layer (layer 6) handles the format of the data.", "ko": "표현 계층(6계층)은 데이터의 표현 형식을 다룬다."}
+    },
+    {
+      "q": {"en": "What is the PDU of the data link layer?", "ko": "데이터 링크 계층의 데이터 단위(PDU)는?"},
+      "choices": [
+        {"en": "Segment", "ko": "세그먼트"},
+        {"en": "Packet", "ko": "패킷"},
+        {"en": "Frame", "ko": "프레임"},
+        {"en": "Bit", "ko": "비트"}
+      ],
+      "answer": 2,
+      "why": {"en": "Segment is layer 4, packet is layer 3, and bit is layer 1.", "ko": "세그먼트는 4계층, 패킷은 3계층, 비트는 1계층이다."}
+    }
+  ]
+}

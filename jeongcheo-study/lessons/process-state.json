@@ -8,7 +8,7 @@
   "learn": [
     {"en": "Program vs. process, and the PCB", "ko": "프로그램과 프로세스의 차이, PCB"},
     {"en": "The five process states", "ko": "프로세스의 5가지 상태"},
-    {"en": "Dispatch, timeout, block, wakeup", "ko": "디스패치, 시간 할당량 만료, 블록, 웨이크업"},
+    {"en": "Dispatch, timeout, block, wakeup", "ko": "디스패치, 할당 시간 종료, 블록, 웨이크업"},
     {"en": "Context switching and its overhead", "ko": "문맥 교환과 오버헤드"}
   ],
   "metrics": [
@@ -18,7 +18,7 @@
   ],
   "nodes": [
     {"id": "new", "label": {"en": "New", "ko": "생성"}, "color": "gray", "x": -3.25, "y": 2},
-    {"id": "ready", "label": {"en": "Ready Queue", "ko": "준비 큐"}, "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
+    {"id": "ready", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
     {"id": "run", "label": {"en": "Running", "ko": "실행"}, "color": "blue", "x": 3, "y": 0},
     {"id": "wait", "label": {"en": "Waiting", "ko": "대기"}, "color": "purple", "x": 4, "y": 4},
     {"id": "exit", "label": {"en": "Terminated", "ko": "종료"}, "color": "green", "x": 3, "y": -2.5}
@@ -45,7 +45,8 @@
       },
       "metrics": {"music": {"en": "New", "ko": "생성"}, "event": {"en": "create", "ko": "생성"}},
       "show": ["new"],
-      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": {"en": "PCB allocated", "ko": "PCB 할당"}}}]
+      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": {"en": "PCB allocated", "ko": "PCB 할당"}}}],
+      "source": "CH 01, SECTION 02, p. 1-29"
     },
     {
       "short": {"en": "Admit", "ko": "승인"},
@@ -54,11 +55,11 @@
       "body": [
         {
           "en": "The long-term (job) scheduler admits the process into main memory and places it in the ready queue.",
-          "ko": "장기 스케줄러(작업 스케줄러)가 프로세스를 주기억장치에 적재하고 준비 큐에 넣는다."
+          "ko": "장기 스케줄러(작업 스케줄러)가 프로세스를 주기억장치에 적재하고 준비 상태 큐에 넣는다."
         },
         {
           "en": "A ready process has every resource it needs except the CPU. The ready queue is typically implemented as a linked list of PCBs.",
-          "ko": "준비 상태의 프로세스는 CPU를 제외한 모든 자원을 확보한 상태이다. 준비 큐는 일반적으로 PCB의 연결 리스트로 구현한다."
+          "ko": "준비 상태의 프로세스는 CPU를 제외한 모든 자원을 확보한 상태이다. 준비 상태 큐는 일반적으로 PCB의 연결 리스트로 구현한다."
         }
       ],
       "key": {
@@ -72,7 +73,8 @@
         {"at": {"m": ["new", 0]}},
         {"at": {"m": ["ready", 2], "t": ["new", 0]}},
         {"at": {"m": ["ready", 2], "t": ["ready", 1]}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-29"
     },
     {
       "short": {"en": "Dispatch", "ko": "디스패치"},
@@ -81,7 +83,7 @@
       "body": [
         {
           "en": "The short-term (CPU) scheduler selects a process from the ready queue, and the dispatcher gives it control of the CPU.",
-          "ko": "단기 스케줄러(CPU 스케줄러)가 준비 큐에서 프로세스를 선택하고, 디스패처가 CPU 제어권을 넘겨준다."
+          "ko": "단기 스케줄러(CPU 스케줄러)가 준비 상태 큐에서 프로세스를 선택하고, 디스패처가 CPU 제어권을 넘겨준다."
         },
         {
           "en": "Dispatching involves switching context, switching to user mode, and jumping to the proper location in the program. The time this takes is the dispatch latency.",
@@ -102,16 +104,17 @@
       "frames": [
         {"at": {"m": ["ready", 2], "t": ["ready", 1]}},
         {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "P1 executing", "ko": "P1 실행 중"}}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-29"
     },
     {
-      "short": {"en": "Timeout", "ko": "시간 만료"},
+      "short": {"en": "Timeout", "ko": "할당 시간 종료"},
       "kind": "idea",
       "title": {"en": "Running → Ready", "ko": "실행 → 준비"},
       "body": [
         {
           "en": "In a time-sharing system, a hardware timer interrupts the CPU when the running process has used up its time quantum. The process is preempted and returned to the ready queue.",
-          "ko": "시분할 시스템에서는 실행 중인 프로세스가 시간 할당량을 모두 사용하면 하드웨어 타이머가 인터럽트를 발생시킨다. 프로세스는 CPU를 선점당하고 준비 큐로 돌아간다."
+          "ko": "시분할 시스템에서는 실행 중인 프로세스가 할당 시간을 모두 사용하면 하드웨어 타이머가 인터럽트를 발생시킨다. 프로세스는 CPU를 선점당하고 준비 상태 큐로 돌아간다."
         },
         {"en": "The scheduler then dispatches the next process, P2.", "ko": "이어서 스케줄러가 다음 프로세스인 P2를 디스패치한다."}
       ],
@@ -122,16 +125,17 @@
       "metrics": {
         "music": {"en": "Ready", "ko": "준비"},
         "doc": {"en": "Running", "ko": "실행"},
-        "event": {"en": "timeout", "ko": "시간 할당량 만료"}
+        "event": {"en": "timeout", "ko": "할당 시간 종료"}
       },
       "show": ["new", "ready", "run"],
-      "flows": [{"from": "run", "to": "ready", "color": "orange", "label": {"en": "timeout", "ko": "시간 만료"}}],
+      "flows": [{"from": "run", "to": "ready", "color": "orange", "label": {"en": "timeout", "ko": "할당 시간 종료"}}],
       "frames": [
         {"at": {"m": ["run", 0], "t": ["ready", 2]}},
         {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "timer interrupt", "ko": "타이머 인터럽트"}}},
         {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
         {"at": {"m": ["ready", 2], "t": ["run", 0]}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30"
     },
     {
       "short": {"en": "Block", "ko": "블록"},
@@ -162,7 +166,8 @@
         {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "read()"}},
         {"at": {"m": ["ready", 2], "t": ["wait", 0]}},
         {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": {"en": "I/O in progress", "ko": "입출력 진행 중"}}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30"
     },
     {
       "short": {"en": "Wakeup", "ko": "웨이크업"},
@@ -171,7 +176,7 @@
       "body": [
         {
           "en": "When the I/O completes, the device controller raises an interrupt. The interrupt handler moves P2 from the wait queue to the ready queue.",
-          "ko": "입출력이 완료되면 장치 컨트롤러가 인터럽트를 발생시킨다. 인터럽트 처리기는 P2를 대기 큐에서 준비 큐로 옮긴다."
+          "ko": "입출력이 완료되면 장치 컨트롤러가 인터럽트를 발생시킨다. 인터럽트 처리기는 P2를 대기 큐에서 준비 상태 큐로 옮긴다."
         },
         {
           "en": "P2 does not resume immediately. It must be selected by the scheduler again.",
@@ -192,7 +197,8 @@
       "frames": [
         {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": {"en": "I/O interrupt", "ko": "입출력 완료 인터럽트"}}},
         {"at": {"m": ["run", 0], "t": ["ready", 2]}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30"
     },
     {
       "short": {"en": "Context switch", "ko": "문맥 교환"},
@@ -223,7 +229,8 @@
         {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "save PCB1", "ko": "PCB1에 저장"}}},
         {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
         {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": {"en": "restore PCB2", "ko": "PCB2에서 복원"}}}
-      ]
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
     },
     {
       "short": {"en": "Exit", "ko": "종료"},
@@ -251,7 +258,8 @@
         {"at": {"m": ["ready", 2], "t": ["exit", 0]}},
         {"at": {"m": ["run", 0]}},
         {"at": {"m": ["exit", 0]}, "notes": {"exit": {"en": "resources freed", "ko": "자원 회수"}}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30"
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -260,7 +268,7 @@
       "body": [
         {
           "en": "Admit: New → Ready. Dispatch: Ready → Running. Timeout: Running → Ready.",
-          "ko": "승인: 생성 → 준비, 디스패치: 준비 → 실행, 시간 할당량 만료: 실행 → 준비"
+          "ko": "승인: 생성 → 준비, 디스패치: 준비 → 실행, 할당 시간 종료: 실행 → 준비"
         },
         {
           "en": "Block: Running → Waiting. Wakeup: Waiting → Ready. Exit: Running → Terminated.",
@@ -288,7 +296,8 @@
         {"at": {"m": ["ready", 2]}},
         {"at": {"m": ["run", 0]}},
         {"at": {"m": ["exit", 0]}}
-      ]
+      ],
+      "source": "CH 01, SECTION 02, p. 1-29~1-30"
     }
   ],
   "quiz": [
@@ -309,13 +318,13 @@
     {
       "q": {
         "en": "Which transition allocates the CPU to a process in the ready queue?",
-        "ko": "준비 큐의 프로세스에 CPU를 할당하는 상태 전이는?"
+        "ko": "준비 상태 큐의 프로세스에 CPU를 할당하는 상태 전이는?"
       },
       "choices": [
         {"en": "Block", "ko": "블록(Block)"},
         {"en": "Wakeup", "ko": "웨이크업(Wakeup)"},
         {"en": "Dispatch", "ko": "디스패치(Dispatch)"},
-        {"en": "Timeout", "ko": "시간 할당량 만료(Timeout)"}
+        {"en": "Timeout", "ko": "할당 시간 종료(Timeout)"}
       ],
       "answer": 2,
       "why": {"en": "Dispatch is the transition from Ready to Running.", "ko": "디스패치는 준비에서 실행으로의 전이이다."}

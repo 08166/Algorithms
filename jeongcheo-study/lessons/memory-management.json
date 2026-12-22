@@ -1,0 +1,242 @@
+{
+  "id": "memory-management",
+  "title": {"en": "Memory Management", "ko": "기억장치 관리"},
+  "subtitle": {"en": "Fetch strategies, placement strategies, and fragmentation.", "ko": "반입 전략, 배치 전략, 단편화"},
+  "learn": [
+    {"en": "Demand and anticipatory paging", "ko": "요구 반입과 예상 반입"},
+    {"en": "First fit, best fit, worst fit", "ko": "최초 적합, 최적 적합, 최악 적합"},
+    {"en": "Internal and external fragmentation", "ko": "내부 단편화와 외부 단편화"},
+    {"en": "Compaction and coalescing", "ko": "압축과 통합"}
+  ],
+  "metrics": [{"id": "st", "label": {"en": "Strategy", "ko": "전략"}}, {"id": "frag", "label": {"en": "Fragment", "ko": "단편화"}}],
+  "nodes": [
+    {"id": "job", "label": {"en": "Job queue", "ko": "작업 큐"}, "color": "gray", "x": -2, "y": 4},
+    {"id": "h1", "label": {"en": "Hole 1: 16K", "ko": "공백 1: 16K"}, "color": "orange", "x": -1.5, "y": 0},
+    {"id": "h2", "label": {"en": "Hole 2: 14K", "ko": "공백 2: 14K"}, "color": "orange", "x": 1, "y": 0},
+    {"id": "h3", "label": {"en": "Hole 3: 5K", "ko": "공백 3: 5K"}, "color": "orange", "x": 3.5, "y": 0},
+    {"id": "h4", "label": {"en": "Hole 4: 30K", "ko": "공백 4: 30K"}, "color": "orange", "x": 6, "y": 0},
+    {"id": "cpu", "label": "CPU", "color": "blue", "x": 4, "y": -2},
+    {"id": "mem", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0.5, "y": 1, "w": 4},
+    {"id": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": -3, "y": 2.5, "w": 2}
+  ],
+  "tokens": [
+    {"id": "j", "label": "13K", "color": "red"},
+    {"id": "a", "label": "p1", "color": "orange"},
+    {"id": "b", "label": "p2", "color": "orange"},
+    {"id": "jj", "label": "J2", "color": "blue"},
+    {"id": "k", "label": "J1", "color": "blue"},
+    {"id": "x", "label": {"en": "free 20K", "ko": "빈 20K"}, "color": "gray"},
+    {"id": "w", "label": "J 80K", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Demand", "ko": "요구 반입"},
+      "kind": "idea",
+      "title": {"en": "Demand paging", "ko": "요구 반입 (Demand Paging)"},
+      "body": [
+        {
+          "en": "A fetch strategy decides when to bring a program or data from auxiliary storage into main memory.",
+          "ko": "반입 전략은 보조기억장치의 프로그램이나 데이터를 언제 주기억장치로 가져올지 결정한다."
+        },
+        {
+          "en": "With demand paging, a page is loaded only when it is referenced. No memory is wasted, but each first reference causes a page fault.",
+          "ko": "요구 반입은 페이지가 실제로 참조될 때 적재한다. 기억장치를 낭비하지 않지만 처음 참조할 때마다 페이지 부재가 발생한다."
+        }
+      ],
+      "key": {
+        "en": "Fetch: when to load. Placement: where to load. Replacement: what to remove.",
+        "ko": "반입: 언제, 배치: 어디에, 교체: 무엇을"
+      },
+      "metrics": {"st": {"en": "Demand paging", "ko": "요구 반입"}},
+      "show": ["disk", "mem", "cpu"],
+      "flows": [{"from": "disk", "to": "mem", "color": "orange"}, {"from": "mem", "to": "cpu", "color": "blue"}],
+      "frames": [
+        {"at": {"a": ["disk", 0], "b": ["disk", 1]}},
+        {"at": {"a": ["disk", 0], "b": ["disk", 1]}, "notes": {"cpu": {"en": "references p1", "ko": "p1 참조"}}},
+        {"at": {"a": ["mem", 0], "b": ["disk", 1]}, "notes": {"mem": {"en": "loaded now", "ko": "이때 적재"}}}
+      ],
+      "source": "CH 01, SECTION 06, p. 1-51"
+    },
+    {
+      "short": {"en": "Anticipatory", "ko": "예상 반입"},
+      "kind": "idea",
+      "title": {"en": "Anticipatory paging", "ko": "예상 반입 (Anticipatory Paging)"},
+      "body": [
+        {
+          "en": "Anticipatory paging predicts which pages will be needed and loads them in advance.",
+          "ko": "예상 반입은 앞으로 필요할 페이지를 예측하여 미리 적재한다."
+        },
+        {
+          "en": "A correct prediction reduces page faults and waiting time. A wrong prediction wastes memory.",
+          "ko": "예측이 맞으면 페이지 부재와 대기 시간이 줄지만, 틀리면 기억장치를 낭비한다."
+        }
+      ],
+      "key": {
+        "en": "Prediction relies on locality: pages near the current one are likely to be used next.",
+        "ko": "예측은 구역성에 근거한다. 현재 페이지와 가까운 페이지는 곧 사용될 가능성이 높다."
+      },
+      "metrics": {"st": {"en": "Anticipatory paging", "ko": "예상 반입"}},
+      "show": ["disk", "mem", "cpu"],
+      "flows": [{"from": "disk", "to": "mem", "color": "orange"}, {"from": "mem", "to": "cpu", "color": "blue"}],
+      "frames": [
+        {"at": {"a": ["disk", 0], "b": ["disk", 1]}, "notes": {"cpu": {"en": "references p1", "ko": "p1 참조"}}},
+        {"at": {"a": ["mem", 0], "b": ["mem", 1]}, "notes": {"mem": {"en": "p2 loaded too", "ko": "p2도 함께 적재"}}}
+      ],
+      "source": "CH 01, SECTION 06, p. 1-51"
+    },
+    {
+      "short": {"en": "First fit", "ko": "최초 적합"},
+      "kind": "solution",
+      "title": {"en": "First fit", "ko": "최초 적합 (First Fit)"},
+      "body": [
+        {
+          "en": "First fit allocates the first hole that is large enough. The search stops at hole 1, which has 16K.",
+          "ko": "최초 적합은 크기가 충분한 첫 번째 공백에 배치한다. 16K인 공백 1에서 탐색이 끝난다."
+        },
+        {
+          "en": "A 3K hole is left over. First fit is generally fast, because it searches as little as possible.",
+          "ko": "3K의 공백이 남는다. 탐색을 최소화하므로 일반적으로 빠르다."
+        }
+      ],
+      "metrics": {"st": {"en": "First fit", "ko": "최초 적합"}, "frag": "16 − 13 = 3K"},
+      "show": ["job", "h1", "h2", "h3", "h4"],
+      "flows": [{"from": "job", "to": "h1", "color": "red"}],
+      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h1", 0]}, "notes": {"h1": {"en": "3K left", "ko": "3K 남음"}}}],
+      "source": "CH 01, SECTION 06, p. 1-52"
+    },
+    {
+      "short": {"en": "Best fit", "ko": "최적 적합"},
+      "kind": "solution",
+      "title": {"en": "Best fit", "ko": "최적 적합 (Best Fit)"},
+      "body": [
+        {
+          "en": "Best fit allocates the smallest hole that is large enough: hole 2, with 14K.",
+          "ko": "최적 적합은 크기가 충분한 공백 중 가장 작은 공백에 배치한다. 14K인 공백 2가 선택된다."
+        },
+        {
+          "en": "It leaves the smallest leftover hole, 1K. Unless the list is sorted by size, the entire list must be searched.",
+          "ko": "가장 작은 1K의 공백이 남는다. 목록이 크기순으로 정렬되어 있지 않으면 전체를 탐색해야 한다."
+        }
+      ],
+      "metrics": {"st": {"en": "Best fit", "ko": "최적 적합"}, "frag": "14 − 13 = 1K"},
+      "show": ["job", "h1", "h2", "h3", "h4"],
+      "flows": [{"from": "job", "to": "h2", "color": "red"}],
+      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h2", 0]}, "notes": {"h2": {"en": "1K left", "ko": "1K 남음"}}}],
+      "source": "CH 01, SECTION 06, p. 1-52"
+    },
+    {
+      "short": {"en": "Worst fit", "ko": "최악 적합"},
+      "kind": "solution",
+      "title": {"en": "Worst fit", "ko": "최악 적합 (Worst Fit)"},
+      "body": [
+        {
+          "en": "Worst fit allocates the largest hole: hole 4, with 30K.",
+          "ko": "최악 적합은 가장 큰 공백에 배치한다. 30K인 공백 4가 선택된다."
+        },
+        {
+          "en": "The leftover hole of 17K is large enough to hold another job.",
+          "ko": "남은 17K의 공백은 다른 작업을 배치할 수 있을 만큼 크다."
+        }
+      ],
+      "key": {
+        "en": "For the same request, the three strategies leave 3K, 1K, and 17K.",
+        "ko": "같은 요청에 대해 세 전략은 각각 3K, 1K, 17K를 남긴다."
+      },
+      "metrics": {"st": {"en": "Worst fit", "ko": "최악 적합"}, "frag": "30 − 13 = 17K"},
+      "show": ["job", "h1", "h2", "h3", "h4"],
+      "flows": [{"from": "job", "to": "h4", "color": "red"}],
+      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h4", 0]}, "notes": {"h4": {"en": "17K left", "ko": "17K 남음"}}}],
+      "source": "CH 01, SECTION 06, p. 1-52"
+    },
+    {
+      "short": {"en": "Internal", "ko": "내부 단편화"},
+      "kind": "problem",
+      "title": {"en": "Internal fragmentation", "ko": "내부 단편화"},
+      "body": [
+        {
+          "en": "Memory is divided into fixed partitions of 100K. A job of 80K is placed in one of them, and 20K remains unused inside the partition.",
+          "ko": "주기억장치를 100K 크기의 고정 분할로 나누었다. 80K 작업을 배치하면 분할 안에 20K가 남는다."
+        },
+        {
+          "en": "No other job can use this space, because the whole partition has been allocated.",
+          "ko": "분할 전체가 이미 할당되었으므로 다른 작업이 이 공간을 사용할 수 없다."
+        }
+      ],
+      "key": {"en": "Remedy: variable partitions or smaller units.", "ko": "해결 방법: 가변 분할, 더 작은 크기로 분할"},
+      "metrics": {"frag": {"en": "Internal: 20K", "ko": "내부: 20K"}},
+      "show": ["mem"],
+      "frames": [
+        {"at": {"w": ["mem", 0.4]}},
+        {"at": {"w": ["mem", 0.4], "x": ["mem", 2.4]}, "notes": {"mem": {"en": "100K partition", "ko": "100K 분할"}}}
+      ],
+      "source": "CH 01, SECTION 06, p. 1-53"
+    },
+    {
+      "short": {"en": "External", "ko": "외부 단편화"},
+      "kind": "problem",
+      "title": {"en": "External fragmentation", "ko": "외부 단편화"},
+      "body": [
+        {
+          "en": "After jobs of different sizes come and go, the free space is scattered in small holes. The total may be sufficient, yet no single hole is large enough.",
+          "ko": "크기가 다른 작업들이 적재되고 끝나면 빈 공간이 작은 조각으로 흩어진다. 합치면 충분하지만 연속된 공간이 없어 새 작업을 배치할 수 없다."
+        },
+        {
+          "en": "Compaction moves the jobs to one side to form one large hole. Coalescing merges holes that are next to each other.",
+          "ko": "압축(Compaction)은 작업들을 한쪽으로 모아 큰 공간을 만들고, 통합(Coalescing)은 인접한 빈 공간을 하나로 합친다."
+        }
+      ],
+      "key": {
+        "en": "Paging and segmentation also reduce the problem by not requiring one contiguous area for the whole program.",
+        "ko": "프로그램 전체를 연속된 공간에 둘 필요가 없는 페이징이나 세그먼테이션으로도 해결한다."
+      },
+      "metrics": {"frag": {"en": "External", "ko": "외부"}},
+      "show": ["mem"],
+      "frames": [
+        {"at": {"k": ["mem", 0.6], "jj": ["mem", 2.2]}, "notes": {"mem": {"en": "scattered holes", "ko": "흩어진 빈 공간"}}},
+        {"at": {"k": ["mem", 0], "jj": ["mem", 0.9]}, "notes": {"mem": {"en": "compaction", "ko": "압축"}}}
+      ],
+      "source": "CH 01, SECTION 06, p. 1-53"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Fetch: demand or anticipatory. Placement: first fit (fast), best fit (smallest hole left), worst fit (largest hole left).",
+          "ko": "반입: 요구 반입, 예상 반입. 배치: 최초 적합(빠름), 최적 적합(가장 작은 공간이 남음), 최악 적합(가장 큰 공간이 남음)"
+        },
+        {
+          "en": "Internal fragmentation comes from fixed partitions, external fragmentation from variable partitions.",
+          "ko": "내부 단편화는 고정 분할에서, 외부 단편화는 가변 분할에서 발생한다."
+        }
+      ],
+      "metrics": {},
+      "show": ["job", "h1", "h2", "h3", "h4"],
+      "frames": [{"at": {}}],
+      "source": "CH 01, SECTION 06, p. 1-51~1-53"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Holes of 20K, 12K, 18K, and 40K are free, in this order. Where does best fit place a 15K job?",
+        "ko": "공백이 20K, 12K, 18K, 40K 순으로 있다. 최적 적합으로 15K 작업을 배치할 공백은?"
+      },
+      "choices": ["20K", "12K", "18K", "40K"],
+      "answer": 2,
+      "why": {"en": "18K is the smallest hole that is at least 15K.", "ko": "15K 이상인 공백 중 가장 작은 것은 18K이다."}
+    },
+    {
+      "q": {"en": "Which technique moves jobs together to form one large free area?", "ko": "작업들을 한쪽으로 모아 큰 빈 공간을 만드는 기법은?"},
+      "choices": [
+        {"en": "Coalescing", "ko": "통합"},
+        {"en": "Compaction", "ko": "압축"},
+        {"en": "Swapping", "ko": "스와핑"},
+        {"en": "Aging", "ko": "에이징"}
+      ],
+      "answer": 1,
+      "why": {"en": "Coalescing only merges holes that are already adjacent.", "ko": "통합은 이미 인접해 있는 빈 공간만 합친다."}
+    }
+  ]
+}

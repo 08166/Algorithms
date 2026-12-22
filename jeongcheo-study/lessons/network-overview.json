@@ -1,0 +1,282 @@
+{
+  "id": "network-overview",
+  "title": {"en": "Networks and Topologies", "ko": "네트워크와 토폴로지"},
+  "subtitle": {"en": "Networks by size, and the five basic LAN topologies.", "ko": "규모에 따른 네트워크의 분류와 LAN의 5가지 기본 형태"},
+  "learn": [
+    "PAN, LAN, MAN, WAN",
+    {"en": "Star, ring, bus, tree, mesh", "ko": "스타형, 링형, 버스형, 계층형, 망형"},
+    {"en": "Number of links in a mesh", "ko": "망형의 회선 수"},
+    {"en": "Baseband and broadband", "ko": "베이스밴드와 브로드밴드"}
+  ],
+  "metrics": [
+    {"id": "top", "label": {"en": "Topology", "ko": "형태"}},
+    {"id": "link", "label": {"en": "Links (n = 4)", "ko": "회선 수 (n = 4)"}},
+    {"id": "fail", "label": {"en": "If one part fails", "ko": "장애 발생 시"}}
+  ],
+  "nodes": [
+    {"id": "a", "label": {"en": "Node A", "ko": "노드 A"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "b", "label": {"en": "Node B", "ko": "노드 B"}, "color": "blue", "x": 1, "y": -2.5},
+    {"id": "c", "label": {"en": "Node C", "ko": "노드 C"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "d", "label": {"en": "Node D", "ko": "노드 D"}, "color": "green", "x": 1, "y": 4},
+    {"id": "hub", "label": {"en": "Central node", "ko": "중앙 노드"}, "color": "gray", "x": 1, "y": 1},
+    {"id": "bus", "label": {"en": "Bus", "ko": "버스"}, "color": "gray", "x": -1, "y": 1, "w": 4},
+    {"id": "t", "label": {"en": "Root", "ko": "루트"}, "color": "gray", "x": -0.7, "y": -0.7}
+  ],
+  "tokens": [{"id": "m", "label": "Data", "color": "orange"}, {"id": "k", "label": "Data", "color": "purple"}],
+  "steps": [
+    {
+      "short": {"en": "Network", "ko": "네트워크"},
+      "kind": "idea",
+      "title": {"en": "Networks by size", "ko": "규모에 따른 네트워크 분류"},
+      "body": [
+        {
+          "en": "A network connects computers and devices so that they can exchange data and share resources.",
+          "ko": "네트워크는 컴퓨터와 장치를 연결하여 데이터를 교환하고 자원을 공유하게 한다."
+        },
+        {
+          "en": "PAN: around one person. LAN: a building or campus. MAN: a city. WAN: countries and continents.",
+          "ko": "PAN: 개인 주변, LAN: 건물이나 캠퍼스, MAN: 도시, WAN: 국가나 대륙"
+        }
+      ],
+      "key": {"en": "Size: PAN < LAN < MAN < WAN", "ko": "규모: PAN < LAN < MAN < WAN"},
+      "metrics": {},
+      "show": ["a", "b", "c", "d", "hub"],
+      "flows": [
+        {"from": "a", "to": "hub", "color": "gray"},
+        {"from": "b", "to": "hub", "color": "gray"},
+        {"from": "c", "to": "hub", "color": "gray"},
+        {"from": "d", "to": "hub", "color": "gray"}
+      ],
+      "frames": [{"at": {"m": ["a", 0]}}, {"at": {"m": ["hub", 0]}}, {"at": {"m": ["c", 0]}}],
+      "source": "CH 02, SECTION 01, p. 1-66"
+    },
+    {
+      "short": {"en": "Star", "ko": "스타형"},
+      "kind": "idea",
+      "title": {"en": "Star topology", "ko": "스타형 (Star, 성형)"},
+      "body": [
+        {
+          "en": "Every node is connected directly to a central node, which controls all communication.",
+          "ko": "모든 노드가 중앙 노드에 직접 연결되며, 중앙 노드가 통신을 제어한다."
+        },
+        {
+          "en": "Adding a node is easy, and a broken link affects only one node. If the central node fails, the whole network stops.",
+          "ko": "노드 추가가 쉽고 회선 장애는 해당 노드에만 영향을 준다. 중앙 노드가 고장 나면 전체 네트워크가 멈춘다."
+        }
+      ],
+      "metrics": {"top": {"en": "Star", "ko": "스타형"}, "link": "4", "fail": {"en": "Center: all stop", "ko": "중앙: 전체 정지"}},
+      "show": ["a", "b", "c", "d", "hub"],
+      "flows": [
+        {"from": "a", "to": "hub", "color": "gray"},
+        {"from": "b", "to": "hub", "color": "gray"},
+        {"from": "c", "to": "hub", "color": "gray"},
+        {"from": "d", "to": "hub", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["hub", 0]}, "notes": {"hub": {"en": "relay", "ko": "중계"}}},
+        {"at": {"m": ["d", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-67"
+    },
+    {
+      "short": {"en": "Ring", "ko": "링형"},
+      "kind": "idea",
+      "title": {"en": "Ring topology", "ko": "링형 (Ring)"},
+      "body": [
+        {
+          "en": "Each node is connected to its two neighbors in a closed loop, and data travels in one direction around it.",
+          "ko": "이웃한 노드끼리 연결되어 고리를 이루며 데이터는 한 방향으로 전달된다."
+        },
+        {
+          "en": "Each node regenerates the signal. If one node fails, the whole ring can stop, so a double ring is sometimes used.",
+          "ko": "각 노드가 신호를 재생하여 전달한다. 한 노드가 고장 나면 전체가 멈출 수 있어 이중 링을 사용하기도 한다."
+        }
+      ],
+      "metrics": {
+        "top": {"en": "Ring", "ko": "링형"},
+        "link": "4",
+        "fail": {"en": "Any node: all may stop", "ko": "노드 하나: 전체 정지 가능"}
+      },
+      "show": ["a", "b", "c", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray"},
+        {"from": "b", "to": "c", "color": "gray"},
+        {"from": "c", "to": "d", "color": "gray"},
+        {"from": "d", "to": "a", "color": "gray"}
+      ],
+      "frames": [{"at": {"m": ["a", 0]}}, {"at": {"m": ["b", 0]}}, {"at": {"m": ["c", 0]}}, {"at": {"m": ["d", 0]}}],
+      "source": "CH 02, SECTION 01, p. 1-67"
+    },
+    {
+      "short": {"en": "Bus", "ko": "버스형"},
+      "kind": "idea",
+      "title": {"en": "Bus topology", "ko": "버스형 (Bus)"},
+      "body": [
+        {
+          "en": "All nodes share one cable. A frame sent by one node reaches every node, and only the addressed node accepts it.",
+          "ko": "모든 노드가 하나의 회선을 공유한다. 한 노드가 보낸 데이터는 모든 노드에 전달되며, 목적지 노드만 받아들인다."
+        },
+        {
+          "en": "It is simple and cheap, and the failure of a node does not affect the others. Two nodes sending at once cause a collision.",
+          "ko": "구조가 간단하고 비용이 적으며 한 노드의 고장이 다른 노드에 영향을 주지 않는다. 두 노드가 동시에 보내면 충돌이 발생한다."
+        }
+      ],
+      "metrics": {
+        "top": {"en": "Bus", "ko": "버스형"},
+        "link": {"en": "1 shared", "ko": "공유 회선 1개"},
+        "fail": {"en": "Node: no effect", "ko": "노드: 영향 없음"}
+      },
+      "show": ["a", "b", "c", "d", "bus"],
+      "flows": [
+        {"from": "a", "to": "bus", "color": "gray"},
+        {"from": "b", "to": "bus", "color": "gray"},
+        {"from": "c", "to": "bus", "color": "gray"},
+        {"from": "d", "to": "bus", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["bus", 0.5]}},
+        {"at": {"m": ["bus", 2.8]}},
+        {"at": {"m": ["c", 0]}, "notes": {"c": {"en": "address matches", "ko": "주소 일치"}}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-67"
+    },
+    {
+      "short": {"en": "Tree", "ko": "계층형"},
+      "kind": "idea",
+      "title": {"en": "Tree topology", "ko": "계층형 (Tree)"},
+      "body": [
+        {
+          "en": "Nodes are connected in a hierarchy. Each upper node controls the nodes below it.",
+          "ko": "노드들이 계층 구조로 연결되며, 상위 노드가 하위 노드를 제어한다."
+        },
+        {
+          "en": "It is suitable for distributed processing. If an upper node fails, everything below it is cut off.",
+          "ko": "분산 처리 시스템에 적합하다. 상위 노드가 고장 나면 그 아래 노드들은 통신할 수 없다."
+        }
+      ],
+      "metrics": {
+        "top": {"en": "Tree", "ko": "계층형"},
+        "link": "n − 1",
+        "fail": {"en": "Upper node: branch cut", "ko": "상위 노드: 하위 단절"}
+      },
+      "show": ["t", "hub", "c", "d"],
+      "flows": [
+        {"from": "t", "to": "hub", "color": "gray"},
+        {"from": "hub", "to": "c", "color": "gray"},
+        {"from": "hub", "to": "d", "color": "gray"}
+      ],
+      "frames": [{"at": {"m": ["t", 0]}}, {"at": {"m": ["hub", 0]}}, {"at": {"m": ["d", 0]}}],
+      "source": "CH 02, SECTION 01, p. 1-67"
+    },
+    {
+      "short": {"en": "Mesh", "ko": "망형"},
+      "kind": "idea",
+      "title": {"en": "Mesh topology", "ko": "망형 (Mesh)"},
+      "body": [
+        {
+          "en": "Every node is connected to every other node. If one path fails, data takes another.",
+          "ko": "모든 노드가 서로 연결된다. 한 경로에 장애가 생기면 다른 경로로 전송한다."
+        },
+        {"en": "It is the most reliable and also the most expensive form.", "ko": "신뢰성이 가장 높지만 회선 비용도 가장 많이 든다."}
+      ],
+      "key": {"en": "Links = n(n − 1) / 2", "ko": "회선 수 = n(n − 1) / 2"},
+      "metrics": {"top": {"en": "Mesh", "ko": "망형"}, "link": "4 × 3 / 2 = 6", "fail": {"en": "Alternate path", "ko": "우회 경로 사용"}},
+      "show": ["a", "b", "c", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray"},
+        {"from": "b", "to": "c", "color": "gray"},
+        {"from": "c", "to": "d", "color": "gray"},
+        {"from": "d", "to": "a", "color": "gray"},
+        {"from": "a", "to": "c", "color": "orange"},
+        {"from": "b", "to": "d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["a", 0]}, "notes": {"a": {"en": "link A-C fails", "ko": "A-C 회선 장애"}}},
+        {"at": {"m": ["b", 0]}, "notes": {"b": {"en": "alternate path", "ko": "우회 경로"}}},
+        {"at": {"m": ["c", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-67"
+    },
+    {
+      "short": {"en": "Baseband", "ko": "전송 방식"},
+      "kind": "idea",
+      "title": {"en": "Baseband and broadband", "ko": "베이스밴드와 브로드밴드"},
+      "body": [
+        {
+          "en": "Baseband sends the digital signal as it is, so one signal uses the whole line. Several users share it by taking turns (TDM).",
+          "ko": "베이스밴드(Baseband)는 디지털 신호를 변조하지 않고 그대로 전송한다. 하나의 신호가 회선 전체를 사용하며 시분할(TDM)로 나누어 쓴다."
+        },
+        {
+          "en": "Broadband modulates data onto analog carriers of different frequencies, so several signals travel at the same time (FDM).",
+          "ko": "브로드밴드(Broadband)는 데이터를 주파수가 다른 아날로그 신호로 변조하여 여러 신호를 동시에 전송한다(FDM)."
+        }
+      ],
+      "key": {"en": "100BASE-T: 100 Mbps, baseband, twisted pair.", "ko": "100BASE-T: 100Mbps, 베이스밴드, 꼬임선(Twisted Pair)"},
+      "metrics": {},
+      "show": ["a", "b", "c", "d", "bus"],
+      "flows": [
+        {"from": "a", "to": "bus", "color": "gray"},
+        {"from": "b", "to": "bus", "color": "gray"},
+        {"from": "c", "to": "bus", "color": "gray"},
+        {"from": "d", "to": "bus", "color": "gray"}
+      ],
+      "frames": [
+        {
+          "at": {"m": ["a", 0], "k": ["d", 0]},
+          "notes": {"bus": {"en": "baseband: one at a time", "ko": "베이스밴드: 한 번에 하나"}}
+        },
+        {"at": {"m": ["bus", 1], "k": ["d", 0]}},
+        {"at": {"m": ["c", 0], "k": ["bus", 1]}},
+        {"at": {"m": ["a", 0], "k": ["d", 0]}, "notes": {"bus": {"en": "broadband: together", "ko": "브로드밴드: 동시에"}}},
+        {"at": {"m": ["bus", 0.3], "k": ["bus", 2.2]}},
+        {"at": {"m": ["c", 0], "k": ["b", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-67~1-68"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Star: central node. Ring: closed loop. Bus: shared cable. Tree: hierarchy. Mesh: all connected.",
+          "ko": "스타형: 중앙 노드, 링형: 고리, 버스형: 공유 회선, 계층형: 계층 구조, 망형: 모두 연결"
+        },
+        {
+          "en": "A LAN covers a small area, belongs to one organization, and offers high speed and a low error rate.",
+          "ko": "LAN은 좁은 지역에서 단일 기관이 소유하며 속도가 빠르고 오류율이 낮다."
+        }
+      ],
+      "metrics": {},
+      "show": ["a", "b", "c", "d", "hub"],
+      "flows": [
+        {"from": "a", "to": "hub", "color": "gray"},
+        {"from": "b", "to": "hub", "color": "gray"},
+        {"from": "c", "to": "hub", "color": "gray"},
+        {"from": "d", "to": "hub", "color": "gray"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 01, p. 1-66~1-68"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "How many links does a mesh of 10 nodes require?", "ko": "노드 10개를 망형으로 연결할 때 필요한 회선 수는?"},
+      "choices": ["9", "10", "45", "90"],
+      "answer": 2,
+      "why": "10 × 9 / 2 = 45"
+    },
+    {
+      "q": {
+        "en": "In which topology does the failure of the central node stop the whole network?",
+        "ko": "중앙 노드가 고장 나면 전체 네트워크가 멈추는 형태는?"
+      },
+      "choices": [{"en": "Star", "ko": "스타형"}, {"en": "Bus", "ko": "버스형"}, {"en": "Mesh", "ko": "망형"}, {"en": "Ring", "ko": "링형"}],
+      "answer": 0,
+      "why": {"en": "All communication in a star passes through the central node.", "ko": "스타형은 모든 통신이 중앙 노드를 거친다."}
+    }
+  ]
+}

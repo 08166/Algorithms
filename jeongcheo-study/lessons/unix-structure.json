@@ -1,0 +1,248 @@
+{
+  "id": "unix-structure",
+  "title": {"en": "Structure of UNIX", "ko": "UNIX의 구조"},
+  "subtitle": {
+    "en": "The kernel, shell, and utilities, and the blocks of the UNIX file system.",
+    "ko": "커널, 쉘, 유틸리티와 UNIX 파일 시스템의 블록 구조"
+  },
+  "learn": [
+    {"en": "Characteristics of UNIX", "ko": "UNIX의 특징"},
+    {"en": "Kernel, shell, utility", "ko": "커널, 쉘, 유틸리티"},
+    {"en": "Types of shells", "ko": "쉘의 종류"},
+    {"en": "Boot, super, i-node, data blocks", "ko": "부트, 슈퍼, i-node, 데이터 블록"}
+  ],
+  "metrics": [{"id": "term", "label": {"en": "Term", "ko": "용어"}}, {"id": "role", "label": {"en": "Role", "ko": "역할"}}],
+  "nodes": [
+    {"id": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": -3.8, "y": 2},
+    {"id": "ut", "label": {"en": "Utility", "ko": "유틸리티"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "sh", "label": {"en": "Shell", "ko": "쉘"}, "color": "purple", "x": 1.2, "y": 2},
+    {"id": "k", "label": {"en": "Kernel", "ko": "커널"}, "color": "orange", "x": 3.7, "y": 2},
+    {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "boot", "label": {"en": "Boot block", "ko": "부트 블록"}, "color": "gray", "x": -3.8, "y": 2},
+    {"id": "sup", "label": {"en": "Super block", "ko": "슈퍼 블록"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "ino", "label": {"en": "I-node block", "ko": "i-node 블록"}, "color": "orange", "x": 1.4, "y": 2},
+    {"id": "dat", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 4, "y": 2},
+    {"id": "c1", "label": "CPU 1", "color": "blue", "x": 2, "y": -1},
+    {"id": "c2", "label": "CPU 2", "color": "blue", "x": 4.5, "y": 1.5},
+    {"id": "mem", "label": {"en": "Memory", "ko": "주기억장치"}, "color": "green", "x": -2.5, "y": 1.5, "w": 3}
+  ],
+  "tokens": [
+    {"id": "c", "label": "cat a.c", "color": "purple"},
+    {"id": "r", "label": "a.c", "color": "green"},
+    {"id": "i", "label": "i-node 7", "color": "orange"},
+    {"id": "a", "label": "P1", "color": "orange"},
+    {"id": "b", "label": "P2", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": "UNIX",
+      "kind": "idea",
+      "title": {"en": "Characteristics of UNIX", "ko": "UNIX의 특징"},
+      "body": [
+        {
+          "en": "UNIX is an interactive operating system designed for time sharing. It supports multiple users and multitasking and has a tree-structured file system.",
+          "ko": "UNIX는 시분할 시스템을 위해 설계된 대화식 운영체제이다. 다중 사용자와 다중 작업을 지원하며 트리 구조의 파일 시스템을 가진다."
+        },
+        {
+          "en": "More than 90% of it is written in C, so it is easy to port to other machines.",
+          "ko": "90% 이상이 C 언어로 작성되어 이식성이 높다."
+        }
+      ],
+      "key": {"en": "UNIX is an open system: its source code was made available.", "ko": "UNIX는 소스가 공개된 개방형 시스템이다."},
+      "metrics": {},
+      "show": ["user", "ut", "sh", "k", "hw"],
+      "flows": [
+        {"from": "user", "to": "ut", "color": "gray"},
+        {"from": "ut", "to": "sh", "color": "green"},
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "hw", "color": "orange"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 01, SECTION 05, p. 1-45"
+    },
+    {
+      "short": "Multi-",
+      "kind": "idea",
+      "title": {"en": "Multiprogramming, multitasking, multiprocessing", "ko": "다중 프로그래밍, 다중 작업, 다중 처리"},
+      "body": [
+        {
+          "en": "Multiprogramming keeps several programs in memory on one CPU. Multitasking switches among them so quickly that they seem to run at the same time.",
+          "ko": "다중 프로그래밍은 CPU 1개로 주기억장치에 적재된 여러 프로그램을 처리한다. 다중 작업은 빠르게 번갈아 실행하여 동시에 실행되는 것처럼 보이게 한다."
+        },
+        {
+          "en": "Multiprocessing uses several CPUs that share one memory, so programs really run in parallel.",
+          "ko": "다중 처리는 주기억장치를 공유하는 여러 CPU를 사용하므로 프로그램이 실제로 병렬 실행된다."
+        }
+      ],
+      "metrics": {"term": "1 CPU → 2 CPUs"},
+      "show": ["mem", "c1", "c2"],
+      "flows": [{"from": "mem", "to": "c1", "color": "orange"}, {"from": "mem", "to": "c2", "color": "purple"}],
+      "frames": [
+        {"at": {"a": ["mem", 0], "b": ["mem", 1]}},
+        {"at": {"a": ["c1", 0], "b": ["mem", 1]}, "notes": {"c1": {"en": "multitasking", "ko": "다중 작업"}}},
+        {"at": {"a": ["mem", 0], "b": ["c1", 0]}, "notes": {"c1": {"en": "multitasking", "ko": "다중 작업"}}},
+        {"at": {"a": ["c1", 0], "b": ["c2", 0]}, "notes": {"c2": {"en": "multiprocessing", "ko": "다중 처리"}}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-45"
+    },
+    {
+      "short": {"en": "Kernel, shell", "ko": "커널, 쉘"},
+      "kind": "idea",
+      "title": {"en": "Kernel, shell, utility", "ko": "커널, 쉘, 유틸리티"},
+      "body": [
+        {
+          "en": "The kernel is the core of UNIX. It manages processes, memory, files, and I/O.",
+          "ko": "커널(Kernel)은 UNIX의 가장 핵심적인 부분으로 프로세스, 기억장치, 파일, 입출력을 관리한다."
+        },
+        {
+          "en": "The shell interprets commands and passes them to the kernel. Utilities are programs for the user, such as editors, compilers, and debuggers.",
+          "ko": "쉘(Shell)은 명령어를 해석하여 커널에 전달한다. 유틸리티(Utility)는 편집기, 컴파일러, 디버거와 같은 사용자용 프로그램이다."
+        }
+      ],
+      "metrics": {"term": {"en": "Shell", "ko": "쉘"}, "role": {"en": "Command interpreter", "ko": "명령어 해석기"}},
+      "show": ["user", "ut", "sh", "k", "hw"],
+      "flows": [
+        {"from": "user", "to": "ut", "color": "gray"},
+        {"from": "ut", "to": "sh", "color": "green"},
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "hw", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"c": ["user", 0]}},
+        {"at": {"c": ["sh", 0]}, "notes": {"sh": {"en": "interpret", "ko": "해석"}}},
+        {"at": {"c": ["k", 0]}, "notes": {"k": {"en": "execute", "ko": "수행"}}},
+        {"at": {"r": ["hw", 0]}},
+        {"at": {"r": ["user", 0]}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-46"
+    },
+    {
+      "short": {"en": "Shells", "ko": "쉘의 종류"},
+      "kind": "idea",
+      "title": {"en": "Types of shells", "ko": "쉘의 종류"},
+      "body": [
+        {
+          "en": "Bourne shell (sh) is the original UNIX shell. C shell (csh) has a syntax similar to C. Korn shell (ksh) combines features of both.",
+          "ko": "Bourne 쉘(sh)은 UNIX의 초기 쉘이다. C 쉘(csh)은 C 언어와 비슷한 문법을 사용한다. Korn 쉘(ksh)은 두 쉘의 기능을 결합하였다."
+        },
+        {
+          "en": "Bash extends the Bourne shell and is the default in many Linux distributions. Z shell (zsh) extends it further and is the default in macOS.",
+          "ko": "bash는 Bourne 쉘을 확장한 것으로 많은 Linux 배포판의 기본 쉘이다. zsh은 이를 더 확장한 것으로 macOS의 기본 쉘이다."
+        }
+      ],
+      "key": {
+        "en": "A shell also has a programming function: a file of commands is a shell script.",
+        "ko": "쉘은 프로그래밍 기능도 제공한다. 명령어를 모은 파일을 쉘 스크립트라고 한다."
+      },
+      "metrics": {"term": "sh, csh, ksh, bash, zsh"},
+      "show": ["user", "ut", "sh", "k", "hw"],
+      "flows": [
+        {"from": "user", "to": "ut", "color": "gray"},
+        {"from": "ut", "to": "sh", "color": "green"},
+        {"from": "sh", "to": "k", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"c": ["user", 0]}, "notes": {"sh": "sh"}},
+        {"at": {"c": ["sh", 0]}, "notes": {"sh": "csh, ksh"}},
+        {"at": {"c": ["sh", 0]}, "notes": {"sh": "bash, zsh"}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-46"
+    },
+    {
+      "short": {"en": "File system", "ko": "파일 시스템"},
+      "kind": "idea",
+      "title": {"en": "Blocks of the UNIX file system", "ko": "UNIX 파일 시스템의 구조"},
+      "body": [
+        {
+          "en": "Boot block: code needed to start the system. Super block: information about the whole file system, such as its size.",
+          "ko": "부트 블록: 부팅에 필요한 코드. 슈퍼 블록: 크기 등 전체 파일 시스템에 대한 정보"
+        },
+        {
+          "en": "I-node block: information about each file. Data block: the actual contents of files.",
+          "ko": "i-node 블록: 각 파일에 대한 정보. 데이터 블록: 실제 파일 데이터"
+        }
+      ],
+      "metrics": {},
+      "show": ["boot", "sup", "ino", "dat"],
+      "frames": [
+        {"at": {}, "notes": {"boot": {"en": "booting", "ko": "부팅"}}},
+        {"at": {}, "notes": {"sup": {"en": "whole file system", "ko": "파일 시스템 전체 정보"}}},
+        {"at": {}, "notes": {"ino": {"en": "file information", "ko": "파일별 정보"}}},
+        {"at": {}, "notes": {"dat": {"en": "file contents", "ko": "실제 데이터"}}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-46"
+    },
+    {
+      "short": "i-node",
+      "kind": "solution",
+      "title": {"en": "Reading a file through its i-node", "ko": "i-node를 통한 파일 읽기"},
+      "body": [
+        {
+          "en": "An i-node stores the owner, permissions, size, time of last change, link count, and the addresses of the data blocks.",
+          "ko": "i-node에는 소유자, 접근 권한, 크기, 최종 수정 시간, 링크 수, 데이터 블록의 주소가 저장된다."
+        },
+        {
+          "en": "The kernel finds the i-node of a.c, follows the block address, and reads the data.",
+          "ko": "커널은 a.c의 i-node를 찾고, 거기에 기록된 블록 주소를 따라가 데이터를 읽는다."
+        }
+      ],
+      "key": {
+        "en": "The file name is not in the i-node. The directory maps a name to an i-node number.",
+        "ko": "파일 이름은 i-node에 없다. 디렉터리가 이름과 i-node 번호를 연결한다."
+      },
+      "metrics": {"term": "i-node 7", "role": {"en": "owner, size, addresses", "ko": "소유자, 크기, 주소"}},
+      "show": ["boot", "sup", "ino", "dat"],
+      "flows": [{"from": "ino", "to": "dat", "color": "orange"}],
+      "frames": [
+        {"at": {"i": ["ino", 0]}, "notes": {"ino": {"en": "a.c: block 120", "ko": "a.c: 블록 120"}}},
+        {"at": {"i": ["dat", 0]}, "notes": {"dat": {"en": "block 120", "ko": "블록 120"}}},
+        {"at": {"r": ["dat", 0]}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-46"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {"en": "User → utility → shell → kernel → hardware.", "ko": "사용자 → 유틸리티 → 쉘 → 커널 → 하드웨어"},
+        {
+          "en": "File system: boot block, super block, i-node block, data block.",
+          "ko": "파일 시스템: 부트 블록, 슈퍼 블록, i-node 블록, 데이터 블록"
+        }
+      ],
+      "metrics": {},
+      "show": ["user", "ut", "sh", "k", "hw"],
+      "flows": [
+        {"from": "user", "to": "ut", "color": "gray"},
+        {"from": "ut", "to": "sh", "color": "green"},
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "hw", "color": "orange"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 01, SECTION 05, p. 1-45~1-46"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which component interprets commands and passes them to the kernel?", "ko": "명령어를 해석하여 커널에 전달하는 것은?"},
+      "choices": [{"en": "Utility", "ko": "유틸리티"}, {"en": "Shell", "ko": "쉘"}, {"en": "Super block", "ko": "슈퍼 블록"}, "i-node"],
+      "answer": 1,
+      "why": {"en": "The shell is the command interpreter between the user and the kernel.", "ko": "쉘은 사용자와 커널 사이의 명령어 해석기이다."}
+    },
+    {
+      "q": {"en": "Which block stores the owner and size of a file?", "ko": "파일의 소유자와 크기를 저장하는 블록은?"},
+      "choices": [
+        {"en": "Boot block", "ko": "부트 블록"},
+        {"en": "Super block", "ko": "슈퍼 블록"},
+        {"en": "I-node block", "ko": "i-node 블록"},
+        {"en": "Data block", "ko": "데이터 블록"}
+      ],
+      "answer": 2,
+      "why": {
+        "en": "The super block describes the whole file system, not each file.",
+        "ko": "슈퍼 블록은 각 파일이 아니라 파일 시스템 전체의 정보를 가진다."
+      }
+    }
+  ]
+}

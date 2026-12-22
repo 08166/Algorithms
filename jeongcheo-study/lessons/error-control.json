@@ -1,0 +1,435 @@
+{
+  "id": "error-control",
+  "title": {"en": "Error Control", "ko": "오류 제어"},
+  "subtitle": {"en": "Detecting an error, and either retransmitting or correcting it.", "ko": "오류를 검출하고, 재전송하거나 정정하는 방법"},
+  "learn": [
+    {"en": "Four ARQ methods", "ko": "4가지 ARQ 방식"},
+    {"en": "Parity check and CRC", "ko": "패리티 검사와 CRC"},
+    {"en": "Hamming code", "ko": "해밍 코드"}
+  ],
+  "metrics": [
+    {"id": "m", "label": {"en": "Method", "ko": "방식"}},
+    {"id": "re", "label": {"en": "Retransmitted", "ko": "재전송"}},
+    {"id": "f", "label": {"en": "Direction", "ko": "방향"}}
+  ],
+  "nodes": [
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
+    {"id": "ch", "label": {"en": "Line", "ko": "전송 회선"}, "color": "gray", "x": 0.9, "y": 1.5},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 4},
+    {"id": "w", "label": {"en": "Data word", "ko": "데이터"}, "color": "green", "x": -2.5, "y": 1.5, "w": 7}
+  ],
+  "tokens": [
+    {"id": "d1", "label": "1", "color": "orange"},
+    {"id": "d2", "label": "2", "color": "orange"},
+    {"id": "d3", "label": "3", "color": "orange"},
+    {"id": "d4", "label": "4", "color": "orange"},
+    {"id": "a", "label": "ACK", "color": "green"},
+    {"id": "n", "label": "NAK", "color": "red"},
+    {"id": "b1", "label": "P1", "color": "purple"},
+    {"id": "b2", "label": "P2", "color": "purple"},
+    {"id": "b3", "label": "1", "color": "green"},
+    {"id": "b4", "label": "P4", "color": "purple"},
+    {"id": "b5", "label": "0", "color": "green"},
+    {"id": "b6", "label": "1", "color": "green"},
+    {"id": "b7", "label": "1", "color": "green"},
+    {"id": "e0", "label": "1", "color": "green"},
+    {"id": "e1", "label": "0", "color": "green"},
+    {"id": "e2", "label": "1", "color": "green"},
+    {"id": "e3", "label": "1", "color": "green"},
+    {"id": "e4", "label": "0", "color": "green"},
+    {"id": "e5", "label": "0", "color": "green"},
+    {"id": "e6", "label": "1", "color": "green"},
+    {"id": "p", "label": "P", "color": "purple"},
+    {"id": "fcs", "label": "FCS", "color": "purple"},
+    {"id": "bad", "label": "✕", "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": "ARQ",
+      "kind": "idea",
+      "title": {"en": "Automatic Repeat Request", "ko": "자동 반복 요청 (ARQ)"},
+      "body": [
+        {
+          "en": "With backward error correction the receiver only detects the error and asks the sender to send the block again. ARQ automates this with control characters.",
+          "ko": "후진 오류 수정에서는 수신 측이 오류를 검출만 하고 송신 측에 재전송을 요청한다. ARQ는 이 과정을 제어 문자로 자동화한다."
+        },
+        {
+          "en": "ACK means the block arrived correctly, and NAK means it had an error.",
+          "ko": "ACK는 정상 수신, NAK는 오류 발생을 뜻한다."
+        }
+      ],
+      "key": {
+        "en": "Control characters: ENQ (request), ACK, NAK, EOT (end of transmission), SOH, STX, ETX.",
+        "ko": "전송 제어 문자: ENQ(응답 요구), ACK(긍정 응답), NAK(부정 응답), EOT(전송 종료), SOH, STX, ETX"
+      },
+      "metrics": {},
+      "show": ["s", "ch", "r"],
+      "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"d1": ["s", 3]}},
+        {"at": {"d1": ["ch", 0]}},
+        {"at": {"d1": ["r", 0]}},
+        {"at": {"d1": ["r", 0], "n": ["r", 1]}, "notes": {"r": {"en": "error found", "ko": "오류 검출"}}},
+        {"at": {"d1": ["r", 0], "n": ["ch", 0]}},
+        {"at": {"d1": ["r", 0], "n": ["s", 0]}, "notes": {"s": {"en": "send again", "ko": "재전송"}}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-78"
+    },
+    {
+      "short": "Stop-and-Wait",
+      "kind": "solution",
+      "title": {"en": "Stop-and-Wait ARQ", "ko": "정지-대기 ARQ"},
+      "body": [
+        {
+          "en": "The sender transmits one block and waits for the answer before sending the next one.",
+          "ko": "송신 측은 블록 하나를 보내고, 응답을 받은 뒤에 다음 블록을 보낸다."
+        },
+        {
+          "en": "It is the simplest method, but the line is idle during every wait.",
+          "ko": "가장 단순하지만 응답을 기다리는 동안 회선을 쓰지 못해 효율이 낮다."
+        }
+      ],
+      "metrics": {
+        "m": {"en": "Stop-and-Wait", "ko": "정지-대기"},
+        "re": {"en": "One block", "ko": "블록 1개"},
+        "f": {"en": "Half duplex", "ko": "반이중"}
+      },
+      "show": ["s", "ch", "r"],
+      "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"d1": ["s", 3], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]}},
+        {"at": {"d1": ["ch", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]}},
+        {
+          "at": {"d1": ["r", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]},
+          "notes": {"s": {"en": "wait", "ko": "대기"}}
+        },
+        {"at": {"d1": ["r", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0], "a": ["r", 1]}},
+        {"at": {"d1": ["r", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0], "a": ["ch", 0]}},
+        {
+          "at": {"d1": ["r", 0], "d2": ["ch", 0], "d3": ["s", 1], "d4": ["s", 0]},
+          "notes": {"s": {"en": "next", "ko": "다음 블록"}}
+        },
+        {"at": {"d1": ["r", 0], "d2": ["r", 1], "d3": ["s", 1], "d4": ["s", 0]}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-78"
+    },
+    {
+      "short": "Go-Back-N",
+      "kind": "solution",
+      "title": {"en": "Go-Back-N ARQ", "ko": "Go-Back-N ARQ"},
+      "body": [
+        {
+          "en": "The sender transmits blocks continuously. If block 2 has an error, it sends block 2 and every block after it again.",
+          "ko": "송신 측은 블록을 연속해서 보낸다. 블록 2에 오류가 나면 블록 2와 그 뒤에 보낸 블록을 모두 다시 보낸다."
+        },
+        {
+          "en": "The receiver discards 3 and 4 because it accepts blocks only in order.",
+          "ko": "수신 측은 순서대로만 받으므로 3과 4를 폐기한다."
+        }
+      ],
+      "key": {"en": "Resends: 2, 3, 4.", "ko": "재전송: 2, 3, 4"},
+      "metrics": {"m": "Go-Back-N", "re": "2, 3, 4", "f": {"en": "Full duplex", "ko": "전이중"}},
+      "show": ["s", "ch", "r"],
+      "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"d1": ["s", 3], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]}},
+        {
+          "at": {"d1": ["r", 0], "d2": ["ch", 0], "d3": ["s", 1], "d4": ["s", 0]},
+          "notes": {"ch": {"en": "error in 2", "ko": "2에 오류"}}
+        },
+        {
+          "at": {"d1": ["r", 0], "d3": ["r", 2], "d4": ["r", 3], "n": ["r", 1]},
+          "notes": {"r": {"en": "discard 3, 4", "ko": "3, 4 폐기"}}
+        },
+        {"at": {"d1": ["r", 0], "n": ["s", 3]}, "notes": {"s": {"en": "go back to 2", "ko": "2부터 다시"}}},
+        {"at": {"d1": ["r", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]}},
+        {"at": {"d1": ["r", 0], "d2": ["r", 1], "d3": ["r", 2], "d4": ["r", 3]}, "notes": {"r": "1, 2, 3, 4"}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-78"
+    },
+    {
+      "short": {"en": "Selective", "ko": "선택적 재전송"},
+      "kind": "solution",
+      "title": {"en": "Selective-Repeat ARQ", "ko": "선택적 재전송 ARQ"},
+      "body": [
+        {
+          "en": "The sender transmits continuously but resends only the block that had an error.",
+          "ko": "연속해서 보내되, 오류가 난 블록만 다시 보낸다."
+        },
+        {
+          "en": "The receiver keeps 3 and 4 in a buffer and puts the blocks in order afterwards, so it needs more memory and logic.",
+          "ko": "수신 측은 3과 4를 버퍼에 보관했다가 순서를 맞춘다. 그만큼 더 큰 버퍼와 복잡한 논리가 필요하다."
+        }
+      ],
+      "key": {"en": "Resends: 2 only.", "ko": "재전송: 2만"},
+      "metrics": {"m": {"en": "Selective Repeat", "ko": "선택적 재전송"}, "re": "2", "f": {"en": "Full duplex", "ko": "전이중"}},
+      "show": ["s", "ch", "r"],
+      "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"d1": ["s", 3], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]}},
+        {
+          "at": {"d1": ["r", 0], "d2": ["ch", 0], "d3": ["s", 1], "d4": ["s", 0]},
+          "notes": {"ch": {"en": "error in 2", "ko": "2에 오류"}}
+        },
+        {
+          "at": {"d1": ["r", 0], "d3": ["r", 2], "d4": ["r", 3], "n": ["r", 1]},
+          "notes": {"r": {"en": "keep 3, 4", "ko": "3, 4 보관"}}
+        },
+        {"at": {"d1": ["r", 0], "d3": ["r", 2], "d4": ["r", 3], "n": ["s", 3]}},
+        {
+          "at": {"d1": ["r", 0], "d3": ["r", 2], "d4": ["r", 3], "d2": ["s", 2]},
+          "notes": {"s": {"en": "2 only", "ko": "2만 재전송"}}
+        },
+        {"at": {"d1": ["r", 0], "d3": ["r", 2], "d4": ["r", 3], "d2": ["r", 1]}, "notes": {"r": "1, 2, 3, 4"}}
+      ],
+      "source": "CH 02, SECTION 02, p. 1-78"
+    },
+    {
+      "short": {"en": "Adaptive", "ko": "적응적"},
+      "kind": "solution",
+      "title": {"en": "Adaptive ARQ", "ko": "적응적 ARQ"},
+      "body": [
+        {
+          "en": "The sender changes the block length according to the error rate of the line: long blocks on a good line, short blocks on a bad one.",
+          "ko": "회선의 오류율에 맞추어 블록 길이를 바꾼다. 상태가 좋으면 길게, 나쁘면 짧게 보낸다."
+        },
+        {
+          "en": "Efficiency is the highest, but the control is complex and costly.",
+          "ko": "전송 효율이 가장 좋지만 제어가 복잡하고 비용이 많이 든다."
+        }
+      ],
+      "metrics": {"m": {"en": "Adaptive", "ko": "적응적"}, "re": {"en": "Variable length", "ko": "가변 길이"}},
+      "show": ["s", "ch", "r"],
+      "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"d1": ["s", 3]}, "notes": {"ch": {"en": "many errors", "ko": "오류 많음"}}},
+        {"at": {"d1": ["r", 0]}, "notes": {"s": {"en": "short block", "ko": "짧은 블록"}}},
+        {
+          "at": {"d1": ["r", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]},
+          "notes": {"ch": {"en": "few errors", "ko": "오류 적음"}}
+        },
+        {
+          "at": {"d1": ["r", 0], "d2": ["r", 1], "d3": ["r", 2], "d4": ["r", 3]},
+          "notes": {"s": {"en": "long block", "ko": "긴 블록"}}
+        }
+      ],
+      "source": "CH 02, SECTION 02, p. 1-79"
+    },
+    {
+      "short": {"en": "Parity", "ko": "패리티"},
+      "kind": "solution",
+      "title": {"en": "Parity check", "ko": "패리티 검사"},
+      "body": [
+        {
+          "en": "One parity bit is added so that the number of 1s becomes even (even parity) or odd (odd parity). The data 101100 has three 1s, so even parity adds 1.",
+          "ko": "1의 개수가 짝수(짝수 패리티) 또는 홀수(홀수 패리티)가 되도록 패리티 비트 하나를 더한다. 데이터 101100은 1이 3개이므로 짝수 패리티는 1을 더한다."
+        },
+        {
+          "en": "If one bit changes on the way, the count no longer matches. If two bits change, the count matches again and the error is missed.",
+          "ko": "전송 중에 1비트가 바뀌면 개수가 맞지 않아 오류를 알 수 있다. 2비트가 바뀌면 개수가 다시 맞아 검출하지 못한다."
+        }
+      ],
+      "key": {
+        "en": "Parity detects an odd number of bit errors and cannot correct them.",
+        "ko": "패리티 검사는 홀수 개의 비트 오류를 검출하며 정정은 하지 못한다."
+      },
+      "metrics": {"m": {"en": "Even parity", "ko": "짝수 패리티"}},
+      "show": ["w"],
+      "frames": [
+        {
+          "at": {"e0": ["w", 0], "e1": ["w", 1], "e2": ["w", 2], "e3": ["w", 3], "e4": ["w", 4], "e5": ["w", 5]},
+          "notes": {"w": {"en": "three 1s", "ko": "1이 3개"}}
+        },
+        {
+          "at": {
+            "e0": ["w", 0],
+            "e1": ["w", 1],
+            "e2": ["w", 2],
+            "e3": ["w", 3],
+            "e4": ["w", 4],
+            "e5": ["w", 5],
+            "p": ["w", 6]
+          },
+          "notes": {"w": {"en": "P = 1, four 1s", "ko": "P = 1, 1이 4개"}}
+        },
+        {
+          "at": {
+            "e0": ["w", 0],
+            "e1": ["w", 1],
+            "e3": ["w", 3],
+            "e4": ["w", 4],
+            "e5": ["w", 5],
+            "p": ["w", 6],
+            "bad": ["w", 2]
+          },
+          "notes": {"w": {"en": "three 1s: error", "ko": "1이 3개: 오류"}}
+        }
+      ],
+      "source": "CH 02, SECTION 02, p. 1-79~1-80"
+    },
+    {
+      "short": "CRC",
+      "kind": "solution",
+      "title": {"en": "Cyclic redundancy check", "ko": "순환 중복 검사 (CRC)"},
+      "body": [
+        {
+          "en": "The sender divides the frame by an agreed generator polynomial and attaches the remainder as the FCS (frame check sequence).",
+          "ko": "송신 측은 약속한 생성 다항식으로 프레임을 나누고, 그 나머지를 FCS(프레임 검사 순서)로 덧붙인다."
+        },
+        {
+          "en": "The receiver divides the whole frame again. A remainder of 0 means that no error was found.",
+          "ko": "수신 측은 전체 프레임을 같은 다항식으로 나눈다. 나머지가 0이면 오류가 없는 것으로 본다."
+        }
+      ],
+      "key": {
+        "en": "CRC detects multiple-bit and burst errors that parity misses.",
+        "ko": "CRC는 패리티 검사가 놓치는 다중 비트 오류와 집단(Burst) 오류도 검출한다."
+      },
+      "metrics": {"m": "CRC"},
+      "show": ["w"],
+      "frames": [
+        {
+          "at": {"e0": ["w", 0], "e1": ["w", 1], "e2": ["w", 2], "e3": ["w", 3], "e4": ["w", 4], "e5": ["w", 5]},
+          "notes": {"w": {"en": "divide", "ko": "다항식으로 나눗셈"}}
+        },
+        {
+          "at": {
+            "e0": ["w", 0],
+            "e1": ["w", 1],
+            "e2": ["w", 2],
+            "e3": ["w", 3],
+            "e4": ["w", 4],
+            "e5": ["w", 5],
+            "fcs": ["w", 6]
+          },
+          "notes": {"w": {"en": "remainder → FCS", "ko": "나머지 → FCS"}}
+        },
+        {
+          "at": {
+            "e0": ["w", 0],
+            "e1": ["w", 1],
+            "e2": ["w", 2],
+            "e3": ["w", 3],
+            "e4": ["w", 4],
+            "e5": ["w", 5],
+            "fcs": ["w", 6]
+          },
+          "notes": {"w": {"en": "remainder 0: OK", "ko": "나머지 0: 정상"}}
+        }
+      ],
+      "source": "CH 02, SECTION 02, p. 1-80"
+    },
+    {
+      "short": {"en": "Hamming", "ko": "해밍 코드"},
+      "kind": "solution",
+      "title": {"en": "Hamming code", "ko": "해밍 코드"},
+      "body": [
+        {
+          "en": "Parity bits are placed at positions 1, 2, 4, 8 and so on. Each one covers a different set of positions, so the failed checks point to the wrong bit.",
+          "ko": "패리티 비트를 1, 2, 4, 8, ... 번째 자리에 둔다. 각 비트가 서로 다른 자리들을 검사하므로, 맞지 않는 검사들을 모으면 틀린 자리를 알 수 있다."
+        },
+        {
+          "en": "Here the checks P1 and P4 fail. 1 + 4 = 5, so bit 5 is wrong and the receiver inverts it.",
+          "ko": "여기서는 P1과 P4 검사가 맞지 않는다. 1 + 4 = 5이므로 5번째 비트가 틀렸고, 수신 측이 그 비트를 뒤집는다."
+        }
+      ],
+      "key": {
+        "en": "It corrects 1-bit errors and detects 2-bit errors, without retransmission (forward error correction).",
+        "ko": "재전송 없이 1비트 오류를 정정하고 2비트 오류를 검출한다(전진 오류 수정)."
+      },
+      "metrics": {"m": {"en": "Hamming code", "ko": "해밍 코드"}, "re": {"en": "None", "ko": "없음"}},
+      "show": ["w"],
+      "frames": [
+        {
+          "at": {"b3": ["w", 2], "b5": ["w", 4], "b6": ["w", 5], "b7": ["w", 6]},
+          "notes": {"w": {"en": "data at 3, 5, 6, 7", "ko": "데이터: 3, 5, 6, 7번"}}
+        },
+        {
+          "at": {
+            "b3": ["w", 2],
+            "b5": ["w", 4],
+            "b6": ["w", 5],
+            "b7": ["w", 6],
+            "b1": ["w", 0],
+            "b2": ["w", 1],
+            "b4": ["w", 3]
+          },
+          "notes": {"w": {"en": "parity at 1, 2, 4", "ko": "패리티: 1, 2, 4번"}}
+        },
+        {
+          "at": {
+            "b3": ["w", 2],
+            "b6": ["w", 5],
+            "b7": ["w", 6],
+            "b1": ["w", 0],
+            "b2": ["w", 1],
+            "b4": ["w", 3],
+            "bad": ["w", 4]
+          },
+          "notes": {"w": {"en": "P1, P4 fail: 1 + 4 = 5", "ko": "P1, P4 불일치: 1 + 4 = 5"}}
+        },
+        {
+          "at": {
+            "b3": ["w", 2],
+            "b6": ["w", 5],
+            "b7": ["w", 6],
+            "b1": ["w", 0],
+            "b2": ["w", 1],
+            "b4": ["w", 3],
+            "b5": ["w", 4]
+          },
+          "notes": {"w": {"en": "bit 5 corrected", "ko": "5번 비트 정정"}}
+        }
+      ],
+      "source": "CH 02, SECTION 02, p. 1-80"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Comparison", "ko": "비교"},
+      "body": [
+        {
+          "en": "Backward correction (detect and resend): parity or CRC with ARQ. Forward correction (fix at the receiver): Hamming code.",
+          "ko": "후진 오류 수정(검출 후 재전송): 패리티 검사나 CRC와 ARQ. 전진 오류 수정(수신 측에서 정정): 해밍 코드"
+        },
+        {
+          "en": "After an error in block 2 of 4: Stop-and-Wait resends the one block, Go-Back-N resends 2 to 4, and Selective Repeat resends only 2.",
+          "ko": "블록 4개 중 2에 오류가 났을 때 정지-대기는 그 블록, Go-Back-N은 2~4, 선택적 재전송은 2만 다시 보낸다."
+        }
+      ],
+      "metrics": {},
+      "show": ["s", "ch", "r"],
+      "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 02, p. 1-78~1-80"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Blocks 1 to 6 were sent and block 4 had an error. Which blocks does Go-Back-N send again?",
+        "ko": "블록 1~6을 전송했는데 4에서 오류가 났다. Go-Back-N ARQ가 다시 보내는 블록은?"
+      },
+      "choices": ["4", "4, 5, 6", {"en": "1 to 4", "ko": "1~4"}, {"en": "1 to 6", "ko": "1~6"}],
+      "answer": 1,
+      "why": {
+        "en": "Go-Back-N resends the block with the error and everything after it.",
+        "ko": "Go-Back-N은 오류가 난 블록과 그 뒤의 블록을 모두 다시 보낸다."
+      }
+    },
+    {
+      "q": {"en": "Which method can correct an error without retransmission?", "ko": "재전송 없이 오류를 정정할 수 있는 방식은?"},
+      "choices": [
+        {"en": "Parity check", "ko": "패리티 검사"},
+        "CRC",
+        {"en": "Hamming code", "ko": "해밍 코드"},
+        {"en": "Stop-and-Wait ARQ", "ko": "정지-대기 ARQ"}
+      ],
+      "answer": 2,
+      "why": {
+        "en": "The Hamming code locates the wrong bit, so the receiver can invert it.",
+        "ko": "해밍 코드는 틀린 비트의 자리를 알려 주므로 수신 측이 직접 정정한다."
+      }
+    }
+  ]
+}

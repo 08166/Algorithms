@@ -1,0 +1,268 @@
+{
+  "id": "os-concepts",
+  "title": {"en": "Overview of Operating Systems", "ko": "운영체제의 개요"},
+  "subtitle": {
+    "en": "What an operating system does, how virtualization works, and how performance is evaluated.",
+    "ko": "운영체제의 역할, 가상화의 구조, 운영체제의 성능 평가 기준"
+  },
+  "learn": [
+    {"en": "System software and the operating system", "ko": "시스템 소프트웨어와 운영체제"},
+    {"en": "Type 1 and Type 2 hypervisors", "ko": "Type 1, Type 2 하이퍼바이저"},
+    {"en": "Goals and functions", "ko": "운영체제의 목적과 기능"},
+    {"en": "The four performance criteria", "ko": "4가지 성능 평가 기준"}
+  ],
+  "metrics": [
+    {"id": "type", "label": {"en": "Type", "ko": "유형"}},
+    {"id": "on", "label": {"en": "Hypervisor runs on", "ko": "하이퍼바이저 실행 위치"}},
+    {"id": "ex", "label": {"en": "Examples", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": -3.5, "y": 2},
+    {"id": "os", "label": {"en": "Operating system", "ko": "운영체제"}, "color": "orange", "x": -0.5, "y": 2},
+    {"id": "hyp1", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "purple", "x": -0.5, "y": 2},
+    {"id": "hyp2", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "purple", "x": 2, "y": 2},
+    {"id": "app", "label": {"en": "Application", "ko": "응용 프로그램"}, "color": "blue", "x": 2.5, "y": 2},
+    {"id": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 5.5, "y": 2},
+    {"id": "vm1", "label": {"en": "VM 1", "ko": "가상 머신 1"}, "color": "blue", "x": 4, "y": -1},
+    {"id": "vm2", "label": {"en": "VM 2", "ko": "가상 머신 2"}, "color": "green", "x": 4, "y": 3.5}
+  ],
+  "tokens": [
+    {"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "g1", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "blue"},
+    {"id": "g2", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "green"},
+    {"id": "j", "label": {"en": "Job", "ko": "작업"}, "color": "blue"},
+    {"id": "k", "label": {"en": "Job", "ko": "작업"}, "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Role", "ko": "역할"},
+      "kind": "idea",
+      "title": {"en": "The layer between user and hardware", "ko": "사용자와 하드웨어 사이의 계층"},
+      "body": [
+        {
+          "en": "Software is divided into system software and application software. System software operates the computer itself: operating systems, compilers, assemblers, linkers, and loaders.",
+          "ko": "소프트웨어는 시스템 소프트웨어와 응용 소프트웨어로 나뉜다. 시스템 소프트웨어는 컴퓨터 자체를 운용하는 프로그램으로 운영체제, 컴파일러, 어셈블러, 링커, 로더 등이 있다."
+        },
+        {
+          "en": "The operating system (OS) sits between the user and the hardware. It receives requests from programs and operates the hardware on their behalf.",
+          "ko": "운영체제(OS)는 사용자와 하드웨어 사이에 위치한다. 프로그램의 요청을 받아 하드웨어를 대신 제어한다."
+        }
+      ],
+      "key": {
+        "en": "The OS provides the interface to the computer and manages its resources.",
+        "ko": "운영체제는 컴퓨터를 사용하기 위한 인터페이스를 제공하고 자원을 관리한다."
+      },
+      "metrics": {},
+      "show": ["hw", "os", "app", "user"],
+      "flows": [
+        {"from": "user", "to": "app", "color": "gray"},
+        {"from": "app", "to": "os", "color": "blue"},
+        {"from": "os", "to": "hw", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"r": ["user", 0]}},
+        {"at": {"r": ["app", 0]}},
+        {"at": {"r": ["os", 0]}, "notes": {"os": {"en": "interface", "ko": "인터페이스"}}},
+        {"at": {"r": ["hw", 0]}, "notes": {"hw": {"en": "executed", "ko": "수행"}}}
+      ],
+      "source": "CH 01, SECTION 01, p. 1-24"
+    },
+    {
+      "short": {"en": "Virtualization", "ko": "가상화"},
+      "kind": "idea",
+      "title": {"en": "Virtualization and the hypervisor", "ko": "가상화와 하이퍼바이저"},
+      "body": [
+        {
+          "en": "Virtualization makes one physical computer behave like several logical ones. Each virtual machine (VM) runs its own guest operating system.",
+          "ko": "가상화(Virtualization)는 물리적인 컴퓨터 한 대를 논리적인 여러 대처럼 사용하는 기술이다. 가상 머신(VM)마다 독립된 게스트 운영체제가 실행된다."
+        },
+        {
+          "en": "The hypervisor creates the virtual machines and divides the CPU, memory, and devices among them.",
+          "ko": "하이퍼바이저(Hypervisor)는 가상 머신을 생성하고 CPU, 메모리, 장치를 나누어 할당한다."
+        }
+      ],
+      "key": {
+        "en": "Benefits: higher utilization of hardware and isolation between virtual machines.",
+        "ko": "장점: 하드웨어 이용률 향상, 가상 머신 간의 격리"
+      },
+      "metrics": {},
+      "show": ["hw", "hyp1", "vm1", "vm2"],
+      "flows": [
+        {"from": "hw", "to": "hyp1", "color": "gray"},
+        {"from": "hyp1", "to": "vm1", "color": "blue"},
+        {"from": "hyp1", "to": "vm2", "color": "green"}
+      ],
+      "frames": [
+        {"at": {}},
+        {"at": {"g1": ["vm1", 0]}},
+        {"at": {"g1": ["vm1", 0], "g2": ["vm2", 0]}, "notes": {"hyp1": {"en": "divides resources", "ko": "자원 분배"}}}
+      ],
+      "source": "CH 01, SECTION 01, p. 1-24"
+    },
+    {
+      "short": "Type 1",
+      "kind": "idea",
+      "title": {"en": "Type 1: bare metal", "ko": "Type 1: 베어메탈(Bare Metal)"},
+      "body": [
+        {
+          "en": "The hypervisor is installed directly on the hardware. There is no host operating system underneath it.",
+          "ko": "하이퍼바이저를 하드웨어에 직접 설치한다. 그 아래에 호스트 운영체제가 없다."
+        },
+        {
+          "en": "A request from a guest passes through only one layer, so overhead is low. This type is used for servers and data centers.",
+          "ko": "게스트의 요청이 하나의 계층만 거치므로 오버헤드가 작다. 서버와 데이터 센터에서 사용한다."
+        }
+      ],
+      "metrics": {"type": "Type 1", "on": {"en": "Hardware", "ko": "하드웨어"}, "ex": "VMware ESXi, Xen, Hyper-V"},
+      "show": ["hw", "hyp1", "vm1", "vm2"],
+      "flows": [
+        {"from": "vm1", "to": "hyp1", "color": "blue"},
+        {"from": "vm2", "to": "hyp1", "color": "green"},
+        {"from": "hyp1", "to": "hw", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"r": ["vm1", 0]}},
+        {"at": {"r": ["hyp1", 0]}, "notes": {"hyp1": {"en": "1 layer", "ko": "1개 계층"}}},
+        {"at": {"r": ["hw", 0]}}
+      ],
+      "source": "CH 01, SECTION 01, p. 1-25"
+    },
+    {
+      "short": "Type 2",
+      "kind": "idea",
+      "title": {"en": "Type 2: hosted", "ko": "Type 2: 호스트형(Hosted)"},
+      "body": [
+        {
+          "en": "The hypervisor runs as an application on a host operating system. It is easy to install on an ordinary PC.",
+          "ko": "하이퍼바이저가 호스트 운영체제 위에서 하나의 응용 프로그램으로 실행된다. 일반 PC에 쉽게 설치할 수 있다."
+        },
+        {
+          "en": "A request from a guest must also pass through the host OS, so performance is lower than with Type 1.",
+          "ko": "게스트의 요청이 호스트 운영체제까지 거쳐야 하므로 Type 1보다 성능이 낮다."
+        }
+      ],
+      "metrics": {"type": "Type 2", "on": {"en": "Host OS", "ko": "호스트 운영체제"}, "ex": "VirtualBox, VMware Workstation"},
+      "show": ["hw", "os", "hyp2", "vm1", "vm2"],
+      "flows": [
+        {"from": "vm1", "to": "hyp2", "color": "blue"},
+        {"from": "vm2", "to": "hyp2", "color": "green"},
+        {"from": "hyp2", "to": "os", "color": "purple"},
+        {"from": "os", "to": "hw", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"r": ["vm1", 0]}},
+        {"at": {"r": ["hyp2", 0]}},
+        {"at": {"r": ["os", 0]}, "notes": {"os": {"en": "host OS", "ko": "호스트 OS"}}},
+        {"at": {"r": ["hw", 0]}, "notes": {"os": {"en": "2 layers", "ko": "2개 계층"}}}
+      ],
+      "source": "CH 01, SECTION 01, p. 1-25"
+    },
+    {
+      "short": {"en": "Functions", "ko": "기능"},
+      "kind": "idea",
+      "title": {"en": "Goals and functions", "ko": "운영체제의 목적과 기능"},
+      "body": [
+        {
+          "en": "The goals are user convenience and efficient use of resources.",
+          "ko": "운영체제의 목적은 사용자 편의성과 자원의 효율적 사용이다."
+        },
+        {
+          "en": "The OS manages processors, memory, I/O devices, and files. It schedules resources, detects errors, and protects data.",
+          "ko": "운영체제는 프로세서, 기억장치, 입출력 장치, 파일을 관리한다. 자원을 스케줄링하고 오류를 검사하며 데이터를 보호한다."
+        }
+      ],
+      "metrics": {},
+      "show": ["hw", "os", "app", "user"],
+      "flows": [
+        {"from": "user", "to": "app", "color": "gray"},
+        {"from": "app", "to": "os", "color": "blue"},
+        {"from": "os", "to": "hw", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"j": ["app", 0], "k": ["app", 0]}},
+        {"at": {"j": ["hw", 0], "k": ["app", 0]}, "notes": {"os": {"en": "J1 gets the CPU", "ko": "작업 1에 CPU 할당"}}},
+        {"at": {"j": ["app", 0], "k": ["hw", 0]}, "notes": {"os": {"en": "J2 gets the CPU", "ko": "작업 2에 CPU 할당"}}}
+      ],
+      "source": "CH 01, SECTION 01, p. 1-25"
+    },
+    {
+      "short": {"en": "Criteria", "ko": "성능 평가"},
+      "kind": "idea",
+      "title": {"en": "Performance criteria", "ko": "운영체제의 성능 평가 기준"},
+      "body": [
+        {
+          "en": "Throughput: work completed per unit time. Turnaround time: from the submission of a job until its result is returned.",
+          "ko": "처리 능력(Throughput): 단위 시간에 처리하는 일의 양. 반환 시간(Turnaround Time): 작업을 의뢰한 때부터 결과를 얻을 때까지 걸린 시간"
+        },
+        {
+          "en": "Reliability: how accurately the system solves a given problem. Availability: how quickly the system can be used when it is needed.",
+          "ko": "신뢰도(Reliability): 주어진 문제를 얼마나 정확하게 해결하는지의 정도. 사용 가능도(Availability): 시스템이 필요할 때 얼마나 빨리 사용할 수 있는지의 정도"
+        }
+      ],
+      "key": {
+        "en": "Increase throughput, reliability, and availability. Only turnaround time must decrease.",
+        "ko": "처리 능력, 신뢰도, 사용 가능도는 높을수록 좋고 반환 시간만 짧을수록 좋다."
+      },
+      "metrics": {},
+      "show": ["hw", "os", "app", "user"],
+      "flows": [
+        {"from": "user", "to": "app", "color": "gray"},
+        {"from": "app", "to": "os", "color": "blue"},
+        {"from": "os", "to": "hw", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"j": ["user", 0]}, "notes": {"user": {"en": "submitted", "ko": "의뢰"}}},
+        {"at": {"j": ["os", 0]}},
+        {"at": {"j": ["hw", 0]}, "notes": {"hw": {"en": "processed", "ko": "처리"}}},
+        {"at": {"j": ["user", 0]}, "notes": {"user": {"en": "turnaround time", "ko": "반환 시간"}}}
+      ],
+      "source": "CH 01, SECTION 01, p. 1-26"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Type 1 runs directly on hardware. Type 2 runs on a host operating system.",
+          "ko": "Type 1은 하드웨어 위에서, Type 2는 호스트 운영체제 위에서 실행된다."
+        },
+        {
+          "en": "An OS is evaluated by throughput, turnaround time, reliability, and availability.",
+          "ko": "운영체제는 처리 능력, 반환 시간, 신뢰도, 사용 가능도로 평가한다."
+        }
+      ],
+      "metrics": {},
+      "show": ["hw", "os", "app", "user"],
+      "flows": [
+        {"from": "user", "to": "app", "color": "gray"},
+        {"from": "app", "to": "os", "color": "blue"},
+        {"from": "os", "to": "hw", "color": "orange"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 01, SECTION 01, p. 1-24~1-26"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which hypervisor is installed directly on the hardware?", "ko": "하드웨어에 직접 설치되는 하이퍼바이저는?"},
+      "choices": ["Type 1", "Type 2", {"en": "Guest OS", "ko": "게스트 OS"}, {"en": "Host OS", "ko": "호스트 OS"}],
+      "answer": 0,
+      "why": {
+        "en": "Type 1 is also called bare metal. Type 2 needs a host OS.",
+        "ko": "Type 1은 베어메탈 방식이라고도 한다. Type 2는 호스트 운영체제가 필요하다."
+      }
+    },
+    {
+      "q": {"en": "Which criterion is better when it is smaller?", "ko": "값이 작을수록 좋은 성능 평가 기준은?"},
+      "choices": [
+        {"en": "Throughput", "ko": "처리 능력"},
+        {"en": "Reliability", "ko": "신뢰도"},
+        {"en": "Turnaround time", "ko": "반환 시간"},
+        {"en": "Availability", "ko": "사용 가능도"}
+      ],
+      "answer": 2,
+      "why": {"en": "The other three are better when they are larger.", "ko": "나머지 세 기준은 클수록 좋다."}
+    }
+  ]
+}

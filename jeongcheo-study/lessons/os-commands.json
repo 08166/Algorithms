@@ -1,0 +1,255 @@
+{
+  "id": "os-commands",
+  "title": {"en": "Commands, umask, and Logs", "ko": "명령어, umask, 로그 파일"},
+  "subtitle": {
+    "en": "The effect of basic UNIX/Linux commands, how umask sets default permissions, and login logs.",
+    "ko": "UNIX/Linux 기본 명령어의 동작, umask의 기본 권한 설정, 로그인 로그 파일"
+  },
+  "learn": [
+    {"en": "Directory and file commands", "ko": "디렉터리와 파일 명령어"},
+    {"en": "Process commands", "ko": "프로세스 명령어"},
+    {"en": "Permission bits and umask", "ko": "접근 권한과 umask"},
+    "utmp, wtmp, btmp"
+  ],
+  "metrics": [{"id": "cmd", "label": {"en": "Command", "ko": "명령어"}}, {"id": "res", "label": {"en": "Result", "ko": "결과"}}],
+  "nodes": [
+    {"id": "sh", "label": {"en": "Shell", "ko": "쉘"}, "color": "purple", "x": -3.5, "y": 2},
+    {"id": "k", "label": {"en": "Kernel", "ko": "커널"}, "color": "orange", "x": 0, "y": 2},
+    {"id": "home", "label": "/home", "color": "green", "x": 2.5, "y": -1.5, "w": 2},
+    {"id": "tmp", "label": "/tmp", "color": "blue", "x": 4.5, "y": 2, "w": 2},
+    {"id": "ps", "label": {"en": "Processes", "ko": "프로세스"}, "color": "gray", "x": 0.5, "y": 5},
+    {"id": "ut", "label": "utmp", "color": "green", "x": 3.5, "y": -1},
+    {"id": "wt", "label": "wtmp", "color": "blue", "x": 4, "y": 2},
+    {"id": "bt", "label": "btmp", "color": "red", "x": 2, "y": 4}
+  ],
+  "tokens": [
+    {"id": "c", "label": "cmd", "color": "purple"},
+    {"id": "a", "label": "a.c", "color": "orange"},
+    {"id": "b", "label": "a.c", "color": "orange"},
+    {"id": "p1", "label": "101", "color": "red"},
+    {"id": "p2", "label": "102", "color": "red"},
+    {"id": "lg", "label": "kim", "color": "green"},
+    {"id": "bad", "label": "???", "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Directory", "ko": "디렉터리"},
+      "kind": "idea",
+      "title": {"en": "Directory and system commands", "ko": "디렉터리와 시스템 명령어"},
+      "body": [
+        {
+          "en": "pwd prints the current directory, ls lists its contents, cd changes it, mkdir creates a directory, and rmdir removes one.",
+          "ko": "pwd는 현재 디렉터리의 경로를 표시하고, ls는 목록을 표시하며, cd는 위치를 변경한다. mkdir은 생성, rmdir은 삭제한다."
+        },
+        {
+          "en": "who shows the users who are logged in, ping tests a network connection, and uname shows system information.",
+          "ko": "who는 로그인한 사용자를 표시하고, ping은 네트워크 연결을 확인하며, uname은 시스템 정보를 표시한다."
+        }
+      ],
+      "key": {
+        "en": "fsck checks a file system. mount attaches a file system to a directory.",
+        "ko": "fsck는 파일 시스템을 검사하고, mount는 파일 시스템을 디렉터리에 연결한다."
+      },
+      "metrics": {"cmd": "ls /home", "res": "a.c"},
+      "show": ["sh", "k", "home", "tmp", "ps"],
+      "flows": [
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "home", "color": "orange", "label": {"en": "read", "ko": "읽기"}}
+      ],
+      "frames": [
+        {"at": {"a": ["home", 0], "c": ["sh", 0]}},
+        {"at": {"a": ["home", 0], "c": ["k", 0]}},
+        {"at": {"a": ["home", 0]}, "notes": {"home": "a.c"}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-47"
+    },
+    {
+      "short": {"en": "File", "ko": "파일"},
+      "kind": "idea",
+      "title": {"en": "Copying, moving, and deleting files", "ko": "파일 복사, 이동, 삭제"},
+      "body": [
+        {
+          "en": "cp leaves the source file in place. mv moves it, so the source disappears. mv is also used to rename a file.",
+          "ko": "cp는 원본을 그대로 두고 복사한다. mv는 이동하므로 원본 위치에서 사라지며, 이름을 변경할 때도 사용한다."
+        },
+        {
+          "en": "rm deletes a file and cat prints its contents. chown changes the owner.",
+          "ko": "rm은 파일을 삭제하고, cat은 내용을 출력한다. chown은 소유자를 변경한다."
+        }
+      ],
+      "key": {
+        "en": "System calls: creat creates a file, and open prepares it for use.",
+        "ko": "시스템 호출: creat는 파일을 생성하고, open은 사용할 수 있는 상태로 준비한다."
+      },
+      "metrics": {"cmd": "cp → rm → mv"},
+      "show": ["sh", "k", "home", "tmp", "ps"],
+      "flows": [
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "tmp", "color": "orange", "label": {"en": "write", "ko": "쓰기"}}
+      ],
+      "frames": [
+        {"at": {"a": ["home", 0], "b": ["home", 0]}},
+        {"at": {"a": ["home", 0], "b": ["tmp", 0]}, "notes": {"tmp": "cp a.c /tmp"}},
+        {"at": {"a": ["home", 0]}, "notes": {"tmp": "rm /tmp/a.c"}},
+        {"at": {"a": ["tmp", 0]}, "notes": {"tmp": "mv a.c /tmp"}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-47"
+    },
+    {
+      "short": {"en": "Process", "ko": "프로세스"},
+      "kind": "idea",
+      "title": {"en": "Process commands", "ko": "프로세스 명령어"},
+      "body": [
+        {
+          "en": "fork creates a child process by copying the parent. exec replaces the contents of a process with a new program.",
+          "ko": "fork는 부모를 복제하여 자식 프로세스를 생성한다. exec는 프로세스의 내용을 새 프로그램으로 바꾸어 실행한다."
+        },
+        {
+          "en": "wait makes the parent wait for the child, exit ends a process, kill sends a signal to end it, and ps lists running processes.",
+          "ko": "wait는 자식이 끝날 때까지 부모를 기다리게 하고, exit는 프로세스를 종료한다. kill은 종료 신호를 보내고, ps는 실행 중인 프로세스를 표시한다."
+        }
+      ],
+      "key": {
+        "en": "getpid returns the PID of the process itself, and getppid returns that of its parent.",
+        "ko": "getpid는 자신의 프로세스 번호를, getppid는 부모의 프로세스 번호를 얻는다."
+      },
+      "metrics": {"cmd": "fork → ps → kill 102"},
+      "show": ["sh", "k", "home", "tmp", "ps"],
+      "flows": [
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "ps", "color": "orange", "label": "fork, kill"}
+      ],
+      "frames": [
+        {"at": {"p1": ["ps", -0.2]}},
+        {"at": {"p1": ["ps", -0.2], "p2": ["ps", 0.6]}, "notes": {"ps": "fork()"}},
+        {"at": {"p1": ["ps", -0.2], "p2": ["k", 0]}, "notes": {"k": "kill 102"}},
+        {"at": {"p1": ["ps", -0.2]}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-47"
+    },
+    {
+      "short": "chmod",
+      "kind": "idea",
+      "title": {"en": "Permission bits", "ko": "접근 권한"},
+      "body": [
+        {
+          "en": "Each file has read (r = 4), write (w = 2), and execute (x = 1) permissions for the owner, the group, and others.",
+          "ko": "파일마다 소유자, 그룹, 기타 사용자에 대해 읽기(r = 4), 쓰기(w = 2), 실행(x = 1) 권한이 있다."
+        },
+        {
+          "en": "chmod 754 a.c: owner rwx (4+2+1), group r-x (4+1), others r-- (4).",
+          "ko": "chmod 754 a.c: 소유자 rwx(4+2+1), 그룹 r-x(4+1), 기타 사용자 r--(4)"
+        }
+      ],
+      "metrics": {"cmd": "chmod 754 a.c", "res": "rwxr-xr--"},
+      "show": ["sh", "k", "home", "tmp", "ps"],
+      "flows": [{"from": "sh", "to": "k", "color": "purple"}, {"from": "k", "to": "home", "color": "orange", "label": "chmod"}],
+      "frames": [
+        {"at": {"a": ["home", 0], "c": ["sh", 0]}},
+        {"at": {"a": ["home", 0], "c": ["k", 0]}},
+        {"at": {"a": ["home", 0]}, "notes": {"home": "rwx r-x r--"}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-47~1-48"
+    },
+    {
+      "short": "umask",
+      "kind": "solution",
+      "title": {"en": "Default permissions of a new file", "ko": "새 파일의 기본 권한"},
+      "body": [
+        {
+          "en": "A new file starts from 666 and a new directory from 777. The umask value is removed from it.",
+          "ko": "새 파일은 666, 새 디렉터리는 777을 기준으로 하고 여기서 umask 값을 뺀다."
+        },
+        {
+          "en": "With umask 022, a file gets 666 − 022 = 644 (rw-r--r--), and a directory gets 777 − 022 = 755 (rwxr-xr-x).",
+          "ko": "umask가 022이면 파일은 666 − 022 = 644(rw-r--r--), 디렉터리는 777 − 022 = 755(rwxr-xr-x)가 된다."
+        }
+      ],
+      "key": {"en": "umask lists the permissions to be taken away.", "ko": "umask는 제거할 권한을 나타낸다."},
+      "metrics": {"cmd": "umask 022", "res": "644, 755"},
+      "show": ["sh", "k", "home", "tmp", "ps"],
+      "flows": [{"from": "sh", "to": "k", "color": "purple"}, {"from": "k", "to": "tmp", "color": "orange", "label": "creat"}],
+      "frames": [
+        {"at": {"c": ["sh", 0]}, "notes": {"sh": "umask 022"}},
+        {"at": {"c": ["k", 0]}, "notes": {"k": "666 − 022"}},
+        {"at": {"b": ["tmp", 0]}, "notes": {"tmp": "644 = rw-r--r--"}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-48~1-49"
+    },
+    {
+      "short": {"en": "Log files", "ko": "로그 파일"},
+      "kind": "idea",
+      "title": "utmp, wtmp, btmp",
+      "body": [
+        {
+          "en": "utmp records the users who are logged in now. wtmp keeps the history of logins, logouts, and system boots.",
+          "ko": "utmp는 현재 로그인한 사용자의 상태를, wtmp는 로그인, 로그아웃, 시스템 부팅의 이력을 기록한다."
+        },
+        {
+          "en": "btmp records failed login attempts, so it helps to detect intrusion attempts.",
+          "ko": "btmp는 실패한 로그인 시도를 기록하므로 침입 시도를 찾는 데 사용한다."
+        }
+      ],
+      "key": {
+        "en": "These are binary files. Read them with who (utmp), last (wtmp), and lastb (btmp).",
+        "ko": "바이너리 파일이므로 who(utmp), last(wtmp), lastb(btmp) 명령어로 확인한다."
+      },
+      "metrics": {"cmd": "who, last, lastb"},
+      "show": ["sh", "ut", "wt", "bt"],
+      "flows": [
+        {"from": "sh", "to": "ut", "color": "green"},
+        {"from": "sh", "to": "wt", "color": "blue"},
+        {"from": "sh", "to": "bt", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"lg": ["sh", 0]}, "notes": {"sh": {"en": "login: success", "ko": "로그인 성공"}}},
+        {"at": {"lg": ["ut", 0]}, "notes": {"ut": {"en": "now logged in", "ko": "현재 접속"}}},
+        {"at": {"lg": ["wt", 0]}, "notes": {"wt": {"en": "history", "ko": "접속 이력"}}},
+        {"at": {"lg": ["wt", 0], "bad": ["sh", 0]}, "notes": {"sh": {"en": "login: failure", "ko": "로그인 실패"}}},
+        {"at": {"lg": ["wt", 0], "bad": ["bt", 0]}, "notes": {"bt": {"en": "failed", "ko": "실패 기록"}}}
+      ],
+      "source": "CH 01, SECTION 05, p. 1-49"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Linux and the commands", "ko": "Linux와 명령어 정리"},
+      "body": [
+        {
+          "en": "Linux is an open-source system developed by Linus Torvalds and is compatible with UNIX, so the same commands work on both.",
+          "ko": "Linux는 리누스 토발즈가 개발한 오픈 소스 운영체제로 UNIX와 호환되므로 같은 명령어를 사용한다."
+        },
+        {
+          "en": "Directories: pwd, ls, cd, mkdir, rmdir. Files: cp, mv, rm, cat, chmod, chown. Processes: fork, exec, wait, exit, kill, ps.",
+          "ko": "디렉터리: pwd, ls, cd, mkdir, rmdir. 파일: cp, mv, rm, cat, chmod, chown. 프로세스: fork, exec, wait, exit, kill, ps"
+        }
+      ],
+      "metrics": {},
+      "show": ["sh", "k", "home", "tmp", "ps"],
+      "flows": [
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "home", "color": "orange"},
+        {"from": "k", "to": "tmp", "color": "orange"}
+      ],
+      "frames": [{"at": {"a": ["home", 0], "p1": ["ps", 0]}}],
+      "source": "CH 01, SECTION 05, p. 1-47~1-49"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What permissions does a new file get when umask is 027?", "ko": "umask가 027일 때 새로 만든 파일의 권한은?"},
+      "choices": ["640", "644", "750", "755"],
+      "answer": 0,
+      "why": {
+        "en": "666 minus 027: group loses w (2), and others lose everything. The result is 640.",
+        "ko": "666에서 그룹의 w(2)와 기타 사용자의 모든 권한을 제거하면 640이다."
+      }
+    },
+    {
+      "q": {"en": "Which log file records failed login attempts?", "ko": "실패한 로그인 시도를 기록하는 파일은?"},
+      "choices": ["utmp", "wtmp", "btmp", "i-node"],
+      "answer": 2,
+      "why": {"en": "utmp: current users. wtmp: login history.", "ko": "utmp는 현재 사용자, wtmp는 로그인 이력을 기록한다."}
+    }
+  ]
+}

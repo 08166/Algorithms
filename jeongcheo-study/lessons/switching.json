@@ -1,0 +1,276 @@
+{
+  "id": "switching",
+  "title": {"en": "Lines and Switching", "ko": "데이터 회선망과 교환 방식"},
+  "subtitle": {
+    "en": "Line configurations, and circuit, message, and packet switching on the same network.",
+    "ko": "회선 구성 방식과 같은 네트워크에서 비교하는 회선, 메시지, 패킷 교환"
+  },
+  "learn": [
+    {"en": "Point-to-point, multipoint, multiplexing", "ko": "점대점, 다중점, 회선 다중"},
+    {"en": "Circuit switching", "ko": "회선 교환"},
+    {"en": "Message switching", "ko": "메시지 교환"},
+    {"en": "Virtual circuit and datagram", "ko": "가상 회선과 데이터그램"}
+  ],
+  "metrics": [
+    {"id": "sw", "label": {"en": "Switching", "ko": "교환 방식"}},
+    {"id": "path", "label": {"en": "Path", "ko": "경로"}},
+    {"id": "unit", "label": {"en": "Unit", "ko": "전송 단위"}}
+  ],
+  "nodes": [
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -3.8, "y": 1.8},
+    {"id": "n1", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "gray", "x": -0.4, "y": -1.2},
+    {"id": "n2", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "gray", "x": -1, "y": 4.4},
+    {"id": "n3", "label": {"en": "Node 3", "ko": "노드 3"}, "color": "gray", "x": 3, "y": -1.2},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 4.8, "y": 2.8},
+    {"id": "host", "label": {"en": "Computer", "ko": "컴퓨터"}, "color": "blue", "x": -3.5, "y": 1.5},
+    {"id": "mux", "label": {"en": "Multiplexer", "ko": "다중화 장치"}, "color": "purple", "x": -0.5, "y": 1.5},
+    {"id": "t1", "label": {"en": "Terminal 1", "ko": "단말 1"}, "color": "orange", "x": 3, "y": -1},
+    {"id": "t2", "label": {"en": "Terminal 2", "ko": "단말 2"}, "color": "orange", "x": 4, "y": 1.5},
+    {"id": "t3", "label": {"en": "Terminal 3", "ko": "단말 3"}, "color": "orange", "x": 2.5, "y": 4}
+  ],
+  "tokens": [
+    {"id": "c", "label": {"en": "Call", "ko": "호 설정"}, "color": "gray"},
+    {"id": "v", "label": {"en": "Voice", "ko": "음성"}, "color": "orange"},
+    {"id": "m", "label": {"en": "Message", "ko": "메시지"}, "color": "orange"},
+    {"id": "p1", "label": "1", "color": "orange"},
+    {"id": "p2", "label": "2", "color": "orange"},
+    {"id": "p3", "label": "3", "color": "orange"},
+    {"id": "d1", "label": "D1", "color": "orange"},
+    {"id": "d2", "label": "D2", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Lines", "ko": "회선 구성"},
+      "kind": "idea",
+      "title": {"en": "Line configurations", "ko": "회선 구성 방식"},
+      "body": [
+        {
+          "en": "Point-to-point: each terminal has its own line to the computer. Multipoint: several terminals share one line.",
+          "ko": "점대점(Point-to-Point): 단말기마다 컴퓨터와 일대일로 연결한다. 다중점(Multipoint): 하나의 회선에 여러 단말기를 연결한다."
+        },
+        {
+          "en": "Line multiplexing: a multiplexer gathers the terminals of an area and sends their data over one high-speed line.",
+          "ko": "회선 다중(Line Multiplexing): 다중화 장치가 일정 지역의 단말기들을 모아 하나의 고속 회선으로 전송한다."
+        }
+      ],
+      "key": {
+        "en": "Leased line: always connected. Switched line: connected through an exchange when needed.",
+        "ko": "전용 회선: 항상 연결됨, 교환 회선: 교환기를 통해 필요할 때 연결됨"
+      },
+      "metrics": {},
+      "show": ["host", "mux", "t1", "t2", "t3"],
+      "flows": [
+        {"from": "t1", "to": "mux", "color": "orange"},
+        {"from": "t2", "to": "mux", "color": "orange"},
+        {"from": "t3", "to": "mux", "color": "orange"},
+        {"from": "mux", "to": "host", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"d1": ["t1", 0], "d2": ["t3", 0]}},
+        {"at": {"d1": ["mux", -0.35], "d2": ["mux", 0.35]}, "notes": {"mux": {"en": "combine", "ko": "다중화"}}},
+        {"at": {"d1": ["host", -0.35], "d2": ["host", 0.35]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-71"
+    },
+    {
+      "short": {"en": "Circuit", "ko": "회선 교환"},
+      "kind": "idea",
+      "title": {"en": "Circuit switching", "ko": "회선 교환 (Circuit Switching)"},
+      "body": [
+        {
+          "en": "A physical path between the two sides is set up before transmission and is reserved until the call ends.",
+          "ko": "전송하기 전에 송수신 측 사이의 물리적 경로를 설정하고, 통신이 끝날 때까지 독점한다."
+        },
+        {
+          "en": "Data arrives in real time at a constant rate. The line is wasted while nobody is speaking.",
+          "ko": "일정한 속도로 실시간 전송이 가능하다. 데이터가 없는 동안에도 회선을 점유하므로 낭비가 생긴다."
+        }
+      ],
+      "key": {"en": "Example: the telephone network.", "ko": "예: 전화망"},
+      "metrics": {
+        "sw": {"en": "Circuit", "ko": "회선 교환"},
+        "path": {"en": "Fixed, exclusive", "ko": "고정, 독점"},
+        "unit": {"en": "Continuous signal", "ko": "연속된 신호"}
+      },
+      "show": ["s", "n1", "n2", "n3", "r"],
+      "flows": [
+        {"from": "s", "to": "n1", "color": "orange"},
+        {"from": "n1", "to": "n3", "color": "orange"},
+        {"from": "n3", "to": "r", "color": "orange"},
+        {"from": "s", "to": "n2", "color": "gray"},
+        {"from": "n2", "to": "r", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"c": ["s", 0]}},
+        {"at": {"c": ["n1", 0]}, "notes": {"n1": {"en": "reserved", "ko": "예약"}}},
+        {"at": {"c": ["n3", 0]}, "notes": {"n1": {"en": "reserved", "ko": "예약"}, "n3": {"en": "reserved", "ko": "예약"}}},
+        {"at": {"c": ["r", 0]}, "notes": {"r": {"en": "connected", "ko": "연결됨"}}},
+        {"at": {"v": ["s", 0]}},
+        {"at": {"v": ["r", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-71"
+    },
+    {
+      "short": {"en": "Message", "ko": "메시지 교환"},
+      "kind": "idea",
+      "title": {"en": "Message switching", "ko": "메시지 교환 (Message Switching)"},
+      "body": [
+        {
+          "en": "The whole message is sent as one unit. Each node stores it completely and then forwards it (store and forward).",
+          "ko": "하나의 메시지 전체를 단위로 전송한다. 각 노드는 메시지를 모두 저장한 뒤 다음 노드로 전달한다(축적 후 전달)."
+        },
+        {
+          "en": "No path is reserved, so the line can be shared. Because storing takes time, it is not suitable for real-time communication.",
+          "ko": "경로를 미리 설정하지 않으므로 회선을 공유할 수 있다. 저장하는 시간이 필요하여 실시간 통신에는 적합하지 않다."
+        }
+      ],
+      "metrics": {
+        "sw": {"en": "Message", "ko": "메시지 교환"},
+        "path": {"en": "Chosen per message", "ko": "메시지마다 선택"},
+        "unit": {"en": "Whole message", "ko": "메시지 전체"}
+      },
+      "show": ["s", "n1", "n2", "n3", "r"],
+      "flows": [
+        {"from": "s", "to": "n1", "color": "orange"},
+        {"from": "n1", "to": "n3", "color": "orange"},
+        {"from": "n3", "to": "r", "color": "orange"},
+        {"from": "s", "to": "n2", "color": "gray"},
+        {"from": "n2", "to": "r", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["s", 0]}},
+        {"at": {"m": ["n1", 0]}, "notes": {"n1": {"en": "store", "ko": "저장"}}},
+        {"at": {"m": ["n3", 0]}, "notes": {"n3": {"en": "store", "ko": "저장"}}},
+        {"at": {"m": ["r", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-72"
+    },
+    {
+      "short": {"en": "Datagram", "ko": "데이터그램"},
+      "kind": "idea",
+      "title": {"en": "Packet switching: datagram", "ko": "패킷 교환: 데이터그램 방식"},
+      "body": [
+        {
+          "en": "The message is divided into packets of a fixed length. Each packet is routed independently.",
+          "ko": "메시지를 일정한 길이의 패킷으로 나눈다. 패킷마다 독립적으로 경로를 선택한다."
+        },
+        {
+          "en": "Packet 2 takes the shorter path and arrives first, so the receiver must put the packets back in order.",
+          "ko": "패킷 2가 짧은 경로로 먼저 도착하므로 수신 측에서 순서를 다시 맞추어야 한다."
+        }
+      ],
+      "key": {"en": "No connection setup is needed. IP uses this approach.", "ko": "연결 설정이 필요 없다. IP가 이 방식을 사용한다."},
+      "metrics": {
+        "sw": {"en": "Datagram", "ko": "데이터그램"},
+        "path": {"en": "Per packet", "ko": "패킷마다 다름"},
+        "unit": {"en": "Packet", "ko": "패킷"}
+      },
+      "show": ["s", "n1", "n2", "n3", "r"],
+      "flows": [
+        {"from": "s", "to": "n1", "color": "orange"},
+        {"from": "n1", "to": "n3", "color": "orange"},
+        {"from": "n3", "to": "r", "color": "orange"},
+        {"from": "s", "to": "n2", "color": "orange"},
+        {"from": "n2", "to": "r", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"p1": ["s", -0.4], "p2": ["s", 0.4]}},
+        {"at": {"p1": ["n1", 0], "p2": ["n2", 0]}},
+        {"at": {"p1": ["n3", 0], "p2": ["r", 0.4]}, "notes": {"r": {"en": "2 arrives first", "ko": "2가 먼저 도착"}}},
+        {"at": {"p1": ["r", -0.4], "p2": ["r", 0.4]}, "notes": {"r": {"en": "reorder: 1, 2", "ko": "순서 재정렬: 1, 2"}}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-72"
+    },
+    {
+      "short": {"en": "Virtual circuit", "ko": "가상 회선"},
+      "kind": "solution",
+      "title": {"en": "Packet switching: virtual circuit", "ko": "패킷 교환: 가상 회선 방식"},
+      "body": [
+        {
+          "en": "A logical path is set up first, and every packet follows it. The packets therefore arrive in order.",
+          "ko": "먼저 논리적인 경로를 설정하고 모든 패킷을 그 경로로 보낸다. 따라서 패킷이 순서대로 도착한다."
+        },
+        {
+          "en": "Unlike circuit switching, the links are not reserved: other connections can use them too.",
+          "ko": "회선 교환과 달리 회선을 독점하지 않으므로 다른 연결도 같은 회선을 사용할 수 있다."
+        }
+      ],
+      "key": {"en": "Phases: connection setup, data transfer, connection release.", "ko": "단계: 호 설정, 데이터 전송, 호 해제"},
+      "metrics": {
+        "sw": {"en": "Virtual circuit", "ko": "가상 회선"},
+        "path": {"en": "Fixed, shared", "ko": "고정, 공유"},
+        "unit": {"en": "Packet", "ko": "패킷"}
+      },
+      "show": ["s", "n1", "n2", "n3", "r"],
+      "flows": [
+        {"from": "s", "to": "n1", "color": "orange"},
+        {"from": "n1", "to": "n3", "color": "orange"},
+        {"from": "n3", "to": "r", "color": "orange"},
+        {"from": "s", "to": "n2", "color": "gray"},
+        {"from": "n2", "to": "r", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"c": ["s", 0]}},
+        {"at": {"c": ["n1", 0]}},
+        {"at": {"c": ["n3", 0]}},
+        {"at": {"c": ["r", 0]}, "notes": {"r": {"en": "path set up", "ko": "경로 설정"}}},
+        {"at": {"p1": ["s", 0.4], "p2": ["s", -0.4]}},
+        {"at": {"p1": ["n1", 0], "p2": ["s", 0]}},
+        {"at": {"p1": ["n3", 0], "p2": ["n1", 0]}},
+        {"at": {"p1": ["r", -0.4], "p2": ["n3", 0]}},
+        {"at": {"p1": ["r", -0.4], "p2": ["r", 0.4]}, "notes": {"r": {"en": "in order: 1, 2", "ko": "순서대로: 1, 2"}}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-72"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Comparison", "ko": "비교"},
+      "body": [
+        {
+          "en": "Circuit switching: exclusive path, real time. Message switching: store and forward by whole message. Packet switching: store and forward by packet.",
+          "ko": "회선 교환: 경로 독점, 실시간 전송. 메시지 교환: 메시지 단위 축적 교환. 패킷 교환: 패킷 단위 축적 교환"
+        },
+        {
+          "en": "Virtual circuit: one path, in order. Datagram: independent paths, order may change.",
+          "ko": "가상 회선: 하나의 경로, 순서 유지. 데이터그램: 독립된 경로, 순서가 바뀔 수 있음"
+        }
+      ],
+      "metrics": {},
+      "show": ["s", "n1", "n2", "n3", "r"],
+      "flows": [
+        {"from": "s", "to": "n1", "color": "gray"},
+        {"from": "n1", "to": "n3", "color": "gray"},
+        {"from": "n3", "to": "r", "color": "gray"},
+        {"from": "s", "to": "n2", "color": "gray"},
+        {"from": "n2", "to": "r", "color": "gray"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 01, p. 1-71~1-72"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "In which method may packets arrive out of order?", "ko": "패킷의 도착 순서가 바뀔 수 있는 방식은?"},
+      "choices": [
+        {"en": "Circuit switching", "ko": "회선 교환"},
+        {"en": "Datagram", "ko": "데이터그램"},
+        {"en": "Virtual circuit", "ko": "가상 회선"},
+        {"en": "Message switching", "ko": "메시지 교환"}
+      ],
+      "answer": 1,
+      "why": {"en": "Each datagram is routed independently.", "ko": "데이터그램은 패킷마다 독립적으로 경로가 결정된다."}
+    },
+    {
+      "q": {"en": "Which method reserves a physical path during the whole communication?", "ko": "통신하는 동안 물리적 경로를 독점하는 방식은?"},
+      "choices": [
+        {"en": "Circuit switching", "ko": "회선 교환"},
+        {"en": "Datagram", "ko": "데이터그램"},
+        {"en": "Virtual circuit", "ko": "가상 회선"},
+        {"en": "Message switching", "ko": "메시지 교환"}
+      ],
+      "answer": 0,
+      "why": {"en": "A virtual circuit fixes the path but shares the links.", "ko": "가상 회선은 경로를 고정하지만 회선은 공유한다."}
+    }
+  ]
+}

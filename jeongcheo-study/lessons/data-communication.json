@@ -1,0 +1,359 @@
+{
+  "id": "data-communication",
+  "title": {"en": "Data Communication Systems", "ko": "데이터 통신 시스템"},
+  "subtitle": {"en": "DTE, DCE, and CCU, and the ways in which bits are transmitted.", "ko": "DTE, DCE, CCU의 역할과 비트를 전송하는 여러 방식"},
+  "learn": [
+    {"en": "Components of a data communication system", "ko": "데이터 통신 시스템의 구성"},
+    {"en": "Analog and digital signals, PCM", "ko": "아날로그와 디지털 신호, PCM"},
+    {"en": "Simplex, half-duplex, full-duplex", "ko": "단방향, 반이중, 전이중"},
+    {"en": "Serial, parallel, synchronous, asynchronous", "ko": "직렬, 병렬, 동기식, 비동기식"}
+  ],
+  "metrics": [
+    {"id": "part", "label": {"en": "Part", "ko": "구분"}},
+    {"id": "sig", "label": {"en": "Signal", "ko": "신호"}},
+    {"id": "ex", "label": {"en": "Example", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "dte", "label": {"en": "DTE (terminal)", "ko": "DTE (단말 장치)"}, "color": "orange", "x": -4.5, "y": 1},
+    {"id": "d1", "label": "DCE", "color": "purple", "x": -2, "y": 1},
+    {"id": "d2", "label": "DCE", "color": "purple", "x": 0.5, "y": 1},
+    {"id": "ccu", "label": "CCU", "color": "green", "x": 3, "y": 1},
+    {"id": "host", "label": {"en": "Computer", "ko": "컴퓨터"}, "color": "blue", "x": 5.5, "y": 1},
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 0.5, "w": 3},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 3, "y": 0.5, "w": 3}
+  ],
+  "tokens": [
+    {"id": "d", "label": "1011", "color": "orange"},
+    {"id": "w", "label": "~~~", "color": "red"},
+    {"id": "k", "label": "0110", "color": "blue"},
+    {"id": "b0", "label": "1", "color": "orange"},
+    {"id": "b1", "label": "0", "color": "orange"},
+    {"id": "b2", "label": "1", "color": "orange"},
+    {"id": "b3", "label": "1", "color": "orange"},
+    {"id": "st", "label": "Start 0", "color": "gray"},
+    {"id": "sp", "label": "Stop 1", "color": "gray"},
+    {"id": "fl", "label": "Flag", "color": "gray"},
+    {"id": "fr", "label": {"en": "Frame", "ko": "프레임"}, "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Structure", "ko": "구성"},
+      "kind": "idea",
+      "title": {"en": "Data transmission and data processing", "ko": "데이터 전송계와 데이터 처리계"},
+      "body": [
+        {
+          "en": "The transmission system moves data: terminals (DTE), signal converters (DCE), the line, and the communication control unit (CCU).",
+          "ko": "데이터 전송계는 데이터를 이동시킨다. 단말 장치(DTE), 신호 변환 장치(DCE), 통신 회선, 통신 제어 장치(CCU)로 구성된다."
+        },
+        {
+          "en": "The processing system is the computer, that is, its hardware and software.",
+          "ko": "데이터 처리계는 데이터를 가공하는 컴퓨터로, 하드웨어와 소프트웨어로 구성된다."
+        }
+      ],
+      "metrics": {},
+      "show": ["dte", "d1", "d2", "ccu", "host"],
+      "flows": [
+        {"from": "dte", "to": "d1", "color": "orange"},
+        {"from": "d1", "to": "d2", "color": "red"},
+        {"from": "d2", "to": "ccu", "color": "orange"},
+        {"from": "ccu", "to": "host", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"d": ["dte", 0]}},
+        {"at": {"w": ["d1", 0]}},
+        {"at": {"w": ["d2", 0]}},
+        {"at": {"d": ["ccu", 0]}},
+        {"at": {"d": ["host", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-62"
+    },
+    {
+      "short": "DTE",
+      "kind": "idea",
+      "title": {"en": "Data Terminal Equipment", "ko": "단말 장치 (DTE, Data Terminal Equipment)"},
+      "body": [
+        {
+          "en": "A DTE is located where the user meets the system, and it handles the input and output of data.",
+          "ko": "DTE는 데이터 통신 시스템과 사용자가 만나는 곳에서 데이터의 입출력을 담당하는 장치이다."
+        },
+        {
+          "en": "A smart (intelligent) terminal can process data by itself. A dummy terminal can only send and receive.",
+          "ko": "스마트(지능형) 단말 장치는 스스로 작업을 처리할 수 있고, 더미(비지능형) 단말 장치는 입출력만 할 수 있다."
+        }
+      ],
+      "metrics": {"part": "DTE", "ex": {"en": "PC, terminal", "ko": "PC, 단말기"}},
+      "show": ["dte", "d1", "d2", "ccu", "host"],
+      "flows": [
+        {"from": "dte", "to": "d1", "color": "orange"},
+        {"from": "d1", "to": "d2", "color": "red"},
+        {"from": "d2", "to": "ccu", "color": "orange"},
+        {"from": "ccu", "to": "host", "color": "blue"}
+      ],
+      "frames": [{"at": {"d": ["dte", 0]}, "notes": {"dte": {"en": "input, output", "ko": "입력, 출력"}}}],
+      "source": "CH 02, SECTION 01, p. 1-62"
+    },
+    {
+      "short": "DCE",
+      "kind": "idea",
+      "title": {"en": "Data Circuit-terminating Equipment", "ko": "신호 변환 장치 (DCE)"},
+      "body": [
+        {
+          "en": "A DCE converts signals so that they fit the line. A modem sends digital data over an analog line, and a DSU sends it over a digital line.",
+          "ko": "DCE는 데이터를 통신 회선에 맞는 신호로 변환한다. 모뎀은 디지털 데이터를 아날로그 회선으로, DSU는 디지털 회선으로 전송한다."
+        },
+        {
+          "en": "A codec does the reverse of a modem: it carries analog data over a digital line.",
+          "ko": "코덱은 모뎀과 반대로 아날로그 데이터를 디지털 회선으로 전송한다."
+        }
+      ],
+      "key": {
+        "en": "Modem: digital data, analog line. Codec: analog data, digital line. DSU: digital data, digital line.",
+        "ko": "모뎀: 디지털 → 아날로그 회선, 코덱: 아날로그 → 디지털 회선, DSU: 디지털 → 디지털 회선"
+      },
+      "metrics": {
+        "part": "DCE",
+        "sig": {"en": "Digital → analog → digital", "ko": "디지털 → 아날로그 → 디지털"},
+        "ex": {"en": "Modem", "ko": "모뎀"}
+      },
+      "show": ["dte", "d1", "d2", "ccu", "host"],
+      "flows": [
+        {"from": "dte", "to": "d1", "color": "orange"},
+        {"from": "d1", "to": "d2", "color": "red"},
+        {"from": "d2", "to": "ccu", "color": "orange"},
+        {"from": "ccu", "to": "host", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"d": ["dte", 0]}},
+        {"at": {"d": ["d1", 0]}, "notes": {"d1": {"en": "modulation", "ko": "변조"}}},
+        {"at": {"w": ["d1", 0]}},
+        {"at": {"w": ["d2", 0]}, "notes": {"d2": {"en": "demodulation", "ko": "복조"}}},
+        {"at": {"d": ["d2", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-63"
+    },
+    {
+      "short": "CCU",
+      "kind": "idea",
+      "title": {"en": "Communication Control Unit", "ko": "통신 제어 장치 (CCU)"},
+      "body": [
+        {
+          "en": "The CCU sits between the line and the computer and does the communication work for the computer.",
+          "ko": "CCU는 통신 회선과 컴퓨터 사이에서 컴퓨터를 대신하여 통신에 관한 작업을 처리한다."
+        },
+        {
+          "en": "It assembles and separates characters, controls synchronization and errors, and matches the speeds of the line and the CPU.",
+          "ko": "문자의 조립과 분해, 동기 제어, 오류 제어를 수행하며 회선과 중앙 처리 장치의 속도 차이를 조정한다."
+        }
+      ],
+      "key": {
+        "en": "V.24 and RS-232C define the interface between a DTE and a DCE over the telephone network. X.25 does so for packet networks.",
+        "ko": "DTE와 DCE의 접속 규격: 전화망은 V.24와 RS-232C, 패킷 교환망은 X.25"
+      },
+      "metrics": {"part": "CCU"},
+      "show": ["dte", "d1", "d2", "ccu", "host"],
+      "flows": [
+        {"from": "dte", "to": "d1", "color": "orange"},
+        {"from": "d1", "to": "d2", "color": "red"},
+        {"from": "d2", "to": "ccu", "color": "orange"},
+        {"from": "ccu", "to": "host", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"d": ["d2", 0]}},
+        {"at": {"d": ["ccu", 0]}, "notes": {"ccu": {"en": "check, assemble", "ko": "검사, 조립"}}},
+        {"at": {"d": ["host", 0]}, "notes": {"host": {"en": "process", "ko": "처리"}}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-63"
+    },
+    {
+      "short": "PCM",
+      "kind": "solution",
+      "title": {"en": "From analog to digital: PCM", "ko": "아날로그를 디지털로: PCM"},
+      "body": [
+        {
+          "en": "An analog signal changes continuously and weakens over distance. A digital signal has only two states, and a repeater can restore it exactly.",
+          "ko": "아날로그 신호는 연속적으로 변하며 거리가 멀수록 감쇠한다. 디지털 신호는 두 가지 상태만 가지므로 리피터로 원래대로 복원할 수 있다."
+        },
+        {
+          "en": "PCM converts analog to digital in three steps: sampling, quantization, and encoding.",
+          "ko": "PCM(펄스 코드 변조)은 표본화, 양자화, 부호화의 3단계로 아날로그 신호를 디지털 신호로 변환한다."
+        }
+      ],
+      "key": {
+        "en": "Amplifier: strengthens an analog signal together with its noise. Repeater: regenerates a digital signal.",
+        "ko": "증폭기: 아날로그 신호를 잡음까지 함께 증폭, 리피터: 디지털 신호를 재생"
+      },
+      "metrics": {"sig": {"en": "Analog → digital", "ko": "아날로그 → 디지털"}, "ex": {"en": "Codec", "ko": "코덱"}},
+      "show": ["s", "r"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}],
+      "frames": [
+        {"at": {"w": ["s", 1]}, "notes": {"s": {"en": "sampling", "ko": "표본화"}}},
+        {"at": {"w": ["s", 1]}, "notes": {"s": {"en": "quantization", "ko": "양자화"}}},
+        {"at": {"d": ["s", 1]}, "notes": {"s": {"en": "encoding", "ko": "부호화"}}},
+        {"at": {"d": ["r", 1]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-64"
+    },
+    {
+      "short": {"en": "Direction", "ko": "통신 방향"},
+      "kind": "idea",
+      "title": {"en": "Simplex, half-duplex, full-duplex", "ko": "단방향, 반이중, 전이중"},
+      "body": [
+        {
+          "en": "Simplex sends in one direction only (radio, TV). Half-duplex sends in both directions, but only one at a time (walkie-talkie).",
+          "ko": "단방향(Simplex)은 한쪽으로만 전송한다(라디오, TV). 반이중(Half-duplex)은 양쪽으로 전송하지만 동시에는 할 수 없다(무전기)."
+        },
+        {
+          "en": "Full-duplex sends in both directions at the same time (telephone).",
+          "ko": "전이중(Full-duplex)은 양쪽으로 동시에 전송한다(전화)."
+        }
+      ],
+      "metrics": {"ex": {"en": "Radio → walkie-talkie → telephone", "ko": "라디오 → 무전기 → 전화"}},
+      "show": ["s", "r"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}],
+      "frames": [
+        {"at": {"d": ["s", 1]}, "notes": {"s": {"en": "simplex", "ko": "단방향"}}},
+        {"at": {"d": ["r", 1]}},
+        {"at": {"k": ["r", 1]}, "notes": {"r": {"en": "half-duplex: reply", "ko": "반이중: 응답"}}},
+        {"at": {"k": ["s", 1]}},
+        {"at": {"d": ["s", 1], "k": ["r", 1]}, "notes": {"s": {"en": "full-duplex", "ko": "전이중"}}},
+        {"at": {"d": ["r", 1], "k": ["s", 1]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-64"
+    },
+    {
+      "short": {"en": "Serial, parallel", "ko": "직렬, 병렬"},
+      "kind": "idea",
+      "title": {"en": "Serial and parallel transmission", "ko": "직렬 전송과 병렬 전송"},
+      "body": [
+        {
+          "en": "Serial transmission sends bits one after another over a single line. It is cheap and suits long distances.",
+          "ko": "직렬 전송은 하나의 전송로로 비트를 순서대로 보낸다. 비용이 적고 원거리 전송에 적합하다."
+        },
+        {
+          "en": "Parallel transmission sends several bits at once over several lines. It is fast but expensive, and it suits short distances such as inside a computer.",
+          "ko": "병렬 전송은 여러 전송로로 여러 비트를 한 번에 보낸다. 빠르지만 비용이 많이 들어 컴퓨터 내부와 같은 근거리에 적합하다."
+        }
+      ],
+      "metrics": {},
+      "show": ["s", "r"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}],
+      "frames": [
+        {
+          "at": {"b0": ["s", -0.2], "b1": ["s", 0.7], "b2": ["s", 1.5], "b3": ["s", 2.3]},
+          "notes": {"s": {"en": "serial", "ko": "직렬"}}
+        },
+        {"at": {"b0": ["s", -0.2], "b1": ["s", 0.7], "b2": ["s", 1.5], "b3": ["r", 2.3]}},
+        {"at": {"b0": ["s", -0.2], "b1": ["s", 0.7], "b2": ["r", 1.5], "b3": ["r", 2.3]}},
+        {"at": {"b0": ["s", -0.2], "b1": ["r", 0.7], "b2": ["r", 1.5], "b3": ["r", 2.3]}},
+        {
+          "at": {"b0": ["s", -0.2], "b1": ["s", 0.7], "b2": ["s", 1.5], "b3": ["s", 2.3]},
+          "notes": {"s": {"en": "parallel", "ko": "병렬"}}
+        },
+        {"at": {"b0": ["r", -0.2], "b1": ["r", 0.7], "b2": ["r", 1.5], "b3": ["r", 2.3]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-65"
+    },
+    {
+      "short": "PSK",
+      "kind": "idea",
+      "title": {"en": "Phase Shift Keying", "ko": "위상 편이 변조 (PSK)"},
+      "body": [
+        {
+          "en": "PSK carries digital data by changing the phase of a carrier wave. With 2 phases (BPSK), one signal change carries 1 bit.",
+          "ko": "PSK는 반송파의 위상을 바꾸어 디지털 데이터를 전송한다. 위상이 2개(BPSK)이면 신호 변화 한 번에 1비트를 전송한다."
+        },
+        {
+          "en": "With 4 phases (QPSK) it carries 2 bits, and with 8 phases 3 bits.",
+          "ko": "위상이 4개(QPSK)이면 2비트, 8개이면 3비트를 전송한다."
+        }
+      ],
+      "key": {
+        "en": "bps = baud × bits per signal change. 2400 baud with 8 phases = 7200 bps.",
+        "ko": "bps = baud × 한 번에 전송하는 비트 수. 8위상, 2400baud = 7200bps"
+      },
+      "metrics": {"ex": {"en": "QPSK: 2 bits", "ko": "QPSK: 2비트"}},
+      "show": ["s", "r"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}],
+      "frames": [
+        {"at": {"w": ["s", 1]}, "notes": {"s": {"en": "4 phases = 2 bits", "ko": "4위상 = 2비트"}}},
+        {"at": {"w": ["r", 1]}, "notes": {"r": "10"}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-65"
+    },
+    {
+      "short": {"en": "Sync, async", "ko": "동기, 비동기"},
+      "kind": "idea",
+      "title": {"en": "Synchronous and asynchronous transmission", "ko": "동기식 전송과 비동기식 전송"},
+      "body": [
+        {
+          "en": "Asynchronous transmission sends one character at a time, with a start bit before it and a stop bit after it. It suits low speeds and short distances.",
+          "ko": "비동기식 전송은 문자 하나씩 보내며, 앞뒤에 시작 비트와 정지 비트를 붙인다. 저속, 단거리 전송에 사용한다."
+        },
+        {
+          "en": "Synchronous transmission sends a whole block (frame) of characters at once. It is efficient and suits high speeds.",
+          "ko": "동기식 전송은 여러 문자를 하나의 블록(프레임)으로 묶어 한 번에 보낸다. 효율이 높아 고속 전송에 사용한다."
+        }
+      ],
+      "metrics": {},
+      "show": ["s", "r"],
+      "flows": [{"from": "s", "to": "r", "color": "orange"}],
+      "frames": [
+        {
+          "at": {"st": ["s", -0.2], "k": ["s", 1.1], "sp": ["s", 2.3]},
+          "notes": {"s": {"en": "asynchronous", "ko": "비동기식"}}
+        },
+        {"at": {"st": ["r", -0.2], "k": ["r", 1.1], "sp": ["r", 2.3]}},
+        {"at": {"fl": ["s", 0], "fr": ["s", 1.4]}, "notes": {"s": {"en": "synchronous", "ko": "동기식"}}},
+        {"at": {"fl": ["r", 0], "fr": ["r", 1.4]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-65"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "DTE: input and output. DCE: signal conversion. CCU: communication control for the computer.",
+          "ko": "DTE: 입출력, DCE: 신호 변환, CCU: 컴퓨터를 대신한 통신 제어"
+        },
+        {
+          "en": "Direction: simplex, half-duplex, full-duplex. Lines: serial, parallel. Timing: synchronous, asynchronous.",
+          "ko": "방향: 단방향, 반이중, 전이중. 전송로: 직렬, 병렬. 동기: 동기식, 비동기식"
+        }
+      ],
+      "metrics": {},
+      "show": ["dte", "d1", "d2", "ccu", "host"],
+      "flows": [
+        {"from": "dte", "to": "d1", "color": "orange"},
+        {"from": "d1", "to": "d2", "color": "red"},
+        {"from": "d2", "to": "ccu", "color": "orange"},
+        {"from": "ccu", "to": "host", "color": "blue"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 01, p. 1-62~1-65"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which device carries analog data over a digital line?", "ko": "아날로그 데이터를 디지털 회선으로 전송하는 장치는?"},
+      "choices": [{"en": "Modem", "ko": "모뎀"}, {"en": "Codec", "ko": "코덱"}, "DSU", "CCU"],
+      "answer": 1,
+      "why": {"en": "A modem carries digital data over an analog line.", "ko": "모뎀은 디지털 데이터를 아날로그 회선으로 전송한다."}
+    },
+    {
+      "q": {"en": "What is the order of the steps in PCM?", "ko": "PCM의 처리 순서는?"},
+      "choices": [
+        {"en": "Quantization, sampling, encoding", "ko": "양자화, 표본화, 부호화"},
+        {"en": "Sampling, encoding, quantization", "ko": "표본화, 부호화, 양자화"},
+        {"en": "Sampling, quantization, encoding", "ko": "표본화, 양자화, 부호화"},
+        {"en": "Encoding, sampling, quantization", "ko": "부호화, 표본화, 양자화"}
+      ],
+      "answer": 2,
+      "why": {
+        "en": "Values are measured first, rounded to levels next, and written as bits last.",
+        "ko": "값을 추출하고, 정해진 단계로 맞춘 뒤, 비트로 나타낸다."
+      }
+    }
+  ]
+}

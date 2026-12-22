@@ -1,0 +1,419 @@
+{
+  "id": "raid",
+  "title": {"en": "RAID", "ko": "RAID"},
+  "subtitle": {
+    "en": "How striping, mirroring, and parity place data on several disks.",
+    "ko": "스트라이핑, 미러링, 패리티가 여러 디스크에 데이터를 배치하는 방식"
+  },
+  "learn": [
+    {"en": "Striping, mirroring, parity", "ko": "스트라이핑, 미러링, 패리티"},
+    {"en": "RAID 0, 1, 5, 6, and 10", "ko": "RAID 0, 1, 5, 6, 10"},
+    {"en": "Rebuilding a failed disk", "ko": "고장 난 디스크의 복구"},
+    {"en": "Capacity and fault tolerance", "ko": "용량과 장애 허용"}
+  ],
+  "metrics": [
+    {"id": "lv", "label": {"en": "Level", "ko": "레벨"}},
+    {"id": "cap", "label": {"en": "Usable capacity", "ko": "사용 가능 용량"}},
+    {"id": "tol", "label": {"en": "Failures tolerated", "ko": "허용 장애"}}
+  ],
+  "nodes": [
+    {"id": "c", "label": {"en": "RAID controller", "ko": "RAID 컨트롤러"}, "color": "gray", "x": -0.7, "y": -0.7},
+    {"id": "d1", "label": {"en": "Disk 1", "ko": "디스크 1"}, "color": "orange", "x": -0.4, "y": 4.4, "w": 3},
+    {"id": "d2", "label": {"en": "Disk 2", "ko": "디스크 2"}, "color": "blue", "x": 1.1, "y": 2.9000000000000004, "w": 3},
+    {"id": "d3", "label": {"en": "Disk 3", "ko": "디스크 3"}, "color": "green", "x": 2.6, "y": 1.4000000000000004, "w": 3},
+    {
+      "id": "d4",
+      "label": {"en": "Disk 4", "ko": "디스크 4"},
+      "color": "purple",
+      "x": 4.1,
+      "y": -0.09999999999999964,
+      "w": 3
+    }
+  ],
+  "tokens": [
+    {"id": "A", "label": "A", "color": "orange"},
+    {"id": "B", "label": "B", "color": "orange"},
+    {"id": "C", "label": "C", "color": "orange"},
+    {"id": "D", "label": "D", "color": "orange"},
+    {"id": "E", "label": "E", "color": "orange"},
+    {"id": "F", "label": "F", "color": "orange"},
+    {"id": "G", "label": "G", "color": "orange"},
+    {"id": "H", "label": "H", "color": "orange"},
+    {"id": "I", "label": "I", "color": "orange"},
+    {"id": "Am", "label": "A'", "color": "blue"},
+    {"id": "Bm", "label": "B'", "color": "blue"},
+    {"id": "Cm", "label": "C'", "color": "blue"},
+    {"id": "Dm", "label": "D'", "color": "blue"},
+    {"id": "P1", "label": "P1", "color": "red"},
+    {"id": "P2", "label": "P2", "color": "red"},
+    {"id": "P3", "label": "P3", "color": "red"},
+    {"id": "Q1", "label": "Q1", "color": "purple"},
+    {"id": "Q2", "label": "Q2", "color": "purple"},
+    {"id": "Q3", "label": "Q3", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Idea", "ko": "개요"},
+      "kind": "idea",
+      "title": {"en": "Redundant Array of Independent Disks", "ko": "여러 디스크를 하나처럼 사용"},
+      "body": [
+        {
+          "en": "RAID combines several disks into one logical disk to improve speed, reliability, or both.",
+          "ko": "RAID는 여러 디스크를 하나의 논리적 디스크로 묶어 속도와 안정성을 높이는 기술이다."
+        },
+        {
+          "en": "Striping splits data across disks. Mirroring writes the same data to two disks. Parity stores extra information from which lost data can be recalculated.",
+          "ko": "스트라이핑은 데이터를 여러 디스크에 나누어 저장하고, 미러링은 같은 데이터를 두 디스크에 저장한다. 패리티는 손실된 데이터를 다시 계산할 수 있는 정보이다."
+        }
+      ],
+      "metrics": {},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [{"at": {}}, {"at": {"A": ["c", 0]}}, {"at": {"A": ["d1", 0]}}],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    },
+    {
+      "short": "RAID 0",
+      "kind": "idea",
+      "title": {"en": "RAID 0: striping", "ko": "RAID 0: 스트라이핑"},
+      "body": [
+        {
+          "en": "Blocks A, B, C, and D go to four disks at once, so reading and writing are fast.",
+          "ko": "블록 A, B, C, D를 네 디스크에 동시에 기록하므로 읽기와 쓰기가 빠르다."
+        },
+        {
+          "en": "No redundant data is stored. If one disk fails, all data is lost.",
+          "ko": "중복 데이터가 없다. 디스크 하나만 고장 나도 전체 데이터를 잃는다."
+        }
+      ],
+      "metrics": {"lv": "RAID 0", "cap": "4 / 4", "tol": "0"},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"A": ["d1", 0], "B": ["d2", 0], "C": ["d3", 0], "D": ["d4", 0]}},
+        {
+          "at": {
+            "A": ["d1", 0],
+            "B": ["d2", 0],
+            "C": ["d3", 0],
+            "D": ["d4", 0],
+            "E": ["d1", 1],
+            "F": ["d2", 1],
+            "G": ["d3", 1],
+            "H": ["d4", 1]
+          }
+        }
+      ],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    },
+    {
+      "short": "RAID 1",
+      "kind": "idea",
+      "title": {"en": "RAID 1: mirroring", "ko": "RAID 1: 미러링"},
+      "body": [
+        {
+          "en": "Every block is written to both disks. If disk 1 fails, disk 2 still has all the data.",
+          "ko": "모든 블록을 두 디스크에 똑같이 기록한다. 디스크 1이 고장 나도 디스크 2에 전체 데이터가 남는다."
+        },
+        {"en": "The cost is capacity: only half of the disk space can be used.", "ko": "대신 전체 용량의 절반만 사용할 수 있다."}
+      ],
+      "metrics": {"lv": "RAID 1", "cap": "1 / 2", "tol": "1"},
+      "show": ["c", "d1", "d2"],
+      "flows": [{"from": "c", "to": "d1", "color": "gray"}, {"from": "c", "to": "d2", "color": "gray"}],
+      "frames": [
+        {"at": {"A": ["d1", 0], "Am": ["d2", 0]}},
+        {"at": {"A": ["d1", 0], "Am": ["d2", 0], "B": ["d1", 1], "Bm": ["d2", 1]}},
+        {
+          "at": {"Am": ["d2", 0], "Bm": ["d2", 1]},
+          "notes": {"d1": {"en": "failed", "ko": "고장"}, "d2": {"en": "copy remains", "ko": "복사본 유지"}}
+        }
+      ],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    },
+    {
+      "short": "RAID 5",
+      "kind": "idea",
+      "title": {"en": "RAID 5: distributed parity", "ko": "RAID 5: 분산 패리티"},
+      "body": [
+        {
+          "en": "Each stripe holds three data blocks and one parity block. The parity blocks are spread over all disks, so no single disk becomes a bottleneck.",
+          "ko": "한 줄(스트라이프)에 데이터 블록 3개와 패리티 블록 1개를 저장한다. 패리티를 모든 디스크에 분산하므로 한 디스크에 부하가 몰리지 않는다."
+        },
+        "P1 = A XOR B XOR C"
+      ],
+      "key": {"en": "RAID 5 needs at least three disks.", "ko": "RAID 5는 최소 3개의 디스크가 필요하다."},
+      "metrics": {"lv": "RAID 5", "cap": "3 / 4", "tol": "1"},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"A": ["d1", 0], "B": ["d2", 0], "C": ["d3", 0], "P1": ["d4", 0]}},
+        {
+          "at": {
+            "A": ["d1", 0],
+            "B": ["d2", 0],
+            "C": ["d3", 0],
+            "P1": ["d4", 0],
+            "D": ["d1", 1],
+            "E": ["d2", 1],
+            "P2": ["d3", 1],
+            "F": ["d4", 1]
+          }
+        },
+        {
+          "at": {
+            "A": ["d1", 0],
+            "B": ["d2", 0],
+            "C": ["d3", 0],
+            "P1": ["d4", 0],
+            "D": ["d1", 1],
+            "E": ["d2", 1],
+            "P2": ["d3", 1],
+            "F": ["d4", 1],
+            "G": ["d1", 2],
+            "P3": ["d2", 2],
+            "H": ["d3", 2],
+            "I": ["d4", 2]
+          }
+        }
+      ],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    },
+    {
+      "short": {"en": "Rebuild", "ko": "복구"},
+      "kind": "solution",
+      "title": {"en": "Rebuilding a disk from parity", "ko": "패리티를 이용한 복구"},
+      "body": [
+        {
+          "en": "Disk 2 fails, so B, E, and P3 are lost. B is recalculated from the rest of its stripe: B = A XOR C XOR P1.",
+          "ko": "디스크 2가 고장 나 B, E, P3을 잃었다. B는 같은 줄의 나머지로 다시 계산한다: B = A XOR C XOR P1"
+        },
+        {
+          "en": "The results are written to a new disk. If a second disk fails before this finishes, RAID 5 loses data.",
+          "ko": "계산 결과를 새 디스크에 기록한다. 복구가 끝나기 전에 다른 디스크가 또 고장 나면 RAID 5는 데이터를 잃는다."
+        }
+      ],
+      "metrics": {"lv": "RAID 5", "cap": "3 / 4", "tol": "1"},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [
+        {
+          "at": {
+            "A": ["d1", 0],
+            "B": ["d2", 0],
+            "C": ["d3", 0],
+            "P1": ["d4", 0],
+            "D": ["d1", 1],
+            "E": ["d2", 1],
+            "P2": ["d3", 1],
+            "F": ["d4", 1],
+            "G": ["d1", 2],
+            "P3": ["d2", 2],
+            "H": ["d3", 2],
+            "I": ["d4", 2]
+          }
+        },
+        {
+          "at": {
+            "A": ["d1", 0],
+            "C": ["d3", 0],
+            "P1": ["d4", 0],
+            "D": ["d1", 1],
+            "P2": ["d3", 1],
+            "F": ["d4", 1],
+            "G": ["d1", 2],
+            "H": ["d3", 2],
+            "I": ["d4", 2]
+          },
+          "notes": {"d2": {"en": "failed", "ko": "고장"}}
+        },
+        {
+          "at": {
+            "A": ["d1", 0],
+            "C": ["d3", 0],
+            "P1": ["d4", 0],
+            "D": ["d1", 1],
+            "P2": ["d3", 1],
+            "F": ["d4", 1],
+            "G": ["d1", 2],
+            "H": ["d3", 2],
+            "I": ["d4", 2],
+            "B": ["d2", 0]
+          },
+          "notes": {"d2": "A XOR C XOR P1"}
+        },
+        {
+          "at": {
+            "A": ["d1", 0],
+            "C": ["d3", 0],
+            "P1": ["d4", 0],
+            "D": ["d1", 1],
+            "P2": ["d3", 1],
+            "F": ["d4", 1],
+            "G": ["d1", 2],
+            "H": ["d3", 2],
+            "I": ["d4", 2],
+            "B": ["d2", 0],
+            "E": ["d2", 1],
+            "P3": ["d2", 2]
+          },
+          "notes": {"d2": {"en": "rebuilt", "ko": "복구 완료"}}
+        }
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": "RAID 6",
+      "kind": "idea",
+      "title": {"en": "RAID 6: double parity", "ko": "RAID 6: 이중 패리티"},
+      "body": [
+        {
+          "en": "RAID 6 adds a second, independently calculated parity block Q to each stripe.",
+          "ko": "RAID 6은 줄마다 독립적으로 계산한 두 번째 패리티 Q를 추가한다."
+        },
+        {
+          "en": "Data survives the failure of any two disks, but writing is slower than in RAID 5.",
+          "ko": "임의의 디스크 2개가 고장 나도 데이터를 복구할 수 있지만 쓰기 속도는 RAID 5보다 느리다."
+        }
+      ],
+      "key": {"en": "RAID 6 needs at least four disks.", "ko": "RAID 6은 최소 4개의 디스크가 필요하다."},
+      "metrics": {"lv": "RAID 6", "cap": "2 / 4", "tol": "2"},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"A": ["d1", 0], "B": ["d2", 0], "P1": ["d3", 0], "Q1": ["d4", 0]}},
+        {
+          "at": {
+            "A": ["d1", 0],
+            "B": ["d2", 0],
+            "P1": ["d3", 0],
+            "Q1": ["d4", 0],
+            "C": ["d1", 1],
+            "P2": ["d2", 1],
+            "Q2": ["d3", 1],
+            "D": ["d4", 1]
+          }
+        },
+        {
+          "at": {
+            "A": ["d1", 0],
+            "B": ["d2", 0],
+            "P1": ["d3", 0],
+            "Q1": ["d4", 0],
+            "C": ["d1", 1],
+            "P2": ["d2", 1],
+            "Q2": ["d3", 1],
+            "D": ["d4", 1],
+            "P3": ["d1", 2],
+            "Q3": ["d2", 2],
+            "E": ["d3", 2],
+            "F": ["d4", 2]
+          }
+        }
+      ],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    },
+    {
+      "short": "RAID 10",
+      "kind": "idea",
+      "title": {"en": "RAID 10: mirroring plus striping", "ko": "RAID 10: 미러링 + 스트라이핑"},
+      "body": [
+        {
+          "en": "Disks 1 and 2 form one mirror, and disks 3 and 4 form another. Data is striped across the two mirrors.",
+          "ko": "디스크 1과 2, 디스크 3과 4가 각각 미러링 쌍을 이룬다. 데이터는 두 쌍에 스트라이핑된다."
+        },
+        {"en": "It is fast and safe, but it uses twice the disk space.", "ko": "빠르고 안정적이지만 디스크 용량이 2배로 필요하다."}
+      ],
+      "metrics": {"lv": "RAID 10", "cap": "2 / 4", "tol": {"en": "1 per mirror", "ko": "쌍마다 1개"}},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"A": ["d1", 0], "Am": ["d2", 0], "B": ["d3", 0], "Bm": ["d4", 0]}},
+        {
+          "at": {
+            "A": ["d1", 0],
+            "Am": ["d2", 0],
+            "B": ["d3", 0],
+            "Bm": ["d4", 0],
+            "C": ["d1", 1],
+            "Cm": ["d2", 1],
+            "D": ["d3", 1],
+            "Dm": ["d4", 1]
+          }
+        }
+      ],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Comparison of levels", "ko": "RAID 레벨 비교"},
+      "body": [
+        {
+          "en": "RAID 0: striping only. RAID 1: mirroring. RAID 5: one parity block per stripe. RAID 6: two. RAID 10: mirrors that are striped.",
+          "ko": "RAID 0: 스트라이핑만 사용, RAID 1: 미러링, RAID 5: 줄마다 패리티 1개, RAID 6: 줄마다 패리티 2개, RAID 10: 미러링 후 스트라이핑"
+        },
+        {
+          "en": "RAID is not a backup: a deleted file is deleted on every disk.",
+          "ko": "RAID는 백업이 아니다. 파일을 삭제하면 모든 디스크에서 삭제된다."
+        }
+      ],
+      "metrics": {},
+      "show": ["c", "d1", "d2", "d3", "d4"],
+      "flows": [
+        {"from": "c", "to": "d1", "color": "gray"},
+        {"from": "c", "to": "d2", "color": "gray"},
+        {"from": "c", "to": "d3", "color": "gray"},
+        {"from": "c", "to": "d4", "color": "gray"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 01, SECTION 01, p. 1-27"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which level offers no fault tolerance?", "ko": "장애 허용 기능이 없는 레벨은?"},
+      "choices": ["RAID 0", "RAID 1", "RAID 5", "RAID 6"],
+      "answer": 0,
+      "why": {"en": "RAID 0 only stripes data and stores nothing redundant.", "ko": "RAID 0은 스트라이핑만 하고 중복 정보를 저장하지 않는다."}
+    },
+    {
+      "q": {
+        "en": "Four 1 TB disks are configured as RAID 5. What is the usable capacity?",
+        "ko": "1TB 디스크 4개를 RAID 5로 구성했을 때 사용 가능한 용량은?"
+      },
+      "choices": ["1 TB", "2 TB", "3 TB", "4 TB"],
+      "answer": 2,
+      "why": {"en": "The space of one disk is used for parity.", "ko": "디스크 1개 분량이 패리티에 사용된다."}
+    }
+  ]
+}

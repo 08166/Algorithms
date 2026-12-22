@@ -3,10 +3,10 @@
   "title": {"en": "Page Replacement", "ko": "페이지 교체 알고리즘"},
   "subtitle": {
     "en": "Demand paging, page faults, and the FIFO, LRU, and OPT algorithms.",
-    "ko": "요구 페이징과 페이지 부재, 그리고 FIFO, LRU, OPT 알고리즘"
+    "ko": "요구 반입과 페이지 부재, 그리고 FIFO, LRU, OPT 알고리즘"
   },
   "learn": [
-    {"en": "Virtual memory and demand paging", "ko": "가상 메모리와 요구 페이징"},
+    {"en": "Virtual memory and demand paging", "ko": "가상 기억장치와 요구 반입"},
     {"en": "Page-fault handling", "ko": "페이지 부재 처리 과정"},
     {"en": "FIFO, LRU, and OPT", "ko": "FIFO, LRU, OPT"},
     {"en": "Counting faults on a reference string", "ko": "참조 문자열로 페이지 부재 횟수 계산"}
@@ -36,17 +36,17 @@
   ],
   "steps": [
     {
-      "short": {"en": "Demand paging", "ko": "요구 페이징"},
+      "short": {"en": "Demand paging", "ko": "요구 반입"},
       "kind": "idea",
-      "title": {"en": "Virtual memory and demand paging", "ko": "가상 메모리와 요구 페이징"},
+      "title": {"en": "Virtual memory and demand paging", "ko": "가상 기억장치와 요구 반입"},
       "body": [
         {
           "en": "Virtual memory separates logical memory from physical memory, so a process can be larger than main memory. Logical memory is divided into fixed-size pages and physical memory into frames of the same size.",
-          "ko": "가상 메모리는 논리 메모리와 물리 메모리를 분리하여 주기억장치보다 큰 프로세스를 실행할 수 있게 한다. 논리 메모리는 고정 크기의 페이지로, 물리 메모리는 같은 크기의 프레임으로 나뉜다."
+          "ko": "가상 기억장치는 논리 메모리와 물리 메모리를 분리하여 주기억장치보다 큰 프로세스를 실행할 수 있게 한다. 논리 메모리는 고정 크기의 페이지로, 물리 메모리는 같은 크기의 프레임으로 나뉜다."
         },
         {
           "en": "With demand paging, a page is loaded only when it is referenced. Here the process has three frames.",
-          "ko": "요구 페이징에서는 페이지가 참조될 때만 적재된다. 여기서 프로세스는 프레임 3개를 할당받았다."
+          "ko": "요구 반입에서는 페이지가 참조될 때만 적재된다. 여기서 프로세스는 프레임 3개를 할당받았다."
         }
       ],
       "key": {
@@ -55,7 +55,8 @@
       },
       "metrics": {"ref": "1 2 3 1 4 1 2"},
       "show": ["disk", "mem", "cpu"],
-      "frames": [{"at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}}]
+      "frames": [{"at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}}],
+      "source": "CH 01, SECTION 07, p. 1-55"
     },
     {
       "short": {"en": "Page fault", "ko": "페이지 부재"},
@@ -91,7 +92,8 @@
         {"at": {"p1": ["mem", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}, "bars": 1},
         {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["disk", 3]}, "bars": 2},
         {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]}, "bars": 3}
-      ]
+      ],
+      "source": "CH 01, SECTION 07, p. 1-57"
     },
     {
       "short": {"en": "Page hit", "ko": "페이지 적중"},
@@ -104,12 +106,12 @@
         },
         {
           "en": "Repeated references like this are common because programs exhibit temporal and spatial locality.",
-          "ko": "프로그램은 시간 지역성과 공간 지역성을 가지므로 이러한 반복 참조가 흔하게 나타난다."
+          "ko": "프로그램은 시간 구역성과 공간 구역성을 가지므로 이러한 반복 참조가 흔하게 나타난다."
         }
       ],
       "key": {
         "en": "Locality of reference is what makes demand paging efficient.",
-        "ko": "참조의 지역성(Locality)이 요구 페이징을 효율적으로 만든다."
+        "ko": "참조의 구역성(Locality)이 요구 반입을 효율적으로 만든다."
       },
       "metrics": {"ref": "1 2 3 1 4 1 2", "fault": "3"},
       "show": ["disk", "mem", "cpu"],
@@ -127,7 +129,8 @@
           "bars": 4,
           "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}}
         }
-      ]
+      ],
+      "source": "CH 01, SECTION 07, p. 1-58"
     },
     {
       "short": {"en": "No free frame", "ko": "빈 프레임 없음"},
@@ -136,7 +139,7 @@
       "body": [
         {
           "en": "Page 4 is referenced, but no frame is free. The OS must select a victim page, write it back if it has been modified, and reuse its frame.",
-          "ko": "페이지 4를 참조했지만 빈 프레임이 없다. 운영체제는 희생 페이지를 선택하고, 수정된 페이지라면 보조기억장치에 기록한 뒤 그 프레임을 재사용한다."
+          "ko": "페이지 4를 참조했지만 빈 프레임이 없다. 운영체제는 희생 페이지를 선택하고, 변형된 페이지라면 보조기억장치에 기록한 뒤 그 프레임을 재사용한다."
         },
         {
           "en": "The page-replacement algorithm determines the victim. The goal is the lowest page-fault rate.",
@@ -145,7 +148,7 @@
       ],
       "key": {
         "en": "The modify (dirty) bit avoids unnecessary page-outs of unmodified pages.",
-        "ko": "수정 비트(Dirty Bit)를 사용하면 변경되지 않은 페이지의 불필요한 페이지 아웃을 피할 수 있다."
+        "ko": "변형 비트(Dirty Bit)를 사용하면 변경되지 않은 페이지의 불필요한 페이지 아웃을 피할 수 있다."
       },
       "metrics": {"ref": "1 2 3 1 4 1 2", "fault": "3"},
       "show": ["disk", "mem", "cpu"],
@@ -154,7 +157,8 @@
           "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
           "notes": {"mem": {"en": "select a victim", "ko": "희생 페이지 선택"}}
         }
-      ]
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
     },
     {
       "short": "FIFO",
@@ -198,7 +202,8 @@
         {"at": {"p1": ["disk", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["mem", 0]}, "bars": 5},
         {"at": {"p1": ["mem", 1], "p2": ["disk", 1], "p3": ["mem", 2], "p4": ["mem", 0]}, "bars": 6},
         {"at": {"p1": ["mem", 1], "p2": ["mem", 2], "p3": ["disk", 2], "p4": ["mem", 0]}, "bars": 7}
-      ]
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
     },
     {
       "short": "LRU",
@@ -246,7 +251,8 @@
           "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}}
         },
         {"at": {"p1": ["mem", 0], "p2": ["mem", 2], "p3": ["disk", 2], "p4": ["mem", 1]}, "bars": 7}
-      ]
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
     },
     {
       "short": "OPT",
@@ -295,7 +301,100 @@
           "bars": 7,
           "notes": {"mem": {"en": "page 2: hit", "ko": "페이지 2 적중"}}
         }
-      ]
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
+    },
+    {
+      "short": "LFU",
+      "kind": "solution",
+      "title": {"en": "LFU page replacement", "ko": "LFU 페이지 교체"},
+      "body": [
+        {
+          "en": "LFU (Least Frequently Used) replaces the page with the fewest references. Page 2 has been referenced once and the others twice, so page 2 is replaced.",
+          "ko": "LFU(Least Frequently Used)는 참조 횟수가 가장 적은 페이지를 교체한다. 페이지 2는 1번, 나머지는 2번 참조되었으므로 페이지 2가 교체된다."
+        },
+        {
+          "en": "A counter is needed for each page. A page that was just loaded has a low count and may be replaced at once.",
+          "ko": "페이지마다 참조 횟수를 기록해야 한다. 방금 적재한 페이지는 횟수가 적어 바로 교체될 수 있다."
+        }
+      ],
+      "metrics": {"algo": "LFU", "ref": "1 1 2 3 3 4", "fault": "4"},
+      "show": ["disk", "mem"],
+      "flows": [{"from": "disk", "to": "mem", "color": "orange"}],
+      "frames": [
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]},
+          "notes": {"mem": {"en": "counts: 2, 1, 2", "ko": "참조 횟수: 2, 1, 2"}}
+        },
+        {
+          "at": {"p1": ["mem", 0], "p2": ["disk", 0], "p3": ["mem", 2]},
+          "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}
+        },
+        {"at": {"p1": ["mem", 0], "p4": ["mem", 1], "p3": ["mem", 2]}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
+    },
+    {
+      "short": "NUR",
+      "kind": "solution",
+      "title": {"en": "NUR page replacement", "ko": "NUR 페이지 교체"},
+      "body": [
+        {
+          "en": "NUR (Not Used Recently) keeps two bits per page: a reference bit and a modify bit. It replaces a page that has not been used recently.",
+          "ko": "NUR(Not Used Recently)은 페이지마다 참조 비트와 변형 비트를 두고, 최근에 사용하지 않은 페이지를 교체한다."
+        },
+        {
+          "en": "The order of replacement is (0, 0), (0, 1), (1, 0), (1, 1). Page 3 is (0, 0), so it goes first.",
+          "ko": "교체 순서는 (0, 0), (0, 1), (1, 0), (1, 1)이다. 페이지 3이 (0, 0)이므로 가장 먼저 교체된다."
+        }
+      ],
+      "key": {"en": "NUR approximates LRU with little overhead.", "ko": "NUR은 적은 오버헤드로 LRU와 비슷한 효과를 낸다."},
+      "metrics": {"algo": "NUR"},
+      "show": ["disk", "mem"],
+      "flows": [{"from": "disk", "to": "mem", "color": "orange"}],
+      "frames": [
+        {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]}, "notes": {"mem": "(1,1) (0,1) (0,0)"}},
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 0]},
+          "notes": {"mem": {"en": "victim: 3 (0,0)", "ko": "희생: 3 (0,0)"}}
+        },
+        {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p4": ["mem", 2]}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
+    },
+    {
+      "short": "SCR",
+      "kind": "solution",
+      "title": {"en": "Second chance replacement", "ko": "SCR 페이지 교체 (2차 기회)"},
+      "body": [
+        {
+          "en": "SCR (Second Chance Replacement) improves FIFO. It checks the reference bit of the oldest page first.",
+          "ko": "SCR(Second Chance Replacement)은 FIFO를 보완한 기법이다. 가장 오래된 페이지의 참조 비트를 먼저 확인한다."
+        },
+        {
+          "en": "Page 1 is the oldest, but its bit is 1. The bit is cleared, and the page moves to the end of the queue. Page 2 has bit 0, so it is replaced.",
+          "ko": "페이지 1이 가장 오래되었지만 참조 비트가 1이다. 비트를 0으로 바꾸고 큐의 맨 뒤로 보낸다. 다음 페이지 2는 비트가 0이므로 교체된다."
+        }
+      ],
+      "metrics": {"algo": "SCR"},
+      "show": ["disk", "mem"],
+      "flows": [{"from": "disk", "to": "mem", "color": "orange"}],
+      "frames": [
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]},
+          "notes": {"mem": {"en": "page 1: R = 1", "ko": "페이지 1: R = 1"}}
+        },
+        {
+          "at": {"p2": ["mem", 0], "p3": ["mem", 1], "p1": ["mem", 2]},
+          "notes": {"mem": {"en": "second chance: R = 0", "ko": "2차 기회: R = 0"}}
+        },
+        {
+          "at": {"p2": ["disk", 0], "p3": ["mem", 1], "p1": ["mem", 2]},
+          "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}
+        },
+        {"at": {"p4": ["mem", 0], "p3": ["mem", 1], "p1": ["mem", 2]}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-59"
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -313,11 +412,12 @@
       ],
       "key": {
         "en": "Thrashing: a process spends more time paging than executing. The working-set model prevents it by allocating enough frames for the current locality.",
-        "ko": "스래싱(Thrashing): 프로세스가 실행보다 페이지 교체에 더 많은 시간을 쓰는 상태. 워킹 셋 모델은 현재 지역성에 필요한 만큼 프레임을 할당하여 이를 방지한다."
+        "ko": "스래싱(Thrashing): 프로세스가 실행보다 페이지 교체에 더 많은 시간을 쓰는 상태. 워킹 셋 모델은 현재 구역성에 필요한 만큼 프레임을 할당하여 이를 방지한다."
       },
       "metrics": {"ref": "1 2 3 1 4 1 2"},
       "show": ["disk", "mem", "cpu"],
-      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["mem", 2]}}]
+      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["mem", 2]}}],
+      "source": "CH 01, SECTION 07, p. 1-58~1-59"
     }
   ],
   "quiz": [

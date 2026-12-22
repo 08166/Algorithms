@@ -1,0 +1,336 @@
+{
+  "id": "tcp-ip",
+  "title": {"en": "TCP/IP Protocols", "ko": "TCP/IP 프로토콜"},
+  "subtitle": {
+    "en": "The protocols of each TCP/IP layer, from the frame up to the port number.",
+    "ko": "프레임에서 포트 번호까지, TCP/IP 각 계층의 프로토콜"
+  },
+  "learn": [
+    {"en": "The four layers and their protocols", "ko": "4개 계층과 계층별 프로토콜"},
+    {"en": "HDLC frame and IP header", "ko": "HDLC 프레임과 IP 헤더"},
+    {"en": "ARP and RARP", "ko": "ARP와 RARP"},
+    {"en": "TCP vs. UDP", "ko": "TCP와 UDP의 비교"},
+    {"en": "Port numbers", "ko": "포트 번호"}
+  ],
+  "metrics": [
+    {"id": "c", "label": {"en": "Client", "ko": "클라이언트"}},
+    {"id": "s", "label": {"en": "Server", "ko": "서버"}},
+    {"id": "seq", "label": {"en": "Segment", "ko": "세그먼트"}}
+  ],
+  "nodes": [
+    {"id": "c", "label": {"en": "Client", "ko": "클라이언트"}, "color": "orange", "x": -3, "y": 2},
+    {"id": "n", "label": {"en": "Internet", "ko": "인터넷"}, "color": "gray", "x": 0.5, "y": 2},
+    {"id": "s", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 4, "y": 2},
+    {"id": "fr", "label": {"en": "HDLC frame", "ko": "HDLC 프레임"}, "color": "purple", "x": -2.5, "y": 1.5, "w": 6},
+    {"id": "hd", "label": {"en": "IP header", "ko": "IP 헤더"}, "color": "blue", "x": -2, "y": 1.5, "w": 5},
+    {"id": "ha", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "orange", "x": -3.5, "y": 1.5},
+    {"id": "lan", "label": "LAN", "color": "gray", "x": -0.5, "y": 1.5},
+    {"id": "hb", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 2.5, "y": -0.5},
+    {"id": "hc", "label": {"en": "Host C", "ko": "호스트 C"}, "color": "blue", "x": 2.5, "y": 3.5},
+    {"id": "pt", "label": {"en": "Server ports", "ko": "서버 포트"}, "color": "blue", "x": -2, "y": 2, "w": 6}
+  ],
+  "tokens": [
+    {"id": "syn", "label": "SYN", "color": "orange"},
+    {"id": "sa", "label": "SYN+ACK", "color": "blue"},
+    {"id": "ack", "label": "ACK", "color": "orange"},
+    {"id": "sk", "label": "ACK", "color": "blue"},
+    {"id": "fin", "label": "FIN", "color": "orange"},
+    {"id": "sfin", "label": "FIN", "color": "blue"},
+    {"id": "d1", "label": "1", "color": "orange"},
+    {"id": "d2", "label": "2", "color": "orange"},
+    {"id": "d3", "label": "3", "color": "orange"},
+    {"id": "u", "label": "UDP", "color": "purple"},
+    {"id": "f1", "label": {"en": "Flag", "ko": "플래그"}, "color": "gray"},
+    {"id": "f2", "label": {"en": "Address", "ko": "주소부"}, "color": "orange"},
+    {"id": "f3", "label": {"en": "Control", "ko": "제어부"}, "color": "blue"},
+    {"id": "f4", "label": {"en": "Info", "ko": "정보부"}, "color": "green"},
+    {"id": "f5", "label": "FCS", "color": "red"},
+    {"id": "f6", "label": {"en": "Flag", "ko": "플래그"}, "color": "gray"},
+    {"id": "i1", "label": {"en": "Ver", "ko": "버전"}, "color": "gray"},
+    {"id": "i2", "label": "TTL", "color": "red"},
+    {"id": "i3", "label": {"en": "Proto", "ko": "상위"}, "color": "purple"},
+    {"id": "i4", "label": {"en": "Src IP", "ko": "송신"}, "color": "orange"},
+    {"id": "i5", "label": {"en": "Dst IP", "ko": "수신"}, "color": "green"},
+    {"id": "q1", "label": "ARP?", "color": "orange"},
+    {"id": "q2", "label": "ARP?", "color": "orange"},
+    {"id": "mac", "label": "MAC", "color": "green"},
+    {"id": "o1", "label": "21", "color": "orange"},
+    {"id": "o2", "label": "23", "color": "orange"},
+    {"id": "o3", "label": "25", "color": "orange"},
+    {"id": "o4", "label": "53", "color": "purple"},
+    {"id": "o5", "label": "80", "color": "green"},
+    {"id": "o6", "label": "443", "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Model", "ko": "계층 모델"},
+      "kind": "idea",
+      "title": {"en": "The TCP/IP protocol suite", "ko": "TCP/IP 프로토콜 모음"},
+      "body": [
+        {
+          "en": "TCP/IP has four layers: Application, Transport, Internet, and Link (also called Network Access).",
+          "ko": "TCP/IP는 응용, 전송, 인터넷, 링크(네트워크 액세스)의 4개 계층으로 구성된다."
+        },
+        {
+          "en": "Application: HTTP, FTP, SMTP, DNS, SNMP. Transport: TCP, UDP. Internet: IP, ICMP, IGMP, ARP, RARP.",
+          "ko": "응용: HTTP, FTP, SMTP, DNS, SNMP. 전송: TCP, UDP. 인터넷: IP, ICMP, IGMP, ARP, RARP"
+        }
+      ],
+      "key": {"en": "Link: Ethernet, HDLC, PPP, X.25, RS-232C.", "ko": "링크: 이더넷, HDLC, PPP, X.25, RS-232C"},
+      "metrics": {},
+      "show": ["c", "n", "s"],
+      "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 03, p. 1-82"
+    },
+    {
+      "short": {"en": "Link: HDLC", "ko": "링크: HDLC"},
+      "kind": "idea",
+      "title": {"en": "Link layer: the HDLC frame", "ko": "링크 계층: HDLC 프레임"},
+      "body": [
+        {
+          "en": "HDLC is a bit-oriented protocol of the link layer. A flag (01111110) marks both ends of the frame.",
+          "ko": "HDLC는 링크 계층의 비트 위주 프로토콜이다. 플래그(01111110)가 프레임의 시작과 끝을 표시한다."
+        },
+        {
+          "en": "The address field names the station, the control field gives the frame type, the information field carries the data, and the FCS detects errors.",
+          "ko": "주소부는 상대 국을, 제어부는 프레임의 종류를 나타낸다. 정보부에는 데이터가 들어가고, FCS로 오류를 검출한다."
+        }
+      ],
+      "key": {"en": "Frame types: Information (I), Supervisory (S), Unnumbered (U).", "ko": "프레임 종류: 정보(I), 감독(S), 비번호(U)"},
+      "metrics": {"seq": {"en": "Frame", "ko": "프레임"}},
+      "show": ["fr"],
+      "frames": [
+        {"at": {"f1": ["fr", 0], "f6": ["fr", 5]}, "notes": {"fr": {"en": "flags", "ko": "플래그"}}},
+        {"at": {"f1": ["fr", 0], "f6": ["fr", 5], "f2": ["fr", 1], "f3": ["fr", 2]}},
+        {"at": {"f1": ["fr", 0], "f6": ["fr", 5], "f2": ["fr", 1], "f3": ["fr", 2], "f4": ["fr", 3], "f5": ["fr", 4]}}
+      ],
+      "source": "CH 02, SECTION 03, p. 1-83~1-84"
+    },
+    {
+      "short": {"en": "Internet: IP", "ko": "인터넷: IP"},
+      "kind": "idea",
+      "title": {"en": "Internet layer: the IP header", "ko": "인터넷 계층: IP 헤더"},
+      "body": [
+        {
+          "en": "IP is connectionless and does not guarantee delivery. Its header carries the version, the TTL, the upper protocol, and the source and destination addresses.",
+          "ko": "IP는 비연결형이며 전달을 보장하지 않는다. 헤더에는 버전, TTL, 상위 프로토콜, 송신 주소와 수신 주소가 들어 있다."
+        },
+        {
+          "en": "Every router decreases the TTL by one and discards the packet when it reaches 0. This stops packets from circulating forever.",
+          "ko": "라우터를 지날 때마다 TTL을 1씩 줄이고, 0이 되면 패킷을 폐기한다. 이로써 패킷이 통신망을 끝없이 도는 것을 막는다."
+        }
+      ],
+      "key": {
+        "en": "ICMP reports errors and control information. IGMP manages multicast groups.",
+        "ko": "ICMP는 오류와 제어 정보를 전달하고, IGMP는 멀티캐스트 그룹을 관리한다."
+      },
+      "metrics": {"seq": {"en": "Packet", "ko": "패킷"}},
+      "show": ["hd"],
+      "frames": [
+        {"at": {"i1": ["hd", 0], "i2": ["hd", 1], "i3": ["hd", 2], "i4": ["hd", 3], "i5": ["hd", 4]}},
+        {
+          "at": {"i1": ["hd", 0], "i2": ["hd", 1], "i3": ["hd", 2], "i4": ["hd", 3], "i5": ["hd", 4]},
+          "notes": {"hd": {"en": "each router: TTL − 1", "ko": "라우터마다 TTL − 1"}}
+        }
+      ],
+      "source": "CH 02, SECTION 03, p. 1-83, 1-85"
+    },
+    {
+      "short": "ARP, RARP",
+      "kind": "solution",
+      "title": {"en": "Finding a MAC address", "ko": "MAC 주소 찾기"},
+      "body": [
+        {
+          "en": "Host A knows the IP address of host C but not its MAC address. It broadcasts an ARP request on the LAN, and only the owner of the address replies.",
+          "ko": "호스트 A는 호스트 C의 IP 주소는 알지만 MAC 주소는 모른다. ARP 요청을 LAN 전체에 브로드캐스트하면 그 주소의 주인만 응답한다."
+        },
+        {
+          "en": "RARP does the reverse: it finds the IP address of a known MAC address.",
+          "ko": "RARP는 반대로 MAC 주소로 IP 주소를 찾는다."
+        }
+      ],
+      "key": {"en": "ARP: IP → MAC. RARP: MAC → IP.", "ko": "ARP: IP 주소 → MAC 주소, RARP: MAC 주소 → IP 주소"},
+      "metrics": {"seq": "ARP"},
+      "show": ["ha", "lan", "hb", "hc"],
+      "flows": [
+        {"from": "ha", "to": "lan", "color": "orange"},
+        {"from": "lan", "to": "hb", "color": "orange"},
+        {"from": "lan", "to": "hc", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"q1": ["ha", 0]}, "notes": {"ha": {"en": "who has 10.0.0.3?", "ko": "10.0.0.3은 누구?"}}},
+        {"at": {"q1": ["lan", 0]}},
+        {"at": {"q1": ["hb", 0], "q2": ["hc", 0]}, "notes": {"hb": {"en": "not me", "ko": "내 주소 아님"}}},
+        {"at": {"mac": ["hc", 0]}, "notes": {"hc": {"en": "mine: reply", "ko": "내 주소: 응답"}}},
+        {"at": {"mac": ["lan", 0]}},
+        {"at": {"mac": ["ha", 0]}, "notes": {"ha": {"en": "MAC learned", "ko": "MAC 주소 확인"}}}
+      ],
+      "source": "CH 02, SECTION 03, p. 1-84~1-85"
+    },
+    {
+      "short": {"en": "Handshake", "ko": "연결 설정"},
+      "kind": "solution",
+      "title": {"en": "Three-way handshake", "ko": "3방향 핸드셰이크 (3-Way Handshake)"},
+      "body": [
+        {
+          "en": "TCP is connection-oriented. The client sends SYN with an initial sequence number, seq = 100.",
+          "ko": "TCP는 연결 지향형 프로토콜이다. 클라이언트가 초기 순서 번호 seq = 100으로 SYN을 보낸다."
+        },
+        {
+          "en": "The server replies with SYN + ACK (seq = 300, ack = 101). The client completes the connection with ACK (seq = 101, ack = 301).",
+          "ko": "서버는 SYN + ACK(seq = 300, ack = 101)로 응답한다. 클라이언트가 ACK(seq = 101, ack = 301)를 보내면 연결이 설정된다."
+        }
+      ],
+      "key": {"en": "The acknowledgment number is the next sequence number expected.", "ko": "확인 응답 번호는 다음에 받기를 기대하는 순서 번호이다."},
+      "metrics": {"c": "SYN-SENT → ESTABLISHED", "s": "SYN-RCVD → ESTABLISHED", "seq": "SYN, SYN+ACK, ACK"},
+      "show": ["c", "n", "s"],
+      "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
+      "frames": [
+        {"at": {"syn": ["c", 0]}},
+        {"at": {"syn": ["s", 0]}, "notes": {"s": "seq = 100"}},
+        {"at": {"sa": ["s", 0]}},
+        {"at": {"sa": ["c", 0]}, "notes": {"c": "seq = 300, ack = 101"}},
+        {"at": {"ack": ["c", 0]}},
+        {"at": {"ack": ["s", 0]}, "notes": {"s": "seq = 101, ack = 301"}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Reliability", "ko": "신뢰성"},
+      "kind": "solution",
+      "title": {"en": "Acknowledgment and retransmission", "ko": "확인 응답과 재전송"},
+      "body": [
+        {
+          "en": "The client sends segments 1, 2, and 3. Segment 2 is lost in the network, so the server keeps requesting it by repeating the same ACK.",
+          "ko": "클라이언트가 세그먼트 1, 2, 3을 보낸다. 세그먼트 2가 통신망에서 손실되어 서버는 같은 ACK를 반복해 2를 요청한다."
+        },
+        {
+          "en": "The sender retransmits a segment when its timer expires or after three duplicate ACKs (fast retransmit).",
+          "ko": "송신 측은 타이머가 만료되거나 중복 ACK를 3번 받으면(빠른 재전송) 세그먼트를 재전송한다."
+        }
+      ],
+      "key": {
+        "en": "TCP is connection-oriented and full duplex, with sequence, error, flow, and congestion control.",
+        "ko": "TCP는 연결 지향, 전이중 방식이며 순서, 오류, 흐름, 혼잡을 제어한다."
+      },
+      "metrics": {"c": "ESTABLISHED", "s": "ESTABLISHED", "seq": "1, 3 → 2"},
+      "show": ["c", "n", "s"],
+      "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
+      "frames": [
+        {"at": {"d1": ["c", -0.7], "d2": ["c", 0], "d3": ["c", 0.7]}},
+        {"at": {"d1": ["s", -0.7], "d2": ["n", 0], "d3": ["s", 0.7]}, "notes": {"n": {"en": "2 is lost", "ko": "2 손실"}}},
+        {
+          "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "sk": ["n", 0]},
+          "notes": {"s": {"en": "expects 2", "ko": "2를 기대"}}
+        },
+        {
+          "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "sk": ["c", 0]},
+          "notes": {"c": {"en": "duplicate ACKs", "ko": "중복 ACK"}}
+        },
+        {"at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "d2": ["c", 0]}},
+        {
+          "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "d2": ["s", 0]},
+          "notes": {"s": {"en": "1, 2, 3 in order", "ko": "1, 2, 3 순서대로"}}
+        }
+      ],
+      "source": "CH 02, SECTION 03, p. 1-86"
+    },
+    {
+      "short": "UDP",
+      "kind": "idea",
+      "title": {"en": "User Datagram Protocol", "ko": "UDP (User Datagram Protocol)"},
+      "body": [
+        {
+          "en": "UDP is connectionless. It sends datagrams without a handshake, acknowledgment, or ordering, so its overhead is low.",
+          "ko": "UDP는 비연결형 프로토콜이다. 핸드셰이크, 확인 응답, 순서 제어 없이 데이터그램을 전송하므로 오버헤드가 작다."
+        },
+        {
+          "en": "It suits real-time streaming, DNS queries, and other traffic for which speed matters more than reliability.",
+          "ko": "실시간 스트리밍, DNS 질의와 같이 신뢰성보다 속도가 중요한 통신에 적합하다."
+        }
+      ],
+      "key": {"en": "Header size: UDP 8 bytes, TCP 20 to 60 bytes.", "ko": "헤더 크기: UDP 8바이트, TCP 20~60바이트"},
+      "metrics": {
+        "c": {"en": "No state", "ko": "상태 없음"},
+        "s": {"en": "No state", "ko": "상태 없음"},
+        "seq": {"en": "Datagram", "ko": "데이터그램"}
+      },
+      "show": ["c", "n", "s"],
+      "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
+      "frames": [
+        {"at": {"u": ["c", 0]}},
+        {"at": {"u": ["n", 0]}},
+        {"at": {"u": ["s", 0]}, "notes": {"s": {"en": "no ACK", "ko": "ACK 없음"}}}
+      ],
+      "source": "CH 02, SECTION 03, p. 1-86"
+    },
+    {
+      "short": {"en": "Ports", "ko": "포트"},
+      "kind": "idea",
+      "title": {"en": "Port numbers", "ko": "포트 번호"},
+      "body": [
+        {
+          "en": "A port number identifies the process on a host. Well-known ports are 0 to 1023, registered ports are 1024 to 49151, and dynamic ports are 49152 to 65535.",
+          "ko": "포트 번호는 호스트 안의 프로세스를 구분한다. 잘 알려진 포트는 0~1023, 등록된 포트는 1024~49151, 동적 포트는 49152~65535이다."
+        },
+        {
+          "en": "TCP: FTP 20 and 21, Telnet 23, SMTP 25, HTTP 80, POP3 110, HTTPS 443. UDP: DHCP 67 and 68, TFTP 69, SNMP 161 and 162, RIP 520. DNS 53 uses both.",
+          "ko": "TCP: FTP 20과 21, Telnet 23, SMTP 25, HTTP 80, POP3 110, HTTPS 443. UDP: DHCP 67과 68, TFTP 69, SNMP 161과 162, RIP 520. DNS 53은 둘 다 사용한다."
+        }
+      ],
+      "key": {"en": "FTP uses port 21 for control and port 20 for data.", "ko": "FTP는 21번을 제어용으로, 20번을 데이터용으로 사용한다."},
+      "metrics": {"seq": {"en": "Port", "ko": "포트"}},
+      "show": ["pt"],
+      "frames": [
+        {"at": {"o1": ["pt", 0], "o2": ["pt", 1], "o3": ["pt", 2]}, "notes": {"pt": "FTP, Telnet, SMTP"}},
+        {"at": {"o1": ["pt", 0], "o2": ["pt", 1], "o3": ["pt", 2], "o4": ["pt", 3]}, "notes": {"pt": "DNS"}},
+        {
+          "at": {"o1": ["pt", 0], "o2": ["pt", 1], "o3": ["pt", 2], "o4": ["pt", 3], "o5": ["pt", 4], "o6": ["pt", 5]},
+          "notes": {"pt": "HTTP, HTTPS"}
+        }
+      ],
+      "source": "CH 02, SECTION 03, p. 1-83"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "TCP vs. UDP", "ko": "TCP와 UDP의 비교"},
+      "body": [
+        {
+          "en": "TCP: connection-oriented, reliable, ordered byte stream. UDP: connectionless, unreliable, message-oriented.",
+          "ko": "TCP: 연결 지향, 신뢰성 보장, 순서가 유지되는 바이트 스트림. UDP: 비연결, 신뢰성 미보장, 메시지 단위 전송"
+        },
+        {
+          "en": "Link: HDLC, PPP. Internet: IP, ICMP, IGMP, ARP, RARP. Transport: TCP, UDP. Application: HTTP, FTP, SMTP, DNS.",
+          "ko": "링크: HDLC, PPP. 인터넷: IP, ICMP, IGMP, ARP, RARP. 전송: TCP, UDP. 응용: HTTP, FTP, SMTP, DNS"
+        }
+      ],
+      "metrics": {},
+      "show": ["c", "n", "s"],
+      "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 03, p. 1-82~1-86"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "The client sends SYN with seq = 500. What is the acknowledgment number in the server's reply?",
+        "ko": "클라이언트가 seq = 500으로 SYN을 보냈다. 서버 응답의 확인 응답 번호는?"
+      },
+      "choices": ["499", "500", "501", "1000"],
+      "answer": 2,
+      "why": {
+        "en": "SYN consumes one sequence number, so the server expects 501 next.",
+        "ko": "SYN은 순서 번호 하나를 소비하므로 서버가 다음에 기대하는 번호는 501이다."
+      }
+    },
+    {
+      "q": {"en": "Which protocol maps an IP address to a MAC address?", "ko": "IP 주소를 MAC 주소로 변환하는 프로토콜은?"},
+      "choices": ["ICMP", "ARP", "RARP", "DNS"],
+      "answer": 1,
+      "why": {"en": "RARP performs the reverse mapping.", "ko": "RARP는 그 반대로 변환한다."}
+    }
+  ]
+}

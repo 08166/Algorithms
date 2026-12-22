@@ -1,0 +1,226 @@
+{
+  "id": "locality-thrashing",
+  "title": {"en": "Locality, Working Set, Thrashing", "ko": "구역성, 워킹 셋, 스래싱"},
+  "subtitle": {
+    "en": "Why programs reference nearby pages, and what happens when a process has too few frames.",
+    "ko": "프로그램이 일부 페이지를 집중적으로 참조하는 성질과 프레임이 부족할 때 일어나는 현상"
+  },
+  "learn": [
+    {"en": "Temporal and spatial locality", "ko": "시간 구역성과 공간 구역성"},
+    {"en": "The working set", "ko": "워킹 셋"},
+    {"en": "How thrashing starts and stops", "ko": "스래싱의 발생과 해결"}
+  ],
+  "metrics": [
+    {"id": "ref", "label": {"en": "References", "ko": "참조 순서"}},
+    {"id": "fault", "label": {"en": "Page faults", "ko": "페이지 부재"}},
+    {"id": "cpu", "label": {"en": "CPU utilization", "ko": "CPU 이용률"}}
+  ],
+  "nodes": [
+    {"id": "cpu", "label": "CPU", "color": "blue", "x": -3.2, "y": 1.5},
+    {"id": "mem", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0, "y": 0.8, "w": 4},
+    {"id": "disk", "label": {"en": "Disk", "ko": "디스크"}, "color": "gray", "x": 1.2, "y": 4.2, "w": 3}
+  ],
+  "tokens": [
+    {"id": "p1", "label": "p1", "color": "orange"},
+    {"id": "p2", "label": "p2", "color": "orange"},
+    {"id": "p3", "label": "p3", "color": "orange"},
+    {"id": "p4", "label": "p4", "color": "purple"},
+    {"id": "p5", "label": "p5", "color": "purple"},
+    {"id": "p6", "label": "p6", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Temporal", "ko": "시간 구역성"},
+      "kind": "idea",
+      "title": {"en": "Temporal locality", "ko": "시간 구역성 (Temporal Locality)"},
+      "body": [
+        {
+          "en": "A page that was just referenced is likely to be referenced again soon.",
+          "ko": "최근에 참조한 페이지는 가까운 시간 안에 다시 참조될 가능성이 높다."
+        },
+        {
+          "en": "Loops, stacks, subroutines, and variables used for counting show this property.",
+          "ko": "반복문, 스택, 서브루틴, 집계에 사용하는 변수에서 나타난다."
+        }
+      ],
+      "metrics": {"ref": "1, 1, 1"},
+      "show": ["cpu", "mem"],
+      "flows": [{"from": "cpu", "to": "mem", "color": "blue"}],
+      "frames": [
+        {"at": {"p1": ["mem", 0]}, "notes": {"mem": {"en": "reference 1", "ko": "1번째 참조"}}},
+        {"at": {"p1": ["mem", 0]}, "notes": {"mem": {"en": "reference 2", "ko": "2번째 참조"}}},
+        {"at": {"p1": ["mem", 0]}, "notes": {"mem": {"en": "reference 3", "ko": "3번째 참조"}}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-58"
+    },
+    {
+      "short": {"en": "Spatial", "ko": "공간 구역성"},
+      "kind": "idea",
+      "title": {"en": "Spatial locality", "ko": "공간 구역성 (Spatial Locality)"},
+      "body": [
+        {
+          "en": "When a page is referenced, pages near it are likely to be referenced next.",
+          "ko": "어떤 페이지를 참조하면 그 근처의 페이지도 이어서 참조될 가능성이 높다."
+        },
+        {"en": "Traversing an array and executing code sequentially are examples.", "ko": "배열 순회와 순차적 코드 실행이 대표적인 예이다."}
+      ],
+      "key": {
+        "en": "Locality is why virtual memory works well with only a few pages in memory.",
+        "ko": "일부 페이지만 적재해도 가상 기억장치가 효율적으로 동작하는 이유가 구역성이다."
+      },
+      "metrics": {"ref": "1, 2, 3"},
+      "show": ["cpu", "mem"],
+      "flows": [{"from": "cpu", "to": "mem", "color": "blue"}],
+      "frames": [
+        {"at": {"p1": ["mem", 0]}},
+        {"at": {"p1": ["mem", 0], "p2": ["mem", 1]}},
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]},
+          "notes": {"mem": {"en": "array traversal", "ko": "배열 순회"}}
+        }
+      ],
+      "source": "CH 01, SECTION 07, p. 1-58"
+    },
+    {
+      "short": {"en": "Working set", "ko": "워킹 셋"},
+      "kind": "solution",
+      "title": {"en": "The working set", "ko": "워킹 셋 (Working Set)"},
+      "body": [
+        {
+          "en": "The working set is the set of pages that a process references frequently during a certain period of time.",
+          "ko": "워킹 셋은 프로세스가 일정 시간 동안 자주 참조하는 페이지들의 집합이다."
+        },
+        {
+          "en": "If the whole working set stays in memory, page faults become rare. The working set changes as the program moves to another phase.",
+          "ko": "워킹 셋 전체를 주기억장치에 유지하면 페이지 부재가 줄어든다. 프로그램의 실행 단계가 바뀌면 워킹 셋도 바뀐다."
+        }
+      ],
+      "metrics": {"ref": "1, 2, 3 → 4, 5, 6", "fault": {"en": "Low", "ko": "적음"}},
+      "show": ["cpu", "mem", "disk"],
+      "flows": [{"from": "cpu", "to": "mem", "color": "blue"}, {"from": "disk", "to": "mem", "color": "gray"}],
+      "frames": [
+        {
+          "at": {
+            "p1": ["mem", 0],
+            "p2": ["mem", 1],
+            "p3": ["mem", 2],
+            "p4": ["disk", 0],
+            "p5": ["disk", 1],
+            "p6": ["disk", 2]
+          },
+          "notes": {"mem": {"en": "working set {1, 2, 3}", "ko": "워킹 셋 {1, 2, 3}"}}
+        },
+        {
+          "at": {
+            "p1": ["disk", 0],
+            "p2": ["disk", 1],
+            "p3": ["disk", 2],
+            "p4": ["mem", 0],
+            "p5": ["mem", 1],
+            "p6": ["mem", 2]
+          },
+          "notes": {"mem": {"en": "working set {4, 5, 6}", "ko": "워킹 셋 {4, 5, 6}"}}
+        }
+      ],
+      "source": "CH 01, SECTION 07, p. 1-58"
+    },
+    {
+      "short": {"en": "Thrashing", "ko": "스래싱"},
+      "kind": "problem",
+      "title": {"en": "Thrashing", "ko": "스래싱 (Thrashing)"},
+      "body": [
+        {
+          "en": "When a process has fewer frames than its working set needs, it replaces pages that it will need again immediately.",
+          "ko": "프레임 수가 워킹 셋보다 적으면 곧 다시 필요한 페이지를 내보내게 된다."
+        },
+        {
+          "en": "The process then spends more time replacing pages than executing, and CPU utilization falls sharply.",
+          "ko": "그 결과 프로세스의 실행 시간보다 페이지 교체에 걸리는 시간이 더 많아지고 CPU 이용률이 급격히 떨어진다."
+        }
+      ],
+      "key": {
+        "en": "Remedies: guarantee the working set, control the page-fault frequency, or lower the degree of multiprogramming.",
+        "ko": "해결 방법: 워킹 셋 유지, 페이지 부재 빈도 조절, 다중 프로그래밍의 정도 낮추기"
+      },
+      "metrics": {
+        "ref": "1, 2, 3, 1, 2, 3",
+        "fault": {"en": "Every reference", "ko": "참조마다 발생"},
+        "cpu": {"en": "Falls", "ko": "급락"}
+      },
+      "show": ["cpu", "mem", "disk"],
+      "flows": [{"from": "cpu", "to": "mem", "color": "blue"}, {"from": "disk", "to": "mem", "color": "gray"}],
+      "frames": [
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 0]},
+          "notes": {"cpu": {"en": "2 frames only", "ko": "프레임 2개"}}
+        },
+        {
+          "at": {"p1": ["disk", 0], "p2": ["mem", 1], "p3": ["mem", 0]},
+          "notes": {"cpu": {"en": "waits for the disk", "ko": "디스크 대기"}}
+        },
+        {
+          "at": {"p1": ["mem", 1], "p2": ["disk", 1], "p3": ["mem", 0]},
+          "notes": {"cpu": {"en": "waits for the disk", "ko": "디스크 대기"}}
+        },
+        {
+          "at": {"p1": ["mem", 1], "p2": ["mem", 0], "p3": ["disk", 0]},
+          "notes": {"cpu": {"en": "waits for the disk", "ko": "디스크 대기"}}
+        }
+      ],
+      "source": "CH 01, SECTION 07, p. 1-58"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Locality: references concentrate on a few pages. Working set: those pages. Thrashing: what happens when they do not fit in memory.",
+          "ko": "구역성: 참조가 일부 페이지에 집중되는 성질. 워킹 셋: 그 페이지들의 집합. 스래싱: 워킹 셋이 주기억장치에 다 들어가지 못할 때 나타나는 현상"
+        },
+        {
+          "en": "Adding processes raises CPU utilization only up to a point. After that, thrashing begins.",
+          "ko": "프로세스를 늘리면 어느 지점까지는 CPU 이용률이 높아지지만, 그 이후에는 스래싱이 발생한다."
+        }
+      ],
+      "metrics": {},
+      "show": ["cpu", "mem", "disk"],
+      "flows": [{"from": "cpu", "to": "mem", "color": "blue"}, {"from": "disk", "to": "mem", "color": "gray"}],
+      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]}}],
+      "source": "CH 01, SECTION 07, p. 1-58"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is an example of spatial locality?", "ko": "공간 구역성의 예는?"},
+      "choices": [
+        {"en": "Loop", "ko": "반복문"},
+        {"en": "Subroutine", "ko": "서브루틴"},
+        {"en": "Array traversal", "ko": "배열 순회"},
+        {"en": "Stack", "ko": "스택"}
+      ],
+      "answer": 2,
+      "why": {
+        "en": "An array occupies adjacent addresses. The others repeat the same pages (temporal locality).",
+        "ko": "배열은 인접한 주소에 저장된다. 나머지는 같은 페이지를 반복 참조하는 시간 구역성의 예이다."
+      }
+    },
+    {
+      "q": {
+        "en": "A process spends more time replacing pages than executing. What is this called?",
+        "ko": "실행 시간보다 페이지 교체 시간이 더 많은 현상은?"
+      },
+      "choices": [
+        {"en": "Aging", "ko": "에이징"},
+        {"en": "Thrashing", "ko": "스래싱"},
+        {"en": "Paging", "ko": "페이징"},
+        {"en": "Deadlock", "ko": "교착상태"}
+      ],
+      "answer": 1,
+      "why": {
+        "en": "It occurs when the working set does not fit in the allocated frames.",
+        "ko": "할당된 프레임에 워킹 셋이 다 들어가지 못할 때 발생한다."
+      }
+    }
+  ]
+}

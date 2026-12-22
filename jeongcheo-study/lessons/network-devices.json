@@ -1,0 +1,258 @@
+{
+  "id": "network-devices",
+  "title": {"en": "Network Devices", "ko": "네트워크 장비"},
+  "subtitle": {
+    "en": "What a repeater, hub, switch, bridge, router, and gateway do with a frame.",
+    "ko": "리피터, 허브, 스위치, 브리지, 라우터, 게이트웨이가 데이터를 처리하는 방식"
+  },
+  "learn": [
+    {"en": "Repeater and hub", "ko": "리피터와 허브"},
+    {"en": "Switch and bridge", "ko": "스위치와 브리지"},
+    {"en": "Router", "ko": "라우터"},
+    {"en": "Gateway", "ko": "게이트웨이"}
+  ],
+  "metrics": [
+    {"id": "layer", "label": {"en": "OSI layer", "ko": "OSI 계층"}},
+    {"id": "by", "label": {"en": "Forwards by", "ko": "전달 기준"}}
+  ],
+  "nodes": [
+    {"id": "a", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "b", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 1, "y": -2.5},
+    {"id": "c", "label": {"en": "Host C", "ko": "호스트 C"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "d", "label": {"en": "Host D", "ko": "호스트 D"}, "color": "green", "x": 1, "y": 4},
+    {"id": "rep", "label": {"en": "Repeater", "ko": "리피터"}, "color": "gray", "x": 1, "y": 1},
+    {"id": "hub", "label": {"en": "Hub", "ko": "허브"}, "color": "gray", "x": 1, "y": 1},
+    {"id": "sw", "label": {"en": "Switch", "ko": "스위치"}, "color": "blue", "x": 1, "y": 1},
+    {"id": "br", "label": {"en": "Bridge", "ko": "브리지"}, "color": "purple", "x": 1, "y": 1},
+    {"id": "rt", "label": {"en": "Router", "ko": "라우터"}, "color": "orange", "x": 1, "y": 1},
+    {"id": "gw", "label": {"en": "Gateway", "ko": "게이트웨이"}, "color": "red", "x": 1, "y": 1}
+  ],
+  "tokens": [
+    {"id": "m", "label": {"en": "to C", "ko": "C로"}, "color": "orange"},
+    {"id": "m2", "label": {"en": "to C", "ko": "C로"}, "color": "orange"},
+    {"id": "m3", "label": {"en": "to C", "ko": "C로"}, "color": "orange"},
+    {"id": "w", "label": {"en": "weak", "ko": "약함"}, "color": "gray"},
+    {"id": "h", "label": "IPv4", "color": "orange"},
+    {"id": "x", "label": "X.25", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Repeater", "ko": "리피터"},
+      "kind": "idea",
+      "title": {"en": "Repeater", "ko": "리피터 (Repeater)"},
+      "body": [
+        {
+          "en": "A signal weakens as it travels. A repeater regenerates it so that it can go farther.",
+          "ko": "신호는 멀리 갈수록 약해진다. 리피터는 약해진 신호를 재생하여 더 멀리 보낸다."
+        },
+        {"en": "It does not read addresses. It simply repeats every signal.", "ko": "주소를 확인하지 않고 모든 신호를 그대로 중계한다."}
+      ],
+      "metrics": {"layer": {"en": "1 Physical", "ko": "1 물리"}, "by": {"en": "Nothing", "ko": "없음"}},
+      "show": ["a", "c", "rep"],
+      "flows": [{"from": "a", "to": "rep", "color": "gray"}, {"from": "rep", "to": "c", "color": "orange"}],
+      "frames": [
+        {"at": {"w": ["a", 0]}},
+        {"at": {"w": ["rep", 0]}, "notes": {"rep": {"en": "regenerate", "ko": "재생"}}},
+        {"at": {"m": ["rep", 0]}},
+        {"at": {"m": ["c", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-69"
+    },
+    {
+      "short": {"en": "Hub", "ko": "허브"},
+      "kind": "problem",
+      "title": {"en": "Hub", "ko": "허브 (Hub)"},
+      "body": [
+        {
+          "en": "A hub connects several computers. A signal received on one port is sent to all other ports.",
+          "ko": "허브는 여러 대의 컴퓨터를 연결한다. 한 포트로 들어온 신호를 나머지 모든 포트로 보낸다."
+        },
+        {
+          "en": "B and D receive data that is not for them. All ports share the bandwidth, and collisions can occur.",
+          "ko": "B와 D도 자신과 관계없는 데이터를 받는다. 모든 포트가 대역폭을 공유하며 충돌이 발생할 수 있다."
+        }
+      ],
+      "metrics": {"layer": {"en": "1 Physical", "ko": "1 물리"}, "by": {"en": "All ports", "ko": "모든 포트"}},
+      "show": ["a", "b", "c", "d", "hub"],
+      "flows": [
+        {"from": "a", "to": "hub", "color": "gray"},
+        {"from": "b", "to": "hub", "color": "gray"},
+        {"from": "c", "to": "hub", "color": "gray"},
+        {"from": "d", "to": "hub", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["hub", 0]}, "notes": {"hub": {"en": "broadcast", "ko": "모두에게 전송"}}},
+        {
+          "at": {"m": ["c", 0], "m2": ["b", 0], "m3": ["d", 0]},
+          "notes": {"b": {"en": "discard", "ko": "폐기"}, "d": {"en": "discard", "ko": "폐기"}}
+        }
+      ],
+      "source": "CH 02, SECTION 01, p. 1-69"
+    },
+    {
+      "short": {"en": "Switch", "ko": "스위치"},
+      "kind": "solution",
+      "title": {"en": "Switch", "ko": "스위치 (Switch)"},
+      "body": [
+        {
+          "en": "A switch learns which MAC address is on which port. It sends a frame only to the port of the destination.",
+          "ko": "스위치는 포트마다 연결된 MAC 주소를 학습하여, 목적지가 있는 포트로만 프레임을 보낸다."
+        },
+        {
+          "en": "Each port has its own bandwidth, so several pairs can communicate at once without collisions.",
+          "ko": "포트마다 대역폭을 독립적으로 사용하므로 여러 쌍이 충돌 없이 동시에 통신할 수 있다."
+        }
+      ],
+      "key": {
+        "en": "L2 switch: MAC address. L3: IP address. L4: port number, load balancing.",
+        "ko": "L2 스위치: MAC 주소, L3: IP 주소, L4: 포트 번호, 로드 밸런싱"
+      },
+      "metrics": {"layer": {"en": "2 Data link", "ko": "2 데이터 링크"}, "by": {"en": "MAC address", "ko": "MAC 주소"}},
+      "show": ["a", "b", "c", "d", "sw"],
+      "flows": [
+        {"from": "a", "to": "sw", "color": "gray"},
+        {"from": "b", "to": "sw", "color": "gray"},
+        {"from": "c", "to": "sw", "color": "gray"},
+        {"from": "d", "to": "sw", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["sw", 0]}, "notes": {"sw": {"en": "MAC table: C → port 3", "ko": "MAC 테이블: C → 포트 3"}}},
+        {"at": {"m": ["c", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-69~1-70"
+    },
+    {
+      "short": {"en": "Bridge", "ko": "브리지"},
+      "kind": "idea",
+      "title": {"en": "Bridge", "ko": "브리지 (Bridge)"},
+      "body": [
+        {
+          "en": "A bridge connects two LAN segments. It reads the MAC address and passes a frame only if the destination is on the other side.",
+          "ko": "브리지는 두 개의 LAN을 연결한다. MAC 주소를 확인하여 목적지가 반대쪽에 있을 때만 프레임을 통과시킨다."
+        },
+        {"en": "This divides the collision domain and reduces unnecessary traffic.", "ko": "충돌 영역을 나누어 불필요한 통신량을 줄인다."}
+      ],
+      "metrics": {"layer": {"en": "2 Data link", "ko": "2 데이터 링크"}, "by": {"en": "MAC address", "ko": "MAC 주소"}},
+      "show": ["a", "b", "c", "d", "br"],
+      "flows": [
+        {"from": "a", "to": "br", "color": "gray"},
+        {"from": "d", "to": "br", "color": "gray"},
+        {"from": "br", "to": "b", "color": "gray"},
+        {"from": "br", "to": "c", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["br", 0]}, "notes": {"br": {"en": "other side? yes", "ko": "반대쪽? 예"}}},
+        {"at": {"m": ["c", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-70"
+    },
+    {
+      "short": {"en": "Router", "ko": "라우터"},
+      "kind": "solution",
+      "title": {"en": "Router", "ko": "라우터 (Router)"},
+      "body": [
+        {
+          "en": "A router connects different networks. It reads the destination IP address and chooses the best path.",
+          "ko": "라우터는 서로 다른 네트워크를 연결한다. 목적지 IP 주소를 확인하고 최적의 경로를 선택하여 전달한다."
+        },
+        {
+          "en": "It does not pass broadcasts, so it divides the broadcast domain. An access control list (ACL) can filter traffic.",
+          "ko": "브로드캐스트를 통과시키지 않으므로 브로드캐스트 영역을 나눈다. 접근 제어 목록(ACL)으로 통신을 제한할 수 있다."
+        }
+      ],
+      "metrics": {"layer": {"en": "3 Network", "ko": "3 네트워크"}, "by": {"en": "IP address", "ko": "IP 주소"}},
+      "show": ["a", "b", "c", "d", "rt"],
+      "flows": [
+        {"from": "a", "to": "rt", "color": "gray"},
+        {"from": "b", "to": "rt", "color": "gray"},
+        {"from": "c", "to": "rt", "color": "gray"},
+        {"from": "d", "to": "rt", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["rt", 0]}, "notes": {"rt": {"en": "routing table", "ko": "라우팅 테이블"}}},
+        {"at": {"m": ["c", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-70"
+    },
+    {
+      "short": {"en": "Gateway", "ko": "게이트웨이"},
+      "kind": "solution",
+      "title": {"en": "Gateway", "ko": "게이트웨이 (Gateway)"},
+      "body": [
+        {
+          "en": "A gateway connects networks that use different protocols. It converts the format, protocol, and addresses of the data.",
+          "ko": "게이트웨이는 프로토콜이 서로 다른 네트워크를 연결한다. 데이터 형식, 프로토콜, 주소를 변환한다."
+        },
+        {
+          "en": "It is the entrance to another network and also handles security.",
+          "ko": "다른 네트워크로 들어가는 출입구 역할을 하며 보안 기능도 담당한다."
+        }
+      ],
+      "key": {
+        "en": "The textbook places the gateway at layers 3 and 4. Many other sources say up to layer 7.",
+        "ko": "이 교재는 게이트웨이를 3, 4계층으로 설명하고, 전 계층(7계층까지)으로 보는 자료도 많다."
+      },
+      "metrics": {"layer": {"en": "3, 4 (up to 7)", "ko": "3, 4 (7계층까지)"}, "by": {"en": "Protocol conversion", "ko": "프로토콜 변환"}},
+      "show": ["a", "c", "gw"],
+      "flows": [{"from": "a", "to": "gw", "color": "orange"}, {"from": "gw", "to": "c", "color": "purple"}],
+      "frames": [
+        {"at": {"h": ["a", 0]}},
+        {"at": {"h": ["gw", 0]}, "notes": {"gw": {"en": "convert", "ko": "변환"}}},
+        {"at": {"x": ["gw", 0]}},
+        {"at": {"x": ["c", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-70~1-71"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Devices by OSI layer", "ko": "계층별 네트워크 장비"},
+      "body": [
+        {
+          "en": "Layer 1: repeater, hub. Layer 2: bridge, L2 switch. Layer 3: router, L3 switch.",
+          "ko": "1계층: 리피터, 허브. 2계층: 브리지, L2 스위치. 3계층: 라우터, L3 스위치"
+        },
+        {"en": "Hub: sends to all ports. Switch: sends to one port.", "ko": "허브: 모든 포트로 전송, 스위치: 목적지 포트로만 전송"}
+      ],
+      "metrics": {},
+      "show": ["a", "b", "c", "d", "sw"],
+      "flows": [
+        {"from": "a", "to": "sw", "color": "gray"},
+        {"from": "b", "to": "sw", "color": "gray"},
+        {"from": "c", "to": "sw", "color": "gray"},
+        {"from": "d", "to": "sw", "color": "gray"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 01, p. 1-69~1-71"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which device forwards a frame only to the port of the destination MAC address?",
+        "ko": "목적지 MAC 주소가 있는 포트로만 프레임을 보내는 장비는?"
+      },
+      "choices": [
+        {"en": "Repeater", "ko": "리피터"},
+        {"en": "Hub", "ko": "허브"},
+        {"en": "Switch", "ko": "스위치"},
+        {"en": "Modem", "ko": "모뎀"}
+      ],
+      "answer": 2,
+      "why": {"en": "A hub sends the signal to every port.", "ko": "허브는 모든 포트로 신호를 보낸다."}
+    },
+    {
+      "q": {"en": "At which OSI layer does a router work?", "ko": "라우터가 동작하는 OSI 계층은?"},
+      "choices": ["1", "2", "3", "4"],
+      "answer": 2,
+      "why": {
+        "en": "It forwards packets by IP address, which belongs to the network layer.",
+        "ko": "네트워크 계층의 IP 주소를 기준으로 패킷을 전달한다."
+      }
+    }
+  ]
+}

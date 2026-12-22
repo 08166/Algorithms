@@ -1,0 +1,266 @@
+{
+  "id": "deadlock",
+  "title": {"en": "Deadlock", "ko": "교착상태"},
+  "subtitle": {
+    "en": "Resource-allocation graphs, the four necessary conditions, and methods for handling deadlock.",
+    "ko": "자원 할당 그래프, 4가지 필요 조건, 교착상태의 해결 방법"
+  },
+  "learn": [
+    {"en": "Reading a resource-allocation graph", "ko": "자원 할당 그래프 해석"},
+    {"en": "The four necessary conditions", "ko": "교착상태의 4가지 필요 조건"},
+    {"en": "Prevention, avoidance, detection, recovery", "ko": "예방, 회피, 발견, 회복"},
+    {"en": "Safe states and the banker's algorithm", "ko": "안전 상태와 은행원 알고리즘"}
+  ],
+  "metrics": [
+    {"id": "st", "label": {"en": "State", "ko": "상태"}},
+    {"id": "cond", "label": {"en": "Condition", "ko": "조건"}},
+    {"id": "av", "label": {"en": "Available", "ko": "가용 자원"}}
+  ],
+  "nodes": [
+    {"id": "p1", "label": {"en": "Process P1", "ko": "프로세스 P1"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "r1", "label": {"en": "Resource R1", "ko": "자원 R1"}, "color": "green", "x": 1, "y": -2.5},
+    {"id": "p2", "label": {"en": "Process P2", "ko": "프로세스 P2"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "r2", "label": {"en": "Resource R2", "ko": "자원 R2"}, "color": "green", "x": 1, "y": 4}
+  ],
+  "tokens": [{"id": "a", "label": "R1", "color": "green"}, {"id": "b", "label": "R2", "color": "green"}],
+  "steps": [
+    {
+      "short": {"en": "Allocation", "ko": "할당"},
+      "kind": "idea",
+      "title": {"en": "Resource-allocation graph", "ko": "자원 할당 그래프"},
+      "body": [
+        {
+          "en": "A process uses a resource in the sequence request, use, release. P1 has been allocated R1, and P2 has been allocated R2.",
+          "ko": "프로세스는 요청, 사용, 해제의 순서로 자원을 사용한다. P1은 R1을, P2는 R2를 할당받았다."
+        },
+        {
+          "en": "In a resource-allocation graph, an edge from a resource to a process is an assignment edge, and an edge from a process to a resource is a request edge.",
+          "ko": "자원 할당 그래프에서 자원에서 프로세스로 향하는 간선은 할당 간선, 프로세스에서 자원으로 향하는 간선은 요청 간선이다."
+        }
+      ],
+      "metrics": {"st": {"en": "Running", "ko": "실행"}},
+      "show": ["p1", "r1", "p2", "r2"],
+      "flows": [
+        {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held by P1", "ko": "P1이 점유"}},
+        {"from": "r2", "to": "p2", "color": "green", "label": {"en": "held by P2", "ko": "P2가 점유"}}
+      ],
+      "frames": [{"at": {"a": ["r1", 0], "b": ["r2", 0]}}, {"at": {"a": ["p1", 0], "b": ["p2", 0]}}],
+      "source": "CH 01, SECTION 03, p. 1-36"
+    },
+    {
+      "short": {"en": "Circular wait", "ko": "환형 대기"},
+      "kind": "problem",
+      "title": {"en": "Each process waits for the other", "ko": "서로를 기다리는 프로세스"},
+      "body": [
+        {
+          "en": "P1 now requests R2, which P2 holds. P2 requests R1, which P1 holds. Neither releases what it already has.",
+          "ko": "P1은 P2가 점유한 R2를 요청하고, P2는 P1이 점유한 R1을 요청한다. 어느 쪽도 이미 가진 자원을 놓지 않는다."
+        },
+        {
+          "en": "The graph contains the cycle P1 → R2 → P2 → R1 → P1. Both processes wait forever.",
+          "ko": "그래프에 P1 → R2 → P2 → R1 → P1 사이클이 생긴다. 두 프로세스는 무한히 대기한다."
+        }
+      ],
+      "key": {
+        "en": "Deadlock: a set of processes in which each is waiting for an event that only another process in the set can cause.",
+        "ko": "교착상태: 집합 내의 각 프로세스가 같은 집합의 다른 프로세스만이 일으킬 수 있는 사건을 기다리는 상태"
+      },
+      "metrics": {"st": {"en": "Deadlock", "ko": "교착상태"}, "cond": {"en": "Circular wait", "ko": "환형 대기"}},
+      "show": ["p1", "r1", "p2", "r2"],
+      "flows": [
+        {"from": "p1", "to": "r2", "color": "red", "label": {"en": "request", "ko": "요청"}},
+        {"from": "r2", "to": "p2", "color": "green", "label": {"en": "held", "ko": "점유"}},
+        {"from": "p2", "to": "r1", "color": "red", "label": {"en": "request", "ko": "요청"}},
+        {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
+      ],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
+        {
+          "at": {"a": ["p1", 0], "b": ["p2", 0]},
+          "notes": {"p1": {"en": "waits for R2", "ko": "R2 대기"}, "p2": {"en": "waits for R1", "ko": "R1 대기"}}
+        }
+      ],
+      "source": "CH 01, SECTION 03, p. 1-33"
+    },
+    {
+      "short": {"en": "4 conditions", "ko": "4가지 조건"},
+      "kind": "idea",
+      "title": {"en": "The four necessary conditions", "ko": "4가지 필요 조건"},
+      "body": [
+        {
+          "en": "Mutual exclusion: only one process can use a resource at a time. Hold and wait: a process holds a resource while waiting for another.",
+          "ko": "상호배제(Mutual Exclusion): 한 번에 하나의 프로세스만 자원을 사용한다. 점유 및 대기(Hold and Wait): 자원을 점유한 채 다른 자원을 기다린다."
+        },
+        {
+          "en": "No preemption: a resource cannot be taken away by force. Circular wait: the waiting processes form a cycle.",
+          "ko": "비선점(No Preemption): 자원을 강제로 빼앗을 수 없다. 환형 대기(Circular Wait): 대기하는 프로세스들이 원형을 이룬다."
+        }
+      ],
+      "key": {
+        "en": "Deadlock can occur only if all four conditions hold at the same time. (Coffman et al.)",
+        "ko": "네 가지 조건이 동시에 모두 성립해야만 교착상태가 발생할 수 있다. (Coffman 등)"
+      },
+      "metrics": {"st": {"en": "Deadlock", "ko": "교착상태"}, "cond": "4 / 4"},
+      "show": ["p1", "r1", "p2", "r2"],
+      "flows": [
+        {"from": "p1", "to": "r2", "color": "red", "label": {"en": "request", "ko": "요청"}},
+        {"from": "r2", "to": "p2", "color": "green", "label": {"en": "held", "ko": "점유"}},
+        {"from": "p2", "to": "r1", "color": "red", "label": {"en": "request", "ko": "요청"}},
+        {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
+      ],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"r1": {"en": "mutual exclusion", "ko": "상호배제"}}},
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p1": {"en": "hold and wait", "ko": "점유 및 대기"}}},
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"r2": {"en": "no preemption", "ko": "비선점"}}},
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p2": {"en": "circular wait", "ko": "환형 대기"}}}
+      ],
+      "source": "CH 01, SECTION 03, p. 1-33~1-34"
+    },
+    {
+      "short": {"en": "Prevention", "ko": "예방"},
+      "kind": "solution",
+      "title": {"en": "Prevention: negate one condition", "ko": "예방: 조건 하나를 부정"},
+      "body": [
+        {
+          "en": "Impose an order on the resources and require every process to request them in increasing order: R1 before R2.",
+          "ko": "자원에 순서를 부여하고 모든 프로세스가 오름차순으로만 요청하도록 한다. 즉 R1을 먼저, R2를 나중에 요청한다."
+        },
+        {
+          "en": "P2 must now obtain R1 first, so it waits without holding R2. P1 gets both, finishes, and releases them.",
+          "ko": "P2도 R1을 먼저 얻어야 하므로 R2를 점유하지 않은 채 기다린다. P1은 두 자원을 모두 얻어 완료하고 해제한다."
+        }
+      ],
+      "key": {
+        "en": "Prevention is safe but can lower resource utilization and throughput.",
+        "ko": "예방 기법은 안전하지만 자원 이용률과 처리량이 낮아질 수 있다."
+      },
+      "metrics": {"st": {"en": "No deadlock", "ko": "교착상태 없음"}, "cond": {"en": "No circular wait", "ko": "환형 대기 부정"}},
+      "show": ["p1", "r1", "p2", "r2"],
+      "flows": [{"from": "r1", "to": "p1", "color": "green"}, {"from": "r2", "to": "p1", "color": "green"}],
+      "frames": [
+        {"at": {"a": ["r1", 0], "b": ["r2", 0]}},
+        {"at": {"a": ["p1", 0], "b": ["r2", 0]}, "notes": {"p2": {"en": "waits for R1", "ko": "R1 대기"}}},
+        {"at": {"a": ["p1", -0.3], "b": ["p1", 0.6]}, "notes": {"p1": {"en": "has both", "ko": "모두 할당"}}},
+        {"at": {"a": ["p2", -0.3], "b": ["p2", 0.6]}, "notes": {"p2": {"en": "has both", "ko": "모두 할당"}}}
+      ],
+      "source": "CH 01, SECTION 03, p. 1-35"
+    },
+    {
+      "short": {"en": "Avoidance", "ko": "회피"},
+      "kind": "solution",
+      "title": {"en": "Avoidance: the banker's algorithm", "ko": "회피: 은행원 알고리즘"},
+      "body": [
+        {
+          "en": "There are 10 units of a resource. P1 holds 4 of a maximum of 8, P2 holds 3 of a maximum of 5, and 3 are available. P2 can finish, then P1, so the state is safe.",
+          "ko": "자원이 10개 있다. P1은 최대 8개 중 4개, P2는 최대 5개 중 3개를 보유하고 3개가 남아 있다. P2, P1 순으로 완료할 수 있으므로 안전 상태이다."
+        },
+        {
+          "en": "If P1 were granted 2 more, only 1 would remain while each process could still need 2. That state is unsafe, so the request is delayed.",
+          "ko": "P1에 2개를 더 할당하면 1개만 남는데 두 프로세스 모두 2개가 더 필요할 수 있다. 이는 불안전 상태이므로 요청을 지연시킨다."
+        }
+      ],
+      "key": {
+        "en": "An unsafe state may lead to deadlock, but it is not itself a deadlock. (Dijkstra)",
+        "ko": "불안전 상태는 교착상태로 이어질 수 있으나 그 자체가 교착상태는 아니다. (Dijkstra)"
+      },
+      "metrics": {"st": {"en": "Safe <P2, P1>", "ko": "안전 <P2, P1>"}, "av": "3"},
+      "show": ["p1", "p2"],
+      "frames": [
+        {"at": {}, "notes": {"p1": {"en": "4 / max 8", "ko": "4 / 최대 8"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}},
+        {"at": {}, "notes": {"p1": {"en": "requests 2", "ko": "2개 요청"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}},
+        {
+          "at": {},
+          "notes": {"p1": {"en": "delayed: unsafe", "ko": "지연: 불안전"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}
+        }
+      ],
+      "source": "CH 01, SECTION 03, p. 1-35~1-36"
+    },
+    {
+      "short": {"en": "Detection", "ko": "발견과 회복"},
+      "kind": "solution",
+      "title": {"en": "Detection and recovery", "ko": "발견과 회복"},
+      "body": [
+        {
+          "en": "Detection lets deadlock occur and periodically searches the allocation graph for a cycle.",
+          "ko": "발견(Detection, 탐지)은 교착상태의 발생을 허용하고, 할당 그래프에서 주기적으로 사이클을 찾는다."
+        },
+        {
+          "en": "Recovery breaks the cycle by terminating a process or preempting its resources. Here P2 is terminated, and P1 receives R2.",
+          "ko": "회복(Recovery)은 프로세스를 종료하거나 자원을 선점하여 사이클을 끊는다. 여기서는 P2를 종료하고 P1이 R2를 할당받는다."
+        }
+      ],
+      "key": {
+        "en": "With one instance per resource type, a cycle means deadlock. With several instances, a cycle means only that deadlock is possible.",
+        "ko": "자원 유형마다 인스턴스가 하나이면 사이클은 곧 교착상태이다. 여러 개이면 교착상태의 가능성만을 뜻한다."
+      },
+      "metrics": {"st": {"en": "Recovered", "ko": "회복됨"}, "cond": {"en": "Cycle removed", "ko": "사이클 제거"}},
+      "show": ["p1", "r1", "p2", "r2"],
+      "flows": [{"from": "r2", "to": "p1", "color": "green"}],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p2": {"en": "cycle detected", "ko": "사이클 발견"}}},
+        {"at": {"a": ["p1", 0], "b": ["r2", 0]}, "notes": {"p2": {"en": "terminated", "ko": "종료"}}},
+        {"at": {"a": ["p1", -0.3], "b": ["p1", 0.6]}, "notes": {"p1": {"en": "has both", "ko": "모두 할당"}}}
+      ],
+      "source": "CH 01, SECTION 03, p. 1-36~1-37"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Methods for handling deadlock", "ko": "교착상태의 해결 방법"},
+      "body": [
+        {
+          "en": "Prevention negates one of the four conditions. Avoidance grants a request only if the system stays in a safe state.",
+          "ko": "예방은 네 가지 조건 중 하나를 부정한다. 회피는 시스템이 안전 상태를 유지할 때만 요청을 수락한다."
+        },
+        {
+          "en": "Detection finds deadlock after it occurs, and recovery removes it. Many general-purpose systems simply ignore the problem because it is rare.",
+          "ko": "발견은 발생한 교착상태를 찾아내고, 회복은 이를 제거한다. 많은 범용 시스템은 발생 빈도가 낮다는 이유로 이 문제를 무시한다."
+        }
+      ],
+      "key": {
+        "en": "Starvation differs from deadlock: a starving process waits indefinitely, but the system as a whole still makes progress.",
+        "ko": "기아 상태는 교착상태와 다르다. 특정 프로세스는 무한정 기다리지만 시스템 전체는 계속 진행한다."
+      },
+      "metrics": {},
+      "show": ["p1", "r1", "p2", "r2"],
+      "flows": [
+        {"from": "p1", "to": "r2", "color": "red", "label": {"en": "request", "ko": "요청"}},
+        {"from": "r2", "to": "p2", "color": "green", "label": {"en": "held", "ko": "점유"}},
+        {"from": "p2", "to": "r1", "color": "red", "label": {"en": "request", "ko": "요청"}},
+        {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
+      ],
+      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}],
+      "source": "CH 01, SECTION 03, p. 1-33~1-37"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which condition is negated by ordering resources and requesting them in that order?",
+        "ko": "자원에 순서를 부여하고 그 순서대로 요청하게 하면 부정되는 조건은?"
+      },
+      "choices": [
+        {"en": "Mutual exclusion", "ko": "상호배제"},
+        {"en": "Hold and wait", "ko": "점유 및 대기"},
+        {"en": "No preemption", "ko": "비선점"},
+        {"en": "Circular wait", "ko": "환형 대기"}
+      ],
+      "answer": 3,
+      "why": {
+        "en": "A cycle would require some process to request a lower-numbered resource.",
+        "ko": "사이클이 생기려면 어떤 프로세스가 더 낮은 번호의 자원을 요청해야 하기 때문이다."
+      }
+    },
+    {
+      "q": {"en": "The banker's algorithm belongs to which method?", "ko": "은행원 알고리즘이 속하는 기법은?"},
+      "choices": [
+        {"en": "Prevention", "ko": "예방"},
+        {"en": "Avoidance", "ko": "회피"},
+        {"en": "Detection", "ko": "발견"},
+        {"en": "Recovery", "ko": "회복"}
+      ],
+      "answer": 1,
+      "why": {"en": "It checks whether the state after allocation would still be safe.", "ko": "할당 후에도 안전 상태인지를 검사하는 회피 기법이다."}
+    }
+  ]
+}

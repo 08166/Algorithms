@@ -1,0 +1,265 @@
+{
+  "id": "media-access",
+  "title": {"en": "Media Access Control", "ko": "매체 접근 제어 (MAC)"},
+  "subtitle": {
+    "en": "CSMA/CD, token passing, and CSMA/CA: how nodes share one medium.",
+    "ko": "CSMA/CD, 토큰 패싱, CSMA/CA: 여러 노드가 하나의 매체를 공유하는 방법"
+  },
+  "learn": [
+    {"en": "Carrier sensing and collisions", "ko": "반송파 감지와 충돌"},
+    {"en": "Collision detection and backoff", "ko": "충돌 감지와 지수 백오프"},
+    {"en": "Token bus and token ring", "ko": "토큰 버스와 토큰 링"},
+    {"en": "RTS, CTS, and NAV", "ko": "RTS, CTS, NAV"}
+  ],
+  "metrics": [
+    {"id": "mac", "label": {"en": "Method", "ko": "방식"}},
+    {"id": "st", "label": {"en": "Medium", "ko": "매체 상태"}},
+    {"id": "std", "label": {"en": "Standard", "ko": "표준"}}
+  ],
+  "nodes": [
+    {"id": "a", "label": {"en": "Node A", "ko": "노드 A"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "b", "label": {"en": "Node B", "ko": "노드 B"}, "color": "blue", "x": 1, "y": -2.5},
+    {"id": "c", "label": {"en": "Node C", "ko": "노드 C"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "d", "label": {"en": "Node D", "ko": "노드 D"}, "color": "green", "x": 1, "y": 4},
+    {"id": "bus", "label": {"en": "Shared cable", "ko": "공유 회선"}, "color": "gray", "x": -1, "y": 1, "w": 4},
+    {"id": "ap", "label": {"en": "Access point", "ko": "AP"}, "color": "gray", "x": 1, "y": 1}
+  ],
+  "tokens": [
+    {"id": "m", "label": "A", "color": "orange"},
+    {"id": "k", "label": "B", "color": "blue"},
+    {"id": "j", "label": {"en": "Jam", "ko": "충돌"}, "color": "red"},
+    {"id": "t", "label": {"en": "Token", "ko": "토큰"}, "color": "green"},
+    {"id": "rts", "label": "RTS", "color": "orange"},
+    {"id": "cts", "label": "CTS", "color": "gray"},
+    {"id": "cts2", "label": "CTS", "color": "gray"},
+    {"id": "ack", "label": "ACK", "color": "gray"}
+  ],
+  "steps": [
+    {
+      "short": "CSMA",
+      "kind": "problem",
+      "title": {"en": "Carrier Sense Multiple Access", "ko": "CSMA (Carrier Sense Multiple Access)"},
+      "body": [
+        {
+          "en": "A node listens to the medium first and sends only if it is idle.",
+          "ko": "각 노드는 전송하기 전에 매체가 사용 중인지 확인하고, 비어 있을 때만 전송한다."
+        },
+        {
+          "en": "A signal takes time to travel, so A and B can both find the medium idle, send, and collide.",
+          "ko": "신호가 전달되는 데 시간이 걸리므로, A와 B가 모두 비어 있다고 판단하고 전송하여 충돌할 수 있다."
+        }
+      ],
+      "metrics": {"mac": "CSMA", "st": {"en": "Collision", "ko": "충돌"}},
+      "show": ["a", "b", "c", "d", "bus"],
+      "flows": [
+        {"from": "a", "to": "bus", "color": "gray"},
+        {"from": "b", "to": "bus", "color": "gray"},
+        {"from": "c", "to": "bus", "color": "gray"},
+        {"from": "d", "to": "bus", "color": "gray"}
+      ],
+      "frames": [
+        {
+          "at": {"m": ["a", 0], "k": ["b", 0]},
+          "notes": {"a": {"en": "idle? yes", "ko": "비어 있음"}, "b": {"en": "idle? yes", "ko": "비어 있음"}}
+        },
+        {"at": {"m": ["bus", 0.8], "k": ["bus", 1.8]}},
+        {"at": {"j": ["bus", 1.4]}, "notes": {"bus": {"en": "collision", "ko": "충돌"}}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-68"
+    },
+    {
+      "short": "CSMA/CD",
+      "kind": "solution",
+      "title": {"en": "Collision detection", "ko": "CSMA/CD (Collision Detection)"},
+      "body": [
+        {
+          "en": "A node keeps listening while it sends. When it detects a collision, it stops at once and sends a jam signal to tell the others.",
+          "ko": "전송하는 동안에도 매체를 계속 감시한다. 충돌을 감지하면 즉시 전송을 멈추고 잼(Jam) 신호로 다른 노드에 알린다."
+        },
+        {
+          "en": "Each node waits for a random time and then tries again. After every collision, the range of the random time doubles (exponential backoff).",
+          "ko": "임의의 시간 동안 기다린 후 다시 전송한다. 충돌할 때마다 대기 시간의 범위가 2배로 늘어난다(지수 백오프)."
+        }
+      ],
+      "key": {
+        "en": "Used in wired Ethernet. As traffic grows, collisions increase and efficiency falls.",
+        "ko": "유선 이더넷에서 사용한다. 통신량이 많아지면 충돌이 늘어 효율이 떨어진다."
+      },
+      "metrics": {"mac": "CSMA/CD", "st": {"en": "Collision → retry", "ko": "충돌 → 재전송"}, "std": "IEEE 802.3"},
+      "show": ["a", "b", "c", "d", "bus"],
+      "flows": [
+        {"from": "a", "to": "bus", "color": "gray"},
+        {"from": "b", "to": "bus", "color": "gray"},
+        {"from": "c", "to": "bus", "color": "gray"},
+        {"from": "d", "to": "bus", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"m": ["a", 0], "k": ["b", 0]}},
+        {"at": {"j": ["bus", 1.4]}, "notes": {"bus": {"en": "collision detected", "ko": "충돌 감지"}}},
+        {
+          "at": {"m": ["a", 0], "k": ["b", 0]},
+          "notes": {"a": {"en": "wait 1 slot", "ko": "1슬롯 대기"}, "b": {"en": "wait 3 slots", "ko": "3슬롯 대기"}}
+        },
+        {"at": {"m": ["bus", 1.5], "k": ["b", 0]}, "notes": {"b": {"en": "waiting", "ko": "대기 중"}}},
+        {"at": {"m": ["c", 0], "k": ["b", 0]}, "notes": {"c": {"en": "received", "ko": "수신 완료"}}},
+        {"at": {"m": ["c", 0], "k": ["bus", 1.5]}},
+        {"at": {"m": ["c", 0], "k": ["d", 0]}}
+      ],
+      "source": "CH 02, SECTION 1-68,04, p. 1-93"
+    },
+    {
+      "short": {"en": "Token", "ko": "토큰"},
+      "kind": "solution",
+      "title": {"en": "Token passing", "ko": "토큰 패싱 (Token Passing)"},
+      "body": [
+        {
+          "en": "A token circulates among the nodes. Only the node that holds the token may send, so collisions cannot occur.",
+          "ko": "토큰이 노드 사이를 순환한다. 토큰을 가진 노드만 전송할 수 있으므로 충돌이 발생하지 않는다."
+        },
+        {
+          "en": "A token ring uses a physical ring. A token bus uses a bus cable but passes the token in a logical ring.",
+          "ko": "토큰 링은 물리적인 링에서, 토큰 버스는 버스형 회선에서 논리적인 링 순서로 토큰을 전달한다."
+        }
+      ],
+      "key": {"en": "If the token is lost, a new one must be generated.", "ko": "토큰이 유실되면 새로 생성해야 한다."},
+      "metrics": {
+        "mac": {"en": "Token passing", "ko": "토큰 패싱"},
+        "st": {"en": "No collision", "ko": "충돌 없음"},
+        "std": {"en": "802.4 bus, 802.5 ring", "ko": "802.4 버스, 802.5 링"}
+      },
+      "show": ["a", "b", "c", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "green"},
+        {"from": "b", "to": "c", "color": "green"},
+        {"from": "c", "to": "d", "color": "green"},
+        {"from": "d", "to": "a", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["a", 0]}, "notes": {"a": {"en": "has the token", "ko": "토큰 보유"}}},
+        {
+          "at": {"t": ["a", 0], "m": ["c", 0]},
+          "notes": {"a": {"en": "sends", "ko": "전송"}, "c": {"en": "received", "ko": "수신"}}
+        },
+        {"at": {"t": ["b", 0]}, "notes": {"b": {"en": "nothing to send", "ko": "보낼 데이터 없음"}}},
+        {"at": {"t": ["c", 0]}},
+        {"at": {"t": ["d", 0]}}
+      ],
+      "source": "CH 02, SECTION 01, p. 1-68"
+    },
+    {
+      "short": "CSMA/CA",
+      "kind": "solution",
+      "title": {"en": "Collision avoidance", "ko": "CSMA/CA (Collision Avoidance)"},
+      "body": [
+        {
+          "en": "In a wireless LAN, a sending node cannot hear a collision, so collisions are avoided in advance.",
+          "ko": "무선 LAN에서는 전송 중에 충돌을 감지하기 어려우므로 충돌을 미리 회피한다."
+        },
+        {
+          "en": "A sends RTS (request to send), and the receiver answers with CTS (clear to send). Then A sends the data and receives an ACK.",
+          "ko": "A가 전송을 요청하는 RTS를 보내면 수신 측이 CTS로 응답한다. 그 후 A가 데이터를 보내고 ACK를 받는다."
+        }
+      ],
+      "metrics": {"mac": "CSMA/CA", "st": {"en": "Reserved", "ko": "예약됨"}, "std": "IEEE 802.11"},
+      "show": ["a", "b", "c", "d", "ap"],
+      "flows": [
+        {"from": "a", "to": "ap", "color": "gray"},
+        {"from": "b", "to": "ap", "color": "gray"},
+        {"from": "c", "to": "ap", "color": "gray"},
+        {"from": "d", "to": "ap", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"rts": ["a", 0]}},
+        {"at": {"rts": ["ap", 0]}, "notes": {"ap": {"en": "RTS received", "ko": "RTS 수신"}}},
+        {"at": {"cts": ["ap", 0]}},
+        {"at": {"cts": ["a", 0]}, "notes": {"a": {"en": "may send", "ko": "전송 가능"}}},
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["ap", 0]}},
+        {"at": {"ack": ["ap", 0]}},
+        {"at": {"ack": ["a", 0]}, "notes": {"a": {"en": "done", "ko": "전송 완료"}}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-92"
+    },
+    {
+      "short": "NAV",
+      "kind": "idea",
+      "title": {"en": "Network Allocation Vector", "ko": "NAV (Network Allocation Vector)"},
+      "body": [
+        {
+          "en": "RTS and CTS contain the time for which the medium will be used. Other nodes that hear them set this time as their NAV.",
+          "ko": "RTS와 CTS에는 매체를 사용할 시간이 들어 있다. 이를 들은 다른 노드는 그 시간을 NAV로 설정한다."
+        },
+        {
+          "en": "B and D do not send until the NAV reaches 0, so the data of A is not disturbed.",
+          "ko": "B와 D는 NAV가 0이 될 때까지 전송하지 않으므로 A의 전송이 방해받지 않는다."
+        }
+      ],
+      "metrics": {"mac": "CSMA/CA", "st": {"en": "Busy (NAV)", "ko": "사용 중 (NAV)"}, "std": "IEEE 802.11"},
+      "show": ["a", "b", "c", "d", "ap"],
+      "flows": [
+        {"from": "a", "to": "ap", "color": "gray"},
+        {"from": "b", "to": "ap", "color": "gray"},
+        {"from": "c", "to": "ap", "color": "gray"},
+        {"from": "d", "to": "ap", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"cts": ["ap", 0], "cts2": ["ap", 0]}},
+        {"at": {"cts": ["b", 0], "cts2": ["d", 0]}, "notes": {"b": "NAV = 5 ms", "d": "NAV = 5 ms"}},
+        {"at": {"m": ["a", 0]}, "notes": {"b": "NAV = 3 ms", "d": "NAV = 3 ms"}},
+        {"at": {"m": ["ap", 0]}, "notes": {"b": "NAV = 0", "d": "NAV = 0"}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-92"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "IEEE 802 standards", "ko": "IEEE 802 표준"},
+      "body": [
+        {
+          "en": "802.3: CSMA/CD (Ethernet). 802.4: token bus. 802.5: token ring. 802.11: wireless LAN (CSMA/CA).",
+          "ko": "802.3: CSMA/CD(이더넷), 802.4: 토큰 버스, 802.5: 토큰 링, 802.11: 무선 LAN(CSMA/CA)"
+        },
+        {
+          "en": "Ethernet: 10 Mbps. Fast Ethernet: 100 Mbps. Gigabit Ethernet: 1 Gbps. FDDI: 100 Mbps over a double fiber ring.",
+          "ko": "이더넷: 10Mbps, 고속 이더넷: 100Mbps, 기가비트 이더넷: 1Gbps, FDDI: 광섬유 이중 링으로 100Mbps"
+        }
+      ],
+      "key": {
+        "en": "CD detects a collision after it happens. CA avoids it beforehand.",
+        "ko": "CD는 충돌이 발생한 뒤 감지하고, CA는 충돌을 미리 회피한다."
+      },
+      "metrics": {},
+      "show": ["a", "b", "c", "d", "bus"],
+      "flows": [
+        {"from": "a", "to": "bus", "color": "gray"},
+        {"from": "b", "to": "bus", "color": "gray"},
+        {"from": "c", "to": "bus", "color": "gray"},
+        {"from": "d", "to": "bus", "color": "gray"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 1-69,04, p. 1-93"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which access method is used in wireless LANs?", "ko": "무선 LAN에서 사용하는 매체 접근 방식은?"},
+      "choices": ["CSMA/CD", "CSMA/CA", {"en": "Token bus", "ko": "토큰 버스"}, {"en": "Token ring", "ko": "토큰 링"}],
+      "answer": 1,
+      "why": {
+        "en": "IEEE 802.11 uses CSMA/CA with optional RTS and CTS frames.",
+        "ko": "IEEE 802.11은 CSMA/CA를 사용하며 RTS와 CTS를 활용할 수 있다."
+      }
+    },
+    {
+      "q": {"en": "What does the exponential backoff algorithm decide?", "ko": "지수 백오프 알고리즘이 결정하는 것은?"},
+      "choices": [
+        {"en": "The route", "ko": "경로"},
+        {"en": "The waiting time after a collision", "ko": "충돌 후 대기 시간"},
+        {"en": "The frame size", "ko": "프레임 크기"},
+        {"en": "The token holder", "ko": "토큰 보유 노드"}
+      ],
+      "answer": 1,
+      "why": {"en": "The range of the waiting time doubles after each collision.", "ko": "충돌이 반복될 때마다 대기 시간의 범위가 2배로 늘어난다."}
+    }
+  ]
+}

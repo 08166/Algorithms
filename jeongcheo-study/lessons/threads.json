@@ -1,0 +1,223 @@
+{
+  "id": "threads",
+  "title": {"en": "Threads", "ko": "스레드"},
+  "subtitle": {
+    "en": "What threads share, and the difference between kernel-level and user-level threads.",
+    "ko": "스레드가 공유하는 영역, 커널 수준 스레드와 사용자 수준 스레드의 차이"
+  },
+  "learn": [
+    {"en": "Threads inside a process", "ko": "프로세스 안의 스레드"},
+    {"en": "Shared and private memory areas", "ko": "공유 영역과 독립 영역"},
+    {"en": "Kernel-level threads", "ko": "커널 수준 스레드"},
+    {"en": "User-level threads", "ko": "사용자 수준 스레드"}
+  ],
+  "metrics": [
+    {"id": "kind", "label": {"en": "Type", "ko": "종류"}},
+    {"id": "by", "label": {"en": "Managed by", "ko": "관리 주체"}},
+    {"id": "blk", "label": {"en": "On blocking I/O", "ko": "블로킹 입출력 시"}}
+  ],
+  "nodes": [
+    {"id": "code", "label": {"en": "Code", "ko": "코드"}, "color": "gray", "x": -2.5, "y": 1.5},
+    {"id": "data", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": -0.5, "y": -0.5},
+    {"id": "heap", "label": {"en": "Heap", "ko": "힙"}, "color": "gray", "x": 1.5, "y": -2.5},
+    {"id": "s1", "label": {"en": "Stack of T1", "ko": "T1의 스택"}, "color": "orange", "x": -0.5, "y": 4.5},
+    {"id": "s2", "label": {"en": "Stack of T2", "ko": "T2의 스택"}, "color": "blue", "x": 4.5, "y": -0.5},
+    {"id": "lib", "label": {"en": "Thread library", "ko": "스레드 라이브러리"}, "color": "purple", "x": 2, "y": 2},
+    {"id": "k", "label": {"en": "Kernel", "ko": "커널"}, "color": "green", "x": 3.7, "y": 3.7}
+  ],
+  "tokens": [{"id": "a", "label": "T1", "color": "orange"}, {"id": "b", "label": "T2", "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Thread", "ko": "스레드"},
+      "kind": "idea",
+      "title": {"en": "A unit of execution inside a process", "ko": "프로세스 안의 실행 단위"},
+      "body": [
+        {
+          "en": "A process owns resources such as memory and open files. A thread is a flow of execution that uses them.",
+          "ko": "프로세스는 메모리, 열린 파일 등의 자원을 소유한다. 스레드(Thread)는 그 자원을 사용하는 실행 흐름이다."
+        },
+        {
+          "en": "A process has at least one thread. With several threads, it can do several things concurrently.",
+          "ko": "프로세스에는 최소 하나의 스레드가 있다. 여러 스레드를 두면 여러 작업을 동시에 진행할 수 있다."
+        }
+      ],
+      "key": {"en": "A thread is also called a lightweight process (LWP).", "ko": "스레드를 경량 프로세스(Light Weight Process)라고도 한다."},
+      "metrics": {},
+      "show": ["code", "data", "heap", "s1", "s2"],
+      "frames": [{"at": {"a": ["s1", 0]}}, {"at": {"a": ["s1", 0], "b": ["s2", 0]}}],
+      "source": "CH 01, SECTION 02, p. 1-30"
+    },
+    {
+      "short": {"en": "Memory", "ko": "메모리 영역"},
+      "kind": "idea",
+      "title": {"en": "Shared areas and private stacks", "ko": "공유 영역과 독립된 스택"},
+      "body": [
+        {
+          "en": "Threads of the same process share the code, data, and heap areas.",
+          "ko": "같은 프로세스의 스레드들은 코드, 데이터, 힙 영역을 공유한다."
+        },
+        {
+          "en": "Each thread has its own stack, program counter, and registers, because each one executes different functions.",
+          "ko": "스레드마다 실행하는 함수가 다르므로 스택, 프로그램 카운터, 레지스터는 각자 따로 가진다."
+        }
+      ],
+      "key": {"en": "Shared: code, data, heap. Private: stack, registers.", "ko": "공유: 코드, 데이터, 힙. 독립: 스택, 레지스터"},
+      "metrics": {},
+      "show": ["code", "data", "heap", "s1", "s2"],
+      "flows": [
+        {"from": "s1", "to": "code", "color": "orange"},
+        {"from": "s1", "to": "data", "color": "orange"},
+        {"from": "s1", "to": "heap", "color": "orange"},
+        {"from": "s2", "to": "code", "color": "blue"},
+        {"from": "s2", "to": "data", "color": "blue"},
+        {"from": "s2", "to": "heap", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"a": ["s1", 0], "b": ["s2", 0]}, "notes": {"data": {"en": "shared", "ko": "공유"}}},
+        {"at": {"a": ["heap", 0], "b": ["s2", 0]}, "notes": {"heap": {"en": "T1 writes", "ko": "T1이 기록"}}},
+        {"at": {"a": ["s1", 0], "b": ["heap", 0]}, "notes": {"heap": {"en": "T2 reads", "ko": "T2가 읽음"}}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Benefits", "ko": "장점"},
+      "kind": "solution",
+      "title": {"en": "Why use threads", "ko": "스레드를 사용하는 이유"},
+      "body": [
+        {
+          "en": "Threads exchange data through shared memory, so no interprocess communication is needed.",
+          "ko": "스레드는 공유 메모리로 데이터를 주고받으므로 프로세스 간 통신이 필요 없다."
+        },
+        {
+          "en": "Creating and switching threads costs less than creating and switching processes, because the address space stays the same.",
+          "ko": "주소 공간이 바뀌지 않으므로 스레드의 생성과 전환은 프로세스보다 비용이 적다."
+        }
+      ],
+      "key": {"en": "Because memory is shared, access to it must be synchronized.", "ko": "메모리를 공유하므로 접근을 동기화해야 한다."},
+      "metrics": {},
+      "show": ["code", "data", "heap", "s1", "s2"],
+      "flows": [{"from": "s1", "to": "data", "color": "orange"}, {"from": "s2", "to": "data", "color": "blue"}],
+      "frames": [
+        {"at": {"a": ["data", 0], "b": ["s2", 0]}, "notes": {"data": "x = 1"}},
+        {"at": {"a": ["s1", 0], "b": ["data", 0]}, "notes": {"data": "x: 1"}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30"
+    },
+    {
+      "short": {"en": "Kernel level", "ko": "커널 수준"},
+      "kind": "idea",
+      "title": {"en": "Kernel-level threads", "ko": "커널 수준 스레드"},
+      "body": [
+        {
+          "en": "The kernel creates and schedules each thread. If T1 blocks on I/O, the kernel can run T2 of the same process.",
+          "ko": "커널이 스레드를 생성하고 스케줄링한다. T1이 입출력으로 대기하면 커널은 같은 프로세스의 T2를 실행할 수 있다."
+        },
+        {
+          "en": "Every switch requires entering kernel mode, so switching is slower.",
+          "ko": "전환할 때마다 커널 모드로 들어가야 하므로 전환 속도가 느리다."
+        }
+      ],
+      "metrics": {
+        "kind": {"en": "Kernel level", "ko": "커널 수준"},
+        "by": {"en": "Kernel", "ko": "커널"},
+        "blk": {"en": "Other threads continue", "ko": "다른 스레드는 계속 실행"}
+      },
+      "show": ["s1", "s2", "k"],
+      "flows": [{"from": "s1", "to": "k", "color": "orange"}, {"from": "s2", "to": "k", "color": "blue"}],
+      "frames": [
+        {"at": {"a": ["s1", 0], "b": ["s2", 0]}},
+        {"at": {"a": ["k", 0], "b": ["s2", 0]}, "notes": {"k": {"en": "T1 blocked", "ko": "T1 대기"}}},
+        {
+          "at": {"a": ["k", 0], "b": ["s2", 0]},
+          "notes": {"k": {"en": "T1 blocked", "ko": "T1 대기"}, "s2": {"en": "T2 runs", "ko": "T2 실행"}}
+        }
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30"
+    },
+    {
+      "short": {"en": "User level", "ko": "사용자 수준"},
+      "kind": "idea",
+      "title": {"en": "User-level threads", "ko": "사용자 수준 스레드"},
+      "body": [
+        {
+          "en": "A library in user space manages the threads. The kernel sees only one process.",
+          "ko": "사용자 영역의 라이브러리가 스레드를 관리한다. 커널은 하나의 프로세스로만 인식한다."
+        },
+        {
+          "en": "Switching is fast and works on any OS. However, if one thread makes a blocking call, the kernel blocks the whole process.",
+          "ko": "전환이 빠르고 운영체제에 관계없이 사용할 수 있다. 그러나 한 스레드가 블로킹 호출을 하면 프로세스 전체가 대기한다."
+        }
+      ],
+      "metrics": {
+        "kind": {"en": "User level", "ko": "사용자 수준"},
+        "by": {"en": "Library", "ko": "라이브러리"},
+        "blk": {"en": "Whole process waits", "ko": "프로세스 전체 대기"}
+      },
+      "show": ["s1", "s2", "lib", "k"],
+      "flows": [
+        {"from": "s1", "to": "lib", "color": "orange"},
+        {"from": "s2", "to": "lib", "color": "blue"},
+        {"from": "lib", "to": "k", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"a": ["s1", 0], "b": ["s2", 0]}},
+        {"at": {"a": ["lib", 0], "b": ["s2", 0]}, "notes": {"lib": {"en": "fast switch", "ko": "빠른 전환"}}},
+        {"at": {"a": ["s1", 0], "b": ["lib", 0]}},
+        {
+          "at": {"a": ["k", 0], "b": ["s2", 0]},
+          "notes": {"k": {"en": "T1 blocks", "ko": "T1 대기"}, "s2": {"en": "T2 also waits", "ko": "T2도 대기"}}
+        }
+      ],
+      "source": "CH 01, SECTION 02, p. 1-30~1-31"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Comparison", "ko": "비교"},
+      "body": [
+        {"en": "Process: owns resources. Thread: unit of CPU scheduling.", "ko": "프로세스: 자원을 소유하는 단위, 스레드: CPU 스케줄링의 단위"},
+        {
+          "en": "Kernel-level threads tolerate blocking calls. User-level threads switch faster.",
+          "ko": "커널 수준 스레드는 블로킹 호출에 강하고, 사용자 수준 스레드는 전환이 빠르다."
+        }
+      ],
+      "metrics": {},
+      "show": ["code", "data", "heap", "s1", "s2"],
+      "flows": [
+        {"from": "s1", "to": "code", "color": "orange"},
+        {"from": "s1", "to": "data", "color": "orange"},
+        {"from": "s1", "to": "heap", "color": "orange"},
+        {"from": "s2", "to": "code", "color": "blue"},
+        {"from": "s2", "to": "data", "color": "blue"},
+        {"from": "s2", "to": "heap", "color": "blue"}
+      ],
+      "frames": [{"at": {"a": ["s1", 0], "b": ["s2", 0]}}],
+      "source": "CH 01, SECTION 02, p. 1-30~1-31"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which area is NOT shared by the threads of a process?", "ko": "같은 프로세스의 스레드가 공유하지 않는 영역은?"},
+      "choices": [{"en": "Code", "ko": "코드"}, {"en": "Data", "ko": "데이터"}, {"en": "Heap", "ko": "힙"}, {"en": "Stack", "ko": "스택"}],
+      "answer": 3,
+      "why": {"en": "Each thread needs its own stack for its function calls.", "ko": "스레드마다 함수 호출을 위한 독립된 스택이 필요하다."}
+    },
+    {
+      "q": {
+        "en": "What happens when one user-level thread makes a blocking system call?",
+        "ko": "사용자 수준 스레드 하나가 블로킹 시스템 호출을 하면?"
+      },
+      "choices": [
+        {"en": "Only that thread waits", "ko": "그 스레드만 대기한다"},
+        {"en": "The whole process waits", "ko": "프로세스 전체가 대기한다"},
+        {"en": "The kernel switches threads", "ko": "커널이 스레드를 전환한다"},
+        {"en": "Nothing waits", "ko": "아무것도 대기하지 않는다"}
+      ],
+      "answer": 1,
+      "why": {
+        "en": "The kernel knows only the process, not its user-level threads.",
+        "ko": "커널은 프로세스만 인식하고 사용자 수준 스레드는 알지 못한다."
+      }
+    }
+  ]
+}

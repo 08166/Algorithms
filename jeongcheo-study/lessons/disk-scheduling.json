@@ -1,0 +1,347 @@
+{
+  "id": "disk-scheduling",
+  "title": {"en": "Disk Scheduling", "ko": "디스크 스케줄링"},
+  "subtitle": {
+    "en": "FCFS, SSTF, SCAN, and C-SCAN compared by total head movement.",
+    "ko": "FCFS, SSTF, SCAN, C-SCAN의 총 헤드 이동 거리 비교"
+  },
+  "learn": [
+    {"en": "Seek time, rotational latency, transfer time", "ko": "탐색 시간, 회전 지연 시간, 전송 시간"},
+    {"en": "FCFS and SSTF", "ko": "FCFS와 SSTF"},
+    "SCAN, C-SCAN, LOOK, C-LOOK",
+    {"en": "Computing total head movement", "ko": "총 헤드 이동 거리 계산"}
+  ],
+  "metrics": [
+    {"id": "algo", "label": {"en": "Algorithm", "ko": "알고리즘"}},
+    {"id": "order", "label": {"en": "Service order", "ko": "처리 순서"}},
+    {"id": "dist", "label": {"en": "Head movement", "ko": "헤드 이동 거리"}}
+  ],
+  "nodes": [
+    {"id": "arm", "label": {"en": "Head position", "ko": "헤드 위치"}, "color": "blue", "x": -2, "y": 0.5, "w": 8},
+    {"id": "cyl", "label": {"en": "Requests (cylinder)", "ko": "요청 (실린더)"}, "color": "orange", "x": -2, "y": 3, "w": 8}
+  ],
+  "tokens": [
+    {"id": "h", "label": "▼", "color": "red"},
+    {"id": "c10", "label": "10", "color": "gray"},
+    {"id": "c30", "label": "30", "color": "gray"},
+    {"id": "c60", "label": "60", "color": "gray"},
+    {"id": "c80", "label": "80", "color": "gray"},
+    {"id": "c90", "label": "90", "color": "gray"},
+    {"id": "e0", "label": "0", "color": "blue"},
+    {"id": "e99", "label": "99", "color": "blue"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Access time", "ko": "접근 시간"},
+      "kind": "idea",
+      "title": {"en": "Components of disk access time", "ko": "디스크 접근 시간의 구성"},
+      "body": [
+        {
+          "en": "Seek time moves the head to the right cylinder. Rotational latency waits for the sector to rotate under the head. Transfer time reads the data.",
+          "ko": "탐색 시간은 헤드를 해당 실린더로 이동하는 시간, 회전 지연 시간은 섹터가 헤드 아래로 올 때까지의 시간, 전송 시간은 데이터를 읽는 시간이다."
+        },
+        {
+          "en": "The head is at cylinder 50, and requests arrive in the order 80, 10, 60, 90, 30. Cylinders are numbered 0 to 99.",
+          "ko": "헤드는 실린더 50에 있고, 요청은 80, 10, 60, 90, 30 순으로 도착한다. 실린더 번호는 0부터 99까지이다."
+        }
+      ],
+      "key": {
+        "en": "Seek time is the largest component that the order of service can reduce.",
+        "ko": "처리 순서를 바꾸어 줄일 수 있는 가장 큰 요소는 탐색 시간이다."
+      },
+      "metrics": {"order": "80, 10, 60, 90, 30"},
+      "show": ["arm", "cyl"],
+      "frames": [
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 3.53]
+          },
+          "notes": {"arm": {"en": "head at 50", "ko": "현재 헤드 50"}}
+        }
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": "FCFS",
+      "kind": "problem",
+      "title": {"en": "First-Come, First-Served", "ko": "FCFS (First-Come, First-Served)"},
+      "body": [
+        {
+          "en": "Requests are served in order of arrival. FCFS is fair, but the head swings back and forth across the disk.",
+          "ko": "도착한 순서대로 처리한다. 공평하지만 헤드가 디스크 전체를 왕복하게 된다."
+        },
+        "|50−80| + |80−10| + |10−60| + |60−90| + |90−30| = 30 + 70 + 50 + 30 + 60 = 240"
+      ],
+      "metrics": {"algo": "FCFS", "order": "80, 10, 60, 90, 30", "dist": "240"},
+      "show": ["arm", "cyl"],
+      "frames": [
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 3.53]
+          },
+          "notes": {"arm": {"en": "head at 50", "ko": "현재 헤드 50"}}
+        },
+        {
+          "at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "c60": ["cyl", 4.22], "c90": ["cyl", 6.28], "h": ["arm", 5.59]},
+          "notes": {"arm": "80"}
+        },
+        {
+          "at": {"c30": ["cyl", 2.16], "c60": ["cyl", 4.22], "c90": ["cyl", 6.28], "h": ["arm", 0.79]},
+          "notes": {"arm": "10"}
+        },
+        {"at": {"c30": ["cyl", 2.16], "c90": ["cyl", 6.28], "h": ["arm", 4.22]}, "notes": {"arm": "60"}},
+        {"at": {"c30": ["cyl", 2.16], "h": ["arm", 6.28]}, "notes": {"arm": "90"}},
+        {"at": {"h": ["arm", 2.16]}, "notes": {"arm": "30"}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": "SSTF",
+      "kind": "solution",
+      "title": {"en": "Shortest Seek Time First", "ko": "SSTF (Shortest Seek Time First)"},
+      "body": [
+        {
+          "en": "SSTF serves the request closest to the current head position: 10 + 20 + 10 + 60 + 20 = 120.",
+          "ko": "현재 헤드 위치에서 가장 가까운 요청을 먼저 처리한다. 10 + 20 + 10 + 60 + 20 = 120"
+        },
+        {
+          "en": "Requests far from the head may starve if closer ones keep arriving.",
+          "ko": "가까운 요청이 계속 도착하면 멀리 있는 요청은 기아 상태에 빠질 수 있다."
+        }
+      ],
+      "key": {
+        "en": "SSTF reduces seek time but is not optimal, and it favors the middle cylinders.",
+        "ko": "탐색 시간을 줄이지만 최적은 아니며, 가운데 실린더에 유리하다."
+      },
+      "metrics": {"algo": "SSTF", "order": "60, 80, 90, 30, 10", "dist": "120"},
+      "show": ["arm", "cyl"],
+      "frames": [
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 3.53]
+          },
+          "notes": {"arm": {"en": "head at 50", "ko": "현재 헤드 50"}}
+        },
+        {
+          "at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "c80": ["cyl", 5.59], "c90": ["cyl", 6.28], "h": ["arm", 4.22]},
+          "notes": {"arm": "60"}
+        },
+        {
+          "at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "c90": ["cyl", 6.28], "h": ["arm", 5.59]},
+          "notes": {"arm": "80"}
+        },
+        {"at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "h": ["arm", 6.28]}, "notes": {"arm": "90"}},
+        {"at": {"c10": ["cyl", 0.79], "h": ["arm", 2.16]}, "notes": {"arm": "30"}},
+        {"at": {"h": ["arm", 0.79]}, "notes": {"arm": "10"}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": "SCAN",
+      "kind": "solution",
+      "title": {"en": "SCAN, the elevator algorithm", "ko": "SCAN (엘리베이터 알고리즘)"},
+      "body": [
+        {
+          "en": "The head moves in one direction, serving requests until it reaches the end of the disk, and then reverses. Here it starts toward cylinder 0.",
+          "ko": "헤드가 한 방향으로 이동하며 요청을 처리하고, 디스크 끝에 도달하면 방향을 바꾼다. 여기서는 실린더 0 방향으로 시작한다."
+        },
+        {
+          "en": "50 → 0 is 50 cylinders and 0 → 90 is 90 cylinders, for a total of 140.",
+          "ko": "50 → 0은 50, 0 → 90은 90이므로 총 140이다."
+        }
+      ],
+      "key": {
+        "en": "LOOK reverses at the last request instead of the end of the disk: 40 + 80 = 120.",
+        "ko": "LOOK은 디스크 끝이 아니라 마지막 요청에서 방향을 바꾼다: 40 + 80 = 120"
+      },
+      "metrics": {"algo": {"en": "SCAN (toward 0)", "ko": "SCAN (0 방향)"}, "order": "30, 10, (0), 60, 80, 90", "dist": "140"},
+      "show": ["arm", "cyl"],
+      "frames": [
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 3.53],
+            "e0": ["cyl", 0.1]
+          },
+          "notes": {"arm": {"en": "head at 50", "ko": "현재 헤드 50"}}
+        },
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 2.16],
+            "e0": ["cyl", 0.1]
+          },
+          "notes": {"arm": "30"}
+        },
+        {
+          "at": {"c60": ["cyl", 4.22], "c80": ["cyl", 5.59], "c90": ["cyl", 6.28], "h": ["arm", 0.79], "e0": ["cyl", 0.1]},
+          "notes": {"arm": "10"}
+        },
+        {
+          "at": {"c60": ["cyl", 4.22], "c80": ["cyl", 5.59], "c90": ["cyl", 6.28], "h": ["arm", 0.1], "e0": ["cyl", 0.1]},
+          "notes": {"arm": "0"}
+        },
+        {
+          "at": {"c80": ["cyl", 5.59], "c90": ["cyl", 6.28], "h": ["arm", 4.22], "e0": ["cyl", 0.1]},
+          "notes": {"arm": "60"}
+        },
+        {"at": {"c90": ["cyl", 6.28], "h": ["arm", 5.59], "e0": ["cyl", 0.1]}, "notes": {"arm": "80"}},
+        {"at": {"h": ["arm", 6.28], "e0": ["cyl", 0.1]}, "notes": {"arm": "90"}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": "C-SCAN",
+      "kind": "solution",
+      "title": {"en": "Circular SCAN", "ko": "C-SCAN (Circular SCAN)"},
+      "body": [
+        {
+          "en": "The head serves requests in one direction only. After reaching the end, it returns to the other end without serving any request.",
+          "ko": "헤드가 한 방향으로만 요청을 처리한다. 끝에 도달하면 요청을 처리하지 않고 반대쪽 끝으로 돌아간다."
+        },
+        {
+          "en": "Moving toward 99: 49 to the end, 99 for the return, and 30 more, for a total of 178.",
+          "ko": "99 방향으로 이동하면 끝까지 49, 복귀 99, 이후 30으로 총 178이다."
+        }
+      ],
+      "key": {
+        "en": "C-SCAN provides a more uniform waiting time than SCAN. C-LOOK returns directly to the first pending request.",
+        "ko": "C-SCAN은 SCAN보다 대기 시간이 균등하다. C-LOOK은 끝까지 가지 않고 반대쪽 첫 요청으로 바로 이동한다."
+      },
+      "metrics": {"algo": "C-SCAN", "order": "60, 80, 90, (99), (0), 10, 30", "dist": "178"},
+      "show": ["arm", "cyl"],
+      "frames": [
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 3.53],
+            "e0": ["cyl", 0.1],
+            "e99": ["cyl", 6.9]
+          },
+          "notes": {"arm": {"en": "head at 50", "ko": "현재 헤드 50"}}
+        },
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 4.22],
+            "e0": ["cyl", 0.1],
+            "e99": ["cyl", 6.9]
+          },
+          "notes": {"arm": "60"}
+        },
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 5.59],
+            "e0": ["cyl", 0.1],
+            "e99": ["cyl", 6.9]
+          },
+          "notes": {"arm": "80"}
+        },
+        {
+          "at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "h": ["arm", 6.28], "e0": ["cyl", 0.1], "e99": ["cyl", 6.9]},
+          "notes": {"arm": "90"}
+        },
+        {
+          "at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "h": ["arm", 6.9], "e0": ["cyl", 0.1], "e99": ["cyl", 6.9]},
+          "notes": {"arm": "99"}
+        },
+        {
+          "at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "h": ["arm", 0.1], "e0": ["cyl", 0.1], "e99": ["cyl", 6.9]},
+          "notes": {"arm": "0"}
+        },
+        {
+          "at": {"c30": ["cyl", 2.16], "h": ["arm", 0.79], "e0": ["cyl", 0.1], "e99": ["cyl", 6.9]},
+          "notes": {"arm": "10"}
+        },
+        {"at": {"h": ["arm", 2.16], "e0": ["cyl", 0.1], "e99": ["cyl", 6.9]}, "notes": {"arm": "30"}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Comparison", "ko": "비교"},
+      "body": [
+        {
+          "en": "Total head movement for this workload: FCFS 240, SSTF 120, SCAN 140, C-SCAN 178.",
+          "ko": "이 작업 부하의 총 헤드 이동 거리: FCFS 240, SSTF 120, SCAN 140, C-SCAN 178"
+        },
+        {
+          "en": "SCAN and C-SCAN perform better under a heavy load because they are less likely to cause starvation.",
+          "ko": "SCAN과 C-SCAN은 기아 상태가 발생할 가능성이 낮아 부하가 큰 시스템에 적합하다."
+        }
+      ],
+      "key": {
+        "en": "N-step SCAN serves only the requests that were waiting when the sweep began. SLTF minimizes rotational latency instead of seek time.",
+        "ko": "N-step SCAN은 진행을 시작할 때 대기 중이던 요청만 처리한다. SLTF는 탐색 시간이 아니라 회전 지연 시간을 최적화한다."
+      },
+      "metrics": {},
+      "show": ["arm", "cyl"],
+      "frames": [
+        {
+          "at": {
+            "c10": ["cyl", 0.79],
+            "c30": ["cyl", 2.16],
+            "c60": ["cyl", 4.22],
+            "c80": ["cyl", 5.59],
+            "c90": ["cyl", 6.28],
+            "h": ["arm", 3.53]
+          }
+        }
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "The head is at 40 and requests are 70, 35, 20. Which request does SSTF serve first?",
+        "ko": "헤드가 40에 있고 요청이 70, 35, 20일 때 SSTF가 가장 먼저 처리하는 요청은?"
+      },
+      "choices": ["70", "35", "20", {"en": "Any", "ko": "임의의 요청"}],
+      "answer": 1,
+      "why": {"en": "|40 − 35| = 5 is the shortest seek distance.", "ko": "|40 − 35| = 5로 탐색 거리가 가장 짧다."}
+    },
+    {
+      "q": {
+        "en": "Which algorithm serves requests in one direction only and then returns to the beginning?",
+        "ko": "한 방향으로만 요청을 처리하고 처음으로 돌아가는 알고리즘은?"
+      },
+      "choices": ["FCFS", "SSTF", "SCAN", "C-SCAN"],
+      "answer": 3,
+      "why": {"en": "SCAN serves requests in both directions.", "ko": "SCAN은 양방향으로 요청을 처리한다."}
+    }
+  ]
+}

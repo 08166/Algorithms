@@ -1,0 +1,274 @@
+{
+  "id": "traffic-control",
+  "title": {"en": "Traffic Control", "ko": "트래픽 제어"},
+  "subtitle": {
+    "en": "Keeping senders from overwhelming the receiver, the network, and the buffers.",
+    "ko": "수신 측, 통신망, 버퍼가 넘치지 않도록 전송량을 조절하는 방법"
+  },
+  "learn": [
+    {"en": "Flow control", "ko": "흐름 제어"},
+    {"en": "Sliding window", "ko": "슬라이딩 윈도우"},
+    {"en": "Congestion control", "ko": "혼잡 제어"},
+    {"en": "Deadlock prevention", "ko": "교착상태 방지"}
+  ],
+  "metrics": [
+    {"id": "m", "label": {"en": "Control", "ko": "제어"}},
+    {"id": "w", "label": {"en": "Window", "ko": "윈도우"}},
+    {"id": "p", "label": {"en": "Protects", "ko": "보호 대상"}}
+  ],
+  "nodes": [
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
+    {"id": "n", "label": {"en": "Switch", "ko": "교환기"}, "color": "gray", "x": 0.9, "y": 1.5},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 3},
+    {"id": "h1", "label": {"en": "Host 1", "ko": "호스트 1"}, "color": "orange", "x": -3.5, "y": -0.5},
+    {"id": "h2", "label": {"en": "Host 2", "ko": "호스트 2"}, "color": "orange", "x": -3.5, "y": 3.5},
+    {"id": "x", "label": {"en": "Switch buffer", "ko": "교환기 버퍼"}, "color": "gray", "x": -1, "y": 1.5, "w": 3},
+    {"id": "d", "label": {"en": "Destination", "ko": "목적지"}, "color": "blue", "x": 4, "y": 1.5},
+    {"id": "n1", "label": {"en": "Node A buffer", "ko": "노드 A 버퍼"}, "color": "orange", "x": -2.5, "y": 0.5, "w": 3},
+    {"id": "n2", "label": {"en": "Node B buffer", "ko": "노드 B 버퍼"}, "color": "blue", "x": -0.5, "y": 4, "w": 3}
+  ],
+  "tokens": [
+    {"id": "p1", "label": "1", "color": "orange"},
+    {"id": "p2", "label": "2", "color": "orange"},
+    {"id": "p3", "label": "3", "color": "orange"},
+    {"id": "p4", "label": "4", "color": "orange"},
+    {"id": "p5", "label": "5", "color": "orange"},
+    {"id": "p6", "label": "6", "color": "orange"},
+    {"id": "a", "label": "ACK", "color": "green"},
+    {"id": "x1", "label": "→B", "color": "orange"},
+    {"id": "x2", "label": "→B", "color": "orange"},
+    {"id": "x3", "label": "→B", "color": "orange"},
+    {"id": "y1", "label": "→A", "color": "blue"},
+    {"id": "y2", "label": "→A", "color": "blue"},
+    {"id": "y3", "label": "→A", "color": "blue"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Why control", "ko": "필요성"},
+      "kind": "problem",
+      "title": {"en": "Why traffic must be controlled", "ko": "트래픽 제어가 필요한 이유"},
+      "body": [
+        {
+          "en": "If hosts send more packets than a switch can forward, its buffer fills up. New packets are discarded and then sent again, which adds even more traffic.",
+          "ko": "호스트들이 교환기가 처리할 수 있는 양보다 많은 패킷을 보내면 버퍼가 가득 찬다. 새 패킷은 버려지고, 재전송이 늘어 트래픽이 더 많아진다."
+        },
+        {
+          "en": "Traffic control has three parts: flow control, congestion control, and deadlock prevention.",
+          "ko": "트래픽 제어는 흐름 제어, 혼잡 제어, 교착상태 방지로 나뉜다."
+        }
+      ],
+      "metrics": {"m": {"en": "None", "ko": "없음"}},
+      "show": ["h1", "h2", "x", "d"],
+      "flows": [
+        {"from": "h1", "to": "x", "color": "orange"},
+        {"from": "h2", "to": "x", "color": "orange"},
+        {"from": "x", "to": "d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"p1": ["h1", -0.3], "p2": ["h1", 0.3], "p3": ["h2", -0.3], "p4": ["h2", 0.3]}},
+        {"at": {"p1": ["x", 2], "p2": ["h1", 0.3], "p3": ["x", 1], "p4": ["h2", 0.3]}},
+        {
+          "at": {"p1": ["x", 2], "p2": ["x", 0], "p3": ["x", 1], "p4": ["h2", 0]},
+          "notes": {"x": {"en": "buffer full", "ko": "버퍼 가득 참"}}
+        },
+        {"at": {"p1": ["x", 2], "p2": ["x", 0], "p3": ["x", 1]}, "notes": {"x": {"en": "4 discarded", "ko": "4 폐기"}}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-95"
+    },
+    {
+      "short": {"en": "Stop and wait", "ko": "정지-대기"},
+      "kind": "solution",
+      "title": {"en": "Flow control: stop and wait", "ko": "흐름 제어: 정지-대기"},
+      "body": [
+        {
+          "en": "Flow control adjusts the amount sent between a sender and a receiver to what the receiver can process.",
+          "ko": "흐름 제어는 송신 측과 수신 측 사이에서 수신 측이 처리할 수 있는 만큼만 보내도록 조절한다."
+        },
+        {
+          "en": "In stop and wait, the sender transmits one packet and waits for the ACK.",
+          "ko": "정지-대기 방식은 패킷 하나를 보내고 ACK를 기다린다."
+        }
+      ],
+      "metrics": {"m": {"en": "Flow", "ko": "흐름 제어"}, "w": "1", "p": {"en": "Receiver", "ko": "수신 측"}},
+      "show": ["s", "n", "r"],
+      "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"p1": ["s", 3], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]}},
+        {
+          "at": {"p1": ["n", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]},
+          "notes": {"s": {"en": "wait", "ko": "대기"}}
+        },
+        {"at": {"p1": ["r", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]}},
+        {"at": {"p1": ["r", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0], "a": ["r", 1]}},
+        {"at": {"p1": ["r", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0], "a": ["n", 0]}},
+        {
+          "at": {"p1": ["r", 0], "p2": ["n", 0], "p3": ["s", 1], "p4": ["s", 0]},
+          "notes": {"s": {"en": "ACK received", "ko": "ACK 수신"}}
+        },
+        {"at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["s", 1], "p4": ["s", 0]}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-95"
+    },
+    {
+      "short": {"en": "Sliding window", "ko": "슬라이딩 윈도우"},
+      "kind": "solution",
+      "title": {"en": "Flow control: sliding window", "ko": "흐름 제어: 슬라이딩 윈도우"},
+      "body": [
+        {
+          "en": "The sender may transmit as many packets as the window size without waiting for an ACK. The window here is 2.",
+          "ko": "송신 측은 ACK를 기다리지 않고 윈도우 크기만큼 연속해서 보낼 수 있다. 여기서 윈도우 크기는 2이다."
+        },
+        {
+          "en": "When an ACK arrives, the window slides forward and the next packets can be sent.",
+          "ko": "ACK가 도착하면 윈도우가 앞으로 이동하여 다음 패킷을 보낼 수 있다."
+        }
+      ],
+      "key": {
+        "en": "The window shrinks as packets are sent and grows again as ACKs arrive.",
+        "ko": "패킷을 보내면 윈도우가 줄고, ACK를 받으면 다시 늘어난다."
+      },
+      "metrics": {"m": {"en": "Flow", "ko": "흐름 제어"}, "w": "2", "p": {"en": "Receiver", "ko": "수신 측"}},
+      "show": ["s", "n", "r"],
+      "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
+      "frames": [
+        {
+          "at": {"p1": ["s", 3], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]},
+          "notes": {"s": {"en": "window: 1, 2", "ko": "윈도우: 1, 2"}}
+        },
+        {
+          "at": {"p1": ["r", 0], "p2": ["n", 0], "p3": ["s", 1], "p4": ["s", 0]},
+          "notes": {"s": {"en": "3 must wait", "ko": "3은 대기"}}
+        },
+        {"at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["s", 1], "p4": ["s", 0], "a": ["n", 0]}},
+        {
+          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["s", 1], "p4": ["s", 0], "a": ["s", 3]},
+          "notes": {"s": {"en": "window: 3, 4", "ko": "윈도우: 3, 4"}}
+        },
+        {"at": {"p3": ["n", 0], "p4": ["s", 0]}},
+        {"at": {"p3": ["r", 0], "p4": ["r", 1]}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-95"
+    },
+    {
+      "short": {"en": "Congestion", "ko": "혼잡 제어"},
+      "kind": "solution",
+      "title": {"en": "Congestion control", "ko": "혼잡 제어"},
+      "body": [
+        {
+          "en": "Congestion control limits the packets in the whole network so that queues in the switches do not overflow.",
+          "ko": "혼잡 제어는 통신망 전체의 패킷 수를 조절하여 교환기의 대기열이 넘치지 않게 한다."
+        },
+        {
+          "en": "TCP starts with a small congestion window and grows it (slow start). When a packet is lost, it reduces the window and grows it slowly again (congestion avoidance).",
+          "ko": "TCP는 작은 혼잡 윈도우에서 시작해 크기를 늘린다(느린 시작). 패킷이 손실되면 윈도우를 줄이고 천천히 다시 늘린다(혼잡 회피)."
+        }
+      ],
+      "key": {
+        "en": "Flow control protects the receiver. Congestion control protects the network.",
+        "ko": "흐름 제어는 수신 측을, 혼잡 제어는 통신망을 보호한다."
+      },
+      "metrics": {"m": {"en": "Congestion", "ko": "혼잡 제어"}, "w": "1 → 2 → 4 → 1", "p": {"en": "Network", "ko": "통신망"}},
+      "show": ["s", "n", "r"],
+      "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
+      "frames": [
+        {"at": {"p1": ["s", 3]}, "notes": {"s": {"en": "window 1", "ko": "윈도우 1"}}},
+        {"at": {"p1": ["r", 0], "p2": ["s", 3], "p3": ["s", 2]}, "notes": {"s": {"en": "window 2", "ko": "윈도우 2"}}},
+        {
+          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2], "p4": ["s", 3], "p5": ["s", 2], "p6": ["s", 1]},
+          "notes": {"s": {"en": "window 4", "ko": "윈도우 4"}}
+        },
+        {
+          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2], "p4": ["n", 0], "p5": ["s", 3], "p6": ["s", 2]},
+          "notes": {"n": {"en": "overflow", "ko": "넘침"}}
+        },
+        {
+          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2]},
+          "notes": {"s": {"en": "loss: window 1", "ko": "손실: 윈도우 1"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-95"
+    },
+    {
+      "short": {"en": "Deadlock", "ko": "교착상태"},
+      "kind": "solution",
+      "title": {"en": "Deadlock prevention", "ko": "교착상태 방지"},
+      "body": [
+        {
+          "en": "The buffers of nodes A and B are both full of packets for each other. Neither can accept a packet, so neither can send one.",
+          "ko": "노드 A와 B의 버퍼가 서로에게 보낼 패킷으로 가득 찼다. 둘 다 새 패킷을 받을 수 없으므로 보낼 수도 없다."
+        },
+        {
+          "en": "To prevent this, a switch reserves buffer space for a packet before it accepts it, or discards some packets and has them sent again.",
+          "ko": "이를 막기 위해 교환기가 패킷을 받기 전에 버퍼 공간을 미리 확보하거나, 일부 패킷을 버리고 다시 보내게 한다."
+        }
+      ],
+      "key": {"en": "The four conditions of deadlock are in the lesson Deadlock.", "ko": "교착상태의 4가지 조건은 교착상태 레슨에서 다룬다."},
+      "metrics": {"m": {"en": "Deadlock", "ko": "교착상태 방지"}, "p": {"en": "Buffers", "ko": "버퍼"}},
+      "show": ["n1", "n2"],
+      "flows": [{"from": "n1", "to": "n2", "color": "red"}, {"from": "n2", "to": "n1", "color": "red"}],
+      "frames": [
+        {
+          "at": {"x1": ["n1", 0], "x2": ["n1", 1], "x3": ["n1", 2], "y1": ["n2", 0], "y2": ["n2", 1], "y3": ["n2", 2]},
+          "notes": {"n1": {"en": "full", "ko": "가득 참"}, "n2": {"en": "full", "ko": "가득 참"}}
+        },
+        {
+          "at": {"x2": ["n1", 1], "x3": ["n1", 2], "y1": ["n2", 0], "y2": ["n2", 1], "y3": ["n2", 2]},
+          "notes": {"n1": {"en": "free one slot", "ko": "한 칸 비움"}}
+        },
+        {"at": {"x2": ["n1", 1], "x3": ["n1", 2], "y1": ["n2", 0], "y2": ["n2", 1], "y3": ["n1", 0]}},
+        {
+          "at": {"x2": ["n1", 1], "x3": ["n2", 2], "y1": ["n2", 0], "y2": ["n2", 1], "y3": ["n1", 0]},
+          "notes": {"n2": {"en": "moving again", "ko": "다시 전송"}}
+        }
+      ],
+      "source": "CH 02, SECTION 04, p. 1-95"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Three kinds of traffic control", "ko": "트래픽 제어의 3가지"},
+      "body": [
+        {
+          "en": "Flow control: between sender and receiver (stop and wait, sliding window). Congestion control: the whole network (slow start, congestion avoidance).",
+          "ko": "흐름 제어: 송신 측과 수신 측 사이(정지-대기, 슬라이딩 윈도우). 혼잡 제어: 통신망 전체(느린 시작, 혼잡 회피)"
+        },
+        {"en": "Deadlock prevention: secure buffer space in the switches.", "ko": "교착상태 방지: 교환기의 버퍼 공간 확보"}
+      ],
+      "metrics": {},
+      "show": ["s", "n", "r"],
+      "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
+      "frames": [{"at": {}}],
+      "source": "CH 02, SECTION 04, p. 1-95"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which method lets a sender transmit several packets before receiving an ACK?",
+        "ko": "ACK를 받기 전에 여러 패킷을 연속해서 보낼 수 있는 방식은?"
+      },
+      "choices": [
+        {"en": "Stop and wait", "ko": "정지-대기"},
+        {"en": "Sliding window", "ko": "슬라이딩 윈도우"},
+        {"en": "Parity check", "ko": "패리티 검사"},
+        {"en": "Flooding", "ko": "플러딩"}
+      ],
+      "answer": 1,
+      "why": {
+        "en": "The window size is the number of packets that may be sent without an ACK.",
+        "ko": "윈도우 크기가 ACK 없이 보낼 수 있는 패킷의 수이다."
+      }
+    },
+    {
+      "q": {"en": "What does congestion control protect?", "ko": "혼잡 제어가 보호하는 대상은?"},
+      "choices": [
+        {"en": "The receiver's buffer", "ko": "수신 측의 버퍼"},
+        {"en": "The whole network", "ko": "통신망 전체"},
+        {"en": "The sender's disk", "ko": "송신 측의 디스크"},
+        {"en": "The MAC address", "ko": "MAC 주소"}
+      ],
+      "answer": 1,
+      "why": {"en": "Protecting the receiver is the role of flow control.", "ko": "수신 측을 보호하는 것은 흐름 제어의 역할이다."}
+    }
+  ]
+}

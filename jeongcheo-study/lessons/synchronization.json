@@ -1,0 +1,251 @@
+{
+  "id": "synchronization",
+  "title": {"en": "Process Synchronization", "ko": "병행 프로세스와 동기화"},
+  "subtitle": {
+    "en": "Race conditions, the critical section, mutual exclusion, semaphores, and monitors.",
+    "ko": "경쟁 상태, 임계 구역, 상호배제, 세마포어, 모니터"
+  },
+  "learn": [
+    {"en": "How a race condition occurs", "ko": "경쟁 상태의 발생 원리"},
+    {"en": "Critical section and mutual exclusion", "ko": "임계 구역과 상호배제"},
+    {"en": "P and V operations on a semaphore", "ko": "세마포어의 P 연산과 V 연산"},
+    {"en": "Monitors", "ko": "모니터"}
+  ],
+  "metrics": [{"id": "s", "label": "S"}, {"id": "c", "label": "counter"}, {"id": "st", "label": {"en": "State", "ko": "상태"}}],
+  "nodes": [
+    {"id": "p1", "label": {"en": "Process P1", "ko": "프로세스 P1"}, "color": "orange", "x": -3, "y": 2},
+    {"id": "p2", "label": {"en": "Process P2", "ko": "프로세스 P2"}, "color": "purple", "x": 0, "y": -1.5},
+    {"id": "sem", "label": {"en": "Semaphore S", "ko": "세마포어 S"}, "color": "gray", "x": 0, "y": 2},
+    {"id": "cs", "label": {"en": "Critical Section", "ko": "임계 구역"}, "color": "green", "x": 4, "y": 2},
+    {"id": "q", "label": {"en": "Wait Queue", "ko": "대기 큐"}, "color": "blue", "x": 0.5, "y": 5}
+  ],
+  "tokens": [{"id": "a", "label": "P1", "color": "orange"}, {"id": "b", "label": "P2", "color": "purple"}],
+  "steps": [
+    {
+      "short": {"en": "Race condition", "ko": "경쟁 상태"},
+      "kind": "problem",
+      "title": {"en": "The race condition", "ko": "경쟁 상태 (Race Condition)"},
+      "body": [
+        {
+          "en": "P1 and P2 both execute counter++. This is not atomic: it consists of load, add, and store instructions.",
+          "ko": "P1과 P2가 모두 counter++를 실행한다. 이는 원자적 연산이 아니며 적재, 덧셈, 저장 명령으로 이루어진다."
+        },
+        {
+          "en": "Both load 5, both add 1, and both store 6. The correct result is 7, so one update is lost.",
+          "ko": "둘 다 5를 읽고 1을 더해 6을 저장한다. 올바른 결과는 7이므로 갱신 하나가 사라진다."
+        }
+      ],
+      "key": {
+        "en": "Race condition: the result depends on the order in which concurrent accesses take place.",
+        "ko": "경쟁 상태: 병행 접근의 순서에 따라 결과가 달라지는 상황"
+      },
+      "metrics": {"c": {"en": "6 (expected 7)", "ko": "6 (정상 값 7)"}, "st": {"en": "Race", "ko": "경쟁"}},
+      "show": ["p1", "p2", "cs"],
+      "flows": [{"from": "p1", "to": "cs", "color": "orange"}, {"from": "p2", "to": "cs", "color": "purple"}],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
+        {"at": {"a": ["cs", -0.35], "b": ["cs", 0.35]}, "notes": {"cs": {"en": "both load 5", "ko": "둘 다 5를 적재"}}},
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"cs": {"en": "both store 6", "ko": "둘 다 6을 저장"}}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Critical section", "ko": "임계 구역"},
+      "kind": "idea",
+      "title": {"en": "The critical-section problem", "ko": "임계 구역 문제"},
+      "body": [
+        {
+          "en": "A critical section is a segment of code that accesses a shared resource. At most one process may execute in it at a time.",
+          "ko": "임계 구역은 공유 자원에 접근하는 코드 영역이다. 한 시점에 하나의 프로세스만 실행할 수 있어야 한다."
+        },
+        {
+          "en": "Each process requests permission in its entry section and releases it in its exit section.",
+          "ko": "각 프로세스는 진입 구역에서 허가를 요청하고, 퇴출 구역에서 이를 반납한다."
+        }
+      ],
+      "key": {
+        "en": "A solution must satisfy mutual exclusion, progress, and bounded waiting.",
+        "ko": "해결책은 상호배제(Mutual Exclusion), 진행(Progress), 한정 대기(Bounded Waiting)를 만족해야 한다."
+      },
+      "metrics": {"c": "5", "st": {"en": "Mutual exclusion", "ko": "상호배제"}},
+      "show": ["p1", "p2", "cs"],
+      "flows": [{"from": "p1", "to": "cs", "color": "orange"}, {"from": "p2", "to": "cs", "color": "purple"}],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
+        {"at": {"a": ["cs", 0], "b": ["p2", 0]}, "notes": {"cs": {"en": "P1 only", "ko": "P1만 진입"}}},
+        {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": {"en": "P2 only", "ko": "P2만 진입"}}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Semaphore", "ko": "세마포어"},
+      "kind": "solution",
+      "title": {"en": "Semaphores", "ko": "세마포어 (Semaphore)"},
+      "body": [
+        {
+          "en": "A semaphore S, proposed by Dijkstra, is an integer variable accessed only through two atomic operations, P (wait) and V (signal). Here S is initialized to 1.",
+          "ko": "다익스트라가 제안한 세마포어 S는 두 원자적 연산 P(wait)와 V(signal)로만 접근하는 정수 변수이다. 여기서 S의 초깃값은 1이다."
+        },
+        {
+          "en": "P1 executes P(S). S becomes 0, and P1 enters the critical section.",
+          "ko": "P1이 P(S)를 실행한다. S는 0이 되고 P1은 임계 구역에 진입한다."
+        }
+      ],
+      "key": {
+        "en": "P(S): S := S − 1; if S < 0, block. V(S): S := S + 1; if S ≤ 0, wake up one process.",
+        "ko": "P(S): S := S − 1, S < 0이면 대기. V(S): S := S + 1, S ≤ 0이면 대기 중인 프로세스 하나를 깨운다."
+      },
+      "metrics": {"s": "1 → 0", "c": "5", "st": {"en": "P1 in CS", "ko": "P1 임계 구역 실행"}},
+      "show": ["p1", "p2", "sem", "cs", "q"],
+      "flows": [{"from": "p1", "to": "sem", "color": "orange", "label": "P(S)"}, {"from": "sem", "to": "cs", "color": "orange"}],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"sem": "S = 1"}},
+        {"at": {"a": ["sem", 0], "b": ["p2", 0]}, "notes": {"sem": "P(S): S = 0"}},
+        {"at": {"a": ["cs", 0], "b": ["p2", 0]}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Block", "ko": "대기"},
+      "kind": "problem",
+      "title": {"en": "The second process blocks", "ko": "두 번째 프로세스의 대기"},
+      "body": [
+        {
+          "en": "P2 executes P(S) while P1 is in the critical section. S becomes −1, so P2 is placed in the wait queue of the semaphore.",
+          "ko": "P1이 임계 구역에 있는 동안 P2가 P(S)를 실행한다. S는 −1이 되고 P2는 세마포어의 대기 큐에 들어간다."
+        },
+        {
+          "en": "P2 is blocked and does not consume CPU time. Without a queue, it would have to test S repeatedly, which is called busy waiting.",
+          "ko": "P2는 블록되어 CPU 시간을 소비하지 않는다. 큐가 없다면 S를 반복 검사해야 하며, 이를 바쁜 대기(Busy Waiting)라고 한다."
+        }
+      ],
+      "key": {
+        "en": "When S is negative, its magnitude is the number of waiting processes.",
+        "ko": "S가 음수일 때 그 절댓값은 대기 중인 프로세스의 수이다."
+      },
+      "metrics": {"s": "0 → −1", "c": "5", "st": {"en": "P2 blocked", "ko": "P2 대기"}},
+      "show": ["p1", "p2", "sem", "cs", "q"],
+      "flows": [{"from": "p2", "to": "sem", "color": "purple", "label": "P(S)"}, {"from": "sem", "to": "q", "color": "purple"}],
+      "frames": [
+        {"at": {"a": ["cs", 0], "b": ["p2", 0]}},
+        {"at": {"a": ["cs", 0], "b": ["sem", 0]}, "notes": {"sem": "P(S): S = −1"}},
+        {"at": {"a": ["cs", 0], "b": ["q", 0]}, "notes": {"q": {"en": "blocked", "ko": "블록"}}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Signal", "ko": "신호"},
+      "kind": "solution",
+      "title": {"en": "V(S) wakes up P2", "ko": "V(S)에 의한 웨이크업"},
+      "body": [
+        {
+          "en": "P1 leaves the critical section and executes V(S). S becomes 0. Because S ≤ 0, one process in the queue is awakened.",
+          "ko": "P1이 임계 구역을 나오며 V(S)를 실행한다. S는 0이 된다. S ≤ 0이므로 큐의 프로세스 하나를 깨운다."
+        },
+        {
+          "en": "P2 enters the critical section. The two updates are serialized, so the counter reaches 7.",
+          "ko": "P2가 임계 구역에 진입한다. 두 갱신이 순차적으로 수행되어 counter는 7이 된다."
+        }
+      ],
+      "metrics": {"s": "−1 → 0", "c": "7", "st": {"en": "P2 in CS", "ko": "P2 임계 구역 실행"}},
+      "show": ["p1", "p2", "sem", "cs", "q"],
+      "flows": [{"from": "cs", "to": "sem", "color": "orange", "label": "V(S)"}, {"from": "q", "to": "cs", "color": "purple"}],
+      "frames": [
+        {"at": {"a": ["cs", 0], "b": ["q", 0]}},
+        {"at": {"a": ["sem", 0], "b": ["q", 0]}, "notes": {"sem": "V(S): S = 0"}},
+        {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": {"en": "wakeup P2", "ko": "P2 웨이크업"}}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Monitor", "ko": "모니터"},
+      "kind": "solution",
+      "title": {"en": "Monitors", "ko": "모니터 (Monitor)"},
+      "body": [
+        {
+          "en": "A monitor is a high-level construct that encapsulates shared data together with the procedures that operate on it. Only one process can be active in a monitor at a time.",
+          "ko": "모니터는 공유 데이터와 이를 처리하는 프로시저를 캡슐화한 고급 언어 수준의 구조이다. 한 시점에 하나의 프로세스만 모니터 안에서 활동할 수 있다."
+        },
+        {
+          "en": "Mutual exclusion is enforced automatically. Condition variables with wait and signal provide further synchronization.",
+          "ko": "상호배제는 자동으로 보장된다. 추가적인 동기화에는 조건 변수와 wait, signal 연산을 사용한다."
+        }
+      ],
+      "key": {
+        "en": "With semaphores the programmer must place P and V correctly. A monitor removes that burden.",
+        "ko": "세마포어는 프로그래머가 P와 V를 올바르게 배치해야 하지만, 모니터는 그 부담을 없앤다."
+      },
+      "metrics": {"st": {"en": "Monitor", "ko": "모니터"}},
+      "show": ["p1", "p2", "cs", "q"],
+      "frames": [
+        {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
+        {
+          "at": {"a": ["cs", 0], "b": ["q", 0]},
+          "notes": {"cs": {"en": "one active process", "ko": "활동 프로세스 1개"}, "q": {"en": "condition variable", "ko": "조건 변수"}}
+        },
+        {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": "signal"}}
+      ],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Mutual-exclusion techniques", "ko": "상호배제 기법"},
+      "body": [
+        {
+          "en": "Software: Dekker's algorithm, Peterson's algorithm, and Lamport's bakery algorithm. Hardware: test-and-set and swap instructions.",
+          "ko": "소프트웨어 기법: 데커(Dekker) 알고리즘, 피터슨(Peterson) 알고리즘, 램포트(Lamport)의 빵집 알고리즘. 하드웨어 기법: Test-and-Set, Swap 명령어"
+        },
+        {
+          "en": "Operating systems and languages build semaphores and monitors on top of these primitives.",
+          "ko": "운영체제와 프로그래밍 언어는 이러한 기법을 바탕으로 세마포어와 모니터를 제공한다."
+        }
+      ],
+      "key": {
+        "en": "A binary semaphore takes only 0 and 1. A counting semaphore controls access to several instances of a resource.",
+        "ko": "이진 세마포어는 0과 1만 가지며, 계수 세마포어는 여러 개의 자원에 대한 접근을 제어한다."
+      },
+      "metrics": {},
+      "show": ["p1", "p2", "sem", "cs", "q"],
+      "flows": [
+        {"from": "p1", "to": "sem", "color": "orange", "label": "P(S)"},
+        {"from": "p2", "to": "sem", "color": "purple"},
+        {"from": "sem", "to": "cs", "color": "green"},
+        {"from": "sem", "to": "q", "color": "blue"}
+      ],
+      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}],
+      "source": "CH 01, SECTION 02, p. 1-31"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A semaphore is initialized to 1. What is S after three processes each execute P(S) and none has executed V(S)?",
+        "ko": "초깃값이 1인 세마포어에 세 프로세스가 P(S)를 한 번씩 실행하고 V(S)는 실행하지 않았다. S의 값은?"
+      },
+      "choices": ["1", "0", "−1", "−2"],
+      "answer": 3,
+      "why": {
+        "en": "1 − 3 = −2. One process is in the critical section and two are waiting.",
+        "ko": "1 − 3 = −2이다. 하나는 임계 구역에 있고 둘은 대기 중이다."
+      }
+    },
+    {
+      "q": {
+        "en": "Which is NOT a requirement for a solution to the critical-section problem?",
+        "ko": "임계 구역 문제의 해결 조건이 아닌 것은?"
+      },
+      "choices": [
+        {"en": "Mutual exclusion", "ko": "상호배제"},
+        {"en": "Progress", "ko": "진행"},
+        {"en": "Bounded waiting", "ko": "한정 대기"},
+        {"en": "Hold and wait", "ko": "점유 및 대기"}
+      ],
+      "answer": 3,
+      "why": {
+        "en": "Hold and wait is one of the four necessary conditions for deadlock.",
+        "ko": "점유 및 대기는 교착상태의 필요 조건 중 하나이다."
+      }
+    }
+  ]
+}

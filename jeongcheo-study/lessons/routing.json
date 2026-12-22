@@ -1,0 +1,278 @@
+{
+  "id": "routing",
+  "title": {"en": "Routing Protocols", "ko": "라우팅 프로토콜"},
+  "subtitle": {
+    "en": "How routers choose a path: distance vector, link state, and path vector.",
+    "ko": "라우터의 경로 선택: 거리 벡터, 링크 상태, 경로 벡터"
+  },
+  "learn": [
+    {"en": "Routing tables", "ko": "라우팅 테이블"},
+    {"en": "Fixed, adaptive, flooding, and random routing", "ko": "고정, 적응, 플러딩, 임의 경로 제어"},
+    {"en": "RIP and OSPF on the same network", "ko": "같은 통신망에서의 RIP와 OSPF"},
+    {"en": "IGP, EGP, and BGP", "ko": "IGP, EGP, BGP"}
+  ],
+  "metrics": [
+    {"id": "prot", "label": {"en": "Protocol", "ko": "프로토콜"}},
+    {"id": "path", "label": {"en": "Path", "ko": "경로"}},
+    {"id": "cost", "label": {"en": "Metric", "ko": "메트릭"}}
+  ],
+  "nodes": [
+    {"id": "a", "label": "R1", "color": "orange", "x": -3, "y": 2},
+    {"id": "b", "label": "R2", "color": "gray", "x": 0, "y": -1},
+    {"id": "c", "label": "R3", "color": "gray", "x": 0, "y": 5},
+    {"id": "e", "label": "R4", "color": "gray", "x": 4, "y": 5},
+    {"id": "d", "label": "R5", "color": "blue", "x": 4, "y": 1}
+  ],
+  "tokens": [
+    {"id": "p", "label": "Packet", "color": "orange"},
+    {"id": "h", "label": "LSA", "color": "purple"},
+    {"id": "v", "label": "LSA", "color": "purple"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Routing", "ko": "라우팅"},
+      "kind": "idea",
+      "title": {"en": "Routing and the routing table", "ko": "라우팅과 라우팅 테이블"},
+      "body": [
+        {
+          "en": "Routing is the process of selecting a path for packets from the source to the destination. Each router forwards a packet to the next hop listed in its routing table.",
+          "ko": "라우팅은 송신지에서 수신지까지 패킷의 경로를 선택하는 과정이다. 각 라우터는 라우팅 테이블에 기록된 다음 홉으로 패킷을 전달한다."
+        },
+        {
+          "en": "Two paths lead from R1 to R5: through R2, or through R3 and R4. The numbers are link costs.",
+          "ko": "R1에서 R5까지는 R2를 거치는 경로와 R3, R4를 거치는 경로가 있다. 숫자는 링크 비용이다."
+        }
+      ],
+      "key": {
+        "en": "If several entries match a destination, the longest prefix is used.",
+        "ko": "목적지와 일치하는 항목이 여러 개이면 가장 긴 프리픽스를 가진 항목을 사용한다."
+      },
+      "metrics": {},
+      "show": ["a", "b", "c", "e", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray", "label": "10"},
+        {"from": "b", "to": "d", "color": "gray", "label": "10"},
+        {"from": "a", "to": "c", "color": "gray", "label": "2"},
+        {"from": "c", "to": "e", "color": "gray", "label": "2"},
+        {"from": "e", "to": "d", "color": "gray", "label": "2"}
+      ],
+      "frames": [{"at": {"p": ["a", 0]}}],
+      "source": "CH 02, SECTION 04, p. 1-93"
+    },
+    {
+      "short": {"en": "Strategies", "ko": "제어 전략"},
+      "kind": "idea",
+      "title": {"en": "Routing strategies", "ko": "경로 제어 전략"},
+      "body": [
+        {
+          "en": "Fixed routing (static): the paths are decided in advance and do not change with traffic or failures. Adaptive routing (dynamic): the paths follow the current state of the network.",
+          "ko": "고정 경로 제어(Fixed, 정적): 경로를 미리 정해 두며, 트래픽이나 장애에 따라 바꾸지 않는다. 적응 경로 제어(Adaptive, 동적): 통신망의 상태에 맞추어 경로를 바꾼다."
+        },
+        {
+          "en": "Flooding: a node copies the packet to every link except the one it came from. Random routing: a node forwards it to one link chosen at random.",
+          "ko": "플러딩(Flooding): 패킷이 들어온 회선을 뺀 모든 회선으로 복사해 보낸다. 임의 경로 제어(Random): 회선 하나를 무작위로 골라 보낸다."
+        }
+      ],
+      "key": {
+        "en": "Here a link fails. Fixed routing keeps using it, while adaptive routing moves to the other path.",
+        "ko": "여기서는 링크 하나에 장애가 난다. 고정 경로 제어는 그 경로를 계속 쓰고, 적응 경로 제어는 다른 경로로 바꾼다."
+      },
+      "metrics": {},
+      "show": ["a", "b", "c", "e", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray", "label": "10"},
+        {"from": "b", "to": "d", "color": "gray", "label": "10"},
+        {"from": "a", "to": "c", "color": "gray", "label": "2"},
+        {"from": "c", "to": "e", "color": "gray", "label": "2"},
+        {"from": "e", "to": "d", "color": "gray", "label": "2"}
+      ],
+      "frames": [
+        {"at": {"p": ["a", 0]}},
+        {"at": {"p": ["b", 0]}, "notes": {"b": {"en": "fixed route", "ko": "고정 경로"}}},
+        {"at": {"p": ["b", 0]}, "notes": {"b": {"en": "link down", "ko": "링크 장애"}}},
+        {"at": {"p": ["a", 0]}, "notes": {"a": {"en": "adaptive: new path", "ko": "적응: 경로 변경"}}},
+        {"at": {"p": ["c", 0]}},
+        {"at": {"p": ["e", 0]}},
+        {"at": {"p": ["d", 0]}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-93"
+    },
+    {
+      "short": "RIP",
+      "kind": "solution",
+      "title": {"en": "RIP: distance vector", "ko": "RIP: 거리 벡터"},
+      "body": [
+        {
+          "en": "RIP (Routing Information Protocol) uses the hop count as its metric. The path through R2 has 2 hops and the path through R3 has 3, so RIP selects R2 regardless of link cost.",
+          "ko": "RIP(Routing Information Protocol)는 홉 수를 메트릭으로 사용한다. R2 경로는 2홉, R3 경로는 3홉이므로 링크 비용과 관계없이 R2를 선택한다."
+        },
+        {
+          "en": "Each router sends its table to its neighbors every 30 seconds and applies the Bellman–Ford algorithm.",
+          "ko": "각 라우터는 30초마다 자신의 테이블을 이웃에 전송하며, 벨만-포드(Bellman-Ford) 알고리즘을 사용한다."
+        }
+      ],
+      "key": {
+        "en": "The maximum is 15 hops. A distance of 16 means unreachable, so RIP suits small networks.",
+        "ko": "최대 홉 수는 15이다. 16은 도달 불가를 의미하므로 소규모 통신망에 적합하다."
+      },
+      "metrics": {"prot": "RIP", "path": "R1 → R2 → R5", "cost": {"en": "2 hops", "ko": "2홉"}},
+      "show": ["a", "b", "c", "e", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "orange", "label": "10"},
+        {"from": "b", "to": "d", "color": "orange", "label": "10"},
+        {"from": "a", "to": "c", "color": "gray", "label": "2"},
+        {"from": "c", "to": "e", "color": "gray", "label": "2"},
+        {"from": "e", "to": "d", "color": "gray", "label": "2"}
+      ],
+      "frames": [
+        {"at": {"p": ["a", 0]}},
+        {"at": {"p": ["b", 0]}},
+        {"at": {"p": ["d", 0]}, "notes": {"d": {"en": "2 hops", "ko": "2홉"}}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-94"
+    },
+    {
+      "short": {"en": "OSPF flooding", "ko": "OSPF 플러딩"},
+      "kind": "solution",
+      "title": {"en": "OSPF: link state", "ko": "OSPF: 링크 상태"},
+      "body": [
+        {
+          "en": "Each OSPF router describes its links in link-state advertisements (LSAs) and floods them to all routers in the area.",
+          "ko": "OSPF 라우터는 자신의 링크 정보를 링크 상태 광고(LSA)에 담아 영역 내 모든 라우터에 플러딩(Flooding)한다."
+        },
+        {
+          "en": "Every router therefore holds the same map of the area, the link-state database.",
+          "ko": "따라서 모든 라우터가 영역의 동일한 지도인 링크 상태 데이터베이스를 가진다."
+        }
+      ],
+      "key": {
+        "en": "LSAs are sent when a link changes, not as periodic copies of the whole table.",
+        "ko": "테이블 전체를 주기적으로 보내지 않고, 링크에 변화가 있을 때 LSA를 전송한다."
+      },
+      "metrics": {"prot": "OSPF"},
+      "show": ["a", "b", "c", "e", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray", "label": "10"},
+        {"from": "b", "to": "d", "color": "gray", "label": "10"},
+        {"from": "a", "to": "c", "color": "gray", "label": "2"},
+        {"from": "c", "to": "e", "color": "gray", "label": "2"},
+        {"from": "e", "to": "d", "color": "gray", "label": "2"}
+      ],
+      "frames": [
+        {"at": {"h": ["d", -0.4], "v": ["d", 0.4]}},
+        {"at": {"h": ["b", 0], "v": ["e", 0]}},
+        {"at": {"h": ["a", 0], "v": ["c", 0]}, "notes": {"a": {"en": "link-state database", "ko": "링크 상태 DB"}}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-94"
+    },
+    {
+      "short": {"en": "OSPF path", "ko": "OSPF 경로"},
+      "kind": "solution",
+      "title": {"en": "Shortest path by cost", "ko": "비용 기반 최단 경로"},
+      "body": [
+        {
+          "en": "Each router runs Dijkstra's shortest-path-first algorithm on the database. Through R2 the cost is 10 + 10 = 20. Through R3 and R4 it is 2 + 2 + 2 = 6.",
+          "ko": "각 라우터는 데이터베이스에 다익스트라(Dijkstra)의 최단 경로 우선 알고리즘을 적용한다. R2 경로의 비용은 10 + 10 = 20, R3와 R4 경로는 2 + 2 + 2 = 6이다."
+        },
+        {"en": "OSPF selects the path with more hops but the lower cost.", "ko": "OSPF는 홉 수는 많지만 비용이 더 낮은 경로를 선택한다."}
+      ],
+      "key": {
+        "en": "OSPF has no hop limit, converges quickly, and supports large networks through areas.",
+        "ko": "OSPF는 홉 수 제한이 없고 수렴이 빠르며, 영역(Area)을 나누어 대규모 통신망을 지원한다."
+      },
+      "metrics": {"prot": "OSPF", "path": "R1 → R3 → R4 → R5", "cost": "6"},
+      "show": ["a", "b", "c", "e", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray", "label": "10"},
+        {"from": "b", "to": "d", "color": "gray", "label": "10"},
+        {"from": "a", "to": "c", "color": "orange", "label": "2"},
+        {"from": "c", "to": "e", "color": "orange", "label": "2"},
+        {"from": "e", "to": "d", "color": "orange", "label": "2"}
+      ],
+      "frames": [
+        {"at": {"p": ["a", 0]}, "notes": {"a": "6 < 20"}},
+        {"at": {"p": ["c", 0]}},
+        {"at": {"p": ["e", 0]}},
+        {"at": {"p": ["d", 0]}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-94"
+    },
+    {
+      "short": "IGP, EGP, BGP",
+      "kind": "idea",
+      "title": {"en": "Inside and between autonomous systems", "ko": "자율 시스템의 내부와 외부"},
+      "body": [
+        {
+          "en": "An autonomous system (AS) is a group of networks under one administration. An IGP works inside an AS, and an EGP works between them.",
+          "ko": "자율 시스템(AS)은 하나의 관리 조직에 속한 통신망의 집합이다. IGP는 자율 시스템 내부에서, EGP는 자율 시스템 사이에서 경로를 교환한다."
+        },
+        {
+          "en": "BGP is the exterior protocol in use today. Its routes list the ASs they pass through, which prevents loops and allows policies.",
+          "ko": "BGP는 현재 쓰이는 외부 라우팅 프로토콜이다. BGP의 경로 정보에는 거쳐 가는 AS 목록이 포함되어 루프를 방지하고 정책을 적용할 수 있다."
+        }
+      ],
+      "key": {"en": "IGP: RIP, OSPF, IS-IS, EIGRP. Exterior: EGP, BGP.", "ko": "내부: RIP, OSPF, IS-IS, EIGRP. 외부: EGP, BGP"},
+      "metrics": {"prot": "BGP", "path": {"en": "AS path", "ko": "AS 경로"}},
+      "show": ["a", "b", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "orange", "label": "eBGP"},
+        {"from": "b", "to": "d", "color": "orange", "label": "eBGP"}
+      ],
+      "frames": [
+        {"at": {"p": ["a", 0]}, "notes": {"a": "AS 1"}},
+        {"at": {"p": ["b", 0]}, "notes": {"a": "AS 1", "b": "AS 2"}},
+        {"at": {"p": ["d", 0]}, "notes": {"a": "AS 1", "b": "AS 2", "d": "AS 3"}}
+      ],
+      "source": "CH 02, SECTION 04, p. 1-94"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Comparison", "ko": "비교"},
+      "body": [
+        {
+          "en": "RIP: distance vector, hop count, Bellman–Ford, at most 15 hops. OSPF: link state, cost, Dijkstra, no hop limit.",
+          "ko": "RIP: 거리 벡터, 홉 수, 벨만-포드, 최대 15홉. OSPF: 링크 상태, 비용, 다익스트라, 홉 수 제한 없음"
+        },
+        {"en": "BGP: path vector, used between autonomous systems.", "ko": "BGP: 경로 벡터, 자율 시스템 간에 사용"}
+      ],
+      "key": {
+        "en": "On this network RIP chooses R2 (2 hops), and OSPF chooses R3 and R4 (cost 6).",
+        "ko": "이 통신망에서 RIP는 R2(2홉)를, OSPF는 R3와 R4(비용 6)를 선택한다."
+      },
+      "metrics": {},
+      "show": ["a", "b", "c", "e", "d"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "orange", "label": "10"},
+        {"from": "b", "to": "d", "color": "orange", "label": "10"},
+        {"from": "a", "to": "c", "color": "blue", "label": "2"},
+        {"from": "c", "to": "e", "color": "blue", "label": "2"},
+        {"from": "e", "to": "d", "color": "blue", "label": "2"}
+      ],
+      "frames": [{"at": {"p": ["d", 0]}}],
+      "source": "CH 02, SECTION 04, p. 1-94"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which statement about RIP is correct?", "ko": "RIP에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It uses Dijkstra's algorithm", "ko": "다익스트라 알고리즘을 사용한다"},
+        {"en": "Its maximum is 15 hops", "ko": "최대 홉 수는 15이다"},
+        {"en": "It runs between ASs", "ko": "자율 시스템 간에 사용한다"},
+        {"en": "Its metric is bandwidth", "ko": "대역폭을 메트릭으로 사용한다"}
+      ],
+      "answer": 1,
+      "why": {
+        "en": "RIP is a distance-vector IGP based on Bellman–Ford and hop count.",
+        "ko": "RIP는 벨만-포드 알고리즘과 홉 수를 사용하는 거리 벡터 방식의 IGP이다."
+      }
+    },
+    {
+      "q": {"en": "Which protocol exchanges routes between autonomous systems?", "ko": "자율 시스템 간에 경로 정보를 교환하는 프로토콜은?"},
+      "choices": ["RIP", "OSPF", "BGP", "ARP"],
+      "answer": 2,
+      "why": {"en": "BGP is the exterior gateway protocol of the Internet.", "ko": "BGP는 인터넷에서 사용하는 외부 라우팅 프로토콜이다."}
+    }
+  ]
+}

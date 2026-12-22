@@ -1,0 +1,285 @@
+{
+  "id": "virtual-memory",
+  "title": {"en": "Virtual Memory", "ko": "가상 기억장치"},
+  "subtitle": {"en": "Paging, segmentation, and the steps for handling a page fault.", "ko": "페이징, 세그먼테이션, 페이지 부재의 처리 절차"},
+  "learn": [
+    {"en": "Why virtual memory is needed", "ko": "가상 기억장치의 필요성"},
+    {"en": "Address translation in paging and segmentation", "ko": "페이징과 세그먼테이션의 주소 변환"},
+    {"en": "The effect of page size", "ko": "페이지 크기의 영향"},
+    {"en": "Page-fault handling", "ko": "페이지 부재 처리"}
+  ],
+  "metrics": [
+    {"id": "la", "label": {"en": "Logical address", "ko": "논리 주소"}},
+    {"id": "pa", "label": {"en": "Physical address", "ko": "물리 주소"}},
+    {"id": "tr", "label": {"en": "Unit", "ko": "분할 단위"}}
+  ],
+  "nodes": [
+    {"id": "cpu", "label": "CPU", "color": "blue", "x": -3.5, "y": 1},
+    {"id": "pt", "label": {"en": "Page table", "ko": "페이지 테이블"}, "color": "purple", "x": -0.7, "y": 1},
+    {"id": "st", "label": {"en": "Segment table", "ko": "세그먼트 테이블"}, "color": "purple", "x": -0.7, "y": 1},
+    {"id": "mem", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 2.3, "y": 0, "w": 3},
+    {"id": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": 0.5, "y": 4, "w": 2},
+    {"id": "os", "label": {"en": "Operating system", "ko": "운영체제"}, "color": "orange", "x": 2.2, "y": 3.6}
+  ],
+  "tokens": [
+    {"id": "pg", "label": "2, 4", "color": "orange"},
+    {"id": "fr", "label": "5, 4", "color": "green"},
+    {"id": "sg", "label": "1, 53", "color": "orange"},
+    {"id": "ph", "label": "4353", "color": "green"},
+    {"id": "p", "label": "p3", "color": "orange"},
+    {"id": "t", "label": {"en": "trap", "ko": "트랩"}, "color": "red"},
+    {"id": "a", "label": "p1", "color": "blue"},
+    {"id": "b", "label": "p2", "color": "blue"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Extending memory with a disk", "ko": "보조기억장치를 이용한 기억장치 확장"},
+      "body": [
+        {
+          "en": "Virtual memory uses part of auxiliary storage as if it were main memory, so a program larger than main memory can run.",
+          "ko": "가상 기억장치는 보조기억장치의 일부를 주기억장치처럼 사용하는 기법이다. 주기억장치보다 큰 프로그램도 실행할 수 있다."
+        },
+        {
+          "en": "Only the parts in use are kept in main memory. The rest stays on disk until it is needed.",
+          "ko": "사용 중인 부분만 주기억장치에 두고, 나머지는 필요할 때까지 디스크에 둔다."
+        }
+      ],
+      "key": {"en": "The two ways to implement it are segmentation and paging.", "ko": "구현 방법에는 세그먼테이션과 페이징이 있다."},
+      "metrics": {},
+      "show": ["cpu", "mem", "disk"],
+      "flows": [{"from": "disk", "to": "mem", "color": "gray"}, {"from": "mem", "to": "cpu", "color": "blue"}],
+      "frames": [
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0]},
+          "notes": {"disk": {"en": "not in use", "ko": "미사용 부분"}}
+        },
+        {"at": {"a": ["mem", 0], "b": ["disk", 1], "p": ["mem", 1]}, "notes": {"mem": {"en": "swapped", "ko": "교체"}}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-55"
+    },
+    {
+      "short": {"en": "Segmentation", "ko": "세그먼테이션"},
+      "kind": "idea",
+      "title": {"en": "Segmentation", "ko": "세그먼테이션 (Segmentation)"},
+      "body": [
+        {
+          "en": "The program is divided into logical units of different sizes, called segments, such as the main program, functions, and the stack.",
+          "ko": "프로그램을 주 프로그램, 함수, 스택과 같이 크기가 서로 다른 논리적 단위인 세그먼트로 나눈다."
+        },
+        {
+          "en": "For address (1, 53), segment 1 has base 4300 and limit 400. Since 53 < 400, the physical address is 4300 + 53 = 4353.",
+          "ko": "주소 (1, 53)에서 세그먼트 1의 시작 주소는 4300, 길이는 400이다. 53 < 400이므로 물리 주소는 4300 + 53 = 4353이다."
+        }
+      ],
+      "key": {
+        "en": "Units have different sizes, so external fragmentation can occur.",
+        "ko": "크기가 일정하지 않으므로 외부 단편화가 발생할 수 있다."
+      },
+      "metrics": {"la": "(1, 53)", "pa": "4353", "tr": {"en": "Logical, variable size", "ko": "논리적 단위, 가변 크기"}},
+      "show": ["cpu", "st", "mem"],
+      "flows": [{"from": "cpu", "to": "st", "color": "orange", "label": "(s, d)"}, {"from": "st", "to": "mem", "color": "green"}],
+      "frames": [
+        {"at": {"sg": ["cpu", 0]}},
+        {"at": {"sg": ["st", 0]}, "notes": {"st": "4300 + 53"}},
+        {"at": {"ph": ["st", 0]}},
+        {"at": {"ph": ["mem", 1]}, "notes": {"mem": {"en": "segment 1", "ko": "세그먼트 1"}}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-55"
+    },
+    {
+      "short": {"en": "Paging", "ko": "페이징"},
+      "kind": "idea",
+      "title": {"en": "Paging", "ko": "페이징 (Paging)"},
+      "body": [
+        {
+          "en": "The program is divided into fixed-size pages, and main memory into page frames of the same size. With 4KB pages, address 8196 is page 2, offset 4.",
+          "ko": "프로그램을 고정 크기의 페이지로, 주기억장치를 같은 크기의 페이지 프레임으로 나눈다. 페이지가 4KB이면 주소 8196은 페이지 2, 변위 4이다."
+        },
+        {
+          "en": "The page table maps page 2 to frame 5, so the physical address is 5 × 4096 + 4 = 20484.",
+          "ko": "페이지 테이블이 페이지 2를 프레임 5에 연결하므로 물리 주소는 5 × 4096 + 4 = 20484이다."
+        }
+      ],
+      "key": {
+        "en": "The last page may not be full, so internal fragmentation can occur.",
+        "ko": "마지막 페이지가 가득 차지 않을 수 있으므로 내부 단편화가 발생할 수 있다."
+      },
+      "metrics": {"la": "8196 = (2, 4)", "pa": "20484 = (5, 4)", "tr": {"en": "Physical, fixed size", "ko": "물리적 단위, 고정 크기"}},
+      "show": ["cpu", "pt", "mem"],
+      "flows": [
+        {"from": "cpu", "to": "pt", "color": "orange", "label": "(p, d)"},
+        {"from": "pt", "to": "mem", "color": "green", "label": "(f, d)"}
+      ],
+      "frames": [
+        {"at": {"pg": ["cpu", 0]}},
+        {"at": {"pg": ["pt", 0]}, "notes": {"pt": {"en": "page 2 → frame 5", "ko": "페이지 2 → 프레임 5"}}},
+        {"at": {"fr": ["pt", 0]}},
+        {"at": {"fr": ["mem", 1]}, "notes": {"mem": {"en": "frame 5", "ko": "프레임 5"}}}
+      ],
+      "source": "CH 01, SECTION 07, p. 1-55"
+    },
+    {
+      "short": {"en": "Page size", "ko": "페이지 크기"},
+      "kind": "idea",
+      "title": {"en": "The effect of page size", "ko": "페이지 크기의 영향"},
+      "body": [
+        {
+          "en": "Small pages: less internal fragmentation, but a larger page table and more disk transfers.",
+          "ko": "페이지가 작을 때: 내부 단편화는 줄지만 페이지 테이블이 커지고 디스크 접근 횟수가 늘어난다."
+        },
+        {
+          "en": "Large pages: a smaller page table and more efficient I/O, but more internal fragmentation and unused data in memory.",
+          "ko": "페이지가 클 때: 페이지 테이블이 작아지고 입출력 효율이 좋아지지만, 내부 단편화가 커지고 불필요한 데이터까지 적재된다."
+        }
+      ],
+      "metrics": {"tr": "4KB → 1MB"},
+      "show": ["pt", "mem"],
+      "flows": [{"from": "pt", "to": "mem", "color": "green"}],
+      "frames": [
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
+          "notes": {"pt": {"en": "many entries", "ko": "항목이 많음"}}
+        },
+        {
+          "at": {"a": ["mem", 1]},
+          "notes": {"pt": {"en": "few entries", "ko": "항목이 적음"}, "mem": {"en": "1 large page", "ko": "큰 페이지 1개"}}
+        }
+      ],
+      "source": "CH 01, SECTION 07, p. 1-55"
+    },
+    {
+      "short": {"en": "Page fault", "ko": "페이지 부재"},
+      "kind": "problem",
+      "title": {"en": "What causes a page fault", "ko": "페이지 부재의 발생 원인"},
+      "body": [
+        {
+          "en": "A page fault occurs when the CPU references a page that is not in main memory.",
+          "ko": "페이지 부재(Page Fault)는 CPU가 참조하려는 페이지가 주기억장치에 없는 현상이다."
+        },
+        {
+          "en": "An invalid page-table entry and a violation of access rights, such as writing to a read-only page, also raise a fault.",
+          "ko": "페이지 테이블 항목이 유효하지 않거나, 읽기 전용 페이지에 쓰는 것처럼 접근 권한을 위반한 경우에도 발생한다."
+        }
+      ],
+      "key": {
+        "en": "For an access violation, the OS usually terminates the process instead of loading a page.",
+        "ko": "접근 권한 위반이면 운영체제는 페이지를 적재하지 않고 보통 프로세스를 종료한다."
+      },
+      "metrics": {"la": "p3"},
+      "show": ["cpu", "pt", "mem", "disk"],
+      "flows": [{"from": "cpu", "to": "pt", "color": "orange"}, {"from": "pt", "to": "mem", "color": "green"}],
+      "frames": [
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0]},
+          "notes": {"cpu": {"en": "references p3", "ko": "p3 참조"}}
+        },
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["pt", 0]},
+          "notes": {"pt": {"en": "p3: invalid", "ko": "p3: 무효"}}
+        }
+      ],
+      "source": "CH 01, SECTION 07, p. 1-56"
+    },
+    {
+      "short": {"en": "Handling", "ko": "처리 절차"},
+      "kind": "solution",
+      "title": {"en": "Handling a page fault", "ko": "페이지 부재 처리 절차"},
+      "body": [
+        {
+          "en": "1. The hardware detects the fault and traps to the OS. 2. The OS reads the page from disk into a free frame (page-in).",
+          "ko": "1. 하드웨어가 페이지 부재를 감지하고 운영체제에 트랩을 일으킨다. 2. 운영체제가 디스크에서 페이지를 읽어 빈 프레임에 적재한다(Page-in)."
+        },
+        {
+          "en": "3. The page table is updated: frame number and valid bit. 4. The interrupted instruction is executed again.",
+          "ko": "3. 페이지 테이블의 프레임 번호와 유효 비트를 갱신한다. 4. 중단된 명령어를 다시 실행한다."
+        }
+      ],
+      "key": {
+        "en": "If no frame is free, a page-replacement algorithm first selects a page to remove.",
+        "ko": "빈 프레임이 없으면 페이지 교체 알고리즘으로 내보낼 페이지를 먼저 선택한다."
+      },
+      "metrics": {"la": "p3"},
+      "show": ["cpu", "pt", "mem", "disk", "os"],
+      "flows": [
+        {"from": "cpu", "to": "pt", "color": "orange"},
+        {"from": "pt", "to": "mem", "color": "green"},
+        {"from": "pt", "to": "os", "color": "red"},
+        {"from": "disk", "to": "mem", "color": "gray"}
+      ],
+      "frames": [
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["pt", 0]},
+          "notes": {"pt": {"en": "1. detect", "ko": "1. 감지"}}
+        },
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["os", 0]},
+          "notes": {"os": {"en": "trap", "ko": "트랩"}}
+        },
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
+          "notes": {"mem": {"en": "2. page-in", "ko": "2. 페이지 적재"}}
+        },
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
+          "notes": {"pt": {"en": "3. update", "ko": "3. 테이블 갱신"}}
+        },
+        {
+          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
+          "notes": {"cpu": {"en": "4. restart", "ko": "4. 명령 재시작"}}
+        }
+      ],
+      "source": "CH 01, SECTION 07, p. 1-57"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Paging vs. segmentation", "ko": "페이징과 세그먼테이션 비교"},
+      "body": [
+        {
+          "en": "Paging: fixed size, page number + offset, internal fragmentation.",
+          "ko": "페이징: 고정 크기, 페이지 번호 + 변위, 내부 단편화"
+        },
+        {
+          "en": "Segmentation: variable size, segment number + offset, external fragmentation. Sharing and protection are easier, because a segment has a logical meaning.",
+          "ko": "세그먼테이션: 가변 크기, 세그먼트 번호 + 변위, 외부 단편화. 논리적 의미를 가진 단위이므로 공유와 보호가 쉽다."
+        }
+      ],
+      "metrics": {},
+      "show": ["cpu", "pt", "mem", "disk"],
+      "flows": [
+        {"from": "cpu", "to": "pt", "color": "orange"},
+        {"from": "pt", "to": "mem", "color": "green"},
+        {"from": "disk", "to": "mem", "color": "gray"}
+      ],
+      "frames": [{"at": {}}],
+      "source": "CH 01, SECTION 07, p. 1-55~1-57"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "With a page size of 1KB, what are the page number and offset of logical address 3000?",
+        "ko": "페이지 크기가 1KB일 때 논리 주소 3000의 페이지 번호와 변위는?"
+      },
+      "choices": ["(2, 952)", "(3, 0)", "(2, 1000)", "(3, 72)"],
+      "answer": 0,
+      "why": "3000 = 2 × 1024 + 952"
+    },
+    {
+      "q": {"en": "What is done last when a page fault is handled?", "ko": "페이지 부재 처리에서 가장 마지막에 하는 일은?"},
+      "choices": [
+        {"en": "Detect the fault", "ko": "부재 감지"},
+        {"en": "Update the page table", "ko": "페이지 테이블 갱신"},
+        {"en": "Restart the instruction", "ko": "명령어 재시작"},
+        {"en": "Read the page", "ko": "페이지 적재"}
+      ],
+      "answer": 2,
+      "why": {
+        "en": "The instruction can succeed only after the page table points to the loaded page.",
+        "ko": "페이지 테이블이 적재된 페이지를 가리킨 뒤에야 명령어를 다시 실행할 수 있다."
+      }
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "dev-environment",
+  "title": {"en": "Basic Development Environment", "ko": "기본 개발환경 구축"},
+  "subtitle": {
+    "en": "Server structure, development tools, version control, and build automation.",
+    "ko": "서버 구성, 개발 도구, 형상 관리, 빌드 자동화"
+  },
+  "learn": [
+    {"en": "Web server, WAS, and database server", "ko": "웹 서버, WAS, 데이터베이스 서버"},
+    {"en": "Categories of development software", "ko": "개발 소프트웨어의 분류"},
+    {"en": "Version control workflow", "ko": "버전 관리 흐름"},
+    {"en": "Build automation and CI/CD", "ko": "빌드 자동화와 CI/CD"}
+  ],
+  "metrics": [{"id": "phase", "label": {"en": "Phase", "ko": "단계"}}, {"id": "tool", "label": {"en": "Tools", "ko": "도구"}}],
+  "nodes": [
+    {"id": "cl", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.5, "y": 2},
+    {"id": "web", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "orange", "x": -1, "y": 2},
+    {"id": "was", "label": "WAS", "color": "blue", "x": 2, "y": 2},
+    {"id": "db", "label": {"en": "DB server", "ko": "DB 서버"}, "color": "green", "x": 5, "y": 2},
+    {"id": "dev", "label": {"en": "Developer PC", "ko": "개발자 PC"}, "color": "gray", "x": -3, "y": 2},
+    {"id": "repo", "label": {"en": "Repository", "ko": "저장소"}, "color": "purple", "x": 0, "y": 2},
+    {"id": "bld", "label": {"en": "Build server", "ko": "빌드 서버"}, "color": "blue", "x": 3, "y": 2},
+    {"id": "prod", "label": {"en": "Production", "ko": "운영 서버"}, "color": "green", "x": 3, "y": -2},
+    {"id": "dv2", "label": {"en": "Developer 2", "ko": "개발자 2"}, "color": "gray", "x": 0.5, "y": 5}
+  ],
+  "tokens": [
+    {"id": "rq", "label": "GET", "color": "orange"},
+    {"id": "q", "label": "SQL", "color": "blue"},
+    {"id": "r", "label": "200", "color": "green"},
+    {"id": "c", "label": "v1", "color": "orange"},
+    {"id": "c2", "label": "v2", "color": "red"},
+    {"id": "art", "label": ".jar", "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Hardware", "ko": "하드웨어"},
+      "kind": "idea",
+      "title": {"en": "Server environment", "ko": "서버 환경"},
+      "body": [
+        {
+          "en": "The web server returns static content such as HTML and images. The web application server (WAS) runs programs and produces dynamic content.",
+          "ko": "웹 서버는 HTML, 이미지와 같은 정적 콘텐츠를 제공한다. 웹 애플리케이션 서버(WAS)는 프로그램을 실행하여 동적 콘텐츠를 생성한다."
+        },
+        {
+          "en": "The database server stores the data. A file server stores files shared by the service.",
+          "ko": "데이터베이스 서버는 데이터를 저장하고, 파일 서버는 서비스에서 공유하는 파일을 저장한다."
+        }
+      ],
+      "key": {
+        "en": "Web servers: Apache HTTP Server, Nginx, IIS. WAS: Tomcat, JEUS, WebLogic, WebSphere.",
+        "ko": "웹 서버: Apache HTTP Server, Nginx, IIS. WAS: Tomcat, JEUS, WebLogic, WebSphere"
+      },
+      "metrics": {"phase": {"en": "Request", "ko": "요청"}},
+      "show": ["cl", "web", "was", "db"],
+      "flows": [
+        {"from": "cl", "to": "web", "color": "orange"},
+        {"from": "web", "to": "was", "color": "orange"},
+        {"from": "was", "to": "db", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"rq": ["cl", 0]}},
+        {"at": {"rq": ["web", 0]}, "notes": {"web": {"en": "static?", "ko": "정적 콘텐츠?"}}},
+        {"at": {"rq": ["was", 0]}, "notes": {"was": {"en": "dynamic", "ko": "동적 처리"}}},
+        {"at": {"q": ["was", 0]}},
+        {"at": {"q": ["db", 0]}},
+        {"at": {"r": ["was", 0]}},
+        {"at": {"r": ["cl", 0]}, "notes": {"cl": {"en": "response", "ko": "응답"}}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Software", "ko": "소프트웨어"},
+      "kind": "idea",
+      "title": {"en": "System software and development software", "ko": "시스템 소프트웨어와 개발 소프트웨어"},
+      "body": [
+        {
+          "en": "System software runs the servers: the operating system, the JVM, the web server, the WAS, and the DBMS.",
+          "ko": "시스템 소프트웨어는 서버를 운영하기 위한 운영체제, JVM, 웹 서버, WAS, DBMS이다."
+        },
+        {
+          "en": "Development software supports each phase: requirements management, design and modeling, implementation (IDE), build, test, and configuration management.",
+          "ko": "개발 소프트웨어는 요구사항 관리, 설계와 모델링, 구현(IDE), 빌드, 테스트, 형상 관리 등 각 단계를 지원한다."
+        }
+      ],
+      "key": {
+        "en": "IDE: Eclipse, IntelliJ IDEA, Visual Studio. Test: JUnit, CppUnit, Selenium.",
+        "ko": "구현(IDE): Eclipse, IntelliJ IDEA, Visual Studio. 테스트: JUnit, CppUnit, Selenium"
+      },
+      "metrics": {"phase": {"en": "Implementation", "ko": "구현"}, "tool": "IDE, JUnit"},
+      "show": ["dev", "repo", "bld", "prod"],
+      "flows": [
+        {"from": "dev", "to": "repo", "color": "orange"},
+        {"from": "repo", "to": "bld", "color": "purple"},
+        {"from": "bld", "to": "prod", "color": "green"}
+      ],
+      "frames": [{"at": {"c": ["dev", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}}],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Conflict", "ko": "충돌"},
+      "kind": "problem",
+      "title": {"en": "Editing without version control", "ko": "버전 관리 없는 공동 작업"},
+      "body": [
+        {
+          "en": "Two developers copy the same file, change it separately, and copy it back. The second copy overwrites the first change.",
+          "ko": "두 개발자가 같은 파일을 복사해 각자 수정한 뒤 다시 복사한다. 나중에 복사한 파일이 먼저 한 변경을 덮어쓴다."
+        },
+        {"en": "There is also no record of who changed what, or when.", "ko": "누가 언제 무엇을 변경했는지에 대한 기록도 남지 않는다."}
+      ],
+      "metrics": {"phase": {"en": "Overwrite", "ko": "덮어쓰기"}},
+      "show": ["dev", "repo", "dv2"],
+      "flows": [{"from": "dev", "to": "repo", "color": "orange"}, {"from": "dv2", "to": "repo", "color": "red"}],
+      "frames": [
+        {"at": {"c": ["dev", 0], "c2": ["dv2", 0]}},
+        {"at": {"c": ["repo", 0], "c2": ["dv2", 0]}},
+        {"at": {"c2": ["repo", 0]}, "notes": {"repo": {"en": "v1 lost", "ko": "v1 손실"}}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Version control", "ko": "버전 관리"},
+      "kind": "solution",
+      "title": {"en": "Software configuration management", "ko": "소프트웨어 형상 관리"},
+      "body": [
+        {
+          "en": "A version-control system records every change in a repository. A developer checks out the source, commits the change, and merges it with the work of others.",
+          "ko": "버전 관리 시스템은 모든 변경을 저장소에 기록한다. 개발자는 소스를 체크아웃하고, 변경을 커밋하며, 다른 사람의 작업과 병합한다."
+        },
+        {
+          "en": "If both changed the same lines, the tool reports a conflict instead of overwriting.",
+          "ko": "같은 행을 함께 수정했다면 덮어쓰지 않고 충돌을 알린다."
+        }
+      ],
+      "key": {
+        "en": "Shared folder: RCS. Client/server: CVS, SVN. Distributed: Git.",
+        "ko": "공유 폴더 방식: RCS. 클라이언트/서버 방식: CVS, SVN. 분산 저장소 방식: Git"
+      },
+      "metrics": {"phase": {"en": "Configuration management", "ko": "형상 관리"}, "tool": "Git, SVN"},
+      "show": ["dev", "repo", "dv2"],
+      "flows": [{"from": "dev", "to": "repo", "color": "orange"}, {"from": "dv2", "to": "repo", "color": "red"}],
+      "frames": [
+        {"at": {"c": ["dev", 0], "c2": ["dv2", 0]}},
+        {"at": {"c": ["repo", -0.4], "c2": ["dv2", 0]}, "notes": {"dev": "commit, push"}},
+        {"at": {"c": ["repo", -0.4], "c2": ["dv2", 0]}, "notes": {"dv2": "pull, merge"}},
+        {
+          "at": {"c": ["repo", -0.4], "c2": ["repo", 0.4]},
+          "notes": {"repo": {"en": "v1 and v2 kept", "ko": "v1, v2 모두 보존"}}
+        }
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Build, CI/CD", "ko": "빌드, CI/CD"},
+      "kind": "solution",
+      "title": {"en": "Build automation and CI/CD", "ko": "빌드 자동화와 CI/CD"},
+      "body": [
+        {
+          "en": "A build converts source code into an executable product: compile, test, and package. Build tools also resolve library dependencies.",
+          "ko": "빌드는 소스 코드를 컴파일, 테스트, 패키징하여 실행 가능한 산출물로 만드는 과정이다. 빌드 도구는 라이브러리 의존성도 관리한다."
+        },
+        {
+          "en": "Continuous integration (CI) builds and tests every commit automatically. Continuous delivery and deployment (CD) release the result.",
+          "ko": "지속적 통합(CI)은 커밋마다 자동으로 빌드하고 테스트한다. 지속적 제공과 배포(CD)는 그 결과를 배포한다."
+        }
+      ],
+      "key": {"en": "Build tools: Ant, Maven, Gradle. CI server: Jenkins.", "ko": "빌드 도구: Ant, Maven, Gradle. CI 서버: Jenkins"},
+      "metrics": {"phase": {"en": "Build, deploy", "ko": "빌드, 배포"}, "tool": "Gradle, Jenkins"},
+      "show": ["dev", "repo", "bld", "prod"],
+      "flows": [
+        {"from": "dev", "to": "repo", "color": "orange"},
+        {"from": "repo", "to": "bld", "color": "purple"},
+        {"from": "bld", "to": "prod", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"c": ["dev", 0]}},
+        {"at": {"c": ["repo", 0]}},
+        {"at": {"c": ["bld", 0]}, "notes": {"bld": {"en": "compile, test", "ko": "컴파일, 테스트"}}},
+        {"at": {"art": ["bld", 0]}, "notes": {"bld": {"en": "package", "ko": "패키징"}}},
+        {"at": {"art": ["prod", 0]}, "notes": {"prod": {"en": "deployed", "ko": "배포 완료"}}}
+      ],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Hardware environment: client, web server, WAS, database server, file server.",
+          "ko": "하드웨어 환경: 클라이언트, 웹 서버, WAS, 데이터베이스 서버, 파일 서버"
+        },
+        {"en": "Software environment: system software and development software.", "ko": "소프트웨어 환경: 시스템 소프트웨어와 개발 소프트웨어"}
+      ],
+      "key": {
+        "en": "When choosing a language, consider suitability, efficiency, portability, familiarity, and generality.",
+        "ko": "개발 언어 선정 기준: 적정성, 효율성, 이식성, 친밀성, 범용성"
+      },
+      "metrics": {},
+      "show": ["cl", "web", "was", "db"],
+      "flows": [
+        {"from": "cl", "to": "web", "color": "orange"},
+        {"from": "web", "to": "was", "color": "orange"},
+        {"from": "was", "to": "db", "color": "blue"}
+      ],
+      "frames": [{"at": {}}],
+      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which server runs programs to produce dynamic content?", "ko": "프로그램을 실행하여 동적 콘텐츠를 생성하는 서버는?"},
+      "choices": [
+        {"en": "Web server", "ko": "웹 서버"},
+        "WAS",
+        {"en": "File server", "ko": "파일 서버"},
+        {"en": "DNS server", "ko": "DNS 서버"}
+      ],
+      "answer": 1,
+      "why": {"en": "The web server alone returns only static content.", "ko": "웹 서버는 정적 콘텐츠를 제공한다."}
+    },
+    {
+      "q": {"en": "Which is a distributed version-control system?", "ko": "분산 저장소 방식의 버전 관리 도구는?"},
+      "choices": ["CVS", "SVN", "Git", "RCS"],
+      "answer": 2,
+      "why": {"en": "In Git, every developer has a full copy of the repository.", "ko": "Git에서는 각 개발자가 저장소 전체의 복사본을 가진다."}
+    }
+  ]
+}

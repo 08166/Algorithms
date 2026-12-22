@@ -1,0 +1,278 @@
+{
+  "id": "scheduling-queues",
+  "title": {"en": "Scheduling Criteria and Queues", "ko": "스케줄링 기준과 다단계 큐"},
+  "subtitle": {
+    "en": "Criteria, SRT, multilevel queues, multilevel feedback queues, priority, and deadline scheduling.",
+    "ko": "스케줄링 기준, SRT, 다단계 큐, 다단계 피드백 큐, 우선순위, 기한부 스케줄링"
+  },
+  "learn": [
+    {"en": "System and program criteria", "ko": "시스템 관점과 프로그램 관점의 기준"},
+    {"en": "Preemptive vs. nonpreemptive", "ko": "선점과 비선점"},
+    {"en": "MLQ vs. MFQ", "ko": "MLQ와 MFQ의 차이"},
+    {"en": "Aging", "ko": "에이징"}
+  ],
+  "metrics": [
+    {"id": "algo", "label": {"en": "Algorithm", "ko": "알고리즘"}},
+    {"id": "pre", "label": {"en": "Preemptive", "ko": "선점 여부"}},
+    {"id": "run", "label": {"en": "Running", "ko": "실행 중"}}
+  ],
+  "nodes": [
+    {"id": "q1", "label": {"en": "Queue 1 (high)", "ko": "큐 1 (상위)"}, "color": "red", "x": -2, "y": -1.7, "w": 3},
+    {"id": "q2", "label": {"en": "Queue 2", "ko": "큐 2 (중위)"}, "color": "orange", "x": -2, "y": 1.3, "w": 3},
+    {"id": "q3", "label": {"en": "Queue 3 (low)", "ko": "큐 3 (하위)"}, "color": "gray", "x": -2, "y": 4.3, "w": 3},
+    {"id": "cpu", "label": "CPU", "color": "blue", "x": 4, "y": 1.3},
+    {"id": "done", "label": {"en": "Completed", "ko": "완료"}, "color": "green", "x": 6, "y": -1}
+  ],
+  "tokens": [
+    {"id": "p1", "label": "P1", "color": "orange"},
+    {"id": "p2", "label": "P2", "color": "purple"},
+    {"id": "p3", "label": "P3", "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Criteria", "ko": "기준"},
+      "kind": "idea",
+      "title": {"en": "Scheduling criteria", "ko": "스케줄링의 평가 기준"},
+      "body": [
+        {
+          "en": "From the point of view of the system, CPU utilization and throughput should be high.",
+          "ko": "시스템 관점에서는 CPU 이용률과 처리율(Throughput)이 높아야 한다."
+        },
+        {
+          "en": "From the point of view of a program, turnaround time, waiting time, and response time should be short.",
+          "ko": "프로그램 관점에서는 반환 시간, 대기 시간, 응답 시간이 짧아야 한다."
+        }
+      ],
+      "key": {
+        "en": "Waiting time: time spent in the ready queue. Response time: time until the CPU is first allocated.",
+        "ko": "대기 시간: 준비 상태 큐에서 기다린 시간, 응답 시간: 처음으로 CPU를 할당받을 때까지의 시간"
+      },
+      "metrics": {},
+      "show": ["q2", "cpu", "done"],
+      "flows": [{"from": "q2", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}],
+      "frames": [
+        {"at": {"p1": ["q2", 0]}, "notes": {"q2": {"en": "waiting time", "ko": "대기 시간"}}},
+        {"at": {"p1": ["cpu", 0]}, "notes": {"cpu": {"en": "response time ends", "ko": "응답 시간 종료"}}},
+        {"at": {"p1": ["done", 0]}, "notes": {"done": {"en": "turnaround time ends", "ko": "반환 시간 종료"}}}
+      ],
+      "source": "CH 01, SECTION 04, p. 1-38"
+    },
+    {
+      "short": {"en": "Preemption", "ko": "선점"},
+      "kind": "idea",
+      "title": {"en": "Preemptive and nonpreemptive scheduling", "ko": "선점과 비선점 스케줄링"},
+      "body": [
+        {
+          "en": "Nonpreemptive: once a process has the CPU, no other process can take it away until it finishes.",
+          "ko": "비선점: 프로세스가 CPU를 할당받으면 끝날 때까지 다른 프로세스가 빼앗을 수 없다."
+        },
+        {
+          "en": "Preemptive: a process with a higher priority can take the CPU from the running process.",
+          "ko": "선점: 우선순위가 더 높은 프로세스가 실행 중인 프로세스의 CPU를 빼앗을 수 있다."
+        }
+      ],
+      "key": {
+        "en": "Preemptive: RR, SRT, MLQ, MFQ. Nonpreemptive: FIFO, SJF, HRN, priority, deadline.",
+        "ko": "선점: RR, SRT, MLQ, MFQ. 비선점: FIFO, SJF, HRN, 우선순위, 기한부"
+      },
+      "metrics": {},
+      "show": ["q2", "cpu"],
+      "flows": [{"from": "q2", "to": "cpu", "color": "orange"}],
+      "frames": [
+        {"at": {"p1": ["cpu", 0], "p2": ["q2", 0]}, "notes": {"q2": {"en": "higher priority", "ko": "높은 우선순위"}}},
+        {"at": {"p1": ["q2", 1], "p2": ["cpu", 0]}, "notes": {"cpu": {"en": "preempted", "ko": "선점"}}}
+      ],
+      "source": "CH 01, SECTION 04, p. 1-39"
+    },
+    {
+      "short": "SRT",
+      "kind": "solution",
+      "title": {"en": "Shortest Remaining Time", "ko": "SRT (Shortest Remaining Time)"},
+      "body": [
+        {
+          "en": "P1 needs 7 ms and is running. After 2 ms, P2 arrives and needs 3 ms. P1 still needs 5 ms, so P2 takes the CPU.",
+          "ko": "실행 시간이 7ms인 P1이 실행 중이다. 2ms 후 실행 시간이 3ms인 P2가 도착한다. P1은 5ms가 남았으므로 P2가 CPU를 선점한다."
+        },
+        {
+          "en": "When P2 finishes, P1 resumes. Long jobs may wait a long time.",
+          "ko": "P2가 끝나면 P1이 다시 실행된다. 실행 시간이 긴 작업은 오래 기다릴 수 있다."
+        }
+      ],
+      "key": {"en": "SRT is the preemptive version of SJF.", "ko": "SRT는 SJF를 선점 방식으로 변경한 기법이다."},
+      "metrics": {"algo": "SRT", "pre": {"en": "Yes", "ko": "선점"}, "run": "P1 → P2 → P1"},
+      "show": ["q2", "cpu", "done"],
+      "flows": [{"from": "q2", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}],
+      "frames": [
+        {"at": {"p1": ["cpu", 0]}, "notes": {"cpu": {"en": "7 ms left", "ko": "7ms 남음"}}},
+        {"at": {"p1": ["cpu", 0], "p2": ["q2", 0]}, "notes": {"q2": "3 ms", "cpu": {"en": "5 ms left", "ko": "5ms 남음"}}},
+        {"at": {"p1": ["q2", 1], "p2": ["cpu", 0]}, "notes": {"cpu": "3 < 5"}},
+        {"at": {"p1": ["cpu", 0], "p2": ["done", 0]}}
+      ],
+      "source": "CH 01, SECTION 04, p. 1-39"
+    },
+    {
+      "short": "MLQ",
+      "kind": "idea",
+      "title": {"en": "Multilevel Queue", "ko": "다단계 큐 (MLQ, Multi Level Queue)"},
+      "body": [
+        {
+          "en": "Processes are assigned to separate ready queues by type, such as system, interactive, and batch processes. Each queue has its own algorithm.",
+          "ko": "프로세스를 시스템, 대화형, 일괄 처리 등의 종류에 따라 서로 다른 준비 상태 큐에 배치한다. 큐마다 독자적인 스케줄링 기법을 사용한다."
+        },
+        {"en": "A lower queue runs only when the higher queues are empty.", "ko": "상위 큐가 비어 있을 때만 하위 큐의 프로세스가 실행된다."}
+      ],
+      "key": {"en": "In MLQ, a process cannot move to another queue.", "ko": "MLQ에서는 프로세스가 다른 큐로 이동할 수 없다."},
+      "metrics": {"algo": "MLQ", "pre": {"en": "Yes", "ko": "선점"}, "run": "P1 → P2 → P3"},
+      "show": ["q1", "q2", "q3", "cpu"],
+      "flows": [
+        {"from": "q1", "to": "cpu", "color": "red"},
+        {"from": "q2", "to": "cpu", "color": "orange"},
+        {"from": "q3", "to": "cpu", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"p1": ["q1", 0], "p2": ["q2", 0], "p3": ["q3", 0]}},
+        {"at": {"p1": ["cpu", 0], "p2": ["q2", 0], "p3": ["q3", 0]}},
+        {"at": {"p2": ["cpu", 0], "p3": ["q3", 0]}, "notes": {"q1": {"en": "empty", "ko": "비어 있음"}}},
+        {
+          "at": {"p3": ["cpu", 0]},
+          "notes": {"q1": {"en": "empty", "ko": "비어 있음"}, "q2": {"en": "empty", "ko": "비어 있음"}}
+        }
+      ],
+      "source": "CH 01, SECTION 04, p. 1-39"
+    },
+    {
+      "short": "MFQ",
+      "kind": "solution",
+      "title": {"en": "Multilevel Feedback Queue", "ko": "다단계 피드백 큐 (MFQ, Multi Level Feedback Queue)"},
+      "body": [
+        {
+          "en": "A new process enters the highest queue. If it does not finish within the time slice, it moves down one level.",
+          "ko": "새 프로세스는 가장 높은 큐에 들어간다. 할당 시간 안에 끝나지 않으면 한 단계 아래 큐로 이동한다."
+        },
+        {
+          "en": "Lower queues have longer time slices, and the last queue works in FCFS or RR order. Short jobs finish quickly near the top.",
+          "ko": "하위 큐일수록 할당 시간이 길고, 마지막 큐는 FCFS나 RR로 처리한다. 짧은 작업은 상위 큐에서 빨리 끝난다."
+        }
+      ],
+      "key": {"en": "MLQ: fixed queue. MFQ: processes move between queues.", "ko": "MLQ: 큐 고정, MFQ: 큐 사이를 이동"},
+      "metrics": {"algo": "MFQ", "pre": {"en": "Yes", "ko": "선점"}, "run": "P1"},
+      "show": ["q1", "q2", "q3", "cpu"],
+      "flows": [
+        {"from": "q1", "to": "cpu", "color": "red"},
+        {"from": "q2", "to": "cpu", "color": "orange"},
+        {"from": "q3", "to": "cpu", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"p1": ["q1", 0]}},
+        {"at": {"p1": ["cpu", 0]}, "notes": {"cpu": {"en": "slice used up", "ko": "할당 시간 종료"}}},
+        {"at": {"p1": ["q2", 0]}, "notes": {"q2": {"en": "longer slice", "ko": "더 긴 할당 시간"}}},
+        {"at": {"p1": ["cpu", 0]}, "notes": {"cpu": {"en": "slice used up", "ko": "할당 시간 종료"}}},
+        {"at": {"p1": ["q3", 0]}}
+      ],
+      "source": "CH 01, SECTION 04, p. 1-40"
+    },
+    {
+      "short": {"en": "Priority", "ko": "우선순위"},
+      "kind": "problem",
+      "title": {"en": "Priority scheduling and aging", "ko": "우선순위 스케줄링과 에이징"},
+      "body": [
+        {
+          "en": "The process with the highest priority gets the CPU first. If such processes keep arriving, P3 never runs. This is indefinite blocking (starvation).",
+          "ko": "우선순위가 가장 높은 프로세스에 먼저 CPU를 할당한다. 우선순위가 높은 프로세스가 계속 들어오면 P3은 실행되지 못한다. 이를 무한 정지(Indefinite Blocking) 또는 기아 상태라고 한다."
+        },
+        {
+          "en": "Aging raises the priority of a process in proportion to its waiting time.",
+          "ko": "에이징(Aging)은 기다린 시간에 비례하여 우선순위를 높이는 기법이다."
+        }
+      ],
+      "metrics": {"algo": {"en": "Priority", "ko": "우선순위"}, "pre": {"en": "No", "ko": "비선점"}, "run": "P1, P2, P3"},
+      "show": ["q1", "q2", "q3", "cpu"],
+      "flows": [
+        {"from": "q1", "to": "cpu", "color": "red"},
+        {"from": "q2", "to": "cpu", "color": "orange"},
+        {"from": "q3", "to": "cpu", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"p1": ["cpu", 0], "p2": ["q1", 0], "p3": ["q3", 0]}},
+        {"at": {"p2": ["cpu", 0], "p3": ["q3", 0]}, "notes": {"q3": {"en": "still waiting", "ko": "계속 대기"}}},
+        {"at": {"p2": ["cpu", 0], "p3": ["q2", 0]}, "notes": {"q2": {"en": "aging", "ko": "에이징"}}},
+        {"at": {"p2": ["cpu", 0], "p3": ["q1", 0]}, "notes": {"q1": {"en": "aging", "ko": "에이징"}}},
+        {"at": {"p3": ["cpu", 0]}}
+      ],
+      "source": "CH 01, SECTION 04, p. 1-42"
+    },
+    {
+      "short": {"en": "Deadline", "ko": "기한부"},
+      "kind": "idea",
+      "title": {"en": "Deadline scheduling", "ko": "기한부 스케줄링 (Deadline)"},
+      "body": [
+        {
+          "en": "Each process must finish by its deadline. P2 has 5 ms left and P1 has 20 ms, so P2 runs first.",
+          "ko": "각 프로세스가 정해진 시간 안에 완료되도록 한다. P2는 기한이 5ms, P1은 20ms 남았으므로 P2를 먼저 실행한다."
+        },
+        {
+          "en": "The exact execution time must be known in advance, which is difficult. A job that misses its deadline is removed or restarted.",
+          "ko": "정확한 실행 시간을 미리 알아야 하므로 어렵다. 기한 안에 끝내지 못한 작업은 제거하거나 처음부터 다시 실행한다."
+        }
+      ],
+      "metrics": {"algo": {"en": "Deadline", "ko": "기한부"}, "pre": {"en": "No", "ko": "비선점"}, "run": "P2 → P1"},
+      "show": ["q2", "cpu", "done"],
+      "flows": [{"from": "q2", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}],
+      "frames": [
+        {"at": {"p1": ["q2", 0], "p2": ["q2", 1]}, "notes": {"q2": "20 ms, 5 ms"}},
+        {"at": {"p1": ["q2", 0], "p2": ["cpu", 0]}, "notes": {"cpu": "5 ms"}},
+        {"at": {"p1": ["cpu", 0], "p2": ["done", 0]}}
+      ],
+      "source": "CH 01, SECTION 04, p. 1-42"
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Summary", "ko": "정리"},
+      "body": [
+        {
+          "en": "Preemptive: RR, SRT, MLQ, MFQ. They suit time-sharing systems but add context-switch overhead.",
+          "ko": "선점: RR, SRT, MLQ, MFQ. 시분할 시스템에 적합하지만 문맥 교환 오버헤드가 있다."
+        },
+        {
+          "en": "Nonpreemptive: FIFO, SJF, HRN, priority, deadline. They are simple, but a short job may wait for a long one.",
+          "ko": "비선점: FIFO, SJF, HRN, 우선순위, 기한부. 단순하지만 짧은 작업이 긴 작업을 기다릴 수 있다."
+        }
+      ],
+      "metrics": {},
+      "show": ["q1", "q2", "q3", "cpu"],
+      "flows": [
+        {"from": "q1", "to": "cpu", "color": "red"},
+        {"from": "q2", "to": "cpu", "color": "orange"},
+        {"from": "q3", "to": "cpu", "color": "gray"}
+      ],
+      "frames": [{"at": {"p1": ["q1", 0], "p2": ["q2", 0], "p3": ["q3", 0]}}],
+      "source": "CH 01, SECTION 04, p. 1-39~1-42"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "In which method can a process move between queues?", "ko": "프로세스가 큐 사이를 이동할 수 있는 기법은?"},
+      "choices": ["MLQ", "MFQ", "FIFO", "SJF"],
+      "answer": 1,
+      "why": {"en": "In MLQ, a process stays in the queue it was assigned to.", "ko": "MLQ에서는 처음 배치된 큐에 계속 머문다."}
+    },
+    {
+      "q": {
+        "en": "Which technique prevents starvation by raising the priority of waiting processes?",
+        "ko": "기다린 시간에 따라 우선순위를 높여 기아 상태를 막는 기법은?"
+      },
+      "choices": [
+        {"en": "Paging", "ko": "페이징"},
+        {"en": "Aging", "ko": "에이징"},
+        {"en": "Swapping", "ko": "스와핑"},
+        {"en": "Spooling", "ko": "스풀링"}
+      ],
+      "answer": 1,
+      "why": {
+        "en": "Aging adds waiting time to the priority. HRN uses the same idea.",
+        "ko": "에이징은 대기 시간을 우선순위에 반영한다. HRN도 같은 원리를 사용한다."
+      }
+    }
+  ]
+}

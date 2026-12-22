@@ -1,12 +1,12 @@
 {
   "id": "transaction",
   "title": {"en": "Transactions and Concurrency Control", "ko": "트랜잭션과 병행 제어"},
-  "subtitle": {"en": "ACID properties, recovery, lost updates, locking, and deadlock.", "ko": "ACID 특성과 회복, 갱신 분실, 로킹, 교착 상태"},
+  "subtitle": {"en": "ACID properties, recovery, lost updates, locking, and deadlock.", "ko": "ACID 특성과 회복, 갱신 분실, 로킹, 교착상태"},
   "learn": [
     {"en": "Transactions and their states", "ko": "트랜잭션과 트랜잭션의 상태"},
     {"en": "COMMIT, ROLLBACK, and recovery", "ko": "COMMIT, ROLLBACK, 회복"},
     {"en": "The ACID properties", "ko": "ACID 특성"},
-    {"en": "Lost update, two-phase locking, deadlock", "ko": "갱신 분실, 2단계 로킹, 교착 상태"}
+    {"en": "Lost update, two-phase locking, deadlock", "ko": "갱신 분실, 2단계 로킹, 교착상태"}
   ],
   "metrics": [
     {"id": "a", "label": "A"},
@@ -186,13 +186,13 @@
       ]
     },
     {
-      "short": {"en": "Deadlock", "ko": "교착 상태"},
+      "short": {"en": "Deadlock", "ko": "교착상태"},
       "kind": "problem",
-      "title": {"en": "Deadlock", "ko": "교착 상태"},
+      "title": {"en": "Deadlock", "ko": "교착상태"},
       "body": [
         {
           "en": "T1 holds X(A) and requests X(B). T2 holds X(B) and requests X(A). Neither can proceed. 2PL does not prevent this.",
-          "ko": "T1은 X(A)를 보유한 채 X(B)를, T2는 X(B)를 보유한 채 X(A)를 요청한다. 둘 다 진행할 수 없다. 2PL은 교착 상태를 예방하지 못한다."
+          "ko": "T1은 X(A)를 보유한 채 X(B)를, T2는 X(B)를 보유한 채 X(A)를 요청한다. 둘 다 진행할 수 없다. 2PL은 교착상태를 예방하지 못한다."
         },
         {
           "en": "The DBMS detects a cycle in the wait-for graph, selects a victim, and rolls it back.",
@@ -201,9 +201,9 @@
       ],
       "key": {
         "en": "Four necessary conditions: mutual exclusion, hold and wait, no preemption, and circular wait.",
-        "ko": "교착 상태의 4가지 필요조건: 상호 배제, 점유와 대기, 비선점, 환형 대기"
+        "ko": "교착상태의 4가지 필요조건: 상호배제, 점유 및 대기, 비선점, 환형 대기"
       },
-      "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Deadlocked", "ko": "교착 상태"}},
+      "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Deadlocked", "ko": "교착상태"}},
       "show": ["u1", "u2", "db", "a", "b"],
       "flows": [{"from": "a", "to": "b", "color": "orange"}, {"from": "b", "to": "a", "color": "purple"}],
       "frames": [
@@ -262,17 +262,17 @@
       }
     },
     {
-      "q": {"en": "Which is NOT a necessary condition for deadlock?", "ko": "교착 상태의 필요조건이 아닌 것은?"},
+      "q": {"en": "Which is NOT a necessary condition for deadlock?", "ko": "교착상태의 필요조건이 아닌 것은?"},
       "choices": [
-        {"en": "Mutual exclusion", "ko": "상호 배제"},
-        {"en": "Hold and wait", "ko": "점유와 대기"},
+        {"en": "Mutual exclusion", "ko": "상호배제"},
+        {"en": "Hold and wait", "ko": "점유 및 대기"},
         {"en": "Preemption", "ko": "선점"},
         {"en": "Circular wait", "ko": "환형 대기"}
       ],
       "answer": 2,
       "why": {
         "en": "The condition is no preemption. If resources can be preempted, deadlock cannot persist.",
-        "ko": "필요조건은 비선점이다. 자원을 선점할 수 있으면 교착 상태가 유지되지 않는다."
+        "ko": "필요조건은 비선점이다. 자원을 선점할 수 있으면 교착상태가 유지되지 않는다."
       }
     }
   ]
