@@ -10,8 +10,16 @@
 ## 내 컴퓨터에서 미리 보기
 
 ```bash
-rustup target add wasm32-unknown-unknown   # 처음 한 번, Rust 1.88 이상
-brew install trunk                         # 처음 한 번
+docker compose up -d   # 이 폴더에서 실행. 주소: http://localhost:8085
+```
+
+처음에는 이미지를 받고 컴파일하느라 몇 분 걸립니다. 파일을 고치면 다시 빌드해 화면에 반영합니다. 진행 상황은 `docker compose logs -f`, 끄기는 `docker compose down`입니다.
+
+Docker 없이 실행하려면 Rust 1.88 이상과 Trunk를 설치합니다.
+
+```bash
+rustup target add wasm32-unknown-unknown
+brew install trunk
 trunk serve --open
 ```
 
@@ -24,7 +32,7 @@ trunk serve --open
 
 화면에 보이는 문구는 `{"en": "...", "ko": "..."}`로 적습니다. 두 언어가 같으면 문자열 하나로 적어도 됩니다. 버튼 같은 공통 문구는 `lessons/ui.json`에 있습니다.
 
-레슨은 단계(`steps`)로, 단계는 차례로 재생되는 장면(`frames`)으로 이루어집니다. 장면에는 토큰의 위치(`at`)와 말풍선(`notes`)을 적습니다. `source`에는 대조할 교재의 위치를 적습니다.
+레슨은 단계(`steps`)로, 단계는 차례로 재생되는 장면(`frames`)으로 이루어집니다. 장면에는 토큰의 위치(`at`)와 말풍선(`notes`)을 적습니다.
 
 ## 코드 구조
 
