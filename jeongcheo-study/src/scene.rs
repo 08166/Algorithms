@@ -30,26 +30,58 @@ fn center(n: &Node) -> (f64, f64) {
     spot(n, (n.w - 1.0) / 2.0)
 }
 
-/// 바닥 격자를 따라 한 번 꺾어 가는 길: 출발, 꺾는 곳, 도착.
-/// 양 끝은 블록에 가려지지 않는 곳까지 물러난다
-fn route(l: &Lesson, f: &Flow) -> [(f64, f64); 3] {
-    let (from, to) = (find(l, &f.from), find(l, &f.to));
-    let (a, b) = ((from.x + from.w / 2.0, from.y + 0.5), (to.x + to.w / 2.0, to.y + 0.5));
-    let bend = (b.0, a.1);
-    let start = if a.0 == b.0 { leave(a, b, from) } else { leave(a, bend, from) };
-    let end = if a.1 == b.1 { leave(b, a, to) } else { leave(b, bend, to) };
-    [iso(start.0, start.1), iso(bend.0, bend.1), iso(end.0, end.1)]
+/// 블록의 겉모양. 시계 방향의 육각형
+fn outline(n: &Node) -> [(f64, f64); 6] {
+    let up = |(x, y): (f64, f64)| (x, y - H);
+    let (a, b) = (n.x + n.w, n.y + 1.0);
+    let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
+    [up(back), up(right), right, front, left, up(left)]
 }
 
-/// 블록 가운데 p에서 q 쪽으로 나가다 블록 밖으로 나온 곳.
-/// 뒤쪽(좌표가 작아지는 쪽)은 블록 높이만큼 더 가려진다
-fn leave(p: (f64, f64), q: (f64, f64), n: &Node) -> (f64, f64) {
-    let (dx, dy) = (q.0 - p.0, q.1 - p.1);
-    let far = dx.abs() + dy.abs();
-    let half = if dy == 0.0 { n.w / 2.0 } else { 0.5 };
-    let hidden = if dx + dy < 0.0 { H / (2.0 * CY) } else { 0.0 };
-    let t = ((half + hidden + 0.1) / far.max(0.01)).min(0.85);
-    (p.0 + dx * t, p.1 + dy * t)
+fn covers(n: &Node, p: (f64, f64)) -> bool {
+    let c = outline(n);
+    (0..6).all(|i| {
+        let (a, b) = (c[i], c[(i + 1) % 6]);
+        (b.0 - a.0) * (p.1 - a.1) >= (b.1 - a.1) * (p.0 - a.0)
+    })
+}
+
+/// 두 블록을 잇는 자리. 긴 블록에는 상대와 마주 보는 곳에 붙어 선이 곧게 간다
+fn anchors(from: &Node, to: &Node) -> ((f64, f64), (f64, f64)) {
+    let mid = |n: &Node| n.x + n.w / 2.0;
+    let face = |x: f64, n: &Node| x.clamp(n.x + 0.5, n.x + n.w - 0.5);
+    let (a, b) = if to.w >= from.w { (mid(from), face(mid(from), to)) } else { (face(mid(to), from), mid(to)) };
+    ((a, from.y + 0.5), (b, to.y + 0.5))
+}
+
+/// 바닥 격자를 따라 한 번 꺾어 가는 길: 출발, 꺾는 곳, 도착.
+/// 양 끝은 블록의 테두리에 닿고, 두 방향 중 블록에 덜 가려지는 쪽으로 꺾는다
+fn route(l: &Lesson, show: &[String], f: &Flow) -> [(f64, f64); 3] {
+    const N: usize = 120;
+    let (from, to) = (find(l, &f.from), find(l, &f.to));
+    let (a, b) = anchors(from, to);
+    let shown: Vec<&Node> = l.nodes.iter().filter(|n| show.contains(&n.id)).collect();
+    let ways = [(b.0, a.1), (a.0, b.1)].map(|bend| {
+        let (p, q, r) = (iso(a.0, a.1), iso(bend.0, bend.1), iso(b.0, b.1));
+        let between = |p: (f64, f64), q: (f64, f64), i: usize| {
+            let t = i as f64 / N as f64;
+            (p.0 + (q.0 - p.0) * t, p.1 + (q.1 - p.1) * t)
+        };
+        let path: Vec<_> = (0..N).map(|i| between(p, q, i)).chain((0..=N).map(|i| between(q, r, i))).collect();
+        let first = path.iter().position(|&p| !covers(from, p)).unwrap_or(0);
+        let last = path.iter().rposition(|&p| !covers(to, p)).unwrap_or(2 * N).max(first);
+        let hidden = path[first..=last].iter().filter(|&&p| shown.iter().any(|n| covers(n, p))).count();
+        // 도착 직전에 앞으로 꺾이면 선이 블록 뒷면을 스치고 지나간다
+        let end = path[last];
+        let skims = first < N && last > N && end.1 > q.1 && (end.0 - q.0).hypot(end.1 - q.1) < 14.0;
+        // 둥근 모서리에서도 틈이 없게, 시작은 블록 밑으로 조금 들어간 곳
+        let first = path[..first].iter().rposition(|&p| (p.0 - path[first].0).hypot(p.1 - path[first].1) > 8.0).unwrap_or(first);
+        // 꺾는 곳이 블록 안이면 남은 구간은 곧은 선이다
+        let bend = if first < N && last > N { q } else { between(path[first], path[last], N / 2) };
+        (hidden + usize::from(skims), [path[first], bend, end])
+    });
+    let [one, two] = ways;
+    if two.0 < one.0 { two.1 } else { one.1 }
 }
 
 /// 꺾은선의 모서리를 둥글린 경로
@@ -117,7 +149,7 @@ fn block(l: StoredValue<Lesson>, step: Memo<usize>, n: Node) -> impl IntoView {
     let (a, b) = (n.x + n.w, n.y + 1.0);
     let up = |(x, y): (f64, f64)| (x, y - H);
     let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
-    let shape = rounded(&[up(back), up(right), right, front, left, up(left)], 9.0);
+    let shape = rounded(&outline(&n), 9.0);
     let top = points(&[up(back), up(right), up(front), up(left)]);
     let wall_l = points(&[up(left), up(front), front, left]);
     let wall_r = points(&[up(front), up(right), right, front]);
@@ -174,7 +206,7 @@ fn frame_box(l: &Lesson) -> String {
             let (x, y, w) = note_box(find(l, id), text);
             fit(x, y - 16.0, w / 2.0);
         }
-        for (x, y) in s.flows.iter().flat_map(|f| route(l, f)) {
+        for (x, y) in s.flows.iter().flat_map(|f| route(l, &s.show, f)) {
             fit(x, y, 6.0);
         }
     }
@@ -214,11 +246,11 @@ pub fn Scene(
 
     let flows = move || {
         lesson.with_value(|l| {
-            l.steps[step.get()]
-                .flows
+            let s = &l.steps[step.get()];
+            s.flows
                 .iter()
                 .map(|f| {
-                    let path = smooth(route(l, f));
+                    let path = smooth(route(l, &s.show, f));
                     let dots = ["0s", "-1.1s"].map(|begin| {
                         view! {
                             <circle r="4.6" fill=theme::hex(f.color) stroke=OUTLINE stroke-width="1.3">
@@ -254,17 +286,18 @@ pub fn Scene(
         })
     };
 
-    // 선의 이름표는 블록에 가려지지 않게 따로, 긴 구간의 가운데에 그린다
+    // 선의 이름표는 블록에 가려지지 않게 따로 그린다. 같은 곳에서 갈라지는 선끼리 겹치지 않게 도착 쪽 구간이 먼저다
     let labels = move || {
         lesson.with_value(|l| {
-            l.steps[step.get()]
-                .flows
+            let s = &l.steps[step.get()];
+            s.flows
                 .iter()
                 .filter_map(|f| {
                     let t = f.label.clone()?;
-                    let [p, q, r] = route(l, f);
-                    let (a, b) = if (p.0 - q.0).abs() > (q.0 - r.0).abs() { (p, q) } else { (q, r) };
+                    let [p, q, r] = route(l, &s.show, f);
                     let w = text_width(&t, 12.0) + 18.0;
+                    let (first, last) = ((p.0 - q.0).abs(), (q.0 - r.0).abs());
+                    let (a, b) = if last > first || last > w + 24.0 { (q, r) } else { (p, q) };
                     Some(view! {
                         <g transform=format!("translate({:.1} {:.1})", (a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0) text-anchor="middle">
                             <rect x=-w / 2.0 y="-11" width=w height="21" rx="7" class="fill-card stroke-edge" stroke-width="1.1" />
@@ -324,7 +357,7 @@ pub fn Scene(
                 <mask id="floor" maskUnits="userSpaceOnUse" x="-520" y="-230" width="1040" height="640">
                     <ellipse cx="0" cy="90" rx="520" ry="320" fill="url(#fade)" />
                 </mask>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
                     <path d="M0 0.5L10 5L0 9.5z" class="fill-ink" />
                 </marker>
             </defs>
