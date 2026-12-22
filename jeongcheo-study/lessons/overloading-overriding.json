@@ -1,0 +1,201 @@
+{
+  "id": "overloading-overriding",
+  "title": {"en": "Overloading and Overriding", "ko": "오버로딩과 오버라이딩"},
+  "subtitle": {"en": "Two uses of the same method name, and the rules that decide which one is legal.", "ko": "같은 메서드 이름을 쓰는 두 가지 방법과 성립 조건"},
+  "learn": [
+    {"en": "Overloading: same class, different parameters", "ko": "오버로딩: 같은 클래스, 다른 매개변수"},
+    {"en": "Overriding: inheritance, same signature", "ko": "오버라이딩: 상속 관계, 같은 시그니처"},
+    {"en": "When each one is decided", "ko": "어떤 메서드를 부를지 정해지는 때"}
+  ],
+  "metrics": [
+    {"id": "where", "label": {"en": "Where", "ko": "적용 범위"}},
+    {"id": "param", "label": {"en": "Parameters", "ko": "매개변수"}},
+    {"id": "ret", "label": {"en": "Return type", "ko": "반환 타입"}}
+  ],
+  "nodes": [
+    {"id": "ca", "label": "print(3)", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "co", "label": {"en": "Compiler", "ko": "컴파일러"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "m1", "label": "print(int)", "color": "blue", "x": 1.2, "y": -2},
+    {"id": "m2", "label": "print(String)", "color": "green", "x": 3.6, "y": 1.8},
+    {"id": "m3", "label": "print(int, int)", "color": "orange", "x": 1.2, "y": 5.4},
+    {"id": "sh", "label": "Shape: area()", "color": "purple", "x": 1, "y": -1.5},
+    {"id": "ci", "label": "Circle: area()", "color": "blue", "x": -2, "y": 2.5},
+    {"id": "sq", "label": "Square: area()", "color": "orange", "x": 4, "y": 2.5},
+    {"id": "v", "label": "Shape s", "color": "gray", "x": 1, "y": -4.6},
+    {"id": "ok", "label": "public", "color": "green", "x": -2.6, "y": 2},
+    {"id": "bad", "label": "private", "color": "red", "x": 3.8, "y": 2},
+    {"id": "pa", "label": {"en": "Parent: public", "ko": "상위: public"}, "color": "purple", "x": 0.6, "y": -1.4}
+  ],
+  "tokens": [{"id": "c", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Overloading", "ko": "오버로딩"},
+      "kind": "idea",
+      "title": {"en": "Overloading", "ko": "오버로딩"},
+      "body": [
+        {
+          "en": "Several methods in one class share a name but have different parameter lists: number, type, or order.",
+          "ko": "오버로딩(Overloading)은 한 클래스 안에서 메서드 이름은 같게 하고 매개변수 목록(개수, 타입, 순서)을 다르게 하여 여러 개 정의하는 것이다."
+        },
+        {
+          "en": "The compiler looks at the arguments and picks the method at compile time. This is static binding.",
+          "ko": "컴파일러가 전달한 값을 보고 컴파일 시점에 메서드를 고른다. 이를 정적 바인딩이라고 한다."
+        }
+      ],
+      "key": {"en": "Same name, different parameters", "ko": "이름은 같고 매개변수가 다르다."},
+      "metrics": {
+        "where": {"en": "One class", "ko": "같은 클래스"},
+        "param": {"en": "Different", "ko": "달라야 함"},
+        "ret": {"en": "Free", "ko": "상관없음"}
+      },
+      "show": ["ca", "co", "m1", "m2", "m3"],
+      "flows": [
+        {"from": "ca", "to": "co", "color": "orange"},
+        {"from": "co", "to": "m1", "color": "blue"},
+        {"from": "co", "to": "m2", "color": "green"},
+        {"from": "co", "to": "m3", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"c": ["ca", 0]}},
+        {"at": {"c": ["co", 0]}, "notes": {"co": {"en": "argument is int", "ko": "값이 int"}}},
+        {"at": {"c": ["m1", 0]}, "notes": {"m1": {"en": "selected", "ko": "선택"}}}
+      ]
+    },
+    {
+      "short": {"en": "Conditions", "ko": "성립 조건"},
+      "kind": "problem",
+      "title": {"en": "When overloading fails", "ko": "오버로딩이 성립하지 않는 경우"},
+      "body": [
+        {
+          "en": "A different return type alone is not enough. The compiler cannot tell which method a call such as print(3) means.",
+          "ko": "반환 타입만 다르면 오버로딩이 아니다. print(3)이라는 호출만 보고는 어느 메서드인지 구별할 수 없기 때문이다."
+        },
+        {
+          "en": "The access modifier and the declared exceptions are also not conditions. They may be the same or different.",
+          "ko": "접근 제어자와 예외 선언도 조건이 아니다. 같아도 되고 달라도 된다."
+        }
+      ],
+      "key": {"en": "At least one of number, type, or order must differ.", "ko": "매개변수의 개수, 타입, 순서 중 하나는 달라야 한다."},
+      "metrics": {"param": {"en": "Must differ", "ko": "달라야 함"}, "ret": {"en": "Not a condition", "ko": "조건 아님"}},
+      "show": ["ca", "co", "m1", "m2"],
+      "flows": [
+        {"from": "ca", "to": "co", "color": "orange"},
+        {"from": "co", "to": "m1", "color": "blue"},
+        {"from": "co", "to": "m2", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"c": ["ca", 0]}, "notes": {"m1": "int print(int)", "m2": "void print(int)"}},
+        {
+          "at": {"c": ["co", 0]},
+          "notes": {"co": {"en": "which one?", "ko": "어느 것?"}, "m1": "int print(int)", "m2": "void print(int)"}
+        },
+        {"at": {"c": ["co", 0]}, "notes": {"co": {"en": "compile error", "ko": "컴파일 오류"}}}
+      ]
+    },
+    {
+      "short": {"en": "Overriding", "ko": "오버라이딩"},
+      "kind": "solution",
+      "title": {"en": "Overriding", "ko": "오버라이딩"},
+      "body": [
+        {
+          "en": "A subclass defines a method of its superclass again, with the same signature, to fit its own situation.",
+          "ko": "오버라이딩(Overriding)은 상위 클래스에 정의된 메서드를 하위 클래스가 같은 시그니처로 다시 정의하는 것이다."
+        },
+        {
+          "en": "The method is chosen at run time from the real object, not from the type of the variable. This is dynamic binding.",
+          "ko": "변수의 타입이 아니라 실제 객체를 보고 실행 시점에 메서드가 정해진다. 이를 동적 바인딩이라고 한다."
+        }
+      ],
+      "key": {"en": "Same name, same parameters, inheritance", "ko": "이름과 매개변수가 같고, 상속 관계이다."},
+      "metrics": {
+        "where": {"en": "Inheritance", "ko": "상속 관계"},
+        "param": {"en": "Same", "ko": "같아야 함"},
+        "ret": {"en": "Same", "ko": "같아야 함"}
+      },
+      "show": ["v", "sh", "ci", "sq"],
+      "flows": [
+        {"from": "v", "to": "sh", "color": "orange"},
+        {"from": "sh", "to": "ci", "color": "purple"},
+        {"from": "sh", "to": "sq", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"c": ["v", 0]}, "notes": {"v": "new Circle()"}},
+        {"at": {"c": ["sh", 0]}},
+        {"at": {"c": ["ci", 0]}, "notes": {"ci": "πr²"}},
+        {"at": {"c": ["v", 0]}, "notes": {"v": "new Square()"}},
+        {"at": {"c": ["sh", 0]}},
+        {"at": {"c": ["sq", 0]}, "notes": {"sq": "a²"}}
+      ]
+    },
+    {
+      "short": {"en": "Rules", "ko": "성립 규칙"},
+      "kind": "idea",
+      "title": {"en": "Rules for overriding", "ko": "오버라이딩의 성립 조건"},
+      "body": [
+        {
+          "en": "Access cannot become narrower: if the superclass method is public, the subclass method must be public. A wider exception cannot be declared.",
+          "ko": "접근 범위를 좁힐 수 없다. 상위 메서드가 public이면 하위 메서드도 public이어야 한다. 상위 메서드보다 넓은 범위의 예외도 선언할 수 없다."
+        },
+        {
+          "en": "The return type is the same, but since Java 5 a subtype is allowed (covariant return type). In Java, static methods and private methods cannot be overridden.",
+          "ko": "반환 타입은 같아야 하지만, Java 5부터는 그 하위 타입으로 바꿀 수 있다(공변 반환). Java에서 static 메서드와 private 메서드는 오버라이딩할 수 없다."
+        }
+      ],
+      "key": {"en": "Access: same or wider. Exceptions: same or narrower.", "ko": "접근 범위는 같거나 넓게, 예외는 같거나 좁게."},
+      "metrics": {"param": {"en": "Same", "ko": "같아야 함"}, "ret": {"en": "Same or subtype", "ko": "같거나 하위 타입"}},
+      "show": ["pa", "ok", "bad"],
+      "flows": [
+        {"from": "pa", "to": "ok", "color": "green", "label": {"en": "allowed", "ko": "가능"}},
+        {"from": "pa", "to": "bad", "color": "red", "label": {"en": "not allowed", "ko": "불가"}}
+      ],
+      "frames": [{"notes": {"ok": {"en": "same access", "ko": "같은 범위"}}}, {"notes": {"bad": {"en": "narrower", "ko": "더 좁음"}}}]
+    },
+    {
+      "short": {"en": "Comparison", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Overloading and overriding compared", "ko": "오버로딩과 오버라이딩 비교"},
+      "body": [
+        {
+          "en": "Overloading adds a new method with the same name. Overriding replaces the content of an inherited method.",
+          "ko": "오버로딩은 이름이 같은 메서드를 새로 추가하는 것이다. 오버라이딩은 물려받은 메서드의 내용을 바꾸는 것이다."
+        },
+        {
+          "en": "Overloading: parameters differ, return type is free, any access modifier. Overriding: parameters and return type are the same, access is not narrower.",
+          "ko": "오버로딩: 매개변수가 다르고, 반환 타입과 접근 제어자는 자유롭다. 오버라이딩: 매개변수와 반환 타입이 같고, 접근 범위를 좁힐 수 없다."
+        }
+      ],
+      "key": {"en": "Loading = add. Riding = replace.", "ko": "오버로딩은 추가, 오버라이딩은 재정의이다."},
+      "metrics": {
+        "where": {"en": "Class / inheritance", "ko": "클래스 내 / 상속"},
+        "param": {"en": "Differ / same", "ko": "다름 / 같음"},
+        "ret": {"en": "Free / same", "ko": "자유 / 같음"}
+      },
+      "show": ["sh", "ci", "sq"],
+      "flows": [{"from": "sh", "to": "ci", "color": "purple"}, {"from": "sh", "to": "sq", "color": "purple"}],
+      "frames": [
+        {"notes": {"ci": {"en": "area(), area(int): overloading", "ko": "area(), area(int): 오버로딩"}}},
+        {"notes": {"sq": {"en": "area() again: overriding", "ko": "area() 재정의: 오버라이딩"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "A class has add(int, int). Which declaration is a valid overload?", "ko": "클래스에 add(int, int)가 있다. 오버로딩이 성립하는 선언은?"},
+      "choices": ["double add(int, int)", "private int add(int, int)", "int add(double, double)", "int add(int, int) throws IOException"],
+      "answer": 2,
+      "why": {
+        "en": "Only the parameter types differ there. The others have the same parameter list.",
+        "ko": "매개변수 타입이 다른 것은 이것뿐이다. 나머지는 매개변수 목록이 같다."
+      }
+    },
+    {
+      "q": {
+        "en": "The superclass method is protected. Which modifier cannot be used when overriding it?",
+        "ko": "상위 클래스의 메서드가 protected이다. 오버라이딩할 때 쓸 수 없는 접근 제어자는?"
+      },
+      "choices": ["public", "protected", "private", {"en": "All are allowed", "ko": "모두 가능"}],
+      "answer": 2,
+      "why": {"en": "The access range cannot become narrower.", "ko": "접근 범위를 더 좁힐 수 없다."}
+    }
+  ]
+}

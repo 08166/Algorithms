@@ -1,0 +1,215 @@
+{
+  "id": "oo-methodology",
+  "title": {"en": "Object-Oriented Methods and Class Design", "ko": "객체지향 방법론과 클래스 설계"},
+  "subtitle": {
+    "en": "Five analysis methods named after their authors, and the contract a class makes.",
+    "ko": "제안자의 이름이 붙은 다섯 가지 방법론과 클래스가 지키는 협약"
+  },
+  "learn": [
+    "Booch, Jacobson, Rumbaugh",
+    {"en": "Coad and Yourdon, Wirfs-Brock", "ko": "Coad와 Yourdon, Wirfs-Brock"},
+    {"en": "Class interface viewpoints", "ko": "클래스 인터페이스의 세 관점"},
+    {"en": "Design by contract", "ko": "협약에 의한 설계"}
+  ],
+  "metrics": [{"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}, {"id": "dg", "label": {"en": "Tool", "ko": "도구"}}],
+  "nodes": [
+    {"id": "mi", "label": {"en": "Micro process", "ko": "미시적 개발"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "ma", "label": {"en": "Macro process", "ko": "거시적 개발"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "uc", "label": {"en": "Use case", "ko": "유스케이스"}, "color": "orange", "x": 1, "y": -1.5},
+    {"id": "an", "label": {"en": "Analysis", "ko": "분석"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "de", "label": {"en": "Design", "ko": "설계"}, "color": "purple", "x": 1, "y": 3},
+    {"id": "im", "label": {"en": "Implementation", "ko": "구현"}, "color": "green", "x": 4, "y": 2.5},
+    {"id": "ob", "label": {"en": "Object model", "ko": "객체 모델링"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "dy", "label": {"en": "Dynamic model", "ko": "동적 모델링"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "fu", "label": {"en": "Functional model", "ko": "기능 모델링"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "co", "label": "Coad, Yourdon", "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "wi", "label": "Wirfs-Brock", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "cl", "label": {"en": "Class", "ko": "클래스"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "i1", "label": {"en": "Implementer", "ko": "구현하는 개발자"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "i2", "label": {"en": "User", "ko": "사용하는 개발자"}, "color": "green", "x": 1, "y": 3},
+    {"id": "i3", "label": {"en": "Extender", "ko": "확장하는 개발자"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "pre", "label": {"en": "Precondition", "ko": "선행 조건"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "op", "label": "withdraw()", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "post", "label": {"en": "Postcondition", "ko": "결과 조건"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "s", "label": {"en": "step", "ko": "단계"}, "color": "orange"},
+    {"id": "r", "label": {"en": "call", "ko": "호출"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "Booch",
+      "kind": "idea",
+      "title": {"en": "The Booch method", "ko": "Booch(부치) 방법"},
+      "body": [
+        {
+          "en": "It uses both a micro development process and a macro development process.",
+          "ko": "미시적(Micro) 개발 프로세스와 거시적(Macro) 개발 프로세스를 모두 사용한다."
+        },
+        {
+          "en": "It describes the design with many diagrams, using static and dynamic models, and does not separate analysis and design strictly.",
+          "ko": "여러 다이어그램으로 설계를 문서화하며 정적 모델과 동적 모델로 표현한다. 분석과 설계를 엄격히 나누지 않는다."
+        }
+      ],
+      "key": {"en": "Booch: micro + macro", "ko": "Booch: 미시적 + 거시적"},
+      "metrics": {"key": {"en": "Micro and macro", "ko": "미시적, 거시적"}, "dg": {"en": "Diagrams", "ko": "다이어그램"}},
+      "show": ["mi", "ma"],
+      "flows": [{"from": "mi", "to": "ma", "color": "blue"}],
+      "frames": [
+        {"notes": {"mi": {"en": "classes, objects", "ko": "클래스, 객체"}}},
+        {"notes": {"ma": {"en": "whole project", "ko": "프로젝트 전체"}}}
+      ]
+    },
+    {
+      "short": "Jacobson",
+      "kind": "idea",
+      "title": {"en": "The Jacobson method (OOSE)", "ko": "Jacobson 방법(OOSE)"},
+      "body": [
+        {
+          "en": "The use case is the basis of every model. A use case describes how users and external systems interact with the system.",
+          "ko": "유스케이스(Use Case)를 모든 모델의 근간으로 쓴다. 유스케이스는 사용자나 외부 시스템이 시스템과 상호작용하는 방법을 나타낸다."
+        },
+        {
+          "en": "It consists of analysis, design, and implementation, and centers on functional requirements.",
+          "ko": "분석, 설계, 구현으로 이루어지며 기능적 요구사항이 중심이다."
+        }
+      ],
+      "key": {"en": "Jacobson: use case", "ko": "Jacobson: 유스케이스"},
+      "metrics": {"key": {"en": "Use case", "ko": "유스케이스"}, "dg": {"en": "Use case diagram", "ko": "유스케이스 다이어그램"}},
+      "show": ["uc", "an", "de", "im"],
+      "flows": [
+        {"from": "uc", "to": "an", "color": "orange"},
+        {"from": "uc", "to": "de", "color": "orange"},
+        {"from": "uc", "to": "im", "color": "orange"}
+      ],
+      "frames": [{"at": {"s": ["uc", 0]}}, {"at": {"s": ["an", 0]}}, {"at": {"s": ["de", 0]}}, {"at": {"s": ["im", 0]}}]
+    },
+    {
+      "short": "Rumbaugh",
+      "kind": "solution",
+      "title": {"en": "The Rumbaugh method (OMT)", "ko": "Rumbaugh(럼바우) 방법(OMT)"},
+      "body": [
+        {
+          "en": "Analysis is performed in the order object, dynamic, functional modeling, and every part is drawn with graphic notation.",
+          "ko": "분석을 객체, 동적, 기능 모델링의 순서로 하며, 모든 구성 요소를 그래픽 표기법으로 나타낸다."
+        },
+        {
+          "en": "Object model: static structure, object diagram. Dynamic model: control flow over time, state diagram. Functional model: how data values change, data flow diagram.",
+          "ko": "객체 모델링: 정적 구조를 객체도로 표현한다. 동적 모델링: 제어의 흐름을 상태도로 표현한다. 기능 모델링: 값이 바뀌는 과정을 자료 흐름도로 표현한다."
+        }
+      ],
+      "key": {"en": "Object, dynamic, functional: object diagram, state diagram, DFD", "ko": "객체, 동적, 기능 순서: 객체도, 상태도, 자료 흐름도"},
+      "metrics": {"key": {"en": "3 models", "ko": "모델 3가지"}, "dg": {"en": "Object, state, DFD", "ko": "객체도, 상태도, 자료 흐름도"}},
+      "show": ["ob", "dy", "fu"],
+      "flows": [{"from": "ob", "to": "dy", "color": "blue"}, {"from": "dy", "to": "fu", "color": "orange"}],
+      "frames": [
+        {"at": {"s": ["ob", 0]}, "notes": {"ob": {"en": "object diagram", "ko": "객체도"}}},
+        {"at": {"s": ["dy", 0]}, "notes": {"dy": {"en": "state diagram", "ko": "상태도"}}},
+        {"at": {"s": ["fu", 0]}, "notes": {"fu": {"en": "DFD", "ko": "자료 흐름도"}}}
+      ]
+    },
+    {
+      "short": {"en": "Two more", "ko": "나머지 둘"},
+      "kind": "idea",
+      "title": {"en": "Coad-Yourdon and Wirfs-Brock", "ko": "Coad와 Yourdon, Wirfs-Brock 방법"},
+      "body": [
+        {
+          "en": "Coad and Yourdon model the behavior of objects with an E-R diagram: identify objects and structures, define subjects, attributes, relations, and services.",
+          "ko": "Coad와 Yourdon 방법은 E-R 다이어그램으로 객체의 행위를 모델링한다. 객체와 구조를 식별하고 주제, 속성과 관계, 서비스를 정의한다."
+        },
+        {
+          "en": "Wirfs-Brock does not separate analysis from design. It evaluates the customer's specification and continues directly to design.",
+          "ko": "Wirfs-Brock 방법은 분석과 설계를 구분하지 않는다. 고객 명세서를 평가해 설계까지 이어서 수행한다."
+        }
+      ],
+      "key": {
+        "en": "Coad-Yourdon: E-R diagram. Wirfs-Brock: no line between analysis and design.",
+        "ko": "Coad와 Yourdon은 E-R 다이어그램, Wirfs-Brock은 분석과 설계의 구분 없음"
+      },
+      "metrics": {"key": {"en": "E-R / continuous", "ko": "E-R / 연속"}},
+      "show": ["co", "wi"],
+      "frames": [
+        {"notes": {"co": {"en": "E-R diagram", "ko": "E-R 다이어그램"}}},
+        {"notes": {"wi": {"en": "specification → design", "ko": "명세서 → 설계"}}}
+      ]
+    },
+    {
+      "short": {"en": "Class design", "ko": "클래스 설계"},
+      "kind": "idea",
+      "title": {"en": "Three viewpoints on a class interface", "ko": "클래스 인터페이스의 세 관점"},
+      "body": [
+        {
+          "en": "Class design fixes the details that analysis left open: the exact service interface, the logic inside methods, and how the state changes.",
+          "ko": "클래스 설계는 분석에서 정하지 않은 내부를 결정하는 일이다. 서비스 인터페이스, 메서드 내부의 논리, 객체의 상태 변화를 상세히 정한다."
+        },
+        {
+          "en": "The same class looks different to the developer who implements it, uses it, or extends it.",
+          "ko": "같은 클래스도 구현하는 개발자, 사용하는 개발자, 확장하는 개발자가 관심을 두는 곳이 서로 다르다."
+        }
+      ],
+      "metrics": {"key": {"en": "Implement, use, extend", "ko": "구현, 사용, 확장"}},
+      "show": ["cl", "i1", "i2", "i3"],
+      "flows": [
+        {"from": "i1", "to": "cl", "color": "blue"},
+        {"from": "i2", "to": "cl", "color": "green"},
+        {"from": "i3", "to": "cl", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"i1": {"en": "inside", "ko": "내부 논리"}}},
+        {"notes": {"i2": {"en": "public methods", "ko": "공개 메서드"}}},
+        {"notes": {"i3": {"en": "what to inherit", "ko": "상속할 부분"}}}
+      ]
+    },
+    {
+      "short": {"en": "Contract", "ko": "협약"},
+      "kind": "solution",
+      "title": {"en": "Design by contract", "ko": "협약에 의한 설계"},
+      "body": [
+        {
+          "en": "Precondition: must be true before the operation is called. Postcondition: must be true after it finishes.",
+          "ko": "선행 조건(Precondition)은 오퍼레이션을 호출하기 전에 참이어야 한다. 결과 조건(Postcondition)은 수행한 뒤에 만족해야 한다."
+        },
+        {
+          "en": "Invariant: must always hold while objects of the class are used, such as 'the balance is never negative'.",
+          "ko": "불변 조건(Invariant)은 클래스가 쓰이는 동안 늘 만족해야 한다. 예를 들면 '잔액은 음수가 될 수 없다'이다."
+        }
+      ],
+      "key": {"en": "Before, after, always", "ko": "호출 전, 수행 후, 항상"},
+      "metrics": {"key": {"en": "Pre, post, invariant", "ko": "선행, 결과, 불변"}},
+      "show": ["pre", "op", "post"],
+      "flows": [{"from": "pre", "to": "op", "color": "orange"}, {"from": "op", "to": "post", "color": "green"}],
+      "frames": [
+        {"at": {"r": ["pre", 0]}, "notes": {"pre": {"en": "0 < amount ≤ balance", "ko": "0 < 금액 ≤ 잔액"}}},
+        {"at": {"r": ["op", 0]}, "notes": {"op": {"en": "invariant: balance ≥ 0", "ko": "불변: 잔액 ≥ 0"}}},
+        {"at": {"r": ["post", 0]}, "notes": {"post": {"en": "balance decreased", "ko": "금액만큼 감소"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "In OMT, which diagram belongs to dynamic modeling?", "ko": "럼바우의 OMT에서 동적 모델링에 쓰는 다이어그램은?"},
+      "choices": [
+        {"en": "Object diagram", "ko": "객체도"},
+        {"en": "State diagram", "ko": "상태도"},
+        {"en": "Data flow diagram", "ko": "자료 흐름도"},
+        {"en": "E-R diagram", "ko": "E-R 다이어그램"}
+      ],
+      "answer": 1,
+      "why": {"en": "Object: object diagram, dynamic: state diagram, functional: DFD.", "ko": "객체는 객체도, 동적은 상태도, 기능은 자료 흐름도이다."}
+    },
+    {
+      "q": {
+        "en": "sqrt(x) requires x to be 0 or more before it is called. What kind of condition is this?",
+        "ko": "sqrt(x)는 호출하기 전에 x가 0 이상이어야 한다. 어떤 조건인가?"
+      },
+      "choices": [
+        {"en": "Precondition", "ko": "선행 조건"},
+        {"en": "Postcondition", "ko": "결과 조건"},
+        {"en": "Invariant", "ko": "불변 조건"},
+        {"en": "Exit condition", "ko": "종료 조건"}
+      ],
+      "answer": 0,
+      "why": {"en": "It must be true before the call.", "ko": "호출 전에 참이어야 하는 조건이다."}
+    }
+  ]
+}

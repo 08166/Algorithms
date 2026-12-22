@@ -1,0 +1,331 @@
+{
+  "id": "structural-patterns",
+  "title": {"en": "Structural Patterns", "ko": "구조 패턴"},
+  "subtitle": {"en": "Seven ways to combine classes and objects into a larger structure.", "ko": "클래스와 객체를 조합해 더 큰 구조를 만드는 일곱 가지 방법"},
+  "learn": [
+    {"en": "Adapter, Bridge, Composite", "ko": "어댑터, 브리지, 컴포지트"},
+    {"en": "Decorator and Facade", "ko": "데코레이터, 퍼사드"},
+    {"en": "Flyweight and Proxy", "ko": "플라이웨이트, 프록시"}
+  ],
+  "metrics": [
+    {"id": "how", "label": {"en": "How", "ko": "방법"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}},
+    {"id": "ex", "label": {"en": "Example", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "cl", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "ad", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "ol", "label": {"en": "Old class", "ko": "기존 클래스"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "ab", "label": {"en": "Remote control", "ko": "리모컨 (추상)"}, "color": "purple", "x": -2.4, "y": 0},
+    {"id": "ab2", "label": {"en": "Voice remote", "ko": "음성 리모컨"}, "color": "purple", "x": -2.4, "y": 4},
+    {"id": "im", "label": "TV", "color": "blue", "x": 2.8, "y": 0},
+    {"id": "im2", "label": {"en": "Radio", "ko": "라디오"}, "color": "blue", "x": 2.8, "y": 4},
+    {"id": "ro", "label": {"en": "Folder", "ko": "폴더"}, "color": "orange", "x": 1, "y": -1.8},
+    {"id": "fi", "label": {"en": "File A", "ko": "파일 A"}, "color": "blue", "x": -2, "y": 2},
+    {"id": "su", "label": {"en": "Subfolder", "ko": "하위 폴더"}, "color": "orange", "x": 3.4, "y": 2},
+    {"id": "f2", "label": {"en": "File B", "ko": "파일 B"}, "color": "blue", "x": 1.6, "y": 5},
+    {"id": "f3", "label": {"en": "File C", "ko": "파일 C"}, "color": "blue", "x": 5.4, "y": 5},
+    {"id": "co", "label": {"en": "Coffee", "ko": "커피"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "mi", "label": {"en": "+ Milk", "ko": "+ 우유"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "sy", "label": {"en": "+ Syrup", "ko": "+ 시럽"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "fc", "label": {"en": "Facade", "ko": "퍼사드"}, "color": "orange", "x": 1, "y": -1.5},
+    {"id": "a", "label": {"en": "Disk", "ko": "디스크"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "b", "label": {"en": "Buffer", "ko": "버퍼"}, "color": "blue", "x": 1, "y": 3},
+    {"id": "c", "label": {"en": "Directory", "ko": "디렉터리"}, "color": "blue", "x": 4, "y": 2.5},
+    {"id": "us", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 1, "y": -4.6},
+    {"id": "sh", "label": {"en": "Shared 'A'", "ko": "공유 객체 'A'"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "t1", "label": {"en": "Position 1", "ko": "위치 1"}, "color": "gray", "x": -2, "y": 2.5},
+    {"id": "t2", "label": {"en": "Position 2", "ko": "위치 2"}, "color": "gray", "x": 1, "y": 3},
+    {"id": "t3", "label": {"en": "Position 3", "ko": "위치 3"}, "color": "gray", "x": 4, "y": 2.5},
+    {"id": "q1", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "q2", "label": {"en": "Decorator", "ko": "데코레이터"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "q3", "label": {"en": "Proxy", "ko": "프록시"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "q4", "label": {"en": "Facade", "ko": "퍼사드"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "px", "label": {"en": "Proxy", "ko": "프록시"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "rl", "label": {"en": "Real object", "ko": "실제 객체"}, "color": "blue", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "m", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Adapter", "ko": "어댑터"},
+      "kind": "solution",
+      "title": {"en": "Adapter", "ko": "어댑터 패턴"},
+      "body": [
+        {
+          "en": "It converts the interface of a class into another interface that the client expects.",
+          "ko": "클래스의 인터페이스를 클라이언트가 원하는 다른 인터페이스로 변환한다."
+        },
+        {
+          "en": "Classes that could not work together because their interfaces did not match can now cooperate. The old class is not changed.",
+          "ko": "인터페이스가 맞지 않아 함께 쓸 수 없던 클래스들이 함께 동작한다. 기존 클래스는 고치지 않는다."
+        }
+      ],
+      "key": {"en": "Convert the interface", "ko": "인터페이스 변환"},
+      "metrics": {
+        "how": {"en": "Convert", "ko": "변환"},
+        "key": {"en": "Compatibility", "ko": "호환성"},
+        "ex": {"en": "Power adapter", "ko": "전원 어댑터"}
+      },
+      "show": ["cl", "ad", "ol"],
+      "flows": [{"from": "cl", "to": "ad", "color": "orange"}, {"from": "ad", "to": "ol", "color": "blue"}],
+      "frames": [
+        {"at": {"m": ["cl", 0]}, "notes": {"cl": "print(text)"}},
+        {"at": {"m": ["ad", 0]}, "notes": {"ad": {"en": "converts", "ko": "변환"}}},
+        {"at": {"m": ["ol", 0]}, "notes": {"ol": "oldPrint(bytes)"}},
+        {"at": {"r": ["ad", 0]}},
+        {"at": {"r": ["cl", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Bridge", "ko": "브리지"},
+      "kind": "solution",
+      "title": {"en": "Bridge", "ko": "브리지 패턴"},
+      "body": [
+        {
+          "en": "It separates the abstraction from the implementation and connects the two, so each side can be extended independently.",
+          "ko": "추상층과 구현부를 분리하고 둘을 연결한다. 그래서 양쪽을 서로 독립적으로 확장할 수 있다."
+        },
+        {
+          "en": "Adding a new remote does not change the devices, and adding a new device does not change the remotes.",
+          "ko": "새 리모컨을 추가해도 기기는 그대로이고, 새 기기를 추가해도 리모컨은 그대로이다."
+        }
+      ],
+      "key": {"en": "Separate the function hierarchy and the implementation hierarchy", "ko": "기능 계층과 구현 계층의 분리"},
+      "metrics": {
+        "how": {"en": "Separate and connect", "ko": "분리하고 연결"},
+        "key": {"en": "Independent extension", "ko": "독립적 확장"},
+        "ex": {"en": "Remote and device", "ko": "리모컨과 기기"}
+      },
+      "show": ["ab", "ab2", "im", "im2"],
+      "flows": [
+        {"from": "ab", "to": "im", "color": "orange", "label": {"en": "bridge", "ko": "연결"}},
+        {"from": "ab", "to": "ab2", "color": "purple"},
+        {"from": "im", "to": "im2", "color": "blue"}
+      ],
+      "frames": [
+        {"notes": {"ab": {"en": "function", "ko": "기능"}, "im": {"en": "implementation", "ko": "구현"}}},
+        {"notes": {"ab2": {"en": "added", "ko": "추가"}}},
+        {"notes": {"im2": {"en": "added", "ko": "추가"}}}
+      ]
+    },
+    {
+      "short": {"en": "Composite", "ko": "컴포지트"},
+      "kind": "solution",
+      "title": {"en": "Composite", "ko": "컴포지트 패턴"},
+      "body": [
+        {
+          "en": "Objects are arranged in a tree, and a single object and a composite object are handled in the same way.",
+          "ko": "객체들을 트리 구조로 구성하고, 단일 객체와 복합 객체를 구분 없이 똑같이 다룬다."
+        },
+        {
+          "en": "size() works on a file and on a folder. The folder passes the call to its children and adds up the results.",
+          "ko": "size()는 파일에도 폴더에도 쓸 수 있다. 폴더는 자식에게 호출을 넘기고 결과를 더한다."
+        }
+      ],
+      "key": {"en": "Tree: part and whole are treated the same.", "ko": "트리 구조, 부분과 전체를 동일하게 취급"},
+      "metrics": {
+        "how": {"en": "Tree", "ko": "트리 구조"},
+        "key": {"en": "Same treatment", "ko": "동일하게 취급"},
+        "ex": {"en": "File and folder", "ko": "파일과 폴더"}
+      },
+      "show": ["ro", "fi", "su", "f2", "f3"],
+      "flows": [
+        {"from": "ro", "to": "fi", "color": "blue"},
+        {"from": "ro", "to": "su", "color": "orange"},
+        {"from": "su", "to": "f2", "color": "blue"},
+        {"from": "su", "to": "f3", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"m": ["ro", 0]}, "notes": {"ro": "size()?"}},
+        {"at": {"m": ["su", 0]}, "notes": {"fi": "10"}},
+        {"notes": {"f2": "20", "f3": "30", "fi": "10"}},
+        {"at": {"r": ["su", 0]}, "notes": {"su": "50", "fi": "10"}},
+        {"at": {"r": ["ro", 0]}, "notes": {"ro": "60"}}
+      ]
+    },
+    {
+      "short": {"en": "Decorator", "ko": "데코레이터"},
+      "kind": "solution",
+      "title": {"en": "Decorator", "ko": "데코레이터 패턴"},
+      "body": [
+        {
+          "en": "It wraps an object and adds a function dynamically, while keeping the same interface and not changing the original structure.",
+          "ko": "기존 객체의 구조를 바꾸지 않고 같은 인터페이스를 유지하면서, 객체를 감싸(Wrapper) 기능을 동적으로 더한다."
+        },
+        {
+          "en": "It is an alternative to making many subclasses, because functions are combined at run time.",
+          "ko": "실행 중에 기능을 조합하므로, 하위 클래스를 잔뜩 만드는 상속의 대안이 된다."
+        }
+      ],
+      "key": {"en": "Wrap and add at run time", "ko": "실행 중에 감싸서 기능 추가"},
+      "metrics": {
+        "how": {"en": "Wrap", "ko": "감싸기"},
+        "key": {"en": "Dynamic addition", "ko": "동적 추가"},
+        "ex": {"en": "Coffee options", "ko": "커피 옵션"}
+      },
+      "show": ["co", "mi", "sy"],
+      "flows": [{"from": "mi", "to": "co", "color": "green"}, {"from": "sy", "to": "mi", "color": "orange"}],
+      "frames": [
+        {"notes": {"co": "3,000", "mi": {"en": "wraps coffee", "ko": "커피를 감쌈"}}},
+        {"notes": {"co": "3,000", "mi": "3,500"}},
+        {"notes": {"co": "3,000", "mi": "3,500", "sy": "4,000"}}
+      ]
+    },
+    {
+      "short": {"en": "Facade", "ko": "퍼사드"},
+      "kind": "solution",
+      "title": {"en": "Facade", "ko": "퍼사드 패턴"},
+      "body": [
+        {
+          "en": "It provides one unified, higher-level interface for a set of interfaces in a subsystem.",
+          "ko": "서브시스템에 있는 여러 인터페이스에 대해 하나로 통합된 상위 수준의 인터페이스를 제공한다."
+        },
+        {
+          "en": "The user calls only open(). The facade handles the disk, buffer, and directory behind it.",
+          "ko": "사용자는 open()만 부른다. 디스크, 버퍼, 디렉터리는 뒤에서 퍼사드가 처리한다."
+        }
+      ],
+      "key": {"en": "One simple window for a complex subsystem", "ko": "복잡한 서브시스템의 단순한 창구"},
+      "metrics": {
+        "how": {"en": "Unified interface", "ko": "통합 인터페이스"},
+        "key": {"en": "Simplify", "ko": "단순화"},
+        "ex": {"en": "File system", "ko": "파일 시스템"}
+      },
+      "show": ["us", "fc", "a", "b", "c"],
+      "flows": [
+        {"from": "us", "to": "fc", "color": "orange"},
+        {"from": "fc", "to": "a", "color": "blue"},
+        {"from": "fc", "to": "b", "color": "blue"},
+        {"from": "fc", "to": "c", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"m": ["us", 0]}, "notes": {"us": "open()"}},
+        {"at": {"m": ["fc", 0]}},
+        {"at": {"m": ["c", 0]}},
+        {"at": {"m": ["a", 0]}},
+        {"at": {"m": ["b", 0]}},
+        {"at": {"r": ["us", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Flyweight", "ko": "플라이웨이트"},
+      "kind": "solution",
+      "title": {"en": "Flyweight", "ko": "플라이웨이트 패턴"},
+      "body": [
+        {
+          "en": "Many small, similar objects are shared as much as possible instead of being created each time.",
+          "ko": "크기가 작고 비슷한 객체가 많을 때, 매번 만들지 않고 가능한 한 공유한다."
+        },
+        {
+          "en": "A document may contain the letter 'A' ten thousand times, but the shape is stored once and only the positions differ.",
+          "ko": "문서에 글자 'A'가 만 번 나와도 모양은 한 번만 저장하고 위치만 따로 둔다."
+        }
+      ],
+      "key": {"en": "Share to save memory", "ko": "공유해서 메모리 절약"},
+      "metrics": {
+        "how": {"en": "Share", "ko": "공유"},
+        "key": {"en": "Saves memory", "ko": "메모리 절약"},
+        "ex": {"en": "Characters in a document", "ko": "문서의 글자"}
+      },
+      "show": ["sh", "t1", "t2", "t3"],
+      "flows": [
+        {"from": "t1", "to": "sh", "color": "gray"},
+        {"from": "t2", "to": "sh", "color": "gray"},
+        {"from": "t3", "to": "sh", "color": "gray"}
+      ],
+      "frames": [
+        {"notes": {"sh": {"en": "stored once", "ko": "한 번만 저장"}}},
+        {"notes": {"t1": "(0, 0)"}},
+        {"notes": {"t2": "(5, 0)"}},
+        {"notes": {"t3": "(2, 7)"}}
+      ]
+    },
+    {
+      "short": {"en": "Proxy", "ko": "프록시"},
+      "kind": "solution",
+      "title": {"en": "Proxy", "ko": "프록시 패턴"},
+      "body": [
+        {
+          "en": "A substitute with the same interface stands in front of the real object and controls access to it.",
+          "ko": "같은 인터페이스를 가진 대리자(Surrogate)가 실제 객체 앞에서 접근을 통제한다."
+        },
+        {
+          "en": "The real object is used only when necessary, for example when a large file is actually opened.",
+          "ko": "큰 파일을 정말로 열 때처럼 꼭 필요한 경우에만 실제 객체를 쓴다."
+        }
+      ],
+      "key": {"en": "Substitute, controls access", "ko": "대리자, 접근 통제"},
+      "metrics": {
+        "how": {"en": "Substitute", "ko": "대리"},
+        "key": {"en": "Access control", "ko": "접근 통제"},
+        "ex": {"en": "Delayed loading", "ko": "지연 로딩"}
+      },
+      "show": ["cl", "px", "rl"],
+      "flows": [{"from": "cl", "to": "px", "color": "orange"}, {"from": "px", "to": "rl", "color": "blue"}],
+      "frames": [
+        {"at": {"m": ["cl", 0]}},
+        {"at": {"m": ["px", 0]}, "notes": {"px": {"en": "needed?", "ko": "꼭 필요한가"}}},
+        {"at": {"m": ["rl", 0]}, "notes": {"rl": {"en": "loaded now", "ko": "이제 적재"}}},
+        {"at": {"r": ["px", 0]}, "notes": {"px": {"en": "kept", "ko": "보관"}}},
+        {"at": {"r": ["cl", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "구별"},
+      "kind": "recap",
+      "title": {"en": "Patterns that look alike", "ko": "헷갈리는 패턴 구별하기"},
+      "body": [
+        {
+          "en": "Adapter changes the interface. Decorator keeps the interface and adds a function. Proxy keeps the interface and controls access.",
+          "ko": "어댑터는 인터페이스를 바꾼다. 데코레이터는 인터페이스를 유지하고 기능을 더한다. 프록시는 인터페이스를 유지하고 접근을 통제한다."
+        },
+        {
+          "en": "Facade makes a new simple interface for several classes, while Adapter fits one existing class to a required interface.",
+          "ko": "퍼사드는 여러 클래스에 대한 단순한 인터페이스를 새로 만들고, 어댑터는 기존 클래스를 필요한 인터페이스에 맞춘다."
+        }
+      ],
+      "key": {"en": "Convert: Adapter. Add: Decorator. Control: Proxy. Simplify: Facade.", "ko": "변환은 어댑터, 추가는 데코레이터, 통제는 프록시, 단순화는 퍼사드"},
+      "metrics": {"key": {"en": "Look at the purpose", "ko": "목적을 볼 것"}},
+      "show": ["q1", "q2", "q3", "q4"],
+      "frames": [
+        {"notes": {"q1": {"en": "converts", "ko": "변환"}}},
+        {"notes": {"q2": {"en": "adds", "ko": "추가"}}},
+        {"notes": {"q3": {"en": "controls", "ko": "통제"}}},
+        {"notes": {"q4": {"en": "simplifies", "ko": "단순화"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A function is added to an object at run time by wrapping it, with no new subclass. Which pattern is this?",
+        "ko": "하위 클래스를 만들지 않고 실행 중에 객체를 감싸 기능을 더했다. 어떤 패턴인가?"
+      },
+      "choices": [
+        {"en": "Adapter", "ko": "어댑터"},
+        {"en": "Decorator", "ko": "데코레이터"},
+        {"en": "Facade", "ko": "퍼사드"},
+        {"en": "Flyweight", "ko": "플라이웨이트"}
+      ],
+      "answer": 1,
+      "why": {"en": "It keeps the interface and adds a function dynamically.", "ko": "인터페이스를 유지하면서 기능을 동적으로 추가했다."}
+    },
+    {
+      "q": {
+        "en": "Which pattern lets a file and a folder be handled in the same way in a tree?",
+        "ko": "트리 구조에서 파일과 폴더를 똑같이 다루게 하는 패턴은?"
+      },
+      "choices": [
+        {"en": "Composite", "ko": "컴포지트"},
+        {"en": "Bridge", "ko": "브리지"},
+        {"en": "Proxy", "ko": "프록시"},
+        {"en": "Adapter", "ko": "어댑터"}
+      ],
+      "answer": 0,
+      "why": {"en": "A single object and a composite object are treated the same.", "ko": "단일 객체와 복합 객체를 동일하게 취급한다."}
+    }
+  ]
+}

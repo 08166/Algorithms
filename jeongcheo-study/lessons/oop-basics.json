@@ -1,0 +1,244 @@
+{
+  "id": "oop-basics",
+  "title": {"en": "Object-Oriented Programming", "ko": "객체지향 프로그래밍"},
+  "subtitle": {
+    "en": "Structured, procedural, and object-oriented programming, and the parts of an object.",
+    "ko": "구조적, 절차적, 객체지향 프로그래밍의 차이와 객체를 이루는 요소"
+  },
+  "learn": [
+    {"en": "Structured, procedural, object-oriented", "ko": "구조적, 절차적, 객체지향의 차이"},
+    {"en": "Class, object, attribute, method, message", "ko": "클래스, 객체, 속성, 메서드, 메시지"},
+    {"en": "Structured analysis and object-oriented analysis", "ko": "구조적 분석과 객체지향 분석"}
+  ],
+  "metrics": [
+    {"id": "unit", "label": {"en": "Unit", "ko": "단위"}},
+    {"id": "dir", "label": {"en": "Direction", "ko": "방향"}},
+    {"id": "point", "label": {"en": "Point", "ko": "요점"}}
+  ],
+  "nodes": [
+    {"id": "e", "label": {"en": "Entry", "ko": "입구"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "sq", "label": {"en": "Sequence", "ko": "순차"}, "color": "blue", "x": -1.5, "y": 2},
+    {"id": "se", "label": {"en": "Selection", "ko": "선택"}, "color": "orange", "x": 1, "y": 2},
+    {"id": "it", "label": {"en": "Iteration", "ko": "반복"}, "color": "green", "x": 3.5, "y": 2},
+    {"id": "x", "label": {"en": "Exit", "ko": "출구"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "dt", "label": {"en": "Shared data", "ko": "공유 데이터"}, "color": "gray", "x": 1, "y": -1.5},
+    {"id": "f1", "label": "deposit()", "color": "blue", "x": -2, "y": 2.5},
+    {"id": "f2", "label": "withdraw()", "color": "orange", "x": 1, "y": 3},
+    {"id": "f3", "label": "transfer()", "color": "purple", "x": 4, "y": 2.5},
+    {"id": "ac", "label": {"en": "Account", "ko": "계좌 객체"}, "color": "blue", "x": -2.6, "y": 1.8},
+    {"id": "cu", "label": {"en": "Customer", "ko": "고객 객체"}, "color": "green", "x": 1, "y": -1.8},
+    {"id": "bk", "label": {"en": "Bank", "ko": "은행 객체"}, "color": "orange", "x": 3.6, "y": 2.4},
+    {"id": "cl", "label": {"en": "Account class", "ko": "Account 클래스"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "o1", "label": "kim: Account", "color": "blue", "x": -2, "y": 2.5},
+    {"id": "o2", "label": "lee: Account", "color": "green", "x": 1, "y": 3},
+    {"id": "o3", "label": "park: Account", "color": "orange", "x": 4, "y": 2.5},
+    {"id": "big", "label": {"en": "Problem", "ko": "문제"}, "color": "red", "x": 1, "y": -1.5},
+    {"id": "p1", "label": {"en": "Part A", "ko": "부분 A"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "p2", "label": {"en": "Part B", "ko": "부분 B"}, "color": "blue", "x": 1, "y": 3},
+    {"id": "p3", "label": {"en": "Part C", "ko": "부분 C"}, "color": "blue", "x": 4, "y": 2.5}
+  ],
+  "tokens": [
+    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
+    {"id": "c", "label": {"en": "control", "ko": "제어"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Structured", "ko": "구조적"},
+      "kind": "idea",
+      "title": {"en": "Structured programming", "ko": "구조적 프로그래밍"},
+      "body": [
+        {
+          "en": "A program is built from three control structures only: sequence, selection, and iteration. Each block has one entry and one exit.",
+          "ko": "순차(Sequence), 선택(Selection), 반복(Iteration)의 세 가지 제어 구조만으로 프로그램을 만든다. 블록마다 입구와 출구가 하나씩이다."
+        },
+        {
+          "en": "Because GOTO is not used, the flow reads from top to bottom, and the program is easy to understand and debug.",
+          "ko": "GOTO문을 쓰지 않으므로 위에서 아래로 읽힌다. 그래서 이해하기 쉽고 디버깅도 쉽다."
+        }
+      ],
+      "key": {"en": "Sequence, selection, iteration. One entry, one exit. No GOTO.", "ko": "순차, 선택, 반복. 입구 하나, 출구 하나. GOTO 없음."},
+      "metrics": {"unit": {"en": "Control structure", "ko": "제어 구조"}, "point": {"en": "No GOTO", "ko": "GOTO 없음"}},
+      "show": ["e", "sq", "se", "it", "x"],
+      "flows": [
+        {"from": "e", "to": "sq", "color": "gray"},
+        {"from": "sq", "to": "se", "color": "blue"},
+        {"from": "se", "to": "it", "color": "orange"},
+        {"from": "it", "to": "x", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"c": ["e", 0]}},
+        {"at": {"c": ["sq", 0]}},
+        {"at": {"c": ["se", 0]}, "notes": {"se": "if / else"}},
+        {"at": {"c": ["it", 0]}, "notes": {"it": "while"}},
+        {"at": {"c": ["x", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Procedural", "ko": "절차적"},
+      "kind": "problem",
+      "title": {"en": "Procedural programming", "ko": "절차적 프로그래밍"},
+      "body": [
+        {
+          "en": "Commands are listed in order and grouped into functions. The data stays outside the functions.",
+          "ko": "명령을 순서대로 나열하고 함수로 묶는다. 데이터는 함수 바깥에 따로 있다."
+        },
+        {
+          "en": "As the program grows, the number of functions grows quickly, and one function can break data that another one uses. It is also hard to describe the real world this way.",
+          "ko": "규모가 커지면 함수가 빠르게 늘어나고, 한 함수가 다른 함수가 쓰는 데이터를 망가뜨릴 수 있다. 현실 세계의 문제를 그대로 표현하기도 어렵다."
+        }
+      ],
+      "key": {"en": "Functions and data are separate.", "ko": "함수와 데이터가 분리되어 있다."},
+      "metrics": {"unit": {"en": "Function", "ko": "함수"}, "point": {"en": "Data is separate", "ko": "데이터가 따로 있음"}},
+      "show": ["dt", "f1", "f2", "f3"],
+      "flows": [
+        {"from": "f1", "to": "dt", "color": "blue"},
+        {"from": "f2", "to": "dt", "color": "orange"},
+        {"from": "f3", "to": "dt", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"c": ["f1", 0]}},
+        {"at": {"c": ["dt", 0]}, "notes": {"dt": {"en": "changed", "ko": "값 변경"}}},
+        {"at": {"c": ["dt", 0]}, "notes": {"f3": {"en": "unexpected value", "ko": "예상 밖의 값"}}}
+      ]
+    },
+    {
+      "short": {"en": "Object-oriented", "ko": "객체지향"},
+      "kind": "solution",
+      "title": {"en": "Object-oriented programming", "ko": "객체지향 프로그래밍"},
+      "body": [
+        {
+          "en": "Data and the functions that use it are combined into one object. A program is a group of objects that cooperate by sending messages.",
+          "ko": "데이터와 그것을 다루는 함수를 하나의 객체로 묶는다. 프로그램은 메시지를 주고받으며 협력하는 객체들의 모임이다."
+        },
+        {
+          "en": "The object that receives a request handles it with its own data. This raises productivity, reuse, and maintainability, so it suits large projects.",
+          "ko": "요청을 받은 객체는 자기 안의 데이터로 처리한다. 생산성, 재사용성, 유지보수성이 높아 대규모 개발에 알맞다."
+        }
+      ],
+      "key": {"en": "Object = attributes + methods", "ko": "객체 = 속성 + 메서드"},
+      "metrics": {"unit": {"en": "Object", "ko": "객체"}, "point": {"en": "Cooperation by messages", "ko": "메시지로 협력"}},
+      "show": ["ac", "cu", "bk"],
+      "flows": [
+        {"from": "cu", "to": "bk", "color": "orange", "label": {"en": "message", "ko": "메시지"}},
+        {"from": "bk", "to": "ac", "color": "orange", "label": {"en": "message", "ko": "메시지"}}
+      ],
+      "frames": [
+        {"at": {"m": ["cu", 0]}},
+        {"at": {"m": ["bk", 0]}, "notes": {"bk": {"en": "transfer?", "ko": "이체 요청"}}},
+        {"at": {"m": ["ac", 0]}, "notes": {"ac": {"en": "checks its balance", "ko": "자기 잔액 확인"}}},
+        {"at": {"r": ["bk", 0]}},
+        {"at": {"r": ["cu", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Class, object", "ko": "클래스와 객체"},
+      "kind": "idea",
+      "title": {"en": "Class, object, and instance", "ko": "클래스, 객체, 인스턴스"},
+      "body": [
+        {
+          "en": "A class is a type that defines common attributes and behavior. An object is a real thing created from the class.",
+          "ko": "클래스(Class)는 공통된 속성과 행위를 정의한 틀(Type)이다. 객체(Object)는 그 틀로 만든 실체이다."
+        },
+        {
+          "en": "Each object that belongs to a class is called an instance of that class. Objects of one class have the same methods but different attribute values.",
+          "ko": "어떤 클래스에 속한 각각의 객체를 그 클래스의 인스턴스(Instance)라고 한다. 같은 클래스의 객체는 메서드는 같고 속성값은 서로 다르다."
+        }
+      ],
+      "key": {"en": "Class: definition. Object: instance in memory.", "ko": "클래스는 정의, 객체는 메모리에 만들어진 실체이다."},
+      "metrics": {"unit": {"en": "Type → instance", "ko": "틀 → 인스턴스"}},
+      "show": ["cl", "o1", "o2", "o3"],
+      "flows": [
+        {"from": "cl", "to": "o1", "color": "purple", "label": "new"},
+        {"from": "cl", "to": "o2", "color": "purple"},
+        {"from": "cl", "to": "o3", "color": "purple"}
+      ],
+      "frames": [
+        {"notes": {"cl": "balance, deposit()"}},
+        {"notes": {"o1": "balance 100"}},
+        {"notes": {"o1": "balance 100", "o2": "balance 500"}},
+        {"notes": {"o1": "balance 100", "o2": "balance 500", "o3": "balance 0"}}
+      ]
+    },
+    {
+      "short": {"en": "Attribute, method", "ko": "속성과 메서드"},
+      "kind": "idea",
+      "title": {"en": "Attribute, method, and message", "ko": "속성, 메서드, 메시지"},
+      "body": [
+        {
+          "en": "An attribute is a data value that the object holds. A method is a function that expresses the behavior of the object.",
+          "ko": "속성(Attribute)은 객체가 가진 데이터 값이다. 메서드(Method)는 객체의 행위를 나타내는 함수이다."
+        },
+        {
+          "en": "A message is the communication between objects. It asks the receiving object to run one of its methods.",
+          "ko": "메시지(Message)는 객체 사이의 통신이다. 받는 객체에게 메서드를 실행하라고 요청한다."
+        }
+      ],
+      "key": {"en": "Objects ask each other by message and do not touch each other's data.", "ko": "객체는 상대의 데이터를 직접 건드리지 않고 메시지로 부탁한다."},
+      "metrics": {"unit": {"en": "Data, behavior, request", "ko": "데이터, 행위, 요청"}},
+      "show": ["ac", "cu", "bk"],
+      "flows": [
+        {"from": "cu", "to": "ac", "color": "orange", "label": "deposit(50)"},
+        {"from": "ac", "to": "bk", "color": "green", "label": {"en": "report()", "ko": "보고"}}
+      ],
+      "frames": [
+        {"at": {"m": ["cu", 0]}, "notes": {"ac": "balance 100"}},
+        {"at": {"m": ["ac", 0]}, "notes": {"ac": {"en": "deposit() runs", "ko": "deposit() 실행"}}},
+        {"at": {"r": ["cu", 0]}, "notes": {"ac": "balance 150"}}
+      ]
+    },
+    {
+      "short": {"en": "Analysis", "ko": "분석 기법"},
+      "kind": "recap",
+      "title": {"en": "Structured and object-oriented analysis", "ko": "구조적 분석과 객체지향 분석"},
+      "body": [
+        {
+          "en": "Structured analysis divides a large problem into smaller functions, from top to bottom.",
+          "ko": "구조적 분석은 큰 문제를 작은 기능(모듈)으로 쪼갠다. 위에서 아래로 내려가는 하향식(Top-down)이다."
+        },
+        {
+          "en": "Object-oriented analysis first makes objects that solve small problems, and combines them into a larger one.",
+          "ko": "객체지향 분석은 작은 문제를 푸는 객체를 먼저 만들고, 이들을 조합해 큰 문제를 푼다."
+        }
+      ],
+      "key": {"en": "Structured: divide. Object-oriented: combine.", "ko": "구조적 분석은 분할, 객체지향 분석은 조합이다."},
+      "metrics": {"unit": {"en": "Function / object", "ko": "기능 / 객체"}, "dir": {"en": "Down / up", "ko": "하향 / 상향"}},
+      "show": ["big", "p1", "p2", "p3"],
+      "flows": [
+        {"from": "big", "to": "p1", "color": "blue"},
+        {"from": "big", "to": "p2", "color": "blue"},
+        {"from": "big", "to": "p3", "color": "blue"}
+      ],
+      "frames": [
+        {"notes": {"big": {"en": "divide", "ko": "분할"}}},
+        {
+          "notes": {"p1": {"en": "function", "ko": "기능"}, "p2": {"en": "function", "ko": "기능"}, "p3": {"en": "function", "ko": "기능"}}
+        },
+        {"notes": {"p1": {"en": "object", "ko": "객체"}, "p2": {"en": "object", "ko": "객체"}, "p3": {"en": "object", "ko": "객체"}}},
+        {"notes": {"big": {"en": "combine", "ko": "조합"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is a basic structure of structured programming?", "ko": "구조적 프로그래밍의 기본 구조에 해당하는 것은?"},
+      "choices": [{"en": "Inheritance", "ko": "상속"}, {"en": "Iteration", "ko": "반복"}, {"en": "Message", "ko": "메시지"}, "GOTO"],
+      "answer": 1,
+      "why": {"en": "The three structures are sequence, selection, and iteration.", "ko": "기본 구조는 순차, 선택, 반복이다."}
+    },
+    {
+      "q": {
+        "en": "Three accounts are created from one Account class. What is each account called?",
+        "ko": "Account 클래스 하나로 계좌 세 개를 만들었다. 각각의 계좌를 부르는 말은?"
+      },
+      "choices": [
+        {"en": "Superclass", "ko": "상위 클래스"},
+        {"en": "Method", "ko": "메서드"},
+        {"en": "Instance", "ko": "인스턴스"},
+        {"en": "Message", "ko": "메시지"}
+      ],
+      "answer": 2,
+      "why": {"en": "An object that belongs to a class is an instance of it.", "ko": "클래스에 속한 각각의 객체가 인스턴스이다."}
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "id": "behavioral-patterns-2",
+  "title": {"en": "Behavioral Patterns II", "ko": "행위 패턴 2"},
+  "subtitle": {
+    "en": "Template Method, Interpreter, Observer, Visitor, and Mediator, and a review of all 23.",
+    "ko": "템플릿 메서드, 해석자, 감시자, 방문자, 중재자 패턴과 23가지 패턴 정리"
+  },
+  "learn": [
+    {"en": "Template Method and Interpreter", "ko": "템플릿 메서드, 해석자"},
+    {"en": "Observer", "ko": "감시자(옵저버)"},
+    {"en": "Visitor and Mediator", "ko": "방문자, 중재자"},
+    {"en": "Choosing a pattern from its keyword", "ko": "핵심어로 패턴 고르기"}
+  ],
+  "metrics": [
+    {"id": "how", "label": {"en": "How", "ko": "방법"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}},
+    {"id": "ex", "label": {"en": "Example", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "te", "label": {"en": "move() skeleton", "ko": "move() 뼈대"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "w", "label": {"en": "Knight", "ko": "기사"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "d", "label": {"en": "Dragon", "ko": "용"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "pl", "label": "+", "color": "purple", "x": 1, "y": -1.5},
+    {"id": "n1", "label": "3", "color": "blue", "x": -1.6, "y": 1.6},
+    {"id": "mu", "label": "×", "color": "purple", "x": 3.6, "y": 1.6},
+    {"id": "n2", "label": "4", "color": "blue", "x": 2, "y": 4.8},
+    {"id": "n3", "label": "2", "color": "blue", "x": 6, "y": 4.4},
+    {"id": "sb", "label": {"en": "Stock price", "ko": "주가(주체)"}, "color": "red", "x": 1, "y": -1.5},
+    {"id": "o1", "label": {"en": "Chart", "ko": "차트"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "o2", "label": {"en": "Alert", "ko": "알림"}, "color": "green", "x": 1, "y": 3},
+    {"id": "o3", "label": {"en": "Trading", "ko": "매매 화면"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "vi", "label": {"en": "Tax visitor", "ko": "세금 방문자"}, "color": "orange", "x": 1, "y": -1.5},
+    {"id": "i1", "label": {"en": "Book", "ko": "책"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "i2", "label": {"en": "Food", "ko": "식품"}, "color": "green", "x": 1, "y": 3},
+    {"id": "i3", "label": {"en": "Device", "ko": "전자기기"}, "color": "purple", "x": 4, "y": 2.5},
+    {"id": "me", "label": {"en": "Control tower", "ko": "관제탑"}, "color": "orange", "x": 1, "y": 1.4},
+    {"id": "p1", "label": {"en": "Plane A", "ko": "비행기 A"}, "color": "blue", "x": -2.4, "y": 1},
+    {"id": "p2", "label": {"en": "Plane B", "ko": "비행기 B"}, "color": "blue", "x": 1, "y": -2.2},
+    {"id": "p3", "label": {"en": "Plane C", "ko": "비행기 C"}, "color": "blue", "x": 4.4, "y": 1.6},
+    {"id": "p4", "label": {"en": "Plane D", "ko": "비행기 D"}, "color": "blue", "x": 1.2, "y": 5},
+    {"id": "c", "label": {"en": "Creational", "ko": "생성 5"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s", "label": {"en": "Structural", "ko": "구조 7"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "b", "label": {"en": "Behavioral", "ko": "행위 11"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "e", "label": {"en": "event", "ko": "알림"}, "color": "red"},
+    {"id": "v", "label": {"en": "visit", "ko": "방문"}, "color": "orange"},
+    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Template Method", "ko": "템플릿 메서드"},
+      "kind": "solution",
+      "title": {"en": "Template Method", "ko": "템플릿 메서드 패턴"},
+      "body": [
+        {
+          "en": "The superclass defines only the skeleton of an algorithm, and the details of each step are left to the subclasses.",
+          "ko": "상위 클래스에는 알고리즘의 뼈대만 정의하고, 각 단계의 구체적인 처리는 하위 클래스로 미룬다."
+        },
+        {"en": "The order of the steps stays the same, so the common part is reused.", "ko": "단계의 순서는 그대로이므로 공통된 부분을 재사용할 수 있다."}
+      ],
+      "key": {"en": "Skeleton in the superclass, details in the subclass", "ko": "뼈대는 상위, 세부는 하위"},
+      "metrics": {
+        "how": {"en": "Defer steps", "ko": "단계를 하위로 미룸"},
+        "key": {"en": "Skeleton", "ko": "뼈대"},
+        "ex": {"en": "Character movement", "ko": "캐릭터 이동"}
+      },
+      "show": ["te", "w", "d"],
+      "flows": [{"from": "te", "to": "w", "color": "blue"}, {"from": "te", "to": "d", "color": "orange"}],
+      "frames": [
+        {"notes": {"te": {"en": "prepare → step → stop", "ko": "준비 → 이동 → 정지"}}},
+        {"notes": {"w": {"en": "step: walk", "ko": "이동: 걷기"}}},
+        {"notes": {"d": {"en": "step: fly", "ko": "이동: 날기"}}}
+      ]
+    },
+    {
+      "short": {"en": "Interpreter", "ko": "해석자"},
+      "kind": "solution",
+      "title": {"en": "Interpreter", "ko": "해석자 패턴"},
+      "body": [
+        {
+          "en": "It defines a representation for the grammar of a language and an interpreter that uses it to interpret sentences.",
+          "ko": "언어의 문법을 나타내는 표현 수단을 정의하고, 그것으로 문장을 해석하는 해석기를 정의한다."
+        },
+        {
+          "en": "The expression 3 + 4 × 2 becomes a tree, and each node interprets itself.",
+          "ko": "3 + 4 × 2라는 식은 트리가 되고, 각 노드가 자기 부분을 해석한다."
+        }
+      ],
+      "key": {"en": "Grammar as classes", "ko": "문법을 클래스로 표현"},
+      "metrics": {
+        "how": {"en": "Interpret a grammar", "ko": "문법 해석"},
+        "key": {"en": "Grammar", "ko": "문법"},
+        "ex": {"en": "SQL, formula", "ko": "SQL, 수식"}
+      },
+      "show": ["pl", "n1", "mu", "n2", "n3"],
+      "flows": [
+        {"from": "pl", "to": "n1", "color": "blue"},
+        {"from": "pl", "to": "mu", "color": "purple"},
+        {"from": "mu", "to": "n2", "color": "blue"},
+        {"from": "mu", "to": "n3", "color": "blue"}
+      ],
+      "frames": [{"notes": {"pl": "3 + 4 × 2"}}, {"notes": {"mu": "4 × 2 = 8"}}, {"notes": {"mu": "8", "pl": "3 + 8 = 11"}}]
+    },
+    {
+      "short": {"en": "Observer", "ko": "감시자"},
+      "kind": "solution",
+      "title": {"en": "Observer", "ko": "감시자(옵저버) 패턴"},
+      "body": [
+        {
+          "en": "When the state of one object (subject) changes, the registered observers are notified and updated automatically.",
+          "ko": "한 객체(주체, Subject)의 상태가 바뀌면 등록된 관찰자(Observer)들에게 알려 자동으로 갱신되게 한다."
+        },
+        {
+          "en": "It defines a one-to-many dependency and works by publish-subscribe. The subject and observers stay loosely coupled.",
+          "ko": "일대다(1:N) 의존 관계를 정의하는 발행-구독 방식이다. 주체와 관찰자는 느슨하게 결합된다."
+        }
+      ],
+      "key": {"en": "One changes, many are notified", "ko": "하나가 바뀌면 여럿에게 통지"},
+      "metrics": {
+        "how": {"en": "Notify", "ko": "통지"},
+        "key": {"en": "One-to-many", "ko": "일대다"},
+        "ex": {"en": "Stock price alert", "ko": "주가 알림"}
+      },
+      "show": ["sb", "o1", "o2", "o3"],
+      "flows": [
+        {"from": "sb", "to": "o1", "color": "red"},
+        {"from": "sb", "to": "o2", "color": "red"},
+        {"from": "sb", "to": "o3", "color": "red"}
+      ],
+      "frames": [
+        {
+          "notes": {"o1": {"en": "registered", "ko": "등록"}, "o2": {"en": "registered", "ko": "등록"}, "o3": {"en": "registered", "ko": "등록"}}
+        },
+        {"at": {"e": ["sb", 0]}, "notes": {"sb": {"en": "price changed", "ko": "주가 변경"}}},
+        {
+          "at": {"e": ["o1", 0]},
+          "notes": {"o1": {"en": "updated", "ko": "갱신"}, "o2": {"en": "updated", "ko": "갱신"}, "o3": {"en": "updated", "ko": "갱신"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Visitor", "ko": "방문자"},
+      "kind": "solution",
+      "title": {"en": "Visitor", "ko": "방문자 패턴"},
+      "body": [
+        {
+          "en": "The operation is separated into its own class, and it visits each element of a structure to do the work.",
+          "ko": "처리 기능을 별도의 클래스로 분리하고, 그 클래스가 구조를 이루는 각 원소를 방문해 처리한다."
+        },
+        {
+          "en": "A new operation can be defined without changing the classes of the elements.",
+          "ko": "원소의 클래스를 바꾸지 않고도 새로운 연산을 정의할 수 있다."
+        }
+      ],
+      "key": {"en": "New operation, unchanged elements", "ko": "원소는 그대로, 연산만 추가"},
+      "metrics": {
+        "how": {"en": "Visit each element", "ko": "원소를 방문"},
+        "key": {"en": "Separate operation", "ko": "연산 분리"},
+        "ex": {"en": "Tax, discount", "ko": "세금, 할인 계산"}
+      },
+      "show": ["vi", "i1", "i2", "i3"],
+      "flows": [
+        {"from": "vi", "to": "i1", "color": "orange"},
+        {"from": "vi", "to": "i2", "color": "orange"},
+        {"from": "vi", "to": "i3", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"v": ["vi", 0]}},
+        {"at": {"v": ["i1", 0]}, "notes": {"i1": {"en": "tax 0%", "ko": "세금 0%"}}},
+        {"at": {"v": ["i2", 0]}, "notes": {"i2": {"en": "tax 5%", "ko": "세금 5%"}}},
+        {"at": {"v": ["i3", 0]}, "notes": {"i3": {"en": "tax 10%", "ko": "세금 10%"}}}
+      ]
+    },
+    {
+      "short": {"en": "Mediator", "ko": "중재자"},
+      "kind": "solution",
+      "title": {"en": "Mediator", "ko": "중재자 패턴"},
+      "body": [
+        {
+          "en": "The interaction between objects is encapsulated in one mediator, so the objects do not refer to each other directly.",
+          "ko": "객체들의 상호작용을 중재자 하나에 캡슐화해, 객체들이 서로 직접 참조하지 않게 한다."
+        },
+        {
+          "en": "Four objects would need up to six direct connections. With a mediator, each object knows only one.",
+          "ko": "객체 넷이 직접 연결되면 연결이 최대 여섯 개 필요하다. 중재자를 두면 객체마다 하나만 알면 된다."
+        }
+      ],
+      "key": {"en": "Many-to-many becomes one-to-many", "ko": "다대다 관계를 일대다로"},
+      "metrics": {
+        "how": {"en": "Go through the mediator", "ko": "중재자를 거침"},
+        "key": {"en": "Lower coupling", "ko": "결합도 감소"},
+        "ex": {"en": "Control tower, chat room", "ko": "관제탑, 채팅방"}
+      },
+      "show": ["me", "p1", "p2", "p3", "p4"],
+      "flows": [
+        {"from": "p1", "to": "me", "color": "blue"},
+        {"from": "p2", "to": "me", "color": "blue"},
+        {"from": "p3", "to": "me", "color": "blue"},
+        {"from": "p4", "to": "me", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"m": ["p1", 0]}, "notes": {"p1": {"en": "landing?", "ko": "착륙 요청"}}},
+        {"at": {"m": ["me", 0]}, "notes": {"me": {"en": "coordinates", "ko": "조정"}}},
+        {"at": {"m": ["p3", 0]}, "notes": {"p3": {"en": "wait", "ko": "대기"}}},
+        {"at": {"m": ["me", 0]}},
+        {"at": {"m": ["p1", 0]}, "notes": {"p1": {"en": "land", "ko": "착륙"}}}
+      ]
+    },
+    {
+      "short": {"en": "All 23", "ko": "전체 정리"},
+      "kind": "recap",
+      "title": {"en": "Choosing by keyword", "ko": "핵심어로 고르기"},
+      "body": [
+        {
+          "en": "Creational: Factory Method, Abstract Factory, Builder, Prototype, Singleton. Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.",
+          "ko": "생성: 팩토리 메서드, 추상 팩토리, 빌더, 프로토타입, 싱글턴. 구조: 어댑터, 브리지, 컴포지트, 데코레이터, 퍼사드, 플라이웨이트, 프록시."
+        },
+        {
+          "en": "Behavioral: Chain of Responsibility, Command, Iterator, Memento, State, Strategy, Template Method, Interpreter, Observer, Visitor, Mediator.",
+          "ko": "행위: 책임 연쇄, 명령, 반복자, 기록, 상태, 전략, 템플릿 메서드, 해석자, 감시자, 방문자, 중재자."
+        }
+      ],
+      "key": {"en": "Learn the 5 and the 7. Everything else is behavioral.", "ko": "생성 5개와 구조 7개를 외우면 나머지는 모두 행위 패턴이다."},
+      "metrics": {"key": "5 + 7 + 11"},
+      "show": ["c", "s", "b"],
+      "frames": [
+        {"notes": {"c": {"en": "make", "ko": "생성"}}},
+        {"notes": {"s": {"en": "combine", "ko": "조합"}}},
+        {"notes": {"b": {"en": "interact", "ko": "상호작용"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "When new weather data arrives, every registered screen is updated automatically. Which pattern is this?",
+        "ko": "새 날씨 정보가 들어오면 등록된 모든 화면이 자동으로 갱신된다. 어떤 패턴인가?"
+      },
+      "choices": [
+        {"en": "Mediator", "ko": "중재자"},
+        {"en": "Observer", "ko": "감시자"},
+        {"en": "Visitor", "ko": "방문자"},
+        {"en": "Template Method", "ko": "템플릿 메서드"}
+      ],
+      "answer": 1,
+      "why": {"en": "The subject notifies its observers in a one-to-many relation.", "ko": "주체가 일대다 관계의 관찰자들에게 통지한다."}
+    },
+    {
+      "q": {"en": "Which one is NOT a behavioral pattern?", "ko": "행위 패턴이 아닌 것은?"},
+      "choices": [
+        {"en": "Iterator", "ko": "반복자"},
+        {"en": "Mediator", "ko": "중재자"},
+        {"en": "Bridge", "ko": "브리지"},
+        {"en": "Visitor", "ko": "방문자"}
+      ],
+      "answer": 2,
+      "why": {"en": "Bridge is structural.", "ko": "브리지는 구조 패턴이다."}
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "design-pattern",
+  "title": {"en": "Design Patterns", "ko": "디자인 패턴"},
+  "subtitle": {
+    "en": "What a design pattern is, how it is described, and how the 23 GoF patterns are grouped.",
+    "ko": "디자인 패턴의 뜻, 기술하는 방법, GoF 23가지 패턴의 분류"
+  },
+  "learn": [
+    {"en": "Strengths and limits", "ko": "장점과 한계"},
+    {"en": "Name, problem, solution, result", "ko": "이름, 문제, 해법, 결과"},
+    {"en": "5 creational, 7 structural, 11 behavioral", "ko": "생성 5, 구조 7, 행위 11"},
+    {"en": "Architecture pattern and design pattern", "ko": "아키텍처 패턴과 디자인 패턴"}
+  ],
+  "metrics": [
+    {"id": "what", "label": {"en": "About", "ko": "다루는 것"}},
+    {"id": "n", "label": {"en": "Count", "ko": "개수"}},
+    {"id": "point", "label": {"en": "Point", "ko": "요점"}}
+  ],
+  "nodes": [
+    {"id": "pr", "label": {"en": "Recurring problem", "ko": "반복되는 문제"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "pt", "label": {"en": "Pattern", "ko": "패턴"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "so", "label": {"en": "My design", "ko": "내 설계"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n", "label": {"en": "Name", "ko": "패턴 이름"}, "color": "purple", "x": -4, "y": 2},
+    {"id": "p", "label": {"en": "Problem", "ko": "문제"}, "color": "red", "x": -1.2, "y": 2},
+    {"id": "s", "label": {"en": "Solution", "ko": "해법"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "r", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "g", "label": "GoF 23", "color": "purple", "x": 1, "y": -1.5},
+    {"id": "c", "label": {"en": "Creational", "ko": "생성 패턴"}, "color": "orange", "x": -2, "y": 2.5},
+    {"id": "t", "label": {"en": "Structural", "ko": "구조 패턴"}, "color": "blue", "x": 1, "y": 3},
+    {"id": "b", "label": {"en": "Behavioral", "ko": "행위 패턴"}, "color": "green", "x": 4, "y": 2.5},
+    {"id": "ar", "label": {"en": "Whole system", "ko": "시스템 전체"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "su", "label": {"en": "Subsystem", "ko": "서브시스템"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "x", "label": {"en": "apply", "ko": "적용"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Pattern", "ko": "패턴"},
+      "kind": "idea",
+      "title": {"en": "A named solution to a common problem", "ko": "반복되는 문제의 해결책"},
+      "body": [
+        {
+          "en": "A design pattern is a template for a design problem that appears repeatedly in software development.",
+          "ko": "디자인 패턴(Design Pattern)은 소프트웨어를 설계할 때 되풀이되는 문제의 해결 방법을 유형별로 정리한 설계 템플릿이다."
+        },
+        {
+          "en": "It is not finished code. You adapt the idea to your own situation.",
+          "ko": "완성된 코드가 아니다. 해결 방식을 가져와 내 상황에 맞게 적용한다."
+        }
+      ],
+      "key": {"en": "Reuse the design, not the code.", "ko": "코드가 아니라 설계를 재사용한다."},
+      "metrics": {"what": {"en": "Design template", "ko": "설계 템플릿"}},
+      "show": ["pr", "pt", "so"],
+      "flows": [{"from": "pr", "to": "pt", "color": "red"}, {"from": "pt", "to": "so", "color": "green"}],
+      "frames": [
+        {"at": {"x": ["pr", 0]}},
+        {"at": {"x": ["pt", 0]}, "notes": {"pt": {"en": "proven solution", "ko": "검증된 해법"}}},
+        {"at": {"x": ["so", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Trade-off", "ko": "장단점"},
+      "kind": "problem",
+      "title": {"en": "Strengths and limits", "ko": "장점과 단점"},
+      "body": [
+        {
+          "en": "Strengths: developers share a vocabulary, the structure is easier to grasp, design changes are handled flexibly, and time and cost are saved.",
+          "ko": "장점: 개발자끼리 의사소통이 쉽고, 구조를 파악하기 쉬우며, 설계 변경에 유연하게 대처하고, 시간과 비용을 줄인다."
+        },
+        {
+          "en": "Limits: there is an initial cost to learn them, they focus on object-oriented design, and overuse makes the code more complex.",
+          "ko": "단점: 배우는 데 초기 비용이 들고, 객체지향 설계와 구현 위주로 쓰이며, 남용하면 코드가 오히려 복잡해진다."
+        }
+      ],
+      "key": {"en": "A pattern is not always the right answer.", "ko": "패턴이 언제나 정답은 아니다."},
+      "metrics": {"point": {"en": "Benefit and cost", "ko": "이점과 비용"}},
+      "show": ["pr", "pt", "so"],
+      "flows": [{"from": "pr", "to": "pt", "color": "red"}, {"from": "pt", "to": "so", "color": "green"}],
+      "frames": [
+        {"notes": {"so": {"en": "clear structure", "ko": "명확한 구조"}}},
+        {"notes": {"pt": {"en": "cost of learning", "ko": "학습 비용"}}},
+        {"notes": {"pr": {"en": "simple problem", "ko": "단순한 문제"}, "so": {"en": "needlessly complex", "ko": "불필요하게 복잡"}}}
+      ]
+    },
+    {
+      "short": {"en": "Elements", "ko": "구성 요소"},
+      "kind": "idea",
+      "title": {"en": "Elements of a pattern", "ko": "디자인 패턴의 구성 요소"},
+      "body": [
+        {
+          "en": "Required: name (what to call it), problem (when to use it), solution (the parts, their relations, and collaboration), result (benefits and effects).",
+          "ko": "필수 요소: 이름(부르는 말과 유형), 문제(쓰이는 배경과 해결할 문제), 해법(요소들의 관계와 협동 과정), 결과(얻는 이점과 영향)."
+        },
+        {
+          "en": "Additional: known uses, sample code, and the principle or rationale behind it.",
+          "ko": "추가 요소: 알려진 사례, 샘플 코드, 원리와 정당성, 근거."
+        }
+      ],
+      "key": {"en": "Name, problem, solution, result", "ko": "이름, 문제, 해법, 결과"},
+      "metrics": {"n": {"en": "4 required", "ko": "필수 4가지"}},
+      "show": ["n", "p", "s", "r"],
+      "flows": [
+        {"from": "n", "to": "p", "color": "purple"},
+        {"from": "p", "to": "s", "color": "red"},
+        {"from": "s", "to": "r", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"x": ["n", 0]}, "notes": {"n": "Observer"}},
+        {"at": {"x": ["p", 0]}, "notes": {"p": {"en": "many must be told", "ko": "여럿에게 알려야 함"}}},
+        {"at": {"x": ["s", 0]}, "notes": {"s": {"en": "subject + observers", "ko": "주체 + 관찰자"}}},
+        {"at": {"x": ["r", 0]}, "notes": {"r": {"en": "loose coupling", "ko": "느슨한 결합"}}}
+      ]
+    },
+    {
+      "short": {"en": "When", "ko": "활용"},
+      "kind": "idea",
+      "title": {"en": "When to use a pattern", "ko": "디자인 패턴의 활용"},
+      "body": [
+        {
+          "en": "Patterns can be used when developing new software, redeveloping existing software, or adding a function to it.",
+          "ko": "새 소프트웨어를 개발할 때, 기존 소프트웨어를 재개발할 때, 기존 소프트웨어에 기능을 추가할 때 쓸 수 있다."
+        },
+        {
+          "en": "Consider three things: does it fit the situation, does the code stay readable and maintainable, and is the performance acceptable?",
+          "ko": "세 가지를 따져 본다. 상황에 맞는가, 코드의 가독성과 유지보수성이 유지되는가, 성능과 효율성이 괜찮은가?"
+        }
+      ],
+      "metrics": {"point": {"en": "Fit, readability, performance", "ko": "적합성, 가독성, 성능"}},
+      "show": ["pr", "pt", "so"],
+      "flows": [{"from": "pr", "to": "pt", "color": "red"}, {"from": "pt", "to": "so", "color": "green"}],
+      "frames": [
+        {"notes": {"pr": {"en": "fits?", "ko": "상황에 맞는가"}}},
+        {"notes": {"pt": {"en": "readable?", "ko": "읽기 쉬운가"}}},
+        {"notes": {"so": {"en": "fast enough?", "ko": "성능은 괜찮은가"}}}
+      ]
+    },
+    {
+      "short": "GoF",
+      "kind": "idea",
+      "title": {"en": "The 23 GoF patterns", "ko": "GoF의 23가지 패턴"},
+      "body": [
+        {
+          "en": "GoF (Gang of Four) refers to Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides, who organized 23 patterns.",
+          "ko": "GoF(Gang of Four)는 23가지 패턴을 정리한 에릭 감마, 리처드 헬름, 랄프 존슨, 존 블리시디스를 가리킨다."
+        },
+        {
+          "en": "Creational patterns deal with making objects, structural patterns with combining them, and behavioral patterns with their interaction and responsibility.",
+          "ko": "생성 패턴은 객체를 만드는 일, 구조 패턴은 객체를 조합하는 일, 행위 패턴은 객체의 상호작용과 책임 분배를 다룬다."
+        }
+      ],
+      "key": {"en": "Creational 5 + structural 7 + behavioral 11 = 23", "ko": "생성 5 + 구조 7 + 행위 11 = 23"},
+      "metrics": {"what": {"en": "Make, combine, interact", "ko": "생성, 조합, 상호작용"}, "n": "5 + 7 + 11"},
+      "show": ["g", "c", "t", "b"],
+      "flows": [
+        {"from": "g", "to": "c", "color": "orange"},
+        {"from": "g", "to": "t", "color": "blue"},
+        {"from": "g", "to": "b", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"x": ["g", 0]}},
+        {"at": {"x": ["c", 0]}, "notes": {"c": {"en": "5: make", "ko": "5가지: 생성"}}},
+        {"at": {"x": ["t", 0]}, "notes": {"t": {"en": "7: combine", "ko": "7가지: 조합"}}},
+        {"at": {"x": ["b", 0]}, "notes": {"b": {"en": "11: interact", "ko": "11가지: 상호작용"}}}
+      ]
+    },
+    {
+      "short": {"en": "Scope", "ko": "범위"},
+      "kind": "recap",
+      "title": {"en": "Architecture pattern and design pattern", "ko": "아키텍처 패턴과 디자인 패턴"},
+      "body": [
+        {
+          "en": "An architecture pattern is a reference model for the structure of the whole system and is used in high-level design.",
+          "ko": "아키텍처 패턴은 시스템 전체 구조를 설계하는 참조 모델이며 상위 설계에 쓰인다."
+        },
+        {
+          "en": "A design pattern is a reference model for the components inside a subsystem and the relations between them.",
+          "ko": "디자인 패턴은 서브시스템 안의 컴포넌트와 그 관계를 구성하는 참조 모델이다."
+        }
+      ],
+      "key": {"en": "Architecture pattern: whole. Design pattern: part.", "ko": "아키텍처 패턴은 전체, 디자인 패턴은 부분이다."},
+      "metrics": {"what": {"en": "Whole / part", "ko": "전체 / 부분"}},
+      "show": ["ar", "su"],
+      "flows": [{"from": "ar", "to": "su", "color": "blue"}],
+      "frames": [
+        {"notes": {"ar": {"en": "MVC, layered", "ko": "MVC, 레이어"}}},
+        {"notes": {"su": {"en": "Factory, Observer", "ko": "팩토리, 옵저버"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is a required element when describing a design pattern?", "ko": "디자인 패턴을 기술할 때 필수 요소인 것은?"},
+      "choices": [
+        {"en": "Sample code", "ko": "샘플 코드"},
+        {"en": "Known uses", "ko": "알려진 사례"},
+        {"en": "Result", "ko": "결과"},
+        {"en": "Development schedule", "ko": "개발 일정"}
+      ],
+      "answer": 2,
+      "why": {"en": "Name, problem, solution, and result are required.", "ko": "이름, 문제, 해법, 결과가 필수 요소이다."}
+    },
+    {
+      "q": {"en": "How many structural patterns are there in GoF?", "ko": "GoF의 구조 패턴은 모두 몇 가지인가?"},
+      "choices": ["5", "7", "11", "23"],
+      "answer": 1,
+      "why": {"en": "Creational 5, structural 7, behavioral 11.", "ko": "생성 5, 구조 7, 행위 11이다."}
+    }
+  ]
+}

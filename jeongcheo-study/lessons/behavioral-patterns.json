@@ -1,0 +1,269 @@
+{
+  "id": "behavioral-patterns",
+  "title": {"en": "Behavioral Patterns I", "ko": "행위 패턴 1"},
+  "subtitle": {"en": "Chain of Responsibility, Command, Iterator, Memento, State, and Strategy.", "ko": "책임 연쇄, 명령, 반복자, 기록, 상태, 전략 패턴"},
+  "learn": [
+    {"en": "Passing a request along: Chain of Responsibility", "ko": "요청을 넘기는 책임 연쇄"},
+    {"en": "Requests as objects: Command", "ko": "요청을 객체로 만드는 명령"},
+    {"en": "Iterator and Memento", "ko": "반복자, 기록"},
+    {"en": "State and Strategy", "ko": "상태, 전략"}
+  ],
+  "metrics": [
+    {"id": "how", "label": {"en": "How", "ko": "방법"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}},
+    {"id": "ex", "label": {"en": "Example", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "h1", "label": {"en": "Staff", "ko": "담당자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "h2", "label": {"en": "Manager", "ko": "팀장"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "h3", "label": {"en": "Director", "ko": "부서장"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "bt", "label": {"en": "Button", "ko": "버튼"}, "color": "gray", "x": -3.4, "y": 1.8},
+    {"id": "cm", "label": {"en": "Command", "ko": "명령 객체"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "rc", "label": {"en": "Document", "ko": "문서"}, "color": "blue", "x": 3.4, "y": 1.8},
+    {"id": "lg", "label": {"en": "Log", "ko": "로그"}, "color": "green", "x": 0, "y": 5},
+    {"id": "it", "label": {"en": "Iterator", "ko": "반복자"}, "color": "orange", "x": 1, "y": -1.5},
+    {"id": "e1", "label": {"en": "Item 1", "ko": "원소 1"}, "color": "blue", "x": -2.4, "y": 2.2},
+    {"id": "e2", "label": {"en": "Item 2", "ko": "원소 2"}, "color": "blue", "x": 0.6, "y": 3.2},
+    {"id": "e3", "label": {"en": "Item 3", "ko": "원소 3"}, "color": "blue", "x": 3.8, "y": 2.6},
+    {"id": "ed", "label": {"en": "Editor", "ko": "편집기"}, "color": "blue", "x": -3, "y": 1.8},
+    {"id": "s1", "label": {"en": "Snapshot 1", "ko": "상태 1"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "s2", "label": {"en": "Snapshot 2", "ko": "상태 2"}, "color": "gray", "x": 3.4, "y": 1.8},
+    {"id": "lo", "label": {"en": "Locked", "ko": "잠김"}, "color": "red", "x": -2.6, "y": 1.8},
+    {"id": "un", "label": {"en": "Unlocked", "ko": "열림"}, "color": "green", "x": 2.6, "y": 1.8},
+    {"id": "nv", "label": {"en": "Navigation", "ko": "길찾기"}, "color": "gray", "x": 1, "y": -1.5},
+    {"id": "g1", "label": {"en": "Car route", "ko": "자동차 경로"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "g2", "label": {"en": "Bus route", "ko": "버스 경로"}, "color": "green", "x": 1, "y": 3},
+    {"id": "g3", "label": {"en": "Walking route", "ko": "도보 경로"}, "color": "orange", "x": 4, "y": 2.5}
+  ],
+  "tokens": [
+    {"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "p", "label": {"en": "position", "ko": "현재 위치"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Behavioral", "ko": "행위 패턴"},
+      "kind": "idea",
+      "title": {"en": "What behavioral patterns do", "ko": "행위 패턴의 역할"},
+      "body": [
+        {
+          "en": "Behavioral patterns define how objects interact and how responsibility is distributed among them.",
+          "ko": "행위 패턴은 객체들이 상호작용하는 방법과 책임을 나누는 방법을 정의한다."
+        },
+        {
+          "en": "They deal with message exchange and algorithms. There are 11 of them, the most in GoF.",
+          "ko": "메시지 교환과 알고리즘을 다룬다. 모두 11가지로 GoF에서 가장 많다."
+        }
+      ],
+      "key": {"en": "Interaction and responsibility", "ko": "상호작용과 책임 분배"},
+      "metrics": {"key": {"en": "11 patterns", "ko": "11가지"}},
+      "show": ["h1", "h2", "h3"],
+      "flows": [{"from": "h1", "to": "h2", "color": "blue"}, {"from": "h2", "to": "h3", "color": "orange"}],
+      "frames": [{"at": {"r": ["h1", 0]}}, {"at": {"r": ["h2", 0]}}, {"at": {"r": ["h3", 0]}}]
+    },
+    {
+      "short": {"en": "Chain", "ko": "책임 연쇄"},
+      "kind": "solution",
+      "title": {"en": "Chain of Responsibility", "ko": "책임 연쇄 패턴"},
+      "body": [
+        {
+          "en": "Two or more objects can handle a request. If one cannot, it passes the request to the next object in the chain.",
+          "ko": "요청을 처리할 수 있는 객체가 둘 이상 있고, 한 객체가 처리하지 못하면 다음 객체로 넘긴다."
+        },
+        {
+          "en": "The sender does not need to know who will handle it, and handlers can be added or removed easily.",
+          "ko": "요청하는 쪽은 누가 처리할지 몰라도 된다. 처리 객체를 추가하거나 빼기도 쉽다."
+        }
+      ],
+      "key": {"en": "Pass it along until someone handles it", "ko": "해결될 때까지 고리를 따라 전달"},
+      "metrics": {
+        "how": {"en": "Pass to the next", "ko": "다음으로 전달"},
+        "key": {"en": "Chain", "ko": "고리"},
+        "ex": {"en": "Approval, login", "ko": "결재, 로그인"}
+      },
+      "show": ["h1", "h2", "h3"],
+      "flows": [{"from": "h1", "to": "h2", "color": "blue"}, {"from": "h2", "to": "h3", "color": "orange"}],
+      "frames": [
+        {"at": {"r": ["h1", 0]}, "notes": {"h1": {"en": "up to 100", "ko": "100만 원까지"}}},
+        {"at": {"r": ["h2", 0]}, "notes": {"h2": {"en": "up to 500", "ko": "500만 원까지"}}},
+        {"at": {"r": ["h3", 0]}, "notes": {"h3": {"en": "approved", "ko": "승인"}}}
+      ]
+    },
+    {
+      "short": {"en": "Command", "ko": "명령"},
+      "kind": "solution",
+      "title": {"en": "Command", "ko": "명령 패턴"},
+      "body": [
+        {
+          "en": "A request is encapsulated as an object, so it can be stored, logged, reused, and undone.",
+          "ko": "요청을 객체로 캡슐화한다. 그래서 요청을 저장하고, 로그에 남기고, 재사용하고, 취소할 수 있다."
+        },
+        {
+          "en": "The button knows only execute(). It does not know which document or operation is behind it.",
+          "ko": "버튼은 execute()만 안다. 뒤에 어떤 문서와 연산이 있는지는 모른다."
+        }
+      ],
+      "key": {"en": "Request → object. Undo, log.", "ko": "요청을 객체로, 취소와 로그"},
+      "metrics": {
+        "how": {"en": "Encapsulate a request", "ko": "요청의 캡슐화"},
+        "key": {"en": "Undo, log", "ko": "취소, 로그"},
+        "ex": {"en": "Menu, button", "ko": "메뉴, 버튼"}
+      },
+      "show": ["bt", "cm", "rc", "lg"],
+      "flows": [
+        {"from": "bt", "to": "cm", "color": "orange"},
+        {"from": "cm", "to": "rc", "color": "blue"},
+        {"from": "cm", "to": "lg", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"r": ["bt", 0]}, "notes": {"bt": {"en": "click", "ko": "클릭"}}},
+        {"at": {"r": ["cm", 0]}, "notes": {"cm": "execute()"}},
+        {"at": {"r": ["rc", 0]}, "notes": {"rc": {"en": "bold", "ko": "굵게"}}},
+        {"at": {"r": ["lg", 0]}, "notes": {"lg": {"en": "undo possible", "ko": "취소 가능"}}}
+      ]
+    },
+    {
+      "short": {"en": "Iterator", "ko": "반복자"},
+      "kind": "solution",
+      "title": {"en": "Iterator", "ko": "반복자 패턴"},
+      "body": [
+        {
+          "en": "It accesses the elements of a collection one after another without exposing the internal structure.",
+          "ko": "내부 표현을 드러내지 않고 집합에 속한 원소를 순서대로 접근하는 방법을 제공한다."
+        },
+        {
+          "en": "Whether the data is an array, a list, or a tree, the client uses the same hasNext() and next().",
+          "ko": "자료가 배열이든 리스트든 트리든, 클라이언트는 똑같이 hasNext()와 next()를 쓴다."
+        }
+      ],
+      "key": {"en": "Sequential access, hidden structure", "ko": "순차 접근, 내부 구조 은닉"},
+      "metrics": {"how": "next()", "key": {"en": "Sequential access", "ko": "순차적 접근"}, "ex": "for-each"},
+      "show": ["it", "e1", "e2", "e3"],
+      "flows": [
+        {"from": "it", "to": "e1", "color": "orange"},
+        {"from": "it", "to": "e2", "color": "orange"},
+        {"from": "it", "to": "e3", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"p": ["it", 0]}},
+        {"at": {"p": ["e1", 0]}, "notes": {"it": "next()"}},
+        {"at": {"p": ["e2", 0]}, "notes": {"it": "next()"}},
+        {"at": {"p": ["e3", 0]}, "notes": {"it": "next()"}},
+        {"at": {"p": ["it", 0]}, "notes": {"it": "hasNext() = false"}}
+      ]
+    },
+    {
+      "short": {"en": "Memento", "ko": "기록"},
+      "kind": "solution",
+      "title": {"en": "Memento", "ko": "기록 패턴"},
+      "body": [
+        {
+          "en": "It stores the internal state of an object at a certain time as another object, so the object can return to that state later.",
+          "ko": "특정 시점의 객체 내부 상태를 객체로 저장해 두었다가, 나중에 그 시점의 상태로 되돌린다."
+        },
+        {
+          "en": "Ctrl + Z is the typical example. Command records the request, and Memento records the state.",
+          "ko": "Ctrl + Z가 대표적인 예이다. 명령 패턴은 요청을 남기고, 기록 패턴은 상태를 남긴다."
+        }
+      ],
+      "key": {"en": "Save the state and restore it", "ko": "상태를 저장하고 복원한다."},
+      "metrics": {"how": {"en": "Snapshot", "ko": "상태 저장"}, "key": {"en": "Restore", "ko": "복원"}, "ex": "Ctrl + Z"},
+      "show": ["ed", "s1", "s2"],
+      "flows": [
+        {"from": "ed", "to": "s1", "color": "gray", "label": {"en": "save", "ko": "저장"}},
+        {"from": "ed", "to": "s2", "color": "gray", "label": {"en": "save", "ko": "저장"}}
+      ],
+      "frames": [
+        {"notes": {"ed": "'Hello'", "s1": "'Hello'"}},
+        {"notes": {"ed": "'Hello!!'", "s1": "'Hello'", "s2": "'Hello!!'"}},
+        {"notes": {"ed": "'Hello' (Ctrl + Z)", "s1": "'Hello'", "s2": "'Hello!!'"}}
+      ]
+    },
+    {
+      "short": {"en": "State", "ko": "상태"},
+      "kind": "solution",
+      "title": {"en": "State", "ko": "상태 패턴"},
+      "body": [
+        {
+          "en": "An object changes its behavior according to its internal state. Each state is made into a class.",
+          "ko": "객체가 내부 상태에 따라 스스로 행동을 바꾼다. 상태마다 클래스를 따로 만든다."
+        },
+        {
+          "en": "The same coin event is handled differently: a locked gate opens, and an open gate returns the coin.",
+          "ko": "같은 동전 투입 이벤트도 다르게 처리한다. 잠긴 개찰구는 열리고, 열린 개찰구는 동전을 돌려준다."
+        }
+      ],
+      "key": {"en": "Same event, action depends on the state", "ko": "같은 이벤트, 상태에 따라 다른 처리"},
+      "metrics": {
+        "how": {"en": "Class per state", "ko": "상태별 클래스"},
+        "key": {"en": "Behavior by state", "ko": "상태에 따른 행동"},
+        "ex": {"en": "Subway gate", "ko": "개찰구"}
+      },
+      "show": ["lo", "un"],
+      "flows": [
+        {"from": "lo", "to": "un", "color": "green", "label": {"en": "coin", "ko": "동전"}},
+        {"from": "un", "to": "lo", "color": "red", "label": {"en": "pass", "ko": "통과"}}
+      ],
+      "frames": [
+        {"at": {"r": ["lo", 0]}, "notes": {"lo": {"en": "coin", "ko": "동전 투입"}}},
+        {"at": {"r": ["un", 0]}, "notes": {"un": {"en": "opens", "ko": "열림"}}},
+        {"at": {"r": ["un", 0]}, "notes": {"un": {"en": "coin returned", "ko": "동전 반환"}}},
+        {"at": {"r": ["lo", 0]}, "notes": {"lo": {"en": "after passing", "ko": "통과 후"}}}
+      ]
+    },
+    {
+      "short": {"en": "Strategy", "ko": "전략"},
+      "kind": "solution",
+      "title": {"en": "Strategy", "ko": "전략 패턴"},
+      "body": [
+        {
+          "en": "Algorithms of the same family are encapsulated one by one so that they can be exchanged.",
+          "ko": "같은 계열의 알고리즘을 하나씩 캡슐화해 서로 바꿔 쓸 수 있게 한다."
+        },
+        {
+          "en": "The algorithm can be changed independently of the client that uses it. In State the object itself moves between states, while in Strategy the client chooses.",
+          "ko": "알고리즘을 쓰는 쪽과 상관없이 알고리즘을 바꿀 수 있다. 상태 패턴은 객체가 스스로 상태를 옮기고, 전략 패턴은 쓰는 쪽이 고른다."
+        }
+      ],
+      "key": {"en": "Interchangeable algorithms", "ko": "서로 교환할 수 있는 알고리즘"},
+      "metrics": {
+        "how": {"en": "Swap the algorithm", "ko": "알고리즘 교체"},
+        "key": {"en": "Interchangeable", "ko": "상호 교환"},
+        "ex": {"en": "Route, sorting", "ko": "길찾기, 정렬"}
+      },
+      "show": ["nv", "g1", "g2", "g3"],
+      "flows": [
+        {"from": "nv", "to": "g1", "color": "blue"},
+        {"from": "nv", "to": "g2", "color": "green"},
+        {"from": "nv", "to": "g3", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"r": ["nv", 0]}},
+        {"at": {"r": ["g1", 0]}, "notes": {"g1": {"en": "selected", "ko": "선택"}}},
+        {"at": {"r": ["nv", 0]}},
+        {"at": {"r": ["g3", 0]}, "notes": {"g3": {"en": "replaced", "ko": "교체"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Purchase requests go from staff to manager to director until someone can approve. Which pattern is this?",
+        "ko": "구매 요청을 담당자, 팀장, 부서장 순서로 넘기며 승인할 수 있는 사람을 찾는다. 어떤 패턴인가?"
+      },
+      "choices": [
+        {"en": "Observer", "ko": "감시자"},
+        {"en": "Chain of Responsibility", "ko": "책임 연쇄"},
+        {"en": "Strategy", "ko": "전략"},
+        {"en": "Iterator", "ko": "반복자"}
+      ],
+      "answer": 1,
+      "why": {"en": "The request is passed along until it is handled.", "ko": "처리될 때까지 요청을 다음 객체로 넘긴다."}
+    },
+    {
+      "q": {"en": "Which pattern saves the state of an object and restores it later?", "ko": "객체의 상태를 저장했다가 나중에 되돌리는 패턴은?"},
+      "choices": [{"en": "State", "ko": "상태"}, {"en": "Command", "ko": "명령"}, {"en": "Memento", "ko": "기록"}, {"en": "Strategy", "ko": "전략"}],
+      "answer": 2,
+      "why": {"en": "State changes behavior by state and does not save past states.", "ko": "상태 패턴은 상태에 따라 행동을 바꿀 뿐 과거 상태를 저장하지 않는다."}
+    }
+  ]
+}

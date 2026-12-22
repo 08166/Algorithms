@@ -1,0 +1,221 @@
+{
+  "id": "oop-features",
+  "title": {"en": "Features of Object Orientation", "ko": "객체지향의 특징"},
+  "subtitle": {
+    "en": "Encapsulation, information hiding, abstraction, inheritance, and polymorphism in one scene each.",
+    "ko": "캡슐화, 정보은닉, 추상화, 상속성, 다형성을 한 장면씩 살펴보기"
+  },
+  "learn": [
+    {"en": "Encapsulation and information hiding", "ko": "캡슐화와 정보은닉"},
+    {"en": "Three kinds of abstraction", "ko": "추상화의 세 가지 종류"},
+    {"en": "Inheritance and polymorphism", "ko": "상속성과 다형성"},
+    {"en": "is-a, is-part-of, and other relations", "ko": "is a, is part of 같은 관계성"}
+  ],
+  "metrics": [{"id": "what", "label": {"en": "Does", "ko": "하는 일"}}, {"id": "gain", "label": {"en": "Benefit", "ko": "효과"}}],
+  "nodes": [
+    {"id": "us", "label": {"en": "Outside code", "ko": "외부 코드"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "if", "label": {"en": "Public methods", "ko": "공개 메서드"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "pv", "label": {"en": "balance", "ko": "잔액"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "vh", "label": {"en": "Vehicle", "ko": "자동차(추상)"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "c1", "label": {"en": "Sedan", "ko": "승용차"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "c2", "label": {"en": "Truck", "ko": "트럭"}, "color": "green", "x": 1, "y": 3},
+    {"id": "c3", "label": {"en": "Bus", "ko": "버스"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "an", "label": {"en": "Animal", "ko": "동물"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "dg", "label": {"en": "Dog", "ko": "개"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "ct", "label": {"en": "Cat", "ko": "고양이"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "cl", "label": {"en": "Caller", "ko": "호출하는 코드"}, "color": "gray", "x": 1, "y": -4.6},
+    {"id": "r1", "label": "is member of", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "r2", "label": "is instance of", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "r3", "label": "is part of", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "r4", "label": "is a", "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "m", "label": {"en": "call", "ko": "호출"}, "color": "orange"}, {"id": "s", "label": "makeSound()", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Encapsulation", "ko": "캡슐화"},
+      "kind": "idea",
+      "title": {"en": "Encapsulation", "ko": "캡슐화"},
+      "body": [
+        {
+          "en": "Encapsulation groups closely related data and the methods that use it into one unit.",
+          "ko": "캡슐화(Encapsulation)는 서로 관련이 깊은 데이터와 그것을 다루는 메서드를 하나로 묶는 것이다."
+        },
+        {
+          "en": "Coupling becomes lower, so the unit is easy to reuse, the interface becomes simple, and an error spreads less when something changes.",
+          "ko": "결합도가 낮아져 재사용하기 쉽다. 메시지를 주고받는 인터페이스가 단순해지고, 변경할 때 오류가 덜 퍼진다."
+        }
+      ],
+      "key": {"en": "Data + methods in one unit", "ko": "데이터와 메서드를 한 묶음으로"},
+      "metrics": {"what": {"en": "Group", "ko": "묶기"}, "gain": {"en": "Low coupling, reuse", "ko": "낮은 결합도, 재사용"}},
+      "show": ["us", "if", "pv"],
+      "flows": [{"from": "us", "to": "if", "color": "orange"}, {"from": "if", "to": "pv", "color": "green"}],
+      "frames": [{"at": {"m": ["us", 0]}}, {"at": {"m": ["if", 0]}, "notes": {"if": "deposit(), withdraw()"}}, {"at": {"m": ["pv", 0]}}]
+    },
+    {
+      "short": {"en": "Hiding", "ko": "정보은닉"},
+      "kind": "solution",
+      "title": {"en": "Information hiding", "ko": "정보은닉"},
+      "body": [
+        {
+          "en": "The internal details of an object are hidden from the outside. The user only needs to know the interface.",
+          "ko": "정보은닉(Information Hiding)은 객체의 내부 구현을 외부에서 볼 수 없게 감추는 것이다. 쓰는 쪽은 인터페이스만 알면 된다."
+        },
+        {
+          "en": "In Java, private blocks access from outside the class. The balance can then be changed only through a method that checks the amount.",
+          "ko": "Java에서는 private으로 클래스 바깥의 접근을 막는다. 그러면 잔액은 금액을 검사하는 메서드를 거쳐야만 바뀐다."
+        }
+      ],
+      "key": {"en": "Encapsulation groups. Information hiding conceals.", "ko": "캡슐화는 묶는 것, 정보은닉은 감추는 것이다."},
+      "metrics": {"what": {"en": "Conceal", "ko": "감추기"}, "gain": {"en": "Changes stay inside", "ko": "변경 영향 최소화"}},
+      "show": ["us", "if", "pv"],
+      "flows": [{"from": "us", "to": "if", "color": "orange"}, {"from": "if", "to": "pv", "color": "green"}],
+      "frames": [
+        {"at": {"m": ["us", 0]}, "notes": {"pv": "private"}},
+        {"at": {"m": ["us", 0]}, "notes": {"us": {"en": "direct access denied", "ko": "직접 접근 불가"}, "pv": "private"}},
+        {"at": {"m": ["if", 0]}, "notes": {"if": {"en": "checks amount", "ko": "금액 확인"}}},
+        {"at": {"m": ["pv", 0]}, "notes": {"pv": {"en": "updated", "ko": "변경됨"}}}
+      ]
+    },
+    {
+      "short": {"en": "Abstraction", "ko": "추상화"},
+      "kind": "idea",
+      "title": {"en": "Abstraction", "ko": "추상화"},
+      "body": [
+        {
+          "en": "Abstraction extracts the common features and leaves out the details. Sedans, trucks, and buses all drive and brake, so these become the common interface.",
+          "ko": "추상화(Abstraction)는 공통된 성질을 뽑아내고 세부 사항은 덜어 내는 것이다. 승용차, 트럭, 버스는 모두 주행하고 정지하므로 이것이 공통 인터페이스가 된다."
+        },
+        {"en": "There are three kinds: functional, control, and data abstraction.", "ko": "기능 추상화, 제어 추상화, 자료 추상화의 세 가지가 있다."}
+      ],
+      "key": {"en": "Function, control, data", "ko": "기능 추상화, 제어 추상화, 자료 추상화"},
+      "metrics": {
+        "what": {"en": "Extract the common part", "ko": "공통점 추출"},
+        "gain": {"en": "Natural model of reality", "ko": "현실을 자연스럽게 표현"}
+      },
+      "show": ["vh", "c1", "c2", "c3"],
+      "flows": [
+        {"from": "c1", "to": "vh", "color": "blue"},
+        {"from": "c2", "to": "vh", "color": "green"},
+        {"from": "c3", "to": "vh", "color": "orange"}
+      ],
+      "frames": [
+        {
+          "notes": {
+            "c1": {"en": "drive, brake", "ko": "주행, 정지"},
+            "c2": {"en": "drive, brake", "ko": "주행, 정지"},
+            "c3": {"en": "drive, brake", "ko": "주행, 정지"}
+          }
+        },
+        {"notes": {"vh": "drive(), brake()"}}
+      ]
+    },
+    {
+      "short": {"en": "Inheritance", "ko": "상속성"},
+      "kind": "solution",
+      "title": {"en": "Inheritance", "ko": "상속성"},
+      "body": [
+        {
+          "en": "A subclass receives all attributes and operations of its superclass without defining them again, and it can add its own.",
+          "ko": "상속(Inheritance)은 하위 클래스가 상위 클래스의 속성과 연산을 다시 정의하지 않고 물려받는 것이다. 하위 클래스는 자기만의 것을 더할 수 있다."
+        },
+        {
+          "en": "The superclass is more abstract and the subclass is more concrete. Receiving from two or more superclasses is called multiple inheritance.",
+          "ko": "상위 클래스는 더 추상적이고 하위 클래스는 더 구체적이다. 둘 이상의 상위 클래스에게 물려받는 것을 다중 상속이라고 한다."
+        }
+      ],
+      "key": {"en": "Inherit, then extend.", "ko": "물려받고, 더한다."},
+      "metrics": {"what": {"en": "Inherit", "ko": "물려받기"}, "gain": {"en": "Reuse", "ko": "재사용"}},
+      "show": ["an", "dg", "ct"],
+      "flows": [
+        {"from": "an", "to": "dg", "color": "purple", "label": {"en": "inherit", "ko": "상속"}},
+        {"from": "an", "to": "ct", "color": "purple", "label": {"en": "inherit", "ko": "상속"}}
+      ],
+      "frames": [
+        {"notes": {"an": "eat()"}},
+        {"notes": {"an": "eat()", "dg": "eat()", "ct": "eat()"}},
+        {"notes": {"an": "eat()", "dg": "eat() + guard()", "ct": "eat() + climb()"}}
+      ]
+    },
+    {
+      "short": {"en": "Polymorphism", "ko": "다형성"},
+      "kind": "solution",
+      "title": {"en": "Polymorphism", "ko": "다형성"},
+      "body": [
+        {
+          "en": "The same message produces a different action in each object. The caller only knows the superclass type.",
+          "ko": "다형성(Polymorphism)은 같은 메시지에 객체마다 다르게 동작하는 성질이다. 호출하는 쪽은 상위 클래스 타입만 알면 된다."
+        },
+        {
+          "en": "A variable of the superclass type can refer to an object of a subclass. Overloading and overriding are the two ways to express polymorphism.",
+          "ko": "상위 클래스 타입의 변수로 하위 클래스의 객체를 참조할 수 있다. 오버로딩과 오버라이딩이 다형성을 나타내는 두 방법이다."
+        }
+      ],
+      "key": {"en": "One name, many forms", "ko": "이름은 하나, 형태는 여럿"},
+      "metrics": {"what": {"en": "Same message, own action", "ko": "같은 메시지, 다른 동작"}, "gain": {"en": "Easy to extend", "ko": "확장 용이"}},
+      "show": ["cl", "an", "dg", "ct"],
+      "flows": [
+        {"from": "cl", "to": "an", "color": "orange"},
+        {"from": "an", "to": "dg", "color": "purple"},
+        {"from": "an", "to": "ct", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"s": ["cl", 0]}},
+        {"at": {"s": ["an", 0]}},
+        {"at": {"s": ["dg", 0]}, "notes": {"dg": {"en": "woof", "ko": "멍멍"}}},
+        {"at": {"s": ["an", 0]}},
+        {"at": {"s": ["ct", 0]}, "notes": {"ct": {"en": "meow", "ko": "야옹"}}}
+      ]
+    },
+    {
+      "short": {"en": "Relations", "ko": "관계성"},
+      "kind": "recap",
+      "title": {"en": "Relations between classes", "ko": "객체지향의 관계성"},
+      "body": [
+        {
+          "en": "is member of: association, one object refers to and uses another. is instance of: classification, objects of the same type.",
+          "ko": "is member of: 연관성(Association), 서로 참조하고 이용하는 관계이다. is instance of: 분류화(Classification), 같은 형의 특성을 갖는 관계이다."
+        },
+        {
+          "en": "is part of: aggregation, parts form a whole. is a: generalization and specialization, an inclusion between concepts.",
+          "ko": "is part of: 집단화(Aggregation), 부분이 모여 전체를 이루는 관계이다. is a: 일반화(Generalization)와 특수화(Specialization), 개념 사이의 포함 관계이다."
+        }
+      ],
+      "key": {"en": "A dog is an animal. A wheel is part of a car.", "ko": "개는 동물이다(is a). 바퀴는 자동차의 부분이다(is part of)."},
+      "metrics": {"what": {"en": "4 relations", "ko": "관계 4가지"}},
+      "show": ["r1", "r2", "r3", "r4"],
+      "frames": [
+        {"notes": {"r1": {"en": "association", "ko": "연관성"}}},
+        {"notes": {"r2": {"en": "classification", "ko": "분류화"}}},
+        {"notes": {"r3": {"en": "aggregation", "ko": "집단화"}}},
+        {"notes": {"r4": {"en": "generalization", "ko": "일반화, 특수화"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "An engine can be used only through start() and stop(), and its internal parts cannot be accessed. Which feature is this?",
+        "ko": "엔진 내부 부품에는 접근할 수 없고 start()와 stop()으로만 쓸 수 있다. 어떤 특징인가?"
+      },
+      "choices": [
+        {"en": "Inheritance", "ko": "상속성"},
+        {"en": "Information hiding", "ko": "정보은닉"},
+        {"en": "Polymorphism", "ko": "다형성"},
+        {"en": "Classification", "ko": "분류화"}
+      ],
+      "answer": 1,
+      "why": {"en": "Only the interface is open and the implementation is hidden.", "ko": "인터페이스만 공개하고 구현은 감추었다."}
+    },
+    {
+      "q": {"en": "Which relation does 'is part of' express?", "ko": "is part of가 나타내는 관계는?"},
+      "choices": [
+        {"en": "Association", "ko": "연관성"},
+        {"en": "Classification", "ko": "분류화"},
+        {"en": "Aggregation", "ko": "집단화"},
+        {"en": "Generalization", "ko": "일반화"}
+      ],
+      "answer": 2,
+      "why": {"en": "Parts are gathered into a whole.", "ko": "부분이 모여 전체를 이루는 관계이다."}
+    }
+  ]
+}

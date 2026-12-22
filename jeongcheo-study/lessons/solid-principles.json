@@ -1,0 +1,223 @@
+{
+  "id": "solid-principles",
+  "title": {"en": "SOLID Principles", "ko": "객체지향 설계 원칙 SOLID"},
+  "subtitle": {
+    "en": "Five principles that keep a system easy to change and extend, each with a before and after.",
+    "ko": "변경과 확장에 강한 시스템을 만드는 다섯 가지 원칙을 적용 전후로 비교하기"
+  },
+  "learn": [
+    {"en": "Single responsibility (SRP)", "ko": "단일 책임의 원칙(SRP)"},
+    {"en": "Open-closed (OCP)", "ko": "개방-폐쇄의 원칙(OCP)"},
+    {"en": "Liskov substitution (LSP)", "ko": "리스코프 치환 원칙(LSP)"},
+    {"en": "Interface segregation (ISP) and dependency inversion (DIP)", "ko": "인터페이스 분리 원칙(ISP), 의존 역전 원칙(DIP)"}
+  ],
+  "metrics": [{"id": "rule", "label": {"en": "Rule", "ko": "원칙"}}, {"id": "gain", "label": {"en": "Benefit", "ko": "효과"}}],
+  "nodes": [
+    {"id": "al", "label": {"en": "Report class", "ko": "Report 클래스"}, "color": "red", "x": 1, "y": -1.5},
+    {"id": "a", "label": {"en": "Calculate", "ko": "계산"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "b", "label": {"en": "Print", "ko": "출력"}, "color": "green", "x": 1, "y": 3},
+    {"id": "c", "label": {"en": "Save", "ko": "저장"}, "color": "orange", "x": 4, "y": 2.5},
+    {"id": "pay", "label": {"en": "Payment", "ko": "Payment (추상)"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "cd", "label": {"en": "Card", "ko": "카드"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "ac", "label": {"en": "Transfer", "ko": "계좌이체"}, "color": "blue", "x": 1, "y": 3},
+    {"id": "nw", "label": {"en": "Mobile pay", "ko": "간편결제"}, "color": "green", "x": 4, "y": 2.5},
+    {"id": "us", "label": {"en": "Client code", "ko": "사용하는 코드"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "par", "label": {"en": "Parent slot", "ko": "부모 자리"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "ch", "label": {"en": "Child object", "ko": "자식 객체"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "fat", "label": {"en": "One big interface", "ko": "큰 인터페이스"}, "color": "red", "x": 0.6, "y": -1.4},
+    {"id": "ps", "label": {"en": "Printer", "ko": "프린터"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "mf", "label": {"en": "All-in-one", "ko": "복합기"}, "color": "orange", "x": 3.8, "y": 2},
+    {"id": "i1", "label": "Printable", "color": "green", "x": -1.2, "y": -1.2},
+    {"id": "i2", "label": "Scannable", "color": "green", "x": 3, "y": -1.2},
+    {"id": "hi", "label": {"en": "Order service", "ko": "주문 서비스"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "ab", "label": {"en": "Storage", "ko": "저장소"}, "color": "purple", "x": 0.2, "y": 1.8},
+    {"id": "d1", "label": "MySQL", "color": "gray", "x": 3.6, "y": 0},
+    {"id": "d2", "label": "Oracle", "color": "gray", "x": 3.6, "y": 3.6}
+  ],
+  "tokens": [
+    {"id": "x", "label": {"en": "change", "ko": "변경"}, "color": "red"},
+    {"id": "r", "label": {"en": "call", "ko": "호출"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "SRP",
+      "kind": "solution",
+      "title": {"en": "Single responsibility principle", "ko": "단일 책임의 원칙"},
+      "body": [
+        {
+          "en": "A class should have only one reason to change. This does not mean one function: it means that parts that change for different reasons are separated.",
+          "ko": "단일 책임의 원칙(SRP)은 클래스가 변경되는 이유가 하나뿐이어야 한다는 것이다. 기능이 하나라는 뜻이 아니라, 서로 다른 이유로 바뀌는 부분을 나누라는 뜻이다."
+        },
+        {
+          "en": "If one class calculates, prints, and saves, a change in the print format can break the calculation. After the split, only one class changes.",
+          "ko": "한 클래스가 계산, 출력, 저장을 모두 하면 출력 형식을 고치다가 계산이 망가질 수 있다. 나누고 나면 해당 클래스만 바뀐다."
+        }
+      ],
+      "key": {"en": "One class, one reason to change", "ko": "클래스 하나에 변경 이유 하나"},
+      "metrics": {"rule": "S", "gain": {"en": "High cohesion, low coupling", "ko": "높은 응집도, 낮은 결합도"}},
+      "show": ["al", "a", "b", "c"],
+      "flows": [
+        {"from": "al", "to": "a", "color": "gray"},
+        {"from": "al", "to": "b", "color": "gray"},
+        {"from": "al", "to": "c", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"x": ["al", 0]}, "notes": {"al": {"en": "everything changes", "ko": "전부 영향"}}},
+        {"at": {"x": ["b", 0]}, "notes": {"b": {"en": "only this changes", "ko": "여기만 변경"}}}
+      ]
+    },
+    {
+      "short": "OCP",
+      "kind": "solution",
+      "title": {"en": "Open-closed principle", "ko": "개방-폐쇄의 원칙"},
+      "body": [
+        {
+          "en": "Software should be open for extension and closed for modification.",
+          "ko": "개방-폐쇄의 원칙(OCP)은 확장에는 열려 있고 수정에는 닫혀 있어야 한다는 것이다."
+        },
+        {
+          "en": "To add a new payment method, add a new subclass. The parent class and the existing classes are not touched.",
+          "ko": "새 결제 수단이 필요하면 하위 클래스를 하나 추가한다. 부모 클래스와 기존 클래스는 손대지 않는다."
+        }
+      ],
+      "key": {"en": "Extension: open. Modification: closed.", "ko": "확장에는 개방, 수정에는 폐쇄"},
+      "metrics": {"rule": "O", "gain": {"en": "Flexible, extensible", "ko": "유연성, 확장성"}},
+      "show": ["pay", "cd", "ac", "nw"],
+      "flows": [
+        {"from": "cd", "to": "pay", "color": "blue"},
+        {"from": "ac", "to": "pay", "color": "blue"},
+        {"from": "nw", "to": "pay", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"pay": {"en": "unchanged", "ko": "수정 없음"}}},
+        {"notes": {"pay": {"en": "unchanged", "ko": "수정 없음"}, "nw": {"en": "added", "ko": "추가"}}}
+      ]
+    },
+    {
+      "short": "LSP",
+      "kind": "idea",
+      "title": {"en": "Liskov substitution principle", "ko": "리스코프 치환 원칙"},
+      "body": [
+        {
+          "en": "An object of the child class must be able to take the place of the parent, and the program must still work correctly.",
+          "ko": "리스코프 치환 원칙(LSP)은 부모 클래스가 있을 자리에 자식 클래스를 넣어도 프로그램이 올바르게 동작해야 한다는 것이다."
+        },
+        {
+          "en": "A child may extend the parent, but it must not break what the parent promised.",
+          "ko": "자식은 부모의 기능을 넓힐 수 있지만, 부모가 약속한 동작이나 제약을 깨서는 안 된다."
+        }
+      ],
+      "key": {"en": "A child can always replace its parent.", "ko": "자식은 언제나 부모를 대신할 수 있다."},
+      "metrics": {"rule": "L", "gain": {"en": "Safe reuse", "ko": "안전한 재사용"}},
+      "show": ["us", "par", "ch"],
+      "flows": [{"from": "us", "to": "par", "color": "orange"}, {"from": "par", "to": "ch", "color": "green"}],
+      "frames": [
+        {"at": {"r": ["us", 0]}},
+        {"at": {"r": ["par", 0]}},
+        {"at": {"r": ["ch", 0]}, "notes": {"ch": {"en": "works as promised", "ko": "약속대로 동작"}}}
+      ]
+    },
+    {
+      "short": "ISP",
+      "kind": "solution",
+      "title": {"en": "Interface segregation principle", "ko": "인터페이스 분리 원칙"},
+      "body": [
+        {
+          "en": "A client must not depend on methods that it does not use.",
+          "ko": "인터페이스 분리 원칙(ISP)은 클라이언트가 쓰지 않는 메서드에 의존하지 않아야 한다는 것이다."
+        },
+        {
+          "en": "A simple printer should not be forced to have scan(). Dividing one large interface into small ones lets each class take only what it needs.",
+          "ko": "단순한 프린터가 scan()까지 떠안을 이유는 없다. 큰 인터페이스를 작게 나누면 각 클래스가 필요한 것만 가져다 쓴다."
+        }
+      ],
+      "key": {"en": "Several small interfaces are better than one large one.", "ko": "큰 인터페이스 하나보다 작은 인터페이스 여러 개가 낫다."},
+      "metrics": {"rule": "I", "gain": {"en": "No needless dependency", "ko": "불필요한 의존 제거"}},
+      "show": ["i1", "i2", "ps", "mf"],
+      "flows": [
+        {"from": "ps", "to": "i1", "color": "blue"},
+        {"from": "mf", "to": "i1", "color": "orange"},
+        {"from": "mf", "to": "i2", "color": "orange"}
+      ],
+      "frames": [{"notes": {"ps": {"en": "print() only", "ko": "print()만"}}}, {"notes": {"mf": "print() + scan()"}}]
+    },
+    {
+      "short": "DIP",
+      "kind": "solution",
+      "title": {"en": "Dependency inversion principle", "ko": "의존 역전 원칙"},
+      "body": [
+        {
+          "en": "A high-level module must not depend on a low-level module. Both depend on an abstraction.",
+          "ko": "의존 역전 원칙(DIP)은 상위 수준의 모듈이 하위 수준의 모듈에 의존하지 않고, 둘 다 추상화에 의존해야 한다는 것이다."
+        },
+        {
+          "en": "The order service knows only the storage interface, so MySQL can be replaced with Oracle. The real object is passed in at run time by dependency injection.",
+          "ko": "주문 서비스는 저장소 인터페이스만 안다. 그래서 MySQL을 Oracle로 바꿀 수 있다. 실제 객체는 의존성 주입(Dependency Injection)으로 실행 중에 넣어 준다."
+        }
+      ],
+      "key": {"en": "Depend on abstractions, not on concrete classes.", "ko": "구체적인 클래스가 아니라 추상화에 의존한다."},
+      "metrics": {"rule": "D", "gain": {"en": "Low coupling", "ko": "낮은 결합도"}},
+      "show": ["hi", "ab", "d1", "d2"],
+      "flows": [
+        {"from": "hi", "to": "ab", "color": "blue"},
+        {"from": "d1", "to": "ab", "color": "gray"},
+        {"from": "d2", "to": "ab", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"r": ["hi", 0]}},
+        {"at": {"r": ["ab", 0]}, "notes": {"ab": {"en": "interface", "ko": "인터페이스"}}},
+        {"at": {"r": ["d1", 0]}, "notes": {"d1": {"en": "injected", "ko": "주입"}}},
+        {"at": {"r": ["ab", 0]}, "notes": {"d2": {"en": "injected", "ko": "주입"}}},
+        {"at": {"r": ["d2", 0]}, "notes": {"d2": {"en": "injected", "ko": "주입"}}}
+      ]
+    },
+    {
+      "short": {"en": "Recap", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Five letters at a glance", "ko": "다섯 글자로 정리하기"},
+      "body": [
+        {
+          "en": "S: one reason to change. O: extend without modifying. L: the child replaces the parent.",
+          "ko": "S: 변경 이유는 하나. O: 수정하지 않고 확장. L: 자식이 부모를 대신한다."
+        },
+        {
+          "en": "I: split the interface. D: depend on abstraction. In the exam, match the situation with the letter.",
+          "ko": "I: 인터페이스를 나눈다. D: 추상화에 의존한다. 시험에서는 상황을 보고 어느 원칙인지 고르는 문제가 나온다."
+        }
+      ],
+      "key": "SRP, OCP, LSP, ISP, DIP",
+      "metrics": {"rule": "S O L I D", "gain": {"en": "Easy to change", "ko": "변경에 강한 설계"}},
+      "show": ["pay", "cd", "ac", "nw"],
+      "flows": [
+        {"from": "cd", "to": "pay", "color": "blue"},
+        {"from": "ac", "to": "pay", "color": "blue"},
+        {"from": "nw", "to": "pay", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"pay": {"en": "abstraction: DIP", "ko": "추상화: DIP"}}},
+        {"notes": {"nw": {"en": "new class: OCP", "ko": "새 클래스: OCP"}}},
+        {"notes": {"cd": {"en": "replaces parent: LSP", "ko": "부모를 대신: LSP"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A new report format was added by writing only one new class. No existing code was changed. Which principle does this follow?",
+        "ko": "새 보고서 형식을 클래스 하나만 추가해 만들었고 기존 코드는 고치지 않았다. 어떤 원칙인가?"
+      },
+      "choices": ["SRP", "OCP", "LSP", "ISP"],
+      "answer": 1,
+      "why": {"en": "It was extended without modification.", "ko": "수정 없이 확장했다."}
+    },
+    {
+      "q": {
+        "en": "A service class directly creates a concrete MySQL class inside. Which principle is violated most directly?",
+        "ko": "서비스 클래스가 내부에서 구체적인 MySQL 클래스를 직접 생성한다. 가장 직접적으로 어긴 원칙은?"
+      },
+      "choices": ["LSP", "ISP", "DIP", "SRP"],
+      "answer": 2,
+      "why": {"en": "It depends on a concrete class, not on an abstraction.", "ko": "추상화가 아니라 구체적인 클래스에 의존했다."}
+    }
+  ]
+}

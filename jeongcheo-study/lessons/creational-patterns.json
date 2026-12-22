@@ -1,0 +1,254 @@
+{
+  "id": "creational-patterns",
+  "title": {"en": "Creational Patterns", "ko": "생성 패턴"},
+  "subtitle": {"en": "Five ways to create objects without tying the code to concrete classes.", "ko": "구체적인 클래스에 얽매이지 않고 객체를 만드는 다섯 가지 방법"},
+  "learn": [
+    {"en": "Factory Method and Abstract Factory", "ko": "팩토리 메서드, 추상 팩토리"},
+    {"en": "Builder and Prototype", "ko": "빌더, 프로토타입"},
+    {"en": "Singleton", "ko": "싱글턴"}
+  ],
+  "metrics": [
+    {"id": "how", "label": {"en": "How", "ko": "방법"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}},
+    {"id": "ex", "label": {"en": "Example", "ko": "예"}}
+  ],
+  "nodes": [
+    {"id": "cl", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "cr", "label": {"en": "Creator", "ko": "생성자(추상)"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1", "label": {"en": "Warrior creator", "ko": "전사 생성"}, "color": "blue", "x": 3.2, "y": 0},
+    {"id": "s2", "label": {"en": "Wizard creator", "ko": "마법사 생성"}, "color": "green", "x": 3.2, "y": 3.6},
+    {"id": "fa", "label": {"en": "DB factory", "ko": "DB 팩토리(추상)"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "fm", "label": {"en": "MySQL factory", "ko": "MySQL 팩토리"}, "color": "blue", "x": -1.8, "y": 2},
+    {"id": "fo", "label": {"en": "Oracle factory", "ko": "Oracle 팩토리"}, "color": "orange", "x": 3.8, "y": 2},
+    {"id": "pm", "label": "Connection + Command", "color": "blue", "x": -1.8, "y": 5},
+    {"id": "po", "label": "Connection + Command", "color": "orange", "x": 3.8, "y": 5},
+    {"id": "d", "label": {"en": "Director", "ko": "감독"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "b1", "label": {"en": "Step 1", "ko": "단계 1"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "b2", "label": {"en": "Step 2", "ko": "단계 2"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "pd", "label": {"en": "Product", "ko": "완성된 객체"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "or", "label": {"en": "Prototype", "ko": "원형 객체"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "k1", "label": {"en": "Copy 1", "ko": "복제본 1"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "k2", "label": {"en": "Copy 2", "ko": "복제본 2"}, "color": "blue", "x": 1, "y": 3},
+    {"id": "k3", "label": {"en": "Copy 3", "ko": "복제본 3"}, "color": "blue", "x": 4, "y": 2.5},
+    {"id": "si", "label": {"en": "Only instance", "ko": "유일한 객체"}, "color": "red", "x": 1, "y": -1.5},
+    {"id": "u1", "label": {"en": "Module A", "ko": "모듈 A"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "u2", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "green", "x": 1, "y": 3},
+    {"id": "u3", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "orange", "x": 4, "y": 2.5}
+  ],
+  "tokens": [
+    {"id": "m", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "o", "label": {"en": "object", "ko": "객체"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Idea", "ko": "개념"},
+      "kind": "problem",
+      "title": {"en": "Why separate creation", "ko": "객체 생성을 분리하는 이유"},
+      "body": [
+        {
+          "en": "If the code writes new ClassName() everywhere, every place must change when the class changes.",
+          "ko": "코드 곳곳에서 new 클래스명()을 직접 쓰면 클래스가 바뀔 때 그 자리를 모두 고쳐야 한다."
+        },
+        {
+          "en": "Creational patterns abstract the creation and reference of objects, so that a change in creation has little effect on the whole system.",
+          "ko": "생성 패턴은 객체의 생성과 참조 과정을 추상화한다. 그래서 생성 방법이 바뀌어도 전체 시스템에 미치는 영향이 작다."
+        }
+      ],
+      "key": {"en": "Factory Method, Abstract Factory, Builder, Prototype, Singleton", "ko": "팩토리 메서드, 추상 팩토리, 빌더, 프로토타입, 싱글턴"},
+      "metrics": {"key": {"en": "5 patterns", "ko": "5가지"}},
+      "show": ["cl", "cr", "s1", "s2"],
+      "flows": [
+        {"from": "cl", "to": "cr", "color": "orange"},
+        {"from": "cr", "to": "s1", "color": "blue"},
+        {"from": "cr", "to": "s2", "color": "green"}
+      ],
+      "frames": [{"at": {"m": ["cl", 0]}}, {"at": {"m": ["cr", 0]}, "notes": {"cr": {"en": "hides creation", "ko": "생성을 감춤"}}}]
+    },
+    {
+      "short": {"en": "Factory Method", "ko": "팩토리 메서드"},
+      "kind": "solution",
+      "title": {"en": "Factory Method", "ko": "팩토리 메서드 패턴"},
+      "body": [
+        {
+          "en": "The superclass defines the interface for creating an object, and the subclass decides which instance to create.",
+          "ko": "상위 클래스에서 객체를 만드는 인터페이스를 정의하고, 어떤 인스턴스를 만들지는 하위 클래스가 정한다."
+        },
+        {
+          "en": "It is also called the Virtual Constructor pattern. A new kind of character needs only a new subclass.",
+          "ko": "가상 생성자(Virtual Constructor) 패턴이라고도 한다. 새 캐릭터 종류가 생기면 하위 클래스만 추가하면 된다."
+        }
+      ],
+      "key": {"en": "Subclass creates the instance. Virtual constructor.", "ko": "하위 클래스가 인스턴스를 생성, 가상 생성자"},
+      "metrics": {
+        "how": {"en": "Subclass decides", "ko": "하위 클래스가 결정"},
+        "key": {"en": "Virtual constructor", "ko": "가상 생성자"},
+        "ex": {"en": "Game character", "ko": "게임 캐릭터"}
+      },
+      "show": ["cl", "cr", "s1", "s2"],
+      "flows": [
+        {"from": "cl", "to": "cr", "color": "orange"},
+        {"from": "cr", "to": "s1", "color": "blue"},
+        {"from": "cr", "to": "s2", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"m": ["cl", 0]}},
+        {"at": {"m": ["cr", 0]}},
+        {"at": {"m": ["s1", 0]}},
+        {"at": {"o": ["s1", 0]}, "notes": {"s1": "new Warrior()"}},
+        {"at": {"o": ["cl", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Abstract Factory", "ko": "추상 팩토리"},
+      "kind": "solution",
+      "title": {"en": "Abstract Factory", "ko": "추상 팩토리 패턴"},
+      "body": [
+        {
+          "en": "It provides an interface for creating a family of related objects without depending on concrete classes.",
+          "ko": "구체적인 클래스에 의존하지 않고, 서로 관련된 객체들의 조합을 만드는 인터페이스를 제공한다."
+        },
+        {
+          "en": "Changing the factory replaces the whole family at once. For example, all database objects change from MySQL to Oracle together.",
+          "ko": "팩토리를 바꾸면 관련된 객체들이 한꺼번에 교체된다. 예를 들어 데이터베이스 객체 전체가 MySQL용에서 Oracle용으로 바뀐다."
+        }
+      ],
+      "key": {"en": "Factory Method: one product. Abstract Factory: a family of products.", "ko": "팩토리 메서드는 제품 하나, 추상 팩토리는 제품군이다."},
+      "metrics": {
+        "how": {"en": "Create a family", "ko": "제품군 생성"},
+        "key": {"en": "Related objects", "ko": "연관된 객체 조합"},
+        "ex": {"en": "DB connection", "ko": "DB 연결"}
+      },
+      "show": ["fa", "fm", "fo", "pm", "po"],
+      "flows": [
+        {"from": "fa", "to": "fm", "color": "blue"},
+        {"from": "fa", "to": "fo", "color": "orange"},
+        {"from": "fm", "to": "pm", "color": "blue"},
+        {"from": "fo", "to": "po", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"m": ["fa", 0]}},
+        {"at": {"m": ["fm", 0]}},
+        {"at": {"o": ["pm", 0]}, "notes": {"pm": {"en": "MySQL set", "ko": "MySQL 세트"}}},
+        {"at": {"m": ["fo", 0]}},
+        {"at": {"o": ["po", 0]}, "notes": {"po": {"en": "Oracle set", "ko": "Oracle 세트"}}}
+      ]
+    },
+    {
+      "short": {"en": "Builder", "ko": "빌더"},
+      "kind": "solution",
+      "title": {"en": "Builder", "ko": "빌더 패턴"},
+      "body": [
+        {"en": "A complex object is assembled step by step from several parts.", "ko": "복잡한 객체를 여러 부품을 조합해 단계별로 만든다."},
+        {
+          "en": "The construction process is separated from the representation, so the same process can produce different results.",
+          "ko": "만드는 과정과 표현을 분리한다. 그래서 같은 과정으로 서로 다른 결과를 만들 수 있다."
+        }
+      ],
+      "key": {"en": "Assemble a complex object step by step", "ko": "복잡한 객체를 단계별로 조립"},
+      "metrics": {
+        "how": {"en": "Step by step", "ko": "단계별 조립"},
+        "key": {"en": "Assembly", "ko": "조립"},
+        "ex": {"en": "Report, order", "ko": "보고서, 주문서"}
+      },
+      "show": ["d", "b1", "b2", "pd"],
+      "flows": [
+        {"from": "d", "to": "b1", "color": "orange"},
+        {"from": "b1", "to": "b2", "color": "blue"},
+        {"from": "b2", "to": "pd", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"m": ["d", 0]}},
+        {"at": {"m": ["b1", 0]}, "notes": {"b1": {"en": "title", "ko": "제목"}}},
+        {"at": {"m": ["b2", 0]}, "notes": {"b2": {"en": "body", "ko": "본문"}}},
+        {"at": {"o": ["pd", 0]}, "notes": {"pd": "build()"}}
+      ]
+    },
+    {
+      "short": {"en": "Prototype", "ko": "프로토타입"},
+      "kind": "solution",
+      "title": {"en": "Prototype", "ko": "프로토타입 패턴"},
+      "body": [
+        {
+          "en": "An original object is made first, and new instances are obtained by copying it with clone().",
+          "ko": "원형(Prototype) 객체를 먼저 만들어 두고, clone()으로 복제해 새 인스턴스를 얻는다."
+        },
+        {
+          "en": "It is used when creating an object from the beginning is expensive, such as an object filled with a large query result.",
+          "ko": "큰 쿼리 결과를 담은 객체처럼, 처음부터 만드는 비용이 많이 들 때 쓴다."
+        }
+      ],
+      "key": {"en": "Copy instead of new", "ko": "새로 만들지 않고 복제한다."},
+      "metrics": {"how": "clone()", "key": {"en": "Copy", "ko": "복제"}, "ex": {"en": "Query result", "ko": "쿼리 결과"}},
+      "show": ["or", "k1", "k2", "k3"],
+      "flows": [
+        {"from": "or", "to": "k1", "color": "purple", "label": "clone()"},
+        {"from": "or", "to": "k2", "color": "purple"},
+        {"from": "or", "to": "k3", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"o": ["or", 0]}, "notes": {"or": {"en": "expensive once", "ko": "한 번만 비싸게"}}},
+        {"at": {"o": ["k1", 0]}},
+        {"at": {"o": ["k2", 0]}},
+        {"at": {"o": ["k3", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Singleton", "ko": "싱글턴"},
+      "kind": "solution",
+      "title": {"en": "Singleton", "ko": "싱글턴 패턴"},
+      "body": [
+        {
+          "en": "Only one instance of the class is created, and it can be referenced from anywhere.",
+          "ko": "클래스의 객체를 하나만 만들고, 어디에서든 그 객체를 참조하게 한다."
+        },
+        {
+          "en": "The constructor is private, and a method such as getInstance() always returns the same object. A global variable is not needed.",
+          "ko": "생성자를 private으로 막고, getInstance() 같은 메서드가 늘 같은 객체를 돌려준다. 전역 변수를 쓰지 않아도 된다."
+        }
+      ],
+      "key": {"en": "One object, one global access point", "ko": "객체는 하나, 어디서나 접근"},
+      "metrics": {"how": "getInstance()", "key": {"en": "Only one", "ko": "단 하나"}, "ex": {"en": "Settings, log", "ko": "설정, 로그"}},
+      "show": ["si", "u1", "u2", "u3"],
+      "flows": [
+        {"from": "u1", "to": "si", "color": "blue"},
+        {"from": "u2", "to": "si", "color": "green"},
+        {"from": "u3", "to": "si", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"m": ["u1", 0]}},
+        {"at": {"m": ["si", 0]}, "notes": {"si": {"en": "created", "ko": "생성"}}},
+        {"at": {"m": ["u2", 0]}},
+        {"at": {"m": ["si", 0]}, "notes": {"si": {"en": "same object", "ko": "같은 객체"}}},
+        {"at": {"m": ["u3", 0]}},
+        {"at": {"m": ["si", 0]}, "notes": {"si": {"en": "same object", "ko": "같은 객체"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Creating an object requires a slow query, so an existing object is copied. Which pattern is this?",
+        "ko": "객체를 만들 때마다 느린 쿼리가 필요해서 이미 만든 객체를 복제해 쓴다. 어떤 패턴인가?"
+      },
+      "choices": [
+        {"en": "Builder", "ko": "빌더"},
+        {"en": "Prototype", "ko": "프로토타입"},
+        {"en": "Singleton", "ko": "싱글턴"},
+        {"en": "Factory Method", "ko": "팩토리 메서드"}
+      ],
+      "answer": 1,
+      "why": {"en": "It copies an original object.", "ko": "원형 객체를 복제해 쓴다."}
+    },
+    {
+      "q": {"en": "Which pattern is also called Virtual Constructor?", "ko": "가상 생성자(Virtual Constructor)라고도 하는 패턴은?"},
+      "choices": [
+        {"en": "Abstract Factory", "ko": "추상 팩토리"},
+        {"en": "Builder", "ko": "빌더"},
+        {"en": "Factory Method", "ko": "팩토리 메서드"},
+        {"en": "Prototype", "ko": "프로토타입"}
+      ],
+      "answer": 2,
+      "why": {"en": "Creation is defined in the superclass and done in the subclass.", "ko": "생성 인터페이스는 상위에, 실제 생성은 하위 클래스에 있다."}
+    }
+  ]
+}
