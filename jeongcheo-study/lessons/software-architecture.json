@@ -115,7 +115,8 @@
       "flows": [
         {"from": "u", "to": "ar", "color": "green", "label": {"en": "concern", "ko": "관심사"}},
         {"from": "dv", "to": "ar", "color": "purple", "label": {"en": "concern", "ko": "관심사"}},
-        {"from": "ar", "to": "ad", "color": "blue", "label": "AD"}
+        {"from": "ar", "to": "ad", "color": "blue", "label": "AD"},
+        {"from": "mt", "to": "ar", "color": "blue", "label": {"en": "concern", "ko": "관심사"}}
       ],
       "frames": [
         {"at": {"q": ["u", 0]}},

@@ -42,20 +42,25 @@
         "en": "Transaction states: Active, Partially Committed, Committed, Failed, Aborted.",
         "ko": "트랜잭션의 상태: 활동(Active), 부분 완료(Partially Committed), 완료(Committed), 실패(Failed), 철회(Aborted)"
       },
-      "metrics": {"a": "100", "b": "50", "sum": "150", "state": {"en": "Active", "ko": "활동"}},
+      "metrics": {"a": "100 → 70", "b": "50 → 80", "sum": "150", "state": {"en": "Active", "ko": "활동"}},
       "show": ["u1", "db", "a", "b"],
-      "flows": [{"from": "u1", "to": "db", "color": "orange"}],
-      "frames": [{"at": {"won": ["a", 0]}}]
+      "flows": [
+        {"from": "u1", "to": "db", "color": "orange"},
+        {"from": "a", "to": "db", "color": "blue"},
+        {"from": "db", "to": "b", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"won": ["a", 0]}, "notes": {"a": "− 30"}},
+        {"at": {"won": ["db", 0]}},
+        {"at": {"won": ["b", 0]}, "notes": {"b": "+ 30"}}
+      ]
     },
     {
       "short": {"en": "Failure", "ko": "장애"},
       "kind": "problem",
       "title": {"en": "Failure between two writes", "ko": "두 쓰기 연산 사이의 장애"},
       "body": [
-        {
-          "en": "The system crashes after write(A) but before write(B).",
-          "ko": "write(A) 이후, write(B) 이전에 시스템 장애가 발생한다."
-        },
+        {"en": "The system crashes after write(A) but before write(B).", "ko": "write(A) 이후, write(B) 이전에 시스템 장애가 발생한다."},
         {
           "en": "The invariant A + B = 150 no longer holds. The database is left in an inconsistent state.",
           "ko": "불변 조건 A + B = 150이 깨져 데이터베이스가 일관성 없는 상태로 남는다."
@@ -67,7 +72,10 @@
       "frames": [
         {"at": {"won": ["a", 0]}, "notes": {"u1": "write(A)"}},
         {"at": {"won": ["db", 0]}},
-        {"at": {"won": ["db", 0]}, "notes": {"db": {"en": "system crash", "ko": "시스템 장애"}}}
+        {
+          "at": {"won": ["db", 0]},
+          "notes": {"db": {"en": "system crash", "ko": "시스템 장애"}, "b": {"en": "no + 30", "ko": "+ 30 안 됨"}}
+        }
       ]
     },
     {
@@ -93,7 +101,7 @@
       "flows": [{"from": "db", "to": "a", "color": "orange"}],
       "frames": [
         {"at": {"won": ["db", 0]}},
-        {"at": {"won": ["a", 0]}, "notes": {"db": {"en": "undo from log", "ko": "로그로 Undo"}}}
+        {"at": {"won": ["a", 0]}, "notes": {"db": {"en": "undo from log", "ko": "로그로 Undo"}, "u1": {"en": "aborted", "ko": "철회"}}}
       ]
     },
     {
@@ -116,7 +124,7 @@
       },
       "metrics": {"a": "70", "b": "80", "sum": "150", "state": {"en": "Committed", "ko": "완료"}},
       "show": ["u1", "db", "a", "b"],
-      "flows": [{"from": "db", "to": "b", "color": "green"}],
+      "flows": [{"from": "db", "to": "b", "color": "green"}, {"from": "u1", "to": "db", "color": "blue"}],
       "frames": [
         {"at": {"won": ["a", 0]}},
         {"at": {"won": ["db", 0]}},
@@ -176,7 +184,11 @@
       },
       "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Serializable", "ko": "직렬 가능"}},
       "show": ["u1", "u2", "db", "a", "b"],
-      "flows": [{"from": "u1", "to": "db", "color": "orange"}, {"from": "db", "to": "a", "color": "orange"}],
+      "flows": [
+        {"from": "u1", "to": "db", "color": "orange"},
+        {"from": "db", "to": "a", "color": "orange"},
+        {"from": "u2", "to": "db", "color": "purple"}
+      ],
       "frames": [
         {"at": {"l1": ["a", 0]}, "notes": {"u1": "write(A) = 50"}},
         {"at": {"l1": ["a", 0]}, "notes": {"u2": {"en": "waiting for X(A)", "ko": "X(A) 대기"}}},

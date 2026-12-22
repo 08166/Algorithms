@@ -1,10 +1,7 @@
 {
   "id": "cpu-scheduling",
   "title": {"en": "Process Scheduling", "ko": "프로세스 스케줄링"},
-  "subtitle": {
-    "en": "FCFS, SJF, HRRN, and Round Robin compared on the same workload.",
-    "ko": "동일한 작업 부하에서 FCFS, SJF, HRN, 라운드 로빈 비교"
-  },
+  "subtitle": {"en": "FCFS, SJF, HRRN, and Round Robin compared on the same workload.", "ko": "동일한 작업 부하에서 FCFS, SJF, HRN, 라운드 로빈 비교"},
   "learn": [
     {"en": "FCFS, SJF, and Round Robin", "ko": "FCFS, SJF, 라운드 로빈"},
     {"en": "Computing AWT and ATT from a Gantt chart", "ko": "간트 차트로 평균 대기 시간과 반환 시간 계산"},
@@ -50,7 +47,14 @@
       },
       "metrics": {},
       "show": ["queue", "cpu"],
-      "frames": [{"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}}]
+      "flows": [{"from": "queue", "to": "cpu", "color": "blue"}],
+      "frames": [
+        {"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}},
+        {
+          "at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]},
+          "notes": {"cpu": {"en": "Who is next?", "ko": "다음은 누구?"}}
+        }
+      ]
     },
     {
       "short": "FCFS",
@@ -65,7 +69,7 @@
       ],
       "metrics": {"algo": "FCFS", "p1": "0"},
       "show": ["queue", "cpu", "done"],
-      "flows": [{"from": "queue", "to": "cpu", "color": "orange"}],
+      "flows": [{"from": "queue", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}],
       "gantt": [{"label": "P1 (10)", "len": 10, "color": "orange"}],
       "frames": [
         {"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}},
@@ -160,7 +164,7 @@
       },
       "metrics": {"algo": "SJF", "p1": "20+"},
       "show": ["queue", "cpu", "done"],
-      "flows": [{"from": "queue", "to": "cpu", "color": "purple"}],
+      "flows": [{"from": "queue", "to": "cpu", "color": "purple"}, {"from": "cpu", "to": "done", "color": "green"}],
       "frames": [
         {"at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]}},
         {
@@ -193,7 +197,7 @@
       },
       "metrics": {"algo": "RR (q = 2 ms)"},
       "show": ["queue", "cpu", "done"],
-      "flows": [{"from": "cpu", "to": "queue", "color": "orange"}],
+      "flows": [{"from": "cpu", "to": "queue", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}],
       "gantt": [{"label": "P1 (2)", "len": 2, "color": "orange"}, {"label": "P2 (2)", "len": 2, "color": "purple"}],
       "frames": [
         {"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}},
@@ -272,10 +276,7 @@
       "q": {"en": "Which of the following is a preemptive scheduling algorithm?", "ko": "다음 중 선점형 스케줄링 알고리즘은?"},
       "choices": ["FCFS", "SJF", {"en": "HRRN", "ko": "HRN"}, {"en": "Round Robin", "ko": "라운드 로빈"}],
       "answer": 3,
-      "why": {
-        "en": "RR preempts the running process when its time quantum expires.",
-        "ko": "라운드 로빈은 할당 시간이 만료되면 실행 중인 프로세스를 선점한다."
-      }
+      "why": {"en": "RR preempts the running process when its time quantum expires.", "ko": "라운드 로빈은 할당 시간이 만료되면 실행 중인 프로세스를 선점한다."}
     },
     {
       "q": {

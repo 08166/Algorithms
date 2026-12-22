@@ -1,10 +1,7 @@
 {
   "id": "routing",
   "title": {"en": "Routing Protocols", "ko": "라우팅 프로토콜"},
-  "subtitle": {
-    "en": "How routers choose a path: distance vector, link state, and path vector.",
-    "ko": "라우터의 경로 선택: 거리 벡터, 링크 상태, 경로 벡터"
-  },
+  "subtitle": {"en": "How routers choose a path: distance vector, link state, and path vector.", "ko": "라우터의 경로 선택: 거리 벡터, 링크 상태, 경로 벡터"},
   "learn": [
     {"en": "Routing tables", "ko": "라우팅 테이블"},
     {"en": "Fixed, adaptive, flooding, and random routing", "ko": "고정, 적응, 플러딩, 임의 경로 제어"},
@@ -56,7 +53,12 @@
         {"from": "c", "to": "e", "color": "gray", "label": "2"},
         {"from": "e", "to": "d", "color": "gray", "label": "2"}
       ],
-      "frames": [{"at": {"p": ["a", 0]}}]
+      "frames": [
+        {"at": {"p": ["a", 0]}, "notes": {"a": {"en": "next hop: R3", "ko": "다음 홉: R3"}}},
+        {"at": {"p": ["c", 0]}, "notes": {"c": {"en": "next hop: R4", "ko": "다음 홉: R4"}}},
+        {"at": {"p": ["e", 0]}, "notes": {"e": {"en": "next hop: R5", "ko": "다음 홉: R5"}}},
+        {"at": {"p": ["d", 0]}}
+      ]
     },
     {
       "short": {"en": "Strategies", "ko": "제어 전략"},
@@ -122,11 +124,7 @@
         {"from": "c", "to": "e", "color": "gray", "label": "2"},
         {"from": "e", "to": "d", "color": "gray", "label": "2"}
       ],
-      "frames": [
-        {"at": {"p": ["a", 0]}},
-        {"at": {"p": ["b", 0]}},
-        {"at": {"p": ["d", 0]}, "notes": {"d": {"en": "2 hops", "ko": "2홉"}}}
-      ]
+      "frames": [{"at": {"p": ["a", 0]}}, {"at": {"p": ["b", 0]}}, {"at": {"p": ["d", 0]}, "notes": {"d": {"en": "2 hops", "ko": "2홉"}}}]
     },
     {
       "short": {"en": "OSPF flooding", "ko": "OSPF 플러딩"},
@@ -209,10 +207,7 @@
       "key": {"en": "IGP: RIP, OSPF, IS-IS, EIGRP. Exterior: EGP, BGP.", "ko": "내부: RIP, OSPF, IS-IS, EIGRP. 외부: EGP, BGP"},
       "metrics": {"prot": "BGP", "path": {"en": "AS path", "ko": "AS 경로"}},
       "show": ["a", "b", "d"],
-      "flows": [
-        {"from": "a", "to": "b", "color": "orange", "label": "eBGP"},
-        {"from": "b", "to": "d", "color": "orange", "label": "eBGP"}
-      ],
+      "flows": [{"from": "a", "to": "b", "color": "orange", "label": "eBGP"}, {"from": "b", "to": "d", "color": "orange", "label": "eBGP"}],
       "frames": [
         {"at": {"p": ["a", 0]}, "notes": {"a": "AS 1"}},
         {"at": {"p": ["b", 0]}, "notes": {"a": "AS 1", "b": "AS 2"}},

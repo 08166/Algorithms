@@ -237,7 +237,13 @@
         {"from": "mo", "to": "vw", "color": "green"},
         {"from": "vw", "to": "u", "color": "blue"}
       ],
-      "frames": [{"at": {"m": ["mo", 0]}, "notes": {"ct": {"en": "which pattern?", "ko": "어떤 패턴?"}}}]
+      "frames": [
+        {"at": {"m": ["u", 0]}},
+        {"at": {"m": ["ct", 0]}, "notes": {"ct": {"en": "which pattern?", "ko": "어떤 패턴?"}}},
+        {"at": {"m": ["mo", 0]}, "notes": {"ct": {"en": "which pattern?", "ko": "어떤 패턴?"}}},
+        {"at": {"m": ["vw", 0]}, "notes": {"ct": {"en": "which pattern?", "ko": "어떤 패턴?"}}},
+        {"at": {"m": ["u", 0]}, "notes": {"ct": {"en": "which pattern?", "ko": "어떤 패턴?"}}}
+      ]
     }
   ],
   "quiz": [

@@ -205,7 +205,11 @@
         {"from": "p1", "to": "db", "color": "green"},
         {"from": "p1", "to": "p2", "color": "blue"}
       ],
-      "frames": [{"at": {"o": ["p1", 0]}, "notes": {"p1": {"en": "mini-spec", "ko": "소단위 명세서"}, "db": {"en": "dictionary", "ko": "자료 사전"}}}]
+      "frames": [
+        {"at": {"o": ["cu", 0]}},
+        {"at": {"o": ["p1", 0]}, "notes": {"p1": {"en": "mini-spec", "ko": "소단위 명세서"}}},
+        {"at": {"o": ["p2", 0]}, "notes": {"p1": {"en": "mini-spec", "ko": "소단위 명세서"}, "db": {"en": "dictionary", "ko": "자료 사전"}}}
+      ]
     }
   ],
   "quiz": [

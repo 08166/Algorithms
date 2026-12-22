@@ -88,7 +88,11 @@
         {"from": "d2", "to": "ccu", "color": "orange"},
         {"from": "ccu", "to": "host", "color": "blue"}
       ],
-      "frames": [{"at": {"d": ["dte", 0]}, "notes": {"dte": {"en": "input, output", "ko": "입력, 출력"}}}]
+      "frames": [
+        {"at": {"d": ["dte", 0]}, "notes": {"dte": {"en": "input", "ko": "입력"}}},
+        {"at": {"d": ["host", 0]}, "notes": {"host": {"en": "processed", "ko": "처리"}}},
+        {"at": {"d": ["dte", 0]}, "notes": {"dte": {"en": "output", "ko": "출력"}}}
+      ]
     },
     {
       "short": "DCE",
@@ -108,11 +112,7 @@
         "en": "Modem: digital data, analog line. Codec: analog data, digital line. DSU: digital data, digital line.",
         "ko": "모뎀: 디지털 → 아날로그 회선, 코덱: 아날로그 → 디지털 회선, DSU: 디지털 → 디지털 회선"
       },
-      "metrics": {
-        "part": "DCE",
-        "sig": {"en": "Digital → analog → digital", "ko": "디지털 → 아날로그 → 디지털"},
-        "ex": {"en": "Modem", "ko": "모뎀"}
-      },
+      "metrics": {"part": "DCE", "sig": {"en": "Digital → analog → digital", "ko": "디지털 → 아날로그 → 디지털"}, "ex": {"en": "Modem", "ko": "모뎀"}},
       "show": ["dte", "d1", "d2", "ccu", "host"],
       "flows": [
         {"from": "dte", "to": "d1", "color": "orange"},
@@ -197,10 +197,7 @@
           "en": "Simplex sends in one direction only (radio, TV). Half-duplex sends in both directions, but only one at a time (walkie-talkie).",
           "ko": "단방향(Simplex)은 한쪽으로만 전송한다(라디오, TV). 반이중(Half-duplex)은 양쪽으로 전송하지만 동시에는 할 수 없다(무전기)."
         },
-        {
-          "en": "Full-duplex sends in both directions at the same time (telephone).",
-          "ko": "전이중(Full-duplex)은 양쪽으로 동시에 전송한다(전화)."
-        }
+        {"en": "Full-duplex sends in both directions at the same time (telephone).", "ko": "전이중(Full-duplex)은 양쪽으로 동시에 전송한다(전화)."}
       ],
       "metrics": {"ex": {"en": "Radio → walkie-talkie → telephone", "ko": "라디오 → 무전기 → 전화"}},
       "show": ["s", "r"],
@@ -255,10 +252,7 @@
           "en": "PSK carries digital data by changing the phase of a carrier wave. With 2 phases (BPSK), one signal change carries 1 bit.",
           "ko": "PSK는 반송파의 위상을 바꾸어 디지털 데이터를 전송한다. 위상이 2개(BPSK)이면 신호 변화 한 번에 1비트를 전송한다."
         },
-        {
-          "en": "With 4 phases (QPSK) it carries 2 bits, and with 8 phases 3 bits.",
-          "ko": "위상이 4개(QPSK)이면 2비트, 8개이면 3비트를 전송한다."
-        }
+        {"en": "With 4 phases (QPSK) it carries 2 bits, and with 8 phases 3 bits.", "ko": "위상이 4개(QPSK)이면 2비트, 8개이면 3비트를 전송한다."}
       ],
       "key": {
         "en": "bps = baud × bits per signal change. 2400 baud with 8 phases = 7200 bps.",
@@ -290,10 +284,7 @@
       "show": ["s", "r"],
       "flows": [{"from": "s", "to": "r", "color": "orange"}],
       "frames": [
-        {
-          "at": {"st": ["s", -0.2], "k": ["s", 1.1], "sp": ["s", 2.3]},
-          "notes": {"s": {"en": "asynchronous", "ko": "비동기식"}}
-        },
+        {"at": {"st": ["s", -0.2], "k": ["s", 1.1], "sp": ["s", 2.3]}, "notes": {"s": {"en": "asynchronous", "ko": "비동기식"}}},
         {"at": {"st": ["r", -0.2], "k": ["r", 1.1], "sp": ["r", 2.3]}},
         {"at": {"fl": ["s", 0], "fr": ["s", 1.4]}, "notes": {"s": {"en": "synchronous", "ko": "동기식"}}},
         {"at": {"fl": ["r", 0], "fr": ["r", 1.4]}}

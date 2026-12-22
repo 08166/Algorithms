@@ -91,6 +91,7 @@
       "key": {"en": "Wireframe: skeleton. Mockup: static model.", "ko": "와이어프레임은 뼈대, 목업은 정적인 모형"},
       "metrics": {"key": {"en": "Static", "ko": "정적"}, "mv": {"en": "No", "ko": "없음"}},
       "show": ["wf", "mk", "sb", "pr"],
+      "flows": [{"from": "wf", "to": "mk", "color": "blue"}],
       "frames": [
         {"at": {"t": ["wf", 0]}, "notes": {"wf": {"en": "skeleton", "ko": "뼈대"}}},
         {"at": {"t": ["mk", 0]}, "notes": {"mk": {"en": "looks real", "ko": "실제처럼 보임"}}}

@@ -127,10 +127,7 @@
           "ko": "P2도 R1을 먼저 얻어야 하므로 R2를 점유하지 않은 채 기다린다. P1은 두 자원을 모두 얻어 완료하고 해제한다."
         }
       ],
-      "key": {
-        "en": "Prevention is safe but can lower resource utilization and throughput.",
-        "ko": "예방 기법은 안전하지만 자원 이용률과 처리량이 낮아질 수 있다."
-      },
+      "key": {"en": "Prevention is safe but can lower resource utilization and throughput.", "ko": "예방 기법은 안전하지만 자원 이용률과 처리량이 낮아질 수 있다."},
       "metrics": {"st": {"en": "No deadlock", "ko": "교착상태 없음"}, "cond": {"en": "No circular wait", "ko": "환형 대기 부정"}},
       "show": ["p1", "r1", "p2", "r2"],
       "flows": [{"from": "r1", "to": "p1", "color": "green"}, {"from": "r2", "to": "p1", "color": "green"}],
@@ -164,10 +161,7 @@
       "frames": [
         {"at": {}, "notes": {"p1": {"en": "4 / max 8", "ko": "4 / 최대 8"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}},
         {"at": {}, "notes": {"p1": {"en": "requests 2", "ko": "2개 요청"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}},
-        {
-          "at": {},
-          "notes": {"p1": {"en": "delayed: unsafe", "ko": "지연: 불안전"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}
-        }
+        {"at": {}, "notes": {"p1": {"en": "delayed: unsafe", "ko": "지연: 불안전"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}}
       ]
     },
     {
@@ -190,7 +184,7 @@
       },
       "metrics": {"st": {"en": "Recovered", "ko": "회복됨"}, "cond": {"en": "Cycle removed", "ko": "사이클 제거"}},
       "show": ["p1", "r1", "p2", "r2"],
-      "flows": [{"from": "r2", "to": "p1", "color": "green"}],
+      "flows": [{"from": "r2", "to": "p1", "color": "green"}, {"from": "r1", "to": "p1", "color": "orange"}],
       "frames": [
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p2": {"en": "cycle detected", "ko": "사이클 발견"}}},
         {"at": {"a": ["p1", 0], "b": ["r2", 0]}, "notes": {"p2": {"en": "terminated", "ko": "종료"}}},

@@ -27,7 +27,9 @@
   ],
   "tokens": [
     {"id": "f", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
-    {"id": "n", "label": {"en": "new code", "ko": "새 코드"}, "color": "green"}
+    {"id": "n", "label": {"en": "new code", "ko": "새 코드"}, "color": "green"},
+    {"id": "f2", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
+    {"id": "f3", "label": {"en": "file", "ko": "파일"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -44,11 +46,15 @@
       "key": {"en": "init: new. clone: copy. remote: register.", "ko": "init은 새로 만들기, clone은 복사, remote는 원격 등록"},
       "metrics": {"cmd": "init, clone, remote", "to": {"en": "Local", "ko": "지역 저장소"}},
       "show": ["wd", "lo", "re"],
-      "flows": [{"from": "re", "to": "lo", "color": "purple"}],
+      "flows": [{"from": "re", "to": "lo", "color": "purple"}, {"from": "lo", "to": "wd", "color": "green"}],
       "frames": [
         {"notes": {"lo": "git init"}},
         {"at": {"f": ["re", 0]}, "notes": {"re": "git clone"}},
-        {"at": {"f": ["lo", 0]}, "notes": {"lo": {"en": "copied", "ko": "복사됨"}}}
+        {"at": {"f": ["re", 0], "f2": ["lo", 0]}, "notes": {"lo": {"en": "copied", "ko": "복사됨"}}},
+        {
+          "at": {"f": ["re", 0], "f2": ["lo", 0], "f3": ["wd", 0]},
+          "notes": {"lo": {"en": "copied", "ko": "복사됨"}, "wd": {"en": "ready to edit", "ko": "바로 편집 가능"}}
+        }
       ]
     },
     {

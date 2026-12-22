@@ -1,10 +1,7 @@
 {
   "id": "page-replacement",
   "title": {"en": "Page Replacement", "ko": "페이지 교체 알고리즘"},
-  "subtitle": {
-    "en": "Demand paging, page faults, and the FIFO, LRU, and OPT algorithms.",
-    "ko": "요구 반입과 페이지 부재, 그리고 FIFO, LRU, OPT 알고리즘"
-  },
+  "subtitle": {"en": "Demand paging, page faults, and the FIFO, LRU, and OPT algorithms.", "ko": "요구 반입과 페이지 부재, 그리고 FIFO, LRU, OPT 알고리즘"},
   "learn": [
     {"en": "Virtual memory and demand paging", "ko": "가상 기억장치와 요구 반입"},
     {"en": "Page-fault handling", "ko": "페이지 부재 처리 과정"},
@@ -55,7 +52,18 @@
       },
       "metrics": {"ref": "1 2 3 1 4 1 2"},
       "show": ["disk", "mem", "cpu"],
-      "frames": [{"at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}}]
+      "flows": [{"from": "disk", "to": "mem", "color": "blue"}, {"from": "mem", "to": "cpu", "color": "green"}],
+      "frames": [
+        {"at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}},
+        {
+          "at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]},
+          "notes": {"cpu": {"en": "needs page 1", "ko": "페이지 1 참조"}}
+        },
+        {
+          "at": {"p1": ["mem", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]},
+          "notes": {"mem": {"en": "only page 1", "ko": "페이지 1만 적재"}}
+        }
+      ]
     },
     {
       "short": {"en": "Page fault", "ko": "페이지 부재"},
@@ -107,13 +115,10 @@
           "ko": "프로그램은 시간 구역성과 공간 구역성을 가지므로 이러한 반복 참조가 흔하게 나타난다."
         }
       ],
-      "key": {
-        "en": "Locality of reference is what makes demand paging efficient.",
-        "ko": "참조의 구역성(Locality)이 요구 반입을 효율적으로 만든다."
-      },
+      "key": {"en": "Locality of reference is what makes demand paging efficient.", "ko": "참조의 구역성(Locality)이 요구 반입을 효율적으로 만든다."},
       "metrics": {"ref": "1 2 3 1 4 1 2", "fault": "3"},
       "show": ["disk", "mem", "cpu"],
-      "flows": [{"from": "mem", "to": "cpu", "color": "green"}],
+      "flows": [{"from": "mem", "to": "cpu", "color": "green"}, {"from": "cpu", "to": "mem", "color": "blue"}],
       "gantt": [
         {"label": {"en": "1 fault", "ko": "1 부재"}, "len": 1, "color": "red"},
         {"label": {"en": "2 fault", "ko": "2 부재"}, "len": 1, "color": "red"},
@@ -121,7 +126,11 @@
         {"label": {"en": "1 hit", "ko": "1 적중"}, "len": 1, "color": "green"}
       ],
       "frames": [
-        {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]}, "bars": 3},
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
+          "bars": 3,
+          "notes": {"cpu": {"en": "needs page 1", "ko": "페이지 1 참조"}}
+        },
         {
           "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
           "bars": 4,
@@ -149,7 +158,16 @@
       },
       "metrics": {"ref": "1 2 3 1 4 1 2", "fault": "3"},
       "show": ["disk", "mem", "cpu"],
+      "flows": [
+        {"from": "cpu", "to": "mem", "color": "blue"},
+        {"from": "mem", "to": "disk", "color": "red"},
+        {"from": "disk", "to": "mem", "color": "blue"}
+      ],
       "frames": [
+        {
+          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
+          "notes": {"cpu": {"en": "needs page 4", "ko": "페이지 4 참조"}}
+        },
         {
           "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
           "notes": {"mem": {"en": "select a victim", "ko": "희생 페이지 선택"}}
@@ -209,10 +227,7 @@
           "en": "LRU (Least Recently Used) replaces the page that has not been used for the longest time. Page 1 was just referenced, so page 2 is the victim, and the next reference to page 1 hits.",
           "ko": "LRU(Least Recently Used)는 가장 오랫동안 사용되지 않은 페이지를 교체한다. 페이지 1은 방금 참조되었으므로 페이지 2가 희생되고, 다음 페이지 1 참조는 적중한다."
         },
-        {
-          "en": "The last reference replaces page 3. The total is 5 faults.",
-          "ko": "마지막 참조에서는 페이지 3이 교체된다. 총 5회의 페이지 부재가 일어난다."
-        }
+        {"en": "The last reference replaces page 3. The total is 5 faults.", "ko": "마지막 참조에서는 페이지 3이 교체된다. 총 5회의 페이지 부재가 일어난다."}
       ],
       "key": {
         "en": "LRU is a stack algorithm, so it never exhibits Belady's anomaly. It is implemented with counters or a stack, and often approximated with a reference bit.",
@@ -319,10 +334,7 @@
           "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]},
           "notes": {"mem": {"en": "counts: 2, 1, 2", "ko": "참조 횟수: 2, 1, 2"}}
         },
-        {
-          "at": {"p1": ["mem", 0], "p2": ["disk", 0], "p3": ["mem", 2]},
-          "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}
-        },
+        {"at": {"p1": ["mem", 0], "p2": ["disk", 0], "p3": ["mem", 2]}, "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}},
         {"at": {"p1": ["mem", 0], "p4": ["mem", 1], "p3": ["mem", 2]}}
       ]
     },
@@ -379,10 +391,7 @@
           "at": {"p2": ["mem", 0], "p3": ["mem", 1], "p1": ["mem", 2]},
           "notes": {"mem": {"en": "second chance: R = 0", "ko": "2차 기회: R = 0"}}
         },
-        {
-          "at": {"p2": ["disk", 0], "p3": ["mem", 1], "p1": ["mem", 2]},
-          "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}
-        },
+        {"at": {"p2": ["disk", 0], "p3": ["mem", 1], "p1": ["mem", 2]}, "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}},
         {"at": {"p4": ["mem", 0], "p3": ["mem", 1], "p1": ["mem", 2]}}
       ]
     },

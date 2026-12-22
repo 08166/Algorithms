@@ -21,13 +21,17 @@
     {"id": "fb", "label": "b.c", "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "cp", "label": "CPU", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "rg", "label": {"en": "Register", "ko": "레지스터"}, "color": "red", "x": 0, "y": 1.8},
-    {"id": "mm", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "mm", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": -3.2, "y": 5},
     {"id": "r1", "label": "auto", "color": "orange", "x": -3, "y": 1.5},
     {"id": "r2", "label": "static", "color": "green", "x": 0.4, "y": -1.2},
     {"id": "r3", "label": "extern", "color": "blue", "x": 0.4, "y": 4.2},
     {"id": "r4", "label": "register", "color": "red", "x": 3.8, "y": 1.5}
   ],
-  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "blue"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "blue"},
+    {"id": "n", "label": "n", "color": "orange"},
+    {"id": "q", "label": {"en": "request", "ko": "요청"}, "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Automatic", "ko": "자동 변수"},
@@ -46,11 +50,18 @@
       "key": {"en": "Not initialized: garbage value", "ko": "초기화하지 않으면 쓰레기 값"},
       "metrics": {"n": {"en": "3", "ko": "3번"}, "v": "1, 1, 1"},
       "show": ["cf", "au", "sk"],
-      "flows": [{"from": "cf", "to": "au", "color": "blue"}],
+      "flows": [
+        {"from": "cf", "to": "au", "color": "blue"},
+        {"from": "au", "to": "sk", "color": "orange", "label": {"en": "stored", "ko": "저장"}}
+      ],
       "frames": [
-        {"at": {"t": ["cf", 0]}, "notes": {"au": "n = 1"}},
-        {"at": {"t": ["cf", 0]}, "notes": {"au": {"en": "new n = 1", "ko": "새 n = 1"}}},
-        {"at": {"t": ["cf", 0]}, "notes": {"au": {"en": "new n = 1", "ko": "새 n = 1"}}}
+        {"at": {"t": ["cf", 0]}, "notes": {"sk": {"en": "empty", "ko": "비어 있음"}}},
+        {"at": {"t": ["au", 0], "n": ["sk", 0]}, "notes": {"sk": "n = 1"}},
+        {"at": {"t": ["cf", 0]}, "notes": {"sk": {"en": "n is gone", "ko": "n 사라짐"}}},
+        {"at": {"t": ["au", 0], "n": ["sk", 0]}, "notes": {"sk": {"en": "new n = 1", "ko": "새 n = 1"}}},
+        {"at": {"t": ["cf", 0]}, "notes": {"sk": {"en": "n is gone", "ko": "n 사라짐"}}},
+        {"at": {"t": ["au", 0], "n": ["sk", 0]}, "notes": {"sk": {"en": "new n = 1", "ko": "새 n = 1"}}},
+        {"at": {"t": ["cf", 0]}, "notes": {"sk": {"en": "n is gone", "ko": "n 사라짐"}}}
       ]
     },
     {
@@ -70,11 +81,17 @@
       "key": {"en": "Initialized once, value kept", "ko": "한 번만 초기화하고 값을 유지한다"},
       "metrics": {"n": {"en": "3", "ko": "3번"}, "v": "1, 2, 3"},
       "show": ["sf", "sn", "da"],
-      "flows": [{"from": "sf", "to": "sn", "color": "blue"}],
+      "flows": [
+        {"from": "sf", "to": "sn", "color": "blue"},
+        {"from": "sn", "to": "da", "color": "green", "label": {"en": "stored", "ko": "저장"}}
+      ],
       "frames": [
-        {"at": {"t": ["sf", 0]}, "notes": {"sn": "n = 1"}},
-        {"at": {"t": ["sf", 0]}, "notes": {"sn": "n = 2"}},
-        {"at": {"t": ["sf", 0]}, "notes": {"sn": "n = 3"}}
+        {"at": {"n": ["da", 0], "t": ["sf", 0]}, "notes": {"da": {"en": "n = 0, once", "ko": "n = 0, 한 번만"}}},
+        {"at": {"n": ["da", 0], "t": ["sn", 0]}, "notes": {"da": "n = 1"}},
+        {"at": {"n": ["da", 0], "t": ["sf", 0]}, "notes": {"da": {"en": "n = 1, kept", "ko": "n = 1 유지"}}},
+        {"at": {"n": ["da", 0], "t": ["sn", 0]}, "notes": {"da": "n = 2"}},
+        {"at": {"n": ["da", 0], "t": ["sf", 0]}, "notes": {"da": {"en": "n = 2, kept", "ko": "n = 2 유지"}}},
+        {"at": {"n": ["da", 0], "t": ["sn", 0]}, "notes": {"da": "n = 3"}}
       ]
     },
     {
@@ -114,8 +131,13 @@
       "key": {"en": "A request, not a guarantee", "ko": "요청일 뿐 보장은 아니다"},
       "metrics": {},
       "show": ["cp", "rg", "mm"],
-      "flows": [{"from": "cp", "to": "rg", "color": "red"}],
-      "frames": [{"notes": {"rg": {"en": "fast", "ko": "빠름"}}}, {"notes": {"mm": {"en": "if not placed", "ko": "배치 안 되면"}}}]
+      "flows": [{"from": "cp", "to": "rg", "color": "red"}, {"from": "cp", "to": "mm", "color": "gray"}],
+      "frames": [
+        {"at": {"q": ["cp", 0]}},
+        {"at": {"q": ["rg", 0]}, "notes": {"rg": {"en": "fast", "ko": "빠름"}}},
+        {"at": {"q": ["cp", 0]}, "notes": {"rg": {"en": "fast", "ko": "빠름"}}},
+        {"at": {"q": ["mm", 0]}, "notes": {"rg": {"en": "fast", "ko": "빠름"}, "mm": {"en": "if not placed", "ko": "배치 안 되면"}}}
+      ]
     },
     {
       "short": {"en": "Compare", "ko": "비교"},

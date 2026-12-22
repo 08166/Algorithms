@@ -33,7 +33,9 @@
   ],
   "tokens": [
     {"id": "d", "label": {"en": "date", "ko": "날짜"}, "color": "green"},
-    {"id": "x", "label": {"en": "call", "ko": "호출"}, "color": "orange"}
+    {"id": "x", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "d2", "label": {"en": "date", "ko": "날짜"}, "color": "green"},
+    {"id": "d3", "label": {"en": "date", "ko": "날짜"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -149,9 +151,13 @@
         {"from": "s3", "to": "cm", "color": "orange"}
       ],
       "frames": [
+        {"at": {"d": ["s1", 0]}, "notes": {"s1": {"en": "call", "ko": "호출"}}},
         {"at": {"d": ["cm", 0]}, "notes": {"cm": {"en": "fix here", "ko": "여기만 수정"}}},
+        {"at": {"d2": ["s2", 0]}, "notes": {"s2": {"en": "call", "ko": "호출"}}},
+        {"at": {"d2": ["cm", 0]}, "notes": {"cm": {"en": "fix here", "ko": "여기만 수정"}}},
+        {"at": {"d3": ["s3", 0]}, "notes": {"s3": {"en": "call", "ko": "호출"}}},
         {
-          "at": {"d": ["cm", 0]},
+          "at": {"d3": ["cm", 0]},
           "notes": {"s1": {"en": "updated", "ko": "반영"}, "s2": {"en": "updated", "ko": "반영"}, "s3": {"en": "updated", "ko": "반영"}}
         }
       ]
@@ -174,9 +180,10 @@
       "show": ["s1", "s2", "s3", "cm"],
       "flows": [
         {"from": "s1", "to": "cm", "color": "orange", "label": {"en": "screen", "ko": "화면"}},
-        {"from": "s3", "to": "cm", "color": "blue", "label": {"en": "method", "ko": "메서드"}}
+        {"from": "s3", "to": "cm", "color": "blue", "label": {"en": "method", "ko": "메서드"}},
+        {"from": "s2", "to": "cm", "color": "orange"}
       ],
-      "frames": [{"notes": {"cm": {"en": "white box", "ko": "화이트박스"}}}]
+      "frames": [{"at": {"x": ["s1", 0]}}, {"at": {"x": ["cm", 0]}, "notes": {"cm": {"en": "white box", "ko": "화이트박스"}}}]
     },
     {
       "short": {"en": "N-S chart", "ko": "N-S 도표"},

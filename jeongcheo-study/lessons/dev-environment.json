@@ -1,10 +1,7 @@
 {
   "id": "dev-environment",
   "title": {"en": "Basic Development Environment", "ko": "기본 개발환경 구축"},
-  "subtitle": {
-    "en": "Server structure, development tools, version control, and build automation.",
-    "ko": "서버 구성, 개발 도구, 형상 관리, 빌드 자동화"
-  },
+  "subtitle": {"en": "Server structure, development tools, version control, and build automation.", "ko": "서버 구성, 개발 도구, 형상 관리, 빌드 자동화"},
   "learn": [
     {"en": "Web server, WAS, and database server", "ko": "웹 서버, WAS, 데이터베이스 서버"},
     {"en": "Categories of development software", "ko": "개발 소프트웨어의 분류"},
@@ -92,7 +89,12 @@
         {"from": "repo", "to": "bld", "color": "purple"},
         {"from": "bld", "to": "prod", "color": "green"}
       ],
-      "frames": [{"at": {"c": ["dev", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}}]
+      "frames": [
+        {"at": {"c": ["dev", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}},
+        {"at": {"c": ["repo", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}},
+        {"at": {"c": ["bld", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}},
+        {"at": {"c": ["prod", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}}
+      ]
     },
     {
       "short": {"en": "Conflict", "ko": "충돌"},
@@ -139,10 +141,7 @@
         {"at": {"c": ["dev", 0], "c2": ["dv2", 0]}},
         {"at": {"c": ["repo", -0.4], "c2": ["dv2", 0]}, "notes": {"dev": "commit, push"}},
         {"at": {"c": ["repo", -0.4], "c2": ["dv2", 0]}, "notes": {"dv2": "pull, merge"}},
-        {
-          "at": {"c": ["repo", -0.4], "c2": ["repo", 0.4]},
-          "notes": {"repo": {"en": "v1 and v2 kept", "ko": "v1, v2 모두 보존"}}
-        }
+        {"at": {"c": ["repo", -0.4], "c2": ["repo", 0.4]}, "notes": {"repo": {"en": "v1 and v2 kept", "ko": "v1, v2 모두 보존"}}}
       ]
     },
     {
@@ -203,12 +202,7 @@
   "quiz": [
     {
       "q": {"en": "Which server runs programs to produce dynamic content?", "ko": "프로그램을 실행하여 동적 콘텐츠를 생성하는 서버는?"},
-      "choices": [
-        {"en": "Web server", "ko": "웹 서버"},
-        "WAS",
-        {"en": "File server", "ko": "파일 서버"},
-        {"en": "DNS server", "ko": "DNS 서버"}
-      ],
+      "choices": [{"en": "Web server", "ko": "웹 서버"}, "WAS", {"en": "File server", "ko": "파일 서버"}, {"en": "DNS server", "ko": "DNS 서버"}],
       "answer": 1,
       "why": {"en": "The web server alone returns only static content.", "ko": "웹 서버는 정적 콘텐츠를 제공한다."}
     },

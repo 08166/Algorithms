@@ -1,10 +1,7 @@
 {
   "id": "unix-structure",
   "title": {"en": "Structure of UNIX", "ko": "UNIX의 구조"},
-  "subtitle": {
-    "en": "The kernel, shell, and utilities, and the blocks of the UNIX file system.",
-    "ko": "커널, 쉘, 유틸리티와 UNIX 파일 시스템의 블록 구조"
-  },
+  "subtitle": {"en": "The kernel, shell, and utilities, and the blocks of the UNIX file system.", "ko": "커널, 쉘, 유틸리티와 UNIX 파일 시스템의 블록 구조"},
   "learn": [
     {"en": "Characteristics of UNIX", "ko": "UNIX의 특징"},
     {"en": "Kernel, shell, utility", "ko": "커널, 쉘, 유틸리티"},
@@ -136,12 +133,16 @@
       "flows": [
         {"from": "user", "to": "ut", "color": "gray"},
         {"from": "ut", "to": "sh", "color": "green"},
-        {"from": "sh", "to": "k", "color": "purple"}
+        {"from": "sh", "to": "k", "color": "purple"},
+        {"from": "k", "to": "hw", "color": "red"}
       ],
       "frames": [
         {"at": {"c": ["user", 0]}, "notes": {"sh": "sh"}},
+        {"at": {"c": ["sh", 0]}, "notes": {"sh": "sh"}},
         {"at": {"c": ["sh", 0]}, "notes": {"sh": "csh, ksh"}},
-        {"at": {"c": ["sh", 0]}, "notes": {"sh": "bash, zsh"}}
+        {"at": {"c": ["sh", 0]}, "notes": {"sh": "bash, zsh"}},
+        {"at": {"c": ["k", 0]}, "notes": {"sh": "bash, zsh"}},
+        {"at": {"c": ["hw", 0]}, "notes": {"sh": "bash, zsh"}}
       ]
     },
     {
@@ -200,10 +201,7 @@
       "title": {"en": "Summary", "ko": "정리"},
       "body": [
         {"en": "User → utility → shell → kernel → hardware.", "ko": "사용자 → 유틸리티 → 쉘 → 커널 → 하드웨어"},
-        {
-          "en": "File system: boot block, super block, i-node block, data block.",
-          "ko": "파일 시스템: 부트 블록, 슈퍼 블록, i-node 블록, 데이터 블록"
-        }
+        {"en": "File system: boot block, super block, i-node block, data block.", "ko": "파일 시스템: 부트 블록, 슈퍼 블록, i-node 블록, 데이터 블록"}
       ],
       "metrics": {},
       "show": ["user", "ut", "sh", "k", "hw"],
@@ -232,10 +230,7 @@
         {"en": "Data block", "ko": "데이터 블록"}
       ],
       "answer": 2,
-      "why": {
-        "en": "The super block describes the whole file system, not each file.",
-        "ko": "슈퍼 블록은 각 파일이 아니라 파일 시스템 전체의 정보를 가진다."
-      }
+      "why": {"en": "The super block describes the whole file system, not each file.", "ko": "슈퍼 블록은 각 파일이 아니라 파일 시스템 전체의 정보를 가진다."}
     }
   ]
 }

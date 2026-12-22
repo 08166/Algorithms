@@ -29,7 +29,11 @@
   "tokens": [
     {"id": "d", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "n", "label": "09:00", "color": "red"},
-    {"id": "c", "label": "code=2", "color": "red"}
+    {"id": "c", "label": "code=2", "color": "red"},
+    {"id": "d2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
+    {"id": "d3", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
+    {"id": "n2", "label": "09:00", "color": "red"},
+    {"id": "n3", "label": "09:00", "color": "red"}
   ],
   "steps": [
     {
@@ -129,9 +133,9 @@
         {"from": "in", "to": "e3", "color": "gray"}
       ],
       "frames": [
-        {"at": {"d": ["in", 0]}, "notes": {"in": {"en": "same record", "ko": "같은 기록"}}},
+        {"at": {"d": ["in", 0], "d2": ["in", 0], "d3": ["in", 0]}, "notes": {"in": {"en": "same record", "ko": "같은 기록"}}},
         {
-          "at": {"d": ["in", 0]},
+          "at": {"d": ["e1", 0], "d2": ["e2", 0], "d3": ["e3", 0]},
           "notes": {"e1": {"en": "print", "ko": "출력"}, "e2": {"en": "average", "ko": "평균"}, "e3": {"en": "rank", "ko": "석차"}}
         }
       ]
@@ -166,9 +170,9 @@
       "metrics": {"rank": {"en": "5 Temporal", "ko": "5 시간적"}, "why": {"en": "Same moment", "ko": "같은 시점"}, "q": {"en": "Weak", "ko": "나쁨"}},
       "show": ["e1", "e2", "e3"],
       "frames": [
-        {"at": {"n": ["e2", 0]}},
+        {},
         {
-          "at": {"n": ["e2", 0]},
+          "at": {"n": ["e2", 0], "n2": ["e1", 0], "n3": ["e3", 0]},
           "notes": {"e1": {"en": "start", "ko": "시작"}, "e2": {"en": "start", "ko": "시작"}, "e3": {"en": "start", "ko": "시작"}}
         }
       ]
@@ -194,7 +198,17 @@
       },
       "show": ["e1", "e2", "e3", "in"],
       "flows": [{"from": "in", "to": "e2", "color": "red", "label": {"en": "select", "ko": "선택"}}],
-      "frames": [{"at": {"c": ["in", 0]}}, {"at": {"c": ["e2", 0]}, "notes": {"e2": {"en": "only this runs", "ko": "이것만 실행"}}}]
+      "frames": [
+        {"at": {"c": ["in", 0]}},
+        {
+          "at": {"c": ["e2", 0]},
+          "notes": {
+            "e2": {"en": "only this runs", "ko": "이것만 실행"},
+            "e1": {"en": "not run", "ko": "실행 안 함"},
+            "e3": {"en": "not run", "ko": "실행 안 함"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Coincidental", "ko": "우연적"},

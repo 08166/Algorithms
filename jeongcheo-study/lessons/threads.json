@@ -44,6 +44,11 @@
       "key": {"en": "A thread is also called a lightweight process (LWP).", "ko": "스레드를 경량 프로세스(Light Weight Process)라고도 한다."},
       "metrics": {},
       "show": ["code", "data", "heap", "s1", "s2"],
+      "flows": [
+        {"from": "s1", "to": "code", "color": "blue"},
+        {"from": "s1", "to": "data", "color": "blue"},
+        {"from": "s1", "to": "heap", "color": "blue"}
+      ],
       "frames": [{"at": {"a": ["s1", 0]}}, {"at": {"a": ["s1", 0], "b": ["s2", 0]}}]
     },
     {
@@ -51,10 +56,7 @@
       "kind": "idea",
       "title": {"en": "Shared areas and private stacks", "ko": "공유 영역과 독립된 스택"},
       "body": [
-        {
-          "en": "Threads of the same process share the code, data, and heap areas.",
-          "ko": "같은 프로세스의 스레드들은 코드, 데이터, 힙 영역을 공유한다."
-        },
+        {"en": "Threads of the same process share the code, data, and heap areas.", "ko": "같은 프로세스의 스레드들은 코드, 데이터, 힙 영역을 공유한다."},
         {
           "en": "Each thread has its own stack, program counter, and registers, because each one executes different functions.",
           "ko": "스레드마다 실행하는 함수가 다르므로 스택, 프로그램 카운터, 레지스터는 각자 따로 가진다."
@@ -97,7 +99,10 @@
       "flows": [{"from": "s1", "to": "data", "color": "orange"}, {"from": "s2", "to": "data", "color": "blue"}],
       "frames": [
         {"at": {"a": ["data", 0], "b": ["s2", 0]}, "notes": {"data": "x = 1"}},
-        {"at": {"a": ["s1", 0], "b": ["data", 0]}, "notes": {"data": "x: 1"}}
+        {
+          "at": {"a": ["s1", 0], "b": ["data", 0]},
+          "notes": {"data": "x: 1", "code": {"en": "shared", "ko": "공유"}, "heap": {"en": "shared", "ko": "공유"}}
+        }
       ]
     },
     {
@@ -109,10 +114,7 @@
           "en": "The kernel creates and schedules each thread. If T1 blocks on I/O, the kernel can run T2 of the same process.",
           "ko": "커널이 스레드를 생성하고 스케줄링한다. T1이 입출력으로 대기하면 커널은 같은 프로세스의 T2를 실행할 수 있다."
         },
-        {
-          "en": "Every switch requires entering kernel mode, so switching is slower.",
-          "ko": "전환할 때마다 커널 모드로 들어가야 하므로 전환 속도가 느리다."
-        }
+        {"en": "Every switch requires entering kernel mode, so switching is slower.", "ko": "전환할 때마다 커널 모드로 들어가야 하므로 전환 속도가 느리다."}
       ],
       "metrics": {
         "kind": {"en": "Kernel level", "ko": "커널 수준"},
@@ -197,10 +199,7 @@
       "why": {"en": "Each thread needs its own stack for its function calls.", "ko": "스레드마다 함수 호출을 위한 독립된 스택이 필요하다."}
     },
     {
-      "q": {
-        "en": "What happens when one user-level thread makes a blocking system call?",
-        "ko": "사용자 수준 스레드 하나가 블로킹 시스템 호출을 하면?"
-      },
+      "q": {"en": "What happens when one user-level thread makes a blocking system call?", "ko": "사용자 수준 스레드 하나가 블로킹 시스템 호출을 하면?"},
       "choices": [
         {"en": "Only that thread waits", "ko": "그 스레드만 대기한다"},
         {"en": "The whole process waits", "ko": "프로세스 전체가 대기한다"},
@@ -208,10 +207,7 @@
         {"en": "Nothing waits", "ko": "아무것도 대기하지 않는다"}
       ],
       "answer": 1,
-      "why": {
-        "en": "The kernel knows only the process, not its user-level threads.",
-        "ko": "커널은 프로세스만 인식하고 사용자 수준 스레드는 알지 못한다."
-      }
+      "why": {"en": "The kernel knows only the process, not its user-level threads.", "ko": "커널은 프로세스만 인식하고 사용자 수준 스레드는 알지 못한다."}
     }
   ]
 }

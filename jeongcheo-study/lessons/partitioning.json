@@ -59,10 +59,32 @@
       "key": {"en": "Only March is needed → only the March part", "ko": "3월만 필요 → 3월 파티션만"},
       "metrics": {"key": {"en": "Partition", "ko": "파티션"}},
       "show": ["s1a", "s1b", "s1c", "s1d"],
-      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1a", "to": "s1c", "color": "blue"},
+        {"from": "s1a", "to": "s1d", "color": "blue"}
+      ],
       "frames": [
         {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "March?", "ko": "3월?"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "found", "ko": "찾음"}}}
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1a": {"en": "March?", "ko": "3월?"}, "s1c": {"en": "not here", "ko": "없음"}}},
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "March?", "ko": "3월?"}, "s1c": {"en": "not here", "ko": "없음"}}},
+        {
+          "at": {"t1": ["s1d", 0]},
+          "notes": {"s1a": {"en": "March?", "ko": "3월?"}, "s1c": {"en": "not here", "ko": "없음"}, "s1d": {"en": "not here", "ko": "없음"}}
+        },
+        {
+          "at": {"t1": ["s1a", 0]},
+          "notes": {"s1a": {"en": "March?", "ko": "3월?"}, "s1c": {"en": "not here", "ko": "없음"}, "s1d": {"en": "not here", "ko": "없음"}}
+        },
+        {
+          "at": {"t1": ["s1b", 0]},
+          "notes": {
+            "s1a": {"en": "March?", "ko": "3월?"},
+            "s1c": {"en": "not here", "ko": "없음"},
+            "s1d": {"en": "not here", "ko": "없음"},
+            "s1b": {"en": "found", "ko": "찾음"}
+          }
+        }
       ]
     },
     {
