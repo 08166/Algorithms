@@ -1,66 +1,228 @@
-[
-  {
-    "title": {"en": "Operating Systems", "ko": "운영체제 개론"},
-    "color": "orange",
-    "lessons": [
-      {"id": "os-concepts", "title": {"en": "Overview of Operating Systems", "ko": "운영체제의 개요"}},
-      {"id": "raid", "title": {"en": "RAID", "ko": "RAID"}},
-      {"id": "process-state", "title": {"en": "Process States and Transitions", "ko": "프로세스 상태와 상태 전이"}},
-      {"id": "threads", "title": {"en": "Threads", "ko": "스레드"}},
-      {"id": "synchronization", "title": {"en": "Process Synchronization", "ko": "병행 프로세스와 동기화"}},
-      {"id": "deadlock", "title": {"en": "Deadlock", "ko": "교착상태"}},
-      {"id": "cpu-scheduling", "title": {"en": "Process Scheduling", "ko": "프로세스 스케줄링"}},
-      {"id": "scheduling-queues", "title": {"en": "Scheduling Criteria and Queues", "ko": "스케줄링 기준과 다단계 큐"}},
-      {"id": "unix-structure", "title": {"en": "Structure of UNIX", "ko": "UNIX의 구조"}},
-      {"id": "os-commands", "title": {"en": "Commands, umask, and Logs", "ko": "명령어, umask, 로그 파일"}},
-      {"id": "memory-management", "title": {"en": "Memory Management", "ko": "기억장치 관리"}},
-      {"id": "virtual-memory", "title": {"en": "Virtual Memory", "ko": "가상 기억장치"}},
-      {"id": "page-replacement", "title": {"en": "Page Replacement", "ko": "페이지 교체 알고리즘"}},
-      {"id": "locality-thrashing", "title": {"en": "Locality, Working Set, Thrashing", "ko": "구역성, 워킹 셋, 스래싱"}}
-    ]
+{
+  "titles": {
+    "os-concepts": {"en": "Overview of Operating Systems", "ko": "운영체제의 개요"},
+    "raid": {"en": "RAID", "ko": "RAID"},
+    "process-state": {"en": "Process States and Transitions", "ko": "프로세스 상태와 상태 전이"},
+    "threads": {"en": "Threads", "ko": "스레드"},
+    "synchronization": {"en": "Process Synchronization", "ko": "병행 프로세스와 동기화"},
+    "deadlock": {"en": "Deadlock", "ko": "교착상태"},
+    "cpu-scheduling": {"en": "Process Scheduling", "ko": "프로세스 스케줄링"},
+    "scheduling-queues": {"en": "Scheduling Criteria and Queues", "ko": "스케줄링 기준과 다단계 큐"},
+    "unix-structure": {"en": "Structure of UNIX", "ko": "UNIX의 구조"},
+    "os-commands": {"en": "Commands, umask, and Logs", "ko": "명령어, umask, 로그 파일"},
+    "memory-management": {"en": "Memory Management", "ko": "기억장치 관리"},
+    "virtual-memory": {"en": "Virtual Memory", "ko": "가상 기억장치"},
+    "page-replacement": {"en": "Page Replacement", "ko": "페이지 교체 알고리즘"},
+    "locality-thrashing": {"en": "Locality, Working Set, Thrashing", "ko": "구역성, 워킹 셋, 스래싱"},
+    "data-communication": {"en": "Data Communication Systems", "ko": "데이터 통신 시스템"},
+    "network-overview": {"en": "Networks and Topologies", "ko": "네트워크와 토폴로지"},
+    "media-access": {"en": "Media Access Control", "ko": "매체 접근 제어 (MAC)"},
+    "network-devices": {"en": "Network Devices", "ko": "네트워크 장비"},
+    "switching": {"en": "Lines and Switching", "ko": "데이터 회선망과 교환 방식"},
+    "osi-layers": {"en": "OSI Reference Model", "ko": "OSI 참조 모델"},
+    "error-control": {"en": "Error Control", "ko": "오류 제어"},
+    "tcp-ip": {"en": "TCP/IP Protocols", "ko": "TCP/IP 프로토콜"},
+    "ip-addressing": {"en": "IP Addressing", "ko": "IP 주소 체계"},
+    "routing": {"en": "Routing Protocols", "ko": "라우팅 프로토콜"},
+    "traffic-control": {"en": "Traffic Control", "ko": "트래픽 제어"},
+    "design-modeling": {"en": "Software Design Modeling", "ko": "소프트웨어 설계 모델링"},
+    "structured-analysis": {"en": "Structured Analysis Tools", "ko": "구조적 분석 도구"},
+    "module-coupling": {"en": "Modules and Coupling", "ko": "모듈과 결합도"},
+    "module-cohesion": {"en": "Cohesion and Components", "ko": "응집도와 컴포넌트"},
+    "software-reuse": {"en": "Reuse and Common Modules", "ko": "재사용과 공통 모듈"},
+    "software-architecture": {"en": "Software Architecture", "ko": "소프트웨어 아키텍처"},
+    "architecture-patterns": {"en": "Architecture Patterns I", "ko": "아키텍처 패턴 1"},
+    "architecture-patterns-2": {"en": "Architecture Patterns II", "ko": "아키텍처 패턴 2"},
+    "disk-scheduling": {"en": "Disk Scheduling", "ko": "디스크 스케줄링"},
+    "dev-environment": {"en": "Basic Development Environment", "ko": "기본 개발환경 구축"},
+    "transaction": {"en": "Transactions and Concurrency Control", "ko": "트랜잭션과 병행 제어"},
+    "normalization": {"en": "Normalization", "ko": "정규화"},
+    "join": {"en": "Joins", "ko": "조인"},
+    "index": {"en": "Indexes", "ko": "인덱스"},
+    "variable-memory": {"en": "Variables & Memory Layout", "ko": "변수와 메모리 구조"},
+    "pointer": {"en": "Pointers", "ko": "포인터"},
+    "recursion": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"},
+    "uml": {"en": "Requirements and UML", "ko": "요구사항 확인과 UML"},
+    "design-pattern": {"en": "Design Patterns", "ko": "디자인 패턴"},
+    "software-test": {"en": "Software Testing", "ko": "소프트웨어 테스트"},
+    "methodology": {"en": "Development Methodologies", "ko": "소프트웨어 개발 방법론"},
+    "secure-coding": {"en": "Secure Software Development", "ko": "소프트웨어 개발 보안"},
+    "system-security": {"en": "System Security", "ko": "시스템 보안"}
   },
-  {
-    "title": {"en": "Networks", "ko": "네트워크 개론"},
-    "color": "blue",
-    "lessons": [
-      {"id": "data-communication", "title": {"en": "Data Communication Systems", "ko": "데이터 통신 시스템"}},
-      {"id": "network-overview", "title": {"en": "Networks and Topologies", "ko": "네트워크와 토폴로지"}},
-      {"id": "media-access", "title": {"en": "Media Access Control", "ko": "매체 접근 제어 (MAC)"}},
-      {"id": "network-devices", "title": {"en": "Network Devices", "ko": "네트워크 장비"}},
-      {"id": "switching", "title": {"en": "Lines and Switching", "ko": "데이터 회선망과 교환 방식"}},
-      {"id": "osi-layers", "title": {"en": "OSI Reference Model", "ko": "OSI 참조 모델"}},
-      {"id": "error-control", "title": {"en": "Error Control", "ko": "오류 제어"}},
-      {"id": "tcp-ip", "title": {"en": "TCP/IP Protocols", "ko": "TCP/IP 프로토콜"}},
-      {"id": "ip-addressing", "title": {"en": "IP Addressing", "ko": "IP 주소 체계"}},
-      {"id": "routing", "title": {"en": "Routing Protocols", "ko": "라우팅 프로토콜"}},
-      {"id": "traffic-control", "title": {"en": "Traffic Control", "ko": "트래픽 제어"}}
-    ]
-  },
-  {
-    "title": {"en": "Supplement", "ko": "보충"},
-    "color": "gray",
-    "lessons": [
-      {"id": "disk-scheduling", "title": {"en": "Disk Scheduling", "ko": "디스크 스케줄링"}},
-      {"id": "dev-environment", "title": {"en": "Basic Development Environment", "ko": "기본 개발환경 구축"}}
-    ]
-  },
-  {
-    "title": {"en": "Databases", "ko": "데이터베이스"},
-    "color": "purple",
-    "lessons": [
-      {"id": "transaction", "title": {"en": "Transactions and Concurrency Control", "ko": "트랜잭션과 병행 제어"}},
-      {"id": "normalization", "title": {"en": "Normalization", "ko": "정규화"}},
-      {"id": "join", "title": {"en": "Joins", "ko": "조인"}},
-      {"id": "index", "title": {"en": "Indexes", "ko": "인덱스"}}
-    ]
-  },
-  {
-    "title": {"en": "Programming Languages", "ko": "프로그래밍 언어"},
-    "color": "green",
-    "lessons": [
-      {"id": "variable-memory", "title": {"en": "Variables & Memory Layout", "ko": "변수와 메모리 구조"}},
-      {"id": "pointer", "title": {"en": "Pointers", "ko": "포인터"}},
-      {"id": "recursion", "title": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"}}
-    ]
-  }
-]
+  "exams": [
+    {
+      "id": "industrial",
+      "name": {"en": "Industrial Engineer", "ko": "정보처리산업기사"},
+      "courses": [
+        {
+          "title": {"en": "Operating Systems", "ko": "운영체제 개론"},
+          "color": "orange",
+          "lessons": [
+            "os-concepts",
+            "raid",
+            "process-state",
+            "threads",
+            "synchronization",
+            "deadlock",
+            "cpu-scheduling",
+            "scheduling-queues",
+            "unix-structure",
+            "os-commands",
+            "memory-management",
+            "virtual-memory",
+            "page-replacement",
+            "locality-thrashing"
+          ]
+        },
+        {
+          "title": {"en": "Networks", "ko": "네트워크 개론"},
+          "color": "blue",
+          "lessons": [
+            "data-communication",
+            "network-overview",
+            "media-access",
+            "network-devices",
+            "switching",
+            "osi-layers",
+            "error-control",
+            "tcp-ip",
+            "ip-addressing",
+            "routing",
+            "traffic-control"
+          ]
+        },
+        {
+          "title": {"en": "Software Design", "ko": "소프트웨어 설계"},
+          "color": "red",
+          "lessons": [
+            "design-modeling",
+            "structured-analysis",
+            "module-coupling",
+            "module-cohesion",
+            "software-reuse",
+            "software-architecture",
+            "architecture-patterns",
+            "architecture-patterns-2"
+          ]
+        },
+        {
+          "title": {"en": "Supplement", "ko": "보충"},
+          "color": "gray",
+          "lessons": [
+            "disk-scheduling",
+            "dev-environment"
+          ]
+        },
+        {
+          "title": {"en": "Databases", "ko": "데이터베이스"},
+          "color": "purple",
+          "lessons": [
+            "transaction",
+            "normalization",
+            "join",
+            "index"
+          ]
+        },
+        {
+          "title": {"en": "Programming Languages", "ko": "프로그래밍 언어"},
+          "color": "green",
+          "lessons": [
+            "variable-memory",
+            "pointer",
+            "recursion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "name": {"en": "Engineer", "ko": "정보처리기사"},
+      "courses": [
+        {
+          "title": {"en": "1. Software Development", "ko": "1과목 소프트웨어 개발"},
+          "color": "red",
+          "lessons": [
+            "uml",
+            "design-modeling",
+            "structured-analysis",
+            "module-coupling",
+            "module-cohesion",
+            "software-reuse",
+            "software-architecture",
+            "architecture-patterns",
+            "architecture-patterns-2",
+            "design-pattern",
+            "software-test"
+          ]
+        },
+        {
+          "title": {"en": "2. Database Construction", "ko": "2과목 데이터베이스 구축"},
+          "color": "purple",
+          "lessons": [
+            "normalization",
+            "join",
+            "index",
+            "transaction"
+          ]
+        },
+        {
+          "title": {"en": "3. Programming Languages", "ko": "3과목 프로그래밍 언어 활용"},
+          "color": "green",
+          "lessons": [
+            "variable-memory",
+            "pointer",
+            "recursion",
+            "dev-environment"
+          ]
+        },
+        {
+          "title": {"en": "3. Operating Systems", "ko": "3과목 운영체제"},
+          "color": "orange",
+          "lessons": [
+            "os-concepts",
+            "raid",
+            "process-state",
+            "threads",
+            "synchronization",
+            "deadlock",
+            "cpu-scheduling",
+            "scheduling-queues",
+            "unix-structure",
+            "os-commands",
+            "memory-management",
+            "virtual-memory",
+            "page-replacement",
+            "locality-thrashing",
+            "disk-scheduling"
+          ]
+        },
+        {
+          "title": {"en": "3. Networks", "ko": "3과목 네트워크"},
+          "color": "blue",
+          "lessons": [
+            "data-communication",
+            "network-overview",
+            "media-access",
+            "network-devices",
+            "switching",
+            "osi-layers",
+            "error-control",
+            "tcp-ip",
+            "ip-addressing",
+            "routing",
+            "traffic-control"
+          ]
+        },
+        {
+          "title": {"en": "4. Information System Management", "ko": "4과목 정보시스템 구축관리"},
+          "color": "gray",
+          "lessons": [
+            "methodology",
+            "secure-coding",
+            "system-security"
+          ]
+        }
+      ]
+    }
+  ]
+}

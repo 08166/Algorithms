@@ -7,6 +7,8 @@ use std::collections::HashSet;
 const DONE_KEY: &str = "done-lessons";
 const LANG_KEY: &str = "lang";
 const THEME_KEY: &str = "theme";
+const EXAM_KEY: &str = "exam";
+const VIEW_KEY: &str = "view";
 
 /// 주소 끝의 `#/레슨id/단계` 를 읽는다. 단계가 없거나 숫자가 아니면 1
 fn parse_hash(hash: &str) -> (String, usize) {
@@ -23,6 +25,11 @@ pub fn read_hash() -> (String, usize) {
 /// step은 0부터, 주소에는 1부터 적는다
 pub fn open_step(id: &str, step: usize) {
     let _ = window().location().set_hash(&format!("/{id}/{}", step + 1));
+}
+
+/// 주소를 비워 첫 레슨으로 돌아간다
+pub fn open_home() {
+    let _ = window().location().set_hash("/");
 }
 
 /// 저장소를 막아 둔 브라우저에서는 None. 그때도 학습은 할 수 있어야 하므로 저장만 건너뛴다
@@ -68,6 +75,24 @@ pub fn read_dark() -> bool {
 
 pub fn write_dark(dark: bool) {
     write(THEME_KEY, if dark { "dark" } else { "light" });
+}
+
+/// 고른 시험의 id. 고른 적이 없으면 빈 문자열
+pub fn read_exam() -> String {
+    read(EXAM_KEY)
+}
+
+pub fn write_exam(id: &str) {
+    write(EXAM_KEY, id);
+}
+
+/// 고른 적이 없으면 글로 읽는 화면으로 시작한다
+pub fn read_diagram() -> bool {
+    read(VIEW_KEY) == "diagram"
+}
+
+pub fn write_diagram(diagram: bool) {
+    write(VIEW_KEY, if diagram { "diagram" } else { "text" });
 }
 
 /// 글자를 입력하는 중이거나 키보드로 버튼에 초점을 둔 상태인지. 이때는 단축키가 끼어들지 않는다

@@ -81,6 +81,9 @@
   .btn-on { @apply flex items-center gap-2 rounded-lg border border-leafy bg-leaf px-3.5 font-bold shadow-on disabled:opacity-35; }
   .pill { @apply flex items-center gap-1.5 rounded-full border border-edge px-2 py-px text-[11.5px] font-semibold whitespace-nowrap shadow-btn; }
   .field { @apply flex h-[29px] items-center gap-2 rounded-[9px] border border-line bg-card/70 text-soft hover:border-edge; }
+  .switch { @apply flex h-[29px] shrink-0 items-center gap-0.5 rounded-[9px] border border-line bg-card/70 p-0.5; }
+  .switch button { @apply flex h-full items-center gap-1.5 rounded-[7px] border border-transparent px-2 text-xs font-semibold whitespace-nowrap text-mute hover:text-ink; }
+  .switch button.on { @apply border-edge bg-leaf font-bold text-ink; }
   .cap { @apply text-[12.5px] font-bold uppercase; }
   .tab { @apply flex h-[29px] items-center gap-2 rounded-lg border border-transparent px-4 text-sm font-semibold text-soft hover:bg-card; }
   .on { @apply border-leafy bg-leaf font-bold text-ink shadow-on; }

@@ -1,8 +1,9 @@
 //! lessons/ 의 JSON을 읽어 고른 언어의 내용으로 만든다
 
-use crate::model::{Course, Lesson, Ui};
-use serde::de::DeserializeOwned;
+use crate::model::{Color, Course, Entry, Exam, Lesson, Ui};
+use serde::{de::DeserializeOwned, Deserialize};
 use serde_json::Value;
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, PartialEq)]
 pub enum Lang {
@@ -46,6 +47,14 @@ const FILES: &[&str] = &[
     include_str!("../lessons/ip-addressing.json"),
     include_str!("../lessons/routing.json"),
     include_str!("../lessons/traffic-control.json"),
+    include_str!("../lessons/design-modeling.json"),
+    include_str!("../lessons/structured-analysis.json"),
+    include_str!("../lessons/module-coupling.json"),
+    include_str!("../lessons/module-cohesion.json"),
+    include_str!("../lessons/software-reuse.json"),
+    include_str!("../lessons/software-architecture.json"),
+    include_str!("../lessons/architecture-patterns.json"),
+    include_str!("../lessons/architecture-patterns-2.json"),
     include_str!("../lessons/disk-scheduling.json"),
     include_str!("../lessons/dev-environment.json"),
     include_str!("../lessons/transaction.json"),
@@ -68,15 +77,45 @@ fn parse<T: DeserializeOwned>(json: &str, lang: Lang) -> T {
     serde_json::from_value(localize(value, lang)).expect("JSON 형식 오류")
 }
 
-pub fn load_lessons(lang: Lang) -> Vec<Lesson> {
+fn load_lessons(lang: Lang) -> Vec<Lesson> {
     FILES.iter().map(|s| parse(s, lang)).collect()
+}
+
+/// 시험의 과목 순서대로 놓은 레슨. 아직 만들지 않은 레슨은 빠진다
+pub fn lessons_of(exam: &Exam, lang: Lang) -> Vec<Lesson> {
+    let all = load_lessons(lang);
+    exam.entries().filter_map(|e| all.iter().find(|l| l.id == e.id).cloned()).collect()
 }
 
 const COURSE: &str = include_str!("../lessons/course.json");
 const UI: &str = include_str!("../lessons/ui.json");
 
-pub fn load_courses(lang: Lang) -> Vec<Course> {
-    parse(COURSE, lang)
+/// course.json 의 모양. 레슨 이름은 titles 에 한 번만 적고, 시험에는 id만 순서대로 적는다
+#[derive(Deserialize)]
+struct CourseFile {
+    titles: HashMap<String, String>,
+    exams: Vec<ExamFile>,
+}
+
+#[derive(Deserialize)]
+struct ExamFile {
+    id: String,
+    name: String,
+    courses: Vec<Folder>,
+}
+
+#[derive(Deserialize)]
+struct Folder {
+    title: String,
+    color: Color,
+    lessons: Vec<String>,
+}
+
+pub fn load_exams(lang: Lang) -> Vec<Exam> {
+    let CourseFile { titles, exams } = parse(COURSE, lang);
+    let entry = |id: String| Entry { title: titles.get(&id).expect("titles 에 없는 레슨 id").clone(), id };
+    let course = |f: Folder| Course { title: f.title, color: f.color, lessons: f.lessons.into_iter().map(entry).collect() };
+    exams.into_iter().map(|e| Exam { id: e.id, name: e.name, courses: e.courses.into_iter().map(course).collect() }).collect()
 }
 
 pub fn load_ui(lang: Lang) -> Ui {
@@ -102,10 +141,15 @@ mod tests {
     fn lessons_are_consistent() {
         load_ui(Lang::En);
         load_ui(Lang::Ko);
-        let courses = load_courses(Lang::Ko);
+        let exams = load_exams(Lang::Ko);
+        for exam in &exams {
+            for e in exam.entries() {
+                let listed = exam.entries().filter(|x| x.id == e.id).count();
+                assert_eq!(listed, 1, "{} {}: 한 시험에 한 번만 있어야 함", exam.id, e.id);
+            }
+        }
         for l in load_lessons(Lang::En).into_iter().chain(load_lessons(Lang::Ko)) {
-            let listed = courses.iter().flat_map(|c| &c.lessons).filter(|e| e.id == l.id).count();
-            assert_eq!(listed, 1, "{}: course.json 에 한 번만 있어야 함", l.id);
+            assert!(exams.iter().any(|e| e.has(&l.id)), "{}: course.json 에 없음", l.id);
             for (i, s) in l.steps.iter().enumerate() {
                 let at = format!("{} {}단계", l.id, i + 1);
                 assert!(!s.frames.is_empty(), "{at}: 장면이 없음");

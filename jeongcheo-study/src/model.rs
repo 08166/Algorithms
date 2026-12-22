@@ -31,6 +31,15 @@ pub struct Ui {
     pub no_result: String,
     pub theme: String,
     pub language: String,
+    pub exam: String,
+    pub view: String,
+    pub text_view: String,
+    pub diagram_view: String,
+    pub see_diagram: String,
+    pub compare: String,
+    pub check: String,
+    pub finish: String,
+    pub finish_next: String,
     pub code: String,
     pub count: String,
     pub minutes: String,
@@ -64,15 +73,33 @@ impl Ui {
     }
 }
 
-/// 왼쪽 메뉴의 과목. 목록은 lessons/course.json 에 있다
-#[derive(Deserialize, Clone)]
+/// 준비하는 시험. 레슨은 함께 쓰고, 과목과 순서만 시험마다 다르다
+#[derive(Clone)]
+pub struct Exam {
+    pub id: String,
+    pub name: String,
+    pub courses: Vec<Course>,
+}
+
+impl Exam {
+    pub fn has(&self, lesson: &str) -> bool {
+        self.entries().any(|e| e.id == lesson)
+    }
+
+    pub fn entries(&self) -> impl Iterator<Item = &Entry> {
+        self.courses.iter().flat_map(|c| &c.lessons)
+    }
+}
+
+/// 왼쪽 메뉴의 과목
+#[derive(Clone)]
 pub struct Course {
     pub title: String,
     pub color: Color,
     pub lessons: Vec<Entry>,
 }
 
-#[derive(Deserialize, Clone)]
+#[derive(Clone)]
 pub struct Entry {
     pub id: String,
     pub title: String,

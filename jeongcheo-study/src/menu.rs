@@ -1,10 +1,12 @@
-use crate::{icon::*, model::{Course, Lesson, Ui}, theme};
+use crate::{header::Exams, icon::*, model::{Course, Exam, Lesson, Ui}, theme};
 use leptos::prelude::*;
 use std::collections::HashSet;
 
 /// 왼쪽 코스 메뉴: 과목 폴더 안에 레슨이 들어 있다
 #[component]
 pub fn Menu(
+    exams: StoredValue<Vec<Exam>>,
+    exam: RwSignal<String>,
     courses: StoredValue<Vec<Course>>,
     lessons: StoredValue<Vec<Lesson>>,
     current: Memo<String>,
@@ -45,12 +47,13 @@ pub fn Menu(
             class=("hidden", move || !open.get())
             class=("flex", move || open.get())
         >
+            <div class="mb-4 md:hidden"><Exams exams=exams exam=exam current=current label=ui.exam /></div>
             <p class="flex items-center gap-2 px-2.5 pb-3 text-[15px] font-bold">
                 <svg viewBox="0 0 24 24" class="size-5 fill-ink" aria-hidden="true"><path d=FOLDER /></svg>
                 {ui.course.clone()}
                 <span class="ml-auto text-[11px] font-semibold text-mute">{ui.count.replace("{n}", &ready.to_string())}</span>
             </p>
-            <nav class="mb-3 grid grid-cols-2 gap-1 lg:hidden">
+            <nav class="mb-3 grid grid-cols-2 gap-1 xl:hidden">
                 {pages.map(|(id, icon, name)| view! {
                     <a class="btn justify-center px-1! py-1.5 text-[11.5px]" href=format!("#/{id}")><Icon d=icon />{name}</a>
                 }).into_iter().collect_view()}

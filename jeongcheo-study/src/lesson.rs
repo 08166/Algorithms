@@ -258,15 +258,7 @@ fn StepText(lesson: StoredValue<Lesson>, index: usize, label: String, ui: Stored
         </div>
         <h2 class="mt-2 mb-2 text-[19px] leading-[1.25] font-extrabold">{step.title}</h2>
         {step.body.into_iter().map(|p| view! { <p class="mb-2.5 text-[12.8px] leading-[1.65] text-soft">{p}</p> }).collect_view()}
-        {step.key.map(|k| view! {
-            <div class="mb-3 flex gap-2.5 rounded-[10px] border-[0.5px] border-line bg-tip p-2.5">
-                <span class="grid size-6 shrink-0 place-items-center rounded-lg border border-edge bg-leaf"><Icon d=BULB /></span>
-                <div>
-                    <p class="text-[10px] font-extrabold text-mute uppercase">{ui.key}</p>
-                    <p class="text-[12.2px] leading-[1.55] text-soft">{k}</p>
-                </div>
-            </div>
-        })}
+        {step.key.map(|k| view! { <KeyPoint label=ui.key text=k /> })}
         {(!diff.is_empty()).then(|| view! {
             <p class="cap text-[11.5px]! text-mute">{ui.changed}</p>
             <ul class="mt-1.5 mb-3">
@@ -280,6 +272,20 @@ fn StepText(lesson: StoredValue<Lesson>, index: usize, label: String, ui: Stored
                 }).collect_view()}
             </ul>
         })}
+    }
+}
+
+/// 단계의 핵심 문장
+#[component]
+pub fn KeyPoint(label: String, text: String) -> impl IntoView {
+    view! {
+        <div class="mb-3 flex gap-2.5 rounded-[10px] border-[0.5px] border-line bg-tip p-2.5">
+            <span class="grid size-6 shrink-0 place-items-center rounded-lg border border-edge bg-leaf"><Icon d=BULB /></span>
+            <div>
+                <p class="text-[10px] font-extrabold text-mute uppercase">{label}</p>
+                <p class="text-[12.2px] leading-[1.55] text-soft in-[article]:text-[13.5px]">{text}</p>
+            </div>
+        </div>
     }
 }
 

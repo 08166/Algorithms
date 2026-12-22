@@ -1,12 +1,16 @@
-use crate::{content::Lang, icon::*, model::{Lesson, Ui}};
+use crate::{browser::open_home, content::Lang, icon::*, model::{Exam, Lesson, Ui}};
 use leptos::{ev, html, prelude::*};
 
 const REPO: &str = "https://github.com/08166/Algorithms";
 const MAX_RESULTS: usize = 8;
 
-/// 위쪽 줄: 로고, 화면 이동, 검색, 언어, 밝기
+/// 위쪽 줄: 로고, 시험, 화면 이동, 보기 방식, 검색, 언어, 밝기
 #[component]
 pub fn Header(
+    exams: StoredValue<Vec<Exam>>,
+    exam: RwSignal<String>,
+    current: Memo<String>,
+    diagram: RwSignal<bool>,
     lessons: StoredValue<Vec<Lesson>>,
     page: Memo<String>,
     learn_link: Memo<String>,
@@ -18,20 +22,29 @@ pub fn Header(
     let (first, second) = ui.site.split_once(' ').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or_default();
     let tabs = [("practice", PENCIL, ui.practice.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
     let is_learn = Memo::new(move |_| page.get().is_empty());
+    let views = [(false, FILE, ui.text_view.clone()), (true, LAYERS, ui.diagram_view.clone())];
 
     view! {
         <header class="sticky top-0 z-30 flex h-[47px] shrink-0 items-center gap-2 bg-paper px-3 shadow-card lg:px-5">
             <button class="field px-[7px] xl:hidden" aria-label=ui.menu aria-expanded=move || menu_open.get().to_string() on:click=move |_| menu_open.update(|o| *o = !*o)><Icon d=MENU /></button>
             <a href="#/" class="flex items-center gap-2 text-base font-extrabold whitespace-nowrap lg:text-[19px]">
-                <Logo /><span class="max-[400px]:hidden">{first}" "<span class="mark">{second}</span></span>
+                <Logo /><span class="max-md:hidden">{first}" "<span class="mark">{second}</span></span>
             </a>
-            <nav class="hidden gap-3 lg:ml-10 lg:flex">
+            <div class="ml-2 hidden md:block"><Exams exams=exams exam=exam current=current label=ui.exam.clone() /></div>
+            <nav class="ml-2 hidden gap-1 xl:flex 2xl:ml-6 2xl:gap-3">
                 <a class="tab" class=("on", move || is_learn.get()) href=move || learn_link.get()><Icon d=BOOK />{ui.learn_tab.clone()}</a>
                 {tabs.into_iter().map(|(id, icon, name)| view! {
                     <a class="tab" class=("on", move || page.get() == id) href=format!("#/{id}")><Icon d=icon />{name}</a>
                 }).collect_view()}
             </nav>
             <div class="ml-auto flex items-center gap-2">
+                <div class="switch" role="group" aria-label=ui.view class:hidden=move || !is_learn.get()>
+                    {views.map(|(on, icon, text)| (on, icon, text.clone(), text)).map(|(on, icon, name, text)| view! {
+                        <button class=("on", move || diagram.get() == on) aria-label=name aria-pressed=move || (diagram.get() == on).to_string() on:click=move |_| diagram.set(on)>
+                            <Icon d=icon /><span class="max-sm:hidden">{text}</span>
+                        </button>
+                    }).into_iter().collect_view()}
+                </div>
                 <Search lessons=lessons label=ui.search.clone() empty=ui.no_result.clone() />
                 <Languages lang=lang label=ui.language.clone() />
                 <button class="field px-[7px]" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| dark.update(|d| *d = !*d)>
@@ -43,6 +56,25 @@ pub fn Header(
                 </a>
             </div>
         </header>
+    }
+}
+
+/// 준비하는 시험 고르기. 보던 레슨이 새 시험에 없으면 첫 레슨으로 간다
+#[component]
+pub fn Exams(exams: StoredValue<Vec<Exam>>, exam: RwSignal<String>, current: Memo<String>, label: String) -> impl IntoView {
+    let pick = move |e: &Exam| {
+        if !e.has(&current.get_untracked()) { open_home(); }
+        exam.set(e.id.clone());
+    };
+    view! {
+        <div class="switch" role="group" aria-label=label>
+            {exams.get_value().into_iter().map(|e| {
+                let name = e.name.clone();
+                let e = StoredValue::new(e);
+                let on = Memo::new(move |_| e.with_value(|e| e.id == exam.get()));
+                view! { <button class=("on", move || on.get()) aria-pressed=move || on.get().to_string() on:click=move |_| e.with_value(pick)>{name}</button> }
+            }).collect_view()}
+        </div>
     }
 }
 
@@ -99,7 +131,7 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
 
     view! {
         <div class="relative">
-            <label class="field w-9 px-2.5 focus-within:w-44 focus-within:border-edge md:w-52 md:focus-within:w-52 2xl:w-[284px] 2xl:focus-within:w-[284px]">
+            <label class="field w-9 px-2.5 focus-within:w-44 focus-within:border-edge 2xl:w-52 2xl:focus-within:w-52">
                 <Icon d=SEARCH />
                 <input
                     node_ref=input
@@ -110,7 +142,7 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
                     on:input=move |e| set_query.set(event_target_value(&e))
                     on:keydown=move |e| if e.key() == "Escape" { set_query.set(String::new()) }
                 />
-                <kbd class="hidden rounded border-[0.5px] border-line bg-panel px-1 text-[11px] font-semibold text-mute md:block">"⌘K"</kbd>
+                <kbd class="hidden rounded border-[0.5px] border-line bg-panel px-1 text-[11px] font-semibold text-mute 2xl:block">"⌘K"</kbd>
             </label>
             {move || results().map(|list| view! {
                 <ul class="absolute right-0 mt-2 max-h-[70vh] w-80 overflow-y-auto rounded-[14px] border border-edge bg-panel p-2 shadow-card">

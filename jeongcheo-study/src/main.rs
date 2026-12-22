@@ -7,6 +7,7 @@ mod menu;
 mod model;
 mod pages;
 mod player;
+mod reading;
 mod scene;
 mod theme;
 
@@ -16,6 +17,7 @@ use header::Header;
 use lesson::LessonPage;
 use menu::Menu;
 use pages::Board;
+use reading::ReadingPage;
 
 /// 레슨이 아닌 화면의 주소
 const BOARDS: [&str; 2] = ["practice", "cheatsheets"];
@@ -37,17 +39,36 @@ fn App() -> impl IntoView {
         if let Some(root) = document().document_element() { let _ = root.set_attribute("data-theme", if dark { "dark" } else { "light" }); }
         dark
     });
-    // 언어를 바꾸면 그 언어의 내용으로 화면 전체를 다시 그린다
-    view! { {move || view! { <Site lang=lang now=lang.get() dark=dark /> }} }
+    let exam = RwSignal::new(exam_for_address());
+    Effect::new(move |_| browser::write_exam(&exam.get()));
+    // 언어나 시험을 바꾸면 그 내용으로 화면 전체를 다시 그린다
+    view! { {move || view! { <Site lang=lang now=lang.get() dark=dark exam=exam exam_now=exam.get() /> }} }
+}
+
+/// 주소에 맞는 시험. 받은 주소의 레슨이 고른 시험에 없으면 그 레슨이 있는 시험을 연다
+fn exam_for_address() -> String {
+    let exams = content::load_exams(Lang::En);
+    let (saved, lesson) = (browser::read_exam(), browser::read_hash().0);
+    let saved = exams.iter().find(|e| e.id == saved).unwrap_or(&exams[0]);
+    let exam = if saved.has(&lesson) { saved } else { exams.iter().find(|e| e.has(&lesson)).unwrap_or(saved) };
+    exam.id.clone()
 }
 
 #[component]
-fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>) -> impl IntoView {
-    let lessons = StoredValue::new(content::load_lessons(now));
-    let courses = StoredValue::new(content::load_courses(now));
+fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<String>, exam_now: String) -> impl IntoView {
+    let exams = StoredValue::new(content::load_exams(now));
+    let picked = exams.with_value(|all| all.iter().find(|e| e.id == exam_now).unwrap_or(&all[0]).clone());
+    let lessons = StoredValue::new(content::lessons_of(&picked, now));
+    let courses = StoredValue::new(picked.courses);
+    let diagram = RwSignal::new(browser::read_diagram());
+    Effect::new(move |_| browser::write_diagram(diagram.get()));
     let ui = StoredValue::new(content::load_ui(now));
     let (hash, set_hash) = signal(browser::read_hash());
-    let listener = window_event_listener(ev::hashchange, move |_| set_hash.set(browser::read_hash()));
+    let listener = window_event_listener(ev::hashchange, move |_| {
+        set_hash.set(browser::read_hash());
+        let id = exam_for_address();
+        if id != exam.get_untracked() { exam.set(id); }
+    });
     on_cleanup(move || listener.remove());
 
     let page = Memo::new(move |_| {
@@ -96,25 +117,28 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>) -> impl IntoView 
             let (at, step) = spot.get();
             if at == i { step } else { old.copied().unwrap_or(0) }
         });
-        view! {
-            <LessonPage lesson=lesson place=place.unwrap_or_default() next_lesson=next step=step finish=finish ui=ui.get_value() />
+        let place = place.unwrap_or_default();
+        if diagram.get() {
+            view! { <LessonPage lesson=lesson place=place next_lesson=next step=step finish=finish ui=ui.get_value() /> }.into_any()
+        } else {
+            view! { <ReadingPage lesson=lesson place=place next_lesson=next step=step finish=finish diagram=diagram ui=ui.get_value() /> }.into_any()
         }
     };
 
     view! {
         <div class="flex min-h-screen flex-col xl:h-screen">
-            <Header lessons=lessons page=page learn_link=learn_link lang=lang dark=dark menu_open=menu_open ui=ui.get_value() />
+            <Header exams=exams exam=exam current=current diagram=diagram lessons=lessons page=page learn_link=learn_link lang=lang dark=dark menu_open=menu_open ui=ui.get_value() />
             {move || {
                 let id = page.get();
                 if !id.is_empty() {
                     return view! {
-                        <div class="xl:hidden"><Menu courses=courses lessons=lessons current=current done=done open=menu_open ui=ui.get_value() /></div>
+                        <div class="xl:hidden"><Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open ui=ui.get_value() /></div>
                         <Board id=id courses=courses lessons=lessons ui=ui.get_value() />
                     }.into_any();
                 }
                 view! {
                     <div class="grid min-h-0 flex-1 gap-3 p-2.5 xl:grid-cols-[244px_minmax(0,1fr)_300px] xl:grid-rows-[minmax(0,1fr)] xl:pl-0 2xl:grid-cols-[262px_minmax(0,1fr)_320px]">
-                        <Menu courses=courses lessons=lessons current=current done=done open=menu_open ui=ui.get_value() />
+                        <Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open ui=ui.get_value() />
                         {lesson_page}
                     </div>
                 }.into_any()
