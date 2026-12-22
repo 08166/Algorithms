@@ -1,0 +1,261 @@
+{
+  "id": "recursion",
+  "title": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"},
+  "subtitle": {"en": "A function that calls itself, and the memory behind it", "ko": "자기 자신을 부르는 함수와 그 뒤의 메모리"},
+  "learn": [
+    {"en": "Base case and recursive case", "ko": "종료 조건과 재귀 호출"},
+    {"en": "How calls pile up and return", "ko": "호출이 쌓이고 되돌아오는 순서"},
+    {"en": "Tracing the output", "ko": "출력 순서 따라가기"},
+    {"en": "Stack overflow", "ko": "스택 오버플로"},
+    {"en": "Recursion and loops", "ko": "재귀와 반복문"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "n <= 1", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "a2", "label": "n * f(n - 1)", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "b1", "label": "f(4)", "color": "blue", "x": -4, "y": 2},
+    {"id": "b2", "label": "f(3)", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "b3", "label": "f(2)", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "b4", "label": "f(1)", "color": "green", "x": 4.4, "y": 2},
+    {"id": "c1", "label": "f(4)", "color": "green", "x": -4, "y": 2},
+    {"id": "c2", "label": "f(3)", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "c3", "label": "f(2)", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "c4", "label": "f(1)", "color": "orange", "x": 4.4, "y": 2},
+    {"id": "d1", "label": {"en": "Parameters", "ko": "매개변수"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": {"en": "Local vars", "ko": "지역 변수"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": {"en": "Return addr", "ko": "복귀 주소"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": {"en": "Print first", "ko": "출력 먼저"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "e2", "label": {"en": "Call first", "ko": "호출 먼저"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "g1", "label": {"en": "No base case", "ko": "종료 조건 없음"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": {"en": "Stack grows", "ko": "스택 증가"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g3", "label": {"en": "Overflow", "ko": "오버플로"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "h1", "label": "fib(4)", "color": "blue", "x": 0, "y": 0},
+    {"id": "h2", "label": "fib(3)", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "h3", "label": "fib(2)", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "h4", "label": "fib(2)", "color": "red", "x": 0.5, "y": 7},
+    {"id": "h5", "label": "fib(1)", "color": "green", "x": 4, "y": 3.5},
+    {"id": "i1", "label": {"en": "Recursion", "ko": "재귀"}, "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "i2", "label": {"en": "Loop", "ko": "반복문"}, "color": "blue", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "r", "label": {"en": "return", "ko": "반환"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Definition", "ko": "정의"},
+      "kind": "idea",
+      "title": {"en": "A function that calls itself", "ko": "자기 자신을 호출하는 함수"},
+      "body": [
+        {
+          "en": "A recursive function solves a problem by calling itself with a smaller one. The factorial is f(n) = n * f(n - 1).",
+          "ko": "재귀 함수는 더 작은 문제로 자기 자신을 호출해 답을 구한다. 팩토리얼은 f(n) = n * f(n - 1)이다."
+        },
+        {
+          "en": "It always needs a base case that stops the calls. Here f(n) returns 1 when n <= 1.",
+          "ko": "호출을 멈추는 종료 조건이 반드시 있어야 한다. 여기서는 n <= 1이면 1을 반환한다."
+        }
+      ],
+      "key": {"en": "Base case + recursive case", "ko": "종료 조건 + 재귀 호출"},
+      "metrics": {"key": {"en": "Base case", "ko": "종료 조건"}},
+      "show": ["a1", "a2"],
+      "frames": [
+        {"notes": {"a1": {"en": "returns 1", "ko": "1 반환"}}},
+        {"notes": {"a1": {"en": "returns 1", "ko": "1 반환"}, "a2": {"en": "calls again", "ko": "다시 호출"}}}
+      ]
+    },
+    {
+      "short": {"en": "Calls", "ko": "호출"},
+      "kind": "solution",
+      "title": {"en": "Each call waits for the next", "ko": "다음 호출을 기다린다"},
+      "body": [
+        {
+          "en": "f(4) cannot finish until it knows f(3), so it stops in the middle and waits. f(3) and f(2) wait in the same way.",
+          "ko": "f(4)는 f(3)의 값을 알아야 끝나므로 중간에 멈추고 기다린다. f(3)과 f(2)도 마찬가지로 기다린다."
+        },
+        {"en": "The calls stop at f(1), where the base case is met.", "ko": "종료 조건을 만나는 f(1)에서 호출이 멈춘다."}
+      ],
+      "key": "f(4) → f(3) → f(2) → f(1)",
+      "metrics": {"k": "f(4)"},
+      "show": ["b1", "b2", "b3", "b4"],
+      "flows": [
+        {"from": "b1", "to": "b2", "color": "blue"},
+        {"from": "b2", "to": "b3", "color": "blue"},
+        {"from": "b3", "to": "b4", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t": ["b1", 0]}, "notes": {"b1": {"en": "waits", "ko": "대기"}}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "waits", "ko": "대기"}}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "waits", "ko": "대기"}}},
+        {"at": {"t": ["b4", 0]}, "notes": {"b4": "1"}}
+      ]
+    },
+    {
+      "short": {"en": "Return", "ko": "반환"},
+      "kind": "solution",
+      "title": {"en": "Answers come back in reverse", "ko": "답은 거꾸로 돌아온다"},
+      "body": [
+        {
+          "en": "f(1) returns 1 first. Then f(2) computes 2 * 1, f(3) computes 3 * 2, and f(4) computes 4 * 6.",
+          "ko": "가장 먼저 f(1)이 1을 반환한다. 이어서 f(2)는 2 * 1, f(3)은 3 * 2, f(4)는 4 * 6을 계산한다."
+        },
+        {"en": "The last function called is the first to finish.", "ko": "가장 나중에 호출된 함수가 가장 먼저 끝난다."}
+      ],
+      "key": "1 → 2 → 6 → 24",
+      "metrics": {"k": "f(4) = 24"},
+      "show": ["c1", "c2", "c3", "c4"],
+      "flows": [
+        {"from": "c4", "to": "c3", "color": "green"},
+        {"from": "c3", "to": "c2", "color": "green"},
+        {"from": "c2", "to": "c1", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"r": ["c4", 0]}, "notes": {"c4": "1"}},
+        {"at": {"r": ["c3", 0]}, "notes": {"c3": "2"}},
+        {"at": {"r": ["c2", 0]}, "notes": {"c2": "6"}},
+        {"at": {"r": ["c1", 0]}, "notes": {"c1": "24"}}
+      ]
+    },
+    {
+      "short": {"en": "Stack frame", "ko": "스택 프레임"},
+      "kind": "idea",
+      "title": {"en": "What the call stack stores", "ko": "호출 스택에 저장되는 것"},
+      "body": [
+        {
+          "en": "Every call pushes a stack frame on the call stack. It holds the parameters, the local variables, and the address to return to.",
+          "ko": "함수를 호출할 때마다 호출 스택에 스택 프레임이 하나 쌓인다. 여기에 매개변수, 지역 변수, 복귀 주소가 들어 있다."
+        },
+        {
+          "en": "When the function ends, its frame is popped. So n in f(4) and n in f(3) are separate variables.",
+          "ko": "함수가 끝나면 그 프레임이 제거된다. 그래서 f(4)의 n과 f(3)의 n은 서로 다른 변수이다."
+        }
+      ],
+      "key": {"en": "Last in, first out (LIFO)", "ko": "나중에 들어간 것이 먼저 나온다(LIFO)"},
+      "metrics": {"key": {"en": "Stack frame", "ko": "스택 프레임"}},
+      "show": ["d1", "d2", "d3"],
+      "frames": [
+        {"notes": {"d1": "n = 3"}},
+        {"notes": {"d1": "n = 3", "d2": {"en": "its own", "ko": "호출마다 따로"}}},
+        {"notes": {"d1": "n = 3", "d2": {"en": "its own", "ko": "호출마다 따로"}, "d3": {"en": "caller", "ko": "호출한 곳"}}}
+      ]
+    },
+    {
+      "short": {"en": "Output", "ko": "출력 순서"},
+      "kind": "problem",
+      "title": {"en": "Before the call or after it?", "ko": "호출 앞인가, 뒤인가"},
+      "body": [
+        {
+          "en": "Suppose p(n) does nothing when n is 0. If it prints n and then calls p(n - 1), p(3) prints 3 2 1.",
+          "ko": "p(n)은 n이 0이면 아무 일도 하지 않는다고 하자. n을 출력한 뒤 p(n - 1)을 호출하면 p(3)은 3 2 1을 출력한다."
+        },
+        {
+          "en": "If it calls p(n - 1) first and prints n afterwards, the printing happens on the way back: 1 2 3.",
+          "ko": "p(n - 1)을 먼저 호출하고 n을 출력하면, 되돌아오는 길에 출력하므로 1 2 3이 된다."
+        }
+      ],
+      "key": {"en": "Before: going in. After: coming back.", "ko": "호출 앞은 들어갈 때, 호출 뒤는 돌아올 때"},
+      "metrics": {"k": "p(3)"},
+      "show": ["e1", "e2"],
+      "frames": [{"notes": {"e1": "3 2 1"}}, {"notes": {"e1": "3 2 1", "e2": "1 2 3"}}]
+    },
+    {
+      "short": {"en": "Overflow", "ko": "오버플로"},
+      "kind": "problem",
+      "title": {"en": "When the calls never stop", "ko": "호출이 끝나지 않으면"},
+      "body": [
+        {
+          "en": "Without a base case, or when n never gets closer to it, frames keep piling up until the stack is full.",
+          "ko": "종료 조건이 없거나 n이 종료 조건에 가까워지지 않으면 프레임이 계속 쌓여 스택이 가득 찬다."
+        },
+        {
+          "en": "Java reports StackOverflowError, and Python stops with RecursionError at its depth limit. In C the program usually crashes.",
+          "ko": "Java는 StackOverflowError를 내고, Python은 깊이 제한에 걸려 RecursionError로 멈춘다. C에서는 보통 프로그램이 비정상 종료된다."
+        }
+      ],
+      "key": {"en": "Check that every call moves toward the base case", "ko": "호출마다 종료 조건에 가까워지는지 확인한다"},
+      "metrics": {"key": {"en": "Stack overflow", "ko": "스택 오버플로"}},
+      "show": ["g1", "g2", "g3"],
+      "flows": [{"from": "g1", "to": "g2", "color": "red"}, {"from": "g2", "to": "g3", "color": "red"}],
+      "frames": [
+        {"at": {"t": ["g1", 0]}},
+        {"at": {"t": ["g2", 0]}, "notes": {"g2": {"en": "frame + 1", "ko": "프레임 추가"}}},
+        {"at": {"t": ["g3", 0]}, "notes": {"g3": {"en": "stopped", "ko": "중단"}}}
+      ]
+    },
+    {
+      "short": {"en": "Fibonacci", "ko": "피보나치"},
+      "kind": "problem",
+      "title": {"en": "The same call is repeated", "ko": "같은 호출이 되풀이된다"},
+      "body": [
+        {
+          "en": "fib(n) = fib(n - 1) + fib(n - 2) makes two calls each time, so the calls spread out like a tree.",
+          "ko": "fib(n) = fib(n - 1) + fib(n - 2)는 매번 두 번씩 호출하므로 호출이 트리처럼 퍼진다."
+        },
+        {
+          "en": "Even in fib(4), fib(2) is computed twice. Storing a result that was already computed avoids this (memoization).",
+          "ko": "fib(4)만 해도 fib(2)를 두 번 계산한다. 이미 구한 값을 저장해 두면 이를 막을 수 있다(메모이제이션)."
+        }
+      ],
+      "key": {"en": "Calls grow quickly as n grows", "ko": "n이 커지면 호출 횟수가 급격히 늘어난다"},
+      "metrics": {"key": {"en": "Memoization", "ko": "메모이제이션"}},
+      "show": ["h1", "h2", "h3", "h4", "h5"],
+      "flows": [
+        {"from": "h1", "to": "h2", "color": "blue"},
+        {"from": "h1", "to": "h3", "color": "red"},
+        {"from": "h2", "to": "h4", "color": "red"},
+        {"from": "h2", "to": "h5", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["h1", 0]}},
+        {"at": {"t": ["h2", 0]}},
+        {"at": {"t": ["h4", 0]}, "notes": {"h4": {"en": "first", "ko": "첫 번째"}}},
+        {"at": {"t": ["h5", 0]}},
+        {"at": {"t": ["h3", 0]}, "notes": {"h3": {"en": "again", "ko": "또 계산"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Recursion and loops", "ko": "재귀와 반복문"},
+      "body": [
+        {
+          "en": "Recursion is short and clear for problems that contain smaller copies of themselves, such as tree traversal, but every call uses stack memory and time.",
+          "ko": "재귀는 트리 순회처럼 작은 문제가 되풀이되는 구조를 짧고 분명하게 표현하지만, 호출마다 스택 메모리와 시간이 든다."
+        },
+        {
+          "en": "A loop does the same work in a single frame. A recursive function can also be rewritten with a loop, using a stack if necessary.",
+          "ko": "반복문은 프레임 하나로 같은 일을 한다. 재귀 함수는 반복문으로 바꿀 수 있고, 필요하면 스택을 직접 쓴다."
+        }
+      ],
+      "key": {"en": "Recursion: clear. Loop: less memory.", "ko": "재귀는 간결함, 반복문은 적은 메모리"},
+      "metrics": {"key": {"en": "Trade-off", "ko": "장단점"}},
+      "show": ["i1", "i2"],
+      "frames": [
+        {"notes": {"i1": {"en": "many frames", "ko": "프레임 여러 개"}}},
+        {"notes": {"i1": {"en": "many frames", "ko": "프레임 여러 개"}, "i2": {"en": "one frame", "ko": "프레임 하나"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "f(n) returns 0 if n == 0, and otherwise n + f(n - 1). What is f(5)?",
+        "ko": "f(n)은 n == 0이면 0, 아니면 n + f(n - 1)을 반환한다. f(5)의 값은?"
+      },
+      "choices": ["5", "10", "15", "120"],
+      "answer": 2,
+      "why": {"en": "5 + 4 + 3 + 2 + 1 + 0 = 15.", "ko": "5 + 4 + 3 + 2 + 1 + 0 = 15이다."}
+    },
+    {
+      "q": {"en": "Which data structure manages function calls and returns?", "ko": "함수의 호출과 복귀를 관리하는 자료구조는?"},
+      "choices": [
+        {"en": "Queue", "ko": "큐"},
+        {"en": "Stack", "ko": "스택"},
+        {"en": "Heap tree", "ko": "힙 트리"},
+        {"en": "Hash table", "ko": "해시 테이블"}
+      ],
+      "answer": 1,
+      "why": {"en": "The function called last returns first, so a stack fits.", "ko": "나중에 호출된 함수가 먼저 돌아오므로 스택을 쓴다."}
+    }
+  ]
+}

@@ -141,6 +141,7 @@ const FILES: &[&str] = &[
     include_str!("../lessons/disk-scheduling.json"),
     include_str!("../lessons/dev-environment.json"),
     include_str!("../lessons/transaction.json"),
+    include_str!("../lessons/recursion.json"),
 ];
 
 /// JSON 안의 {"en": "...", "ko": "..."} 를 고른 언어의 문자열로 바꾼다
