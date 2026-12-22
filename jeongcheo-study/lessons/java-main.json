@@ -1,0 +1,180 @@
+{
+  "id": "java-main",
+  "title": {"en": "The main() Method", "ko": "main() 메서드"},
+  "subtitle": {"en": "Where every Java program starts", "ko": "Java 프로그램이 시작하는 곳"},
+  "learn": [
+    {"en": "Role of main()", "ko": "main()의 역할"},
+    {"en": "public static void", "ko": "public static void의 뜻"},
+    {"en": "Command-line arguments", "ko": "명령행 인수"},
+    {"en": "static and instance", "ko": "static과 인스턴스"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "j1", "label": "JVM", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "j2", "label": "main()", "color": "green", "x": 0, "y": 1.8},
+    {"id": "j3", "label": {"en": "Methods", "ko": "다른 메서드"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "w1", "label": "public", "color": "green", "x": -4, "y": 2},
+    {"id": "w2", "label": "static", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "w3", "label": "void", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "w4", "label": "String[] args", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "g0", "label": "java Hi A 20", "color": "gray", "x": 0, "y": 0},
+    {"id": "g1", "label": "args[0]", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "g2", "label": "args[1]", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "o1", "label": "new Counter()", "color": "blue", "x": -4, "y": 2},
+    {"id": "o2", "label": "set(7)", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "o3", "label": "value", "color": "red", "x": 1.6, "y": 2},
+    {"id": "o4", "label": "get()", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s0", "label": "main()", "color": "green", "x": 0, "y": 0},
+    {"id": "s1", "label": "static m()", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "s2", "label": "void n()", "color": "red", "x": 3.5, "y": 0.5}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "run", "ko": "실행"}, "color": "green"}],
+  "steps": [
+    {
+      "short": {"en": "Start", "ko": "시작점"},
+      "kind": "idea",
+      "title": {"en": "The JVM calls main() first", "ko": "JVM이 가장 먼저 부르는 메서드"},
+      "body": [
+        {
+          "en": "main() is the entry point. When a program runs, the JVM finds main() in the given class and calls it.",
+          "ko": "main()은 프로그램의 진입점이다. 프로그램을 실행하면 JVM이 지정한 클래스에서 main()을 찾아 호출한다."
+        },
+        {
+          "en": "Other methods run only when they are called from main(), directly or indirectly.",
+          "ko": "다른 메서드는 main()에서 직접 또는 거쳐서 호출해야 실행된다."
+        }
+      ],
+      "key": {"en": "Without main(), a class cannot be run directly.", "ko": "main()이 없는 클래스는 직접 실행할 수 없다"},
+      "metrics": {"key": {"en": "Entry point", "ko": "진입점"}},
+      "show": ["j1", "j2", "j3"],
+      "flows": [{"from": "j1", "to": "j2", "color": "gray"}, {"from": "j2", "to": "j3", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["j1", 0]}, "notes": {"j1": "java Hi"}},
+        {"at": {"t": ["j2", 0]}, "notes": {"j2": {"en": "starts here", "ko": "시작"}}},
+        {"at": {"t": ["j3", 0]}, "notes": {"j3": {"en": "called", "ko": "호출됨"}}}
+      ]
+    },
+    {
+      "short": {"en": "Each word", "ko": "각 단어"},
+      "kind": "idea",
+      "title": {"en": "public static void main(String[] args)", "ko": "public static void main(String[] args)"},
+      "body": [
+        {
+          "en": "public lets the JVM call it from outside, and static lets it run without creating an object.",
+          "ko": "public은 JVM이 밖에서 호출할 수 있게 하고, static은 객체를 만들지 않아도 실행되게 한다."
+        },
+        {
+          "en": "void means there is no return value, and String[] args receives values from the command line.",
+          "ko": "void는 반환값이 없다는 뜻이고, String[] args는 명령행에서 준 값을 받는다."
+        }
+      ],
+      "key": {"en": "The order public static or static public is both valid.", "ko": "public static과 static public은 모두 쓸 수 있다"},
+      "metrics": {"key": "static"},
+      "show": ["w1", "w2", "w3", "w4"],
+      "frames": [
+        {"notes": {"w1": {"en": "open", "ko": "어디서나"}}},
+        {"notes": {"w1": {"en": "open", "ko": "어디서나"}, "w2": {"en": "no object", "ko": "객체 없이"}}},
+        {
+          "notes": {
+            "w1": {"en": "open", "ko": "어디서나"},
+            "w2": {"en": "no object", "ko": "객체 없이"},
+            "w3": {"en": "no return", "ko": "반환값 없음"}
+          }
+        },
+        {
+          "notes": {
+            "w1": {"en": "open", "ko": "어디서나"},
+            "w2": {"en": "no object", "ko": "객체 없이"},
+            "w3": {"en": "no return", "ko": "반환값 없음"},
+            "w4": {"en": "arguments", "ko": "명령행 인수"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "args", "ko": "args"},
+      "kind": "idea",
+      "title": {"en": "Values given when running", "ko": "실행할 때 넘기는 값"},
+      "body": [
+        {
+          "en": "For java Hi A 20, args[0] is \"A\", args[1] is \"20\", and args.length is 2.",
+          "ko": "java Hi A 20으로 실행하면 args[0]은 \"A\", args[1]은 \"20\", args.length는 2이다."
+        },
+        {
+          "en": "All of them are strings. To calculate, convert with Integer.parseInt(args[1]).",
+          "ko": "모두 문자열이다. 계산하려면 Integer.parseInt(args[1])로 바꾼다."
+        }
+      ],
+      "key": {"en": "The class name is not included in args.", "ko": "클래스 이름은 args에 들어가지 않는다"},
+      "metrics": {"key": "args.length = 2"},
+      "show": ["g0", "g1", "g2"],
+      "flows": [{"from": "g0", "to": "g1", "color": "blue"}, {"from": "g0", "to": "g2", "color": "orange"}],
+      "frames": [{"notes": {"g1": "\"A\""}}, {"notes": {"g2": "\"20\""}}]
+    },
+    {
+      "short": {"en": "Using an object", "ko": "객체 사용"},
+      "kind": "solution",
+      "title": {"en": "Create an object in main()", "ko": "main()에서 객체 만들어 쓰기"},
+      "body": [
+        {
+          "en": "class Counter keeps private int value, so main() cannot read c.value directly.",
+          "ko": "Counter 클래스의 value는 private이므로 main()에서 c.value로 직접 읽을 수 없다."
+        },
+        {"en": "It stores the number with c.set(7) and reads it with c.get().", "ko": "c.set(7)로 값을 넣고 c.get()으로 읽는다."}
+      ],
+      "key": {"en": "Private fields are used through methods.", "ko": "private 필드는 메서드를 통해 쓴다"},
+      "metrics": {"key": "private"},
+      "show": ["o1", "o2", "o3", "o4"],
+      "flows": [
+        {"from": "o1", "to": "o2", "color": "blue"},
+        {"from": "o2", "to": "o3", "color": "orange"},
+        {"from": "o3", "to": "o4", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"o1": "c"}},
+        {"notes": {"o2": {"en": "write", "ko": "저장"}}},
+        {"notes": {"o3": "7"}},
+        {"notes": {"o4": {"en": "returns 7", "ko": "7 반환"}}}
+      ]
+    },
+    {
+      "short": {"en": "static", "ko": "static"},
+      "kind": "problem",
+      "title": {"en": "static cannot call an instance method directly", "ko": "static에서는 인스턴스 메서드를 바로 부를 수 없다"},
+      "body": [
+        {
+          "en": "main() is static, so it can call other static methods by name.",
+          "ko": "main()은 static이므로 다른 static 메서드를 이름만으로 부를 수 있다."
+        },
+        {
+          "en": "A method without static belongs to an object. Calling n(); is a compile error. Write new Hi().n();.",
+          "ko": "static이 없는 메서드는 객체에 속한다. n();으로 부르면 컴파일 오류이므로 new Hi().n();처럼 객체를 통해 부른다."
+        }
+      ],
+      "key": {"en": "static: class. Not static: object.", "ko": "static은 클래스, 아니면 객체에 속한다"},
+      "metrics": {"key": "static"},
+      "show": ["s0", "s1", "s2"],
+      "flows": [{"from": "s0", "to": "s1", "color": "blue"}, {"from": "s0", "to": "s2", "color": "red"}],
+      "frames": [{"notes": {"s1": {"en": "m();", "ko": "m();"}}}, {"notes": {"s2": {"en": "needs object", "ko": "객체 필요"}}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Why is main() static?", "ko": "main()이 static인 이유는?"},
+      "choices": [
+        {"en": "To return a value", "ko": "값을 반환하려고"},
+        {"en": "To run without an object", "ko": "객체 없이 실행하려고"},
+        {"en": "To hide it", "ko": "숨기려고"},
+        {"en": "To inherit it", "ko": "상속하려고"}
+      ],
+      "answer": 1,
+      "why": {"en": "No object exists when the program starts.", "ko": "프로그램이 시작될 때는 객체가 없다."}
+    },
+    {
+      "q": {"en": "For java Sum 3 4, what is args[0] + args[1]?", "ko": "java Sum 3 4로 실행할 때 args[0] + args[1]은?"},
+      "choices": ["7", "34", "Sum3", {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "Both are strings, so + joins them.", "ko": "둘 다 문자열이므로 이어 붙는다."}
+    }
+  ]
+}

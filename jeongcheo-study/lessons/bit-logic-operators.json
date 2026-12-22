@@ -1,0 +1,181 @@
+{
+  "id": "bit-logic-operators",
+  "title": {"en": "Relational, Bitwise, and Logical Operators", "ko": "관계, 비트, 논리 연산자"},
+  "subtitle": {"en": "In C, true is 1 and false is 0.", "ko": "C에서 참은 1, 거짓은 0"},
+  "learn": [
+    {"en": "Relational operators", "ko": "관계 연산자"},
+    {"en": "Bitwise operators", "ko": "비트 연산자"},
+    {"en": "Logical operators", "ko": "논리 연산자"},
+    {"en": "Short-circuit evaluation", "ko": "단락 평가"}
+  ],
+  "metrics": [{"id": "e", "label": {"en": "Expression", "ko": "식"}}, {"id": "r", "label": {"en": "Result", "ko": "결과"}}],
+  "nodes": [
+    {"id": "r1", "label": "5 > 3", "color": "blue", "x": -4, "y": 2},
+    {"id": "r2", "label": "5 == 3", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "r3", "label": "5 != 3", "color": "green", "x": 1.6, "y": 2},
+    {"id": "r4", "label": "5 > 3 > 2", "color": "red", "x": 4.4, "y": 2},
+    {"id": "x", "label": "12: 1100", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "z", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "y", "label": "10: 1010", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "n0", "label": "12: 0…1100", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "n1", "label": "~12: 1…0011", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "n2", "label": "-13", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "l1", "label": "a && b", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "l2", "label": "a || b", "color": "green", "x": 0, "y": 1.8},
+    {"id": "l3", "label": "!a", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s1", "label": "a = 0", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2", "label": "&&", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3", "label": "++b", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "6 & 1", "color": "blue", "x": -4, "y": 2},
+    {"id": "c2", "label": "6 && 1", "color": "green", "x": -1.2, "y": 2},
+    {"id": "c3", "label": "6 | 1", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "c4", "label": "6 || 1", "color": "orange", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Relational", "ko": "관계"},
+      "kind": "idea",
+      "title": {"en": "A comparison gives 1 or 0", "ko": "비교 결과는 1 또는 0"},
+      "body": [
+        {
+          "en": "Relational operators return 1 if the comparison is true and 0 if it is false. == compares, and = assigns.",
+          "ko": "관계 연산자는 비교가 참이면 1, 거짓이면 0을 돌려준다. ==는 비교, =는 대입이다."
+        },
+        {
+          "en": "5 > 3 > 2 is calculated from the left: 5 > 3 is 1, and 1 > 2 is 0.",
+          "ko": "5 > 3 > 2는 왼쪽부터 계산한다. 5 > 3이 1이고, 1 > 2는 0이다."
+        }
+      ],
+      "key": {"en": "Write a > b && b > c for a range.", "ko": "범위 비교는 a > b && b > c로 쓴다"},
+      "metrics": {},
+      "show": ["r1", "r2", "r3", "r4"],
+      "frames": [
+        {"notes": {"r1": "1"}},
+        {"notes": {"r1": "1", "r2": "0"}},
+        {"notes": {"r1": "1", "r2": "0", "r3": "1"}},
+        {"notes": {"r1": "1", "r2": "0", "r3": "1", "r4": "1 > 2 → 0"}}
+      ]
+    },
+    {
+      "short": {"en": "Bitwise", "ko": "비트"},
+      "kind": "idea",
+      "title": {"en": "AND, OR, XOR bit by bit", "ko": "비트끼리 AND, OR, XOR"},
+      "body": [
+        {
+          "en": "& gives 1 when both bits are 1, | when at least one is 1, and ^ when the two are different.",
+          "ko": "&는 두 비트가 모두 1일 때, |는 하나라도 1일 때, ^는 서로 다를 때 1이다."
+        },
+        {"en": "Write the numbers in binary and compare them place by place.", "ko": "두 수를 2진수로 적고 같은 자리끼리 비교한다."}
+      ],
+      "key": {"en": "12 & 10 = 8, 12 | 10 = 14, 12 ^ 10 = 6", "ko": "12 & 10 = 8, 12 | 10 = 14, 12 ^ 10 = 6"},
+      "metrics": {"e": "12, 10", "r": "8, 14, 6"},
+      "show": ["x", "y", "z"],
+      "flows": [{"from": "x", "to": "z", "color": "blue"}, {"from": "y", "to": "z", "color": "purple"}],
+      "frames": [{"notes": {"z": "& → 1000 (8)"}}, {"notes": {"z": "| → 1110 (14)"}}, {"notes": {"z": "^ → 0110 (6)"}}]
+    },
+    {
+      "short": {"en": "NOT", "ko": "비트 부정"},
+      "kind": "idea",
+      "title": {"en": "~ flips every bit", "ko": "~는 모든 비트를 뒤집는다"},
+      "body": [
+        {"en": "~ changes 0 to 1 and 1 to 0 in all bits, including the sign bit.", "ko": "~는 부호 비트를 포함한 모든 비트의 0과 1을 바꾼다."},
+        {
+          "en": "Negative integers are stored in two's complement, so ~n equals -n - 1. For unsigned int the result is a large positive number.",
+          "ko": "음수는 2의 보수로 저장하므로 ~n은 -n - 1과 같다. unsigned int이면 큰 양수가 된다."
+        }
+      ],
+      "key": {"en": "~n = -n - 1", "ko": "~n = -n - 1"},
+      "metrics": {"e": "~12", "r": "-13"},
+      "show": ["n0", "n1", "n2"],
+      "flows": [{"from": "n0", "to": "n1", "color": "blue"}, {"from": "n1", "to": "n2", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["n0", 0]}},
+        {"at": {"t": ["n1", 0]}, "notes": {"n1": {"en": "flipped", "ko": "반전"}}},
+        {"at": {"t": ["n2", 0]}, "notes": {"n2": "-12 - 1"}}
+      ]
+    },
+    {
+      "short": {"en": "Logical", "ko": "논리"},
+      "kind": "idea",
+      "title": {"en": "Logical operators judge the whole value", "ko": "논리 연산자는 값 전체를 본다"},
+      "body": [
+        {
+          "en": "Every value other than 0 is true. && is true when both are true, and || when at least one is true.",
+          "ko": "0이 아닌 값은 모두 참이다. &&는 둘 다 참일 때, ||는 하나라도 참일 때 참이다."
+        },
+        {
+          "en": "! turns true into false, so !7 is 0 and !0 is 1. Precedence is !, then &&, then ||.",
+          "ko": "!는 참과 거짓을 바꾼다. !7은 0, !0은 1이다. 우선순위는 !, &&, || 순서이다."
+        }
+      ],
+      "key": {"en": "Nonzero is true.", "ko": "0이 아니면 참"},
+      "metrics": {"e": "a = 7, b = 0", "r": "0, 1, 0"},
+      "show": ["l1", "l2", "l3"],
+      "frames": [
+        {"notes": {"l1": "7 && 0 → 0"}},
+        {"notes": {"l1": "7 && 0 → 0", "l2": "7 || 0 → 1"}},
+        {"notes": {"l1": "7 && 0 → 0", "l2": "7 || 0 → 1", "l3": "!7 → 0"}}
+      ]
+    },
+    {
+      "short": {"en": "Short circuit", "ko": "단락 평가"},
+      "kind": "problem",
+      "title": {"en": "The right side may not run", "ko": "오른쪽은 실행되지 않을 수 있다"},
+      "body": [
+        {
+          "en": "If the left side of && is false, the result is already 0, so the right side is not calculated.",
+          "ko": "&&의 왼쪽이 거짓이면 결과가 이미 0이므로 오른쪽은 계산하지 않는다."
+        },
+        {
+          "en": "With a = 0 and b = 0, a && ++b leaves b at 0. For ||, the right side is skipped when the left is true.",
+          "ko": "a = 0, b = 0일 때 a && ++b를 실행해도 b는 0이다. ||는 왼쪽이 참이면 오른쪽을 건너뛴다."
+        }
+      ],
+      "key": {"en": "false && skip, true || skip", "ko": "거짓 && 생략, 참 || 생략"},
+      "metrics": {"e": "a && ++b", "r": "0"},
+      "show": ["s1", "s2", "s3"],
+      "flows": [{"from": "s1", "to": "s2", "color": "red"}],
+      "frames": [
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "false", "ko": "거짓"}}},
+        {"at": {"t": ["s2", 0]}, "notes": {"s2": {"en": "already 0", "ko": "이미 0"}}},
+        {"at": {"t": ["s2", 0]}, "notes": {"s3": {"en": "skipped", "ko": "실행 안 함"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "& and && are different", "ko": "&와 &&는 다르다"},
+      "body": [
+        {
+          "en": "6 & 1 compares bits: 110 and 001 share no 1, so it is 0. 6 && 1 is 1 because both are nonzero.",
+          "ko": "6 & 1은 비트를 비교한다. 110과 001은 겹치는 1이 없어 0이다. 6 && 1은 둘 다 0이 아니므로 1이다."
+        },
+        {"en": "6 | 1 is 7, and 6 || 1 is 1.", "ko": "6 | 1은 7이고, 6 || 1은 1이다."}
+      ],
+      "key": {"en": "One symbol: bits. Two symbols: true or false.", "ko": "하나는 비트, 둘은 참과 거짓"},
+      "metrics": {},
+      "show": ["c1", "c2", "c3", "c4"],
+      "frames": [
+        {"notes": {"c1": "0"}},
+        {"notes": {"c1": "0", "c2": "1"}},
+        {"notes": {"c1": "0", "c2": "1", "c3": "7"}},
+        {"notes": {"c1": "0", "c2": "1", "c3": "7", "c4": "1"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the value of 9 ^ 5 in C?", "ko": "C언어에서 9 ^ 5의 값은?"},
+      "choices": ["1", "13", "12", "59049"],
+      "answer": 2,
+      "why": {"en": "1001 ^ 0101 = 1100 = 12. ^ is XOR, not a power.", "ko": "1001 ^ 0101 = 1100 = 12이다. ^는 거듭제곱이 아니라 XOR이다."}
+    },
+    {
+      "q": {"en": "int a = 1, b = 5; a || (b = 9); What is b?", "ko": "int a = 1, b = 5; a || (b = 9);를 실행한 뒤 b는?"},
+      "choices": ["0", "1", "5", "9"],
+      "answer": 2,
+      "why": {"en": "The left side is true, so the right side does not run.", "ko": "왼쪽이 참이므로 오른쪽은 실행되지 않는다."}
+    }
+  ]
+}

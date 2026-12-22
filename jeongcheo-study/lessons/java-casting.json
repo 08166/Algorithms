@@ -1,0 +1,191 @@
+{
+  "id": "java-casting",
+  "title": {"en": "Type Casting in Java", "ko": "Java의 형 변환"},
+  "subtitle": {"en": "Automatic when safe, explicit when not", "ko": "안전하면 자동, 아니면 직접"},
+  "learn": [
+    {"en": "Implicit and explicit casting", "ko": "묵시적 형 변환과 명시적 형 변환"},
+    {"en": "Loss of data", "ko": "데이터 손실"},
+    {"en": "Upcasting", "ko": "업캐스팅"},
+    {"en": "Downcasting", "ko": "다운캐스팅"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a1", "label": "int", "color": "blue", "x": -4, "y": 2},
+    {"id": "a2", "label": "long", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "a3", "label": "float", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "a4", "label": "double", "color": "green", "x": 4.4, "y": 2},
+    {"id": "b1", "label": "double 3.99", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "b2", "label": "(int)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "b3", "label": "int 3", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "int 300", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "(byte)", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "byte 44", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "u1", "label": "Phone p", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "u2", "label": {"en": "Phone object", "ko": "Phone 객체"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "u3", "label": "Device d", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "v0", "label": "Device d", "color": "purple", "x": 0, "y": 0},
+    {"id": "v1", "label": "d.on()", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "v2", "label": "d.call()", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "w0", "label": "(Phone) d", "color": "orange", "x": 0, "y": 0},
+    {"id": "w1", "label": {"en": "Phone", "ko": "Phone 객체"}, "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "w2", "label": {"en": "Tablet", "ko": "Tablet 객체"}, "color": "red", "x": 3.5, "y": 0.5}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Implicit", "ko": "묵시적"},
+      "kind": "idea",
+      "title": {"en": "From a smaller type to a larger type", "ko": "작은 자료형에서 큰 자료형으로"},
+      "body": [
+        {
+          "en": "The order is byte → short → int → long → float → double, and char → int. The conversion is automatic.",
+          "ko": "byte → short → int → long → float → double, char → int 순서로 자동 변환된다."
+        },
+        {
+          "en": "int n = 7; double d = n; stores 7.0. In an expression such as 5 / 2.0, the int also becomes double.",
+          "ko": "int n = 7; double d = n;을 실행하면 7.0이 저장된다. 5 / 2.0 같은 식에서도 int가 double로 바뀐다."
+        }
+      ],
+      "key": {"en": "Small → large: automatic", "ko": "작은 쪽 → 큰 쪽은 자동"},
+      "metrics": {"key": {"en": "Implicit", "ko": "묵시적"}},
+      "show": ["a1", "a2", "a3", "a4"],
+      "flows": [
+        {"from": "a1", "to": "a2", "color": "blue"},
+        {"from": "a2", "to": "a3", "color": "blue"},
+        {"from": "a3", "to": "a4", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t": ["a1", 0]}, "notes": {"a1": "7"}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a2": "7"}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a3": "7.0"}},
+        {"at": {"t": ["a4", 0]}, "notes": {"a4": "7.0"}}
+      ]
+    },
+    {
+      "short": {"en": "Explicit", "ko": "명시적"},
+      "kind": "solution",
+      "title": {"en": "From a larger type to a smaller type", "ko": "큰 자료형에서 작은 자료형으로"},
+      "body": [
+        {
+          "en": "Write the target type in parentheses: int n = (int) 3.99;. Without it, a compile error occurs.",
+          "ko": "괄호 안에 바꿀 자료형을 쓴다. 예: int n = (int) 3.99;. 쓰지 않으면 컴파일 오류가 난다."
+        },
+        {
+          "en": "The part after the decimal point is cut off, not rounded, so the result is 3.",
+          "ko": "소수점 아래는 반올림하지 않고 버리므로 결과는 3이다."
+        }
+      ],
+      "key": {"en": "(int) 3.99 → 3", "ko": "(int) 3.99 → 3"},
+      "metrics": {"key": {"en": "(type)", "ko": "(자료형)"}},
+      "show": ["b1", "b2", "b3"],
+      "flows": [{"from": "b1", "to": "b2", "color": "green"}, {"from": "b2", "to": "b3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["b1", 0]}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "cut off", "ko": "소수 버림"}}},
+        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "not 4", "ko": "4가 아님"}}}
+      ]
+    },
+    {
+      "short": {"en": "Data loss", "ko": "데이터 손실"},
+      "kind": "problem",
+      "title": {"en": "When the value does not fit", "ko": "값이 범위를 넘을 때"},
+      "body": [
+        {
+          "en": "byte holds only -128 to 127. (byte) 300 keeps the last 8 bits, which is 300 - 256 = 44.",
+          "ko": "byte의 범위는 -128~127이다. (byte) 300은 아래쪽 8비트만 남아 300 - 256 = 44가 된다."
+        },
+        {
+          "en": "(byte) 200 becomes 200 - 256 = -56. No error is reported.",
+          "ko": "(byte) 200은 200 - 256 = -56이 된다. 오류는 표시되지 않는다."
+        }
+      ],
+      "key": {"en": "Only the last 8 bits remain.", "ko": "아래쪽 8비트만 남는다"},
+      "metrics": {"key": "mod 256"},
+      "show": ["c1", "c2", "c3"],
+      "flows": [{"from": "c1", "to": "c2", "color": "blue"}, {"from": "c2", "to": "c3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["c1", 0]}, "notes": {"c1": "100101100₂"}},
+        {"at": {"t": ["c2", 0]}, "notes": {"c2": {"en": "last 8 bits", "ko": "하위 8비트"}}},
+        {"at": {"t": ["c3", 0]}, "notes": {"c3": "00101100₂"}}
+      ]
+    },
+    {
+      "short": {"en": "Upcasting", "ko": "업캐스팅"},
+      "kind": "idea",
+      "title": {"en": "Child object, parent variable", "ko": "자식 객체를 부모 변수에"},
+      "body": [
+        {
+          "en": "Phone extends Device. Device d = p; is allowed without a cast because a Phone is a Device.",
+          "ko": "Phone은 Device를 상속한다. Phone은 Device의 한 종류이므로 Device d = p;는 캐스트 없이 쓸 수 있다."
+        },
+        {
+          "en": "The object itself does not change. Both variables refer to the same object.",
+          "ko": "객체 자체는 바뀌지 않는다. 두 변수가 같은 객체를 가리킨다."
+        }
+      ],
+      "key": {"en": "Child → parent: automatic", "ko": "자식 → 부모는 자동"},
+      "metrics": {"key": {"en": "Upcasting", "ko": "업캐스팅"}},
+      "show": ["u1", "u2", "u3"],
+      "flows": [{"from": "u1", "to": "u2", "color": "blue"}, {"from": "u3", "to": "u2", "color": "purple"}],
+      "frames": [
+        {"notes": {"u1": {"en": "child type", "ko": "자식 타입"}}},
+        {"notes": {"u2": {"en": "one object", "ko": "객체 하나"}}},
+        {"notes": {"u3": {"en": "parent type", "ko": "부모 타입"}}}
+      ]
+    },
+    {
+      "short": {"en": "Visible", "ko": "보이는 것"},
+      "kind": "problem",
+      "title": {"en": "What the parent variable can call", "ko": "부모 변수로 부를 수 있는 것"},
+      "body": [
+        {
+          "en": "Through d, only members declared in Device can be used. d.call(), which exists only in Phone, is a compile error.",
+          "ko": "d로는 Device에 선언된 멤버만 쓸 수 있다. Phone에만 있는 d.call()은 컴파일 오류이다."
+        },
+        {
+          "en": "If Phone overrides on(), d.on() runs the version of Phone.",
+          "ko": "Phone이 on()을 재정의했다면 d.on()은 Phone의 메서드를 실행한다."
+        }
+      ],
+      "key": {"en": "Type: what can be called. Object: what runs.", "ko": "변수 타입은 호출 가능 여부, 객체는 실행 내용을 정한다"},
+      "metrics": {"k": "Device d"},
+      "show": ["v0", "v1", "v2"],
+      "flows": [{"from": "v0", "to": "v1", "color": "green"}, {"from": "v0", "to": "v2", "color": "red"}],
+      "frames": [{"notes": {"v1": {"en": "Phone's on()", "ko": "Phone의 on()"}}}, {"notes": {"v2": {"en": "error", "ko": "컴파일 오류"}}}]
+    },
+    {
+      "short": {"en": "Downcasting", "ko": "다운캐스팅"},
+      "kind": "recap",
+      "title": {"en": "Back to the child type", "ko": "다시 자식 타입으로"},
+      "body": [
+        {
+          "en": "Phone q = (Phone) d; needs an explicit cast. After that, q.call() works.",
+          "ko": "Phone q = (Phone) d;처럼 직접 캐스트해야 한다. 그다음에는 q.call()을 쓸 수 있다."
+        },
+        {
+          "en": "If d really refers to a Tablet, ClassCastException occurs at run time. Check first with d instanceof Phone.",
+          "ko": "d가 실제로 Tablet 객체를 가리키면 실행할 때 ClassCastException이 발생한다. d instanceof Phone으로 먼저 확인한다."
+        }
+      ],
+      "key": {"en": "Parent → child: explicit", "ko": "부모 → 자식은 명시적"},
+      "metrics": {"key": "instanceof"},
+      "show": ["w0", "w1", "w2"],
+      "flows": [{"from": "w0", "to": "w1", "color": "green"}, {"from": "w0", "to": "w2", "color": "red"}],
+      "frames": [{"notes": {"w1": {"en": "OK", "ko": "가능"}}}, {"notes": {"w2": {"en": "exception", "ko": "예외 발생"}}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is (int) 7.9 + (int) 1.6?", "ko": "(int) 7.9 + (int) 1.6의 값은?"},
+      "choices": ["8", "9", "9.5", "10"],
+      "answer": 0,
+      "why": {"en": "Each is cut to 7 and 1.", "ko": "각각 7과 1이 되어 8이다."}
+    },
+    {
+      "q": {"en": "Cat extends Animal. Which needs an explicit cast?", "ko": "Cat이 Animal을 상속할 때 명시적 캐스트가 필요한 것은?"},
+      "choices": ["Animal a = new Cat();", "Object o = new Cat();", "Cat c = a; (Animal a)", "double d = 5;"],
+      "answer": 2,
+      "why": {"en": "Parent to child must be written explicitly.", "ko": "부모에서 자식으로 바꿀 때는 직접 써야 한다."}
+    }
+  ]
+}

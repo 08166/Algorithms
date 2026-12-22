@@ -1,0 +1,207 @@
+{
+  "id": "regular-expression",
+  "title": {"en": "Regular Expressions", "ko": "정규 표현식"},
+  "subtitle": {"en": "Find text by its pattern", "ko": "글자의 규칙으로 찾기"},
+  "learn": [
+    {"en": "Where regular expressions are used", "ko": "정규 표현식의 쓰임"},
+    {"en": "Position and character metacharacters", "ko": "위치와 문자를 나타내는 메타 문자"},
+    {"en": "Repetition", "ko": "반복을 나타내는 메타 문자"}
+  ],
+  "metrics": [{"id": "p", "label": {"en": "Pattern", "ko": "패턴"}}, {"id": "m", "label": {"en": "Match", "ko": "일치"}}],
+  "nodes": [
+    {"id": "tx", "label": {"en": "Text", "ko": "문자열"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "re", "label": {"en": "Pattern", "ko": "패턴"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "ok", "label": {"en": "Match", "ko": "일치한 부분"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "dot", "label": ".", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "st", "label": "^", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "en", "label": "$", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "se", "label": "[ ]", "color": "green", "x": 3.2, "y": 2},
+    {"id": "ns", "label": "[^ ]", "color": "red", "x": 6, "y": 2},
+    {"id": "as", "label": "*", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "pl", "label": "+", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "qu", "label": "?", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "nn", "label": "{n}", "color": "green", "x": 3.2, "y": 2},
+    {"id": "nm", "label": "{n,m}", "color": "green", "x": 6, "y": 2},
+    {"id": "or", "label": "|", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "gr", "label": "( )", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "bs", "label": "\\", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": "010", "color": "blue", "x": -4, "y": 2},
+    {"id": "e2", "label": "-", "color": "gray", "x": -1.2, "y": 2},
+    {"id": "e3", "label": "[0-9]{4}", "color": "green", "x": 1.6, "y": 2},
+    {"id": "e4", "label": "[0-9]{4}", "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "text", "ko": "문자열"}, "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Purpose", "ko": "쓰임"},
+      "kind": "idea",
+      "title": {"en": "Describe a pattern, not a word", "ko": "단어가 아니라 규칙으로 찾는다"},
+      "body": [
+        {
+          "en": "A regular expression describes a pattern for searching, replacing, or extracting strings.",
+          "ko": "정규 표현식은 문자열에서 특정 패턴을 검색, 치환, 추출하기 위한 표현이다."
+        },
+        {
+          "en": "It is used for text with a fixed form, such as email addresses and phone numbers.",
+          "ko": "이메일 주소나 전화번호처럼 일정한 형식이 있는 문자열을 다룰 때 쓴다."
+        }
+      ],
+      "key": {"en": "Search, replace, extract", "ko": "검색, 치환, 추출"},
+      "metrics": {"p": "a.c", "m": "abc, axc"},
+      "show": ["tx", "re", "ok"],
+      "flows": [{"from": "tx", "to": "re", "color": "gray"}, {"from": "re", "to": "ok", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["tx", 0]}, "notes": {"tx": "abc, ac, axc"}},
+        {"at": {"t": ["re", 0]}, "notes": {"re": "a.c"}},
+        {"at": {"t": ["ok", 0]}, "notes": {"ok": "abc, axc"}}
+      ]
+    },
+    {
+      "short": {"en": "Characters", "ko": "문자와 위치"},
+      "kind": "idea",
+      "title": {"en": "Position and one character", "ko": "위치와 문자 하나"},
+      "body": [
+        {
+          "en": ". is any one character. ^ is the start of the string and $ is the end.",
+          "ko": ".은 임의의 문자 하나, ^는 문자열의 시작, $는 문자열의 끝이다."
+        },
+        {
+          "en": "[ ] matches one character in the set, and [^ ] one character not in the set.",
+          "ko": "[ ]는 안에 있는 문자 중 하나, [^ ]는 안에 없는 문자 하나와 일치한다."
+        }
+      ],
+      "key": {"en": "^ outside means start, inside [ ] means not", "ko": "^는 밖에서는 시작, [ ] 안에서는 부정"},
+      "metrics": {"m": {"en": "1 char", "ko": "한 글자"}},
+      "show": ["dot", "st", "en", "se", "ns"],
+      "frames": [
+        {"notes": {"dot": {"en": "any one", "ko": "아무 문자"}}},
+        {"notes": {"dot": {"en": "any one", "ko": "아무 문자"}, "st": {"en": "start", "ko": "시작"}}},
+        {"notes": {"dot": {"en": "any one", "ko": "아무 문자"}, "st": {"en": "start", "ko": "시작"}, "en": {"en": "end", "ko": "끝"}}},
+        {
+          "notes": {
+            "dot": {"en": "any one", "ko": "아무 문자"},
+            "st": {"en": "start", "ko": "시작"},
+            "en": {"en": "end", "ko": "끝"},
+            "se": "[abc]"
+          }
+        },
+        {
+          "notes": {
+            "dot": {"en": "any one", "ko": "아무 문자"},
+            "st": {"en": "start", "ko": "시작"},
+            "en": {"en": "end", "ko": "끝"},
+            "se": "[abc]",
+            "ns": "[^abc]"
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Repeat", "ko": "반복"},
+      "kind": "idea",
+      "title": {"en": "How many times", "ko": "몇 번 반복되는가"},
+      "body": [
+        {"en": "* means 0 or more, + means 1 or more, and ? means 0 or 1.", "ko": "*는 0회 이상, +는 1회 이상, ?는 0회 또는 1회이다."},
+        {
+          "en": "{n} means exactly n times, {n,} at least n, and {n,m} from n to m.",
+          "ko": "{n}은 정확히 n회, {n,}은 n회 이상, {n,m}은 n회 이상 m회 이하이다."
+        }
+      ],
+      "key": {"en": "* 0 or more, + 1 or more, ? 0 or 1", "ko": "* 0회 이상, + 1회 이상, ? 0회나 1회"},
+      "metrics": {},
+      "show": ["as", "pl", "qu", "nn", "nm"],
+      "frames": [
+        {"notes": {"as": {"en": "0 or more", "ko": "0회 이상"}}},
+        {"notes": {"as": {"en": "0 or more", "ko": "0회 이상"}, "pl": {"en": "1 or more", "ko": "1회 이상"}}},
+        {
+          "notes": {
+            "as": {"en": "0 or more", "ko": "0회 이상"},
+            "pl": {"en": "1 or more", "ko": "1회 이상"},
+            "qu": {"en": "0 or 1", "ko": "0회나 1회"}
+          }
+        },
+        {
+          "notes": {
+            "as": {"en": "0 or more", "ko": "0회 이상"},
+            "pl": {"en": "1 or more", "ko": "1회 이상"},
+            "qu": {"en": "0 or 1", "ko": "0회나 1회"},
+            "nn": {"en": "n times", "ko": "n회"}
+          }
+        },
+        {
+          "notes": {
+            "as": {"en": "0 or more", "ko": "0회 이상"},
+            "pl": {"en": "1 or more", "ko": "1회 이상"},
+            "qu": {"en": "0 or 1", "ko": "0회나 1회"},
+            "nn": {"en": "n times", "ko": "n회"},
+            "nm": {"en": "n to m", "ko": "n~m회"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Group", "ko": "묶음"},
+      "kind": "idea",
+      "title": {"en": "Or, group, escape", "ko": "또는, 묶음, 이스케이프"},
+      "body": [
+        {"en": "| means one of the two, and ( ) groups characters into one unit.", "ko": "|는 둘 중 하나, ( )는 여러 문자를 하나로 묶는다."},
+        {"en": "\\ removes the special meaning, so \\. matches a real period.", "ko": "\\는 특별한 뜻을 없앤다. \\.은 실제 마침표와 일치한다."}
+      ],
+      "key": {"en": "\\. matches a period itself.", "ko": "\\.은 마침표 자체를 찾는다"},
+      "metrics": {},
+      "show": ["or", "gr", "bs"],
+      "frames": [
+        {"notes": {"or": "cat|dog"}},
+        {"notes": {"or": "cat|dog", "gr": "(ab)+"}},
+        {"notes": {"or": "cat|dog", "gr": "(ab)+", "bs": "\\."}}
+      ]
+    },
+    {
+      "short": {"en": "Example", "ko": "예"},
+      "kind": "recap",
+      "title": {"en": "A phone number pattern", "ko": "전화번호 패턴"},
+      "body": [
+        {
+          "en": "^010-[0-9]{4}-[0-9]{4}$ matches a string that is exactly a phone number of this form.",
+          "ko": "^010-[0-9]{4}-[0-9]{4}$는 전체가 이 형식의 전화번호인 문자열과 일치한다."
+        },
+        {
+          "en": "Without ^ and $, a longer string that contains the number also matches.",
+          "ko": "^와 $가 없으면 번호를 포함한 더 긴 문자열도 일치한다."
+        }
+      ],
+      "key": {"en": "[0-9]{4} = four digits", "ko": "[0-9]{4}는 숫자 네 개"},
+      "metrics": {"p": "^010-…$"},
+      "show": ["e1", "e2", "e3", "e4"],
+      "frames": [
+        {"notes": {"e1": {"en": "fixed", "ko": "고정"}}},
+        {"notes": {"e1": {"en": "fixed", "ko": "고정"}, "e2": {"en": "hyphen", "ko": "하이픈"}}},
+        {
+          "notes": {"e1": {"en": "fixed", "ko": "고정"}, "e2": {"en": "hyphen", "ko": "하이픈"}, "e3": {"en": "4 digits", "ko": "숫자 4개"}}
+        },
+        {
+          "notes": {
+            "e1": {"en": "fixed", "ko": "고정"},
+            "e2": {"en": "hyphen", "ko": "하이픈"},
+            "e3": {"en": "4 digits", "ko": "숫자 4개"},
+            "e4": {"en": "4 digits", "ko": "숫자 4개"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which string matches ^ab*c$?", "ko": "^ab*c$와 일치하는 문자열은?"},
+      "choices": ["abd", "ac", "bc", "abcc"],
+      "answer": 1,
+      "why": {"en": "b* allows zero b's.", "ko": "b*는 b가 0개여도 된다."}
+    },
+    {
+      "q": {"en": "Which metacharacter means one or more times?", "ko": "1회 이상 반복을 뜻하는 메타 문자는?"},
+      "choices": ["*", "?", "+", "."],
+      "answer": 2,
+      "why": {"en": "* also allows zero times.", "ko": "*는 0회도 허용한다."}
+    }
+  ]
+}

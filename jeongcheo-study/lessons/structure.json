@@ -1,0 +1,179 @@
+{
+  "id": "structure",
+  "title": {"en": "Structures", "ko": "구조체"},
+  "subtitle": {"en": "Different types, one unit", "ko": "서로 다른 자료형을 하나로"},
+  "learn": [
+    {"en": "Concept of structures", "ko": "구조체의 개념"},
+    {"en": "Declare, create, access", "ko": "선언, 변수 선언, 멤버 접근"},
+    {"en": "Structure pointers", "ko": "구조체 포인터"}
+  ],
+  "metrics": [{"id": "m", "label": {"en": "Stage", "ko": "단계"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "ar", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "st", "label": {"en": "Structure", "ko": "구조체"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "pt", "label": {"en": "Pointer", "ko": "포인터"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s1", "label": "struct Book", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2", "label": "struct Book b;", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3", "label": "b.price", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "m1", "label": "char title[20]", "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "m2", "label": "int price", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "m3", "label": "double rate", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "bp", "label": "p = &b", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "bo", "label": "b", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "ma", "label": "p->price", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "t1", "label": "int", "color": "gray", "x": -3, "y": 1.5},
+    {"id": "t2", "label": "struct", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "t3", "label": "typedef", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "t4", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t", "label": "b", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "A user-defined data type", "ko": "사용자 정의 자료형"},
+      "body": [
+        {
+          "en": "A structure groups related data of different types into one unit. An array holds only one type.",
+          "ko": "구조체는 서로 관련된 여러 자료형의 데이터를 하나로 묶는다. 배열에는 한 가지 자료형만 넣을 수 있다."
+        },
+        {
+          "en": "It is declared with the keyword struct, and its members are placed in memory in the order declared.",
+          "ko": "struct 키워드로 선언하며, 멤버는 선언한 순서대로 메모리에 놓인다."
+        }
+      ],
+      "key": {"en": "Array: one type. Structure: many types.", "ko": "배열은 한 자료형, 구조체는 여러 자료형"},
+      "metrics": {"key": "struct"},
+      "show": ["ar", "st"],
+      "frames": [{"notes": {"ar": "int int int"}}, {"notes": {"ar": "int int int", "st": "char[] int double"}}]
+    },
+    {
+      "short": {"en": "Three steps", "ko": "3단계"},
+      "kind": "solution",
+      "title": {"en": "Declare → create → access", "ko": "구조체 선언 → 변수 선언 → 멤버 접근"},
+      "body": [
+        {
+          "en": "First declare the structure, usually outside functions. It ends with a semicolon after the closing brace.",
+          "ko": "먼저 구조체를 선언한다. 보통 함수 밖에 두며, 닫는 중괄호 뒤에 세미콜론을 붙인다."
+        },
+        {
+          "en": "Next create a variable with struct Book b;, and then use its members with a dot, as in b.price = 12000;.",
+          "ko": "이어서 struct Book b;로 변수를 만들고, b.price = 12000;처럼 점(.)으로 멤버를 쓴다."
+        }
+      ],
+      "key": {"en": "The declaration only makes a type.", "ko": "선언만으로는 자료형이 생길 뿐이다"},
+      "metrics": {"m": "1 → 2 → 3"},
+      "show": ["s1", "s2", "s3"],
+      "flows": [{"from": "s1", "to": "s2", "color": "blue"}, {"from": "s2", "to": "s3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "type", "ko": "자료형"}}},
+        {"at": {"t": ["s2", 0]}, "notes": {"s2": {"en": "memory reserved", "ko": "메모리 할당"}}},
+        {"at": {"t": ["s3", 0]}, "notes": {"s3": "12000"}}
+      ]
+    },
+    {
+      "short": {"en": "Memory", "ko": "메모리"},
+      "kind": "idea",
+      "title": {"en": "Members sit side by side", "ko": "멤버가 나란히 놓인다"},
+      "body": [
+        {
+          "en": "title takes 20 bytes, price 4, and rate 8, for a total of 32 bytes.",
+          "ko": "title 20바이트, price 4바이트, rate 8바이트로 모두 32바이트이다."
+        },
+        {
+          "en": "The compiler may add empty space for alignment, so sizeof can be larger than the sum. char and int together usually take 8 bytes, not 5.",
+          "ko": "컴파일러가 정렬을 위해 빈 공간을 넣을 수 있어 sizeof는 합보다 클 수 있다. char와 int를 묶으면 보통 5가 아니라 8바이트이다."
+        }
+      ],
+      "key": {"en": "sizeof ≥ sum of the members", "ko": "sizeof ≥ 멤버 크기의 합"},
+      "metrics": {"key": {"en": "32 bytes", "ko": "32바이트"}},
+      "show": ["m1", "m2", "m3"],
+      "frames": [
+        {"notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}}},
+        {"notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}, "m2": {"en": "4 bytes", "ko": "4바이트"}}},
+        {
+          "notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}, "m2": {"en": "4 bytes", "ko": "4바이트"}, "m3": {"en": "8 bytes", "ko": "8바이트"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Pointer", "ko": "포인터"},
+      "kind": "idea",
+      "title": {"en": "-> reaches a member from a pointer", "ko": "->는 포인터에서 멤버로 간다"},
+      "body": [
+        {
+          "en": "When p = &b;, write p->price. It means the same as (*p).price.",
+          "ko": "p = &b;일 때는 p->price로 쓴다. (*p).price와 같은 뜻이다."
+        },
+        {
+          "en": "Passing the address of a structure avoids copying the whole structure and lets the function change it.",
+          "ko": "구조체의 주소를 넘기면 전체를 복사하지 않아도 되고 함수에서 값을 바꿀 수 있다."
+        }
+      ],
+      "key": {"en": "Variable: . / Pointer: ->", "ko": "변수는 . / 포인터는 ->"},
+      "metrics": {"key": "->"},
+      "show": ["bp", "bo", "ma"],
+      "flows": [{"from": "bp", "to": "bo", "color": "orange"}, {"from": "bo", "to": "ma", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["bp", 0]}, "notes": {"bp": {"en": "address of b", "ko": "b의 주소"}}},
+        {"at": {"t": ["bo", 0]}},
+        {"at": {"t": ["ma", 0]}, "notes": {"ma": "b.price"}}
+      ]
+    },
+    {
+      "short": {"en": "Use", "ko": "활용"},
+      "kind": "recap",
+      "title": {"en": "Where structures are used", "ko": "구조체의 활용"},
+      "body": [
+        {
+          "en": "typedef struct { … } Book; gives a short name, so you can write Book b; without struct.",
+          "ko": "typedef struct { … } Book;으로 이름을 붙이면 struct 없이 Book b;로 쓸 수 있다."
+        },
+        {
+          "en": "A structure with a pointer to the same type can be connected into a linked list.",
+          "ko": "같은 자료형을 가리키는 포인터를 멤버로 두면 연결 리스트를 만들 수 있다."
+        }
+      ],
+      "key": {"en": "typedef makes an alias.", "ko": "typedef는 별칭을 만든다"},
+      "metrics": {"key": "typedef"},
+      "show": ["t1", "t2", "t3", "t4"],
+      "frames": [
+        {"notes": {"t1": {"en": "basic", "ko": "기본"}}},
+        {"notes": {"t1": {"en": "basic", "ko": "기본"}, "t2": {"en": "user-defined", "ko": "사용자 정의"}}},
+        {
+          "notes": {"t1": {"en": "basic", "ko": "기본"}, "t2": {"en": "user-defined", "ko": "사용자 정의"}, "t3": {"en": "alias", "ko": "별칭"}}
+        },
+        {
+          "notes": {
+            "t1": {"en": "basic", "ko": "기본"},
+            "t2": {"en": "user-defined", "ko": "사용자 정의"},
+            "t3": {"en": "alias", "ko": "별칭"},
+            "t4": {"en": "data + next", "ko": "데이터 + next"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "struct P { int x; int y; } a, *q = &a; Which expression is correct?",
+        "ko": "struct P { int x; int y; } a, *q = &a;일 때 옳은 식은?"
+      },
+      "choices": ["a->x", "q.x", "q->y", "P.x"],
+      "answer": 2,
+      "why": {"en": "Use -> with a pointer and . with a variable.", "ko": "포인터에는 ->, 변수에는 .을 쓴다."}
+    },
+    {
+      "q": {"en": "Which is true of structures?", "ko": "구조체에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "Only one type can be stored", "ko": "한 자료형만 저장한다"},
+        {"en": "It can group different types", "ko": "여러 자료형을 묶을 수 있다"},
+        {"en": "Members are accessed by index", "ko": "인덱스로 접근한다"},
+        {"en": "The declaration alone reserves memory", "ko": "선언만으로 메모리가 할당된다"}
+      ],
+      "answer": 1,
+      "why": {"en": "Memory is reserved when a variable is created.", "ko": "메모리는 변수를 만들 때 할당된다."}
+    }
+  ]
+}

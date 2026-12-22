@@ -1,0 +1,223 @@
+{
+  "id": "java-exceptions",
+  "title": {"en": "Exception Handling", "ko": "예외 처리"},
+  "subtitle": {"en": "Handle the error and keep running.", "ko": "오류에 대응하고 실행을 이어 가기"},
+  "learn": [
+    {"en": "Purpose of exception handling", "ko": "예외 처리의 목적"},
+    {"en": "Checked and unchecked", "ko": "Checked와 Unchecked 예외"},
+    {"en": "try, catch, finally", "ko": "try, catch, finally"},
+    {"en": "throw, throws, propagation", "ko": "throw, throws, 예외 전파"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "c1", "label": "10 / 0", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": {"en": "Exception", "ko": "예외 발생"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "c3", "label": {"en": "Handled", "ko": "처리"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "h0", "label": "Throwable", "color": "gray", "x": 0, "y": 0},
+    {"id": "h1", "label": "Exception", "color": "orange", "x": 0.5, "y": 3.5},
+    {"id": "h2", "label": "Error", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "h3", "label": "Runtime…", "color": "purple", "x": 0.5, "y": 7},
+    {"id": "h4", "label": "IOException", "color": "blue", "x": 4, "y": 3.5},
+    {"id": "t1", "label": "try", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "t2", "label": "catch", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "t3", "label": "finally", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "m1", "label": "Arithmetic…", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "m2", "label": "Runtime…", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "m3", "label": "Exception", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "w1", "label": "throw", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "w2", "label": "throws", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "p1", "label": "divide()", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "p2", "label": "calc()", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "p3", "label": "main()", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "r1", "label": "try (open)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "r2", "label": {"en": "Use", "ko": "사용"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "r3", "label": "close()", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "exception", "ko": "예외"}, "color": "red"}],
+  "steps": [
+    {
+      "short": {"en": "Purpose", "ko": "목적"},
+      "kind": "idea",
+      "title": {"en": "So the program does not stop", "ko": "프로그램이 멈추지 않도록"},
+      "body": [
+        {
+          "en": "An exception is an error that occurs while running and that the program can deal with.",
+          "ko": "예외는 실행 중에 발생하는 오류 가운데 프로그램에서 대응할 수 있는 것이다."
+        },
+        {
+          "en": "Without handling, the program ends at that point. With handling, it responds and continues, which makes it more stable.",
+          "ko": "처리하지 않으면 그 자리에서 프로그램이 끝난다. 처리하면 상황에 맞게 대응하고 이어서 실행하므로 안정성이 높아진다."
+        }
+      ],
+      "key": {"en": "Prevent abnormal termination", "ko": "비정상 종료를 막는다"},
+      "metrics": {"key": {"en": "Exception", "ko": "예외"}},
+      "show": ["c1", "c2", "c3"],
+      "flows": [{"from": "c1", "to": "c2", "color": "red"}, {"from": "c2", "to": "c3", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["c1", 0]}},
+        {"at": {"t": ["c2", 0]}, "notes": {"c2": {"en": "stops here?", "ko": "여기서 종료?"}}},
+        {"at": {"t": ["c3", 0]}, "notes": {"c3": {"en": "continues", "ko": "계속 실행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Hierarchy", "ko": "계층"},
+      "kind": "idea",
+      "title": {"en": "Checked and unchecked exceptions", "ko": "Checked 예외와 Unchecked 예외"},
+      "body": [
+        {
+          "en": "Every exception class inherits from Throwable. Exception branches into RuntimeException and the others.",
+          "ko": "모든 예외 클래스는 Throwable을 상속한다. Exception 아래에 RuntimeException과 그 밖의 예외가 있다."
+        },
+        {
+          "en": "RuntimeException and its children are unchecked, so handling is optional. Others such as IOException are checked, and the compiler requires handling.",
+          "ko": "RuntimeException과 그 하위 클래스는 Unchecked 예외로 처리가 선택이다. IOException 같은 나머지는 Checked 예외로 컴파일러가 처리를 요구한다."
+        }
+      ],
+      "key": {"en": "Checked: handling is required.", "ko": "Checked 예외는 반드시 처리해야 한다"},
+      "metrics": {"key": "Throwable"},
+      "show": ["h0", "h1", "h2", "h3", "h4"],
+      "flows": [
+        {"from": "h0", "to": "h1", "color": "orange"},
+        {"from": "h0", "to": "h2", "color": "red"},
+        {"from": "h1", "to": "h3", "color": "purple"},
+        {"from": "h1", "to": "h4", "color": "blue"}
+      ],
+      "frames": [{"notes": {"h2": {"en": "serious", "ko": "심각한 오류"}}}, {"notes": {"h3": "unchecked"}}, {"notes": {"h4": "checked"}}]
+    },
+    {
+      "short": {"en": "try", "ko": "try"},
+      "kind": "solution",
+      "title": {"en": "try → catch → finally", "ko": "try → catch → finally"},
+      "body": [
+        {
+          "en": "Put risky code in try. When 10 / 0 throws ArithmeticException, the rest of try is skipped and catch runs.",
+          "ko": "예외가 날 수 있는 코드를 try에 넣는다. 10 / 0에서 ArithmeticException이 발생하면 try의 나머지는 건너뛰고 catch를 실행한다."
+        },
+        {
+          "en": "finally always runs, whether or not an exception occurs, and even when try contains return.",
+          "ko": "finally는 예외가 발생하든 아니든 항상 실행되고, try에 return이 있어도 실행된다."
+        }
+      ],
+      "key": {"en": "finally always runs.", "ko": "finally는 항상 실행된다"},
+      "metrics": {"key": "finally"},
+      "show": ["t1", "t2", "t3"],
+      "flows": [{"from": "t1", "to": "t2", "color": "red"}, {"from": "t2", "to": "t3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["t1", 0]}, "notes": {"t1": "10 / 0"}},
+        {"at": {"t": ["t2", 0]}, "notes": {"t2": {"en": "handle", "ko": "예외 처리"}}},
+        {"at": {"t": ["t3", 0]}, "notes": {"t3": {"en": "always", "ko": "항상 실행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Several", "ko": "다중 catch"},
+      "kind": "problem",
+      "title": {"en": "Put the child exception first", "ko": "자식 예외를 먼저 쓴다"},
+      "body": [
+        {
+          "en": "Several catch blocks can follow one try. They are checked from the top, and only the first match runs.",
+          "ko": "try 하나에 catch를 여러 개 둘 수 있다. 위에서부터 비교해 처음 맞는 블록만 실행한다."
+        },
+        {
+          "en": "If Exception comes first, the blocks below can never be reached, so it is a compile error.",
+          "ko": "Exception을 맨 위에 쓰면 아래 블록에 도달할 수 없어 컴파일 오류가 난다."
+        }
+      ],
+      "key": {"en": "Specific → general", "ko": "구체적인 예외 → 넓은 예외"},
+      "metrics": {"k": {"en": "From the top", "ko": "위에서부터"}},
+      "show": ["m1", "m2", "m3"],
+      "flows": [{"from": "m1", "to": "m2", "color": "blue"}, {"from": "m2", "to": "m3", "color": "purple"}],
+      "frames": [
+        {"notes": {"m1": {"en": "1st", "ko": "첫째"}}},
+        {"notes": {"m2": {"en": "2nd", "ko": "둘째"}}},
+        {"notes": {"m3": {"en": "last", "ko": "마지막"}}}
+      ]
+    },
+    {
+      "short": {"en": "throw", "ko": "throw"},
+      "kind": "idea",
+      "title": {"en": "throw and throws", "ko": "throw와 throws"},
+      "body": [
+        {
+          "en": "throw creates an exception on purpose: throw new IllegalArgumentException(\"age\");",
+          "ko": "throw는 예외를 직접 발생시킨다. 예: throw new IllegalArgumentException(\"age\");"
+        },
+        {
+          "en": "throws goes in the method declaration and tells the caller which exceptions may occur: void load() throws IOException. A custom exception is made by extending Exception.",
+          "ko": "throws는 메서드 선언부에 쓰며, 발생할 수 있는 예외를 호출한 쪽에 알린다. 예: void load() throws IOException. Exception을 상속하면 사용자 정의 예외를 만들 수 있다."
+        }
+      ],
+      "key": {"en": "throw: cause. throws: declare.", "ko": "throw는 발생, throws는 선언"},
+      "metrics": {"key": "throw / throws"},
+      "show": ["w1", "w2"],
+      "frames": [
+        {"notes": {"w1": {"en": "in the body", "ko": "메서드 안"}}},
+        {"notes": {"w1": {"en": "in the body", "ko": "메서드 안"}, "w2": {"en": "declaration", "ko": "메서드 선언부"}}}
+      ]
+    },
+    {
+      "short": {"en": "Propagation", "ko": "전파"},
+      "kind": "idea",
+      "title": {"en": "Up the call stack", "ko": "호출 스택을 따라 위로"},
+      "body": [
+        {
+          "en": "If a method does not handle an exception, it passes to the method that called it.",
+          "ko": "메서드가 예외를 처리하지 않으면 자신을 호출한 메서드로 예외가 넘어간다."
+        },
+        {
+          "en": "It continues until some catch handles it. If main() does not handle it either, the program ends.",
+          "ko": "어딘가의 catch가 처리할 때까지 계속 올라간다. main()에서도 처리하지 않으면 프로그램이 종료된다."
+        }
+      ],
+      "key": {"en": "Called method → caller", "ko": "호출된 메서드 → 호출한 메서드"},
+      "metrics": {"key": {"en": "Call stack", "ko": "호출 스택"}},
+      "show": ["p1", "p2", "p3"],
+      "flows": [{"from": "p1", "to": "p2", "color": "red"}, {"from": "p2", "to": "p3", "color": "red"}],
+      "frames": [
+        {"at": {"t": ["p1", 0]}, "notes": {"p1": {"en": "occurs", "ko": "예외 발생"}}},
+        {"at": {"t": ["p2", 0]}, "notes": {"p2": {"en": "not handled", "ko": "처리 안 함"}}},
+        {"at": {"t": ["p3", 0]}, "notes": {"p3": "catch"}}
+      ]
+    },
+    {
+      "short": {"en": "Resources", "ko": "자원"},
+      "kind": "recap",
+      "title": {"en": "try-with-resources", "ko": "try-with-resources"},
+      "body": [
+        {
+          "en": "try (FileReader r = new FileReader(\"a.txt\")) { … } closes r automatically when the block ends, even after an exception.",
+          "ko": "try (FileReader r = new FileReader(\"a.txt\")) { … }는 예외가 발생해도 블록이 끝날 때 r을 자동으로 닫는다."
+        },
+        {
+          "en": "It came with Java 7 and works for classes that implement AutoCloseable, so close() in finally is not needed.",
+          "ko": "Java 7에서 추가되었고 AutoCloseable을 구현한 클래스에 쓸 수 있다. finally에서 close()를 부르지 않아도 된다."
+        }
+      ],
+      "key": {"en": "Resources in ( ) are closed for you.", "ko": "( ) 안의 자원은 자동으로 닫힌다"},
+      "metrics": {"key": "AutoCloseable"},
+      "show": ["r1", "r2", "r3"],
+      "flows": [{"from": "r1", "to": "r2", "color": "blue"}, {"from": "r2", "to": "r3", "color": "orange"}],
+      "frames": [
+        {"notes": {"r1": {"en": "open", "ko": "열기"}}},
+        {"notes": {"r2": {"en": "read", "ko": "읽기"}}},
+        {"notes": {"r3": {"en": "automatic", "ko": "자동"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "try prints A and then divides by 0, catch prints B, and finally prints C. What is printed?",
+        "ko": "try에서 A를 출력한 뒤 0으로 나누고, catch는 B, finally는 C를 출력한다. 출력은?"
+      },
+      "choices": ["A", "AB", "ABC", "BC"],
+      "answer": 2,
+      "why": {"en": "A comes before the exception, then catch and finally run.", "ko": "A를 출력한 뒤 예외가 발생하고 catch, finally가 실행된다."}
+    },
+    {
+      "q": {"en": "Which is a checked exception?", "ko": "Checked 예외인 것은?"},
+      "choices": ["NullPointerException", "ArithmeticException", "IOException", "ArrayIndexOutOfBoundsException"],
+      "answer": 2,
+      "why": {"en": "The others inherit from RuntimeException.", "ko": "나머지는 RuntimeException을 상속한다."}
+    }
+  ]
+}

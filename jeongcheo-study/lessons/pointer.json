@@ -1,0 +1,230 @@
+{
+  "id": "pointer",
+  "title": {"en": "Pointers", "ko": "포인터"},
+  "subtitle": {"en": "A variable that stores an address", "ko": "주소를 저장하는 변수"},
+  "learn": [
+    {"en": "Address operator and indirection", "ko": "주소 연산자와 간접 참조"},
+    {"en": "Changing a value through a pointer", "ko": "포인터로 값 바꾸기"},
+    {"en": "Arrays and pointer arithmetic", "ko": "배열과 포인터 연산"},
+    {"en": "Pointers as function arguments", "ko": "함수 인수로 쓰는 포인터"}
+  ],
+  "metrics": [{"id": "p", "label": {"en": "Address", "ko": "주소"}}, {"id": "v", "label": {"en": "Value", "ko": "값"}}],
+  "nodes": [
+    {"id": "p", "label": "p", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "ad", "label": {"en": "Address 100", "ko": "100번지"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "n", "label": "num", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "a0", "label": "v[0] = 10", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "a1", "label": "v[1] = 20", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "a2", "label": "v[2] = 30", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "a3", "label": "v[3] = 40", "color": "blue", "x": 3.2, "y": 2},
+    {"id": "a4", "label": "v[4] = 50", "color": "blue", "x": 6, "y": 2},
+    {"id": "x1", "label": "*p + 1", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "x2", "label": "*(p + 1)", "color": "green", "x": 0, "y": 1.8},
+    {"id": "x3", "label": "(*p)++", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "mx", "label": "main: x", "color": "blue", "x": -2.4, "y": 0},
+    {"id": "my", "label": "main: y", "color": "blue", "x": 1.6, "y": 0},
+    {"id": "sa", "label": "swap: a", "color": "orange", "x": -2.4, "y": 3.6},
+    {"id": "sb", "label": "swap: b", "color": "orange", "x": 1.6, "y": 3.6},
+    {"id": "m00", "label": "1", "color": "blue", "x": -2.6, "y": 0.0},
+    {"id": "m01", "label": "2", "color": "blue", "x": 0.19999999999999973, "y": 0.0},
+    {"id": "m02", "label": "3", "color": "blue", "x": 2.9999999999999996, "y": 0.0},
+    {"id": "m10", "label": "4", "color": "green", "x": -2.6, "y": 3.6},
+    {"id": "m11", "label": "5", "color": "green", "x": 0.19999999999999973, "y": 3.6},
+    {"id": "m12", "label": "6", "color": "green", "x": 2.9999999999999996, "y": 3.6},
+    {"id": "w1", "label": "NULL", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "w2", "label": {"en": "Shared", "ko": "공동 참조"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "w3", "label": {"en": "Uninitialized", "ko": "초기화 안 됨"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": "p", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Address", "ko": "주소"},
+      "kind": "idea",
+      "title": {"en": "p = &num: p points to num", "ko": "p = &num: p가 num을 가리킨다"},
+      "body": [
+        {
+          "en": "A pointer is a variable that stores the address of another object. It is declared with *, as in int *p;.",
+          "ko": "포인터는 다른 객체의 주소를 저장하는 변수이다. int *p;처럼 *를 붙여 선언한다."
+        },
+        {
+          "en": "& gives the address of a variable. After p = &num;, p holds 100 and points to num.",
+          "ko": "&는 변수의 주소를 구한다. p = &num;이면 p에 100이 들어가고 p는 num을 가리킨다."
+        }
+      ],
+      "key": {"en": "& gives the address.", "ko": "&는 주소를 구한다"},
+      "metrics": {"p": "100", "v": "10"},
+      "show": ["p", "ad", "n"],
+      "flows": [{"from": "p", "to": "ad", "color": "orange"}, {"from": "ad", "to": "n", "color": "gray"}],
+      "frames": [
+        {"notes": {"n": "10"}},
+        {"notes": {"ad": "&num"}},
+        {"at": {"t": ["p", 0]}, "notes": {"p": "100"}},
+        {"at": {"t": ["n", 0]}, "notes": {"n": {"en": "p points here", "ko": "p가 가리킴"}}}
+      ]
+    },
+    {
+      "short": {"en": "Indirection", "ko": "간접 참조"},
+      "kind": "solution",
+      "title": {"en": "*p is the object it points to", "ko": "*p는 가리키는 대상이다"},
+      "body": [
+        {
+          "en": "In an expression, * goes to the address and uses the value there. *p is the same as num.",
+          "ko": "식에서 *는 그 주소로 찾아가 값을 쓴다. *p는 num과 같다."
+        },
+        {
+          "en": "*p = 25; changes num itself, even though the name num is not written.",
+          "ko": "*p = 25;는 num이라는 이름을 쓰지 않아도 num 자체를 바꾼다."
+        }
+      ],
+      "key": {"en": "* in a declaration: pointer. * in an expression: value.", "ko": "선언의 *는 포인터, 식의 *는 값"},
+      "metrics": {"p": "100", "v": "10 → 25"},
+      "show": ["p", "ad", "n"],
+      "flows": [{"from": "p", "to": "ad", "color": "orange"}, {"from": "ad", "to": "n", "color": "gray"}],
+      "frames": [
+        {"at": {"t": ["p", 0]}, "notes": {"p": "*p = 25"}},
+        {"at": {"t": ["ad", 0]}},
+        {"at": {"t": ["n", 0]}, "notes": {"n": "25"}}
+      ]
+    },
+    {
+      "short": {"en": "Array", "ko": "배열"},
+      "kind": "idea",
+      "title": {"en": "An array name is its starting address", "ko": "배열 이름은 시작 주소이다"},
+      "body": [
+        {
+          "en": "p = v; stores the address of v[0]. p + i is the address of the i-th element, so *(p + i) equals v[i].",
+          "ko": "p = v;는 v[0]의 주소를 저장한다. p + i는 i번째 원소의 주소이므로 *(p + i)는 v[i]와 같다."
+        },
+        {
+          "en": "Adding 1 moves by one element, not one byte. For int the address grows by 4.",
+          "ko": "1을 더하면 1바이트가 아니라 원소 하나만큼 움직인다. int이면 주소가 4 커진다."
+        }
+      ],
+      "key": {"en": "*(p + i) = v[i]", "ko": "*(p + i) = v[i]"},
+      "metrics": {"p": "100 → 116", "v": "10 → 50"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [
+        {"at": {"t": ["a0", 0]}, "notes": {"a0": "*p"}},
+        {"at": {"t": ["a1", 0]}, "notes": {"a0": "*p", "a1": "*(p + 1)"}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a0": "*p", "a1": "*(p + 1)", "a2": "*(p + 2)"}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a0": "*p", "a1": "*(p + 1)", "a2": "*(p + 2)", "a3": "*(p + 3)"}},
+        {"at": {"t": ["a4", 0]}, "notes": {"a0": "*p", "a1": "*(p + 1)", "a2": "*(p + 2)", "a3": "*(p + 3)", "a4": "*(p + 4)"}}
+      ]
+    },
+    {
+      "short": {"en": "Parentheses", "ko": "괄호"},
+      "kind": "problem",
+      "title": {"en": "*p + 1 and *(p + 1) are different", "ko": "*p + 1과 *(p + 1)은 다르다"},
+      "body": [
+        {
+          "en": "* is calculated before +. *p + 1 adds 1 to the value: 10 + 1 = 11. *(p + 1) is the next element, 20.",
+          "ko": "*는 +보다 먼저 계산한다. *p + 1은 값에 1을 더해 11이고, *(p + 1)은 다음 원소인 20이다."
+        },
+        {
+          "en": "(*p)++ increases the value, and *p++ uses the value and then moves the pointer.",
+          "ko": "(*p)++는 값을 1 늘리고, *p++는 값을 쓴 뒤 포인터를 옮긴다."
+        }
+      ],
+      "key": {"en": "Where are the parentheses?", "ko": "괄호의 위치를 본다"},
+      "metrics": {"p": "v"},
+      "show": ["x1", "x2", "x3"],
+      "frames": [
+        {"notes": {"x1": "10 + 1 = 11"}},
+        {"notes": {"x1": "10 + 1 = 11", "x2": "v[1] = 20"}},
+        {"notes": {"x1": "10 + 1 = 11", "x2": "v[1] = 20", "x3": "v[0] = 11"}}
+      ]
+    },
+    {
+      "short": {"en": "Function", "ko": "함수"},
+      "kind": "solution",
+      "title": {"en": "Passing addresses lets a function change variables", "ko": "주소를 넘기면 함수가 원래 변수를 바꾼다"},
+      "body": [
+        {
+          "en": "C copies arguments, so swap(x, y) would exchange only the copies.",
+          "ko": "C는 인수를 복사해서 넘기므로 swap(x, y)로는 복사본만 바뀐다."
+        },
+        {
+          "en": "swap(&x, &y) passes addresses, and *a and *b are the original x and y.",
+          "ko": "swap(&x, &y)는 주소를 넘기므로 *a와 *b가 원래의 x와 y이다."
+        }
+      ],
+      "key": {"en": "Pass & to change the original.", "ko": "원본을 바꾸려면 &로 넘긴다"},
+      "metrics": {},
+      "show": ["mx", "my", "sa", "sb"],
+      "flows": [{"from": "sa", "to": "mx", "color": "orange"}, {"from": "sb", "to": "my", "color": "orange"}],
+      "frames": [
+        {"notes": {"mx": "1", "my": "2", "sa": "&x", "sb": "&y"}},
+        {"notes": {"mx": "1", "my": "2", "sa": "t = *a"}},
+        {"notes": {"mx": "x = 2", "my": "2", "sa": "*a = *b"}},
+        {"notes": {"mx": "x = 2", "my": "y = 1", "sb": "*b = t"}}
+      ]
+    },
+    {
+      "short": {"en": "2D", "ko": "2차원 배열"},
+      "kind": "idea",
+      "title": {"en": "One pointer walks through a 2D array", "ko": "포인터 하나로 2차원 배열을 훑는다"},
+      "body": [
+        {
+          "en": "Rows are stored one after another, so p = m[0]; points to the first element and p + 3 is the start of the second row.",
+          "ko": "행이 이어서 저장되므로 p = m[0];은 첫 원소를 가리키고, p + 3은 둘째 행의 시작이다."
+        },
+        {
+          "en": "In a 3-column array, *(p + 4) is m[1][1]: 4 ÷ 3 is 1 with remainder 1.",
+          "ko": "3열 배열에서 *(p + 4)는 m[1][1]이다. 4 ÷ 3의 몫이 1, 나머지가 1이다."
+        }
+      ],
+      "key": {"en": "Quotient = row, remainder = column", "ko": "몫은 행, 나머지는 열"},
+      "metrics": {"p": "m[0]", "v": "5"},
+      "show": ["m00", "m01", "m02", "m10", "m11", "m12"],
+      "frames": [
+        {"at": {"t": ["m00", 0]}, "notes": {"m00": "p"}},
+        {"at": {"t": ["m02", 0]}, "notes": {"m00": "p", "m02": "p + 2"}},
+        {"at": {"t": ["m10", 0]}, "notes": {"m00": "p", "m02": "p + 2", "m10": "p + 3"}},
+        {"at": {"t": ["m11", 0]}, "notes": {"m00": "p", "m02": "p + 2", "m10": "p + 3", "m11": "*(p + 4) = 5"}}
+      ]
+    },
+    {
+      "short": {"en": "Caution", "ko": "주의"},
+      "kind": "recap",
+      "title": {"en": "What to be careful about", "ko": "포인터를 쓸 때 주의할 점"},
+      "body": [
+        {
+          "en": "NULL means the pointer points to nothing, and *NULL must not be used. An uninitialized pointer holds a garbage address.",
+          "ko": "NULL은 아무것도 가리키지 않는다는 뜻이며 *로 참조하면 안 된다. 초기화하지 않은 포인터에는 쓰레기 주소가 들어 있다."
+        },
+        {
+          "en": "If two pointers point to the same object, a change through one is seen by the other. Java does not provide pointer operators.",
+          "ko": "두 포인터가 같은 객체를 가리키면 한쪽에서 바꾼 값이 다른 쪽에도 보인다. Java는 포인터 연산자를 제공하지 않는다."
+        }
+      ],
+      "key": {"en": "Initialize, and check for NULL.", "ko": "초기화하고 NULL인지 확인한다"},
+      "metrics": {},
+      "show": ["w1", "w2", "w3"],
+      "frames": [
+        {"notes": {"w1": {"en": "nothing", "ko": "대상 없음"}}},
+        {"notes": {"w1": {"en": "nothing", "ko": "대상 없음"}, "w2": {"en": "side effects", "ko": "부작용"}}},
+        {
+          "notes": {
+            "w1": {"en": "nothing", "ko": "대상 없음"},
+            "w2": {"en": "side effects", "ko": "부작용"},
+            "w3": {"en": "garbage address", "ko": "쓰레기 주소"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "int v[] = {4, 8, 15}; int *p = v + 1; What is *p + 1?", "ko": "int v[] = {4, 8, 15}; int *p = v + 1;일 때 *p + 1은?"},
+      "choices": ["5", "8", "9", "15"],
+      "answer": 2,
+      "why": {"en": "*p is v[1], which is 8, and 8 + 1 = 9.", "ko": "*p는 v[1]인 8이고 8 + 1 = 9이다."}
+    },
+    {
+      "q": {"en": "int n = 3; int *p = &n; *p = *p * n; What is n?", "ko": "int n = 3; int *p = &n; *p = *p * n; 실행 뒤 n은?"},
+      "choices": ["3", "6", "9", {"en": "Address", "ko": "주소"}],
+      "answer": 2,
+      "why": {"en": "*p is n, so n = 3 * 3.", "ko": "*p가 곧 n이므로 n = 3 * 3이다."}
+    }
+  ]
+}

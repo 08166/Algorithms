@@ -1,0 +1,213 @@
+{
+  "id": "string-functions",
+  "title": {"en": "String and Character Functions", "ko": "문자열 함수와 문자 함수"},
+  "subtitle": {"en": "string.h handles whole strings, ctype.h one character.", "ko": "string.h는 문자열, ctype.h는 문자 하나"},
+  "learn": [
+    {"en": "Length, copy, and concatenation", "ko": "길이, 복사, 이어 붙이기"},
+    {"en": "Comparing strings", "ko": "문자열 비교"},
+    {"en": "Searching and splitting", "ko": "검색과 분리"},
+    {"en": "Character functions", "ko": "문자 함수"}
+  ],
+  "metrics": [{"id": "s", "label": {"en": "String", "ko": "문자열"}}, {"id": "r", "label": {"en": "Result", "ko": "결과"}}],
+  "nodes": [
+    {"id": "a0", "label": "'c'", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "a1", "label": "'o'", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "a2", "label": "'d'", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "a3", "label": "'e'", "color": "blue", "x": 3.2, "y": 2},
+    {"id": "a4", "label": "'\\0'", "color": "gray", "x": 6, "y": 2},
+    {"id": "sr", "label": "src: \"db\"", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "cp", "label": "strcpy()", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "ds", "label": "dst", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "x", "label": "\"abc\"", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "cm", "label": "strcmp()", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "y", "label": "\"abd\"", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s1", "label": "strchr()", "color": "blue", "x": -4, "y": 2},
+    {"id": "s2", "label": "strrchr()", "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s3", "label": "strstr()", "color": "green", "x": 1.6, "y": 2},
+    {"id": "s4", "label": "strtok()", "color": "orange", "x": 4.4, "y": 2},
+    {"id": "k1", "label": "isalpha()", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "k2", "label": "isdigit()", "color": "green", "x": -2.4, "y": 2},
+    {"id": "k3", "label": "isalnum()", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "k4", "label": "isspace()", "color": "gray", "x": 3.2, "y": 2},
+    {"id": "k5", "label": "isupper()", "color": "purple", "x": 6, "y": 2},
+    {"id": "up", "label": "toupper()", "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "lo", "label": "tolower()", "color": "blue", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "string", "ko": "문자열"}, "color": "green"}],
+  "steps": [
+    {
+      "short": {"en": "strlen", "ko": "길이"},
+      "kind": "idea",
+      "title": {"en": "strlen counts up to the null character", "ko": "strlen은 널 문자 앞까지 센다"},
+      "body": [
+        {
+          "en": "A C string is an array of characters that ends with the null character \\0.",
+          "ko": "C의 문자열은 널 문자 \\0으로 끝나는 문자 배열이다."
+        },
+        {
+          "en": "strlen() counts characters before \\0. sizeof gives the size of the whole array, so char s[] = \"code\" gives 4 and 5.",
+          "ko": "strlen()은 \\0 앞의 글자 수를 센다. sizeof는 배열 전체의 크기이므로 char s[] = \"code\"이면 각각 4와 5이다."
+        }
+      ],
+      "key": {"en": "strlen excludes \\0, sizeof includes it.", "ko": "strlen은 \\0을 빼고, sizeof는 포함한다"},
+      "metrics": {"s": "\"code\"", "r": "4"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a0": "1"}},
+        {"notes": {"a0": "1", "a1": "2"}},
+        {"notes": {"a0": "1", "a1": "2", "a2": "3"}},
+        {"notes": {"a0": "1", "a1": "2", "a2": "3", "a3": "4"}},
+        {"notes": {"a0": "1", "a1": "2", "a2": "3", "a3": "4", "a4": {"en": "stop", "ko": "멈춤"}}}
+      ]
+    },
+    {
+      "short": {"en": "Copy", "ko": "복사와 연결"},
+      "kind": "solution",
+      "title": {"en": "strcpy and strcat", "ko": "strcpy와 strcat"},
+      "body": [
+        {
+          "en": "strcpy(dst, src) copies src over dst. strcat(dst, src) appends src to the end of dst.",
+          "ko": "strcpy(dst, src)는 src를 dst에 덮어쓰고, strcat(dst, src)는 dst의 끝에 src를 이어 붙인다."
+        },
+        {
+          "en": "The first argument is the destination. The array must be large enough, because the functions do not check.",
+          "ko": "첫 번째 인수가 대상이다. 함수가 크기를 확인하지 않으므로 배열이 충분히 커야 한다."
+        }
+      ],
+      "key": {"en": "Destination first, source second", "ko": "대상이 먼저, 원본이 나중"},
+      "metrics": {"s": "\"db\"", "r": "\"dbdb\""},
+      "show": ["sr", "cp", "ds"],
+      "flows": [{"from": "sr", "to": "cp", "color": "green"}, {"from": "cp", "to": "ds", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["sr", 0]}},
+        {"at": {"t": ["cp", 0]}},
+        {"at": {"t": ["ds", 0]}, "notes": {"ds": "strcpy → \"db\""}},
+        {"at": {"t": ["ds", 0]}, "notes": {"ds": "strcat → \"dbdb\""}}
+      ]
+    },
+    {
+      "short": {"en": "strcmp", "ko": "비교"},
+      "kind": "problem",
+      "title": {"en": "Do not compare strings with ==", "ko": "문자열은 ==로 비교하지 않는다"},
+      "body": [
+        {
+          "en": "== compares addresses, so use strcmp(). It returns 0 when the contents are equal.",
+          "ko": "==는 주소를 비교하므로 strcmp()를 쓴다. 내용이 같으면 0을 반환한다."
+        },
+        {
+          "en": "It returns a negative number if the first comes earlier in the dictionary, and a positive number if later.",
+          "ko": "첫 번째가 사전 순서로 앞이면 음수, 뒤이면 양수를 반환한다."
+        }
+      ],
+      "key": {"en": "Equal means 0, not 1.", "ko": "같으면 1이 아니라 0"},
+      "metrics": {"s": "abc, abd", "r": "< 0"},
+      "show": ["x", "cm", "y"],
+      "flows": [{"from": "x", "to": "cm", "color": "blue"}, {"from": "y", "to": "cm", "color": "purple"}],
+      "frames": [
+        {"notes": {"cm": "a = a"}},
+        {"notes": {"cm": "b = b"}},
+        {"notes": {"cm": "c < d"}},
+        {"notes": {"cm": {"en": "negative", "ko": "음수"}}}
+      ]
+    },
+    {
+      "short": {"en": "Search", "ko": "검색과 분리"},
+      "kind": "idea",
+      "title": {"en": "Finding and splitting", "ko": "찾기와 자르기"},
+      "body": [
+        {
+          "en": "strchr() finds a character from the front, strrchr() from the back, and strstr() finds a string. They return a pointer to it, or NULL.",
+          "ko": "strchr()은 문자를 앞에서부터, strrchr()은 뒤에서부터, strstr()은 문자열을 찾는다. 찾은 위치의 포인터를, 없으면 NULL을 반환한다."
+        },
+        {
+          "en": "strtok() cuts a string by a delimiter, one token per call. From the second call, pass NULL.",
+          "ko": "strtok()은 구분자로 문자열을 자르며 한 번에 한 조각을 돌려준다. 두 번째 호출부터는 NULL을 넘긴다."
+        }
+      ],
+      "key": {"en": "r in strrchr means reverse.", "ko": "strrchr의 r은 reverse"},
+      "metrics": {"s": "\"a/b/c\""},
+      "show": ["s1", "s2", "s3", "s4"],
+      "frames": [
+        {"notes": {"s1": "'/' → \"/b/c\""}},
+        {"notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\""}},
+        {"notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\""}},
+        {"notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\"", "s4": "a, b, c"}}
+      ]
+    },
+    {
+      "short": {"en": "Check", "ko": "문자 판별"},
+      "kind": "idea",
+      "title": {"en": "Checking a character", "ko": "문자 판별 함수"},
+      "body": [
+        {
+          "en": "The functions of ctype.h return a nonzero value if true and 0 if false. The result is not always 1.",
+          "ko": "ctype.h의 판별 함수는 참이면 0이 아닌 값, 거짓이면 0을 반환한다. 참이 항상 1인 것은 아니다."
+        },
+        {
+          "en": "isalpha() checks letters, isdigit() digits, isalnum() both, and isspace() blanks.",
+          "ko": "isalpha()는 영문자, isdigit()은 숫자, isalnum()은 둘 중 하나, isspace()는 공백 문자인지 확인한다."
+        }
+      ],
+      "key": {"en": "True is nonzero.", "ko": "참은 0이 아닌 값"},
+      "metrics": {"s": "'7'"},
+      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "frames": [
+        {"notes": {"k1": {"en": "false", "ko": "거짓"}}},
+        {"notes": {"k1": {"en": "false", "ko": "거짓"}, "k2": {"en": "true", "ko": "참"}}},
+        {"notes": {"k1": {"en": "false", "ko": "거짓"}, "k2": {"en": "true", "ko": "참"}, "k3": {"en": "true", "ko": "참"}}},
+        {
+          "notes": {
+            "k1": {"en": "false", "ko": "거짓"},
+            "k2": {"en": "true", "ko": "참"},
+            "k3": {"en": "true", "ko": "참"},
+            "k4": {"en": "false", "ko": "거짓"}
+          }
+        },
+        {
+          "notes": {
+            "k1": {"en": "false", "ko": "거짓"},
+            "k2": {"en": "true", "ko": "참"},
+            "k3": {"en": "true", "ko": "참"},
+            "k4": {"en": "false", "ko": "거짓"},
+            "k5": {"en": "false", "ko": "거짓"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Convert", "ko": "대소문자"},
+      "kind": "recap",
+      "title": {"en": "Changing case", "ko": "대소문자 변환"},
+      "body": [
+        {
+          "en": "toupper() converts to upper case and tolower() to lower case. Other characters are returned unchanged.",
+          "ko": "toupper()는 대문자로, tolower()는 소문자로 바꾼다. 영문자가 아니면 그대로 반환한다."
+        },
+        {"en": "They return the converted value, so assign it: c = toupper(c);", "ko": "바뀐 값을 반환하므로 c = toupper(c);처럼 대입해야 한다."}
+      ],
+      "key": {"en": "One character at a time", "ko": "한 번에 문자 하나"},
+      "metrics": {"s": "'q'"},
+      "show": ["up", "lo"],
+      "frames": [{"notes": {"up": "'q' → 'Q'"}}, {"notes": {"up": "'q' → 'Q'", "lo": "'Q' → 'q'"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "char s[10] = \"sql\"; What are strlen(s) and sizeof(s)?", "ko": "char s[10] = \"sql\";일 때 strlen(s)와 sizeof(s)는?"},
+      "choices": ["3, 4", "3, 10", "4, 10", "10, 10"],
+      "answer": 1,
+      "why": {"en": "strlen counts characters, and sizeof gives the array size.", "ko": "strlen은 글자 수, sizeof는 배열의 크기이다."}
+    },
+    {
+      "q": {"en": "When does strcmp(a, b) return 0?", "ko": "strcmp(a, b)가 0을 반환하는 경우는?"},
+      "choices": [
+        {"en": "a and b differ", "ko": "다를 때"},
+        {"en": "a comes earlier", "ko": "a가 앞설 때"},
+        {"en": "The contents are equal", "ko": "내용이 같을 때"},
+        {"en": "An error occurs", "ko": "오류가 났을 때"}
+      ],
+      "answer": 2,
+      "why": {"en": "0 means there is no difference.", "ko": "0은 차이가 없다는 뜻이다."}
+    }
+  ]
+}

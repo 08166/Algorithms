@@ -1,0 +1,177 @@
+{
+  "id": "storage-class",
+  "title": {"en": "Storage Classes in C", "ko": "C언어의 기억 클래스"},
+  "subtitle": {"en": "Where a variable lives, and for how long", "ko": "변수가 어디에서 얼마나 오래 사는가"},
+  "learn": [
+    {"en": "Automatic variables", "ko": "자동 변수"},
+    {"en": "Static variables", "ko": "정적 변수"},
+    {"en": "External variables", "ko": "외부 변수"},
+    {"en": "Register variables", "ko": "레지스터 변수"}
+  ],
+  "metrics": [{"id": "n", "label": {"en": "Call", "ko": "호출"}}, {"id": "v", "label": {"en": "Value", "ko": "값"}}],
+  "nodes": [
+    {"id": "cf", "label": "count()", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "au", "label": "auto n", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "sk", "label": {"en": "Stack", "ko": "스택"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "sf", "label": "count()", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "sn", "label": "static n", "color": "green", "x": 0, "y": 1.8},
+    {"id": "da", "label": {"en": "Data area", "ko": "데이터 영역"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "fa", "label": "a.c", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "ex", "label": "int total", "color": "green", "x": 0, "y": 1.8},
+    {"id": "fb", "label": "b.c", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "cp", "label": "CPU", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "rg", "label": {"en": "Register", "ko": "레지스터"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "mm", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "r1", "label": "auto", "color": "orange", "x": -3, "y": 1.5},
+    {"id": "r2", "label": "static", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "r3", "label": "extern", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "r4", "label": "register", "color": "red", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Automatic", "ko": "자동 변수"},
+      "kind": "idea",
+      "title": {"en": "Created and destroyed with the function", "ko": "함수와 함께 생기고 사라진다"},
+      "body": [
+        {
+          "en": "An automatic variable is declared inside a function. It is created when the function is called and disappears when it ends. auto can be omitted.",
+          "ko": "자동 변수는 함수 안에서 선언한다. 함수가 호출될 때 생기고 끝나면 사라지며, auto는 생략할 수 있다."
+        },
+        {
+          "en": "It is not initialized automatically, so it holds a garbage value. With int n = 0; n++; every call gives 1.",
+          "ko": "자동으로 초기화되지 않아 쓰레기 값이 들어 있다. int n = 0; n++;이면 호출할 때마다 1이 된다."
+        }
+      ],
+      "key": {"en": "Not initialized: garbage value", "ko": "초기화하지 않으면 쓰레기 값"},
+      "metrics": {"n": {"en": "3", "ko": "3번"}, "v": "1, 1, 1"},
+      "show": ["cf", "au", "sk"],
+      "flows": [{"from": "cf", "to": "au", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["cf", 0]}, "notes": {"au": "n = 1"}},
+        {"at": {"t": ["cf", 0]}, "notes": {"au": {"en": "new n = 1", "ko": "새 n = 1"}}},
+        {"at": {"t": ["cf", 0]}, "notes": {"au": {"en": "new n = 1", "ko": "새 n = 1"}}}
+      ]
+    },
+    {
+      "short": {"en": "Static", "ko": "정적 변수"},
+      "kind": "solution",
+      "title": {"en": "Kept until the program ends", "ko": "프로그램이 끝날 때까지 남는다"},
+      "body": [
+        {
+          "en": "A static variable is created when the program starts and stays until it ends. It is initialized only once, and to 0 if nothing is given.",
+          "ko": "정적 변수는 프로그램이 시작할 때 생겨 끝날 때까지 남는다. 초기화는 한 번만 하고, 값을 주지 않으면 0이 된다."
+        },
+        {
+          "en": "With static int n = 0; n++; the calls give 1, 2, 3. A static variable inside a function is still used only by that function.",
+          "ko": "static int n = 0; n++;이면 호출할 때마다 1, 2, 3이 된다. 함수 안에 선언하면 값은 남아도 그 함수에서만 쓸 수 있다."
+        }
+      ],
+      "key": {"en": "Initialized once, value kept", "ko": "한 번만 초기화하고 값을 유지한다"},
+      "metrics": {"n": {"en": "3", "ko": "3번"}, "v": "1, 2, 3"},
+      "show": ["sf", "sn", "da"],
+      "flows": [{"from": "sf", "to": "sn", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["sf", 0]}, "notes": {"sn": "n = 1"}},
+        {"at": {"t": ["sf", 0]}, "notes": {"sn": "n = 2"}},
+        {"at": {"t": ["sf", 0]}, "notes": {"sn": "n = 3"}}
+      ]
+    },
+    {
+      "short": {"en": "External", "ko": "외부 변수"},
+      "kind": "idea",
+      "title": {"en": "Shared by several files", "ko": "여러 파일이 함께 쓴다"},
+      "body": [
+        {
+          "en": "An external variable is declared outside functions and can be shared by several files.",
+          "ko": "외부 변수는 함수 밖에 선언하며 여러 파일에서 공유할 수 있다."
+        },
+        {
+          "en": "It is defined in one file, and other files write extern before using it. It is initialized to 0 automatically.",
+          "ko": "한 파일에서 정의하고, 다른 파일에서는 extern을 붙여 선언한 뒤 쓴다. 자동으로 0으로 초기화된다."
+        }
+      ],
+      "key": {"en": "Define once, use with extern", "ko": "정의는 한 번, 사용은 extern"},
+      "metrics": {"v": "0"},
+      "show": ["fa", "ex", "fb"],
+      "flows": [{"from": "fa", "to": "ex", "color": "blue"}, {"from": "fb", "to": "ex", "color": "purple"}],
+      "frames": [{"notes": {"fa": "int total;"}}, {"notes": {"ex": "0"}}, {"notes": {"fb": "extern int total;"}}]
+    },
+    {
+      "short": {"en": "Register", "ko": "레지스터 변수"},
+      "kind": "idea",
+      "title": {"en": "Asking for a CPU register", "ko": "CPU 레지스터에 두도록 요청한다"},
+      "body": [
+        {
+          "en": "A register variable asks to be kept in a CPU register, so frequently used values can be reached quickly.",
+          "ko": "레지스터 변수는 자주 쓰는 값을 CPU 레지스터에 두어 빠르게 접근하려는 변수이다."
+        },
+        {
+          "en": "The compiler decides, so it may stay in memory. Its address cannot be taken with &.",
+          "ko": "실제로 둘지는 컴파일러가 정하므로 메모리에 남을 수도 있다. &로 주소를 구할 수 없다."
+        }
+      ],
+      "key": {"en": "A request, not a guarantee", "ko": "요청일 뿐 보장은 아니다"},
+      "metrics": {},
+      "show": ["cp", "rg", "mm"],
+      "flows": [{"from": "cp", "to": "rg", "color": "red"}],
+      "frames": [{"notes": {"rg": {"en": "fast", "ko": "빠름"}}}, {"notes": {"mm": {"en": "if not placed", "ko": "배치 안 되면"}}}]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Comparing the four", "ko": "네 가지 비교"},
+      "body": [
+        {
+          "en": "Automatic and register variables live while the function runs. Static and external variables live for the whole program.",
+          "ko": "자동 변수와 레지스터 변수는 함수가 실행되는 동안, 정적 변수와 외부 변수는 프로그램 전체 동안 산다."
+        },
+        {"en": "The long-lived ones start at 0. The others start with garbage.", "ko": "오래 사는 쪽은 0으로 시작하고, 나머지는 쓰레기 값으로 시작한다."}
+      ],
+      "key": {"en": "static, extern → 0 / auto, register → garbage", "ko": "static, extern은 0 / auto, register는 쓰레기 값"},
+      "metrics": {},
+      "show": ["r1", "r2", "r3", "r4"],
+      "frames": [
+        {"notes": {"r1": {"en": "garbage", "ko": "쓰레기 값"}}},
+        {"notes": {"r1": {"en": "garbage", "ko": "쓰레기 값"}, "r2": {"en": "0, kept", "ko": "0, 값 유지"}}},
+        {
+          "notes": {
+            "r1": {"en": "garbage", "ko": "쓰레기 값"},
+            "r2": {"en": "0, kept", "ko": "0, 값 유지"},
+            "r3": {"en": "0, shared", "ko": "0, 공유"}
+          }
+        },
+        {
+          "notes": {
+            "r1": {"en": "garbage", "ko": "쓰레기 값"},
+            "r2": {"en": "0, kept", "ko": "0, 값 유지"},
+            "r3": {"en": "0, shared", "ko": "0, 공유"},
+            "r4": {"en": "fast", "ko": "빠른 접근"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "void f(){ static int k = 5; k += 2; printf(\"%d \", k); } What do three calls print?",
+        "ko": "void f(){ static int k = 5; k += 2; printf(\"%d \", k); }를 세 번 호출하면?"
+      },
+      "choices": ["7 7 7", "7 9 11", "5 7 9", "2 4 6"],
+      "answer": 1,
+      "why": {"en": "k is initialized once and keeps its value.", "ko": "k는 한 번만 초기화되고 값을 유지한다."}
+    },
+    {
+      "q": {"en": "Which one is not initialized to 0 automatically?", "ko": "자동으로 0이 되지 않는 것은?"},
+      "choices": [
+        {"en": "static variable", "ko": "정적 변수"},
+        {"en": "external variable", "ko": "외부 변수"},
+        {"en": "automatic variable", "ko": "자동 변수"},
+        {"en": "static array", "ko": "정적 배열"}
+      ],
+      "answer": 2,
+      "why": {"en": "It holds a garbage value until you assign one.", "ko": "값을 넣기 전까지 쓰레기 값이 들어 있다."}
+    }
+  ]
+}

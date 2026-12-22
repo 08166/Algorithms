@@ -1,0 +1,182 @@
+{
+  "id": "c-data-types",
+  "title": {"en": "Data Types and Constants in C", "ko": "C언어의 자료형과 상수"},
+  "subtitle": {"en": "A data type decides the size and meaning of a variable.", "ko": "자료형이 변수의 크기와 의미를 정한다"},
+  "learn": [
+    {"en": "Integer, floating-point, and character types", "ko": "정수형, 실수형, 문자형"},
+    {"en": "signed and unsigned", "ko": "signed와 unsigned"},
+    {"en": "ASCII codes", "ko": "ASCII 코드"},
+    {"en": "Kinds of constants", "ko": "상수의 종류"}
+  ],
+  "metrics": [{"id": "m", "label": {"en": "Size", "ko": "크기"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "ch", "label": "char", "color": "purple", "x": -5.2, "y": 2},
+    {"id": "sh", "label": "short", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "it", "label": "int", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "lo", "label": "long", "color": "blue", "x": 3.2, "y": 2},
+    {"id": "ll", "label": "long long", "color": "blue", "x": 6, "y": 2},
+    {"id": "fl", "label": "float", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "db", "label": "double", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "ld", "label": "long double", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "sg", "label": "signed char", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "us", "label": "unsigned char", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "c0", "label": "'0'", "color": "blue", "x": -4, "y": 2},
+    {"id": "cA", "label": "'A'", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "ca", "label": "'a'", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "sp", "label": "' '", "color": "gray", "x": 4.4, "y": 2},
+    {"id": "k1", "label": {"en": "Integer", "ko": "정수 상수"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "k2", "label": {"en": "Real", "ko": "실수 상수"}, "color": "orange", "x": -2.4, "y": 2},
+    {"id": "k3", "label": {"en": "Character", "ko": "문자 상수"}, "color": "purple", "x": 0.4, "y": 2},
+    {"id": "k4", "label": {"en": "String", "ko": "문자열 상수"}, "color": "green", "x": 3.2, "y": 2},
+    {"id": "k5", "label": {"en": "Pointer", "ko": "포인터 상수"}, "color": "gray", "x": 6, "y": 2}
+  ],
+  "tokens": [],
+  "steps": [
+    {
+      "short": {"en": "Integer", "ko": "정수형"},
+      "kind": "idea",
+      "title": {"en": "Integer and character types", "ko": "정수형과 문자형"},
+      "body": [
+        {
+          "en": "char is 1 byte, short 2, int 2 or 4, long 4, and long long 8. Today int is usually 4 bytes.",
+          "ko": "char는 1바이트, short는 2, int는 2 또는 4, long은 4, long long은 8바이트이다. 오늘날 int는 보통 4바이트이다."
+        },
+        {
+          "en": "The sizes depend on the environment. On 64-bit Linux and macOS, long is 8 bytes; check with sizeof.",
+          "ko": "크기는 환경에 따라 다르다. 64비트 리눅스와 macOS에서는 long이 8바이트이므로 sizeof로 확인한다."
+        }
+      ],
+      "key": {"en": "char 1, short 2, int 4, long 4, long long 8", "ko": "char 1, short 2, int 4, long 4, long long 8"},
+      "metrics": {"m": {"en": "1 ~ 8 bytes", "ko": "1~8바이트"}},
+      "show": ["ch", "sh", "it", "lo", "ll"],
+      "frames": [
+        {"notes": {"ch": {"en": "1 byte", "ko": "1바이트"}}},
+        {"notes": {"ch": {"en": "1 byte", "ko": "1바이트"}, "sh": {"en": "2 bytes", "ko": "2바이트"}}},
+        {
+          "notes": {"ch": {"en": "1 byte", "ko": "1바이트"}, "sh": {"en": "2 bytes", "ko": "2바이트"}, "it": {"en": "4 bytes", "ko": "4바이트"}}
+        },
+        {
+          "notes": {
+            "ch": {"en": "1 byte", "ko": "1바이트"},
+            "sh": {"en": "2 bytes", "ko": "2바이트"},
+            "it": {"en": "4 bytes", "ko": "4바이트"},
+            "lo": {"en": "4 bytes", "ko": "4바이트"}
+          }
+        },
+        {
+          "notes": {
+            "ch": {"en": "1 byte", "ko": "1바이트"},
+            "sh": {"en": "2 bytes", "ko": "2바이트"},
+            "it": {"en": "4 bytes", "ko": "4바이트"},
+            "lo": {"en": "4 bytes", "ko": "4바이트"},
+            "ll": {"en": "8 bytes", "ko": "8바이트"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Real", "ko": "실수형"},
+      "kind": "idea",
+      "title": {"en": "Floating-point types", "ko": "실수형"},
+      "body": [
+        {
+          "en": "float is 4 bytes and double is 8 bytes. A larger size gives more precision.",
+          "ko": "float는 4바이트, double은 8바이트이다. 크기가 클수록 더 정밀하다."
+        },
+        {
+          "en": "long double is 8 bytes or more, depending on the environment. A constant such as 3.14 is a double unless it ends in f.",
+          "ko": "long double은 환경에 따라 8바이트 이상이다. 3.14 같은 상수는 끝에 f를 붙이지 않으면 double이다."
+        }
+      ],
+      "key": {"en": "float 4, double 8", "ko": "float 4, double 8"},
+      "metrics": {"m": {"en": "4, 8 bytes", "ko": "4, 8바이트"}},
+      "show": ["fl", "db", "ld"],
+      "frames": [
+        {"notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}}},
+        {"notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}, "db": {"en": "8 bytes", "ko": "8바이트"}}},
+        {
+          "notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}, "db": {"en": "8 bytes", "ko": "8바이트"}, "ld": {"en": "8 or more", "ko": "8 이상"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Sign", "ko": "부호"},
+      "kind": "solution",
+      "title": {"en": "signed and unsigned", "ko": "signed와 unsigned"},
+      "body": [
+        {
+          "en": "signed stores negative numbers too, and unsigned stores only 0 and above, so its maximum is about twice as large.",
+          "ko": "signed는 음수도 저장하고, unsigned는 0 이상만 저장하므로 최댓값이 약 두 배이다."
+        },
+        {"en": "Integers such as int are signed when nothing is written.", "ko": "int 같은 정수형은 아무것도 적지 않으면 signed이다."}
+      ],
+      "key": {"en": "Same size, different range", "ko": "크기는 같고 범위가 다르다"},
+      "metrics": {"m": {"en": "1 byte", "ko": "1바이트"}},
+      "show": ["sg", "us"],
+      "frames": [{"notes": {"sg": "-128 ~ 127"}}, {"notes": {"sg": "-128 ~ 127", "us": "0 ~ 255"}}]
+    },
+    {
+      "short": {"en": "ASCII", "ko": "ASCII"},
+      "kind": "idea",
+      "title": {"en": "A character is stored as a number", "ko": "문자는 숫자로 저장된다"},
+      "body": [
+        {
+          "en": "ASCII assigns an integer to each character, and char stores that integer.",
+          "ko": "ASCII는 문자마다 정수를 정해 둔 코드이고, char는 그 정수를 저장한다."
+        },
+        {
+          "en": "'A' is 65 and 'a' is 97, so the difference is 32. 'A' + 2 is 'C'.",
+          "ko": "'A'는 65, 'a'는 97로 차이는 32이다. 'A' + 2는 'C'이다."
+        }
+      ],
+      "key": {"en": "'0' = 48, 'A' = 65, 'a' = 97", "ko": "'0' = 48, 'A' = 65, 'a' = 97"},
+      "metrics": {"key": "ASCII"},
+      "show": ["c0", "cA", "ca", "sp"],
+      "frames": [
+        {"notes": {"c0": "48"}},
+        {"notes": {"c0": "48", "cA": "65"}},
+        {"notes": {"c0": "48", "cA": "65", "ca": "97"}},
+        {"notes": {"c0": "48", "cA": "65", "ca": "97", "sp": "32"}}
+      ]
+    },
+    {
+      "short": {"en": "Constants", "ko": "상수"},
+      "kind": "recap",
+      "title": {"en": "Five kinds of constants", "ko": "상수 다섯 가지"},
+      "body": [
+        {
+          "en": "A constant is a fixed value. Integers can be written in decimal, octal with a leading 0, and hexadecimal with 0x.",
+          "ko": "상수는 변하지 않는 값이다. 정수는 10진수, 앞에 0을 붙인 8진수, 0x를 붙인 16진수로 쓴다."
+        },
+        {
+          "en": "Single quotes make a character constant and double quotes a string constant. NULL is a pointer that points to nothing.",
+          "ko": "작은따옴표는 문자 상수, 큰따옴표는 문자열 상수이다. NULL은 아무것도 가리키지 않는 포인터이다."
+        }
+      ],
+      "key": {"en": "'A' is a character, \"A\" is a string.", "ko": "'A'는 문자, \"A\"는 문자열"},
+      "metrics": {"key": {"en": "Constant", "ko": "상수"}},
+      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "frames": [
+        {"notes": {"k1": "10, 012, 0xA"}},
+        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3"}},
+        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3", "k3": "'A'"}},
+        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3", "k3": "'A'", "k4": "\"A\""}},
+        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3", "k3": "'A'", "k4": "\"A\"", "k5": "NULL"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the value of 012 in C as a decimal number?", "ko": "C언어에서 012를 10진수로 나타내면?"},
+      "choices": ["12", "10", "18", "2"],
+      "answer": 1,
+      "why": {"en": "A leading 0 means octal: 1 × 8 + 2 = 10.", "ko": "앞의 0은 8진수를 뜻한다. 1 × 8 + 2 = 10이다."}
+    },
+    {
+      "q": {"en": "What does printf(\"%c\", 'A' + 3) print?", "ko": "printf(\"%c\", 'A' + 3)의 출력은?"},
+      "choices": ["68", "D", "A3", "C"],
+      "answer": 1,
+      "why": {"en": "65 + 3 = 68, which is the code of 'D'.", "ko": "65 + 3 = 68이고, 68은 'D'의 코드이다."}
+    }
+  ]
+}

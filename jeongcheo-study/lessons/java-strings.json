@@ -1,0 +1,228 @@
+{
+  "id": "java-strings",
+  "title": {"en": "Java Strings", "ko": "Java 문자열"},
+  "subtitle": {"en": "Text that never changes", "ko": "한 번 만들면 바뀌지 않는 글자"},
+  "learn": [
+    {"en": "Literals and new String", "ko": "리터럴과 new String"},
+    {"en": "== and equals()", "ko": "==와 equals()"},
+    {"en": "Methods of String", "ko": "String의 메서드"},
+    {"en": "The + operator", "ko": "+ 연산자"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a", "label": "a", "color": "blue", "x": 3.2, "y": 0},
+    {"id": "b", "label": "b", "color": "orange", "x": 0, "y": 3.2},
+    {"id": "pool", "label": "\"Java\"", "color": "green", "x": 3.2, "y": 3.2},
+    {"id": "e1", "label": "a", "color": "blue", "x": -2, "y": 0},
+    {"id": "e2", "label": "\"Java\"", "color": "green", "x": 1.5, "y": 0},
+    {"id": "e3", "label": "c", "color": "orange", "x": -2, "y": 3.5},
+    {"id": "e4", "label": "new \"Java\"", "color": "purple", "x": 1.5, "y": 3.5},
+    {"id": "i0", "label": "s", "color": "orange", "x": 0, "y": 0},
+    {"id": "i1", "label": "\"Java\"", "color": "gray", "x": 0.5, "y": 3.5},
+    {"id": "i2", "label": "\"Java!\"", "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "m1", "label": "length()", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "m2", "label": "charAt(1)", "color": "green", "x": -2.4, "y": 2},
+    {"id": "m3", "label": "replace()", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "m4", "label": "equals()", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "m5", "label": "valueOf()", "color": "gray", "x": 6, "y": 2},
+    {"id": "p1", "label": "1 + 2", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "p2", "label": "+ \"3\"", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "p3", "label": "+ 4", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "p4", "label": "+ 5", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "p5", "label": "\"3345\"", "color": "green", "x": 6, "y": 2},
+    {"id": "v3", "label": "charAt(3)", "color": "blue", "x": -4, "y": 2},
+    {"id": "v2", "label": "charAt(2)", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "v1", "label": "charAt(1)", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "v0", "label": "charAt(0)", "color": "blue", "x": 4.4, "y": 2},
+    {"id": "k1", "label": "System.in", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "k2", "label": "Scanner", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "k3", "label": "next()", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": "i", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Literal", "ko": "리터럴"},
+      "kind": "idea",
+      "title": {"en": "Same literal, same object", "ko": "같은 리터럴은 같은 객체"},
+      "body": [
+        {
+          "en": "In Java a string is an object of the class String in java.lang.",
+          "ko": "Java의 문자열은 java.lang 패키지에 있는 String 클래스의 객체이다."
+        },
+        {
+          "en": "When a and b are both given the literal \"Java\", they share one object. new String(\"Java\") always creates another object.",
+          "ko": "a와 b에 모두 리터럴 \"Java\"를 넣으면 객체 하나를 함께 쓴다. new String(\"Java\")는 항상 새 객체를 만든다."
+        }
+      ],
+      "key": {"en": "Literals are shared.", "ko": "리터럴은 함께 쓴다"},
+      "metrics": {"key": "String"},
+      "show": ["a", "b", "pool"],
+      "flows": [{"from": "a", "to": "pool", "color": "blue"}, {"from": "b", "to": "pool", "color": "orange"}],
+      "frames": [{"notes": {"a": "= \"Java\""}}, {"notes": {"b": "= \"Java\""}}, {"notes": {"pool": {"en": "one object", "ko": "객체 하나"}}}]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "problem",
+      "title": {"en": "== compares addresses", "ko": "==는 주소를 비교한다"},
+      "body": [
+        {
+          "en": "With String a = \"Java\"; and String c = new String(\"Java\");, a == c is false because they are different objects.",
+          "ko": "String a = \"Java\";, String c = new String(\"Java\");이면 서로 다른 객체이므로 a == c는 false이다."
+        },
+        {
+          "en": "a.equals(c) compares the contents, so it is true. Compare strings with equals().",
+          "ko": "a.equals(c)는 내용을 비교하므로 true이다. 문자열은 equals()로 비교한다."
+        }
+      ],
+      "key": {"en": "==: address. equals(): contents.", "ko": "==는 주소, equals()는 내용"},
+      "metrics": {"key": "equals()"},
+      "show": ["e1", "e2", "e3", "e4"],
+      "flows": [{"from": "e1", "to": "e2", "color": "blue"}, {"from": "e3", "to": "e4", "color": "orange"}],
+      "frames": [
+        {"notes": {"e2": {"en": "address A", "ko": "주소 A"}}},
+        {"notes": {"e4": {"en": "address B", "ko": "주소 B"}}},
+        {"notes": {"e1": "a == c: false", "e3": "equals: true"}}
+      ]
+    },
+    {
+      "short": {"en": "Immutable", "ko": "불변"},
+      "kind": "idea",
+      "title": {"en": "A string cannot be changed", "ko": "문자열은 바꿀 수 없다"},
+      "body": [
+        {
+          "en": "s = s + \"!\"; does not change the old string. It creates a new one, and s refers to the new one.",
+          "ko": "s = s + \"!\";는 원래 문자열을 바꾸지 않는다. 새 문자열을 만들고 s가 새 문자열을 가리킨다."
+        },
+        {
+          "en": "Methods such as replace() also return a new string. To keep the result, assign it.",
+          "ko": "replace() 같은 메서드도 새 문자열을 반환한다. 결과를 쓰려면 변수에 다시 넣어야 한다."
+        }
+      ],
+      "key": {"en": "A new object is made each time.", "ko": "매번 새 객체가 만들어진다"},
+      "metrics": {"key": {"en": "Immutable", "ko": "불변"}},
+      "show": ["i0", "i1", "i2"],
+      "flows": [{"from": "i0", "to": "i1", "color": "gray"}, {"from": "i0", "to": "i2", "color": "green"}],
+      "frames": [{"notes": {"i1": {"en": "unchanged", "ko": "그대로"}}}, {"notes": {"i2": {"en": "new object", "ko": "새 객체"}}}]
+    },
+    {
+      "short": {"en": "Methods", "ko": "메서드"},
+      "kind": "idea",
+      "title": {"en": "Main methods, with s = \"Java\"", "ko": "주요 메서드, s = \"Java\"일 때"},
+      "body": [
+        {
+          "en": "length() is 4, charAt(1) is 'a', and replace('a', 'o') returns \"Jovo\".",
+          "ko": "length()는 4, charAt(1)은 'a', replace('a', 'o')는 \"Jovo\"를 반환한다."
+        },
+        {
+          "en": "equals(\"java\") is false because case matters. String.valueOf(25) turns the number into \"25\".",
+          "ko": "대소문자를 구분하므로 equals(\"java\")는 false이다. String.valueOf(25)는 숫자를 \"25\"로 바꾼다."
+        }
+      ],
+      "key": {"en": "The index of charAt() starts at 0.", "ko": "charAt()의 인덱스는 0부터 시작한다"},
+      "metrics": {"k": "\"Java\""},
+      "show": ["m1", "m2", "m3", "m4", "m5"],
+      "frames": [
+        {"notes": {"m1": "4"}},
+        {"notes": {"m1": "4", "m2": "'a'"}},
+        {"notes": {"m1": "4", "m2": "'a'", "m3": "\"Jovo\""}},
+        {"notes": {"m1": "4", "m2": "'a'", "m3": "\"Jovo\"", "m4": "false"}},
+        {"notes": {"m1": "4", "m2": "'a'", "m3": "\"Jovo\"", "m4": "false", "m5": "\"25\""}}
+      ]
+    },
+    {
+      "short": {"en": "+", "ko": "+"},
+      "kind": "solution",
+      "title": {"en": "1 + 2 + \"3\" + 4 + 5", "ko": "1 + 2 + \"3\" + 4 + 5"},
+      "body": [
+        {
+          "en": "When either side of + is a string, the other side becomes a string and the two are joined.",
+          "ko": "+의 한쪽이 문자열이면 다른 쪽도 문자열로 바뀌어 이어진다."
+        },
+        {
+          "en": "Going from the left, 1 + 2 is the number 3. After \"3\" appears, everything is joined: \"33\", \"334\", \"3345\".",
+          "ko": "왼쪽부터 계산하므로 1 + 2는 숫자 3이다. \"3\"을 만난 뒤로는 \"33\", \"334\", \"3345\"로 이어진다."
+        }
+      ],
+      "key": {"en": "Numbers before the string are added first.", "ko": "문자열 앞의 숫자끼리는 먼저 더한다"},
+      "metrics": {"key": "\"3345\""},
+      "show": ["p1", "p2", "p3", "p4", "p5"],
+      "flows": [
+        {"from": "p1", "to": "p2", "color": "blue"},
+        {"from": "p2", "to": "p3", "color": "orange"},
+        {"from": "p3", "to": "p4", "color": "orange"},
+        {"from": "p4", "to": "p5", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"p1": "3"}},
+        {"notes": {"p2": "\"33\""}},
+        {"notes": {"p3": "\"334\""}},
+        {"notes": {"p4": "\"3345\""}},
+        {"notes": {"p5": {"en": "string", "ko": "문자열"}}}
+      ]
+    },
+    {
+      "short": {"en": "Reverse", "ko": "거꾸로"},
+      "kind": "solution",
+      "title": {"en": "Reading from the last character", "ko": "마지막 글자부터 읽기"},
+      "body": [
+        {
+          "en": "For String s = \"LIVE\";, the loop for (int i = s.length() - 1; i >= 0; i--) starts at index 3.",
+          "ko": "String s = \"LIVE\";일 때 for (int i = s.length() - 1; i >= 0; i--)는 인덱스 3부터 시작한다."
+        },
+        {"en": "Printing s.charAt(i) each time gives EVIL.", "ko": "매번 s.charAt(i)를 출력하면 EVIL이 된다."}
+      ],
+      "key": {"en": "LIVE → EVIL", "ko": "LIVE → EVIL"},
+      "metrics": {"k": "length() - 1 → 0"},
+      "show": ["v3", "v2", "v1", "v0"],
+      "flows": [
+        {"from": "v3", "to": "v2", "color": "blue"},
+        {"from": "v2", "to": "v1", "color": "blue"},
+        {"from": "v1", "to": "v0", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t": ["v3", 0]}, "notes": {"v3": "E"}},
+        {"at": {"t": ["v2", 0]}, "notes": {"v2": "V"}},
+        {"at": {"t": ["v1", 0]}, "notes": {"v1": "I"}},
+        {"at": {"t": ["v0", 0]}, "notes": {"v0": "L"}}
+      ]
+    },
+    {
+      "short": {"en": "Scanner", "ko": "Scanner"},
+      "kind": "recap",
+      "title": {"en": "Reading text from the keyboard", "ko": "키보드로 입력받기"},
+      "body": [
+        {
+          "en": "import java.util.Scanner; and then Scanner sc = new Scanner(System.in);",
+          "ko": "import java.util.Scanner;로 가져온 뒤 Scanner sc = new Scanner(System.in);으로 만든다."
+        },
+        {
+          "en": "next() reads one word, nextLine() one line, and nextInt() one integer.",
+          "ko": "next()는 한 단어, nextLine()은 한 줄, nextInt()는 정수 하나를 읽는다."
+        }
+      ],
+      "key": {"en": "The result of next() is a String.", "ko": "next()의 결과는 String이다"},
+      "metrics": {"key": "java.util"},
+      "show": ["k1", "k2", "k3"],
+      "flows": [{"from": "k1", "to": "k2", "color": "gray"}, {"from": "k2", "to": "k3", "color": "blue"}],
+      "frames": [
+        {"notes": {"k1": {"en": "keyboard", "ko": "키보드"}}},
+        {"notes": {"k2": "sc"}},
+        {"notes": {"k3": {"en": "one word", "ko": "한 단어"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What does System.out.println(\"A\" + 1 + 2); print?", "ko": "System.out.println(\"A\" + 1 + 2);의 출력은?"},
+      "choices": ["A3", "A12", "3A", {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "\"A\" + 1 is \"A1\", and then 2 is joined.", "ko": "\"A\" + 1이 \"A1\"이 되고 2가 이어진다."}
+    },
+    {
+      "q": {"en": "How do you check whether two strings have the same contents?", "ko": "두 문자열의 내용이 같은지 확인하는 방법은?"},
+      "choices": ["a == b", "a.equals(b)", "a = b", "a.length(b)"],
+      "answer": 1,
+      "why": {"en": "== compares addresses.", "ko": "==는 주소를 비교한다."}
+    }
+  ]
+}

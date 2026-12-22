@@ -1,0 +1,222 @@
+{
+  "id": "java-streams",
+  "title": {"en": "Java Streams", "ko": "Java 스트림"},
+  "subtitle": {"en": "Data flows in one direction.", "ko": "데이터는 한 방향으로 흐른다"},
+  "learn": [
+    {"en": "Concept of streams", "ko": "스트림의 개념"},
+    {"en": "Byte streams", "ko": "바이트 스트림"},
+    {"en": "Character streams", "ko": "문자 스트림"},
+    {"en": "Bridge and buffer", "ko": "브리지와 버퍼"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "c1", "label": {"en": "File", "ko": "파일"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": {"en": "Stream", "ko": "스트림"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "c3", "label": {"en": "Program", "ko": "프로그램"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "d0", "label": {"en": "Stream", "ko": "스트림"}, "color": "gray", "x": 0, "y": 0},
+    {"id": "d1", "label": {"en": "Byte", "ko": "바이트"}, "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "d2", "label": {"en": "Character", "ko": "문자"}, "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "b1", "label": "File", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "b2", "label": "ByteArray", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "b3", "label": "Object", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "b4", "label": "Buffered", "color": "green", "x": 3.2, "y": 2},
+    {"id": "b5", "label": "Piped", "color": "gray", "x": 6, "y": 2},
+    {"id": "r1", "label": "File", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "r2", "label": "String", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "r3", "label": "CharArray", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "r4", "label": "Buffered", "color": "green", "x": 3.2, "y": 2},
+    {"id": "r5", "label": "Print", "color": "orange", "x": 6, "y": 2},
+    {"id": "g1", "label": "System.in", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": {"en": "Bridge", "ko": "브리지"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g3", "label": "Buffered", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "x1", "label": {"en": "Open", "ko": "열기"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "x2", "label": "read()", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "x3", "label": "close()", "color": "gray", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "data", "ko": "데이터"}, "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "A channel for data", "ko": "데이터가 지나는 통로"},
+      "body": [
+        {
+          "en": "A stream carries data in order between a program and an outside resource such as a file, the keyboard, or a network.",
+          "ko": "스트림은 파일, 키보드, 네트워크 같은 외부 자원과 프로그램 사이에서 데이터를 순서대로 전달한다."
+        },
+        {
+          "en": "It goes in one direction only, so input and output each need their own stream.",
+          "ko": "한 방향으로만 흐르므로 입력과 출력에 각각 스트림이 필요하다."
+        }
+      ],
+      "key": {"en": "One stream, one direction", "ko": "스트림 하나에 방향 하나"},
+      "metrics": {"key": "java.io"},
+      "show": ["c1", "c2", "c3"],
+      "flows": [{"from": "c1", "to": "c2", "color": "blue"}, {"from": "c2", "to": "c3", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["c1", 0]}, "notes": {"c1": {"en": "source", "ko": "자원"}}},
+        {"at": {"t": ["c2", 0]}, "notes": {"c2": {"en": "in order", "ko": "순서대로"}}},
+        {"at": {"t": ["c3", 0]}, "notes": {"c3": {"en": "input", "ko": "입력"}}}
+      ]
+    },
+    {
+      "short": {"en": "Two kinds", "ko": "두 종류"},
+      "kind": "idea",
+      "title": {"en": "Byte streams and character streams", "ko": "바이트 스트림과 문자 스트림"},
+      "body": [
+        {
+          "en": "A byte stream moves 1 byte at a time and suits binary data such as images. Its top classes are InputStream and OutputStream.",
+          "ko": "바이트 스트림은 1바이트씩 다루며 이미지 같은 이진 데이터에 알맞다. 최상위 클래스는 InputStream과 OutputStream이다."
+        },
+        {
+          "en": "A character stream handles char values and takes the encoding into account. Its top classes are Reader and Writer.",
+          "ko": "문자 스트림은 char 단위로 다루며 인코딩을 고려한다. 최상위 클래스는 Reader와 Writer이다."
+        }
+      ],
+      "key": {"en": "…Stream: bytes. Reader and Writer: characters.", "ko": "…Stream은 바이트, Reader와 Writer는 문자"},
+      "metrics": {"k": {"en": "Unit", "ko": "처리 단위"}},
+      "show": ["d0", "d1", "d2"],
+      "flows": [{"from": "d0", "to": "d1", "color": "blue"}, {"from": "d0", "to": "d2", "color": "orange"}],
+      "frames": [{"notes": {"d1": "InputStream"}}, {"notes": {"d2": "Reader"}}]
+    },
+    {
+      "short": {"en": "Byte", "ko": "바이트"},
+      "kind": "idea",
+      "title": {"en": "Byte stream classes", "ko": "바이트 스트림 클래스"},
+      "body": [
+        {
+          "en": "Each name is followed by InputStream or OutputStream, as in FileInputStream and ObjectOutputStream.",
+          "ko": "이름 뒤에 InputStream이나 OutputStream이 붙는다. 예: FileInputStream, ObjectOutputStream."
+        },
+        {
+          "en": "Object streams store whole objects (serialization), Buffered streams reduce the number of reads and writes, and Piped streams connect threads.",
+          "ko": "Object는 객체를 통째로 저장하고(직렬화), Buffered는 입출력 횟수를 줄이며, Piped는 스레드 사이를 연결한다."
+        }
+      ],
+      "key": {"en": "InputStream and OutputStream are abstract classes.", "ko": "InputStream과 OutputStream은 추상 클래스이다"},
+      "metrics": {"key": "InputStream"},
+      "show": ["b1", "b2", "b3", "b4", "b5"],
+      "frames": [
+        {"notes": {"b1": {"en": "files", "ko": "파일"}}},
+        {"notes": {"b1": {"en": "files", "ko": "파일"}, "b2": {"en": "memory", "ko": "메모리"}}},
+        {
+          "notes": {"b1": {"en": "files", "ko": "파일"}, "b2": {"en": "memory", "ko": "메모리"}, "b3": {"en": "objects", "ko": "객체 직렬화"}}
+        },
+        {
+          "notes": {
+            "b1": {"en": "files", "ko": "파일"},
+            "b2": {"en": "memory", "ko": "메모리"},
+            "b3": {"en": "objects", "ko": "객체 직렬화"},
+            "b4": {"en": "buffer", "ko": "버퍼"}
+          }
+        },
+        {
+          "notes": {
+            "b1": {"en": "files", "ko": "파일"},
+            "b2": {"en": "memory", "ko": "메모리"},
+            "b3": {"en": "objects", "ko": "객체 직렬화"},
+            "b4": {"en": "buffer", "ko": "버퍼"},
+            "b5": {"en": "threads", "ko": "스레드 연결"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Character", "ko": "문자"},
+      "kind": "idea",
+      "title": {"en": "Character stream classes", "ko": "문자 스트림 클래스"},
+      "body": [
+        {
+          "en": "Each name is followed by Reader or Writer, as in FileReader and StringWriter.",
+          "ko": "이름 뒤에 Reader나 Writer가 붙는다. 예: FileReader, StringWriter."
+        },
+        {
+          "en": "BufferedReader reads a whole line with readLine(). PrintWriter offers print(), println(), and printf().",
+          "ko": "BufferedReader는 readLine()으로 한 줄씩 읽는다. PrintWriter는 print(), println(), printf()를 제공한다."
+        }
+      ],
+      "key": {"en": "readLine() returns null at the end.", "ko": "readLine()은 끝에서 null을 반환한다"},
+      "metrics": {"key": "Reader, Writer"},
+      "show": ["r1", "r2", "r3", "r4", "r5"],
+      "frames": [
+        {"notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}}},
+        {"notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}}},
+        {"notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}, "r3": "char[]"}},
+        {
+          "notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}, "r3": "char[]", "r4": "readLine()"}
+        },
+        {
+          "notes": {
+            "r1": {"en": "text files", "ko": "텍스트 파일"},
+            "r2": {"en": "string", "ko": "문자열"},
+            "r3": "char[]",
+            "r4": "readLine()",
+            "r5": {"en": "output only", "ko": "출력 전용"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Bridge", "ko": "브리지"},
+      "kind": "solution",
+      "title": {"en": "From bytes to lines of text", "ko": "바이트에서 한 줄의 문자열로"},
+      "body": [
+        {
+          "en": "InputStreamReader is a bridge that converts bytes into characters. OutputStreamWriter does the opposite.",
+          "ko": "InputStreamReader는 바이트를 문자로 바꾸는 다리이다. OutputStreamWriter는 반대로 문자를 바이트로 바꾼다."
+        },
+        {
+          "en": "Wrapping it in a BufferedReader allows line-by-line input. A stream that wraps another one is called a secondary stream.",
+          "ko": "이를 BufferedReader로 감싸면 한 줄씩 읽을 수 있다. 이렇게 다른 스트림을 감싸는 것을 보조 스트림이라고 한다."
+        }
+      ],
+      "key": {"en": "new BufferedReader(new InputStreamReader(System.in))", "ko": "new BufferedReader(new InputStreamReader(System.in))"},
+      "metrics": {"k": {"en": "Byte → char", "ko": "바이트 → 문자"}},
+      "show": ["g1", "g2", "g3"],
+      "flows": [{"from": "g1", "to": "g2", "color": "blue"}, {"from": "g2", "to": "g3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["g1", 0]}, "notes": {"g1": {"en": "bytes", "ko": "바이트"}}},
+        {"at": {"t": ["g2", 0]}, "notes": {"g2": "InputStreamReader"}},
+        {"at": {"t": ["g3", 0]}, "notes": {"g3": "readLine()"}}
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "사용 순서"},
+      "kind": "recap",
+      "title": {"en": "Open → use → close", "ko": "열기 → 사용 → 닫기"},
+      "body": [
+        {
+          "en": "read() returns the value that was read, or -1 at the end of the data.",
+          "ko": "read()는 읽은 값을 반환하고, 데이터가 끝나면 -1을 반환한다."
+        },
+        {
+          "en": "After use, call close() to release the resource. A stream opened in try ( ) is closed automatically.",
+          "ko": "다 쓰면 close()로 자원을 돌려준다. try ( ) 안에서 연 스트림은 자동으로 닫힌다."
+        }
+      ],
+      "key": {"en": "End of data: -1", "ko": "데이터의 끝은 -1"},
+      "metrics": {"key": "close()"},
+      "show": ["x1", "x2", "x3"],
+      "flows": [{"from": "x1", "to": "x2", "color": "blue"}, {"from": "x2", "to": "x3", "color": "orange"}],
+      "frames": [
+        {"notes": {"x1": "new …"}},
+        {"notes": {"x2": {"en": "-1 at the end", "ko": "끝이면 -1"}}},
+        {"notes": {"x3": {"en": "release", "ko": "자원 반환"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which pair is the top of the character streams?", "ko": "문자 스트림의 최상위 클래스는?"},
+      "choices": ["InputStream, OutputStream", "Reader, Writer", "Scanner, System", "File, Path"],
+      "answer": 1,
+      "why": {"en": "InputStream and OutputStream are for bytes.", "ko": "InputStream과 OutputStream은 바이트용이다."}
+    },
+    {
+      "q": {"en": "Which class converts bytes into characters?", "ko": "바이트를 문자로 바꾸는 클래스는?"},
+      "choices": ["BufferedReader", "InputStreamReader", "PrintWriter", "ByteArrayInputStream"],
+      "answer": 1,
+      "why": {"en": "It bridges a byte stream to a character stream.", "ko": "바이트 스트림을 문자 스트림에 이어 준다."}
+    }
+  ]
+}

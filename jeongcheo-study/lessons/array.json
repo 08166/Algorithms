@@ -1,0 +1,219 @@
+{
+  "id": "array",
+  "title": {"en": "Arrays", "ko": "배열"},
+  "subtitle": {"en": "Values of one type, side by side", "ko": "같은 자료형을 나란히"},
+  "learn": [
+    {"en": "Declaration and index", "ko": "선언과 인덱스"},
+    {"en": "Initialization", "ko": "초기화"},
+    {"en": "Strings and the null character", "ko": "문자열과 널 문자"},
+    {"en": "Two-dimensional arrays", "ko": "2차원 배열"}
+  ],
+  "metrics": [{"id": "i", "label": {"en": "Index", "ko": "인덱스"}}, {"id": "v", "label": {"en": "Value", "ko": "값"}}],
+  "nodes": [
+    {"id": "a0", "label": "a[0]", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "a1", "label": "a[1]", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "a2", "label": "a[2]", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "a3", "label": "a[3]", "color": "blue", "x": 3.2, "y": 2},
+    {"id": "a4", "label": "a[4]", "color": "blue", "x": 6, "y": 2},
+    {"id": "b0", "label": "'C'", "color": "purple", "x": -5.2, "y": 2},
+    {"id": "b1", "label": "'O'", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "b2", "label": "'D'", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "b3", "label": "'E'", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "b4", "label": "'\\0'", "color": "gray", "x": 6, "y": 2},
+    {"id": "m00", "label": "m[0][0]", "color": "blue", "x": -2.6, "y": 0.0},
+    {"id": "m01", "label": "m[0][1]", "color": "blue", "x": 0.19999999999999973, "y": 0.0},
+    {"id": "m02", "label": "m[0][2]", "color": "blue", "x": 2.9999999999999996, "y": 0.0},
+    {"id": "m10", "label": "m[1][0]", "color": "green", "x": -2.6, "y": 3.6},
+    {"id": "m11", "label": "m[1][1]", "color": "green", "x": 0.19999999999999973, "y": 3.6},
+    {"id": "m12", "label": "m[1][2]", "color": "green", "x": 2.9999999999999996, "y": 3.6}
+  ],
+  "tokens": [{"id": "t", "label": "i", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Array", "ko": "배열"},
+      "kind": "idea",
+      "title": {"en": "Contiguous memory, one name", "ko": "연속된 메모리, 하나의 이름"},
+      "body": [
+        {
+          "en": "An array stores values of the same type in contiguous memory under one name.",
+          "ko": "배열은 같은 자료형의 값을 연속된 메모리에 하나의 이름으로 저장한다."
+        },
+        {
+          "en": "int a[5]; makes five integers. The index starts at 0, so the last one is a[4].",
+          "ko": "int a[5];는 정수 다섯 칸을 만든다. 인덱스는 0부터 시작하므로 마지막은 a[4]이다."
+        }
+      ],
+      "key": {"en": "Index: 0 to size - 1", "ko": "인덱스는 0부터 크기 - 1까지"},
+      "metrics": {"i": "0 ~ 4"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a0": {"en": "address 100", "ko": "100번지"}}},
+        {"notes": {"a0": {"en": "address 100", "ko": "100번지"}, "a1": "104"}},
+        {"notes": {"a0": {"en": "address 100", "ko": "100번지"}, "a1": "104", "a2": "108"}},
+        {"notes": {"a0": {"en": "address 100", "ko": "100번지"}, "a1": "104", "a2": "108", "a3": "112"}},
+        {"notes": {"a0": {"en": "address 100", "ko": "100번지"}, "a1": "104", "a2": "108", "a3": "112", "a4": "116"}}
+      ]
+    },
+    {
+      "short": {"en": "Initialize", "ko": "초기화"},
+      "kind": "solution",
+      "title": {"en": "Values you leave out become 0", "ko": "빠진 값은 0이 된다"},
+      "body": [
+        {
+          "en": "int a[5] = {3, 7}; fills from the front, and the remaining elements become 0.",
+          "ko": "int a[5] = {3, 7};은 앞에서부터 채우고 나머지는 0이 된다."
+        },
+        {
+          "en": "If you give values, the size can be omitted: int a[] = {3, 7}; has two elements. A local array with no initial values holds garbage.",
+          "ko": "값을 주면 크기를 생략할 수 있어 int a[] = {3, 7};은 두 칸이다. 초깃값이 전혀 없는 지역 배열에는 쓰레기 값이 들어 있다."
+        }
+      ],
+      "key": {"en": "Partly given: the rest is 0", "ko": "일부만 주면 나머지는 0"},
+      "metrics": {"v": "3 7 0 0 0"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a0": "3"}},
+        {"notes": {"a0": "3", "a1": "7"}},
+        {"notes": {"a0": "3", "a1": "7", "a2": "0", "a3": "0", "a4": "0"}}
+      ]
+    },
+    {
+      "short": {"en": "Loop", "ko": "반복"},
+      "kind": "idea",
+      "title": {"en": "Visit the elements with a loop", "ko": "반복문으로 차례로 접근한다"},
+      "body": [
+        {
+          "en": "for (i = 0; i < 5; i++) sum += a[i]; visits every element once.",
+          "ko": "for (i = 0; i < 5; i++) sum += a[i];는 모든 원소를 한 번씩 거친다."
+        },
+        {
+          "en": "With i <= 5 it would read a[5], which is outside the array. C does not check the range, and the result is undefined.",
+          "ko": "i <= 5로 쓰면 배열 밖인 a[5]를 읽는다. C는 범위를 검사하지 않으며 결과는 정해져 있지 않다."
+        }
+      ],
+      "key": {"en": "Check the boundary: i < size", "ko": "경계 확인: i < 크기"},
+      "metrics": {"i": "0 → 4", "v": "sum = 10"},
+      "show": ["a0", "a1", "a2", "a3", "a4"],
+      "frames": [
+        {"at": {"t": ["a0", 0]}, "notes": {"a0": "sum 3"}},
+        {"at": {"t": ["a1", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10"}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10", "a2": "sum 10"}},
+        {"at": {"t": ["a3", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10", "a2": "sum 10", "a3": "sum 10"}},
+        {"at": {"t": ["a4", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10", "a2": "sum 10", "a3": "sum 10", "a4": "sum 10"}}
+      ]
+    },
+    {
+      "short": {"en": "String", "ko": "문자열"},
+      "kind": "idea",
+      "title": {"en": "A string needs one extra place", "ko": "문자열에는 한 칸이 더 필요하다"},
+      "body": [
+        {
+          "en": "A string is stored in a char array and ends with the null character \\0.",
+          "ko": "문자열은 char 배열에 저장하며 끝에 널 문자 \\0이 붙는다."
+        },
+        {
+          "en": "\"CODE\" has four letters but needs char s[5]. A character array without \\0 is not a string and cannot be printed with %s.",
+          "ko": "\"CODE\"는 네 글자이지만 char s[5]가 필요하다. \\0이 없는 문자 배열은 문자열이 아니어서 %s로 출력할 수 없다."
+        }
+      ],
+      "key": {"en": "Letters + 1 for \\0", "ko": "글자 수 + 1(\\0)"},
+      "metrics": {"v": "\"CODE\""},
+      "show": ["b0", "b1", "b2", "b3", "b4"],
+      "frames": [
+        {"notes": {"b0": "s[0]"}},
+        {"notes": {"b0": "s[0]", "b1": "s[1]"}},
+        {"notes": {"b0": "s[0]", "b1": "s[1]", "b2": "s[2]"}},
+        {"notes": {"b0": "s[0]", "b1": "s[1]", "b2": "s[2]", "b3": "s[3]"}},
+        {"notes": {"b0": "s[0]", "b1": "s[1]", "b2": "s[2]", "b3": "s[3]", "b4": {"en": "end", "ko": "끝"}}}
+      ]
+    },
+    {
+      "short": {"en": "2D", "ko": "2차원"},
+      "kind": "idea",
+      "title": {"en": "Rows and columns", "ko": "행과 열"},
+      "body": [
+        {
+          "en": "int m[2][3]; has 2 rows and 3 columns. m[i][j] is row i, column j, and both start at 0.",
+          "ko": "int m[2][3];은 2행 3열이다. m[i][j]는 i행 j열이고 둘 다 0부터 시작한다."
+        },
+        {
+          "en": "In memory it is one line, stored row by row. This is called row-major order.",
+          "ko": "메모리에서는 한 줄로, 한 행씩 이어서 저장한다. 이를 행 우선(Row-Major)이라고 한다."
+        }
+      ],
+      "key": {"en": "The whole first row, then the second", "ko": "첫 행을 모두 채운 뒤 다음 행"},
+      "metrics": {"v": "1 2 3 4 5 6"},
+      "show": ["m00", "m01", "m02", "m10", "m11", "m12"],
+      "flows": [
+        {"from": "m00", "to": "m01", "color": "blue"},
+        {"from": "m01", "to": "m02", "color": "blue"},
+        {"from": "m10", "to": "m11", "color": "green"},
+        {"from": "m11", "to": "m12", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["m00", 0]}, "notes": {"m00": "1"}},
+        {"at": {"t": ["m01", 0]}, "notes": {"m01": "2"}},
+        {"at": {"t": ["m02", 0]}, "notes": {"m02": "3"}},
+        {"at": {"t": ["m10", 0]}, "notes": {"m10": "4"}},
+        {"at": {"t": ["m11", 0]}, "notes": {"m11": "5"}},
+        {"at": {"t": ["m12", 0]}, "notes": {"m12": "6"}}
+      ]
+    },
+    {
+      "short": {"en": "Nested loop", "ko": "이중 반복"},
+      "kind": "recap",
+      "title": {"en": "The inner loop runs through the columns", "ko": "안쪽 반복문이 열을 돈다"},
+      "body": [
+        {
+          "en": "The outer loop chooses the row i, and the inner loop moves the column j to the end of the row.",
+          "ko": "바깥 반복문이 행 i를 고르고, 안쪽 반복문이 열 j를 행의 끝까지 옮긴다."
+        },
+        {
+          "en": "To get a sum for each row, set sum = 0 at the start of each outer turn.",
+          "ko": "행마다 합계를 구하려면 바깥 반복이 시작될 때마다 sum = 0으로 되돌린다."
+        }
+      ],
+      "key": {"en": "Row sums: 6 and 15", "ko": "행 합계는 6과 15"},
+      "metrics": {"i": "i, j", "v": "6, 15"},
+      "show": ["m00", "m01", "m02", "m10", "m11", "m12"],
+      "frames": [
+        {"at": {"t": ["m00", 0]}, "notes": {"m00": "sum 1"}},
+        {"at": {"t": ["m01", 0]}, "notes": {"m00": "sum 1", "m01": "sum 3"}},
+        {"at": {"t": ["m02", 0]}, "notes": {"m00": "sum 1", "m01": "sum 3", "m02": "sum 6"}},
+        {
+          "at": {"t": ["m10", 0]},
+          "notes": {"m00": "sum 1", "m01": "sum 3", "m02": "sum 6", "m10": {"en": "reset, sum 4", "ko": "초기화 후 4"}}
+        },
+        {
+          "at": {"t": ["m11", 0]},
+          "notes": {"m00": "sum 1", "m01": "sum 3", "m02": "sum 6", "m10": {"en": "reset, sum 4", "ko": "초기화 후 4"}, "m11": "sum 9"}
+        },
+        {
+          "at": {"t": ["m12", 0]},
+          "notes": {
+            "m00": "sum 1",
+            "m01": "sum 3",
+            "m02": "sum 6",
+            "m10": {"en": "reset, sum 4", "ko": "초기화 후 4"},
+            "m11": "sum 9",
+            "m12": "sum 15"
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "int a[4] = {9}; What is a[3]?", "ko": "int a[4] = {9};일 때 a[3]의 값은?"},
+      "choices": ["9", "0", {"en": "Garbage", "ko": "쓰레기 값"}, {"en": "Error", "ko": "오류"}],
+      "answer": 1,
+      "why": {"en": "When some values are given, the rest become 0.", "ko": "일부 값을 주면 나머지는 0이 된다."}
+    },
+    {
+      "q": {"en": "int m[3][2] = {{1,2},{3,4},{5,6}}; What is m[1][0]?", "ko": "int m[3][2] = {{1,2},{3,4},{5,6}};일 때 m[1][0]은?"},
+      "choices": ["2", "3", "4", "5"],
+      "answer": 1,
+      "why": {"en": "Row 1 is {3, 4}, and its column 0 is 3.", "ko": "1행은 {3, 4}이고 그 0열은 3이다."}
+    }
+  ]
+}

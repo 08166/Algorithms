@@ -1,0 +1,241 @@
+{
+  "id": "c-library",
+  "title": {"en": "C Libraries", "ko": "C 라이브러리"},
+  "subtitle": {"en": "Use what is already built.", "ko": "이미 만들어진 기능을 가져다 쓰기"},
+  "learn": [
+    {"en": "Standard and external libraries", "ko": "표준 라이브러리와 외부 라이브러리"},
+    {"en": "Static and dynamic linking", "ko": "정적 링크와 동적 링크"},
+    {"en": "Role of header files", "ko": "헤더 파일의 역할"},
+    {"en": "Functions in stdio.h", "ko": "stdio.h의 함수"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Kind", "ko": "종류"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "me", "label": {"en": "My code", "ko": "내 코드"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "sl", "label": {"en": "Standard", "ko": "표준"}, "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "xl", "label": {"en": "External", "ko": "외부"}, "color": "purple", "x": 3.5, "y": 0.5},
+    {"id": "s2", "label": "libm.a", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1", "label": "main.o", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3", "label": {"en": "Executable", "ko": "실행 파일"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": {"en": "Executable", "ko": "실행 파일"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": {"en": "OS loader", "ko": "로더"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "libm.so", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "h1", "label": "main.c", "color": "blue", "x": 0, "y": 0},
+    {"id": "h2", "label": "stdio.h", "color": "gray", "x": 0.5, "y": 3.5},
+    {"id": "h3", "label": {"en": "Library", "ko": "라이브러리"}, "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "i1", "label": "scanf()", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "i2", "label": "printf()", "color": "green", "x": -2.4, "y": 2},
+    {"id": "i3", "label": "getchar()", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "i4", "label": "putchar()", "color": "green", "x": 3.2, "y": 2},
+    {"id": "i5", "label": "puts()", "color": "green", "x": 6, "y": 2},
+    {"id": "f1", "label": "fopen()", "color": "blue", "x": -4, "y": 2},
+    {"id": "f2", "label": "fgets()", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "f3", "label": "fgetc()", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "f4", "label": "fclose()", "color": "gray", "x": 4.4, "y": 2},
+    {"id": "a1", "label": "string.h", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "a2", "label": "stdlib.h", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "a3", "label": "ctype.h", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "a4", "label": "math.h", "color": "green", "x": 3.2, "y": 2},
+    {"id": "a5", "label": "time.h", "color": "gray", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "green"}],
+  "steps": [
+    {
+      "short": {"en": "Library", "ko": "라이브러리"},
+      "kind": "idea",
+      "title": {"en": "Modules collected for reuse", "ko": "다시 쓰려고 모아 둔 모듈"},
+      "body": [
+        {
+          "en": "A library is a collection of modules that can be used when needed.",
+          "ko": "라이브러리는 필요할 때 가져다 쓸 수 있도록 모듈을 모아 둔 것이다."
+        },
+        {
+          "en": "The standard library comes with the language. An external library must be installed separately.",
+          "ko": "표준 라이브러리는 언어에 기본으로 들어 있고, 외부 라이브러리는 따로 설치해야 한다."
+        }
+      ],
+      "key": {"en": "Reuse shortens development time.", "ko": "재사용으로 개발 시간이 줄어든다"},
+      "metrics": {"k": {"en": "Standard, external", "ko": "표준, 외부"}},
+      "show": ["me", "sl", "xl"],
+      "flows": [{"from": "me", "to": "sl", "color": "green"}, {"from": "me", "to": "xl", "color": "purple"}],
+      "frames": [{"notes": {"sl": {"en": "built in", "ko": "기본 제공"}}}, {"notes": {"xl": {"en": "install first", "ko": "별도 설치"}}}]
+    },
+    {
+      "short": {"en": "Static", "ko": "정적"},
+      "kind": "solution",
+      "title": {"en": "Static linking", "ko": "정적 링크"},
+      "body": [
+        {
+          "en": "The linker copies the needed code from the library into the executable.",
+          "ko": "링커가 라이브러리에서 필요한 코드를 실행 파일 안에 복사한다."
+        },
+        {
+          "en": "It runs without the library file, but the executable grows and each program keeps its own copy. Extensions: .lib on Windows and .a on Linux.",
+          "ko": "라이브러리 파일이 없어도 실행되지만 실행 파일이 커지고 프로그램마다 같은 코드를 갖는다. 확장자는 윈도우 .lib, 리눅스 .a이다."
+        }
+      ],
+      "key": {"en": "Copied in at link time", "ko": "링크할 때 복사"},
+      "metrics": {"k": {"en": "Static", "ko": "정적"}, "key": ".lib, .a"},
+      "show": ["s1", "s2", "s3"],
+      "flows": [{"from": "s2", "to": "s1", "color": "green"}, {"from": "s1", "to": "s3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["s2", 0]}},
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "copied", "ko": "복사"}}},
+        {"at": {"t": ["s3", 0]}, "notes": {"s3": {"en": "code inside", "ko": "코드 포함"}}}
+      ]
+    },
+    {
+      "short": {"en": "Dynamic", "ko": "동적"},
+      "kind": "solution",
+      "title": {"en": "Dynamic linking", "ko": "동적 링크"},
+      "body": [
+        {
+          "en": "The executable keeps only information about the library, and the code is connected when the program runs.",
+          "ko": "실행 파일은 라이브러리의 정보만 갖고, 실제 코드는 실행할 때 연결한다."
+        },
+        {
+          "en": "Several programs share one library in memory. The file must exist at run time. Extensions: .dll on Windows and .so on Linux.",
+          "ko": "여러 프로그램이 메모리의 라이브러리 하나를 함께 쓴다. 실행할 때 파일이 있어야 한다. 확장자는 윈도우 .dll, 리눅스 .so이다."
+        }
+      ],
+      "key": {"en": "Connected at run time", "ko": "실행할 때 연결"},
+      "metrics": {"k": {"en": "Dynamic", "ko": "동적"}, "key": ".dll, .so"},
+      "show": ["d1", "d2", "d3"],
+      "flows": [{"from": "d1", "to": "d2", "color": "orange"}, {"from": "d3", "to": "d2", "color": "green"}],
+      "frames": [
+        {"notes": {"d1": {"en": "address only", "ko": "주소 정보만"}}},
+        {"at": {"t": ["d3", 0]}, "notes": {"d3": {"en": "shared", "ko": "공유"}}},
+        {"at": {"t": ["d2", 0]}, "notes": {"d2": {"en": "connect", "ko": "연결"}}}
+      ]
+    },
+    {
+      "short": {"en": "Header", "ko": "헤더 파일"},
+      "kind": "idea",
+      "title": {"en": "Declarations live in header files", "ko": "선언은 헤더 파일에 있다"},
+      "body": [
+        {
+          "en": "A header file (.h) holds function declarations, macros, and types, so the compiler can check how they are used.",
+          "ko": "헤더 파일(.h)에는 함수 선언, 매크로, 자료형이 있어 컴파일러가 올바르게 썼는지 확인한다."
+        },
+        {
+          "en": "#include brings it in. The actual code of the function is in the library.",
+          "ko": "#include로 포함한다. 함수의 실제 코드는 라이브러리에 있다."
+        }
+      ],
+      "key": {"en": "Header: declaration. Library: implementation.", "ko": "헤더는 선언, 라이브러리는 구현"},
+      "metrics": {"key": "#include"},
+      "show": ["h1", "h2", "h3"],
+      "flows": [{"from": "h2", "to": "h1", "color": "gray"}, {"from": "h1", "to": "h3", "color": "blue"}],
+      "frames": [
+        {"notes": {"h2": {"en": "declaration", "ko": "선언"}}},
+        {"notes": {"h1": {"en": "call", "ko": "호출"}}},
+        {"notes": {"h3": {"en": "implementation", "ko": "구현"}}}
+      ]
+    },
+    {
+      "short": {"en": "stdio.h", "ko": "stdio.h"},
+      "kind": "idea",
+      "title": {"en": "Standard input and output", "ko": "표준 입출력"},
+      "body": [
+        {
+          "en": "scanf() reads by format and needs the address of a variable, as in &n. printf() writes by format.",
+          "ko": "scanf()는 형식에 맞춰 입력받으며 &n처럼 변수의 주소를 넘긴다. printf()는 형식에 맞춰 출력한다."
+        },
+        {
+          "en": "getchar() and putchar() handle one character, and puts() writes a string and moves to the next line.",
+          "ko": "getchar()와 putchar()는 문자 하나를, puts()는 문자열을 출력하고 줄을 바꾼다."
+        }
+      ],
+      "key": {"en": "scanf needs an address: &n", "ko": "scanf에는 주소 &n을 넘긴다"},
+      "metrics": {"key": "stdio.h"},
+      "show": ["i1", "i2", "i3", "i4", "i5"],
+      "frames": [
+        {"notes": {"i1": "%d, &n"}},
+        {"notes": {"i1": "%d, &n", "i2": "%d, n"}},
+        {"notes": {"i1": "%d, &n", "i2": "%d, n", "i3": {"en": "read 1", "ko": "문자 입력"}}},
+        {"notes": {"i1": "%d, &n", "i2": "%d, n", "i3": {"en": "read 1", "ko": "문자 입력"}, "i4": {"en": "write 1", "ko": "문자 출력"}}},
+        {
+          "notes": {
+            "i1": "%d, &n",
+            "i2": "%d, n",
+            "i3": {"en": "read 1", "ko": "문자 입력"},
+            "i4": {"en": "write 1", "ko": "문자 출력"},
+            "i5": {"en": "string", "ko": "문자열"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Files", "ko": "파일"},
+      "kind": "idea",
+      "title": {"en": "File input and output", "ko": "파일 입출력"},
+      "body": [
+        {
+          "en": "fopen() opens a file and returns a file pointer, or NULL if it fails. The mode is r, w, or a.",
+          "ko": "fopen()은 파일을 열고 파일 포인터를 반환하며, 실패하면 NULL을 반환한다. 모드는 r, w, a이다."
+        },
+        {
+          "en": "fgets(s, n, fp) reads at most n - 1 characters, and fgetc() returns one character or EOF at the end. fclose() closes the file.",
+          "ko": "fgets(s, n, fp)는 최대 n - 1글자를 읽는다. fgetc()는 문자 하나를 읽고 파일 끝이면 EOF를 반환한다. fclose()는 파일을 닫는다."
+        }
+      ],
+      "key": {"en": "Open → read or write → close", "ko": "열기 → 읽기와 쓰기 → 닫기"},
+      "metrics": {"key": "FILE *"},
+      "show": ["f1", "f2", "f3", "f4"],
+      "flows": [
+        {"from": "f1", "to": "f2", "color": "blue"},
+        {"from": "f2", "to": "f3", "color": "orange"},
+        {"from": "f3", "to": "f4", "color": "purple"}
+      ],
+      "frames": [
+        {"notes": {"f1": {"en": "FILE * or NULL", "ko": "FILE * 또는 NULL"}}},
+        {"notes": {"f2": {"en": "n - 1 chars", "ko": "n - 1글자"}}},
+        {"notes": {"f3": {"en": "1 char or EOF", "ko": "1글자나 EOF"}}},
+        {"notes": {"f4": {"en": "close", "ko": "닫기"}}}
+      ]
+    },
+    {
+      "short": {"en": "Headers", "ko": "헤더 종류"},
+      "kind": "recap",
+      "title": {"en": "Main standard headers", "ko": "주요 표준 헤더"},
+      "body": [
+        {
+          "en": "string.h handles strings, stdlib.h conversion and memory, and ctype.h single characters.",
+          "ko": "string.h는 문자열, stdlib.h는 변환과 메모리, ctype.h는 문자 하나를 다룬다."
+        },
+        {
+          "en": "math.h has sqrt() and pow(), and time.h has time() and clock(). stdbool.h defines bool, true, and false.",
+          "ko": "math.h에는 sqrt()와 pow(), time.h에는 time()과 clock()이 있다. stdbool.h는 bool, true, false를 정의한다."
+        }
+      ],
+      "key": {"en": "Pick the header by the job.", "ko": "하려는 일에 맞는 헤더를 고른다"},
+      "metrics": {"key": {"en": "Header", "ko": "헤더 파일"}},
+      "show": ["a1", "a2", "a3", "a4", "a5"],
+      "frames": [
+        {"notes": {"a1": "strlen"}},
+        {"notes": {"a1": "strlen", "a2": "malloc"}},
+        {"notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit"}},
+        {"notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit", "a4": "sqrt"}},
+        {"notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit", "a4": "sqrt", "a5": "clock"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is true of a dynamic library?", "ko": "동적 라이브러리에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "Its code is copied into the executable", "ko": "코드가 실행 파일에 복사된다"},
+        {"en": "It is connected at run time", "ko": "실행할 때 연결된다"},
+        {"en": "Its extension is .a on Linux", "ko": "리눅스 확장자는 .a이다"},
+        {"en": "Programs cannot share it", "ko": "여러 프로그램이 공유할 수 없다"}
+      ],
+      "answer": 1,
+      "why": {"en": "Copying at link time is static linking.", "ko": "링크할 때 복사하는 것은 정적 링크이다."}
+    },
+    {
+      "q": {"en": "Which header declares sqrt()?", "ko": "sqrt()가 선언된 헤더 파일은?"},
+      "choices": ["stdio.h", "string.h", "math.h", "ctype.h"],
+      "answer": 2,
+      "why": {"en": "Mathematical functions are in math.h.", "ko": "수학 함수는 math.h에 있다."}
+    }
+  ]
+}

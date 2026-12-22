@@ -1,0 +1,211 @@
+{
+  "id": "java-threads",
+  "title": {"en": "Java Threads", "ko": "Java 스레드"},
+  "subtitle": {"en": "Several flows inside one program", "ko": "한 프로그램 안의 여러 실행 흐름"},
+  "learn": [
+    {"en": "Main thread", "ko": "메인 스레드"},
+    {"en": "Extending Thread", "ko": "Thread 상속"},
+    {"en": "Implementing Runnable", "ko": "Runnable 구현"},
+    {"en": "Thread methods", "ko": "스레드 메서드"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "p0", "label": {"en": "Process", "ko": "프로세스"}, "color": "gray", "x": 0, "y": 0},
+    {"id": "p1", "label": "main", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "p2", "label": {"en": "worker", "ko": "작업 스레드"}, "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "e1", "label": "Work", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "t.start()", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "run()", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "r1", "label": "Runnable", "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "r2", "label": "Thread(r)", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "r3", "label": "start()", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s1", "label": "t.start()", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s2", "label": "t.run()", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "m1", "label": "start()", "color": "green", "x": -5.2, "y": 2},
+    {"id": "m2", "label": "run()", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "m3", "label": "sleep(ms)", "color": "gray", "x": 0.4, "y": 2},
+    {"id": "m4", "label": "join()", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "m5", "label": "setPriority()", "color": "purple", "x": 6, "y": 2},
+    {"id": "a", "label": "A", "color": "blue", "x": 3.2, "y": 0},
+    {"id": "b", "label": "B", "color": "orange", "x": 0, "y": 3.2},
+    {"id": "n", "label": "count", "color": "red", "x": 3.2, "y": 3.2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "run", "ko": "실행"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "A unit of execution inside a process", "ko": "프로세스 안의 실행 단위"},
+      "body": [
+        {
+          "en": "A thread lets one program (process) do several tasks at the same time.",
+          "ko": "스레드는 하나의 프로그램(프로세스) 안에서 여러 작업을 동시에 할 수 있게 하는 실행 단위이다."
+        },
+        {
+          "en": "Every program begins with the main thread, which runs main() in order. More threads can be created from it.",
+          "ko": "모든 프로그램은 main()을 순서대로 실행하는 메인 스레드로 시작하고, 거기서 다른 스레드를 만들 수 있다."
+        }
+      ],
+      "key": {"en": "Threads share the memory of the process.", "ko": "스레드는 프로세스의 메모리를 함께 쓴다"},
+      "metrics": {"key": {"en": "Main thread", "ko": "메인 스레드"}},
+      "show": ["p0", "p1", "p2"],
+      "flows": [{"from": "p0", "to": "p1", "color": "green"}, {"from": "p0", "to": "p2", "color": "blue"}],
+      "frames": [{"notes": {"p1": {"en": "starts first", "ko": "먼저 시작"}}}, {"notes": {"p2": {"en": "added", "ko": "추가 생성"}}}]
+    },
+    {
+      "short": {"en": "Thread", "ko": "Thread 상속"},
+      "kind": "solution",
+      "title": {"en": "Extend Thread and override run()", "ko": "Thread를 상속하고 run()을 재정의"},
+      "body": [
+        {
+          "en": "class Work extends Thread { public void run() { … } } puts the task in run().",
+          "ko": "class Work extends Thread { public void run() { … } }처럼 할 일을 run()에 적는다."
+        },
+        {
+          "en": "Work t = new Work(); t.start(); creates a new thread, which then calls run().",
+          "ko": "Work t = new Work(); t.start();를 실행하면 새 스레드가 만들어지고, 그 스레드가 run()을 호출한다."
+        }
+      ],
+      "key": {"en": "You call start(), the thread calls run().", "ko": "start()를 부르면 스레드가 run()을 호출한다"},
+      "metrics": {"key": "extends Thread"},
+      "show": ["e1", "e2", "e3"],
+      "flows": [{"from": "e1", "to": "e2", "color": "blue"}, {"from": "e2", "to": "e3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["e1", 0]}, "notes": {"e1": "extends Thread"}},
+        {"at": {"t": ["e2", 0]}, "notes": {"e2": {"en": "new thread", "ko": "새 스레드"}}},
+        {"at": {"t": ["e3", 0]}, "notes": {"e3": {"en": "task", "ko": "작업 실행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Runnable", "ko": "Runnable 구현"},
+      "kind": "solution",
+      "title": {"en": "Implement Runnable and pass it to Thread", "ko": "Runnable을 구현해 Thread에 전달"},
+      "body": [
+        {
+          "en": "class Job implements Runnable also defines run(). The object is passed to a thread: new Thread(new Job()).start();",
+          "ko": "class Job implements Runnable도 run()을 정의한다. 이 객체를 스레드에 넘긴다. 예: new Thread(new Job()).start();"
+        },
+        {
+          "en": "Java allows only single inheritance, so Runnable is useful when the class already extends another class.",
+          "ko": "Java는 단일 상속만 되므로 이미 다른 클래스를 상속한 클래스에는 Runnable이 유용하다."
+        }
+      ],
+      "key": {"en": "Runnable has only run().", "ko": "Runnable에는 run()만 있다"},
+      "metrics": {"key": "implements Runnable"},
+      "show": ["r1", "r2", "r3"],
+      "flows": [{"from": "r1", "to": "r2", "color": "purple"}, {"from": "r2", "to": "r3", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["r1", 0]}, "notes": {"r1": "run()"}},
+        {"at": {"t": ["r2", 0]}, "notes": {"r2": {"en": "pass it", "ko": "객체 전달"}}},
+        {"at": {"t": ["r3", 0]}, "notes": {"r3": {"en": "begin", "ko": "시작"}}}
+      ]
+    },
+    {
+      "short": {"en": "start, run", "ko": "start와 run"},
+      "kind": "problem",
+      "title": {"en": "Calling run() makes no new thread", "ko": "run()을 직접 부르면 스레드가 생기지 않는다"},
+      "body": [
+        {
+          "en": "t.start() creates a new thread and returns at once, so both flows continue together.",
+          "ko": "t.start()는 새 스레드를 만들고 바로 돌아오므로 두 흐름이 함께 진행된다."
+        },
+        {
+          "en": "t.run() is an ordinary method call. The current thread runs it and waits until it ends.",
+          "ko": "t.run()은 일반 메서드 호출이다. 현재 스레드가 직접 실행하고 끝날 때까지 기다린다."
+        }
+      ],
+      "key": {"en": "A thread can be started only once.", "ko": "스레드는 한 번만 start()할 수 있다"},
+      "metrics": {"key": "start()"},
+      "show": ["s1", "s2"],
+      "frames": [
+        {"notes": {"s1": {"en": "new thread", "ko": "새 스레드"}}},
+        {"notes": {"s1": {"en": "new thread", "ko": "새 스레드"}, "s2": {"en": "same thread", "ko": "현재 스레드"}}}
+      ]
+    },
+    {
+      "short": {"en": "Methods", "ko": "메서드"},
+      "kind": "idea",
+      "title": {"en": "Main methods of Thread", "ko": "Thread의 주요 메서드"},
+      "body": [
+        {
+          "en": "sleep(ms) pauses the current thread for the given time in milliseconds, and join() waits until another thread ends.",
+          "ko": "sleep(ms)는 현재 스레드를 지정한 밀리초 동안 멈추고, join()은 다른 스레드가 끝날 때까지 기다린다."
+        },
+        {
+          "en": "setPriority() sets the priority from 1 to 10, with 5 as the default. A higher priority does not guarantee the order.",
+          "ko": "setPriority()는 우선순위를 1부터 10까지 정하며 기본값은 5이다. 우선순위가 높아도 실행 순서가 보장되지는 않는다."
+        }
+      ],
+      "key": {"en": "sleep: time. join: until the end.", "ko": "sleep은 시간만큼, join은 끝날 때까지"},
+      "metrics": {"key": "sleep, join"},
+      "show": ["m1", "m2", "m3", "m4", "m5"],
+      "frames": [
+        {"notes": {"m1": {"en": "begin", "ko": "시작"}}},
+        {"notes": {"m1": {"en": "begin", "ko": "시작"}, "m2": {"en": "task", "ko": "작업 내용"}}},
+        {"notes": {"m1": {"en": "begin", "ko": "시작"}, "m2": {"en": "task", "ko": "작업 내용"}, "m3": {"en": "pause", "ko": "일시 정지"}}},
+        {
+          "notes": {
+            "m1": {"en": "begin", "ko": "시작"},
+            "m2": {"en": "task", "ko": "작업 내용"},
+            "m3": {"en": "pause", "ko": "일시 정지"},
+            "m4": {"en": "wait", "ko": "종료 대기"}
+          }
+        },
+        {
+          "notes": {
+            "m1": {"en": "begin", "ko": "시작"},
+            "m2": {"en": "task", "ko": "작업 내용"},
+            "m3": {"en": "pause", "ko": "일시 정지"},
+            "m4": {"en": "wait", "ko": "종료 대기"},
+            "m5": {"en": "1 to 10", "ko": "1~10"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Sharing", "ko": "공유"},
+      "kind": "recap",
+      "title": {"en": "When two threads change one value", "ko": "두 스레드가 같은 값을 바꿀 때"},
+      "body": [
+        {
+          "en": "count++ reads, adds, and writes. If A and B both read 5, both write 6 and one addition is lost.",
+          "ko": "count++는 읽기, 더하기, 쓰기로 이루어진다. A와 B가 모두 5를 읽으면 둘 다 6을 써서 한 번의 증가가 사라진다."
+        },
+        {
+          "en": "The synchronized keyword lets only one thread enter at a time, so the result becomes 7.",
+          "ko": "synchronized를 붙이면 한 번에 한 스레드만 들어가므로 결과가 7이 된다."
+        }
+      ],
+      "key": {"en": "synchronized: one thread at a time", "ko": "synchronized는 한 번에 한 스레드만"},
+      "metrics": {"key": "synchronized"},
+      "show": ["a", "b", "n"],
+      "flows": [{"from": "a", "to": "n", "color": "blue"}, {"from": "b", "to": "n", "color": "orange"}],
+      "frames": [
+        {"notes": {"a": {"en": "reads 5", "ko": "5를 읽음"}, "b": {"en": "reads 5", "ko": "5를 읽음"}, "n": "5"}},
+        {
+          "notes": {"a": {"en": "writes 6", "ko": "6을 씀"}, "b": {"en": "writes 6", "ko": "6을 씀"}, "n": {"en": "6, not 7", "ko": "7이 아닌 6"}}
+        },
+        {"notes": {"a": {"en": "first", "ko": "먼저"}, "b": {"en": "waits", "ko": "기다림"}, "n": "7"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which call creates a new thread?", "ko": "새 스레드를 만드는 호출은?"},
+      "choices": ["t.run()", "t.start()", "t.join()", "Thread.sleep(10)"],
+      "answer": 1,
+      "why": {"en": "run() alone is an ordinary call.", "ko": "run()만 부르면 일반 호출이다."}
+    },
+    {
+      "q": {"en": "Which is true of Runnable?", "ko": "Runnable에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It is a class to extend", "ko": "상속하는 클래스이다"},
+        {"en": "It declares run()", "ko": "run()을 선언한다"},
+        {"en": "It has start()", "ko": "start()를 가지고 있다"},
+        {"en": "It prevents using Thread", "ko": "Thread를 쓸 수 없게 한다"}
+      ],
+      "answer": 1,
+      "why": {"en": "A Runnable object is passed to a Thread and started there.", "ko": "Runnable 객체를 Thread에 넘겨 시작한다."}
+    }
+  ]
+}

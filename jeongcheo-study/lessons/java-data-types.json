@@ -1,0 +1,240 @@
+{
+  "id": "java-data-types",
+  "title": {"en": "Java Data Types", "ko": "Java 자료형"},
+  "subtitle": {"en": "A value, or the address of an object", "ko": "값 자체, 또는 객체의 주소"},
+  "learn": [
+    {"en": "Primitive and reference types", "ko": "기본형과 참조형"},
+    {"en": "Integer and real types", "ko": "정수형과 실수형"},
+    {"en": "char and boolean", "ko": "문자형과 논리형"},
+    {"en": "Kinds of reference types", "ko": "참조형의 종류"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "m1", "label": "int n", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "m2", "label": "String s", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "m3", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "i1", "label": "byte", "color": "blue", "x": -4, "y": 2},
+    {"id": "i2", "label": "short", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "i3", "label": "int", "color": "green", "x": 1.6, "y": 2},
+    {"id": "i4", "label": "long", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "v1", "label": "127", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "v2", "label": "+ 1", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "v3", "label": "-128", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "f1", "label": "float", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "f2", "label": "double", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "c1", "label": "char", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": "String", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": "boolean", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "r1", "label": "class", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "r2", "label": "interface", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "r3", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": 0.4, "y": 2},
+    {"id": "r4", "label": "String", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "r5", "label": "enum", "color": "gray", "x": 6, "y": 2},
+    {"id": "e1", "label": "LOW", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "MID", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "HIGH", "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Two groups", "ko": "두 종류"},
+      "kind": "idea",
+      "title": {"en": "Primitive types and reference types", "ko": "기본형과 참조형"},
+      "body": [
+        {"en": "A primitive variable stores the value itself.", "ko": "기본형 변수에는 값이 직접 저장된다."},
+        {
+          "en": "A reference variable stores the address of an object, and the object is created in the heap.",
+          "ko": "참조형 변수에는 객체의 주소가 저장되고, 객체는 힙 영역에 만들어진다."
+        }
+      ],
+      "key": {"en": "Primitive: value. Reference: address.", "ko": "기본형은 값, 참조형은 주소"},
+      "metrics": {"k": {"en": "What is stored", "ko": "저장 내용"}},
+      "show": ["m1", "m2", "m3"],
+      "flows": [{"from": "m2", "to": "m3", "color": "orange"}],
+      "frames": [
+        {"notes": {"m1": "7"}},
+        {"notes": {"m2": {"en": "address", "ko": "주소"}}},
+        {"at": {"t": ["m3", 0]}, "notes": {"m3": {"en": "\"Rust\", heap", "ko": "\"Rust\", 힙"}}}
+      ]
+    },
+    {
+      "short": {"en": "Integer", "ko": "정수형"},
+      "kind": "idea",
+      "title": {"en": "Four integer types", "ko": "네 가지 정수형"},
+      "body": [
+        {
+          "en": "byte is 1 byte (-128 to 127), short 2, int 4 (about ±2.1 billion), and long 8.",
+          "ko": "byte는 1바이트(-128~127), short는 2, int는 4(약 ±21억), long은 8바이트이다."
+        },
+        {
+          "en": "An integer literal is int by default. For long, add L: long d = 3000000000L;",
+          "ko": "정수 리터럴은 기본이 int이다. long 값에는 L을 붙인다. 예: long d = 3000000000L;"
+        }
+      ],
+      "key": {"en": "Default integer type: int", "ko": "정수의 기본형은 int"},
+      "metrics": {"key": "int"},
+      "show": ["i1", "i2", "i3", "i4"],
+      "frames": [
+        {"notes": {"i1": {"en": "1 byte", "ko": "1바이트"}}},
+        {"notes": {"i1": {"en": "1 byte", "ko": "1바이트"}, "i2": {"en": "2 bytes", "ko": "2바이트"}}},
+        {
+          "notes": {"i1": {"en": "1 byte", "ko": "1바이트"}, "i2": {"en": "2 bytes", "ko": "2바이트"}, "i3": {"en": "4 bytes", "ko": "4바이트"}}
+        },
+        {
+          "notes": {
+            "i1": {"en": "1 byte", "ko": "1바이트"},
+            "i2": {"en": "2 bytes", "ko": "2바이트"},
+            "i3": {"en": "4 bytes", "ko": "4바이트"},
+            "i4": {"en": "8 bytes, L", "ko": "8바이트, L"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Overflow", "ko": "오버플로"},
+      "kind": "problem",
+      "title": {"en": "Past the largest value", "ko": "최댓값을 넘으면"},
+      "body": [
+        {
+          "en": "byte b = 127; b++; makes b -128. The value goes past the maximum and returns to the minimum.",
+          "ko": "byte b = 127; b++;를 실행하면 b는 -128이 된다. 최댓값을 넘어 최솟값으로 돌아간다."
+        },
+        {"en": "No error occurs, so choose a type large enough for the value.", "ko": "오류가 나지 않으므로 값의 범위에 맞는 자료형을 골라야 한다."}
+      ],
+      "key": {"en": "127 + 1 → -128 in a byte", "ko": "byte에서 127 + 1 → -128"},
+      "metrics": {"key": {"en": "Overflow", "ko": "오버플로"}},
+      "show": ["v1", "v2", "v3"],
+      "flows": [{"from": "v1", "to": "v2", "color": "blue"}, {"from": "v2", "to": "v3", "color": "red"}],
+      "frames": [
+        {"at": {"t": ["v1", 0]}, "notes": {"v1": {"en": "maximum", "ko": "최댓값"}}},
+        {"at": {"t": ["v2", 0]}},
+        {"at": {"t": ["v3", 0]}, "notes": {"v3": {"en": "minimum", "ko": "최솟값"}}}
+      ]
+    },
+    {
+      "short": {"en": "Real", "ko": "실수형"},
+      "kind": "idea",
+      "title": {"en": "float and double", "ko": "float와 double"},
+      "body": [
+        {
+          "en": "float has 4 bytes and about 7 significant digits. double has 8 bytes and about 15.",
+          "ko": "float는 4바이트로 유효 숫자가 약 7자리, double은 8바이트로 약 15자리이다."
+        },
+        {
+          "en": "A real literal is double by default, so float needs f: float r = 1.5f;",
+          "ko": "실수 리터럴은 기본이 double이므로 float에는 f를 붙인다. 예: float r = 1.5f;"
+        }
+      ],
+      "key": {"en": "float r = 1.5; is a compile error.", "ko": "float r = 1.5;는 컴파일 오류이다"},
+      "metrics": {"key": "f"},
+      "show": ["f1", "f2"],
+      "frames": [
+        {"notes": {"f1": {"en": "4 bytes, 1.5f", "ko": "4바이트, 1.5f"}}},
+        {"notes": {"f1": {"en": "4 bytes, 1.5f", "ko": "4바이트, 1.5f"}, "f2": {"en": "8 bytes, 1.5", "ko": "8바이트, 1.5"}}}
+      ]
+    },
+    {
+      "short": {"en": "char, boolean", "ko": "문자, 논리"},
+      "kind": "idea",
+      "title": {"en": "One character, and true or false", "ko": "문자 하나, 그리고 참과 거짓"},
+      "body": [
+        {
+          "en": "char is 2 bytes and holds one Unicode character in single quotes. Text in double quotes is a String, even with one letter.",
+          "ko": "char는 2바이트로, 작은따옴표 안에 유니코드 문자 하나를 넣는다. 큰따옴표로 묶으면 한 글자라도 String이다."
+        },
+        {
+          "en": "boolean holds only true or false. Unlike C, 0 and 1 cannot be used in its place.",
+          "ko": "boolean에는 true와 false만 넣을 수 있다. C와 달리 0이나 1을 대신 쓸 수 없다."
+        }
+      ],
+      "key": {"en": "'A' is char, \"A\" is String.", "ko": "'A'는 char, \"A\"는 String"},
+      "metrics": {"key": {"en": "Unicode", "ko": "유니코드"}},
+      "show": ["c1", "c2", "c3"],
+      "frames": [
+        {"notes": {"c1": "'A'"}},
+        {"notes": {"c1": "'A'", "c2": "\"A\""}},
+        {"notes": {"c1": "'A'", "c2": "\"A\"", "c3": "true, false"}}
+      ]
+    },
+    {
+      "short": {"en": "Reference", "ko": "참조형"},
+      "kind": "idea",
+      "title": {"en": "Kinds of reference types", "ko": "참조형의 종류"},
+      "body": [
+        {"en": "Classes, interfaces, arrays, strings, and enums are reference types.", "ko": "클래스, 인터페이스, 배열, 문자열, 열거형이 참조형이다."},
+        {
+          "en": "A class is the blueprint of objects, and an interface is a set of methods that a class promises to implement. null means that no object is referred to.",
+          "ko": "클래스는 객체의 설계도이고, 인터페이스는 클래스가 구현하기로 약속한 메서드의 모음이다. null은 가리키는 객체가 없다는 뜻이다."
+        }
+      ],
+      "key": {"en": "String is not a primitive type.", "ko": "String은 기본형이 아니다"},
+      "metrics": {"key": "null"},
+      "show": ["r1", "r2", "r3", "r4", "r5"],
+      "frames": [
+        {"notes": {"r1": {"en": "blueprint", "ko": "설계도"}}},
+        {"notes": {"r1": {"en": "blueprint", "ko": "설계도"}, "r2": "implements"}},
+        {"notes": {"r1": {"en": "blueprint", "ko": "설계도"}, "r2": "implements", "r3": {"en": "same type", "ko": "같은 자료형"}}},
+        {
+          "notes": {
+            "r1": {"en": "blueprint", "ko": "설계도"},
+            "r2": "implements",
+            "r3": {"en": "same type", "ko": "같은 자료형"},
+            "r4": {"en": "text", "ko": "문자열"}
+          }
+        },
+        {
+          "notes": {
+            "r1": {"en": "blueprint", "ko": "설계도"},
+            "r2": "implements",
+            "r3": {"en": "same type", "ko": "같은 자료형"},
+            "r4": {"en": "text", "ko": "문자열"},
+            "r5": {"en": "constants", "ko": "상수 모음"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "enum", "ko": "열거형"},
+      "kind": "recap",
+      "title": {"en": "A fixed set of constants", "ko": "정해진 상수의 모음"},
+      "body": [
+        {
+          "en": "enum Level { LOW, MID, HIGH } defines a type that can hold only these three names.",
+          "ko": "enum Level { LOW, MID, HIGH }는 이 세 이름만 가질 수 있는 자료형을 정의한다."
+        },
+        {
+          "en": "Level v = Level.MID; prints MID, and v.ordinal() gives its position, 1.",
+          "ko": "Level v = Level.MID;를 출력하면 MID가 나오고, v.ordinal()은 순서인 1을 반환한다."
+        }
+      ],
+      "key": {"en": "Positions start from 0.", "ko": "순서는 0부터 센다"},
+      "metrics": {"key": "enum"},
+      "show": ["e1", "e2", "e3"],
+      "frames": [
+        {"notes": {"e1": {"en": "ordinal 0", "ko": "순서 0"}}},
+        {"notes": {"e1": {"en": "ordinal 0", "ko": "순서 0"}, "e2": {"en": "ordinal 1", "ko": "순서 1"}}},
+        {
+          "notes": {
+            "e1": {"en": "ordinal 0", "ko": "순서 0"},
+            "e2": {"en": "ordinal 1", "ko": "순서 1"},
+            "e3": {"en": "ordinal 2", "ko": "순서 2"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which statement causes a compile error?", "ko": "컴파일 오류가 나는 문장은?"},
+      "choices": ["long a = 5;", "float b = 2.5;", "char c = 'k';", "double d = 3;"],
+      "answer": 1,
+      "why": {"en": "2.5 is double, so it needs f.", "ko": "2.5는 double이므로 f를 붙여야 한다."}
+    },
+    {
+      "q": {"en": "Which is a reference type?", "ko": "참조형인 것은?"},
+      "choices": ["char", "boolean", "double", "int[]"],
+      "answer": 3,
+      "why": {"en": "An array is an object.", "ko": "배열은 객체이다."}
+    }
+  ]
+}

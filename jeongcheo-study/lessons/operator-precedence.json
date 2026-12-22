@@ -1,0 +1,216 @@
+{
+  "id": "operator-precedence",
+  "title": {"en": "Operator Precedence", "ko": "연산자 우선순위"},
+  "subtitle": {"en": "Which part of an expression is calculated first", "ko": "식에서 무엇을 먼저 계산하는가"},
+  "learn": [
+    {"en": "Order of precedence", "ko": "우선순위 순서"},
+    {"en": "Associativity", "ko": "결합 방향"},
+    {"en": "Arithmetic and shift operators", "ko": "산술 연산자와 시프트 연산자"},
+    {"en": "sizeof", "ko": "sizeof"}
+  ],
+  "metrics": [{"id": "e", "label": {"en": "Expression", "ko": "식"}}, {"id": "r", "label": {"en": "Result", "ko": "결과"}}],
+  "nodes": [
+    {"id": "p1", "label": "( ) [ ]", "color": "red", "x": -5.2, "y": 2},
+    {"id": "p2", "label": "! ~ ++ --", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "p3", "label": "* / % + -", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "p4", "label": "<< >>", "color": "green", "x": 3.2, "y": 2},
+    {"id": "p5", "label": "< > == !=", "color": "purple", "x": 6, "y": 2},
+    {"id": "q1", "label": "& ^ |", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "q2", "label": "&& ||", "color": "green", "x": -2.4, "y": 2},
+    {"id": "q3", "label": "? :", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "q4", "label": "= +=", "color": "red", "x": 3.2, "y": 2},
+    {"id": "q5", "label": ",", "color": "gray", "x": 6, "y": 2},
+    {"id": "lr", "label": "8 - 3 - 2", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "rl", "label": "a = b = 5", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "un", "label": "-~x", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "d1", "label": "7 / 2", "color": "blue", "x": -4, "y": 2},
+    {"id": "d2", "label": "7 % 2", "color": "green", "x": -1.2, "y": 2},
+    {"id": "d3", "label": "7 / 2.0", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "d4", "label": "-7 % 2", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "h0", "label": "101", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "h1", "label": "101000", "color": "green", "x": 0, "y": 1.8},
+    {"id": "h2", "label": "10", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "t1", "label": "2 + 3 * 4", "color": "blue", "x": -4, "y": 2},
+    {"id": "t2", "label": "14 << 1", "color": "green", "x": -1.2, "y": 2},
+    {"id": "t3", "label": "28 > 20", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "t4", "label": "r = 1", "color": "red", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "calculate", "ko": "계산"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "High", "ko": "높은 쪽"},
+      "kind": "idea",
+      "title": {"en": "Operators calculated first", "ko": "먼저 계산하는 연산자"},
+      "body": [
+        {
+          "en": "Parentheses come first, then unary operators, then arithmetic, shift, and relational operators.",
+          "ko": "괄호가 가장 먼저이고 단항, 산술, 시프트, 관계 연산자의 순서이다."
+        },
+        {
+          "en": "Within arithmetic, * / % come before + and -. Within relational, < and > come before == and !=.",
+          "ko": "산술에서는 * / %가 + -보다, 관계에서는 < >가 == !=보다 먼저이다."
+        }
+      ],
+      "key": {"en": "Parentheses → unary → arithmetic → shift → relational", "ko": "괄호 → 단항 → 산술 → 시프트 → 관계"},
+      "metrics": {},
+      "show": ["p1", "p2", "p3", "p4", "p5"],
+      "flows": [
+        {"from": "p1", "to": "p2", "color": "gray"},
+        {"from": "p2", "to": "p3", "color": "gray"},
+        {"from": "p3", "to": "p4", "color": "gray"},
+        {"from": "p4", "to": "p5", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t": ["p1", 0]}, "notes": {"p1": {"en": "first", "ko": "가장 먼저"}}},
+        {"at": {"t": ["p2", 0]}, "notes": {"p2": {"en": "unary", "ko": "단항"}}},
+        {"at": {"t": ["p3", 0]}, "notes": {"p3": {"en": "arithmetic", "ko": "산술"}}},
+        {"at": {"t": ["p4", 0]}, "notes": {"p4": {"en": "shift", "ko": "시프트"}}},
+        {"at": {"t": ["p5", 0]}, "notes": {"p5": {"en": "relational", "ko": "관계"}}}
+      ]
+    },
+    {
+      "short": {"en": "Low", "ko": "낮은 쪽"},
+      "kind": "idea",
+      "title": {"en": "Operators calculated later", "ko": "나중에 계산하는 연산자"},
+      "body": [
+        {
+          "en": "Next come bitwise, logical, conditional, assignment, and comma operators.",
+          "ko": "이어서 비트, 논리, 조건, 할당, 콤마 연산자의 순서이다."
+        },
+        {"en": "Among them & comes before ^ and then |, and && comes before ||.", "ko": "비트에서는 &, ^, | 순서이고 논리에서는 &&가 ||보다 먼저이다."}
+      ],
+      "key": {"en": "Bitwise → logical → conditional → assignment → comma", "ko": "비트 → 논리 → 조건 → 할당 → 콤마"},
+      "metrics": {},
+      "show": ["q1", "q2", "q3", "q4", "q5"],
+      "flows": [
+        {"from": "q1", "to": "q2", "color": "gray"},
+        {"from": "q2", "to": "q3", "color": "gray"},
+        {"from": "q3", "to": "q4", "color": "gray"},
+        {"from": "q4", "to": "q5", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t": ["q1", 0]}, "notes": {"q1": {"en": "bitwise", "ko": "비트"}}},
+        {"at": {"t": ["q2", 0]}, "notes": {"q2": {"en": "logical", "ko": "논리"}}},
+        {"at": {"t": ["q3", 0]}, "notes": {"q3": {"en": "conditional", "ko": "조건"}}},
+        {"at": {"t": ["q4", 0]}, "notes": {"q4": {"en": "assignment", "ko": "할당"}}},
+        {"at": {"t": ["q5", 0]}, "notes": {"q5": {"en": "last", "ko": "가장 나중"}}}
+      ]
+    },
+    {
+      "short": {"en": "Direction", "ko": "결합 방향"},
+      "kind": "idea",
+      "title": {"en": "Same precedence: which side first", "ko": "우선순위가 같을 때의 방향"},
+      "body": [
+        {
+          "en": "Most operators are calculated from left to right, so 8 - 3 - 2 is 3.",
+          "ko": "대부분은 왼쪽에서 오른쪽으로 계산한다. 8 - 3 - 2는 3이다."
+        },
+        {
+          "en": "Unary, conditional, and assignment operators go from right to left, so a = b = 5 puts 5 in b first.",
+          "ko": "단항, 조건, 할당 연산자는 오른쪽에서 왼쪽이다. a = b = 5는 b에 먼저 5를 넣는다."
+        }
+      ],
+      "key": {"en": "Right to left: unary, ?:, =", "ko": "오른쪽부터: 단항, ?:, ="},
+      "metrics": {},
+      "show": ["lr", "rl", "un"],
+      "frames": [
+        {"notes": {"lr": {"en": "left to right", "ko": "왼쪽부터"}}},
+        {"notes": {"lr": {"en": "left to right", "ko": "왼쪽부터"}, "rl": {"en": "right to left", "ko": "오른쪽부터"}}},
+        {
+          "notes": {
+            "lr": {"en": "left to right", "ko": "왼쪽부터"},
+            "rl": {"en": "right to left", "ko": "오른쪽부터"},
+            "un": {"en": "~x first", "ko": "~x 먼저"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Arithmetic", "ko": "산술"},
+      "kind": "problem",
+      "title": {"en": "Integer division drops the fraction", "ko": "정수끼리 나누면 소수가 버려진다"},
+      "body": [
+        {
+          "en": "7 / 2 is 3. If either side is a real number, the result is real: 7 / 2.0 is 3.5.",
+          "ko": "7 / 2는 3이다. 한쪽이라도 실수이면 결과도 실수여서 7 / 2.0은 3.5이다."
+        },
+        {
+          "en": "% gives the remainder and works only on integers. The sign follows the left side.",
+          "ko": "%는 나머지이며 정수에만 쓸 수 있다. 부호는 왼쪽 값을 따른다."
+        }
+      ],
+      "key": {"en": "Integer ÷ integer = integer", "ko": "정수 ÷ 정수 = 정수"},
+      "metrics": {},
+      "show": ["d1", "d2", "d3", "d4"],
+      "frames": [
+        {"notes": {"d1": "3"}},
+        {"notes": {"d1": "3", "d2": "1"}},
+        {"notes": {"d1": "3", "d2": "1", "d3": "3.5"}},
+        {"notes": {"d1": "3", "d2": "1", "d3": "3.5", "d4": "-1"}}
+      ]
+    },
+    {
+      "short": {"en": "Shift", "ko": "시프트"},
+      "kind": "idea",
+      "title": {"en": "Shift operators move bits", "ko": "시프트 연산자는 비트를 옮긴다"},
+      "body": [
+        {
+          "en": "x << n moves bits left n places and multiplies by 2 to the power n. x >> n divides by it and drops the fraction.",
+          "ko": "x << n은 비트를 왼쪽으로 n칸 옮겨 2의 n제곱을 곱하고, x >> n은 2의 n제곱으로 나누어 소수를 버린다."
+        },
+        {
+          "en": "Bits pushed out are lost, and 0 fills the empty places when the value is not negative.",
+          "ko": "밀려난 비트는 사라지고, 음수가 아니면 빈자리는 0으로 채운다."
+        }
+      ],
+      "key": {"en": "<< multiplies, >> divides", "ko": "<<는 곱하기, >>는 나누기"},
+      "metrics": {"e": "5 << 3", "r": "40"},
+      "show": ["h0", "h1", "h2"],
+      "flows": [{"from": "h0", "to": "h1", "color": "green"}],
+      "frames": [{"notes": {"h0": "5"}}, {"notes": {"h1": "5 << 3 = 40"}}, {"notes": {"h2": "5 >> 1 = 2"}}]
+    },
+    {
+      "short": {"en": "Practice", "ko": "연습"},
+      "kind": "recap",
+      "title": {"en": "r = 2 + 3 * 4 << 1 > 20", "ko": "r = 2 + 3 * 4 << 1 > 20"},
+      "body": [
+        {
+          "en": "Arithmetic first gives 14, the shift gives 28, the comparison 28 > 20 is true, and 1 is assigned.",
+          "ko": "산술이 먼저라 14, 시프트로 28, 비교 28 > 20은 참이므로 1이 대입된다."
+        },
+        {
+          "en": "sizeof is a unary operator that gives a size in bytes: sizeof(char) is 1.",
+          "ko": "sizeof는 크기를 바이트로 구하는 단항 연산자이다. sizeof(char)는 1이다."
+        }
+      ],
+      "key": {"en": "Arithmetic → shift → relational → assignment", "ko": "산술 → 시프트 → 관계 → 할당"},
+      "metrics": {"r": "1"},
+      "show": ["t1", "t2", "t3", "t4"],
+      "flows": [
+        {"from": "t1", "to": "t2", "color": "blue"},
+        {"from": "t2", "to": "t3", "color": "green"},
+        {"from": "t3", "to": "t4", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["t1", 0]}, "notes": {"t1": "14"}},
+        {"at": {"t": ["t2", 0]}, "notes": {"t2": "28"}},
+        {"at": {"t": ["t3", 0]}, "notes": {"t3": {"en": "true = 1", "ko": "참 = 1"}}},
+        {"at": {"t": ["t4", 0]}, "notes": {"t4": "r = 1"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the value of 7 + 6 / 2 * 3 - 1?", "ko": "7 + 6 / 2 * 3 - 1의 값은?"},
+      "choices": ["15", "7", "18", "38"],
+      "answer": 0,
+      "why": {"en": "6 / 2 = 3, 3 * 3 = 9, 7 + 9 - 1 = 15.", "ko": "6 / 2 = 3, 3 * 3 = 9, 7 + 9 - 1 = 15이다."}
+    },
+    {
+      "q": {"en": "Which has the lowest precedence?", "ko": "우선순위가 가장 낮은 것은?"},
+      "choices": ["&&", "==", "=", "<<"],
+      "answer": 2,
+      "why": {"en": "Among these, assignment is calculated last.", "ko": "이 중에서는 할당 연산자를 가장 나중에 계산한다."}
+    }
+  ]
+}

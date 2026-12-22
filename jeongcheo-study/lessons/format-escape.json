@@ -1,0 +1,188 @@
+{
+  "id": "format-escape",
+  "title": {"en": "Format Specifiers and Escape Sequences", "ko": "형 변환 문자와 이스케이프 시퀀스"},
+  "subtitle": {"en": "How printf turns values into text", "ko": "printf가 값을 글자로 바꾸는 방법"},
+  "learn": [
+    {"en": "Integer formats", "ko": "정수 출력 형식"},
+    {"en": "Real, character, and address formats", "ko": "실수, 문자, 주소 출력 형식"},
+    {"en": "Escape sequences", "ko": "이스케이프 시퀀스"}
+  ],
+  "metrics": [{"id": "v", "label": {"en": "Value", "ko": "값"}}, {"id": "o", "label": {"en": "Output", "ko": "출력"}}],
+  "nodes": [
+    {"id": "d", "label": "%d", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "o", "label": "%o", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "x", "label": "%x", "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "c", "label": "%c", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "f", "label": "%f", "color": "orange", "x": -5.2, "y": 2},
+    {"id": "e", "label": "%e", "color": "gray", "x": -2.4, "y": 2},
+    {"id": "ch", "label": "%c", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s", "label": "%s", "color": "green", "x": 3.2, "y": 2},
+    {"id": "p", "label": "%p", "color": "red", "x": 6, "y": 2},
+    {"id": "w1", "label": "%5d", "color": "blue", "x": -4, "y": 2},
+    {"id": "w2", "label": "%-5d", "color": "green", "x": -1.2, "y": 2},
+    {"id": "w3", "label": "%05d", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "w4", "label": "%.2f", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "n", "label": "\\n", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "r", "label": "\\r", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "tt", "label": "\\t", "color": "green", "x": 0.4, "y": 2},
+    {"id": "b", "label": "\\b", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "z", "label": "\\0", "color": "gray", "x": 6, "y": 2},
+    {"id": "q1", "label": "\\'", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "q2", "label": "\\\"", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "q3", "label": "\\\\", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "q4", "label": "\\a", "color": "red", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [],
+  "steps": [
+    {
+      "short": {"en": "Integers", "ko": "정수"},
+      "kind": "idea",
+      "title": {"en": "One value, several formats", "ko": "같은 값, 여러 형식"},
+      "body": [
+        {
+          "en": "A format specifier decides how a value is printed. %d prints decimal, %o octal, and %x hexadecimal.",
+          "ko": "형 변환 문자는 값을 어떤 형식으로 출력할지 정한다. %d는 10진수, %o는 8진수, %x는 16진수이다."
+        },
+        {
+          "en": "The value in memory does not change. %X prints hexadecimal in capitals.",
+          "ko": "메모리의 값은 바뀌지 않는다. %X는 16진수를 대문자로 출력한다."
+        }
+      ],
+      "key": {"en": "%d decimal, %o octal, %x hexadecimal", "ko": "%d 10진수, %o 8진수, %x 16진수"},
+      "metrics": {"v": "65", "o": "65, 101, 41, A"},
+      "show": ["d", "o", "x", "c"],
+      "frames": [
+        {"notes": {"d": "65"}},
+        {"notes": {"d": "65", "o": "101"}},
+        {"notes": {"d": "65", "o": "101", "x": "41"}},
+        {"notes": {"d": "65", "o": "101", "x": "41", "c": "A"}}
+      ]
+    },
+    {
+      "short": {"en": "Others", "ko": "그 밖의 형식"},
+      "kind": "idea",
+      "title": {"en": "Reals, characters, strings, addresses", "ko": "실수, 문자, 문자열, 주소"},
+      "body": [
+        {
+          "en": "%f prints six digits after the decimal point, and %e uses exponent notation.",
+          "ko": "%f는 소수점 아래 6자리까지, %e는 지수 형식으로 출력한다."
+        },
+        {
+          "en": "%c prints one character, %s a string, and %p an address held by a pointer.",
+          "ko": "%c는 문자 하나, %s는 문자열, %p는 포인터의 주소를 출력한다."
+        }
+      ],
+      "key": {"en": "%f prints six decimal places.", "ko": "%f는 소수점 아래 6자리"},
+      "metrics": {},
+      "show": ["f", "e", "ch", "s", "p"],
+      "frames": [
+        {"notes": {"f": "2.500000"}},
+        {"notes": {"f": "2.500000", "e": "2.500000e+00"}},
+        {"notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A"}},
+        {"notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A", "s": "hello"}},
+        {"notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A", "s": "hello", "p": "0x7ffc…"}}
+      ]
+    },
+    {
+      "short": {"en": "Width", "ko": "폭과 자릿수"},
+      "kind": "solution",
+      "title": {"en": "Width and precision", "ko": "폭과 자릿수 지정"},
+      "body": [
+        {
+          "en": "%5d reserves five columns and aligns right, %-5d aligns left, and %05d fills the blanks with 0.",
+          "ko": "%5d는 다섯 칸을 잡아 오른쪽 정렬, %-5d는 왼쪽 정렬, %05d는 빈칸을 0으로 채운다."
+        },
+        {"en": "%.2f rounds to two digits after the decimal point.", "ko": "%.2f는 소수점 아래 둘째 자리까지 반올림해 출력한다."}
+      ],
+      "key": {"en": "Number = width, .number = precision", "ko": "숫자는 폭, .숫자는 자릿수"},
+      "metrics": {"v": "42"},
+      "show": ["w1", "w2", "w3", "w4"],
+      "frames": [
+        {"notes": {"w1": "[   42]"}},
+        {"notes": {"w1": "[   42]", "w2": "[42   ]"}},
+        {"notes": {"w1": "[   42]", "w2": "[42   ]", "w3": "[00042]"}},
+        {"notes": {"w1": "[   42]", "w2": "[42   ]", "w3": "[00042]", "w4": "3.14159 → 3.14"}}
+      ]
+    },
+    {
+      "short": {"en": "Escape", "ko": "이스케이프"},
+      "kind": "idea",
+      "title": {"en": "Escape sequences that move the cursor", "ko": "커서를 옮기는 이스케이프 시퀀스"},
+      "body": [
+        {
+          "en": "An escape sequence starts with a backslash and stands for one character that is hard to type.",
+          "ko": "이스케이프 시퀀스는 역슬래시로 시작하며, 직접 입력하기 어려운 문자 하나를 나타낸다."
+        },
+        {
+          "en": "\\n goes to the next line, \\r to the start of the current line, \\t to the next tab stop, and \\b one column back. \\0 is the null character that ends a string.",
+          "ko": "\\n은 다음 줄, \\r은 현재 줄의 처음, \\t는 다음 탭 위치, \\b는 한 칸 뒤로 옮긴다. \\0은 문자열의 끝을 나타내는 널 문자이다."
+        }
+      ],
+      "key": {"en": "\\n next line, \\r start of this line", "ko": "\\n은 다음 줄, \\r은 그 줄의 처음"},
+      "metrics": {},
+      "show": ["n", "r", "tt", "b", "z"],
+      "frames": [
+        {"notes": {"n": {"en": "new line", "ko": "줄 바꿈"}}},
+        {"notes": {"n": {"en": "new line", "ko": "줄 바꿈"}, "r": {"en": "line start", "ko": "줄의 처음"}}},
+        {
+          "notes": {"n": {"en": "new line", "ko": "줄 바꿈"}, "r": {"en": "line start", "ko": "줄의 처음"}, "tt": {"en": "tab", "ko": "탭"}}
+        },
+        {
+          "notes": {
+            "n": {"en": "new line", "ko": "줄 바꿈"},
+            "r": {"en": "line start", "ko": "줄의 처음"},
+            "tt": {"en": "tab", "ko": "탭"},
+            "b": {"en": "back one", "ko": "한 칸 뒤로"}
+          }
+        },
+        {
+          "notes": {
+            "n": {"en": "new line", "ko": "줄 바꿈"},
+            "r": {"en": "line start", "ko": "줄의 처음"},
+            "tt": {"en": "tab", "ko": "탭"},
+            "b": {"en": "back one", "ko": "한 칸 뒤로"},
+            "z": {"en": "null", "ko": "널 문자"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Quotes", "ko": "기호 출력"},
+      "kind": "recap",
+      "title": {"en": "Printing the special symbols", "ko": "특수 기호 그대로 출력하기"},
+      "body": [
+        {
+          "en": "Quotes and the backslash have a meaning in code, so put a backslash in front to print them.",
+          "ko": "따옴표와 역슬래시는 코드에서 뜻이 있으므로 앞에 역슬래시를 붙여야 그대로 출력된다."
+        },
+        {
+          "en": "\\a makes a bell sound and \\f moves to the next page. A percent sign is printed with %%.",
+          "ko": "\\a는 벨 소리, \\f는 다음 페이지로 이동이다. 퍼센트 기호는 %%로 출력한다."
+        }
+      ],
+      "key": {"en": "\\\\ prints one backslash.", "ko": "\\\\는 역슬래시 하나를 출력한다"},
+      "metrics": {},
+      "show": ["q1", "q2", "q3", "q4"],
+      "frames": [
+        {"notes": {"q1": "'"}},
+        {"notes": {"q1": "'", "q2": "\""}},
+        {"notes": {"q1": "'", "q2": "\"", "q3": "\\"}},
+        {"notes": {"q1": "'", "q2": "\"", "q3": "\\", "q4": {"en": "bell", "ko": "벨 소리"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What does printf(\"%x\", 30) print?", "ko": "printf(\"%x\", 30)의 출력은?"},
+      "choices": ["30", "36", "1e", "1E"],
+      "answer": 2,
+      "why": {"en": "30 = 1 × 16 + 14, and 14 is e.", "ko": "30 = 1 × 16 + 14이고 14는 e이다."}
+    },
+    {
+      "q": {"en": "Which sequence moves the cursor to the start of the current line?", "ko": "커서를 현재 줄의 처음으로 옮기는 것은?"},
+      "choices": ["\\n", "\\t", "\\r", "\\b"],
+      "answer": 2,
+      "why": {"en": "\\r is carriage return, and \\n goes to the next line.", "ko": "\\r은 캐리지 리턴이고, \\n은 다음 줄로 이동한다."}
+    }
+  ]
+}

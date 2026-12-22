@@ -1,0 +1,279 @@
+{
+  "id": "java-basics",
+  "title": {"en": "Java Basics", "ko": "Java 기초"},
+  "subtitle": {"en": "Write once, run on any JVM.", "ko": "한 번 작성하면 어느 JVM에서나 실행"},
+  "learn": [
+    {"en": "How Java runs", "ko": "Java의 실행 과정"},
+    {"en": "Features of Java", "ko": "Java의 특징"},
+    {"en": "Access modifiers", "ko": "접근 제한자"},
+    {"en": "Output and packages", "ko": "출력문과 패키지"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "r1", "label": "Hello.java", "color": "blue", "x": -4, "y": 2},
+    {"id": "r2", "label": {"en": "javac", "ko": "컴파일러"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "r3", "label": "Hello.class", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "r4", "label": {"en": "JVM", "ko": "JVM"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "f1", "label": {"en": "OOP", "ko": "객체지향"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "f2", "label": {"en": "Portable", "ko": "플랫폼 독립"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "f3", "label": {"en": "GC", "ko": "가비지 컬렉터"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "f4", "label": {"en": "Distributed", "ko": "분산 환경"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "a1", "label": "public", "color": "green", "x": -4, "y": 2},
+    {"id": "a2", "label": "protected", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "a3", "label": "default", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "a4", "label": "private", "color": "red", "x": 4.4, "y": 2},
+    {"id": "p1", "label": "print()", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "p2", "label": "println()", "color": "green", "x": 0, "y": 1.8},
+    {"id": "p3", "label": "printf()", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "k1", "label": "java.lang", "color": "green", "x": -5.2, "y": 2},
+    {"id": "k2", "label": "java.util", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "k3", "label": "java.io", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "k4", "label": "java.net", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "k5", "label": "java.awt", "color": "gray", "x": 6, "y": 2},
+    {"id": "n1", "label": "total", "color": "green", "x": -5.2, "y": 2},
+    {"id": "n2", "label": "_id", "color": "green", "x": -2.4, "y": 2},
+    {"id": "n3", "label": "$cost", "color": "green", "x": 0.4, "y": 2},
+    {"id": "n4", "label": "2nd", "color": "red", "x": 3.2, "y": 2},
+    {"id": "n5", "label": "class", "color": "red", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Running", "ko": "실행 과정"},
+      "kind": "idea",
+      "title": {"en": "Source → bytecode → JVM", "ko": "소스 → 바이트코드 → JVM"},
+      "body": [
+        {
+          "en": "The compiler javac turns a .java file into bytecode, stored in a .class file.",
+          "ko": "컴파일러 javac가 .java 파일을 바이트코드로 바꾸어 .class 파일로 저장한다."
+        },
+        {
+          "en": "The Java Virtual Machine (JVM) executes the bytecode, so the same .class file runs on any operating system that has a JVM.",
+          "ko": "자바 가상 머신(JVM)이 바이트코드를 실행하므로, JVM이 있으면 운영체제가 달라도 같은 .class 파일이 실행된다."
+        }
+      ],
+      "key": {"en": "Bytecode depends on the JVM, not on the OS.", "ko": "바이트코드는 운영체제가 아니라 JVM에서 실행된다"},
+      "metrics": {"k": {"en": "Bytecode", "ko": "바이트코드"}, "key": "JVM"},
+      "show": ["r1", "r2", "r3", "r4"],
+      "flows": [
+        {"from": "r1", "to": "r2", "color": "blue"},
+        {"from": "r2", "to": "r3", "color": "orange"},
+        {"from": "r3", "to": "r4", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["r1", 0]}, "notes": {"r1": {"en": "source", "ko": "소스 코드"}}},
+        {"at": {"t": ["r2", 0]}, "notes": {"r2": {"en": "compile", "ko": "컴파일"}}},
+        {"at": {"t": ["r3", 0]}, "notes": {"r3": {"en": "bytecode", "ko": "바이트코드"}}},
+        {"at": {"t": ["r4", 0]}, "notes": {"r4": {"en": "execute", "ko": "실행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "idea",
+      "title": {"en": "Features of Java", "ko": "Java의 특징"},
+      "body": [
+        {
+          "en": "Java is an object-oriented language that does not depend on the platform. It suits distributed environments and supports threads.",
+          "ko": "Java는 플랫폼에 독립적인 객체지향 언어이다. 분산 환경에 알맞고 스레드를 지원한다."
+        },
+        {
+          "en": "The garbage collector (GC) frees objects that are no longer used, so the programmer does not call free() as in C.",
+          "ko": "더 이상 쓰지 않는 객체는 가비지 컬렉터(GC)가 해제하므로 C처럼 free()를 호출하지 않는다."
+        }
+      ],
+      "key": {"en": "The garbage collector manages memory.", "ko": "메모리는 가비지 컬렉터가 관리한다"},
+      "metrics": {"key": {"en": "Garbage collector", "ko": "가비지 컬렉터"}},
+      "show": ["f1", "f2", "f3", "f4"],
+      "frames": [
+        {"notes": {"f1": {"en": "classes", "ko": "클래스 중심"}}},
+        {"notes": {"f1": {"en": "classes", "ko": "클래스 중심"}, "f2": {"en": "runs on JVM", "ko": "JVM에서 실행"}}},
+        {
+          "notes": {
+            "f1": {"en": "classes", "ko": "클래스 중심"},
+            "f2": {"en": "runs on JVM", "ko": "JVM에서 실행"},
+            "f3": {"en": "frees memory", "ko": "자동 해제"}
+          }
+        },
+        {
+          "notes": {
+            "f1": {"en": "classes", "ko": "클래스 중심"},
+            "f2": {"en": "runs on JVM", "ko": "JVM에서 실행"},
+            "f3": {"en": "frees memory", "ko": "자동 해제"},
+            "f4": {"en": "network", "ko": "네트워크"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Access", "ko": "접근 제한자"},
+      "kind": "idea",
+      "title": {"en": "Four levels of access", "ko": "네 단계의 접근 범위"},
+      "body": [
+        {
+          "en": "public is open to every class. protected is open to the same package and to subclasses.",
+          "ko": "public은 모든 클래스에서, protected는 같은 패키지와 하위 클래스에서 접근할 수 있다."
+        },
+        {
+          "en": "default, written with no keyword, is open only to the same package. private is open only inside the class.",
+          "ko": "아무것도 쓰지 않은 default는 같은 패키지에서만, private은 그 클래스 안에서만 접근할 수 있다."
+        }
+      ],
+      "key": {"en": "public > protected > default > private", "ko": "public > protected > default > private"},
+      "metrics": {"k": {"en": "Widest first", "ko": "넓은 순서"}},
+      "show": ["a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a1": {"en": "everywhere", "ko": "모든 곳"}}},
+        {"notes": {"a1": {"en": "everywhere", "ko": "모든 곳"}, "a2": {"en": "+ subclasses", "ko": "+ 하위 클래스"}}},
+        {
+          "notes": {
+            "a1": {"en": "everywhere", "ko": "모든 곳"},
+            "a2": {"en": "+ subclasses", "ko": "+ 하위 클래스"},
+            "a3": {"en": "same package", "ko": "같은 패키지"}
+          }
+        },
+        {
+          "notes": {
+            "a1": {"en": "everywhere", "ko": "모든 곳"},
+            "a2": {"en": "+ subclasses", "ko": "+ 하위 클래스"},
+            "a3": {"en": "same package", "ko": "같은 패키지"},
+            "a4": {"en": "same class", "ko": "같은 클래스"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Output", "ko": "출력"},
+      "kind": "idea",
+      "title": {"en": "Three output methods", "ko": "세 가지 출력 메서드"},
+      "body": [
+        {
+          "en": "System.out.print() prints without a line break, and println() moves to the next line.",
+          "ko": "System.out.print()는 줄을 바꾸지 않고, println()은 출력한 뒤 줄을 바꾼다."
+        },
+        {
+          "en": "printf() uses a format, as in C: printf(\"%d%n\", 7). Common conversions are %d, %f, %c, %s, and %x.",
+          "ko": "printf()는 C처럼 형식을 지정한다. 예: printf(\"%d%n\", 7). 자주 쓰는 변환 문자는 %d, %f, %c, %s, %x이다."
+        }
+      ],
+      "key": {"en": "println = print + line break", "ko": "println = print + 줄 바꿈"},
+      "metrics": {"key": "System.out"},
+      "show": ["p1", "p2", "p3"],
+      "frames": [
+        {"notes": {"p1": {"en": "no line break", "ko": "줄 안 바꿈"}}},
+        {"notes": {"p1": {"en": "no line break", "ko": "줄 안 바꿈"}, "p2": {"en": "line break", "ko": "줄 바꿈"}}},
+        {
+          "notes": {
+            "p1": {"en": "no line break", "ko": "줄 안 바꿈"},
+            "p2": {"en": "line break", "ko": "줄 바꿈"},
+            "p3": {"en": "format", "ko": "형식 지정"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Packages", "ko": "패키지"},
+      "kind": "idea",
+      "title": {"en": "The standard library", "ko": "표준 라이브러리"},
+      "body": [
+        {
+          "en": "Related classes are grouped into packages, and import brings them in: import java.util.Scanner;",
+          "ko": "관련된 클래스를 패키지로 묶어 두며 import로 가져온다. 예: import java.util.Scanner;"
+        },
+        {
+          "en": "java.lang holds String, System, and Math, and is imported automatically.",
+          "ko": "java.lang에는 String, System, Math 등이 있으며 import 없이 쓸 수 있다."
+        }
+      ],
+      "key": {"en": "java.lang needs no import.", "ko": "java.lang은 import가 필요 없다"},
+      "metrics": {"key": "import"},
+      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "frames": [
+        {"notes": {"k1": {"en": "automatic", "ko": "자동"}}},
+        {"notes": {"k1": {"en": "automatic", "ko": "자동"}, "k2": "Scanner, List"}},
+        {"notes": {"k1": {"en": "automatic", "ko": "자동"}, "k2": "Scanner, List", "k3": {"en": "files", "ko": "입출력"}}},
+        {
+          "notes": {
+            "k1": {"en": "automatic", "ko": "자동"},
+            "k2": "Scanner, List",
+            "k3": {"en": "files", "ko": "입출력"},
+            "k4": {"en": "network", "ko": "네트워크"}
+          }
+        },
+        {
+          "notes": {
+            "k1": {"en": "automatic", "ko": "자동"},
+            "k2": "Scanner, List",
+            "k3": {"en": "files", "ko": "입출력"},
+            "k4": {"en": "network", "ko": "네트워크"},
+            "k5": {"en": "GUI", "ko": "GUI"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Names", "ko": "이름 규칙"},
+      "kind": "recap",
+      "title": {"en": "Rules for variable names", "ko": "변수 이름 규칙"},
+      "body": [
+        {
+          "en": "A name uses letters, digits, _ and $. It cannot begin with a digit or contain a space.",
+          "ko": "이름에는 문자, 숫자, _, $를 쓸 수 있다. 숫자로 시작하거나 공백을 넣을 수 없다."
+        },
+        {
+          "en": "Reserved words such as class cannot be used, and uppercase and lowercase are different.",
+          "ko": "class 같은 예약어는 쓸 수 없고, 대문자와 소문자를 구분한다."
+        }
+      ],
+      "key": {"en": "$ is allowed in Java names.", "ko": "Java에서는 $도 쓸 수 있다"},
+      "metrics": {"k": {"en": "Valid or not", "ko": "가능 여부"}},
+      "show": ["n1", "n2", "n3", "n4", "n5"],
+      "frames": [
+        {"notes": {"n1": {"en": "valid", "ko": "가능"}}},
+        {"notes": {"n1": {"en": "valid", "ko": "가능"}, "n2": {"en": "valid", "ko": "가능"}}},
+        {"notes": {"n1": {"en": "valid", "ko": "가능"}, "n2": {"en": "valid", "ko": "가능"}, "n3": {"en": "valid", "ko": "가능"}}},
+        {
+          "notes": {
+            "n1": {"en": "valid", "ko": "가능"},
+            "n2": {"en": "valid", "ko": "가능"},
+            "n3": {"en": "valid", "ko": "가능"},
+            "n4": {"en": "digit first", "ko": "숫자로 시작"}
+          }
+        },
+        {
+          "notes": {
+            "n1": {"en": "valid", "ko": "가능"},
+            "n2": {"en": "valid", "ko": "가능"},
+            "n3": {"en": "valid", "ko": "가능"},
+            "n4": {"en": "digit first", "ko": "숫자로 시작"},
+            "n5": {"en": "reserved", "ko": "예약어"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which modifier allows access from the same package and from subclasses in other packages?",
+        "ko": "같은 패키지와 다른 패키지의 하위 클래스에서 접근할 수 있는 제한자는?"
+      },
+      "choices": ["private", "default", "protected", "public"],
+      "answer": 2,
+      "why": {
+        "en": "public is open everywhere; protected stops at subclasses.",
+        "ko": "public은 모든 곳에 열려 있고, protected는 하위 클래스까지만 열려 있다."
+      }
+    },
+    {
+      "q": {"en": "What does the JVM execute?", "ko": "JVM이 실행하는 것은?"},
+      "choices": [
+        {"en": ".java source", "ko": ".java 소스"},
+        {"en": "Bytecode in .class", "ko": ".class의 바이트코드"},
+        {"en": "Machine code from javac", "ko": "javac가 만든 기계어"},
+        {"en": "Header files", "ko": "헤더 파일"}
+      ],
+      "answer": 1,
+      "why": {"en": "javac produces bytecode, not machine code.", "ko": "javac는 기계어가 아니라 바이트코드를 만든다."}
+    }
+  ]
+}

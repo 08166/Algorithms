@@ -1,0 +1,184 @@
+{
+  "id": "assignment-increment",
+  "title": {"en": "Assignment, Increment, and Conditional Operators", "ko": "할당, 증감, 조건 연산자"},
+  "subtitle": {"en": "The same ++ gives a different value before and after.", "ko": "같은 ++도 앞과 뒤의 결과가 다르다"},
+  "learn": [
+    {"en": "Compound assignment", "ko": "복합 할당 연산자"},
+    {"en": "Prefix and postfix", "ko": "전위와 후위"},
+    {"en": "Conditional operator", "ko": "조건 연산자"},
+    {"en": "Comma and other operators", "ko": "콤마와 기타 연산자"}
+  ],
+  "metrics": [{"id": "a", "label": {"en": "Variable a", "ko": "변수 a"}}, {"id": "r", "label": {"en": "Result", "ko": "결과"}}],
+  "nodes": [
+    {"id": "e1", "label": "2 + 3", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "e2", "label": "a * 5", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "e3", "label": "a = 25", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "pa", "label": "a = 3", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "pi", "label": "++a", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "pr", "label": "r = a * 2", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "qa", "label": "a = 3", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "qr", "label": "r = a * 2", "color": "green", "x": 0, "y": 1.8},
+    {"id": "qi", "label": "a++", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "cd", "label": "a > b ?", "color": "orange", "x": 0, "y": 0},
+    {"id": "yes", "label": "a", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "no", "label": "b", "color": "purple", "x": 3.5, "y": 0.5},
+    {"id": "k1", "label": "a = 1", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "k2", "label": "a + 4", "color": "green", "x": 0, "y": 1.8},
+    {"id": "k3", "label": "r = 5", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "o1", "label": "f( )", "color": "blue", "x": -4, "y": 2},
+    {"id": "o2", "label": "arr[ ]", "color": "green", "x": -1.2, "y": 2},
+    {"id": "o3", "label": "s.age", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "o4", "label": "p->age", "color": "purple", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"}],
+  "steps": [
+    {
+      "short": {"en": "Assignment", "ko": "할당"},
+      "kind": "idea",
+      "title": {"en": "Compound assignment", "ko": "복합 할당 연산자"},
+      "body": [
+        {
+          "en": "= puts the right value into the left variable. a += b is short for a = a + b, and the same goes for -= *= /= %= <<= >>=.",
+          "ko": "=는 오른쪽 값을 왼쪽 변수에 넣는다. a += b는 a = a + b를 줄인 것이고 -= *= /= %= <<= >>=도 같다."
+        },
+        {
+          "en": "The right side is calculated completely first. With a = 5, a *= 2 + 3 gives 25, not 13.",
+          "ko": "오른쪽 전체를 먼저 계산한다. a = 5일 때 a *= 2 + 3은 13이 아니라 25이다."
+        }
+      ],
+      "key": {"en": "a *= 2 + 3 is a = a * (2 + 3).", "ko": "a *= 2 + 3은 a = a * (2 + 3)"},
+      "metrics": {"a": "25"},
+      "show": ["e1", "e2", "e3"],
+      "flows": [{"from": "e1", "to": "e2", "color": "green"}, {"from": "e2", "to": "e3", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["e1", 0]}, "notes": {"e1": "5"}},
+        {"at": {"t": ["e2", 0]}, "notes": {"e2": "5 * 5"}},
+        {"at": {"t": ["e3", 0]}, "notes": {"e3": "25"}}
+      ]
+    },
+    {
+      "short": {"en": "Prefix", "ko": "전위"},
+      "kind": "idea",
+      "title": {"en": "++a: change first, then use", "ko": "++a는 먼저 바꾸고 쓴다"},
+      "body": [
+        {
+          "en": "Prefix increases or decreases the variable first and uses the changed value in the expression.",
+          "ko": "전위는 변수를 먼저 1 증가시키거나 감소시키고, 바뀐 값을 식에 쓴다."
+        },
+        {"en": "With a = 3, r = ++a * 2 gives r = 8 and a = 4.", "ko": "a = 3일 때 r = ++a * 2이면 r은 8, a는 4이다."}
+      ],
+      "key": {"en": "Change → use", "ko": "변경 → 사용"},
+      "metrics": {"a": "4", "r": "8"},
+      "show": ["pa", "pi", "pr"],
+      "flows": [{"from": "pa", "to": "pi", "color": "blue"}, {"from": "pi", "to": "pr", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["pa", 0]}},
+        {"at": {"t": ["pi", 0]}, "notes": {"pi": "a = 4"}},
+        {"at": {"t": ["pr", 0]}, "notes": {"pr": "4 * 2 = 8"}}
+      ]
+    },
+    {
+      "short": {"en": "Postfix", "ko": "후위"},
+      "kind": "idea",
+      "title": {"en": "a++: use first, then change", "ko": "a++는 먼저 쓰고 바꾼다"},
+      "body": [
+        {
+          "en": "Postfix uses the original value in the expression, and the variable changes afterward.",
+          "ko": "후위는 원래 값을 식에 쓰고, 그다음 변수를 바꾼다."
+        },
+        {"en": "With a = 3, r = a++ * 2 gives r = 6 and a = 4.", "ko": "a = 3일 때 r = a++ * 2이면 r은 6, a는 4이다."}
+      ],
+      "key": {"en": "Use → change", "ko": "사용 → 변경"},
+      "metrics": {"a": "4", "r": "6"},
+      "show": ["qa", "qr", "qi"],
+      "flows": [{"from": "qa", "to": "qr", "color": "blue"}, {"from": "qr", "to": "qi", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["qa", 0]}},
+        {"at": {"t": ["qr", 0]}, "notes": {"qr": "3 * 2 = 6"}},
+        {"at": {"t": ["qi", 0]}, "notes": {"qi": "a = 4"}}
+      ]
+    },
+    {
+      "short": {"en": "Conditional", "ko": "조건"},
+      "kind": "solution",
+      "title": {"en": "condition ? A : B", "ko": "조건 ? A : B"},
+      "body": [
+        {
+          "en": "The conditional operator selects A if the condition is true and B if it is false. It is the only operator in C with three operands.",
+          "ko": "조건 연산자는 조건이 참이면 A, 거짓이면 B를 고른다. C에서 피연산자가 세 개인 유일한 연산자이다."
+        },
+        {"en": "max = a > b ? a : b; stores the larger value.", "ko": "max = a > b ? a : b;는 더 큰 값을 저장한다."}
+      ],
+      "key": {"en": "A short if-else that gives a value", "ko": "값을 돌려주는 짧은 if-else"},
+      "metrics": {},
+      "show": ["cd", "yes", "no"],
+      "flows": [
+        {"from": "cd", "to": "yes", "color": "green", "label": {"en": "true", "ko": "참"}},
+        {"from": "cd", "to": "no", "color": "purple", "label": {"en": "false", "ko": "거짓"}}
+      ],
+      "frames": [{"at": {"t": ["cd", 0]}, "notes": {"cd": "9 > 4"}}, {"at": {"t": ["yes", 0]}, "notes": {"yes": "max = 9"}}]
+    },
+    {
+      "short": {"en": "Comma", "ko": "콤마"},
+      "kind": "idea",
+      "title": {"en": "Runs in order, keeps the last", "ko": "차례로 실행하고 마지막 값을 쓴다"},
+      "body": [
+        {
+          "en": "The comma operator runs expressions from left to right, and the value of the last one is the result.",
+          "ko": "콤마 연산자는 왼쪽부터 차례로 실행하고 마지막 식의 값이 결과가 된다."
+        },
+        {
+          "en": "r = (a = 1, a + 4); gives r = 5. Without parentheses, = is calculated first.",
+          "ko": "r = (a = 1, a + 4);이면 r은 5이다. 괄호가 없으면 =을 먼저 계산한다."
+        }
+      ],
+      "key": {"en": "The last value is the result.", "ko": "마지막 값이 결과"},
+      "metrics": {"a": "1", "r": "5"},
+      "show": ["k1", "k2", "k3"],
+      "flows": [{"from": "k1", "to": "k2", "color": "blue"}, {"from": "k2", "to": "k3", "color": "green"}],
+      "frames": [{"at": {"t": ["k1", 0]}}, {"at": {"t": ["k2", 0]}, "notes": {"k2": "5"}}, {"at": {"t": ["k3", 0]}}]
+    },
+    {
+      "short": {"en": "Others", "ko": "기타"},
+      "kind": "recap",
+      "title": {"en": "Call, index, member", "ko": "호출, 인덱스, 멤버"},
+      "body": [
+        {"en": "( ) calls a function, and [ ] chooses an element of an array.", "ko": "( )는 함수를 호출하고, [ ]는 배열의 원소를 고른다."},
+        {
+          "en": ". reaches a member from a structure variable, and -> from a structure pointer.",
+          "ko": ".은 구조체 변수에서, ->는 구조체 포인터에서 멤버에 접근한다."
+        }
+      ],
+      "key": {"en": "p->age is (*p).age.", "ko": "p->age는 (*p).age와 같다"},
+      "metrics": {},
+      "show": ["o1", "o2", "o3", "o4"],
+      "frames": [
+        {"notes": {"o1": {"en": "call", "ko": "호출"}}},
+        {"notes": {"o1": {"en": "call", "ko": "호출"}, "o2": {"en": "element", "ko": "원소"}}},
+        {"notes": {"o1": {"en": "call", "ko": "호출"}, "o2": {"en": "element", "ko": "원소"}, "o3": {"en": "variable", "ko": "변수"}}},
+        {
+          "notes": {
+            "o1": {"en": "call", "ko": "호출"},
+            "o2": {"en": "element", "ko": "원소"},
+            "o3": {"en": "variable", "ko": "변수"},
+            "o4": {"en": "pointer", "ko": "포인터"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "int a = 7; int r = a-- - 2; What are r and a?", "ko": "int a = 7; int r = a-- - 2;일 때 r과 a는?"},
+      "choices": ["r = 4, a = 6", "r = 5, a = 6", "r = 5, a = 7", "r = 4, a = 7"],
+      "answer": 1,
+      "why": {"en": "7 is used first, and then a decreases.", "ko": "7을 먼저 쓰고 나서 a가 줄어든다."}
+    },
+    {
+      "q": {"en": "int x = 4; x *= 3 - 1; What is x?", "ko": "int x = 4; x *= 3 - 1; 실행 뒤 x는?"},
+      "choices": ["11", "8", "12", "3"],
+      "answer": 1,
+      "why": {"en": "x = 4 * (3 - 1) = 8.", "ko": "x = 4 * (3 - 1) = 8이다."}
+    }
+  ]
+}

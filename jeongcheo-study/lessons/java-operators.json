@@ -1,0 +1,208 @@
+{
+  "id": "java-operators",
+  "title": {"en": "Java Operators", "ko": "Java 연산자"},
+  "subtitle": {"en": "What comes first, and what differs from C", "ko": "먼저 계산되는 것과 C와 다른 것"},
+  "learn": [
+    {"en": "Operator precedence", "ko": "연산자 우선순위"},
+    {"en": "Shift operators >> and >>>", "ko": "시프트 연산자 >>와 >>>"},
+    {"en": "instanceof", "ko": "instanceof 연산자"},
+    {"en": "Differences from C", "ko": "C언어와의 차이"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "o1", "label": "++ -- !", "color": "purple", "x": -5.2, "y": 2},
+    {"id": "o2", "label": "* / % + -", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "o3", "label": "< > == !=", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "o4", "label": "&& ||", "color": "green", "x": 3.2, "y": 2},
+    {"id": "o5", "label": "= += -=", "color": "gray", "x": 6, "y": 2},
+    {"id": "h0", "label": "-8", "color": "blue", "x": 0, "y": 0},
+    {"id": "h1", "label": "-8 >> 1", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "h2", "label": "-8 >>> 1", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "i0", "label": "obj", "color": "blue", "x": 0, "y": 0},
+    {"id": "i1", "label": "String", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "i2", "label": "Integer", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "s1", "label": "&", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s2", "label": "&&", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "c1", "label": ">>>", "color": "orange", "x": -3, "y": 1.5},
+    {"id": "c2", "label": "instanceof", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "c3", "label": "sizeof", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "c4", "label": "* &", "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "e1", "label": "b * 2", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "e2", "label": "a + 4", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "e3", "label": "9 > 8", "color": "orange", "x": 0.4, "y": 2},
+    {"id": "e4", "label": "b != 0", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "e5", "label": "&&", "color": "green", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "result", "ko": "결과"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Precedence", "ko": "우선순위"},
+      "kind": "idea",
+      "title": {"en": "Which operator goes first", "ko": "어느 연산자가 먼저인가"},
+      "body": [
+        {
+          "en": "( ) [ ] . come first, then unary, arithmetic, shift, comparison, bitwise, logical, conditional ?:, and assignment.",
+          "ko": "( ) [ ] . 다음으로 단항, 산술, 시프트, 비교, 비트, 논리, 조건 ?:, 할당 순서이다."
+        },
+        {
+          "en": "Most are evaluated from left to right. Unary, conditional, and assignment operators go from right to left.",
+          "ko": "대부분 왼쪽에서 오른쪽으로 결합하고, 단항, 조건, 할당 연산자는 오른쪽에서 왼쪽으로 결합한다."
+        }
+      ],
+      "key": {"en": "Unary → arithmetic → comparison → logical → assignment", "ko": "단항 → 산술 → 비교 → 논리 → 할당"},
+      "metrics": {"k": {"en": "High → low", "ko": "높음 → 낮음"}},
+      "show": ["o1", "o2", "o3", "o4", "o5"],
+      "flows": [
+        {"from": "o1", "to": "o2", "color": "purple"},
+        {"from": "o2", "to": "o3", "color": "blue"},
+        {"from": "o3", "to": "o4", "color": "orange"},
+        {"from": "o4", "to": "o5", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"o1": {"en": "unary", "ko": "단항"}}},
+        {"notes": {"o2": {"en": "arithmetic", "ko": "산술"}}},
+        {"notes": {"o3": {"en": "comparison", "ko": "비교"}}},
+        {"notes": {"o4": {"en": "logical", "ko": "논리"}}},
+        {"notes": {"o5": {"en": "assignment", "ko": "할당"}}}
+      ]
+    },
+    {
+      "short": {"en": ">>>", "ko": ">>>"},
+      "kind": "idea",
+      "title": {"en": "Two right shifts", "ko": "두 가지 오른쪽 시프트"},
+      "body": [
+        {
+          "en": ">> fills the empty left bits with the sign bit, so a negative number stays negative: -8 >> 1 is -4.",
+          "ko": ">>는 왼쪽 빈자리를 부호 비트로 채우므로 음수는 음수로 남는다. -8 >> 1은 -4이다."
+        },
+        {
+          "en": ">>> always fills with 0, so -8 >>> 1 becomes 2147483644, a large positive int.",
+          "ko": ">>>는 항상 0으로 채우므로 -8 >>> 1은 큰 양수인 2147483644가 된다."
+        }
+      ],
+      "key": {"en": ">> keeps the sign, >>> fills with 0.", "ko": ">>는 부호 유지, >>>는 0으로 채움"},
+      "metrics": {"key": ">>>"},
+      "show": ["h0", "h1", "h2"],
+      "flows": [{"from": "h0", "to": "h1", "color": "green"}, {"from": "h0", "to": "h2", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["h0", 0]}},
+        {"at": {"t": ["h1", 0]}, "notes": {"h1": "-4"}},
+        {"at": {"t": ["h2", 0]}, "notes": {"h2": "2147483644"}}
+      ]
+    },
+    {
+      "short": {"en": "instanceof", "ko": "instanceof"},
+      "kind": "idea",
+      "title": {"en": "Checking the type of an object", "ko": "객체의 자료형 확인"},
+      "body": [
+        {
+          "en": "obj instanceof String is true when obj refers to a String object or an object of its subclass.",
+          "ko": "obj instanceof String은 obj가 String 객체나 그 하위 클래스의 객체를 가리키면 true이다."
+        },
+        {
+          "en": "With Object obj = \"Rust\";, String gives true and Integer gives false. null always gives false.",
+          "ko": "Object obj = \"Rust\";이면 String은 true, Integer는 false이다. null은 항상 false이다."
+        }
+      ],
+      "key": {"en": "The result is boolean.", "ko": "결과는 boolean이다"},
+      "metrics": {"key": "instanceof"},
+      "show": ["i0", "i1", "i2"],
+      "flows": [{"from": "i0", "to": "i1", "color": "green"}, {"from": "i0", "to": "i2", "color": "red"}],
+      "frames": [{"notes": {"i0": "\"Rust\""}}, {"notes": {"i1": "true"}}, {"notes": {"i2": "false"}}]
+    },
+    {
+      "short": {"en": "& and &&", "ko": "&와 &&"},
+      "kind": "idea",
+      "title": {"en": "Evaluate both, or stop early", "ko": "모두 계산하거나 일찍 멈추거나"},
+      "body": [
+        {
+          "en": "&& does not evaluate the right side when the left side is false. This is called short-circuit evaluation.",
+          "ko": "&&는 왼쪽이 false이면 오른쪽을 계산하지 않는다. 이를 단락 평가라고 한다."
+        },
+        {
+          "en": "& between two booleans always evaluates both sides. With int values it works bit by bit.",
+          "ko": "boolean끼리 쓴 &는 항상 양쪽을 모두 계산한다. 정수에 쓰면 비트별로 계산한다."
+        }
+      ],
+      "key": {"en": "false && x → x is skipped", "ko": "false && x → x는 계산하지 않는다"},
+      "metrics": {"key": {"en": "Short circuit", "ko": "단락 평가"}},
+      "show": ["s1", "s2"],
+      "frames": [
+        {"notes": {"s1": {"en": "both sides", "ko": "양쪽 모두"}}},
+        {"notes": {"s1": {"en": "both sides", "ko": "양쪽 모두"}, "s2": {"en": "may stop", "ko": "왼쪽에서 멈춤"}}}
+      ]
+    },
+    {
+      "short": {"en": "Java and C", "ko": "C와 비교"},
+      "kind": "recap",
+      "title": {"en": "Operators found in only one language", "ko": "한쪽에만 있는 연산자"},
+      "body": [
+        {"en": ">>> and instanceof exist in Java but not in C.", "ko": ">>>와 instanceof는 Java에는 있고 C에는 없다."},
+        {
+          "en": "sizeof and the pointer operators * and & exist in C but not in Java. In Java, * is only multiplication and & is only the bitwise or logical AND.",
+          "ko": "sizeof와 포인터 연산자 *, &는 C에는 있고 Java에는 없다. Java에서 *는 곱셈, &는 비트나 논리 AND로만 쓴다."
+        }
+      ],
+      "key": {"en": "Java has no pointer operators.", "ko": "Java에는 포인터 연산자가 없다"},
+      "metrics": {"k": {"en": "Java or C", "ko": "Java와 C"}},
+      "show": ["c1", "c2", "c3", "c4"],
+      "frames": [
+        {"notes": {"c1": {"en": "Java only", "ko": "Java만"}}},
+        {"notes": {"c1": {"en": "Java only", "ko": "Java만"}, "c2": {"en": "Java only", "ko": "Java만"}}},
+        {
+          "notes": {"c1": {"en": "Java only", "ko": "Java만"}, "c2": {"en": "Java only", "ko": "Java만"}, "c3": {"en": "C only", "ko": "C만"}}
+        },
+        {
+          "notes": {
+            "c1": {"en": "Java only", "ko": "Java만"},
+            "c2": {"en": "Java only", "ko": "Java만"},
+            "c3": {"en": "C only", "ko": "C만"},
+            "c4": {"en": "C pointers", "ko": "C 포인터"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Trace", "ko": "계산 순서"},
+      "kind": "solution",
+      "title": {"en": "a + b * 2 > 8 && b != 0", "ko": "a + b * 2 > 8 && b != 0"},
+      "body": [
+        {"en": "With a = 5 and b = 2, first b * 2 is 4, then a + 4 is 9.", "ko": "a = 5, b = 2일 때 먼저 b * 2가 4, 이어서 a + 4가 9이다."},
+        {
+          "en": "9 > 8 is true, b != 0 is true, and && joins them into true.",
+          "ko": "9 > 8은 true, b != 0도 true이고, &&로 묶어 true가 된다."
+        }
+      ],
+      "key": {"en": "* → + → > → != → &&", "ko": "* → + → > → != → &&"},
+      "metrics": {"k": "a = 5, b = 2"},
+      "show": ["e1", "e2", "e3", "e4", "e5"],
+      "flows": [
+        {"from": "e1", "to": "e2", "color": "blue"},
+        {"from": "e2", "to": "e3", "color": "blue"},
+        {"from": "e3", "to": "e4", "color": "orange"},
+        {"from": "e4", "to": "e5", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["e1", 0]}, "notes": {"e1": "4"}},
+        {"at": {"t": ["e2", 0]}, "notes": {"e2": "9"}},
+        {"at": {"t": ["e3", 0]}, "notes": {"e3": "true"}},
+        {"at": {"t": ["e4", 0]}, "notes": {"e4": "true"}},
+        {"at": {"t": ["e5", 0]}, "notes": {"e5": "true"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is -16 >> 2?", "ko": "-16 >> 2의 값은?"},
+      "choices": ["-4", "4", "-64", "1073741820"],
+      "answer": 0,
+      "why": {"en": ">> keeps the sign, so it divides by 4.", "ko": ">>는 부호를 유지하므로 4로 나눈 값이다."}
+    },
+    {
+      "q": {"en": "Which operator exists in Java but not in C?", "ko": "C에는 없고 Java에만 있는 연산자는?"},
+      "choices": ["%", "sizeof", ">>>", "?:"],
+      "answer": 2,
+      "why": {"en": ">>> is the unsigned right shift of Java.", "ko": ">>>는 Java의 부호 없는 오른쪽 시프트이다."}
+    }
+  ]
+}

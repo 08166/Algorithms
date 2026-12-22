@@ -1,0 +1,239 @@
+{
+  "id": "java-inheritance",
+  "title": {"en": "Inheritance in Java", "ko": "Java의 상속"},
+  "subtitle": {"en": "What is passed down, and which method runs", "ko": "물려받는 것과 실행되는 메서드"},
+  "learn": [
+    {"en": "extends and single inheritance", "ko": "extends와 단일 상속"},
+    {"en": "Constructors and super()", "ko": "생성자와 super()"},
+    {"en": "Overload resolution", "ko": "오버로딩의 선택"},
+    {"en": "Overriding at run time", "ko": "실행 시점의 오버라이딩"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "x1", "label": {"en": "Field", "ko": "필드"}, "color": "green", "x": -4, "y": 2},
+    {"id": "x2", "label": {"en": "Method", "ko": "메서드"}, "color": "green", "x": -1.2, "y": 2},
+    {"id": "x3", "label": {"en": "Constructor", "ko": "생성자"}, "color": "red", "x": 1.6, "y": 2},
+    {"id": "x4", "label": "private", "color": "red", "x": 4.4, "y": 2},
+    {"id": "o1", "label": "Object", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "o2", "label": "Animal", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "o3", "label": "Dog", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s1", "label": "new Dog()", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s2", "label": "Animal()", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3", "label": "Dog()", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "l0", "label": "sum(…)", "color": "gray", "x": 0, "y": 0},
+    {"id": "l1", "label": "int, int", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "l2", "label": "double…", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "r1", "label": "Animal a", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "r2", "label": {"en": "Dog object", "ko": "Dog 객체"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "r3", "label": "a.sound()", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n1", "label": "static", "color": "red", "x": -4, "y": 2},
+    {"id": "n2", "label": "final", "color": "red", "x": -1.2, "y": 2},
+    {"id": "n3", "label": "private", "color": "red", "x": 1.6, "y": 2},
+    {"id": "n4", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "q0", "label": "P r", "color": "gray", "x": 0, "y": 0},
+    {"id": "q1", "label": "r.x", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "q2", "label": "r.f()", "color": "green", "x": 3.5, "y": 0.5}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "extends", "ko": "extends"},
+      "kind": "idea",
+      "title": {"en": "What a subclass receives", "ko": "자식 클래스가 물려받는 것"},
+      "body": [
+        {
+          "en": "class Dog extends Animal makes Dog the child (sub, derived) class and Animal the parent (super, base) class.",
+          "ko": "class Dog extends Animal로 쓰면 Dog는 자식(하위, 서브, 파생) 클래스, Animal은 부모(상위, 슈퍼, 기본) 클래스이다."
+        },
+        {
+          "en": "Fields and methods are inherited and can be used as if they were declared in Dog. Constructors are not inherited, and private members cannot be used directly.",
+          "ko": "필드와 메서드는 물려받아 Dog에 선언한 것처럼 쓴다. 생성자는 상속되지 않고 private 멤버는 직접 쓸 수 없다."
+        }
+      ],
+      "key": {"en": "Not constructors, not private members", "ko": "생성자와 private 멤버는 제외"},
+      "metrics": {"key": "extends"},
+      "show": ["x1", "x2", "x3", "x4"],
+      "frames": [
+        {"notes": {"x1": {"en": "inherited", "ko": "상속"}}},
+        {"notes": {"x1": {"en": "inherited", "ko": "상속"}, "x2": {"en": "inherited", "ko": "상속"}}},
+        {
+          "notes": {
+            "x1": {"en": "inherited", "ko": "상속"},
+            "x2": {"en": "inherited", "ko": "상속"},
+            "x3": {"en": "not inherited", "ko": "상속 안 됨"}
+          }
+        },
+        {
+          "notes": {
+            "x1": {"en": "inherited", "ko": "상속"},
+            "x2": {"en": "inherited", "ko": "상속"},
+            "x3": {"en": "not inherited", "ko": "상속 안 됨"},
+            "x4": {"en": "no access", "ko": "접근 불가"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Object", "ko": "Object"},
+      "kind": "idea",
+      "title": {"en": "Single inheritance under Object", "ko": "Object 아래의 단일 상속"},
+      "body": [
+        {
+          "en": "A class can extend only one class. class Dog extends Animal, Pet is an error.",
+          "ko": "클래스는 하나의 클래스만 상속할 수 있다. class Dog extends Animal, Pet은 오류이다."
+        },
+        {
+          "en": "Object is at the top of every class, so toString() and equals() can be used on any object.",
+          "ko": "모든 클래스의 맨 위에는 Object가 있어 어떤 객체에서든 toString()과 equals()를 쓸 수 있다."
+        }
+      ],
+      "key": {"en": "Every class inherits from Object.", "ko": "모든 클래스는 Object를 상속한다"},
+      "metrics": {"key": "Object"},
+      "show": ["o1", "o2", "o3"],
+      "flows": [{"from": "o1", "to": "o2", "color": "gray"}, {"from": "o2", "to": "o3", "color": "blue"}],
+      "frames": [
+        {"notes": {"o1": {"en": "top", "ko": "최상위"}}},
+        {"notes": {"o2": {"en": "parent", "ko": "부모"}}},
+        {"notes": {"o3": {"en": "child", "ko": "자식"}}}
+      ]
+    },
+    {
+      "short": {"en": "super()", "ko": "super()"},
+      "kind": "solution",
+      "title": {"en": "The parent constructor runs first", "ko": "부모 생성자가 먼저 실행된다"},
+      "body": [
+        {
+          "en": "new Dog() runs the constructor of Animal and then that of Dog. If super(…) is not written, the compiler inserts super().",
+          "ko": "new Dog()는 Animal의 생성자를 실행한 다음 Dog의 생성자를 실행한다. super(…)를 쓰지 않으면 컴파일러가 super()를 넣는다."
+        },
+        {
+          "en": "If the parent has only a constructor with parameters, write super(value) yourself as the first statement.",
+          "ko": "부모에 매개변수가 있는 생성자만 있으면 첫 문장에 super(값)을 직접 써야 한다."
+        }
+      ],
+      "key": {"en": "super calls the parent, this() the same class.", "ko": "super()는 부모, this()는 같은 클래스의 생성자"},
+      "metrics": {"key": "super()"},
+      "show": ["s1", "s2", "s3"],
+      "flows": [{"from": "s1", "to": "s2", "color": "orange"}, {"from": "s2", "to": "s3", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["s1", 0]}},
+        {"at": {"t": ["s2", 0]}, "notes": {"s2": {"en": "first", "ko": "먼저"}}},
+        {"at": {"t": ["s3", 0]}, "notes": {"s3": {"en": "next", "ko": "다음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Overloading", "ko": "오버로딩"},
+      "kind": "idea",
+      "title": {"en": "The arguments choose the method", "ko": "인수가 메서드를 고른다"},
+      "body": [
+        {
+          "en": "With sum(int, int) and sum(double, double), the compiler chooses by the number and types of the arguments.",
+          "ko": "sum(int, int)와 sum(double, double)이 있으면 컴파일러가 인수의 개수와 자료형을 보고 고른다."
+        },
+        {
+          "en": "sum(2, 3) returns 5, and sum(2, 3.5) uses the double version and returns 5.5. A different return type alone is not overloading.",
+          "ko": "sum(2, 3)은 5를 반환하고, sum(2, 3.5)는 double 쪽을 써서 5.5를 반환한다. 반환 타입만 다르면 오버로딩이 아니다."
+        }
+      ],
+      "key": {"en": "Decided at compile time", "ko": "컴파일할 때 정해진다"},
+      "metrics": {"k": {"en": "Static binding", "ko": "정적 바인딩"}},
+      "show": ["l0", "l1", "l2"],
+      "flows": [{"from": "l0", "to": "l1", "color": "blue"}, {"from": "l0", "to": "l2", "color": "orange"}],
+      "frames": [{"notes": {"l0": "sum(2, 3)"}}, {"notes": {"l1": "5"}}, {"notes": {"l0": "sum(2, 3.5)", "l2": "5.5"}}]
+    },
+    {
+      "short": {"en": "Overriding", "ko": "오버라이딩"},
+      "kind": "idea",
+      "title": {"en": "The object chooses the method", "ko": "객체가 메서드를 고른다"},
+      "body": [
+        {
+          "en": "When Dog overrides sound(), Animal a = new Dog(); a.sound(); runs the method of Dog.",
+          "ko": "Dog가 sound()를 재정의했다면 Animal a = new Dog(); a.sound();는 Dog의 메서드를 실행한다."
+        },
+        {
+          "en": "The name and parameters must be the same as in the parent, and the access cannot be narrower.",
+          "ko": "이름과 매개변수가 부모와 같아야 하고, 접근 범위를 부모보다 좁힐 수 없다."
+        }
+      ],
+      "key": {"en": "Decided at run time", "ko": "실행할 때 정해진다"},
+      "metrics": {"k": {"en": "Dynamic binding", "ko": "동적 바인딩"}},
+      "show": ["r1", "r2", "r3"],
+      "flows": [{"from": "r1", "to": "r2", "color": "blue"}, {"from": "r2", "to": "r3", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["r1", 0]}, "notes": {"r1": {"en": "reference", "ko": "참조 변수"}}},
+        {"at": {"t": ["r2", 0]}, "notes": {"r2": {"en": "overrides", "ko": "재정의함"}}},
+        {"at": {"t": ["r3", 0]}, "notes": {"r3": {"en": "Dog's sound", "ko": "Dog의 메서드"}}}
+      ]
+    },
+    {
+      "short": {"en": "Not allowed", "ko": "불가능"},
+      "kind": "problem",
+      "title": {"en": "Methods that cannot be overridden", "ko": "재정의할 수 없는 메서드"},
+      "body": [
+        {
+          "en": "A final method is closed to change, and a private method is not visible to the child.",
+          "ko": "final 메서드는 변경할 수 없고, private 메서드는 자식에게 보이지 않는다."
+        },
+        {
+          "en": "A static method belongs to the class. Writing the same one in the child only hides it.",
+          "ko": "static 메서드는 클래스에 속한다. 자식에 같은 메서드를 만들어도 재정의가 아니라 숨김(hiding)이다."
+        }
+      ],
+      "key": {"en": "Only instance methods are overridden.", "ko": "인스턴스 메서드만 재정의할 수 있다"},
+      "metrics": {"key": "final, static, private"},
+      "show": ["n1", "n2", "n3", "n4"],
+      "frames": [
+        {"notes": {"n1": {"en": "hiding", "ko": "숨김"}}},
+        {"notes": {"n1": {"en": "hiding", "ko": "숨김"}, "n2": {"en": "closed", "ko": "변경 불가"}}},
+        {
+          "notes": {"n1": {"en": "hiding", "ko": "숨김"}, "n2": {"en": "closed", "ko": "변경 불가"}, "n3": {"en": "not visible", "ko": "보이지 않음"}}
+        },
+        {
+          "notes": {
+            "n1": {"en": "hiding", "ko": "숨김"},
+            "n2": {"en": "closed", "ko": "변경 불가"},
+            "n3": {"en": "not visible", "ko": "보이지 않음"},
+            "n4": {"en": "possible", "ko": "가능"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Fields", "ko": "필드"},
+      "kind": "recap",
+      "title": {"en": "Fields are not overridden", "ko": "필드는 재정의되지 않는다"},
+      "body": [
+        {
+          "en": "P has x = 1 and f() returning 1. C extends P and has x = 2 and f() returning 2.",
+          "ko": "P에는 x = 1과 1을 반환하는 f()가 있고, P를 상속한 C에는 x = 2와 2를 반환하는 f()가 있다."
+        },
+        {
+          "en": "For P r = new C();, r.x is 1 because a field follows the type of the variable, and r.f() is 2 because a method follows the object.",
+          "ko": "P r = new C();이면 필드는 변수의 타입을 따르므로 r.x는 1이고, 메서드는 객체를 따르므로 r.f()는 2이다."
+        }
+      ],
+      "key": {"en": "Field: variable type. Method: object.", "ko": "필드는 변수 타입, 메서드는 실제 객체"},
+      "metrics": {"k": "P r = new C()"},
+      "show": ["q0", "q1", "q2"],
+      "flows": [{"from": "q0", "to": "q1", "color": "blue"}, {"from": "q0", "to": "q2", "color": "green"}],
+      "frames": [{"notes": {"q1": "1 (P)"}}, {"notes": {"q2": "2 (C)"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A() prints a, B() prints b, and B extends A. What does new B() print?",
+        "ko": "A()는 a, B()는 b를 출력하고 B는 A를 상속한다. new B()의 출력은?"
+      },
+      "choices": ["b", "ab", "ba", "a"],
+      "answer": 1,
+      "why": {"en": "The parent constructor runs first.", "ko": "부모 생성자가 먼저 실행된다."}
+    },
+    {
+      "q": {"en": "Which method can be overridden?", "ko": "오버라이딩할 수 있는 메서드는?"},
+      "choices": ["static", "final", "private", "protected"],
+      "answer": 3,
+      "why": {"en": "A protected instance method is visible to the child.", "ko": "protected 인스턴스 메서드는 자식이 접근할 수 있다."}
+    }
+  ]
+}

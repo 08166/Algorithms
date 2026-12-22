@@ -1,0 +1,247 @@
+{
+  "id": "java-class",
+  "title": {"en": "Java Classes", "ko": "Java 클래스"},
+  "subtitle": {"en": "A blueprint and the objects made from it", "ko": "설계도와 그 설계도로 만든 객체"},
+  "learn": [
+    {"en": "Fields, constructors, methods", "ko": "필드, 생성자, 메서드"},
+    {"en": "Creating objects with new", "ko": "new로 객체 만들기"},
+    {"en": "Source file rules", "ko": "소스 파일 규칙"},
+    {"en": "Kinds of classes", "ko": "클래스의 종류"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "m1", "label": {"en": "Field", "ko": "필드"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "m2", "label": {"en": "Constructor", "ko": "생성자"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "m3", "label": {"en": "Method", "ko": "메서드"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1", "label": "new Book(…)", "color": "blue", "x": -4, "y": 2},
+    {"id": "n2", "label": {"en": "Constructor", "ko": "생성자"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "n3", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "n4", "label": "b", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "b0", "label": "class Box", "color": "gray", "x": 0, "y": 0},
+    {"id": "b1", "label": "p", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "b2", "label": "q", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "d1", "label": {"en": "No constructor", "ko": "생성자 없음"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "d2", "label": {"en": "Compiler", "ko": "컴파일러"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "d3", "label": "Book() { }", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "f0", "label": "Shop.java", "color": "gray", "x": 0, "y": 0},
+    {"id": "f1", "label": "class Shop", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "f2", "label": "class Item", "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "k1", "label": {"en": "Abstract", "ko": "추상"}, "color": "purple", "x": -5.2, "y": 2},
+    {"id": "k2", "label": {"en": "Inner", "ko": "내부"}, "color": "blue", "x": -2.4, "y": 2},
+    {"id": "k3", "label": {"en": "Anonymous", "ko": "익명"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "k4", "label": {"en": "Final", "ko": "최종"}, "color": "red", "x": 3.2, "y": 2},
+    {"id": "k5", "label": {"en": "Wrapper", "ko": "래퍼"}, "color": "green", "x": 6, "y": 2},
+    {"id": "w1", "label": "int 5", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "w2", "label": "Integer", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "w3", "label": "int 5", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Members", "ko": "구성 요소"},
+      "kind": "idea",
+      "title": {"en": "What a class contains", "ko": "클래스에 들어 있는 것"},
+      "body": [
+        {
+          "en": "A class defines objects of the same kind. A field stores the state of an object, and a method defines its behavior.",
+          "ko": "클래스는 같은 종류의 객체를 정의한다. 필드는 객체의 상태를 저장하고, 메서드는 동작을 정의한다."
+        },
+        {
+          "en": "A constructor is a special method called when an object is created. Its name equals the class name and it has no return type.",
+          "ko": "생성자는 객체를 만들 때 호출되는 특수한 메서드이다. 이름이 클래스 이름과 같고 반환 타입이 없다."
+        }
+      ],
+      "key": {"en": "class = field + constructor + method", "ko": "클래스 = 필드 + 생성자 + 메서드"},
+      "metrics": {"key": "class"},
+      "show": ["m1", "m2", "m3"],
+      "frames": [
+        {"notes": {"m1": {"en": "state", "ko": "상태"}}},
+        {"notes": {"m1": {"en": "state", "ko": "상태"}, "m2": {"en": "on creation", "ko": "생성할 때"}}},
+        {
+          "notes": {"m1": {"en": "state", "ko": "상태"}, "m2": {"en": "on creation", "ko": "생성할 때"}, "m3": {"en": "behavior", "ko": "동작"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "new", "ko": "new"},
+      "kind": "solution",
+      "title": {"en": "new → constructor → object → variable", "ko": "new → 생성자 → 객체 → 변수"},
+      "body": [
+        {
+          "en": "Book b = new Book(\"Rust\", 300); reserves memory in the heap and calls the constructor.",
+          "ko": "Book b = new Book(\"Rust\", 300);은 힙에 메모리를 잡고 생성자를 호출한다."
+        },
+        {
+          "en": "The constructor stores the values with this.title = title;. this means the current object. Finally the address goes into b.",
+          "ko": "생성자는 this.title = title;로 값을 저장한다. this는 현재 객체를 뜻한다. 마지막에 객체의 주소가 b에 들어간다."
+        }
+      ],
+      "key": {"en": "this.title: field. title: parameter.", "ko": "this.title은 필드, title은 매개변수"},
+      "metrics": {"key": "this"},
+      "show": ["n1", "n2", "n3", "n4"],
+      "flows": [
+        {"from": "n1", "to": "n2", "color": "blue"},
+        {"from": "n2", "to": "n3", "color": "orange"},
+        {"from": "n3", "to": "n4", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["n1", 0]}, "notes": {"n1": "\"Rust\", 300"}},
+        {"at": {"t": ["n2", 0]}, "notes": {"n2": "this.title"}},
+        {"at": {"t": ["n3", 0]}, "notes": {"n3": {"en": "in the heap", "ko": "힙"}}},
+        {"at": {"t": ["n4", 0]}, "notes": {"n4": {"en": "address", "ko": "주소"}}}
+      ]
+    },
+    {
+      "short": {"en": "Two objects", "ko": "두 객체"},
+      "kind": "idea",
+      "title": {"en": "Each object has its own fields", "ko": "객체마다 필드가 따로 있다"},
+      "body": [
+        {
+          "en": "Box has the fields w and h, and the method area() returns w * h.",
+          "ko": "Box 클래스에는 필드 w, h가 있고 area() 메서드는 w * h를 반환한다."
+        },
+        {
+          "en": "For p = new Box(2, 3) and q = new Box(4, 5), p.area() is 6 and q.area() is 20.",
+          "ko": "p = new Box(2, 3), q = new Box(4, 5)이면 p.area()는 6, q.area()는 20이다."
+        }
+      ],
+      "key": {"en": "One class, many objects", "ko": "클래스 하나로 객체 여러 개"},
+      "metrics": {"k": "w * h"},
+      "show": ["b0", "b1", "b2"],
+      "flows": [{"from": "b0", "to": "b1", "color": "blue"}, {"from": "b0", "to": "b2", "color": "orange"}],
+      "frames": [{"notes": {"b1": "2 * 3 = 6"}}, {"notes": {"b2": "4 * 5 = 20"}}]
+    },
+    {
+      "short": {"en": "Default", "ko": "기본 생성자"},
+      "kind": "problem",
+      "title": {"en": "When the compiler adds a constructor", "ko": "컴파일러가 생성자를 넣어 줄 때"},
+      "body": [
+        {
+          "en": "If a class has no constructor, the compiler adds a default constructor with no parameters.",
+          "ko": "클래스에 생성자가 하나도 없으면 컴파일러가 매개변수 없는 기본 생성자를 넣는다."
+        },
+        {
+          "en": "Once you write Book(String title), the default one is not added, so new Book() becomes a compile error.",
+          "ko": "Book(String title)을 직접 만들면 기본 생성자가 추가되지 않아 new Book()은 컴파일 오류가 난다."
+        }
+      ],
+      "key": {"en": "Added only when there is no constructor", "ko": "생성자가 하나도 없을 때만 추가된다"},
+      "metrics": {"key": {"en": "Default", "ko": "기본 생성자"}},
+      "show": ["d1", "d2", "d3"],
+      "flows": [{"from": "d1", "to": "d2", "color": "blue"}, {"from": "d2", "to": "d3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["d1", 0]}},
+        {"at": {"t": ["d2", 0]}, "notes": {"d2": {"en": "adds one", "ko": "추가"}}},
+        {"at": {"t": ["d3", 0]}, "notes": {"d3": "new Book() OK"}}
+      ]
+    },
+    {
+      "short": {"en": "Source file", "ko": "소스 파일"},
+      "kind": "idea",
+      "title": {"en": "One public class per file", "ko": "파일마다 public 클래스는 하나"},
+      "body": [
+        {
+          "en": "A .java file may hold several classes, but only one may be public, and the file name must equal its name.",
+          "ko": ".java 파일 하나에 클래스를 여러 개 넣을 수 있지만 public 클래스는 하나만 둘 수 있고, 파일 이름이 그 클래스 이름과 같아야 한다."
+        },
+        {
+          "en": "Compiling Shop.java creates Shop.class and Item.class. By convention, a class name begins with an uppercase letter.",
+          "ko": "Shop.java를 컴파일하면 Shop.class와 Item.class가 만들어진다. 클래스 이름은 관례에 따라 대문자로 시작한다."
+        }
+      ],
+      "key": {"en": "public class Shop → Shop.java", "ko": "public class Shop → Shop.java"},
+      "metrics": {"key": "public class"},
+      "show": ["f0", "f1", "f2"],
+      "flows": [{"from": "f0", "to": "f1", "color": "green"}, {"from": "f0", "to": "f2", "color": "blue"}],
+      "frames": [{"notes": {"f1": {"en": "public: one", "ko": "public은 하나"}}}, {"notes": {"f2": {"en": "no public", "ko": "public 없음"}}}]
+    },
+    {
+      "short": {"en": "Kinds", "ko": "종류"},
+      "kind": "idea",
+      "title": {"en": "Kinds of classes", "ko": "클래스의 종류"},
+      "body": [
+        {
+          "en": "An abstract class cannot create objects. An inner class is declared inside another class. An anonymous class has no name and is used once.",
+          "ko": "추상 클래스는 객체를 만들 수 없다. 내부 클래스는 다른 클래스 안에 선언한다. 익명 클래스는 이름 없이 한 번만 쓴다."
+        },
+        {
+          "en": "A final class cannot be inherited, and a wrapper class turns a primitive value into an object.",
+          "ko": "최종(final) 클래스는 상속할 수 없고, 래퍼 클래스는 기본형 값을 객체로 감싼다."
+        }
+      ],
+      "key": {"en": "String is a final class.", "ko": "String은 final 클래스이다"},
+      "metrics": {"key": "final"},
+      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "frames": [
+        {"notes": {"k1": {"en": "no new", "ko": "new 불가"}}},
+        {"notes": {"k1": {"en": "no new", "ko": "new 불가"}, "k2": {"en": "inside", "ko": "클래스 안"}}},
+        {
+          "notes": {"k1": {"en": "no new", "ko": "new 불가"}, "k2": {"en": "inside", "ko": "클래스 안"}, "k3": {"en": "used once", "ko": "일회용"}}
+        },
+        {
+          "notes": {
+            "k1": {"en": "no new", "ko": "new 불가"},
+            "k2": {"en": "inside", "ko": "클래스 안"},
+            "k3": {"en": "used once", "ko": "일회용"},
+            "k4": {"en": "no subclass", "ko": "상속 불가"}
+          }
+        },
+        {
+          "notes": {
+            "k1": {"en": "no new", "ko": "new 불가"},
+            "k2": {"en": "inside", "ko": "클래스 안"},
+            "k3": {"en": "used once", "ko": "일회용"},
+            "k4": {"en": "no subclass", "ko": "상속 불가"},
+            "k5": "Integer"
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Wrapper", "ko": "래퍼"},
+      "kind": "recap",
+      "title": {"en": "Between int and Integer", "ko": "int와 Integer 사이"},
+      "body": [
+        {
+          "en": "Wrapping int in Integer is called boxing, and taking the value out is called unboxing. Java does both automatically.",
+          "ko": "int를 Integer로 감싸는 것을 박싱, 값을 꺼내는 것을 언박싱이라고 한다. Java는 둘 다 자동으로 처리한다."
+        },
+        {
+          "en": "Collections such as ArrayList<Integer> hold only objects, so they need wrapper classes.",
+          "ko": "ArrayList<Integer> 같은 컬렉션은 객체만 담을 수 있어 래퍼 클래스가 필요하다."
+        }
+      ],
+      "key": {"en": "char → Character, int → Integer", "ko": "char → Character, int → Integer"},
+      "metrics": {"key": "Integer"},
+      "show": ["w1", "w2", "w3"],
+      "flows": [{"from": "w1", "to": "w2", "color": "blue"}, {"from": "w2", "to": "w3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["w1", 0]}, "notes": {"w1": {"en": "value", "ko": "값"}}},
+        {"at": {"t": ["w2", 0]}, "notes": {"w2": {"en": "boxing", "ko": "박싱"}}},
+        {"at": {"t": ["w3", 0]}, "notes": {"w3": {"en": "unboxing", "ko": "언박싱"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is true of constructors?", "ko": "생성자에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "The return type is void", "ko": "반환 타입이 void이다"},
+        {"en": "The name equals the class name", "ko": "이름이 클래스 이름과 같다"},
+        {"en": "Only one is allowed", "ko": "하나만 만들 수 있다"},
+        {"en": "It must be called by name later", "ko": "나중에 이름으로 호출해야 한다"}
+      ],
+      "answer": 1,
+      "why": {"en": "It has no return type, and it can be overloaded.", "ko": "반환 타입이 없고, 오버로딩할 수 있다."}
+    },
+    {
+      "q": {
+        "en": "A file has public class Cart and class Item. What is the file name?",
+        "ko": "public class Cart와 class Item이 있는 파일의 이름은?"
+      },
+      "choices": ["Item.java", "Cart.java", "Cart.class", {"en": "Any name", "ko": "아무 이름"}],
+      "answer": 1,
+      "why": {"en": "The file name equals the public class.", "ko": "파일 이름은 public 클래스와 같아야 한다."}
+    }
+  ]
+}
