@@ -1,4 +1,4 @@
-use crate::{content::Lang, model::{Course, Lesson, Ui}, theme};
+use crate::{icon::*, model::{Course, Lesson, Ui}, theme};
 use leptos::prelude::*;
 use std::collections::HashSet;
 
@@ -9,64 +9,62 @@ pub fn Menu(
     lessons: StoredValue<Vec<Lesson>>,
     current: Memo<String>,
     done: ReadSignal<HashSet<String>>,
+    open: RwSignal<bool>,
     ui: Ui,
-    lang: RwSignal<Lang>,
 ) -> impl IntoView {
-    let (open, set_open) = signal(false);
-    // 다른 레슨으로 이동하면 휴대폰 메뉴를 닫는다
-    Effect::new(move |_| { current.track(); set_open.set(false); });
-    let (soon, progress) = (ui.soon.clone(), ui.progress.clone());
     let ready = lessons.with_value(|l| l.len());
     // 저장된 값에 지금은 없는 레슨이 남아 있어도 세지 않는다
     let finished = move || lessons.with_value(|all| done.with(|d| all.iter().filter(|l| d.contains(&l.id)).count()));
 
-    let folders = courses.get_value().into_iter().enumerate().map(|(i, c)| {
+    let folders = courses.get_value().into_iter().map(|c| {
         let ids: Vec<String> = c.lessons.iter().map(|e| e.id.clone()).collect();
         let total = ids.len();
         let inside = ids.clone();
         let is_here = Memo::new(move |_| inside.contains(&current.get()));
         let count = move || done.with(|d| ids.iter().filter(|id| d.contains(*id)).count());
         view! {
-            <details class="group mb-1" prop:open=move || is_here.get()>
-                <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg p-2 text-sm font-bold hover:bg-card">
-                    <span class="text-mute transition-transform group-open:rotate-90">"›"</span>
-                    <span class="h-3 w-4 rounded-sm" style=format!("background:{}", theme::hex(c.color))></span>
-                    <span>{format!("{:02}. {}", i + 1, c.title)}</span>
-                    <span class="ml-auto text-xs text-mute">{move || format!("{}/{total}", count())}</span>
+            <details class="group" prop:open=move || is_here.get()>
+                <summary class="flex min-h-[29px] list-none items-center gap-2 py-1 text-sm leading-tight font-semibold [&::-webkit-details-marker]:hidden">
+                    <span class="transition-transform group-open:rotate-90"><Icon d=RIGHT /></span>
+                    <svg viewBox="0 0 24 24" class="size-[19px] shrink-0" stroke="#1d1b18" stroke-opacity="0.35" fill=theme::folder(c.color) aria-hidden="true"><path d=FOLDER /></svg>
+                    <span class="min-w-0">{c.title}</span>
+                    <span class="ml-auto shrink-0 text-[11px] whitespace-nowrap text-mute">{move || format!("{}/{total}", count())}</span>
                 </summary>
-                <ul class="ml-4 border-l border-line pl-3">
-                    {c.lessons.into_iter().map(|e| entry(lessons, current, done, e.id, e.title, &soon)).collect_view()}
+                <ul class="mb-2 ml-[17px]">
+                    {c.lessons.into_iter().map(|e| entry(lessons, current, done, e.id, e.title, &ui.soon)).collect_view()}
                 </ul>
             </details>
         }
     }).collect_view();
 
+    let pages = [("practice", PENCIL, ui.practice.name), ("textbook", MAP, ui.textbook.name), ("cheatsheets", GRID, ui.cheatsheets.name)];
+
     view! {
-        <aside class="border-b border-line p-3 lg:border-r lg:border-b-0">
-            <div class="flex items-center justify-between p-2">
-                <a href="#/" class="font-bold">{ui.site}</a>
-                <span class="ml-auto flex overflow-hidden rounded-lg border border-line text-xs font-bold">
-                    {[(Lang::En, "EN"), (Lang::Ko, "KO")].map(|(l, name)| view! {
-                        <button
-                            class="px-2 py-1"
-                            class=("bg-leaf", move || lang.get() == l)
-                            aria-pressed=move || (lang.get() == l).to_string()
-                            on:click=move |_| lang.set(l)
-                        >{name}</button>
-                    }).into_iter().collect_view()}
-                </span>
-                <button class="rounded ml-2 border border-line px-2 lg:hidden" on:click=move |_| set_open.update(|o| *o = !*o)>{ui.menu}</button>
-            </div>
-            <nav class="lg:block" class:hidden=move || !open.get() aria-label=ui.course>
-                {folders}
-                <p class="mt-4 rounded-lg border border-line bg-card p-3 text-sm font-bold">
-                    {move || format!("{progress} {} / {ready}", finished())}
-                </p>
+        <aside
+            class="z-20 flex-col px-3 pt-5 pb-3 max-xl:fixed max-xl:inset-y-0 max-xl:left-0 max-xl:w-72 max-xl:border-r max-xl:border-line max-xl:bg-paper max-xl:pt-16 xl:flex xl:min-h-0"
+            class=("hidden", move || !open.get())
+            class=("flex", move || open.get())
+        >
+            <p class="flex items-center gap-2 px-2.5 pb-3 text-[15px] font-bold">
+                <svg viewBox="0 0 24 24" class="size-5 fill-ink" aria-hidden="true"><path d=FOLDER /></svg>
+                {ui.course.clone()}
+                <span class="ml-auto text-[11px] font-semibold text-mute">{ui.count.replace("{n}", &ready.to_string())}</span>
+            </p>
+            <nav class="mb-3 grid grid-cols-3 gap-1 lg:hidden">
+                {pages.map(|(id, icon, name)| view! {
+                    <a class="btn justify-center px-1! py-1.5 text-[11.5px]" href=format!("#/{id}")><Icon d=icon />{name}</a>
+                }).into_iter().collect_view()}
             </nav>
+            <nav class="min-h-0 flex-1 overflow-y-auto px-2.5 [scrollbar-width:thin]" aria-label=ui.course>{folders}</nav>
+            <p class="panel mt-3 flex justify-between p-3">
+                <b class="cap">{ui.progress}</b>
+                <b>{move || format!("{} / {ready}", finished())}</b>
+            </p>
         </aside>
     }
 }
 
+/// 레슨 한 줄. 왼쪽에 나뭇가지 선이 이어진다
 fn entry(
     lessons: StoredValue<Vec<Lesson>>,
     current: Memo<String>,
@@ -75,20 +73,24 @@ fn entry(
     title: String,
     soon: &str,
 ) -> AnyView {
+    const BRANCH: &str = "relative border-l border-line py-0.5 pl-3.5 last:border-transparent before:absolute before:top-0 before:-left-px before:h-[13px] before:w-2.5 before:border-b before:border-l before:border-line";
     if !lessons.with_value(|all| all.iter().any(|l| l.id == id)) {
-        return view! { <li class="p-2 text-sm text-mute">{format!("{title} ({soon})")}</li> }.into_any();
+        return view! { <li class=BRANCH><span class="flex gap-2.5 px-2 py-0.5 text-mute"><Icon d=FILE />{format!("{title} ({soon})")}</span></li> }.into_any();
     }
     let (a, b, href) = (id.clone(), id.clone(), format!("#/{id}/1"));
     let here = Memo::new(move |_| current.get() == a);
+    let is_done = Memo::new(move |_| done.with(|d| d.contains(&b)));
     view! {
-        <li>
+        <li class=BRANCH>
             <a
                 href=href
-                class="block rounded-lg border border-transparent p-2 text-sm hover:bg-card"
-                class=(["bg-leaf", "border-ink", "font-bold"], move || here.get())
+                class="flex gap-2.5 rounded-lg border border-transparent px-2 py-0.5 leading-tight font-medium hover:bg-card"
+                class=("on", move || here.get())
                 aria-current=move || here.get().then_some("page")
             >
-                {move || if done.with(|d| d.contains(&b)) { "✓ " } else { "" }}
+                <span class="pt-px text-mute" class=("text-[#2f8a43]!", move || is_done.get())>
+                    <Icon d=Signal::derive(move || if is_done.get() { CHECK } else { FILE }) />
+                </span>
                 {title}
             </a>
         </li>

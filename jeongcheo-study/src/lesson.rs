@@ -1,14 +1,13 @@
-use crate::{browser::open_step, model::{Lesson, Quiz, Step, Ui}, player::Player, scene::Scene, theme};
+use crate::{browser::{is_typing, open_step}, icon::*, model::{Lesson, Quiz, Step, Ui}, player::Player, scene::Scene, theme};
 use leptos::{ev, prelude::*};
 
-const CARD: &str = "rounded-xl border border-line bg-card p-4";
-const BTN: &str = "rounded-lg border border-ink px-3 py-2 font-bold disabled:opacity-30";
-const SMALL: &str = "rounded-lg border border-line px-3 py-1 text-sm font-bold hover:border-ink";
+/// 지표 카드에 차례로 쓰는 아이콘
+const METRIC_ICONS: [&str; 4] = [CLOCK, LAYERS, DISK, LIST];
 
 #[component]
 pub fn LessonPage(
     lesson: Lesson,
-    place: String,
+    place: (String, String),
     next_lesson: Option<(String, String)>,
     step: Memo<usize>,
     finish: Callback<String>,
@@ -18,9 +17,9 @@ pub fn LessonPage(
     let t = move |pick: fn(&Ui) -> &String| ui.with_value(|u| pick(u).clone());
     let total = lesson.steps.len();
     let head = (lesson.title.clone(), lesson.subtitle.clone());
+    let chapter = lesson.steps.iter().find_map(|s| s.source.as_ref()?.rsplit_once(", ").map(|(c, _)| c.to_string()));
     let learn = lesson.learn.clone();
     let learn_len = learn.len();
-    let metrics = lesson.metrics.clone();
     let quiz = StoredValue::new(lesson.quiz.clone());
     let id = StoredValue::new(lesson.id.clone());
     let next_lesson = StoredValue::new(next_lesson);
@@ -39,12 +38,13 @@ pub fn LessonPage(
         else if let Some((id, _)) = next_lesson.get_value() { open_step(&id, 0) }
     };
     let keys = window_event_listener(ev::keydown, move |e| {
-        if e.meta_key() || e.ctrl_key() || e.alt_key() { return; }
-        match e.code().as_str() {
+        let code = e.code();
+        if e.meta_key() || e.ctrl_key() || e.alt_key() || is_typing(code == "Space") { return; }
+        match code.as_str() {
             "ArrowLeft" => prev(),
             "ArrowRight" => next(),
             "KeyR" => player.replay(),
-            "KeyP" => player.toggle(),
+            "Space" => { e.prevent_default(); player.toggle() }
             _ => {}
         }
     });
@@ -52,92 +52,139 @@ pub fn LessonPage(
 
     let next_label = move || {
         if !is_last() {
-            return l.with_value(|l| format!("{}: {} →", t(|u| &u.next), l.steps[step.get() + 1].short));
+            return l.with_value(|l| format!("{}: {}", t(|u| &u.next), l.steps[step.get() + 1].short));
         }
         match next_lesson.get_value() {
-            Some((_, title)) => format!("{}: {title} →", t(|u| &u.next_lesson)),
+            Some((_, title)) => format!("{}: {title}", t(|u| &u.next_lesson)),
             None => t(|u| &u.last),
         }
     };
+    let count = |text: String, n: usize| text.replace("{n}", &n.to_string());
 
     view! {
-        <div class="grid gap-4 xl:grid-cols-[1fr_330px]">
-            <div class="flex min-w-0 flex-col gap-4">
-                <section class=CARD>
-                    <p class="text-sm text-mute">{place}</p>
-                    <h1 class="text-2xl font-bold">{head.0}</h1>
-                    <p class="mb-3 text-mute">{head.1}</p>
-
-                    <div class="flex flex-wrap items-start gap-2">
-                        {metrics.into_iter().map(|m| view! {
-                            <div class="rounded-lg border border-line px-3 py-1">
-                                <div class="text-xs text-mute">{m.label}</div>
-                                <div class="font-bold">
-                                    {move || current().metrics.get(&m.id).cloned().unwrap_or("–".into())}
-                                </div>
-                            </div>
-                        }).collect_view()}
-                        <div class="ml-auto flex gap-2">
-                            <button class=SMALL on:click=move |_| player.replay()>"↻ "{t(|u| &u.replay)}</button>
-                            <button class=SMALL on:click=move |_| player.toggle()>
-                                {move || if player.paused.get() { format!("▶ {}", t(|u| &u.play)) } else { format!("Ⅱ {}", t(|u| &u.pause)) }}
-                            </button>
-                        </div>
+        <main class="flex min-w-0 flex-col gap-2.5 rounded-xl border-[0.5px] border-line bg-main p-3 shadow-card lg:p-3.5">
+            <div class="px-1 lg:px-3.5">
+                <p class="text-[12.5px] font-medium text-soft">{place.0}<span class="px-2 text-mute">"/"</span>{place.1}</p>
+                <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <h1 class="text-2xl leading-tight font-extrabold lg:text-[30px]">{head.0}</h1>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="pill bg-recap"><Icon d=CLOCK />{count(t(|u| &u.minutes), total)}</span>
+                        {chapter.map(|c| view! { <span class="pill bg-solution"><Icon d=BOOK />{c}</span> })}
+                        <span class="pill bg-idea"><Icon d=LIST />{count(t(|u| &u.steps), total)}</span>
                     </div>
+                </div>
+                <p class="mt-1 text-mute">{head.1}</p>
+            </div>
 
+            <section class="panel flex min-h-0 flex-1 flex-col overflow-hidden bg-stage! p-2.5">
+                <div class="z-10 flex flex-wrap items-start justify-between gap-2 lg:flex-nowrap">
+                    <Metrics lesson=l step=step />
+                    <div class="flex gap-2">
+                        <button class="btn h-[26px] text-xs" on:click=move |_| player.replay()><Icon d=REPLAY />{t(|u| &u.replay)}</button>
+                        <button class="btn h-[26px] text-xs" on:click=move |_| player.toggle()>
+                            <Icon d=Signal::derive(move || if player.paused.get() { PLAY } else { PAUSE }) />
+                            {move || if player.paused.get() { t(|u| &u.play) } else { t(|u| &u.pause) }}
+                        </button>
+                    </div>
+                </div>
+                <div class="min-h-0 flex-1 max-xl:aspect-[4/3] md:max-xl:aspect-[7/4]">
                     <Scene lesson=l step=step frame=player.frame paused=player.paused label=t(|u| &u.scene) />
-
-                    <div class="flex h-9 overflow-hidden rounded-lg">
-                        {move || current().gantt.into_iter().enumerate().map(|(i, b)| view! {
+                </div>
+                <div class="flex min-h-6 items-end">
+                    {move || {
+                        let bars = current().gantt;
+                        if bars.is_empty() { return view! { <Legend lesson=l step=step /> }.into_any(); }
+                        bars.into_iter().enumerate().map(|(i, b)| view! {
                             <div
-                                class="move grid place-items-center overflow-hidden border border-stone-900 text-sm font-bold whitespace-nowrap text-stone-900"
+                                class="move grid h-8 place-items-center overflow-hidden border border-[#1d1b18] text-xs font-bold whitespace-nowrap text-[#1d1b18] first:rounded-l-lg last:rounded-r-lg"
                                 style=format!("flex:{} 0 0;background:{}", b.len, theme::hex(b.color))
                                 style:opacity=move || if i < player.frame.with(|f| f.bars) { "1" } else { "0" }
                             >{b.label}</div>
-                        }).collect_view()}
-                    </div>
-                </section>
-
-                <Timeline lesson=l step=step ui=ui on_pick=Callback::new(go) />
-            </div>
-
-            <aside class="flex flex-col gap-4">
-                <div class=CARD>
-                    <div aria-live="polite">
-                        {move || {
-                            let label = format!("{} {} / {total}", t(|u| &u.step), step.get() + 1);
-                            view! { <StepText step=current() label=label ui=ui /> }
-                        }}
-                    </div>
-                    <div class="flex gap-2">
-                        <button class=BTN disabled=move || step.get() == 0 on:click=move |_| prev()>"← "{t(|u| &u.back)}</button>
-                        <button
-                            class=format!("{BTN} flex-1 bg-leaf")
-                            disabled=move || is_last() && next_lesson.with_value(|n| n.is_none())
-                            on:click=move |_| next()
-                        >{next_label}</button>
-                    </div>
-                    <p class="mt-2 text-center text-xs text-mute">{t(|u| &u.hint)}</p>
+                        }).collect_view().into_any()
+                    }}
                 </div>
+            </section>
 
-                <Show when=is_last>
-                    {quiz.get_value().into_iter().map(|q| view! { <QuizCard quiz=q verdict=(t(|u| &u.correct), t(|u| &u.wrong)) /> }).collect_view()}
-                </Show>
+            <Timeline lesson=l step=step ui=ui on_pick=Callback::new(go) />
+        </main>
 
-                <div class=CARD>
-                    <h3 class="mb-2 font-bold">{t(|u| &u.learn)}</h3>
-                    <ul>
-                        {learn.into_iter().enumerate().map(|(i, t)| {
-                            let learned = move || (step.get() + 1) * learn_len >= (i + 1) * total;
-                            view! {
-                                <li class="py-1 text-mute" class=("text-ink!", learned)>
-                                    {move || if learned() { "☑ " } else { "☐ " }}{t}
-                                </li>
-                            }
-                        }).collect_view()}
-                    </ul>
+        <aside class="flex min-h-0 flex-col gap-3 max-xl:pb-16">
+            <section class="panel flex min-h-0 flex-col p-3.5 xl:flex-1">
+                <div class="min-h-0 flex-1 overflow-y-auto pr-1 [scrollbar-width:thin]" aria-live="polite">
+                    {move || {
+                        let label = format!("{} {} / {total}", t(|u| &u.step), step.get() + 1);
+                        view! { <StepText lesson=l index=step.get() label=label ui=ui /> }
+                    }}
+                    <Show when=is_last>
+                        {quiz.get_value().into_iter().map(|q| view! { <QuizCard quiz=q verdict=(t(|u| &u.correct), t(|u| &u.wrong)) /> }).collect_view()}
+                    </Show>
                 </div>
-            </aside>
+                <div class="flex gap-2 pt-3 max-xl:fixed max-xl:inset-x-0 max-xl:bottom-0 max-xl:z-10 max-xl:border-t max-xl:border-line max-xl:bg-paper max-xl:p-3">
+                    <button class="btn h-[33px] text-[13px]" disabled=move || step.get() == 0 on:click=move |_| prev()><Icon d=LEFT_ARROW />{t(|u| &u.back)}</button>
+                    <button
+                        class="btn-on h-[33px] min-w-0 flex-1 justify-between text-[13px]"
+                        disabled=move || is_last() && next_lesson.with_value(|n| n.is_none())
+                        on:click=move |_| next()
+                    ><span class="truncate">{next_label}</span><Icon d=RIGHT_ARROW /></button>
+                </div>
+                <p class="mt-2.5 text-center text-[10.5px] text-mute max-xl:hidden">{t(|u| &u.hint)}</p>
+            </section>
+
+            <section class="panel p-3.5">
+                <h3 class="cap mb-1.5">{t(|u| &u.learn)}</h3>
+                <ul>
+                    {learn.into_iter().enumerate().map(|(i, text)| {
+                        let learned = move || (step.get() + 1) * learn_len >= (i + 1) * total;
+                        view! {
+                            <li class="flex gap-2 py-[2.5px] text-xs leading-[1.45] text-mute" class=("text-ink!", learned)>
+                                <span class="mt-0.5 grid size-3.5 shrink-0 place-items-center rounded-[3px] border border-mute bg-card" class=(["bg-[#a6d38b]!", "text-[#12240f]"], learned)>
+                                    {move || learned().then(|| view! { <Icon d=CHECK /> })}
+                                </span>
+                                {text}
+                            </li>
+                        }
+                    }).collect_view()}
+                </ul>
+            </section>
+        </aside>
+    }
+}
+
+/// 지표 카드. 이전 단계와 값이 달라지면 왼쪽에 초록 줄이 생긴다
+#[component]
+fn Metrics(lesson: StoredValue<Lesson>, step: Memo<usize>) -> impl IntoView {
+    let value = move |i: usize, id: &str| lesson.with_value(|l| l.steps[i].metrics.get(id).cloned());
+    view! {
+        <div class="flex min-w-0 gap-[7px] overflow-x-auto max-lg:w-full lg:flex-1 [scrollbar-width:none]">
+            {lesson.with_value(|l| l.metrics.clone()).into_iter().enumerate().map(|(i, m)| {
+                let id = StoredValue::new(m.id);
+                let changed = move || { let s = step.get(); s > 0 && value(s, &id.get_value()) != value(s - 1, &id.get_value()) };
+                view! {
+                    <div class="min-w-24 shrink-0 rounded-[9px] border-[0.5px] border-line bg-card px-2.5 pt-1 pb-1.5" class=("shadow-[inset_3px_0_0_#5aa955]", changed)>
+                        <p class="flex items-center gap-1 text-[9.5px] font-bold whitespace-nowrap text-mute uppercase [&_svg]:size-3"><Icon d=METRIC_ICONS[i % METRIC_ICONS.len()] />{m.label}</p>
+                        <p class="text-[15px] font-extrabold">{move || value(step.get(), &id.get_value()).unwrap_or("–".into())}</p>
+                    </div>
+                }
+            }).collect_view()}
+        </div>
+    }
+}
+
+/// 움직이는 점의 색이 무엇을 뜻하는지
+#[component]
+fn Legend(lesson: StoredValue<Lesson>, step: Memo<usize>) -> impl IntoView {
+    let mut items: Vec<(&'static str, String)> = Vec::new();
+    lesson.with_value(|l| {
+        for f in &l.steps[step.get()].flows {
+            let item = (theme::hex(f.color), f.label.clone().unwrap_or_default());
+            if !item.1.is_empty() && !items.contains(&item) { items.push(item); }
+        }
+    });
+    view! {
+        <div class="flex flex-wrap gap-x-3.5 gap-y-1 text-[11px] text-mute">
+            {items.into_iter().map(|(color, label)| view! {
+                <span class="flex items-center gap-1.5"><i class="size-[9px] rounded-full border border-[#1d1b18]" style:background=color></i>{label}</span>
+            }).collect_view()}
         </div>
     }
 }
@@ -149,70 +196,116 @@ fn Timeline(lesson: StoredValue<Lesson>, step: Memo<usize>, ui: StoredValue<Ui>,
     let flow = ui.with_value(|u| u.flow.clone());
     let heading = flow.clone();
     view! {
-        <nav class=CARD aria-label=flow>
-            <div class="mb-3 flex justify-between text-sm">
-                <b>{heading}</b>
-                <span class="text-mute">{move || format!("{} {} / {total}", ui.with_value(|u| u.step.clone()), step.get() + 1)}</span>
+        <nav class="panel p-2.5 pb-2" aria-label=flow>
+            <div class="mb-1 flex justify-between">
+                <b class="cap">{heading}</b>
+                <span class="text-[11.5px] font-semibold text-mute">{move || format!("{} {} / {total}", ui.with_value(|u| u.step.clone()), step.get() + 1)}</span>
             </div>
-            <ol class="flex overflow-x-auto">
+            <ol class="flex">
                 {(0..total).map(|i| view! {
-                    <li class="relative min-w-16 flex-1 text-center">
+                    <li class="relative min-w-0 flex-1 text-center">
                         <span
-                            class="absolute top-4 right-1/2 h-0.5 w-full bg-line"
-                            class=("bg-mute", move || i <= step.get())
+                            class="absolute top-3 right-1/2 h-px w-full bg-line"
+                            class=(["h-[3px]!", "top-[11px]!", "bg-ink!"], move || i <= step.get())
                             class:hidden=i == 0
                         ></span>
-                        <button class="relative z-10" aria-current=move || (step.get() == i).then_some("step") on:click=move |_| on_pick.run(i)>
+                        <button
+                            class="relative z-10 w-full"
+                            aria-current=move || (step.get() == i).then_some("step")
+                            aria-label=lesson.with_value(|l| format!("{}. {}", i + 1, l.steps[i].short))
+                            on:click=move |_| on_pick.run(i)
+                        >
                             <span
-                                class="mx-auto grid size-8 place-items-center rounded-full border bg-card text-sm font-bold"
-                                class=("bg-leaf!", move || i <= step.get())
-                                class=("border-ink", move || step.get() == i)
-                                class=("border-line", move || step.get() != i)
+                                class="mx-auto mt-px grid size-[22px] place-items-center rounded-full border border-edge bg-panel text-[11.5px] font-bold"
+                                class=("bg-done!", move || i < step.get())
+                                class=(["bg-leaf!", "border-ink!", "scale-110", "shadow-btn"], move || step.get() == i)
                             >{i + 1}</span>
-                            <span class="mt-1 block text-xs">{lesson.with_value(|l| l.steps[i].short.clone())}</span>
+                            <span
+                                class="mt-1 block min-h-[30px] px-0.5 text-[11.5px] leading-[1.3] text-mute max-lg:hidden"
+                                class=(["font-bold", "text-ink!"], move || step.get() == i)
+                            >{lesson.with_value(|l| l.steps[i].short.clone())}</span>
                         </button>
                     </li>
                 }).collect_view()}
             </ol>
+            <p class="mt-1.5 text-center text-xs font-bold lg:hidden">{move || lesson.with_value(|l| l.steps[step.get()].short.clone())}</p>
         </nav>
     }
 }
 
+/// 이전 단계와 견주어 새로 나타난 블록(+), 사라진 블록(-), 바뀐 지표(~)
+fn changes(l: &Lesson, index: usize) -> Vec<(&'static str, String)> {
+    let Some(before) = index.checked_sub(1).map(|i| &l.steps[i]) else { return Vec::new() };
+    let now = &l.steps[index];
+    let only = |a: &Step, b: &Step| {
+        l.nodes.iter().filter(|n| a.show.contains(&n.id) && !b.show.contains(&n.id)).map(|n| n.label.clone()).collect::<Vec<_>>().join(", ")
+    };
+    let blocks = [("+", only(now, before)), ("-", only(before, now))].into_iter().filter(|(_, names)| !names.is_empty());
+    let values = l.metrics.iter().filter_map(|m| {
+        let (a, b) = (before.metrics.get(&m.id)?, now.metrics.get(&m.id)?);
+        (a != b).then(|| ("~", format!("{}: {a} → {b}", m.label)))
+    });
+    blocks.chain(values).collect()
+}
+
 #[component]
-fn StepText(step: Step, label: String, ui: StoredValue<Ui>) -> impl IntoView {
-    let kind = ui.with_value(|u| u.kind(step.kind).to_string());
-    let key_label = ui.with_value(|u| u.key.clone());
+fn StepText(lesson: StoredValue<Lesson>, index: usize, label: String, ui: StoredValue<Ui>) -> impl IntoView {
+    let (step, diff) = lesson.with_value(|l| (l.steps[index].clone(), changes(l, index)));
+    let ui = ui.get_value();
+    let kind = ui.kind(step.kind).to_string();
     view! {
-        <div class="flex justify-between text-sm font-bold">
-            <span>{label}</span>
-            <span class=format!("rounded-full px-3 text-stone-900 {}", theme::badge(step.kind))>{kind}</span>
+        <div class="flex items-center justify-between pb-[3px]">
+            <span class="cap">{label}</span>
+            <span class=format!("pill text-[10.5px]! font-extrabold! uppercase {}", theme::badge(step.kind))>{kind}</span>
         </div>
-        <h2 class="my-3 text-xl font-bold">{step.title}</h2>
-        {step.body.into_iter().map(|p| view! { <p class="mb-3 leading-relaxed">{p}</p> }).collect_view()}
+        <h2 class="mt-2 mb-2 text-[19px] leading-[1.25] font-extrabold">{step.title}</h2>
+        {step.body.into_iter().map(|p| view! { <p class="mb-2.5 text-[12.8px] leading-[1.65] text-soft">{p}</p> }).collect_view()}
         {step.key.map(|k| view! {
-            <p class="mb-3 rounded-lg bg-tip p-3"><b>{key_label}": "</b>{k}</p>
+            <div class="mb-3 flex gap-2.5 rounded-[10px] border-[0.5px] border-line bg-tip p-2.5">
+                <span class="grid size-6 shrink-0 place-items-center rounded-lg border border-edge bg-leaf"><Icon d=BULB /></span>
+                <div>
+                    <p class="text-[10px] font-extrabold text-mute uppercase">{ui.key}</p>
+                    <p class="text-[12.2px] leading-[1.55] text-soft">{k}</p>
+                </div>
+            </div>
+        })}
+        {(!diff.is_empty()).then(|| view! {
+            <p class="cap text-[11.5px]! text-mute">{ui.changed}</p>
+            <ul class="mt-1.5 mb-3">
+                {diff.into_iter().map(|(sign, text)| {
+                    let look = match sign { "+" => "bg-solution", "-" => "bg-problem", _ => "bg-recap" };
+                    view! {
+                        <li class="flex gap-[7px] py-px text-xs leading-[1.45]">
+                            <b class=format!("mt-0.5 grid size-3.5 shrink-0 place-items-center rounded text-[11px] {look}")>{sign}</b>{text}
+                        </li>
+                    }
+                }).collect_view()}
+            </ul>
+        })}
+        {step.source.map(|s| view! {
+            <p class="mb-3 flex items-center gap-1.5 text-[11.5px] font-semibold text-mute"><Icon d=BOOK />{ui.source}": "{s}</p>
         })}
     }
 }
 
 #[component]
-fn QuizCard(quiz: Quiz, verdict: (String, String)) -> impl IntoView {
+pub fn QuizCard(quiz: Quiz, verdict: (String, String)) -> impl IntoView {
     let (picked, set_picked) = signal(None::<usize>);
     let answer = quiz.answer;
     view! {
-        <div class=CARD>
-            <h3 class="mb-3 font-bold">{quiz.q}</h3>
+        <div class="mb-4 border-t border-line pt-3">
+            <h3 class="mb-2 text-[12.8px] leading-[1.5] font-bold">{quiz.q}</h3>
             {quiz.choices.into_iter().enumerate().map(|(i, c)| view! {
                 <button
-                    class="mb-2 block w-full rounded-lg border border-line px-3 py-2 text-left"
-                    class=("bg-leaf", move || picked.get().is_some() && i == answer)
-                    class=("bg-bad", move || picked.get() == Some(i) && i != answer)
+                    class="mb-1.5 block w-full rounded-lg border border-line bg-card px-2.5 py-1.5 text-left text-xs enabled:hover:border-edge"
+                    class=("bg-leaf!", move || picked.get().is_some() && i == answer)
+                    class=("bg-bad!", move || picked.get() == Some(i) && i != answer)
                     disabled=move || picked.get().is_some()
                     on:click=move |_| set_picked.set(Some(i))
                 >{format!("{}. {c}", i + 1)}</button>
             }).collect_view()}
             {move || picked.get().map(|p| view! {
-                <p class="text-sm"><b>{if p == answer { verdict.0.clone() } else { verdict.1.clone() }}" "</b>{quiz.why.clone()}</p>
+                <p class="text-xs leading-[1.6] text-soft"><b>{if p == answer { verdict.0.clone() } else { verdict.1.clone() }}" "</b>{quiz.why.clone()}</p>
             })}
         </div>
     }

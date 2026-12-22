@@ -6,6 +6,7 @@ use std::collections::HashSet;
 
 const DONE_KEY: &str = "done-lessons";
 const LANG_KEY: &str = "lang";
+const THEME_KEY: &str = "theme";
 
 /// 주소 끝의 `#/레슨id/단계` 를 읽는다. 단계가 없거나 숫자가 아니면 1
 fn parse_hash(hash: &str) -> (String, usize) {
@@ -54,6 +55,26 @@ pub fn read_lang() -> Lang {
 
 pub fn write_lang(lang: Lang) {
     write(LANG_KEY, lang.code());
+}
+
+/// 고른 적이 없으면 컴퓨터의 설정을 따른다
+pub fn read_dark() -> bool {
+    match read(THEME_KEY).as_str() {
+        "dark" => true,
+        "light" => false,
+        _ => window().match_media("(prefers-color-scheme: dark)").ok().flatten().is_some_and(|m| m.matches()),
+    }
+}
+
+pub fn write_dark(dark: bool) {
+    write(THEME_KEY, if dark { "dark" } else { "light" });
+}
+
+/// 글자를 입력하는 중이거나 키보드로 버튼에 초점을 둔 상태인지. 이때는 단축키가 끼어들지 않는다
+pub fn is_typing(space: bool) -> bool {
+    document().active_element().is_some_and(|e| {
+        e.tag_name() == "INPUT" || (space && e.matches(":focus-visible").unwrap_or(false))
+    })
 }
 
 #[cfg(test)]

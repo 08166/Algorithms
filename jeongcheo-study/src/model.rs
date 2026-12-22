@@ -22,15 +22,37 @@ pub struct Ui {
     pub next_lesson: String,
     pub last: String,
     pub key: String,
+    pub source: String,
     pub learn: String,
     pub hint: String,
     pub correct: String,
     pub wrong: String,
     pub scene: String,
+    pub search: String,
+    pub no_result: String,
+    pub theme: String,
+    pub language: String,
+    pub code: String,
+    pub count: String,
+    pub minutes: String,
+    pub steps: String,
+    pub changed: String,
+    pub learn_tab: String,
+    pub practice: Page,
+    pub textbook: Page,
+    pub cheatsheets: Page,
     pub problem: String,
     pub idea: String,
     pub solution: String,
     pub recap: String,
+}
+
+/// 레슨이 아닌 화면의 메뉴 이름, 제목, 소개
+#[derive(Deserialize, Clone)]
+pub struct Page {
+    pub name: String,
+    pub title: String,
+    pub intro: String,
 }
 
 impl Ui {
@@ -105,6 +127,8 @@ pub struct Step {
     pub title: String,
     pub body: Vec<String>,
     pub key: Option<String>,
+    /// 대조할 책의 위치. 예: SECTION 01, 1-25쪽
+    pub source: Option<String>,
     #[serde(default)]
     pub metrics: HashMap<String, String>,
     pub show: Vec<String>,

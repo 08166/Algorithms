@@ -21,9 +21,33 @@ impl Lang {
 
 /// 레슨을 추가할 때는 JSON을 만들고 여기에 한 줄만 더한다
 const FILES: &[&str] = &[
+    include_str!("../lessons/os-concepts.json"),
+    include_str!("../lessons/raid.json"),
     include_str!("../lessons/process-state.json"),
+    include_str!("../lessons/threads.json"),
+    include_str!("../lessons/synchronization.json"),
+    include_str!("../lessons/deadlock.json"),
     include_str!("../lessons/cpu-scheduling.json"),
+    include_str!("../lessons/scheduling-queues.json"),
+    include_str!("../lessons/unix-structure.json"),
+    include_str!("../lessons/os-commands.json"),
+    include_str!("../lessons/memory-management.json"),
+    include_str!("../lessons/virtual-memory.json"),
     include_str!("../lessons/page-replacement.json"),
+    include_str!("../lessons/locality-thrashing.json"),
+    include_str!("../lessons/data-communication.json"),
+    include_str!("../lessons/network-overview.json"),
+    include_str!("../lessons/media-access.json"),
+    include_str!("../lessons/network-devices.json"),
+    include_str!("../lessons/switching.json"),
+    include_str!("../lessons/osi-layers.json"),
+    include_str!("../lessons/error-control.json"),
+    include_str!("../lessons/tcp-ip.json"),
+    include_str!("../lessons/ip-addressing.json"),
+    include_str!("../lessons/routing.json"),
+    include_str!("../lessons/traffic-control.json"),
+    include_str!("../lessons/disk-scheduling.json"),
+    include_str!("../lessons/dev-environment.json"),
     include_str!("../lessons/transaction.json"),
 ];
 

@@ -24,7 +24,7 @@ trunk serve --open
 
 화면에 보이는 문구는 `{"en": "...", "ko": "..."}`로 적습니다. 두 언어가 같으면 문자열 하나로 적어도 됩니다. 버튼 같은 공통 문구는 `lessons/ui.json`에 있습니다.
 
-레슨은 단계(`steps`)로, 단계는 차례로 재생되는 장면(`frames`)으로 이루어집니다. 장면에는 토큰의 위치(`at`)와 말풍선(`notes`)을 적습니다.
+레슨은 단계(`steps`)로, 단계는 차례로 재생되는 장면(`frames`)으로 이루어집니다. 장면에는 토큰의 위치(`at`)와 말풍선(`notes`)을 적습니다. `source`에는 대조할 교재의 위치를 적습니다.
 
 ## 코드 구조
 
@@ -35,5 +35,9 @@ trunk serve --open
 | `src/browser.rs` | 주소창과 브라우저 저장소 |
 | `src/player.rs` | 장면 재생, 일시 정지, 다시 보기 |
 | `src/theme.rs` | 색 |
-| `src/scene.rs`, `src/lesson.rs`, `src/menu.rs` | 화면 |
+| `src/scene.rs` | 입체 다이어그램 |
+| `src/header.rs`, `src/menu.rs`, `src/lesson.rs`, `src/pages.rs` | 화면 |
+| `src/icon.rs` | 아이콘 |
 | `src/main.rs` | 전체 조립 |
+
+글꼴은 JetBrains Mono(SIL Open Font License, `fonts/OFL.txt`)입니다.

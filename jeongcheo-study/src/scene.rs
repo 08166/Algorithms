@@ -3,7 +3,8 @@ use leptos::{prelude::*, svg, wasm_bindgen::JsCast, web_sys::SvgsvgElement};
 
 const CX: f64 = 46.0; // 격자 한 칸의 가로 절반
 const CY: f64 = 25.0; // 격자 한 칸의 세로 절반
-const H: f64 = 26.0; // 블록 높이
+const H: f64 = 34.0; // 블록 높이
+const OUTLINE: &str = "#1d1b18";
 
 /// 바닥 격자 좌표를 화면 좌표로 바꾼다 (아이소메트릭 투영)
 fn iso(x: f64, y: f64) -> (f64, f64) {
@@ -29,60 +30,155 @@ fn center(n: &Node) -> (f64, f64) {
     spot(n, (n.w - 1.0) / 2.0)
 }
 
-/// 블록 바닥의 가운데. 선은 바닥을 따라 지나간다
-fn floor(n: &Node) -> (f64, f64) {
-    (n.x + n.w / 2.0, n.y + 0.5)
+/// 바닥 격자를 따라 한 번 꺾어 가는 길: 출발, 꺾는 곳, 도착.
+/// 양 끝은 블록에 가려지지 않는 곳까지 물러난다
+fn route(l: &Lesson, f: &Flow) -> [(f64, f64); 3] {
+    let (from, to) = (find(l, &f.from), find(l, &f.to));
+    let (a, b) = ((from.x + from.w / 2.0, from.y + 0.5), (to.x + to.w / 2.0, to.y + 0.5));
+    let bend = (b.0, a.1);
+    let start = if a.0 == b.0 { leave(a, b, from) } else { leave(a, bend, from) };
+    let end = if a.1 == b.1 { leave(b, a, to) } else { leave(b, bend, to) };
+    [iso(start.0, start.1), iso(bend.0, bend.1), iso(end.0, end.1)]
 }
 
-/// 바닥 격자를 따라 한 번 꺾어 가는 길: 출발, 꺾는 곳, 도착
-fn route(l: &Lesson, f: &Flow) -> [(f64, f64); 3] {
-    let (a, b) = (floor(find(l, &f.from)), floor(find(l, &f.to)));
-    [iso(a.0, a.1), iso(b.0, a.1), iso(b.0, b.1)]
+/// 블록 가운데 p에서 q 쪽으로 나가다 블록 밖으로 나온 곳.
+/// 뒤쪽(좌표가 작아지는 쪽)은 블록 높이만큼 더 가려진다
+fn leave(p: (f64, f64), q: (f64, f64), n: &Node) -> (f64, f64) {
+    let (dx, dy) = (q.0 - p.0, q.1 - p.1);
+    let far = dx.abs() + dy.abs();
+    let half = if dy == 0.0 { n.w / 2.0 } else { 0.5 };
+    let hidden = if dx + dy < 0.0 { H / (2.0 * CY) } else { 0.0 };
+    let t = ((half + hidden + 0.1) / far.max(0.01)).min(0.85);
+    (p.0 + dx * t, p.1 + dy * t)
+}
+
+/// 꺾은선의 모서리를 둥글린 경로
+fn smooth([p, q, r]: [(f64, f64); 3]) -> String {
+    let near = |to: (f64, f64)| {
+        let d = (to.0 - q.0).hypot(to.1 - q.1);
+        let t = if d < 1.0 { 0.0 } else { (12.0 / d).min(0.5) };
+        (q.0 + (to.0 - q.0) * t, q.1 + (to.1 - q.1) * t)
+    };
+    let (a, b) = (near(p), near(r));
+    format!("M{:.1} {:.1}L{:.1} {:.1}Q{:.1} {:.1} {:.1} {:.1}L{:.1} {:.1}", p.0, p.1, a.0, a.1, q.0, q.1, b.0, b.1, r.0, r.1)
+}
+
+/// 모서리를 둥글린 다각형
+fn rounded(corners: &[(f64, f64)], radius: f64) -> String {
+    let n = corners.len();
+    let toward = |a: (f64, f64), b: (f64, f64)| {
+        let t = radius / (b.0 - a.0).hypot(b.1 - a.1);
+        (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t)
+    };
+    let path: String = (0..n)
+        .map(|i| {
+            let c = corners[i];
+            let (a, b) = (toward(c, corners[(i + n - 1) % n]), toward(c, corners[(i + 1) % n]));
+            format!("{}{:.1} {:.1}Q{:.1} {:.1} {:.1} {:.1}", if i == 0 { "M" } else { "L" }, a.0, a.1, c.0, c.1, b.0, b.1)
+        })
+        .collect();
+    path + "Z"
 }
 
 fn find<'a>(l: &'a Lesson, id: &str) -> &'a Node {
     l.nodes.iter().find(|n| n.id == id).expect("없는 블록 id")
 }
 
-fn block(l: StoredValue<Lesson>, step: Memo<usize>, frame: Memo<Frame>, n: Node) -> impl IntoView {
+/// 블록 이름. 앞면에 들어가면 면을 따라 적고, 넘치면 블록 아래 바닥에 적는다
+fn name(n: &Node) -> impl IntoView + use<> {
+    const SIZE: f64 = 12.5;
+    let room = if n.w > 1.0 { n.w * CX } else { 2.0 * CX } - 10.0;
+    let size = (SIZE * room / text_width(&n.label, SIZE)).min(SIZE);
+    let inside = size >= 9.0;
+    let (cx, cy) = center(n);
+    let place = if inside && n.w > 1.0 {
+        let (x, y) = iso(n.x + n.w / 2.0, n.y + 1.0);
+        format!("matrix(1 {:.3} 0 1 {x:.1} {:.1})", CY / CX, y - H / 2.0 + 4.0)
+    } else if inside {
+        format!("translate({cx:.1} {:.1})", cy + CY + 13.0)
+    } else {
+        format!("translate({cx:.1} {:.1})", cy + H + n.w * CY + 16.0)
+    };
+    view! {
+        <text
+            transform=place
+            text-anchor="middle"
+            font-size=if inside { size } else { 11.5 }
+            font-weight="700"
+            fill=inside.then_some(OUTLINE)
+            class=if inside { "" } else { "fill-ink stroke-stage" }
+            stroke-width=if inside { "0" } else { "4" }
+            paint-order="stroke"
+        >{n.label.clone()}</text>
+    }
+}
+
+fn block(l: StoredValue<Lesson>, step: Memo<usize>, n: Node) -> impl IntoView {
     let (a, b) = (n.x + n.w, n.y + 1.0);
     let up = |(x, y): (f64, f64)| (x, y - H);
     let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
+    let shape = rounded(&[up(back), up(right), right, front, left, up(left)], 9.0);
     let top = points(&[up(back), up(right), up(front), up(left)]);
     let wall_l = points(&[up(left), up(front), front, left]);
     let wall_r = points(&[up(front), up(right), right, front]);
-    let (cx, cy) = center(&n);
-    let label_y = cy + H + n.w.max(1.0) * CY + 22.0;
-    let width = text_width(&n.label, 13.0) + 20.0;
-    let color = theme::hex(n.color);
+    let edges = points(&[up(left), up(front), up(right)]);
+    let shadow = rounded(&[back, right, front, left].map(|(x, y)| (x, y + 7.0)), 9.0);
+    let clip = format!("block-{}", n.id);
 
     let id = n.id.clone();
     let shown = move || l.with_value(|l| l.steps[step.get()].show.contains(&id));
-    let id = n.id.clone();
-    let note = Memo::new(move |_| frame.with(|f| f.notes.get(&id).cloned()));
 
     view! {
         <g class="move" style:opacity=move || if shown() { "1" } else { "0" }>
-            <g stroke="#1f1d1a" stroke-width="2" stroke-linejoin="round" fill=color>
-                <polygon points=wall_l style="filter:brightness(.82)" />
-                <polygon points=wall_r style="filter:brightness(.92)" />
-                <polygon points=top />
+            <path d=shadow fill="#000" opacity="0.13" />
+            <clipPath id=clip.clone()><path d=shape.clone() /></clipPath>
+            <g clip-path=format!("url(#{clip})")>
+                <path d=shape.clone() fill=theme::hex(n.color) />
+                <polygon points=wall_l fill="#5a3c14" opacity="0.1" />
+                <polygon points=wall_r fill="#5a3c14" opacity="0.2" />
+                <polygon points=top fill="url(#shine)" />
+                <polyline points=edges fill="none" stroke="#fff" stroke-opacity="0.65" stroke-width="1.5" />
+                <line x1=front.0 y1=front.1 - H x2=front.0 y2=front.1 stroke="#fff" stroke-opacity="0.45" stroke-width="1.5" />
             </g>
-            <g transform=format!("translate({cx:.1} {label_y:.1})") text-anchor="middle">
-                <rect x=-width / 2.0 y="-14" width=width height="24" rx="12" class="fill-card stroke-ink" stroke-width="1.5" />
-                <text y="3" font-size="13" font-weight="700" class="fill-ink">{n.label.clone()}</text>
-            </g>
-            {move || note.get().map(|t| {
-                let w = text_width(&t, 12.0) + 18.0;
-                view! {
-                    <g transform=format!("translate({cx:.1} {:.1})", cy - 48.0) text-anchor="middle">
-                        <rect x=-w / 2.0 y="-15" width=w height="24" rx="6" class="fill-ink" />
-                        <text y="2" font-size="12" font-weight="600" class="fill-card">{t}</text>
-                    </g>
-                }
-            })}
+            <path d=shape fill="none" stroke=OUTLINE stroke-width="1.8" />
+            {name(&n)}
         </g>
     }
+}
+
+/// 말풍선의 가운데와 폭. 긴 블록에서는 윗면의 토큰을 가리지 않게 더 높이 띄운다
+fn note_box(n: &Node, text: &str) -> (f64, f64, f64) {
+    let (cx, cy) = center(n);
+    let w = text_width(text, 12.0) + 18.0;
+    let lift = (w / 2.0).min((n.w - 1.0) * CX / 2.0) * CY / CX;
+    (cx, cy - 46.0 - lift, w)
+}
+
+/// 레슨의 블록, 말풍선, 이름이 모두 들어가는 화면 범위. 작은 화면에서도 그림이 크게 보이게 한다
+fn frame_box(l: &Lesson) -> String {
+    let (mut x1, mut x2, mut y1, mut y2) = (-230.0_f64, 230.0_f64, 0.0_f64, 150.0_f64);
+    let mut fit = |x: f64, y: f64, half: f64| {
+        (x1, x2) = (x1.min(x - half), x2.max(x + half));
+        (y1, y2) = (y1.min(y), y2.max(y));
+    };
+    for n in &l.nodes {
+        let (cx, cy) = center(n);
+        let (back, right, left) = (iso(n.x, n.y), iso(n.x + n.w, n.y), iso(n.x, n.y + 1.0));
+        fit(back.0, back.1 - H - 6.0, 0.0);
+        fit(right.0, right.1, 0.0);
+        fit(left.0, left.1, 0.0);
+        fit(cx, cy + H + n.w * CY + 24.0, text_width(&n.label, 11.5) / 2.0);
+    }
+    for s in &l.steps {
+        for (id, text) in s.frames.iter().flat_map(|f| &f.notes) {
+            let (x, y, w) = note_box(find(l, id), text);
+            fit(x, y - 16.0, w / 2.0);
+        }
+        for (x, y) in s.flows.iter().flat_map(|f| route(l, f)) {
+            fit(x, y, 6.0);
+        }
+    }
+    format!("{:.0} {:.0} {:.0} {:.0}", x1 - 12.0, y1 - 6.0, x2 - x1 + 24.0, y2 - y1 + 12.0)
 }
 
 #[component]
@@ -102,10 +198,11 @@ pub fn Scene(
         }
     });
 
-    let grid = (-3..=9)
+    let view_box = lesson.with_value(frame_box);
+    let grid = (-20..=44)
         .flat_map(|i| {
-            let i = i as f64;
-            [(iso(i, -3.0), iso(i, 9.0)), (iso(-3.0, i), iso(9.0, i))]
+            let i = i as f64 / 2.0;
+            [(iso(i, -10.0), iso(i, 22.0)), (iso(-10.0, i), iso(22.0, i))]
         })
         .map(|((x1, y1), (x2, y2))| view! { <line x1=x1 y1=y1 x2=x2 y2=y2 /> })
         .collect_view();
@@ -113,7 +210,7 @@ pub fn Scene(
     // 뒤에 있는 블록부터 그려야 앞 블록이 위에 겹친다
     let mut nodes = lesson.with_value(|l| l.nodes.clone());
     nodes.sort_by(|a, b| (a.x + a.y).total_cmp(&(b.x + b.y)));
-    let blocks = nodes.into_iter().map(|n| block(lesson, step, frame, n)).collect_view();
+    let blocks = nodes.into_iter().map(|n| block(lesson, step, n)).collect_view();
 
     let flows = move || {
         lesson.with_value(|l| {
@@ -121,21 +218,39 @@ pub fn Scene(
                 .flows
                 .iter()
                 .map(|f| {
-                    let [p, q, r] = route(l, f);
-                    let path = format!("M{:.1} {:.1}L{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, q.0, q.1, r.0, r.1);
+                    let path = smooth(route(l, f));
                     let dots = ["0s", "-1.1s"].map(|begin| {
                         view! {
-                            <circle r="6" fill=theme::hex(f.color) stroke="#1f1d1a" stroke-width="1.5">
+                            <circle r="4.6" fill=theme::hex(f.color) stroke=OUTLINE stroke-width="1.3">
                                 <animateMotion dur="2.2s" begin=begin repeatCount="indefinite" path=path.clone() />
                             </circle>
                         }
                     });
                     view! {
-                        <path d=path.clone() class="stroke-ink" stroke-width="2" stroke-linejoin="round" fill="none" />
+                        <path d=path.clone() class="stroke-ink" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
                         <g class="flow">{dots.into_iter().collect_view()}</g>
                     }
                 })
                 .collect_view()
+        })
+    };
+
+    let notes = move || {
+        lesson.with_value(|l| {
+            frame.with(|f| {
+                f.notes
+                    .iter()
+                    .map(|(id, text)| {
+                        let (x, y, w) = note_box(find(l, id), text);
+                        view! {
+                            <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
+                                <rect x=-w / 2.0 y="-15" width=w height="23" rx="7" class="fill-card stroke-edge" stroke-width="1.2" />
+                                <text y="1" font-size="12" font-weight="600" class="fill-ink">{text.clone()}</text>
+                            </g>
+                        }
+                    })
+                    .collect_view()
+            })
         })
     };
 
@@ -152,8 +267,8 @@ pub fn Scene(
                     let w = text_width(&t, 12.0) + 18.0;
                     Some(view! {
                         <g transform=format!("translate({:.1} {:.1})", (a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0) text-anchor="middle">
-                            <rect x=-w / 2.0 y="-13" width=w height="24" rx="12" class="fill-card stroke-ink" />
-                            <text y="4" font-size="12" class="fill-ink">{t}</text>
+                            <rect x=-w / 2.0 y="-11" width=w height="21" rx="7" class="fill-card stroke-edge" stroke-width="1.1" />
+                            <text y="4" font-size="11.5" font-weight="600" class="fill-ink">{t}</text>
                         </g>
                     })
                 })
@@ -188,20 +303,37 @@ pub fn Scene(
                     style:opacity=move || if place.get().is_some() { "1" } else { "0" }
                     text-anchor="middle"
                 >
-                    <rect x=-w / 2.0 y="-15" width=w height="26" rx="13" fill=theme::hex(t.color) stroke="#1f1d1a" stroke-width="2" />
-                    <text y="3" font-size="13" font-weight="700" fill="#1f1d1a">{t.label}</text>
+                    <rect x=-w / 2.0 y="-15" width=w height="26" rx="13" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.6" />
+                    <text y="3" font-size="12.5" font-weight="700" fill=OUTLINE>{t.label}</text>
                 </g>
             }
         })
         .collect_view();
 
     view! {
-        <svg node_ref=svg_ref viewBox="-350 -105 700 400" class="w-full" role="img" aria-label=label>
-            <g class="stroke-line" stroke-opacity="0.6">{grid}</g>
+        <svg node_ref=svg_ref viewBox=view_box class="size-full overflow-visible" role="img" aria-label=label>
+            <defs>
+                <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0.75" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0.15" />
+                </linearGradient>
+                <radialGradient id="fade">
+                    <stop offset="0.45" stop-color="#fff" />
+                    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+                <mask id="floor" maskUnits="userSpaceOnUse" x="-520" y="-230" width="1040" height="640">
+                    <ellipse cx="0" cy="90" rx="520" ry="320" fill="url(#fade)" />
+                </mask>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0.5L10 5L0 9.5z" class="fill-ink" />
+                </marker>
+            </defs>
+            <g mask="url(#floor)" class="stroke-gridline" stroke-opacity="0.55">{grid}</g>
             {flows}
             {blocks}
             {labels}
             {tokens}
+            {notes}
         </svg>
     }
 }

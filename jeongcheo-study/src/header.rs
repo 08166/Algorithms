@@ -1,0 +1,127 @@
+use crate::{content::Lang, icon::*, model::{Lesson, Ui}};
+use leptos::{ev, html, prelude::*};
+
+const REPO: &str = "https://github.com/08166/Algorithms";
+const MAX_RESULTS: usize = 8;
+
+/// 위쪽 줄: 로고, 화면 이동, 검색, 언어, 밝기
+#[component]
+pub fn Header(
+    lessons: StoredValue<Vec<Lesson>>,
+    page: Memo<String>,
+    learn_link: Memo<String>,
+    lang: RwSignal<Lang>,
+    dark: RwSignal<bool>,
+    menu_open: RwSignal<bool>,
+    ui: Ui,
+) -> impl IntoView {
+    let (first, second) = ui.site.split_once(' ').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or_default();
+    let tabs = [("practice", PENCIL, ui.practice.name.clone()), ("textbook", MAP, ui.textbook.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
+    let is_learn = Memo::new(move |_| page.get().is_empty());
+
+    view! {
+        <header class="sticky top-0 z-30 flex h-[47px] shrink-0 items-center gap-2 bg-paper px-3 shadow-card lg:px-5">
+            <button class="field px-[7px] xl:hidden" aria-label=ui.menu aria-expanded=move || menu_open.get().to_string() on:click=move |_| menu_open.update(|o| *o = !*o)><Icon d=MENU /></button>
+            <a href="#/" class="flex items-center gap-2 text-base font-extrabold whitespace-nowrap lg:text-[19px]">
+                <Logo /><span class="max-[400px]:hidden">{first}" "<span class="mark">{second}</span></span>
+            </a>
+            <nav class="hidden gap-3 lg:ml-10 lg:flex">
+                <a class="tab" class=("on", move || is_learn.get()) href=move || learn_link.get()><Icon d=BOOK />{ui.learn_tab.clone()}</a>
+                {tabs.into_iter().map(|(id, icon, name)| view! {
+                    <a class="tab" class=("on", move || page.get() == id) href=format!("#/{id}")><Icon d=icon />{name}</a>
+                }).collect_view()}
+            </nav>
+            <div class="ml-auto flex items-center gap-2">
+                <Search lessons=lessons label=ui.search.clone() empty=ui.no_result.clone() />
+                <Languages lang=lang label=ui.language.clone() />
+                <button class="field px-[7px]" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| dark.update(|d| *d = !*d)>
+                    <Icon d=Signal::derive(move || if dark.get() { SUN } else { MOON }) />
+                </button>
+                <a href=REPO target="_blank" rel="noopener" class="hidden pl-1 leading-tight 2xl:block">
+                    <small class="block text-[9.5px] font-semibold text-mute">{ui.code.clone()}</small>
+                    <b class="mark text-[12.5px] font-extrabold">"GitHub"</b>
+                </a>
+            </div>
+        </header>
+    }
+}
+
+/// 언어 이름을 눌러 고르는 목록
+#[component]
+fn Languages(lang: RwSignal<Lang>, label: String) -> impl IntoView {
+    let (open, set_open) = signal(false);
+    view! {
+        <div class="relative" on:focusout=move |e| if e.related_target().is_none() { set_open.set(false) }>
+            <button class="field px-2.5 text-[12.5px] font-bold" aria-label=label.clone() aria-expanded=move || open.get().to_string() on:click=move |_| set_open.update(|o| *o = !*o)>
+                <Icon d=GLOBE />{move || lang.get().code().to_uppercase()}<Icon d=DOWN />
+            </button>
+            <div class="absolute right-0 mt-2 w-44 rounded-[14px] border border-edge bg-panel p-2 shadow-card" class:hidden=move || !open.get()>
+                <p class="px-2 pb-1 text-[10.5px] font-extrabold text-mute uppercase">{label}</p>
+                {[(Lang::En, "English"), (Lang::Ko, "한국어")].map(|(l, name)| view! {
+                    <button
+                        class="flex w-full items-center gap-2 rounded-[9px] border border-transparent p-1.5 text-[12.5px] font-bold hover:bg-card"
+                        class=(["border-leafy", "bg-done"], move || lang.get() == l)
+                        on:click=move |_| lang.set(l)
+                    ><span class="rounded-[7px] border border-edge bg-card px-1.5 text-[11px]">{l.code().to_uppercase()}</span>{name}</button>
+                }).into_iter().collect_view()}
+            </div>
+        </div>
+    }
+}
+
+/// 레슨 이름, 단계 이름, 핵심 문장에서 찾는다
+#[component]
+fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> impl IntoView {
+    let (query, set_query) = signal(String::new());
+    let input = NodeRef::<html::Input>::new();
+    let keys = window_event_listener(ev::keydown, move |e| {
+        if (e.meta_key() || e.ctrl_key()) && e.code() == "KeyK" {
+            e.prevent_default();
+            if let Some(i) = input.get() { let _ = i.focus(); }
+        }
+    });
+    on_cleanup(move || keys.remove());
+
+    let results = move || {
+        let q = query.get().trim().to_lowercase();
+        if q.is_empty() { return None; }
+        let has = |text: &str| text.to_lowercase().contains(&q);
+        Some(lessons.with_value(|all| {
+            let names = all.iter().filter(|l| has(&l.title)).map(|l| (l.title.clone(), l.subtitle.clone(), format!("#/{}/1", l.id)));
+            let steps = all.iter().flat_map(|l| {
+                l.steps.iter().enumerate()
+                    .filter(|(_, s)| has(&s.title) || has(&s.short) || s.key.as_deref().is_some_and(&has))
+                    .map(|(i, s)| (s.title.clone(), l.title.clone(), format!("#/{}/{}", l.id, i + 1)))
+            });
+            names.chain(steps).take(MAX_RESULTS).collect::<Vec<_>>()
+        }))
+    };
+
+    view! {
+        <div class="relative">
+            <label class="field w-9 px-2.5 focus-within:w-44 focus-within:border-edge md:w-52 md:focus-within:w-52 2xl:w-[284px] 2xl:focus-within:w-[284px]">
+                <Icon d=SEARCH />
+                <input
+                    node_ref=input
+                    class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-mute"
+                    placeholder=label.clone()
+                    aria-label=label
+                    prop:value=move || query.get()
+                    on:input=move |e| set_query.set(event_target_value(&e))
+                    on:keydown=move |e| if e.key() == "Escape" { set_query.set(String::new()) }
+                />
+                <kbd class="hidden rounded border-[0.5px] border-line bg-panel px-1 text-[11px] font-semibold text-mute md:block">"⌘K"</kbd>
+            </label>
+            {move || results().map(|list| view! {
+                <ul class="absolute right-0 mt-2 max-h-[70vh] w-80 overflow-y-auto rounded-[14px] border border-edge bg-panel p-2 shadow-card">
+                    {list.is_empty().then(|| view! { <li class="p-2 text-mute">{empty.clone()}</li> })}
+                    {list.into_iter().map(|(title, sub, href)| view! {
+                        <li><a href=href class="block rounded-[9px] p-2 hover:bg-leaf" on:click=move |_| set_query.set(String::new())>
+                            <b class="block">{title}</b><span class="text-[11px] text-mute">{sub}</span>
+                        </a></li>
+                    }).collect_view()}
+                </ul>
+            })}
+        </div>
+    }
+}
