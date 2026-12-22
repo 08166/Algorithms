@@ -55,8 +55,7 @@
       },
       "metrics": {"ref": "1 2 3 1 4 1 2"},
       "show": ["disk", "mem", "cpu"],
-      "frames": [{"at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}}],
-      "source": "CH 01, SECTION 07, p. 1-55"
+      "frames": [{"at": {"p1": ["disk", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}}]
     },
     {
       "short": {"en": "Page fault", "ko": "페이지 부재"},
@@ -92,8 +91,7 @@
         {"at": {"p1": ["mem", 0], "p2": ["disk", 1], "p3": ["disk", 2], "p4": ["disk", 3]}, "bars": 1},
         {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["disk", 3]}, "bars": 2},
         {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]}, "bars": 3}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-57"
+      ]
     },
     {
       "short": {"en": "Page hit", "ko": "페이지 적중"},
@@ -129,8 +127,7 @@
           "bars": 4,
           "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-58"
+      ]
     },
     {
       "short": {"en": "No free frame", "ko": "빈 프레임 없음"},
@@ -157,8 +154,7 @@
           "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
           "notes": {"mem": {"en": "select a victim", "ko": "희생 페이지 선택"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": "FIFO",
@@ -202,8 +198,7 @@
         {"at": {"p1": ["disk", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["mem", 0]}, "bars": 5},
         {"at": {"p1": ["mem", 1], "p2": ["disk", 1], "p3": ["mem", 2], "p4": ["mem", 0]}, "bars": 6},
         {"at": {"p1": ["mem", 1], "p2": ["mem", 2], "p3": ["disk", 2], "p4": ["mem", 0]}, "bars": 7}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": "LRU",
@@ -251,8 +246,7 @@
           "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}}
         },
         {"at": {"p1": ["mem", 0], "p2": ["mem", 2], "p3": ["disk", 2], "p4": ["mem", 1]}, "bars": 7}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": "OPT",
@@ -301,8 +295,7 @@
           "bars": 7,
           "notes": {"mem": {"en": "page 2: hit", "ko": "페이지 2 적중"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": "LFU",
@@ -331,8 +324,7 @@
           "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}
         },
         {"at": {"p1": ["mem", 0], "p4": ["mem", 1], "p3": ["mem", 2]}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": "NUR",
@@ -359,8 +351,7 @@
           "notes": {"mem": {"en": "victim: 3 (0,0)", "ko": "희생: 3 (0,0)"}}
         },
         {"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p4": ["mem", 2]}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": "SCR",
@@ -393,8 +384,7 @@
           "notes": {"mem": {"en": "victim: 2", "ko": "희생: 2"}}
         },
         {"at": {"p4": ["mem", 0], "p3": ["mem", 1], "p1": ["mem", 2]}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-59"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -416,8 +406,7 @@
       },
       "metrics": {"ref": "1 2 3 1 4 1 2"},
       "show": ["disk", "mem", "cpu"],
-      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["mem", 2]}}],
-      "source": "CH 01, SECTION 07, p. 1-58~1-59"
+      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["mem", 2]}}]
     }
   ],
   "quiz": [

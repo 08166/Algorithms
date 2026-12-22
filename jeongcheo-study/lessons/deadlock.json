@@ -44,8 +44,7 @@
         {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held by P1", "ko": "P1이 점유"}},
         {"from": "r2", "to": "p2", "color": "green", "label": {"en": "held by P2", "ko": "P2가 점유"}}
       ],
-      "frames": [{"at": {"a": ["r1", 0], "b": ["r2", 0]}}, {"at": {"a": ["p1", 0], "b": ["p2", 0]}}],
-      "source": "CH 01, SECTION 03, p. 1-36"
+      "frames": [{"at": {"a": ["r1", 0], "b": ["r2", 0]}}, {"at": {"a": ["p1", 0], "b": ["p2", 0]}}]
     },
     {
       "short": {"en": "Circular wait", "ko": "환형 대기"},
@@ -79,8 +78,7 @@
           "at": {"a": ["p1", 0], "b": ["p2", 0]},
           "notes": {"p1": {"en": "waits for R2", "ko": "R2 대기"}, "p2": {"en": "waits for R1", "ko": "R1 대기"}}
         }
-      ],
-      "source": "CH 01, SECTION 03, p. 1-33"
+      ]
     },
     {
       "short": {"en": "4 conditions", "ko": "4가지 조건"},
@@ -113,8 +111,7 @@
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p1": {"en": "hold and wait", "ko": "점유 및 대기"}}},
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"r2": {"en": "no preemption", "ko": "비선점"}}},
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p2": {"en": "circular wait", "ko": "환형 대기"}}}
-      ],
-      "source": "CH 01, SECTION 03, p. 1-33~1-34"
+      ]
     },
     {
       "short": {"en": "Prevention", "ko": "예방"},
@@ -142,8 +139,7 @@
         {"at": {"a": ["p1", 0], "b": ["r2", 0]}, "notes": {"p2": {"en": "waits for R1", "ko": "R1 대기"}}},
         {"at": {"a": ["p1", -0.3], "b": ["p1", 0.6]}, "notes": {"p1": {"en": "has both", "ko": "모두 할당"}}},
         {"at": {"a": ["p2", -0.3], "b": ["p2", 0.6]}, "notes": {"p2": {"en": "has both", "ko": "모두 할당"}}}
-      ],
-      "source": "CH 01, SECTION 03, p. 1-35"
+      ]
     },
     {
       "short": {"en": "Avoidance", "ko": "회피"},
@@ -172,8 +168,7 @@
           "at": {},
           "notes": {"p1": {"en": "delayed: unsafe", "ko": "지연: 불안전"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}
         }
-      ],
-      "source": "CH 01, SECTION 03, p. 1-35~1-36"
+      ]
     },
     {
       "short": {"en": "Detection", "ko": "발견과 회복"},
@@ -200,8 +195,7 @@
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p2": {"en": "cycle detected", "ko": "사이클 발견"}}},
         {"at": {"a": ["p1", 0], "b": ["r2", 0]}, "notes": {"p2": {"en": "terminated", "ko": "종료"}}},
         {"at": {"a": ["p1", -0.3], "b": ["p1", 0.6]}, "notes": {"p1": {"en": "has both", "ko": "모두 할당"}}}
-      ],
-      "source": "CH 01, SECTION 03, p. 1-36~1-37"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -229,8 +223,7 @@
         {"from": "p2", "to": "r1", "color": "red", "label": {"en": "request", "ko": "요청"}},
         {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
       ],
-      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}],
-      "source": "CH 01, SECTION 03, p. 1-33~1-37"
+      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}]
     }
   ],
   "quiz": [

@@ -50,8 +50,7 @@
         {"at": {"p1": ["mem", 0]}, "notes": {"mem": {"en": "reference 1", "ko": "1번째 참조"}}},
         {"at": {"p1": ["mem", 0]}, "notes": {"mem": {"en": "reference 2", "ko": "2번째 참조"}}},
         {"at": {"p1": ["mem", 0]}, "notes": {"mem": {"en": "reference 3", "ko": "3번째 참조"}}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-58"
+      ]
     },
     {
       "short": {"en": "Spatial", "ko": "공간 구역성"},
@@ -78,8 +77,7 @@
           "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]},
           "notes": {"mem": {"en": "array traversal", "ko": "배열 순회"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-58"
+      ]
     },
     {
       "short": {"en": "Working set", "ko": "워킹 셋"},
@@ -121,8 +119,7 @@
           },
           "notes": {"mem": {"en": "working set {4, 5, 6}", "ko": "워킹 셋 {4, 5, 6}"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-58"
+      ]
     },
     {
       "short": {"en": "Thrashing", "ko": "스래싱"},
@@ -166,8 +163,7 @@
           "at": {"p1": ["mem", 1], "p2": ["mem", 0], "p3": ["disk", 0]},
           "notes": {"cpu": {"en": "waits for the disk", "ko": "디스크 대기"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-58"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -186,8 +182,7 @@
       "metrics": {},
       "show": ["cpu", "mem", "disk"],
       "flows": [{"from": "cpu", "to": "mem", "color": "blue"}, {"from": "disk", "to": "mem", "color": "gray"}],
-      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]}}],
-      "source": "CH 01, SECTION 07, p. 1-58"
+      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]}}]
     }
   ],
   "quiz": [

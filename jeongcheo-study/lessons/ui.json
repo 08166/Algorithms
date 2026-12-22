@@ -35,7 +35,5 @@
   "changed": {"en": "What changed", "ko": "달라진 점"},
   "learn_tab": {"en": "Learn", "ko": "학습"},
   "practice": {"name": {"en": "Practice", "ko": "문제"}, "title": {"en": "Check what you learned", "ko": "배운 내용 확인하기"}, "intro": {"en": "One set of questions per lesson. Pick an answer to see the explanation.", "ko": "레슨마다 확인 문제가 있습니다. 답을 고르면 해설이 나옵니다."}},
-  "textbook": {"name": {"en": "Textbook", "ko": "교재 대조"}, "title": {"en": "Diagrams next to the textbook", "ko": "교재와 나란히 보기"}, "intro": {"en": "Which page of the textbook each step corresponds to. Open the book at that page and compare the flow.", "ko": "단계마다 교재의 어느 쪽에 해당하는지 적었습니다. 그 쪽을 펴고 흐름을 비교해 보세요."}},
-  "cheatsheets": {"name": {"en": "Cheatsheets", "ko": "요약"}, "title": {"en": "The course on a page", "ko": "한눈에 보는 핵심"}, "intro": {"en": "The key point of every step, grouped by lesson. Each line opens the step that shows it in motion.", "ko": "모든 단계의 핵심을 레슨별로 모았습니다. 누르면 움직임으로 보여 주는 단계가 열립니다."}},
-  "source": {"en": "Textbook", "ko": "교재"}
+  "cheatsheets": {"name": {"en": "Cheatsheets", "ko": "요약"}, "title": {"en": "The course on a page", "ko": "한눈에 보는 핵심"}, "intro": {"en": "The key point of every step, grouped by lesson. Each line opens the step that shows it in motion.", "ko": "모든 단계의 핵심을 레슨별로 모았습니다. 누르면 움직임으로 보여 주는 단계가 열립니다."}}
 }

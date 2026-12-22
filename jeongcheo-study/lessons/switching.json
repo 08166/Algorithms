@@ -69,8 +69,7 @@
         {"at": {"d1": ["t1", 0], "d2": ["t3", 0]}},
         {"at": {"d1": ["mux", -0.35], "d2": ["mux", 0.35]}, "notes": {"mux": {"en": "combine", "ko": "다중화"}}},
         {"at": {"d1": ["host", -0.35], "d2": ["host", 0.35]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-71"
+      ]
     },
     {
       "short": {"en": "Circuit", "ko": "회선 교환"},
@@ -107,8 +106,7 @@
         {"at": {"c": ["r", 0]}, "notes": {"r": {"en": "connected", "ko": "연결됨"}}},
         {"at": {"v": ["s", 0]}},
         {"at": {"v": ["r", 0]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-71"
+      ]
     },
     {
       "short": {"en": "Message", "ko": "메시지 교환"},
@@ -142,8 +140,7 @@
         {"at": {"m": ["n1", 0]}, "notes": {"n1": {"en": "store", "ko": "저장"}}},
         {"at": {"m": ["n3", 0]}, "notes": {"n3": {"en": "store", "ko": "저장"}}},
         {"at": {"m": ["r", 0]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-72"
+      ]
     },
     {
       "short": {"en": "Datagram", "ko": "데이터그램"},
@@ -178,8 +175,7 @@
         {"at": {"p1": ["n1", 0], "p2": ["n2", 0]}},
         {"at": {"p1": ["n3", 0], "p2": ["r", 0.4]}, "notes": {"r": {"en": "2 arrives first", "ko": "2가 먼저 도착"}}},
         {"at": {"p1": ["r", -0.4], "p2": ["r", 0.4]}, "notes": {"r": {"en": "reorder: 1, 2", "ko": "순서 재정렬: 1, 2"}}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-72"
+      ]
     },
     {
       "short": {"en": "Virtual circuit", "ko": "가상 회선"},
@@ -219,8 +215,7 @@
         {"at": {"p1": ["n3", 0], "p2": ["n1", 0]}},
         {"at": {"p1": ["r", -0.4], "p2": ["n3", 0]}},
         {"at": {"p1": ["r", -0.4], "p2": ["r", 0.4]}, "notes": {"r": {"en": "in order: 1, 2", "ko": "순서대로: 1, 2"}}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-72"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -245,8 +240,7 @@
         {"from": "s", "to": "n2", "color": "gray"},
         {"from": "n2", "to": "r", "color": "gray"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 01, p. 1-71~1-72"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

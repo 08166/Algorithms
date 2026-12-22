@@ -56,8 +56,7 @@
           "notes": {"disk": {"en": "not in use", "ko": "미사용 부분"}}
         },
         {"at": {"a": ["mem", 0], "b": ["disk", 1], "p": ["mem", 1]}, "notes": {"mem": {"en": "swapped", "ko": "교체"}}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-55"
+      ]
     },
     {
       "short": {"en": "Segmentation", "ko": "세그먼테이션"},
@@ -85,8 +84,7 @@
         {"at": {"sg": ["st", 0]}, "notes": {"st": "4300 + 53"}},
         {"at": {"ph": ["st", 0]}},
         {"at": {"ph": ["mem", 1]}, "notes": {"mem": {"en": "segment 1", "ko": "세그먼트 1"}}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-55"
+      ]
     },
     {
       "short": {"en": "Paging", "ko": "페이징"},
@@ -117,8 +115,7 @@
         {"at": {"pg": ["pt", 0]}, "notes": {"pt": {"en": "page 2 → frame 5", "ko": "페이지 2 → 프레임 5"}}},
         {"at": {"fr": ["pt", 0]}},
         {"at": {"fr": ["mem", 1]}, "notes": {"mem": {"en": "frame 5", "ko": "프레임 5"}}}
-      ],
-      "source": "CH 01, SECTION 07, p. 1-55"
+      ]
     },
     {
       "short": {"en": "Page size", "ko": "페이지 크기"},
@@ -146,8 +143,7 @@
           "at": {"a": ["mem", 1]},
           "notes": {"pt": {"en": "few entries", "ko": "항목이 적음"}, "mem": {"en": "1 large page", "ko": "큰 페이지 1개"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-55"
+      ]
     },
     {
       "short": {"en": "Page fault", "ko": "페이지 부재"},
@@ -179,8 +175,7 @@
           "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["pt", 0]},
           "notes": {"pt": {"en": "p3: invalid", "ko": "p3: 무효"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-56"
+      ]
     },
     {
       "short": {"en": "Handling", "ko": "처리 절차"},
@@ -229,8 +224,7 @@
           "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
           "notes": {"cpu": {"en": "4. restart", "ko": "4. 명령 재시작"}}
         }
-      ],
-      "source": "CH 01, SECTION 07, p. 1-57"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -253,8 +247,7 @@
         {"from": "pt", "to": "mem", "color": "green"},
         {"from": "disk", "to": "mem", "color": "gray"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 01, SECTION 07, p. 1-55~1-57"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

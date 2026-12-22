@@ -72,8 +72,7 @@
           "notes": {"x": {"en": "buffer full", "ko": "버퍼 가득 참"}}
         },
         {"at": {"p1": ["x", 2], "p2": ["x", 0], "p3": ["x", 1]}, "notes": {"x": {"en": "4 discarded", "ko": "4 폐기"}}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-95"
+      ]
     },
     {
       "short": {"en": "Stop and wait", "ko": "정지-대기"},
@@ -106,8 +105,7 @@
           "notes": {"s": {"en": "ACK received", "ko": "ACK 수신"}}
         },
         {"at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["s", 1], "p4": ["s", 0]}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-95"
+      ]
     },
     {
       "short": {"en": "Sliding window", "ko": "슬라이딩 윈도우"},
@@ -146,8 +144,7 @@
         },
         {"at": {"p3": ["n", 0], "p4": ["s", 0]}},
         {"at": {"p3": ["r", 0], "p4": ["r", 1]}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-95"
+      ]
     },
     {
       "short": {"en": "Congestion", "ko": "혼잡 제어"},
@@ -185,8 +182,7 @@
           "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2]},
           "notes": {"s": {"en": "loss: window 1", "ko": "손실: 윈도우 1"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-95"
+      ]
     },
     {
       "short": {"en": "Deadlock", "ko": "교착상태"},
@@ -220,8 +216,7 @@
           "at": {"x2": ["n1", 1], "x3": ["n2", 2], "y1": ["n2", 0], "y2": ["n2", 1], "y3": ["n1", 0]},
           "notes": {"n2": {"en": "moving again", "ko": "다시 전송"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-95"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -237,8 +232,7 @@
       "metrics": {},
       "show": ["s", "n", "r"],
       "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 04, p. 1-95"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

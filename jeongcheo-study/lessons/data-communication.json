@@ -64,8 +64,7 @@
         {"at": {"w": ["d2", 0]}},
         {"at": {"d": ["ccu", 0]}},
         {"at": {"d": ["host", 0]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-62"
+      ]
     },
     {
       "short": "DTE",
@@ -89,8 +88,7 @@
         {"from": "d2", "to": "ccu", "color": "orange"},
         {"from": "ccu", "to": "host", "color": "blue"}
       ],
-      "frames": [{"at": {"d": ["dte", 0]}, "notes": {"dte": {"en": "input, output", "ko": "입력, 출력"}}}],
-      "source": "CH 02, SECTION 01, p. 1-62"
+      "frames": [{"at": {"d": ["dte", 0]}, "notes": {"dte": {"en": "input, output", "ko": "입력, 출력"}}}]
     },
     {
       "short": "DCE",
@@ -128,8 +126,7 @@
         {"at": {"w": ["d1", 0]}},
         {"at": {"w": ["d2", 0]}, "notes": {"d2": {"en": "demodulation", "ko": "복조"}}},
         {"at": {"d": ["d2", 0]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-63"
+      ]
     },
     {
       "short": "CCU",
@@ -161,8 +158,7 @@
         {"at": {"d": ["d2", 0]}},
         {"at": {"d": ["ccu", 0]}, "notes": {"ccu": {"en": "check, assemble", "ko": "검사, 조립"}}},
         {"at": {"d": ["host", 0]}, "notes": {"host": {"en": "process", "ko": "처리"}}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-63"
+      ]
     },
     {
       "short": "PCM",
@@ -190,8 +186,7 @@
         {"at": {"w": ["s", 1]}, "notes": {"s": {"en": "quantization", "ko": "양자화"}}},
         {"at": {"d": ["s", 1]}, "notes": {"s": {"en": "encoding", "ko": "부호화"}}},
         {"at": {"d": ["r", 1]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-64"
+      ]
     },
     {
       "short": {"en": "Direction", "ko": "통신 방향"},
@@ -217,8 +212,7 @@
         {"at": {"k": ["s", 1]}},
         {"at": {"d": ["s", 1], "k": ["r", 1]}, "notes": {"s": {"en": "full-duplex", "ko": "전이중"}}},
         {"at": {"d": ["r", 1], "k": ["s", 1]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-64"
+      ]
     },
     {
       "short": {"en": "Serial, parallel", "ko": "직렬, 병렬"},
@@ -250,8 +244,7 @@
           "notes": {"s": {"en": "parallel", "ko": "병렬"}}
         },
         {"at": {"b0": ["r", -0.2], "b1": ["r", 0.7], "b2": ["r", 1.5], "b3": ["r", 2.3]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-65"
+      ]
     },
     {
       "short": "PSK",
@@ -277,8 +270,7 @@
       "frames": [
         {"at": {"w": ["s", 1]}, "notes": {"s": {"en": "4 phases = 2 bits", "ko": "4위상 = 2비트"}}},
         {"at": {"w": ["r", 1]}, "notes": {"r": "10"}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-65"
+      ]
     },
     {
       "short": {"en": "Sync, async", "ko": "동기, 비동기"},
@@ -305,8 +297,7 @@
         {"at": {"st": ["r", -0.2], "k": ["r", 1.1], "sp": ["r", 2.3]}},
         {"at": {"fl": ["s", 0], "fr": ["s", 1.4]}, "notes": {"s": {"en": "synchronous", "ko": "동기식"}}},
         {"at": {"fl": ["r", 0], "fr": ["r", 1.4]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-65"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -330,8 +321,7 @@
         {"from": "d2", "to": "ccu", "color": "orange"},
         {"from": "ccu", "to": "host", "color": "blue"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 01, p. 1-62~1-65"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

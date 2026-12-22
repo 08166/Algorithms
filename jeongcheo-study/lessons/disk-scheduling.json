@@ -63,8 +63,7 @@
           },
           "notes": {"arm": {"en": "head at 50", "ko": "현재 헤드 50"}}
         }
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": "FCFS",
@@ -102,8 +101,7 @@
         {"at": {"c30": ["cyl", 2.16], "c90": ["cyl", 6.28], "h": ["arm", 4.22]}, "notes": {"arm": "60"}},
         {"at": {"c30": ["cyl", 2.16], "h": ["arm", 6.28]}, "notes": {"arm": "90"}},
         {"at": {"h": ["arm", 2.16]}, "notes": {"arm": "30"}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": "SSTF",
@@ -148,8 +146,7 @@
         {"at": {"c10": ["cyl", 0.79], "c30": ["cyl", 2.16], "h": ["arm", 6.28]}, "notes": {"arm": "90"}},
         {"at": {"c10": ["cyl", 0.79], "h": ["arm", 2.16]}, "notes": {"arm": "30"}},
         {"at": {"h": ["arm", 0.79]}, "notes": {"arm": "10"}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": "SCAN",
@@ -209,8 +206,7 @@
         },
         {"at": {"c90": ["cyl", 6.28], "h": ["arm", 5.59], "e0": ["cyl", 0.1]}, "notes": {"arm": "80"}},
         {"at": {"h": ["arm", 6.28], "e0": ["cyl", 0.1]}, "notes": {"arm": "90"}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": "C-SCAN",
@@ -286,8 +282,7 @@
           "notes": {"arm": "10"}
         },
         {"at": {"h": ["arm", 2.16], "e0": ["cyl", 0.1], "e99": ["cyl", 6.9]}, "notes": {"arm": "30"}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -320,8 +315,7 @@
             "h": ["arm", 3.53]
           }
         }
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     }
   ],
   "quiz": [

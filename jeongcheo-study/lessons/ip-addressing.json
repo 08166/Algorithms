@@ -84,8 +84,7 @@
           "at": {"i0": ["ip", 0], "i1": ["ip", 1], "i2": ["ip", 2], "i3": ["ip", 3]},
           "notes": {"ip": {"en": "8 bits × 4 = 32 bits", "ko": "8비트 × 4 = 32비트"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-88"
+      ]
     },
     {
       "short": {"en": "Classes", "ko": "클래스"},
@@ -126,8 +125,7 @@
           },
           "notes": {"mask": {"en": "24 one bits", "ko": "1이 24비트"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-90"
+      ]
     },
     {
       "short": {"en": "Mask", "ko": "마스크"},
@@ -178,8 +176,7 @@
           },
           "notes": {"net": "70 AND 0 = 0"}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-88"
+      ]
     },
     {
       "short": {"en": "Subnetting", "ko": "서브네팅"},
@@ -226,8 +223,7 @@
           },
           "notes": {"mask": {"en": "borrow 2 bits", "ko": "2비트 차용"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-88~1-89"
+      ]
     },
     {
       "short": {"en": "Find subnet", "ko": "서브넷 계산"},
@@ -300,8 +296,7 @@
           },
           "notes": {"net": {"en": "64 to 127", "ko": "64~127"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-89"
+      ]
     },
     {
       "short": {"en": "Cast types", "ko": "전송 유형"},
@@ -337,8 +332,7 @@
         {"at": {"u1": ["a", 0], "u2": ["b", 0], "u3": ["c", 0]}, "notes": {"s": {"en": "broadcast", "ko": "브로드캐스트"}}},
         {"at": {"u1": ["s", 0]}},
         {"at": {"u1": ["a", 0]}, "notes": {"a": {"en": "anycast: nearest", "ko": "애니캐스트: 가장 가까운 곳"}}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-90~1-91"
+      ]
     },
     {
       "short": "IPv6",
@@ -371,8 +365,7 @@
           },
           "notes": {"v6": {"en": "16 bits × 8 = 128 bits", "ko": "16비트 × 8 = 128비트"}}
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-91~1-92"
+      ]
     },
     {
       "short": {"en": "Transition", "ko": "전환 기술"},
@@ -395,8 +388,7 @@
         {"at": {"k6": ["l", 0]}, "notes": {"l": {"en": "IPv6 packet", "ko": "IPv6 패킷"}}},
         {"at": {"k4": ["m", 0]}, "notes": {"m": "IPv4[ IPv6 ]"}},
         {"at": {"k6": ["r", 0]}, "notes": {"r": {"en": "IPv4 header removed", "ko": "IPv4 헤더 제거"}}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-91"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -436,8 +428,7 @@
             "n4": ["net", 3]
           }
         }
-      ],
-      "source": "CH 02, SECTION 04, p. 1-88~1-92"
+      ]
     }
   ],
   "quiz": [

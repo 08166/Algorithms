@@ -44,8 +44,7 @@
       "key": {"en": "A thread is also called a lightweight process (LWP).", "ko": "스레드를 경량 프로세스(Light Weight Process)라고도 한다."},
       "metrics": {},
       "show": ["code", "data", "heap", "s1", "s2"],
-      "frames": [{"at": {"a": ["s1", 0]}}, {"at": {"a": ["s1", 0], "b": ["s2", 0]}}],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      "frames": [{"at": {"a": ["s1", 0]}}, {"at": {"a": ["s1", 0], "b": ["s2", 0]}}]
     },
     {
       "short": {"en": "Memory", "ko": "메모리 영역"},
@@ -76,8 +75,7 @@
         {"at": {"a": ["s1", 0], "b": ["s2", 0]}, "notes": {"data": {"en": "shared", "ko": "공유"}}},
         {"at": {"a": ["heap", 0], "b": ["s2", 0]}, "notes": {"heap": {"en": "T1 writes", "ko": "T1이 기록"}}},
         {"at": {"a": ["s1", 0], "b": ["heap", 0]}, "notes": {"heap": {"en": "T2 reads", "ko": "T2가 읽음"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Benefits", "ko": "장점"},
@@ -100,8 +98,7 @@
       "frames": [
         {"at": {"a": ["data", 0], "b": ["s2", 0]}, "notes": {"data": "x = 1"}},
         {"at": {"a": ["s1", 0], "b": ["data", 0]}, "notes": {"data": "x: 1"}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      ]
     },
     {
       "short": {"en": "Kernel level", "ko": "커널 수준"},
@@ -131,8 +128,7 @@
           "at": {"a": ["k", 0], "b": ["s2", 0]},
           "notes": {"k": {"en": "T1 blocked", "ko": "T1 대기"}, "s2": {"en": "T2 runs", "ko": "T2 실행"}}
         }
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      ]
     },
     {
       "short": {"en": "User level", "ko": "사용자 수준"},
@@ -167,8 +163,7 @@
           "at": {"a": ["k", 0], "b": ["s2", 0]},
           "notes": {"k": {"en": "T1 blocks", "ko": "T1 대기"}, "s2": {"en": "T2 also waits", "ko": "T2도 대기"}}
         }
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30~1-31"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -191,8 +186,7 @@
         {"from": "s2", "to": "data", "color": "blue"},
         {"from": "s2", "to": "heap", "color": "blue"}
       ],
-      "frames": [{"at": {"a": ["s1", 0], "b": ["s2", 0]}}],
-      "source": "CH 01, SECTION 02, p. 1-30~1-31"
+      "frames": [{"at": {"a": ["s1", 0], "b": ["s2", 0]}}]
     }
   ],
   "quiz": [

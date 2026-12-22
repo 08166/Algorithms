@@ -80,8 +80,7 @@
       "metrics": {},
       "show": ["c", "n", "s"],
       "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 03, p. 1-82"
+      "frames": [{"at": {}}]
     },
     {
       "short": {"en": "Link: HDLC", "ko": "링크: HDLC"},
@@ -104,8 +103,7 @@
         {"at": {"f1": ["fr", 0], "f6": ["fr", 5]}, "notes": {"fr": {"en": "flags", "ko": "플래그"}}},
         {"at": {"f1": ["fr", 0], "f6": ["fr", 5], "f2": ["fr", 1], "f3": ["fr", 2]}},
         {"at": {"f1": ["fr", 0], "f6": ["fr", 5], "f2": ["fr", 1], "f3": ["fr", 2], "f4": ["fr", 3], "f5": ["fr", 4]}}
-      ],
-      "source": "CH 02, SECTION 03, p. 1-83~1-84"
+      ]
     },
     {
       "short": {"en": "Internet: IP", "ko": "인터넷: IP"},
@@ -133,8 +131,7 @@
           "at": {"i1": ["hd", 0], "i2": ["hd", 1], "i3": ["hd", 2], "i4": ["hd", 3], "i5": ["hd", 4]},
           "notes": {"hd": {"en": "each router: TTL − 1", "ko": "라우터마다 TTL − 1"}}
         }
-      ],
-      "source": "CH 02, SECTION 03, p. 1-83, 1-85"
+      ]
     },
     {
       "short": "ARP, RARP",
@@ -165,8 +162,7 @@
         {"at": {"mac": ["hc", 0]}, "notes": {"hc": {"en": "mine: reply", "ko": "내 주소: 응답"}}},
         {"at": {"mac": ["lan", 0]}},
         {"at": {"mac": ["ha", 0]}, "notes": {"ha": {"en": "MAC learned", "ko": "MAC 주소 확인"}}}
-      ],
-      "source": "CH 02, SECTION 03, p. 1-84~1-85"
+      ]
     },
     {
       "short": {"en": "Handshake", "ko": "연결 설정"},
@@ -193,8 +189,7 @@
         {"at": {"sa": ["c", 0]}, "notes": {"c": "seq = 300, ack = 101"}},
         {"at": {"ack": ["c", 0]}},
         {"at": {"ack": ["s", 0]}, "notes": {"s": "seq = 101, ack = 301"}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Reliability", "ko": "신뢰성"},
@@ -233,8 +228,7 @@
           "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "d2": ["s", 0]},
           "notes": {"s": {"en": "1, 2, 3 in order", "ko": "1, 2, 3 순서대로"}}
         }
-      ],
-      "source": "CH 02, SECTION 03, p. 1-86"
+      ]
     },
     {
       "short": "UDP",
@@ -262,8 +256,7 @@
         {"at": {"u": ["c", 0]}},
         {"at": {"u": ["n", 0]}},
         {"at": {"u": ["s", 0]}, "notes": {"s": {"en": "no ACK", "ko": "ACK 없음"}}}
-      ],
-      "source": "CH 02, SECTION 03, p. 1-86"
+      ]
     },
     {
       "short": {"en": "Ports", "ko": "포트"},
@@ -289,8 +282,7 @@
           "at": {"o1": ["pt", 0], "o2": ["pt", 1], "o3": ["pt", 2], "o4": ["pt", 3], "o5": ["pt", 4], "o6": ["pt", 5]},
           "notes": {"pt": "HTTP, HTTPS"}
         }
-      ],
-      "source": "CH 02, SECTION 03, p. 1-83"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -309,8 +301,7 @@
       "metrics": {},
       "show": ["c", "n", "s"],
       "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 03, p. 1-82~1-86"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

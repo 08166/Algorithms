@@ -60,8 +60,7 @@
         {"at": {"a": ["home", 0], "c": ["sh", 0]}},
         {"at": {"a": ["home", 0], "c": ["k", 0]}},
         {"at": {"a": ["home", 0]}, "notes": {"home": "a.c"}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-47"
+      ]
     },
     {
       "short": {"en": "File", "ko": "파일"},
@@ -92,8 +91,7 @@
         {"at": {"a": ["home", 0], "b": ["tmp", 0]}, "notes": {"tmp": "cp a.c /tmp"}},
         {"at": {"a": ["home", 0]}, "notes": {"tmp": "rm /tmp/a.c"}},
         {"at": {"a": ["tmp", 0]}, "notes": {"tmp": "mv a.c /tmp"}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-47"
+      ]
     },
     {
       "short": {"en": "Process", "ko": "프로세스"},
@@ -124,8 +122,7 @@
         {"at": {"p1": ["ps", -0.2], "p2": ["ps", 0.6]}, "notes": {"ps": "fork()"}},
         {"at": {"p1": ["ps", -0.2], "p2": ["k", 0]}, "notes": {"k": "kill 102"}},
         {"at": {"p1": ["ps", -0.2]}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-47"
+      ]
     },
     {
       "short": "chmod",
@@ -148,8 +145,7 @@
         {"at": {"a": ["home", 0], "c": ["sh", 0]}},
         {"at": {"a": ["home", 0], "c": ["k", 0]}},
         {"at": {"a": ["home", 0]}, "notes": {"home": "rwx r-x r--"}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-47~1-48"
+      ]
     },
     {
       "short": "umask",
@@ -173,8 +169,7 @@
         {"at": {"c": ["sh", 0]}, "notes": {"sh": "umask 022"}},
         {"at": {"c": ["k", 0]}, "notes": {"k": "666 − 022"}},
         {"at": {"b": ["tmp", 0]}, "notes": {"tmp": "644 = rw-r--r--"}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-48~1-49"
+      ]
     },
     {
       "short": {"en": "Log files", "ko": "로그 파일"},
@@ -207,8 +202,7 @@
         {"at": {"lg": ["wt", 0]}, "notes": {"wt": {"en": "history", "ko": "접속 이력"}}},
         {"at": {"lg": ["wt", 0], "bad": ["sh", 0]}, "notes": {"sh": {"en": "login: failure", "ko": "로그인 실패"}}},
         {"at": {"lg": ["wt", 0], "bad": ["bt", 0]}, "notes": {"bt": {"en": "failed", "ko": "실패 기록"}}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-49"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -231,8 +225,7 @@
         {"from": "k", "to": "home", "color": "orange"},
         {"from": "k", "to": "tmp", "color": "orange"}
       ],
-      "frames": [{"at": {"a": ["home", 0], "p1": ["ps", 0]}}],
-      "source": "CH 01, SECTION 05, p. 1-47~1-49"
+      "frames": [{"at": {"a": ["home", 0], "p1": ["ps", 0]}}]
     }
   ],
   "quiz": [

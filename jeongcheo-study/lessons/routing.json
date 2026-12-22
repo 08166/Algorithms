@@ -56,8 +56,7 @@
         {"from": "c", "to": "e", "color": "gray", "label": "2"},
         {"from": "e", "to": "d", "color": "gray", "label": "2"}
       ],
-      "frames": [{"at": {"p": ["a", 0]}}],
-      "source": "CH 02, SECTION 04, p. 1-93"
+      "frames": [{"at": {"p": ["a", 0]}}]
     },
     {
       "short": {"en": "Strategies", "ko": "제어 전략"},
@@ -94,8 +93,7 @@
         {"at": {"p": ["c", 0]}},
         {"at": {"p": ["e", 0]}},
         {"at": {"p": ["d", 0]}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-93"
+      ]
     },
     {
       "short": "RIP",
@@ -128,8 +126,7 @@
         {"at": {"p": ["a", 0]}},
         {"at": {"p": ["b", 0]}},
         {"at": {"p": ["d", 0]}, "notes": {"d": {"en": "2 hops", "ko": "2홉"}}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-94"
+      ]
     },
     {
       "short": {"en": "OSPF flooding", "ko": "OSPF 플러딩"},
@@ -162,8 +159,7 @@
         {"at": {"h": ["d", -0.4], "v": ["d", 0.4]}},
         {"at": {"h": ["b", 0], "v": ["e", 0]}},
         {"at": {"h": ["a", 0], "v": ["c", 0]}, "notes": {"a": {"en": "link-state database", "ko": "링크 상태 DB"}}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-94"
+      ]
     },
     {
       "short": {"en": "OSPF path", "ko": "OSPF 경로"},
@@ -194,8 +190,7 @@
         {"at": {"p": ["c", 0]}},
         {"at": {"p": ["e", 0]}},
         {"at": {"p": ["d", 0]}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-94"
+      ]
     },
     {
       "short": "IGP, EGP, BGP",
@@ -222,8 +217,7 @@
         {"at": {"p": ["a", 0]}, "notes": {"a": "AS 1"}},
         {"at": {"p": ["b", 0]}, "notes": {"a": "AS 1", "b": "AS 2"}},
         {"at": {"p": ["d", 0]}, "notes": {"a": "AS 1", "b": "AS 2", "d": "AS 3"}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-94"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -249,8 +243,7 @@
         {"from": "c", "to": "e", "color": "blue", "label": "2"},
         {"from": "e", "to": "d", "color": "blue", "label": "2"}
       ],
-      "frames": [{"at": {"p": ["d", 0]}}],
-      "source": "CH 02, SECTION 04, p. 1-94"
+      "frames": [{"at": {"p": ["d", 0]}}]
     }
   ],
   "quiz": [

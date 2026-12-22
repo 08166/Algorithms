@@ -50,8 +50,7 @@
       },
       "metrics": {},
       "show": ["queue", "cpu"],
-      "frames": [{"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}}],
-      "source": "CH 01, SECTION 04, p. 1-38"
+      "frames": [{"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}}]
     },
     {
       "short": "FCFS",
@@ -75,8 +74,7 @@
           "bars": 1,
           "notes": {"cpu": {"en": "P1: 10 ms burst", "ko": "P1: 10ms 버스트"}}
         }
-      ],
-      "source": "CH 01, SECTION 04, p. 1-40"
+      ]
     },
     {
       "short": {"en": "FCFS result", "ko": "FCFS 결과"},
@@ -106,8 +104,7 @@
         {"at": {"p1": ["done", 2], "p2": ["cpu", 0], "p3": ["queue", 2]}, "bars": 2},
         {"at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["cpu", 0]}, "bars": 3},
         {"at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["done", 0]}, "bars": 3}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-40"
+      ]
     },
     {
       "short": "SJF",
@@ -141,8 +138,7 @@
         {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 2},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["cpu", 0]}, "bars": 3},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}, "bars": 3}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-41"
+      ]
     },
     {
       "short": "HRRN",
@@ -175,8 +171,7 @@
           "at": {"p2": ["cpu", 0], "p3": ["queue", 2], "p1": ["queue", 1]},
           "notes": {"queue": {"en": "P1 starves", "ko": "P1 기아 상태"}}
         }
-      ],
-      "source": "CH 01, SECTION 04, p. 1-42"
+      ]
     },
     {
       "short": {"en": "Round Robin", "ko": "라운드 로빈"},
@@ -208,8 +203,7 @@
           "bars": 2,
           "notes": {"queue": {"en": "P1 to tail", "ko": "P1은 큐의 맨 뒤로"}}
         }
-      ],
-      "source": "CH 01, SECTION 04, p. 1-39"
+      ]
     },
     {
       "short": {"en": "RR result", "ko": "RR 결과"},
@@ -248,8 +242,7 @@
         {"at": {"p2": ["done", 2], "p3": ["cpu", 0], "p1": ["queue", 2]}, "bars": 5},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["cpu", 0]}, "bars": 6},
         {"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}, "bars": 6}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-39"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -271,8 +264,7 @@
       },
       "metrics": {},
       "show": ["queue", "cpu", "done"],
-      "frames": [{"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}}],
-      "source": "CH 01, SECTION 04, p. 1-39"
+      "frames": [{"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}}]
     }
   ],
   "quiz": [

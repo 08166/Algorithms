@@ -65,8 +65,7 @@
         {"at": {"q": ["db", 0]}},
         {"at": {"r": ["was", 0]}},
         {"at": {"r": ["cl", 0]}, "notes": {"cl": {"en": "response", "ko": "응답"}}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Software", "ko": "소프트웨어"},
@@ -93,8 +92,7 @@
         {"from": "repo", "to": "bld", "color": "purple"},
         {"from": "bld", "to": "prod", "color": "green"}
       ],
-      "frames": [{"at": {"c": ["dev", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}}],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      "frames": [{"at": {"c": ["dev", 0]}, "notes": {"dev": {"en": "edit, compile, debug", "ko": "편집, 컴파일, 디버깅"}}}]
     },
     {
       "short": {"en": "Conflict", "ko": "충돌"},
@@ -114,8 +112,7 @@
         {"at": {"c": ["dev", 0], "c2": ["dv2", 0]}},
         {"at": {"c": ["repo", 0], "c2": ["dv2", 0]}},
         {"at": {"c2": ["repo", 0]}, "notes": {"repo": {"en": "v1 lost", "ko": "v1 손실"}}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Version control", "ko": "버전 관리"},
@@ -146,8 +143,7 @@
           "at": {"c": ["repo", -0.4], "c2": ["repo", 0.4]},
           "notes": {"repo": {"en": "v1 and v2 kept", "ko": "v1, v2 모두 보존"}}
         }
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Build, CI/CD", "ko": "빌드, CI/CD"},
@@ -177,8 +173,7 @@
         {"at": {"c": ["bld", 0]}, "notes": {"bld": {"en": "compile, test", "ko": "컴파일, 테스트"}}},
         {"at": {"art": ["bld", 0]}, "notes": {"bld": {"en": "package", "ko": "패키징"}}},
         {"at": {"art": ["prod", 0]}, "notes": {"prod": {"en": "deployed", "ko": "배포 완료"}}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -202,8 +197,7 @@
         {"from": "web", "to": "was", "color": "orange"},
         {"from": "was", "to": "db", "color": "blue"}
       ],
-      "frames": [{"at": {}}],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

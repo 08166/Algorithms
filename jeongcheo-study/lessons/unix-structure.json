@@ -57,8 +57,7 @@
         {"from": "sh", "to": "k", "color": "purple"},
         {"from": "k", "to": "hw", "color": "orange"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 01, SECTION 05, p. 1-45"
+      "frames": [{"at": {}}]
     },
     {
       "short": "Multi-",
@@ -82,8 +81,7 @@
         {"at": {"a": ["c1", 0], "b": ["mem", 1]}, "notes": {"c1": {"en": "multitasking", "ko": "다중 작업"}}},
         {"at": {"a": ["mem", 0], "b": ["c1", 0]}, "notes": {"c1": {"en": "multitasking", "ko": "다중 작업"}}},
         {"at": {"a": ["c1", 0], "b": ["c2", 0]}, "notes": {"c2": {"en": "multiprocessing", "ko": "다중 처리"}}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-45"
+      ]
     },
     {
       "short": {"en": "Kernel, shell", "ko": "커널, 쉘"},
@@ -113,8 +111,7 @@
         {"at": {"c": ["k", 0]}, "notes": {"k": {"en": "execute", "ko": "수행"}}},
         {"at": {"r": ["hw", 0]}},
         {"at": {"r": ["user", 0]}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-46"
+      ]
     },
     {
       "short": {"en": "Shells", "ko": "쉘의 종류"},
@@ -145,8 +142,7 @@
         {"at": {"c": ["user", 0]}, "notes": {"sh": "sh"}},
         {"at": {"c": ["sh", 0]}, "notes": {"sh": "csh, ksh"}},
         {"at": {"c": ["sh", 0]}, "notes": {"sh": "bash, zsh"}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-46"
+      ]
     },
     {
       "short": {"en": "File system", "ko": "파일 시스템"},
@@ -169,8 +165,7 @@
         {"at": {}, "notes": {"sup": {"en": "whole file system", "ko": "파일 시스템 전체 정보"}}},
         {"at": {}, "notes": {"ino": {"en": "file information", "ko": "파일별 정보"}}},
         {"at": {}, "notes": {"dat": {"en": "file contents", "ko": "실제 데이터"}}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-46"
+      ]
     },
     {
       "short": "i-node",
@@ -197,8 +192,7 @@
         {"at": {"i": ["ino", 0]}, "notes": {"ino": {"en": "a.c: block 120", "ko": "a.c: 블록 120"}}},
         {"at": {"i": ["dat", 0]}, "notes": {"dat": {"en": "block 120", "ko": "블록 120"}}},
         {"at": {"r": ["dat", 0]}}
-      ],
-      "source": "CH 01, SECTION 05, p. 1-46"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -219,8 +213,7 @@
         {"from": "sh", "to": "k", "color": "purple"},
         {"from": "k", "to": "hw", "color": "orange"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 01, SECTION 05, p. 1-45~1-46"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

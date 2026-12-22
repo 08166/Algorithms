@@ -72,8 +72,7 @@
         {"at": {"d1": ["r", 0], "n": ["r", 1]}, "notes": {"r": {"en": "error found", "ko": "오류 검출"}}},
         {"at": {"d1": ["r", 0], "n": ["ch", 0]}},
         {"at": {"d1": ["r", 0], "n": ["s", 0]}, "notes": {"s": {"en": "send again", "ko": "재전송"}}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-78"
+      ]
     },
     {
       "short": "Stop-and-Wait",
@@ -110,8 +109,7 @@
           "notes": {"s": {"en": "next", "ko": "다음 블록"}}
         },
         {"at": {"d1": ["r", 0], "d2": ["r", 1], "d3": ["s", 1], "d4": ["s", 0]}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-78"
+      ]
     },
     {
       "short": "Go-Back-N",
@@ -144,8 +142,7 @@
         {"at": {"d1": ["r", 0], "n": ["s", 3]}, "notes": {"s": {"en": "go back to 2", "ko": "2부터 다시"}}},
         {"at": {"d1": ["r", 0], "d2": ["s", 2], "d3": ["s", 1], "d4": ["s", 0]}},
         {"at": {"d1": ["r", 0], "d2": ["r", 1], "d3": ["r", 2], "d4": ["r", 3]}, "notes": {"r": "1, 2, 3, 4"}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-78"
+      ]
     },
     {
       "short": {"en": "Selective", "ko": "선택적 재전송"},
@@ -181,8 +178,7 @@
           "notes": {"s": {"en": "2 only", "ko": "2만 재전송"}}
         },
         {"at": {"d1": ["r", 0], "d3": ["r", 2], "d4": ["r", 3], "d2": ["r", 1]}, "notes": {"r": "1, 2, 3, 4"}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-78"
+      ]
     },
     {
       "short": {"en": "Adaptive", "ko": "적응적"},
@@ -212,8 +208,7 @@
           "at": {"d1": ["r", 0], "d2": ["r", 1], "d3": ["r", 2], "d4": ["r", 3]},
           "notes": {"s": {"en": "long block", "ko": "긴 블록"}}
         }
-      ],
-      "source": "CH 02, SECTION 02, p. 1-79"
+      ]
     },
     {
       "short": {"en": "Parity", "ko": "패리티"},
@@ -264,8 +259,7 @@
           },
           "notes": {"w": {"en": "three 1s: error", "ko": "1이 3개: 오류"}}
         }
-      ],
-      "source": "CH 02, SECTION 02, p. 1-79~1-80"
+      ]
     },
     {
       "short": "CRC",
@@ -316,8 +310,7 @@
           },
           "notes": {"w": {"en": "remainder 0: OK", "ko": "나머지 0: 정상"}}
         }
-      ],
-      "source": "CH 02, SECTION 02, p. 1-80"
+      ]
     },
     {
       "short": {"en": "Hamming", "ko": "해밍 코드"},
@@ -380,8 +373,7 @@
           },
           "notes": {"w": {"en": "bit 5 corrected", "ko": "5번 비트 정정"}}
         }
-      ],
-      "source": "CH 02, SECTION 02, p. 1-80"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -400,8 +392,7 @@
       "metrics": {},
       "show": ["s", "ch", "r"],
       "flows": [{"from": "s", "to": "ch", "color": "gray"}, {"from": "ch", "to": "r", "color": "gray"}],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 02, p. 1-78~1-80"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

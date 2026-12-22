@@ -17,7 +17,6 @@ pub fn LessonPage(
     let t = move |pick: fn(&Ui) -> &String| ui.with_value(|u| pick(u).clone());
     let total = lesson.steps.len();
     let head = (lesson.title.clone(), lesson.subtitle.clone());
-    let chapter = lesson.steps.iter().find_map(|s| s.source.as_ref()?.rsplit_once(", ").map(|(c, _)| c.to_string()));
     let learn = lesson.learn.clone();
     let learn_len = learn.len();
     let quiz = StoredValue::new(lesson.quiz.clone());
@@ -69,7 +68,6 @@ pub fn LessonPage(
                     <h1 class="text-2xl leading-tight font-extrabold lg:text-[30px]">{head.0}</h1>
                     <div class="flex flex-wrap gap-2">
                         <span class="pill bg-recap"><Icon d=CLOCK />{count(t(|u| &u.minutes), total)}</span>
-                        {chapter.map(|c| view! { <span class="pill bg-solution"><Icon d=BOOK />{c}</span> })}
                         <span class="pill bg-idea"><Icon d=LIST />{count(t(|u| &u.steps), total)}</span>
                     </div>
                 </div>
@@ -281,9 +279,6 @@ fn StepText(lesson: StoredValue<Lesson>, index: usize, label: String, ui: Stored
                     }
                 }).collect_view()}
             </ul>
-        })}
-        {step.source.map(|s| view! {
-            <p class="mb-3 flex items-center gap-1.5 text-[11.5px] font-semibold text-mute"><Icon d=BOOK />{ui.source}": "{s}</p>
         })}
     }
 }

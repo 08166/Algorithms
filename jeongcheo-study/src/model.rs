@@ -22,7 +22,6 @@ pub struct Ui {
     pub next_lesson: String,
     pub last: String,
     pub key: String,
-    pub source: String,
     pub learn: String,
     pub hint: String,
     pub correct: String,
@@ -39,7 +38,6 @@ pub struct Ui {
     pub changed: String,
     pub learn_tab: String,
     pub practice: Page,
-    pub textbook: Page,
     pub cheatsheets: Page,
     pub problem: String,
     pub idea: String,
@@ -127,8 +125,6 @@ pub struct Step {
     pub title: String,
     pub body: Vec<String>,
     pub key: Option<String>,
-    /// 대조할 책의 위치. 예: SECTION 01, 1-25쪽
-    pub source: Option<String>,
     #[serde(default)]
     pub metrics: HashMap<String, String>,
     pub show: Vec<String>,

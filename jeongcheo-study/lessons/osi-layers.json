@@ -43,8 +43,7 @@
       "metrics": {},
       "show": ["s", "r", "d"],
       "flows": [{"from": "s", "to": "r", "color": "orange"}, {"from": "r", "to": "d", "color": "orange"}],
-      "frames": [{"at": {"data": ["s", 3]}}],
-      "source": "CH 02, SECTION 02, p. 1-75~1-76"
+      "frames": [{"at": {"data": ["s", 3]}}]
     },
     {
       "short": {"en": "L7 to L5", "ko": "7~5계층"},
@@ -66,8 +65,7 @@
       },
       "metrics": {"layer": "7, 6, 5", "pdu": {"en": "Data, message", "ko": "데이터, 메시지"}},
       "show": ["s"],
-      "frames": [{"at": {"data": ["s", 3]}, "notes": {"s": {"en": "user data", "ko": "사용자 데이터"}}}],
-      "source": "CH 02, SECTION 02, p. 1-77"
+      "frames": [{"at": {"data": ["s", 3]}, "notes": {"s": {"en": "user data", "ko": "사용자 데이터"}}}]
     },
     {
       "short": {"en": "L4", "ko": "4계층"},
@@ -89,8 +87,7 @@
       "frames": [
         {"at": {"data": ["s", 3]}},
         {"at": {"data": ["s", 3], "h4": ["s", 2]}, "notes": {"s": {"en": "port numbers", "ko": "포트 번호"}}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-76"
+      ]
     },
     {
       "short": {"en": "L3", "ko": "3계층"},
@@ -115,8 +112,7 @@
           "at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1]},
           "notes": {"s": {"en": "IP addresses", "ko": "IP 주소"}}
         }
-      ],
-      "source": "CH 02, SECTION 02, p. 1-76"
+      ]
     },
     {
       "short": {"en": "L2, L1", "ko": "2, 1계층"},
@@ -144,8 +140,7 @@
           "at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1], "h2": ["s", 0], "t2": ["s", 4]},
           "notes": {"s": "MAC + FCS"}
         }
-      ],
-      "source": "CH 02, SECTION 02, p. 1-76"
+      ]
     },
     {
       "short": {"en": "Router", "ko": "라우터"},
@@ -172,8 +167,7 @@
         {"at": {"f": ["s", 4]}},
         {"at": {"f": ["r", 0]}, "notes": {"r": {"en": "reads H3, new H2", "ko": "H3 확인, H2 교체"}}},
         {"at": {"f": ["d", 0]}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-77"
+      ]
     },
     {
       "short": {"en": "Receiver", "ko": "수신"},
@@ -199,8 +193,7 @@
         },
         {"at": {"data": ["d", 3], "h4": ["d", 2]}, "notes": {"d": {"en": "L3: IP address", "ko": "3계층: IP 주소"}}},
         {"at": {"data": ["d", 3]}, "notes": {"d": {"en": "L4: port → process", "ko": "4계층: 포트 → 프로세스"}}}
-      ],
-      "source": "CH 02, SECTION 02, p. 1-76"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -223,8 +216,7 @@
       "metrics": {},
       "show": ["s", "r", "d"],
       "flows": [{"from": "s", "to": "r", "color": "orange"}, {"from": "r", "to": "d", "color": "orange"}],
-      "frames": [{"at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1], "h2": ["s", 0], "t2": ["s", 4]}}],
-      "source": "CH 02, SECTION 02, p. 1-76"
+      "frames": [{"at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1], "h2": ["s", 0], "t2": ["s", 4]}}]
     }
   ],
   "quiz": [

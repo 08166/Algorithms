@@ -16,7 +16,7 @@ pub fn Header(
     ui: Ui,
 ) -> impl IntoView {
     let (first, second) = ui.site.split_once(' ').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or_default();
-    let tabs = [("practice", PENCIL, ui.practice.name.clone()), ("textbook", MAP, ui.textbook.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
+    let tabs = [("practice", PENCIL, ui.practice.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
     let is_learn = Memo::new(move |_| page.get().is_empty());
 
     view! {

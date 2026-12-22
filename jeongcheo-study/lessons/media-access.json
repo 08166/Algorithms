@@ -64,8 +64,7 @@
         },
         {"at": {"m": ["bus", 0.8], "k": ["bus", 1.8]}},
         {"at": {"j": ["bus", 1.4]}, "notes": {"bus": {"en": "collision", "ko": "충돌"}}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-68"
+      ]
     },
     {
       "short": "CSMA/CD",
@@ -104,8 +103,7 @@
         {"at": {"m": ["c", 0], "k": ["b", 0]}, "notes": {"c": {"en": "received", "ko": "수신 완료"}}},
         {"at": {"m": ["c", 0], "k": ["bus", 1.5]}},
         {"at": {"m": ["c", 0], "k": ["d", 0]}}
-      ],
-      "source": "CH 02, SECTION 1-68,04, p. 1-93"
+      ]
     },
     {
       "short": {"en": "Token", "ko": "토큰"},
@@ -143,8 +141,7 @@
         {"at": {"t": ["b", 0]}, "notes": {"b": {"en": "nothing to send", "ko": "보낼 데이터 없음"}}},
         {"at": {"t": ["c", 0]}},
         {"at": {"t": ["d", 0]}}
-      ],
-      "source": "CH 02, SECTION 01, p. 1-68"
+      ]
     },
     {
       "short": "CSMA/CA",
@@ -177,8 +174,7 @@
         {"at": {"m": ["ap", 0]}},
         {"at": {"ack": ["ap", 0]}},
         {"at": {"ack": ["a", 0]}, "notes": {"a": {"en": "done", "ko": "전송 완료"}}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-92"
+      ]
     },
     {
       "short": "NAV",
@@ -207,8 +203,7 @@
         {"at": {"cts": ["b", 0], "cts2": ["d", 0]}, "notes": {"b": "NAV = 5 ms", "d": "NAV = 5 ms"}},
         {"at": {"m": ["a", 0]}, "notes": {"b": "NAV = 3 ms", "d": "NAV = 3 ms"}},
         {"at": {"m": ["ap", 0]}, "notes": {"b": "NAV = 0", "d": "NAV = 0"}}
-      ],
-      "source": "CH 02, SECTION 04, p. 1-92"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -236,8 +231,7 @@
         {"from": "c", "to": "bus", "color": "gray"},
         {"from": "d", "to": "bus", "color": "gray"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 02, SECTION 1-69,04, p. 1-93"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

@@ -4,7 +4,6 @@ use leptos::prelude::*;
 
 pub const BOOK: &str = "M12 6v14M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1M12 6c2-2 6-2 9-1v14c-3-1-7-1-9 1";
 pub const PENCIL: &str = "M4 20l1-5L16 4l4 4L9 19z M13 7l4 4";
-pub const MAP: &str = "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14";
 pub const GRID: &str = "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z";
 pub const SEARCH: &str = "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M16.5 16.5L21 21";
 pub const GLOBE: &str = "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M3 12h18 M12 3c-5 5-5 13 0 18c5-5 5-13 0-18z";

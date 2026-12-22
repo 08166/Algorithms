@@ -54,8 +54,7 @@
         {"at": {"p1": ["q2", 0]}, "notes": {"q2": {"en": "waiting time", "ko": "대기 시간"}}},
         {"at": {"p1": ["cpu", 0]}, "notes": {"cpu": {"en": "response time ends", "ko": "응답 시간 종료"}}},
         {"at": {"p1": ["done", 0]}, "notes": {"done": {"en": "turnaround time ends", "ko": "반환 시간 종료"}}}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-38"
+      ]
     },
     {
       "short": {"en": "Preemption", "ko": "선점"},
@@ -81,8 +80,7 @@
       "frames": [
         {"at": {"p1": ["cpu", 0], "p2": ["q2", 0]}, "notes": {"q2": {"en": "higher priority", "ko": "높은 우선순위"}}},
         {"at": {"p1": ["q2", 1], "p2": ["cpu", 0]}, "notes": {"cpu": {"en": "preempted", "ko": "선점"}}}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-39"
+      ]
     },
     {
       "short": "SRT",
@@ -107,8 +105,7 @@
         {"at": {"p1": ["cpu", 0], "p2": ["q2", 0]}, "notes": {"q2": "3 ms", "cpu": {"en": "5 ms left", "ko": "5ms 남음"}}},
         {"at": {"p1": ["q2", 1], "p2": ["cpu", 0]}, "notes": {"cpu": "3 < 5"}},
         {"at": {"p1": ["cpu", 0], "p2": ["done", 0]}}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-39"
+      ]
     },
     {
       "short": "MLQ",
@@ -137,8 +134,7 @@
           "at": {"p3": ["cpu", 0]},
           "notes": {"q1": {"en": "empty", "ko": "비어 있음"}, "q2": {"en": "empty", "ko": "비어 있음"}}
         }
-      ],
-      "source": "CH 01, SECTION 04, p. 1-39"
+      ]
     },
     {
       "short": "MFQ",
@@ -168,8 +164,7 @@
         {"at": {"p1": ["q2", 0]}, "notes": {"q2": {"en": "longer slice", "ko": "더 긴 할당 시간"}}},
         {"at": {"p1": ["cpu", 0]}, "notes": {"cpu": {"en": "slice used up", "ko": "할당 시간 종료"}}},
         {"at": {"p1": ["q3", 0]}}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-40"
+      ]
     },
     {
       "short": {"en": "Priority", "ko": "우선순위"},
@@ -198,8 +193,7 @@
         {"at": {"p2": ["cpu", 0], "p3": ["q2", 0]}, "notes": {"q2": {"en": "aging", "ko": "에이징"}}},
         {"at": {"p2": ["cpu", 0], "p3": ["q1", 0]}, "notes": {"q1": {"en": "aging", "ko": "에이징"}}},
         {"at": {"p3": ["cpu", 0]}}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-42"
+      ]
     },
     {
       "short": {"en": "Deadline", "ko": "기한부"},
@@ -222,8 +216,7 @@
         {"at": {"p1": ["q2", 0], "p2": ["q2", 1]}, "notes": {"q2": "20 ms, 5 ms"}},
         {"at": {"p1": ["q2", 0], "p2": ["cpu", 0]}, "notes": {"cpu": "5 ms"}},
         {"at": {"p1": ["cpu", 0], "p2": ["done", 0]}}
-      ],
-      "source": "CH 01, SECTION 04, p. 1-42"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -246,8 +239,7 @@
         {"from": "q2", "to": "cpu", "color": "orange"},
         {"from": "q3", "to": "cpu", "color": "gray"}
       ],
-      "frames": [{"at": {"p1": ["q1", 0], "p2": ["q2", 0], "p3": ["q3", 0]}}],
-      "source": "CH 01, SECTION 04, p. 1-39~1-42"
+      "frames": [{"at": {"p1": ["q1", 0], "p2": ["q2", 0], "p3": ["q3", 0]}}]
     }
   ],
   "quiz": [

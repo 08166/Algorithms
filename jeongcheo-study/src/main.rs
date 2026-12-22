@@ -18,7 +18,7 @@ use menu::Menu;
 use pages::Board;
 
 /// 레슨이 아닌 화면의 주소
-const BOARDS: [&str; 3] = ["practice", "textbook", "cheatsheets"];
+const BOARDS: [&str; 2] = ["practice", "cheatsheets"];
 
 #[component]
 fn App() -> impl IntoView {

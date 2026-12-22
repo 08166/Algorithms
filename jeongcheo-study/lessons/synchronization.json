@@ -46,8 +46,7 @@
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
         {"at": {"a": ["cs", -0.35], "b": ["cs", 0.35]}, "notes": {"cs": {"en": "both load 5", "ko": "둘 다 5를 적재"}}},
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"cs": {"en": "both store 6", "ko": "둘 다 6을 저장"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Critical section", "ko": "임계 구역"},
@@ -74,8 +73,7 @@
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
         {"at": {"a": ["cs", 0], "b": ["p2", 0]}, "notes": {"cs": {"en": "P1 only", "ko": "P1만 진입"}}},
         {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": {"en": "P2 only", "ko": "P2만 진입"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Semaphore", "ko": "세마포어"},
@@ -102,8 +100,7 @@
         {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"sem": "S = 1"}},
         {"at": {"a": ["sem", 0], "b": ["p2", 0]}, "notes": {"sem": "P(S): S = 0"}},
         {"at": {"a": ["cs", 0], "b": ["p2", 0]}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Block", "ko": "대기"},
@@ -130,8 +127,7 @@
         {"at": {"a": ["cs", 0], "b": ["p2", 0]}},
         {"at": {"a": ["cs", 0], "b": ["sem", 0]}, "notes": {"sem": "P(S): S = −1"}},
         {"at": {"a": ["cs", 0], "b": ["q", 0]}, "notes": {"q": {"en": "blocked", "ko": "블록"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Signal", "ko": "신호"},
@@ -154,8 +150,7 @@
         {"at": {"a": ["cs", 0], "b": ["q", 0]}},
         {"at": {"a": ["sem", 0], "b": ["q", 0]}, "notes": {"sem": "V(S): S = 0"}},
         {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": {"en": "wakeup P2", "ko": "P2 웨이크업"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Monitor", "ko": "모니터"},
@@ -184,8 +179,7 @@
           "notes": {"cs": {"en": "one active process", "ko": "활동 프로세스 1개"}, "q": {"en": "condition variable", "ko": "조건 변수"}}
         },
         {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": "signal"}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -213,8 +207,7 @@
         {"from": "sem", "to": "cs", "color": "green"},
         {"from": "sem", "to": "q", "color": "blue"}
       ],
-      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}],
-      "source": "CH 01, SECTION 02, p. 1-31"
+      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}]
     }
   ],
   "quiz": [

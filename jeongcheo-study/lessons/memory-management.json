@@ -54,8 +54,7 @@
         {"at": {"a": ["disk", 0], "b": ["disk", 1]}},
         {"at": {"a": ["disk", 0], "b": ["disk", 1]}, "notes": {"cpu": {"en": "references p1", "ko": "p1 참조"}}},
         {"at": {"a": ["mem", 0], "b": ["disk", 1]}, "notes": {"mem": {"en": "loaded now", "ko": "이때 적재"}}}
-      ],
-      "source": "CH 01, SECTION 06, p. 1-51"
+      ]
     },
     {
       "short": {"en": "Anticipatory", "ko": "예상 반입"},
@@ -81,8 +80,7 @@
       "frames": [
         {"at": {"a": ["disk", 0], "b": ["disk", 1]}, "notes": {"cpu": {"en": "references p1", "ko": "p1 참조"}}},
         {"at": {"a": ["mem", 0], "b": ["mem", 1]}, "notes": {"mem": {"en": "p2 loaded too", "ko": "p2도 함께 적재"}}}
-      ],
-      "source": "CH 01, SECTION 06, p. 1-51"
+      ]
     },
     {
       "short": {"en": "First fit", "ko": "최초 적합"},
@@ -101,8 +99,7 @@
       "metrics": {"st": {"en": "First fit", "ko": "최초 적합"}, "frag": "16 − 13 = 3K"},
       "show": ["job", "h1", "h2", "h3", "h4"],
       "flows": [{"from": "job", "to": "h1", "color": "red"}],
-      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h1", 0]}, "notes": {"h1": {"en": "3K left", "ko": "3K 남음"}}}],
-      "source": "CH 01, SECTION 06, p. 1-52"
+      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h1", 0]}, "notes": {"h1": {"en": "3K left", "ko": "3K 남음"}}}]
     },
     {
       "short": {"en": "Best fit", "ko": "최적 적합"},
@@ -121,8 +118,7 @@
       "metrics": {"st": {"en": "Best fit", "ko": "최적 적합"}, "frag": "14 − 13 = 1K"},
       "show": ["job", "h1", "h2", "h3", "h4"],
       "flows": [{"from": "job", "to": "h2", "color": "red"}],
-      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h2", 0]}, "notes": {"h2": {"en": "1K left", "ko": "1K 남음"}}}],
-      "source": "CH 01, SECTION 06, p. 1-52"
+      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h2", 0]}, "notes": {"h2": {"en": "1K left", "ko": "1K 남음"}}}]
     },
     {
       "short": {"en": "Worst fit", "ko": "최악 적합"},
@@ -145,8 +141,7 @@
       "metrics": {"st": {"en": "Worst fit", "ko": "최악 적합"}, "frag": "30 − 13 = 17K"},
       "show": ["job", "h1", "h2", "h3", "h4"],
       "flows": [{"from": "job", "to": "h4", "color": "red"}],
-      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h4", 0]}, "notes": {"h4": {"en": "17K left", "ko": "17K 남음"}}}],
-      "source": "CH 01, SECTION 06, p. 1-52"
+      "frames": [{"at": {"j": ["job", 0]}}, {"at": {"j": ["h4", 0]}, "notes": {"h4": {"en": "17K left", "ko": "17K 남음"}}}]
     },
     {
       "short": {"en": "Internal", "ko": "내부 단편화"},
@@ -168,8 +163,7 @@
       "frames": [
         {"at": {"w": ["mem", 0.4]}},
         {"at": {"w": ["mem", 0.4], "x": ["mem", 2.4]}, "notes": {"mem": {"en": "100K partition", "ko": "100K 분할"}}}
-      ],
-      "source": "CH 01, SECTION 06, p. 1-53"
+      ]
     },
     {
       "short": {"en": "External", "ko": "외부 단편화"},
@@ -194,8 +188,7 @@
       "frames": [
         {"at": {"k": ["mem", 0.6], "jj": ["mem", 2.2]}, "notes": {"mem": {"en": "scattered holes", "ko": "흩어진 빈 공간"}}},
         {"at": {"k": ["mem", 0], "jj": ["mem", 0.9]}, "notes": {"mem": {"en": "compaction", "ko": "압축"}}}
-      ],
-      "source": "CH 01, SECTION 06, p. 1-53"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -213,8 +206,7 @@
       ],
       "metrics": {},
       "show": ["job", "h1", "h2", "h3", "h4"],
-      "frames": [{"at": {}}],
-      "source": "CH 01, SECTION 06, p. 1-51~1-53"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

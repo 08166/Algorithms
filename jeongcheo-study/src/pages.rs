@@ -8,7 +8,6 @@ use leptos::prelude::*;
 pub fn Board(id: String, courses: StoredValue<Vec<Course>>, lessons: StoredValue<Vec<Lesson>>, ui: Ui) -> impl IntoView {
     let Page { name, title, intro } = match id.as_str() {
         "practice" => ui.practice.clone(),
-        "textbook" => ui.textbook.clone(),
         _ => ui.cheatsheets.clone(),
     };
     let id = StoredValue::new(id);
@@ -16,9 +15,7 @@ pub fn Board(id: String, courses: StoredValue<Vec<Course>>, lessons: StoredValue
 
     let groups = courses.get_value().into_iter().filter_map(|c| {
         let cards: Vec<Lesson> = lessons.with_value(|all| {
-            c.lessons.iter().filter_map(|e| all.iter().find(|l| l.id == e.id).cloned())
-                .filter(|l| id.get_value() != "textbook" || l.steps.iter().any(|s| s.source.is_some()))
-                .collect()
+            c.lessons.iter().filter_map(|e| all.iter().find(|l| l.id == e.id).cloned()).collect()
         });
         if cards.is_empty() { return None; }
         Some(view! {
@@ -33,7 +30,7 @@ pub fn Board(id: String, courses: StoredValue<Vec<Course>>, lessons: StoredValue
                     view! {
                         <article class="panel min-w-0 p-4">
                             <a href=href class="mb-3 flex items-center justify-between gap-2 text-[15px] font-bold hover:underline">{name}<Icon d=RIGHT_ARROW /></a>
-                            {if id.get_value() == "practice" { quizzes(l, ui) } else { steps(l, id.get_value() == "textbook") }}
+                            {if id.get_value() == "practice" { quizzes(l, ui) } else { steps(l) }}
                         </article>
                     }
                 }).collect_view()}
@@ -56,15 +53,15 @@ fn quizzes(l: Lesson, ui: StoredValue<Ui>) -> AnyView {
     l.quiz.into_iter().map(|q| view! { <QuizCard quiz=q verdict=verdict.clone() /> }).collect_view().into_any()
 }
 
-/// 단계 목록. 교재 대조에서는 단계 제목과 쪽수를, 요약에서는 핵심 문장을 보여 준다
-fn steps(l: Lesson, with_source: bool) -> AnyView {
+/// 단계마다 핵심 문장 하나
+fn steps(l: Lesson) -> AnyView {
     let id = l.id;
     let rows = l.steps.into_iter().enumerate().filter_map(|(i, s)| {
-        let (main, sub) = if with_source { (s.title, s.source.unwrap_or_default()) } else { (s.key?, s.short) };
+        let main = s.key?;
         Some(view! {
             <li><a href=format!("#/{id}/{}", i + 1) class="flex gap-2.5 rounded-lg px-1.5 py-1 hover:bg-leaf">
                 <span class="grid size-[22px] shrink-0 place-items-center rounded-full border border-edge bg-done text-[11px] font-bold">{i + 1}</span>
-                <span class="min-w-0"><span class="block">{main}</span><span class="text-[11px] text-mute">{sub}</span></span>
+                <span class="min-w-0"><span class="block">{main}</span><span class="text-[11px] text-mute">{s.short}</span></span>
             </a></li>
         })
     }).collect_view();

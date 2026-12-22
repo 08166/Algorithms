@@ -74,8 +74,7 @@
         {"from": "c", "to": "d3", "color": "gray"},
         {"from": "c", "to": "d4", "color": "gray"}
       ],
-      "frames": [{"at": {}}, {"at": {"A": ["c", 0]}}, {"at": {"A": ["d1", 0]}}],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      "frames": [{"at": {}}, {"at": {"A": ["c", 0]}}, {"at": {"A": ["d1", 0]}}]
     },
     {
       "short": "RAID 0",
@@ -113,8 +112,7 @@
             "H": ["d4", 1]
           }
         }
-      ],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      ]
     },
     {
       "short": "RAID 1",
@@ -137,8 +135,7 @@
           "at": {"Am": ["d2", 0], "Bm": ["d2", 1]},
           "notes": {"d1": {"en": "failed", "ko": "고장"}, "d2": {"en": "copy remains", "ko": "복사본 유지"}}
         }
-      ],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      ]
     },
     {
       "short": "RAID 5",
@@ -190,8 +187,7 @@
             "I": ["d4", 2]
           }
         }
-      ],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      ]
     },
     {
       "short": {"en": "Rebuild", "ko": "복구"},
@@ -278,8 +274,7 @@
           },
           "notes": {"d2": {"en": "rebuilt", "ko": "복구 완료"}}
         }
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": "RAID 6",
@@ -334,8 +329,7 @@
             "F": ["d4", 2]
           }
         }
-      ],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      ]
     },
     {
       "short": "RAID 10",
@@ -370,8 +364,7 @@
             "Dm": ["d4", 1]
           }
         }
-      ],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -395,8 +388,7 @@
         {"from": "c", "to": "d3", "color": "gray"},
         {"from": "c", "to": "d4", "color": "gray"}
       ],
-      "frames": [{"at": {}}],
-      "source": "CH 01, SECTION 01, p. 1-27"
+      "frames": [{"at": {}}]
     }
   ],
   "quiz": [

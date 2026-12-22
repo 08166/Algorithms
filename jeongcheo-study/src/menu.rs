@@ -37,7 +37,7 @@ pub fn Menu(
         }
     }).collect_view();
 
-    let pages = [("practice", PENCIL, ui.practice.name), ("textbook", MAP, ui.textbook.name), ("cheatsheets", GRID, ui.cheatsheets.name)];
+    let pages = [("practice", PENCIL, ui.practice.name), ("cheatsheets", GRID, ui.cheatsheets.name)];
 
     view! {
         <aside
@@ -50,7 +50,7 @@ pub fn Menu(
                 {ui.course.clone()}
                 <span class="ml-auto text-[11px] font-semibold text-mute">{ui.count.replace("{n}", &ready.to_string())}</span>
             </p>
-            <nav class="mb-3 grid grid-cols-3 gap-1 lg:hidden">
+            <nav class="mb-3 grid grid-cols-2 gap-1 lg:hidden">
                 {pages.map(|(id, icon, name)| view! {
                     <a class="btn justify-center px-1! py-1.5 text-[11.5px]" href=format!("#/{id}")><Icon d=icon />{name}</a>
                 }).into_iter().collect_view()}

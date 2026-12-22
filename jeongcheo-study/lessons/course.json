@@ -1,43 +1,43 @@
 [
   {
-    "title": {"en": "CH 01 Operating Systems", "ko": "CH 01 운영체제 개론"},
+    "title": {"en": "Operating Systems", "ko": "운영체제 개론"},
     "color": "orange",
     "lessons": [
-      {"id": "os-concepts", "title": {"en": "S01 Overview of Operating Systems", "ko": "S01 운영체제의 개요"}},
-      {"id": "raid", "title": {"en": "S01 RAID", "ko": "S01 RAID"}},
-      {"id": "process-state", "title": {"en": "S02 Process States and Transitions", "ko": "S02 프로세스 상태와 상태 전이"}},
-      {"id": "threads", "title": {"en": "S02 Threads", "ko": "S02 스레드"}},
-      {"id": "synchronization", "title": {"en": "S02 Process Synchronization", "ko": "S02 병행 프로세스와 동기화"}},
-      {"id": "deadlock", "title": {"en": "S03 Deadlock", "ko": "S03 교착상태"}},
-      {"id": "cpu-scheduling", "title": {"en": "S04 Process Scheduling", "ko": "S04 프로세스 스케줄링"}},
-      {"id": "scheduling-queues", "title": {"en": "S04 Scheduling Criteria and Queues", "ko": "S04 스케줄링 기준과 다단계 큐"}},
-      {"id": "unix-structure", "title": {"en": "S05 Structure of UNIX", "ko": "S05 UNIX의 구조"}},
-      {"id": "os-commands", "title": {"en": "S05 Commands, umask, and Logs", "ko": "S05 명령어, umask, 로그 파일"}},
-      {"id": "memory-management", "title": {"en": "S06 Memory Management", "ko": "S06 기억장치 관리"}},
-      {"id": "virtual-memory", "title": {"en": "S07 Virtual Memory", "ko": "S07 가상 기억장치"}},
-      {"id": "page-replacement", "title": {"en": "S07 Page Replacement", "ko": "S07 페이지 교체 알고리즘"}},
-      {"id": "locality-thrashing", "title": {"en": "S07 Locality, Working Set, Thrashing", "ko": "S07 구역성, 워킹 셋, 스래싱"}}
+      {"id": "os-concepts", "title": {"en": "Overview of Operating Systems", "ko": "운영체제의 개요"}},
+      {"id": "raid", "title": {"en": "RAID", "ko": "RAID"}},
+      {"id": "process-state", "title": {"en": "Process States and Transitions", "ko": "프로세스 상태와 상태 전이"}},
+      {"id": "threads", "title": {"en": "Threads", "ko": "스레드"}},
+      {"id": "synchronization", "title": {"en": "Process Synchronization", "ko": "병행 프로세스와 동기화"}},
+      {"id": "deadlock", "title": {"en": "Deadlock", "ko": "교착상태"}},
+      {"id": "cpu-scheduling", "title": {"en": "Process Scheduling", "ko": "프로세스 스케줄링"}},
+      {"id": "scheduling-queues", "title": {"en": "Scheduling Criteria and Queues", "ko": "스케줄링 기준과 다단계 큐"}},
+      {"id": "unix-structure", "title": {"en": "Structure of UNIX", "ko": "UNIX의 구조"}},
+      {"id": "os-commands", "title": {"en": "Commands, umask, and Logs", "ko": "명령어, umask, 로그 파일"}},
+      {"id": "memory-management", "title": {"en": "Memory Management", "ko": "기억장치 관리"}},
+      {"id": "virtual-memory", "title": {"en": "Virtual Memory", "ko": "가상 기억장치"}},
+      {"id": "page-replacement", "title": {"en": "Page Replacement", "ko": "페이지 교체 알고리즘"}},
+      {"id": "locality-thrashing", "title": {"en": "Locality, Working Set, Thrashing", "ko": "구역성, 워킹 셋, 스래싱"}}
     ]
   },
   {
-    "title": {"en": "CH 02 Networks", "ko": "CH 02 네트워크 개론"},
+    "title": {"en": "Networks", "ko": "네트워크 개론"},
     "color": "blue",
     "lessons": [
-      {"id": "data-communication", "title": {"en": "S01 Data Communication Systems", "ko": "S01 데이터 통신 시스템"}},
-      {"id": "network-overview", "title": {"en": "S01 Networks and Topologies", "ko": "S01 네트워크와 토폴로지"}},
-      {"id": "media-access", "title": {"en": "S01 Media Access Control", "ko": "S01 매체 접근 제어 (MAC)"}},
-      {"id": "network-devices", "title": {"en": "S01 Network Devices", "ko": "S01 네트워크 장비"}},
-      {"id": "switching", "title": {"en": "S01 Lines and Switching", "ko": "S01 데이터 회선망과 교환 방식"}},
-      {"id": "osi-layers", "title": {"en": "S02 OSI Reference Model", "ko": "S02 OSI 참조 모델"}},
-      {"id": "error-control", "title": {"en": "S02 Error Control", "ko": "S02 오류 제어"}},
-      {"id": "tcp-ip", "title": {"en": "S03 TCP/IP Protocols", "ko": "S03 TCP/IP 프로토콜"}},
-      {"id": "ip-addressing", "title": {"en": "S04 IP Addressing", "ko": "S04 IP 주소 체계"}},
-      {"id": "routing", "title": {"en": "S04 Routing Protocols", "ko": "S04 라우팅 프로토콜"}},
-      {"id": "traffic-control", "title": {"en": "S04 Traffic Control", "ko": "S04 트래픽 제어"}}
+      {"id": "data-communication", "title": {"en": "Data Communication Systems", "ko": "데이터 통신 시스템"}},
+      {"id": "network-overview", "title": {"en": "Networks and Topologies", "ko": "네트워크와 토폴로지"}},
+      {"id": "media-access", "title": {"en": "Media Access Control", "ko": "매체 접근 제어 (MAC)"}},
+      {"id": "network-devices", "title": {"en": "Network Devices", "ko": "네트워크 장비"}},
+      {"id": "switching", "title": {"en": "Lines and Switching", "ko": "데이터 회선망과 교환 방식"}},
+      {"id": "osi-layers", "title": {"en": "OSI Reference Model", "ko": "OSI 참조 모델"}},
+      {"id": "error-control", "title": {"en": "Error Control", "ko": "오류 제어"}},
+      {"id": "tcp-ip", "title": {"en": "TCP/IP Protocols", "ko": "TCP/IP 프로토콜"}},
+      {"id": "ip-addressing", "title": {"en": "IP Addressing", "ko": "IP 주소 체계"}},
+      {"id": "routing", "title": {"en": "Routing Protocols", "ko": "라우팅 프로토콜"}},
+      {"id": "traffic-control", "title": {"en": "Traffic Control", "ko": "트래픽 제어"}}
     ]
   },
   {
-    "title": {"en": "Supplement", "ko": "보충 (교재 파트 1 밖)"},
+    "title": {"en": "Supplement", "ko": "보충"},
     "color": "gray",
     "lessons": [
       {"id": "disk-scheduling", "title": {"en": "Disk Scheduling", "ko": "디스크 스케줄링"}},

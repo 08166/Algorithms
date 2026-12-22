@@ -45,8 +45,7 @@
       },
       "metrics": {"music": {"en": "New", "ko": "생성"}, "event": {"en": "create", "ko": "생성"}},
       "show": ["new"],
-      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": {"en": "PCB allocated", "ko": "PCB 할당"}}}],
-      "source": "CH 01, SECTION 02, p. 1-29"
+      "frames": [{}, {"at": {"m": ["new", 0]}, "notes": {"new": {"en": "PCB allocated", "ko": "PCB 할당"}}}]
     },
     {
       "short": {"en": "Admit", "ko": "승인"},
@@ -73,8 +72,7 @@
         {"at": {"m": ["new", 0]}},
         {"at": {"m": ["ready", 2], "t": ["new", 0]}},
         {"at": {"m": ["ready", 2], "t": ["ready", 1]}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-29"
+      ]
     },
     {
       "short": {"en": "Dispatch", "ko": "디스패치"},
@@ -104,8 +102,7 @@
       "frames": [
         {"at": {"m": ["ready", 2], "t": ["ready", 1]}},
         {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "P1 executing", "ko": "P1 실행 중"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-29"
+      ]
     },
     {
       "short": {"en": "Timeout", "ko": "할당 시간 종료"},
@@ -134,8 +131,7 @@
         {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "timer interrupt", "ko": "타이머 인터럽트"}}},
         {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
         {"at": {"m": ["ready", 2], "t": ["run", 0]}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      ]
     },
     {
       "short": {"en": "Block", "ko": "블록"},
@@ -166,8 +162,7 @@
         {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": "read()"}},
         {"at": {"m": ["ready", 2], "t": ["wait", 0]}},
         {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": {"en": "I/O in progress", "ko": "입출력 진행 중"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      ]
     },
     {
       "short": {"en": "Wakeup", "ko": "웨이크업"},
@@ -197,8 +192,7 @@
       "frames": [
         {"at": {"m": ["run", 0], "t": ["wait", 0]}, "notes": {"wait": {"en": "I/O interrupt", "ko": "입출력 완료 인터럽트"}}},
         {"at": {"m": ["run", 0], "t": ["ready", 2]}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      ]
     },
     {
       "short": {"en": "Context switch", "ko": "문맥 교환"},
@@ -229,8 +223,7 @@
         {"at": {"m": ["run", 0], "t": ["ready", 2]}, "notes": {"run": {"en": "save PCB1", "ko": "PCB1에 저장"}}},
         {"at": {"m": ["ready", 1], "t": ["ready", 2]}},
         {"at": {"m": ["ready", 2], "t": ["run", 0]}, "notes": {"run": {"en": "restore PCB2", "ko": "PCB2에서 복원"}}}
-      ],
-      "source": {"en": "not covered (supplement)", "ko": "교재에 없는 보충 내용"}
+      ]
     },
     {
       "short": {"en": "Exit", "ko": "종료"},
@@ -258,8 +251,7 @@
         {"at": {"m": ["ready", 2], "t": ["exit", 0]}},
         {"at": {"m": ["run", 0]}},
         {"at": {"m": ["exit", 0]}, "notes": {"exit": {"en": "resources freed", "ko": "자원 회수"}}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-30"
+      ]
     },
     {
       "short": {"en": "Summary", "ko": "정리"},
@@ -296,8 +288,7 @@
         {"at": {"m": ["ready", 2]}},
         {"at": {"m": ["run", 0]}},
         {"at": {"m": ["exit", 0]}}
-      ],
-      "source": "CH 01, SECTION 02, p. 1-29~1-30"
+      ]
     }
   ],
   "quiz": [
