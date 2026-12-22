@@ -1,0 +1,202 @@
+{
+  "id": "b-tree",
+  "title": {"en": "B-Tree, B+ Tree, Trie", "ko": "B 트리, B+ 트리, 트라이"},
+  "subtitle": {"en": "Low and wide trees for fast indexes", "ko": "인덱스를 위한 낮고 넓은 트리"},
+  "learn": [
+    {"en": "Characteristics of an index", "ko": "인덱스의 특징"},
+    {"en": "B-tree", "ko": "B 트리"},
+    {"en": "B+ tree", "ko": "B+ 트리"},
+    {"en": "Trie", "ko": "트라이 색인"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Key", "ko": "키"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "B-tree", "ko": "B 트리"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "30", "color": "blue", "x": 0, "y": 0},
+    {"id": "s2b", "label": "40, 50", "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": "10, 20", "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": "20", "color": "green", "x": 0, "y": 0},
+    {"id": "s3b", "label": "30", "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": "10", "color": "blue", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": "10, 15", "color": "green", "x": -4, "y": 2},
+    {"id": "s4b", "label": "20, 25", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": "30, 45", "color": "green", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "50, 60", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "B-tree", "ko": "B 트리"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "B* tree", "ko": "B* 트리"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "B+ tree", "ko": "B+ 트리"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "c", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "a", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "t", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "55", "color": "orange"},
+    {"id": "t2", "label": "20", "color": "orange"},
+    {"id": "t3", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "range", "ko": "범위"}, "color": "orange"},
+    {"id": "t5", "label": "cat", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Index", "ko": "인덱스"},
+      "kind": "idea",
+      "title": {"en": "Usually a B-tree", "ko": "보통 B 트리로 만든다"},
+      "body": [
+        {
+          "en": "An index is a structure for finding records quickly instead of a full sequential search. It is created selectively on a table or cluster.",
+          "ko": "인덱스는 전체 순차 검색 대신 레코드를 빨리 찾는 구조이다. 테이블이나 클러스터에 선택적으로 만든다."
+        },
+        {
+          "en": "It is usually based on a B-tree or its variants. SELECT improves, but INSERT, UPDATE, and DELETE have overhead, so it is minimized where changes are frequent.",
+          "ko": "보통 B 트리나 그 변형으로 만든다. SELECT는 좋아지지만 INSERT, UPDATE, DELETE에는 부담이므로 변경이 잦으면 최소화한다."
+        }
+      ],
+      "key": {"en": "Low height → few disk reads", "ko": "높이가 낮다 → 디스크를 적게 읽는다"},
+      "metrics": {"key": {"en": "Index", "ko": "인덱스"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "55"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "3 levels", "ko": "3단계"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "B-tree", "ko": "B 트리"},
+      "kind": "idea",
+      "title": {"en": "Every node is at least half full", "ko": "모든 노드가 절반 이상 찬다"},
+      "body": [
+        {
+          "en": "An order-m B-tree is a balanced multiway search tree. Except for the root and leaves, a node has at least m/2 (rounded up) and at most m children.",
+          "ko": "m차 B 트리는 균형 잡힌 다진 탐색 트리이다. 루트와 단말을 뺀 노드는 최소 m/2(올림), 최대 m개의 자식을 가진다."
+        },
+        {
+          "en": "Keys are in ascending order in a node (up to m - 1), and operations start from the root. The height is low, so performance is constant.",
+          "ko": "노드 안의 키는 오름차순(최대 m - 1개)이고 연산은 루트부터 시작한다. 높이가 낮아 성능이 일정하다."
+        }
+      ],
+      "key": {"en": "Order 3: 2 ~ 3 children, up to 2 keys", "ko": "3차: 자식 2 ~ 3개, 키는 최대 2개"},
+      "metrics": {"key": {"en": "B-tree", "ko": "B 트리"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2a", "to": "s2c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "20 < 30"}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Split, merge", "ko": "분할, 병합"},
+      "kind": "solution",
+      "title": {"en": "Balance itself", "ko": "스스로 균형을 잡는다"},
+      "body": [
+        {
+          "en": "If a node is full on insertion, it splits and the middle key goes up.",
+          "ko": "삽입할 때 노드가 가득 차 있으면 분할(Split)하고 가운데 키를 위로 올린다."
+        },
+        {
+          "en": "If too few keys remain after deletion, nodes merge. So all leaves stay on the same level.",
+          "ko": "삭제하고 키가 너무 적게 남으면 병합(Merge)한다. 그래서 모든 단말이 같은 레벨에 있다."
+        }
+      ],
+      "key": {"en": "[10, 20] + 30 → 20 goes up", "ko": "[10, 20] + 30 → 20이 위로"},
+      "metrics": {"key": {"en": "Split", "ko": "분할"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3b", "to": "s3a", "color": "blue"}, {"from": "s3c", "to": "s3a", "color": "blue"}],
+      "frames": [
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "+ 30"}},
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "middle up", "ko": "가운데가 위로"}}}
+      ]
+    },
+    {
+      "short": {"en": "B+ tree", "ko": "B+ 트리"},
+      "kind": "idea",
+      "title": {"en": "All records at the leaves", "ko": "레코드는 모두 단말에"},
+      "body": [
+        {
+          "en": "In a B+ tree all records are only in the leaves, and the leaves are connected by a linked list, so sequential and range searches are excellent.",
+          "ko": "B+ 트리는 모든 레코드가 단말에만 있고 단말끼리 연결 리스트로 이어져 순차 검색과 범위 검색이 우수하다."
+        },
+        {
+          "en": "The search path is constant. It is the most widely used and the default of DBMSs.",
+          "ko": "탐색 경로가 일정하다. 가장 널리 쓰이며 DBMS의 기본이다."
+        }
+      ],
+      "key": {"en": "BETWEEN 20 AND 45 → along the leaves", "ko": "BETWEEN 20 AND 45 → 단말을 따라"},
+      "metrics": {"key": {"en": "Leaf list", "ko": "단말 연결"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "green"},
+        {"from": "s4b", "to": "s4c", "color": "green"},
+        {"from": "s4c", "to": "s4d", "color": "green"}
+      ],
+      "frames": [{"at": {"t4": ["s4b", 0]}, "notes": {"s4b": "20 ~"}}, {"at": {"t4": ["s4c", 0]}, "notes": {"s4c": "~ 45"}}]
+    },
+    {
+      "short": {"en": "B*, compare", "ko": "B*, 비교"},
+      "kind": "idea",
+      "title": {"en": "Fill it more", "ko": "더 꽉 채운다"},
+      "body": [
+        {
+          "en": "A B* tree fills nodes at least 2/3 and minimizes splits. It suits large volumes.",
+          "ko": "B* 트리는 노드를 2/3 이상 채워 분할을 줄인 개선형이다. 대용량에 알맞다."
+        },
+        {
+          "en": "All are O(log n). Range search: B-tree medium, B* medium, B+ excellent. In a B-tree keys can be found before the leaf; in a B+ tree the search always goes to the leaf.",
+          "ko": "모두 O(log n)이다. 범위 검색은 B와 B*가 보통, B+가 우수하다. B 트리는 단말 전에도 키를 찾을 수 있고 B+ 트리는 항상 단말까지 간다."
+        }
+      ],
+      "key": {"en": "B: 1/2, B*: 2/3, B+: leaf list", "ko": "B는 1/2, B*는 2/3, B+는 단말 연결"},
+      "metrics": {"k": {"en": "feature", "ko": "특징"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": "1/2"}},
+        {"notes": {"s5a": "1/2", "s5b": "2/3"}},
+        {"notes": {"s5a": "1/2", "s5b": "2/3", "s5c": {"en": "leaf list", "ko": "단말 연결"}}}
+      ]
+    },
+    {
+      "short": {"en": "Trie", "ko": "트라이 색인"},
+      "kind": "recap",
+      "title": {"en": "One character at a time", "ko": "한 글자씩 따라간다"},
+      "body": [
+        {
+          "en": "A trie follows a path by character or digit instead of comparing the whole key. A node holds a part of the key.",
+          "ko": "트라이(Trie)는 키 전체를 비교하지 않고 문자나 숫자 단위로 경로를 따라간다. 노드에는 키의 일부가 있다."
+        },
+        {
+          "en": "String search is fast and there is no split or merge, but it uses much memory. It is used in dictionaries, autocompletion, and search engines.",
+          "ko": "문자열 검색이 빠르고 분할과 병합이 없지만 메모리를 많이 쓴다. 사전, 자동 완성, 검색 엔진에 쓴다."
+        }
+      ],
+      "key": "c → a → t",
+      "metrics": {"key": {"en": "Trie", "ko": "트라이"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "blue"}],
+      "frames": [
+        {"at": {"t5": ["s6a", 0]}, "notes": {"s6a": {"en": "1st", "ko": "첫 글자"}}},
+        {"at": {"t5": ["s6b", 0]}, "notes": {"s6b": {"en": "2nd", "ko": "둘째 글자"}}},
+        {"at": {"t5": ["s6c", 0]}, "notes": {"s6c": "cat"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which tree connects its leaves with a linked list?", "ko": "단말 노드를 연결 리스트로 잇는 트리는?"},
+      "choices": [
+        {"en": "B-tree", "ko": "B 트리"},
+        {"en": "B+ tree", "ko": "B+ 트리"},
+        {"en": "AVL tree", "ko": "AVL 트리"},
+        {"en": "Heap", "ko": "힙"}
+      ],
+      "answer": 1,
+      "why": {"en": "So range search is excellent.", "ko": "그래서 범위 검색이 우수하다."}
+    },
+    {
+      "q": {"en": "Which index follows the key one character at a time?", "ko": "키를 한 글자씩 따라가는 색인은?"},
+      "choices": [{"en": "Trie", "ko": "트라이"}, {"en": "B* tree", "ko": "B* 트리"}, {"en": "Hash", "ko": "해시"}, "ISAM"],
+      "answer": 0,
+      "why": {"en": "It is used for autocompletion.", "ko": "자동 완성에 쓴다."}
+    }
+  ]
+}

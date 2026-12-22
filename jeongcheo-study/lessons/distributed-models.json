@@ -1,0 +1,154 @@
+{
+  "id": "distributed-models",
+  "title": {"en": "Connection Models", "ko": "분산 연결 모델"},
+  "subtitle": {"en": "Client/server, P2P, cluster", "ko": "클라이언트/서버, P2P, 클러스터"},
+  "learn": [{"en": "Client/server", "ko": "클라이언트/서버"}, {"en": "Peer to peer", "ko": "P2P"}, {"en": "Cluster", "ko": "클러스터"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s1b", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 0, "y": 0},
+    {"id": "s1c", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "blue", "x": 0, "y": -3.4},
+    {"id": "s1d", "label": "DB", "color": "gray", "x": 3.4, "y": 0},
+    {"id": "s2a", "label": {"en": "Node A", "ko": "노드 A"}, "color": "green", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "Node B", "ko": "노드 B"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "Node C", "ko": "노드 C"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Storage", "ko": "공유 저장소"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "C/S", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "P2P", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Cluster", "ko": "클러스터"}, "color": "purple", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "file", "ko": "파일"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Client/server", "ko": "클라이언트/서버"},
+      "kind": "idea",
+      "title": {"en": "One asks, the other answers", "ko": "묻는 쪽과 답하는 쪽"},
+      "body": [
+        {
+          "en": "The most basic model: the client requests, and the server processes and returns the result.",
+          "ko": "가장 기본적인 모델이다. 클라이언트가 요청하고 서버가 처리해 결과를 돌려준다."
+        },
+        {
+          "en": "It is close to centralized. If the server is overloaded or fails, everything stops.",
+          "ko": "중앙 집중식에 가깝다. 서버가 과부하되거나 장애가 나면 전체가 멈춘다."
+        }
+      ],
+      "key": {"en": "Server stops → all stop", "ko": "서버가 멈추면 모두 멈춘다"},
+      "metrics": {"key": {"en": "Client/server", "ko": "C/S"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1c", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "process", "ko": "처리"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "data", "ko": "데이터"}}}
+      ]
+    },
+    {
+      "short": "P2P",
+      "kind": "idea",
+      "title": {"en": "Everyone is equal", "ko": "모두가 동등하다"},
+      "body": [
+        {"en": "All nodes are equal: each is both a client and a server.", "ko": "모든 노드가 동등하다. 각 노드가 클라이언트이면서 서버이다."},
+        {
+          "en": "It has good fault tolerance and scalability, but consistency and security are hard to manage. Blockchain and file sharing are examples.",
+          "ko": "내결함성과 확장성이 좋지만 데이터 일관성과 보안을 관리하기 어렵다. 블록체인, 파일 공유가 그 예이다."
+        }
+      ],
+      "key": {"en": "Client = server", "ko": "클라이언트 = 서버"},
+      "metrics": {"key": "P2P"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "green"},
+        {"from": "s2b", "to": "s2a", "color": "green"},
+        {"from": "s2a", "to": "s2c", "color": "green"},
+        {"from": "s2c", "to": "s2a", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "answer", "ko": "응답"}}},
+        {"at": {"t2": ["s2a", 0]}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "answer", "ko": "응답"}}}
+      ]
+    },
+    {
+      "short": {"en": "Cluster", "ko": "클러스터"},
+      "kind": "idea",
+      "title": {"en": "Close together, one body", "ko": "가까이 모여 한 몸처럼"},
+      "body": [
+        {
+          "en": "Several nodes physically close together work like one, with shared storage.",
+          "ko": "물리적으로 가까운 여러 노드가 공유 저장소를 두고 하나처럼 동작한다."
+        },
+        {
+          "en": "Load balancing raises throughput and availability, and another node takes over a failure. Building it is costly and complex.",
+          "ko": "부하 분산으로 처리량과 가용성이 높고, 한 노드에 장애가 나면 다른 노드가 대신한다. 구축 비용이 크고 복잡하다."
+        }
+      ],
+      "key": {"en": "Shared storage", "ko": "공유 저장소"},
+      "metrics": {"key": {"en": "Cluster", "ko": "클러스터"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "work", "ko": "처리"}}},
+        {"notes": {"s3a": {"en": "work", "ko": "처리"}, "s3b": {"en": "shared", "ko": "공유"}}},
+        {"notes": {"s3a": {"en": "work", "ko": "처리"}, "s3b": {"en": "shared", "ko": "공유"}, "s3c": {"en": "work", "ko": "처리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Center, equal, together", "ko": "중앙, 동등, 묶음"},
+      "body": [
+        {
+          "en": "Client/server depends on the center. P2P has no center. A cluster ties nearby nodes.",
+          "ko": "클라이언트/서버는 중앙에 의존하고, P2P는 중앙이 없고, 클러스터는 가까운 노드를 묶는다."
+        },
+        {
+          "en": "The weakness is server failure, consistency, and construction cost, respectively.",
+          "ko": "약점은 차례대로 서버 장애, 일관성 관리, 구축 비용이다."
+        }
+      ],
+      "key": {"en": "Center, equal, tied", "ko": "중앙, 동등, 묶음"},
+      "metrics": {"k": {"en": "weakness", "ko": "약점"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "server failure", "ko": "서버 장애"}}},
+        {"notes": {"s4a": {"en": "server failure", "ko": "서버 장애"}, "s4b": {"en": "consistency", "ko": "일관성"}}},
+        {
+          "notes": {
+            "s4a": {"en": "server failure", "ko": "서버 장애"},
+            "s4b": {"en": "consistency", "ko": "일관성"},
+            "s4c": {"en": "cost", "ko": "비용"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "In which model is every node both a client and a server?", "ko": "모든 노드가 클라이언트이면서 서버인 모델은?"},
+      "choices": [{"en": "Client/server", "ko": "클라이언트/서버"}, "P2P", {"en": "Cluster", "ko": "클러스터"}, {"en": "Hierarchical", "ko": "계층형"}],
+      "answer": 1,
+      "why": {"en": "All nodes are equal.", "ko": "모든 노드가 동등하다."}
+    },
+    {
+      "q": {"en": "What is the weakness of client/server?", "ko": "클라이언트/서버 모델의 약점은?"},
+      "choices": [
+        {"en": "If the server fails, everything stops.", "ko": "서버에 장애가 나면 전체가 멈춘다."},
+        {"en": "There is no server.", "ko": "서버가 없다."},
+        {"en": "Shared storage is required.", "ko": "공유 저장소가 필수이다."},
+        {"en": "Nodes are equal.", "ko": "노드가 동등하다."}
+      ],
+      "answer": 0,
+      "why": {"en": "It is close to centralized.", "ko": "중앙 집중식에 가깝다."}
+    }
+  ]
+}

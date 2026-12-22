@@ -1,0 +1,166 @@
+{
+  "id": "alter-drop",
+  "title": "ALTER, DROP, TRUNCATE",
+  "subtitle": {"en": "Change and remove structures", "ko": "구조를 바꾸고 없앤다"},
+  "learn": [
+    {"en": "ALTER TABLE", "ko": "ALTER TABLE"},
+    {"en": "DROP and its options", "ko": "DROP과 옵션"},
+    {"en": "TRUNCATE", "ko": "TRUNCATE"},
+    {"en": "DELETE, TRUNCATE, DROP", "ko": "DELETE, TRUNCATE, DROP 비교"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "ALTER", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "+ address", "ko": "+ 주소"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "ADD", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "ALTER", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "DROP COLUMN", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "DROP TABLE", "color": "red", "x": 0, "y": 0},
+    {"id": "s3b", "label": "CASCADE", "color": "orange", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": "RESTRICT", "color": "blue", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "TRUNCATE", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "DELETE", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "TRUNCATE", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "DROP", "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "address", "ko": "주소"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "row", "ko": "행"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "ADD",
+      "kind": "solution",
+      "title": {"en": "Add a column", "ko": "열을 추가한다"},
+      "body": [
+        {"en": "ALTER changes the structure of an object that already exists.", "ko": "ALTER는 이미 만들어진 객체의 구조를 바꾼다."},
+        {"en": "ALTER TABLE student ADD address VARCHAR(30);", "ko": "ALTER TABLE 학생 ADD 주소 VARCHAR(30);"}
+      ],
+      "key": {"en": "3 columns → 4 columns", "ko": "열 3개 → 4개"},
+      "metrics": {"key": "ALTER"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "3 columns", "ko": "열 3개"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "ADD"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "4 columns", "ko": "열 4개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Change, delete", "ko": "변경, 삭제"},
+      "kind": "solution",
+      "title": "SET DEFAULT, DROP COLUMN",
+      "body": [
+        {
+          "en": "ALTER TABLE student ALTER year SET DEFAULT 1; changes the default. Oracle and MySQL use MODIFY to change type, constraint, and default at once.",
+          "ko": "ALTER TABLE 학생 ALTER 학년 SET DEFAULT 1;은 기본값을 바꾼다. Oracle과 MySQL은 MODIFY로 타입, 제약조건, 기본값을 한 번에 바꾼다."
+        },
+        {
+          "en": "ALTER TABLE student DROP COLUMN year CASCADE; deletes a column. CASCADE also deletes constraints and views that refer to it.",
+          "ko": "ALTER TABLE 학생 DROP COLUMN 학년 CASCADE;는 열을 삭제한다. CASCADE는 그 열을 참조하는 제약조건과 뷰까지 삭제한다."
+        }
+      ],
+      "key": {"en": "ADD, ALTER or MODIFY, DROP COLUMN", "ko": "ADD, ALTER 또는 MODIFY, DROP COLUMN"},
+      "metrics": {"k": {"en": "work", "ko": "작업"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "add", "ko": "추가"}}},
+        {"notes": {"s2a": {"en": "add", "ko": "추가"}, "s2b": {"en": "change", "ko": "변경"}}},
+        {"notes": {"s2a": {"en": "add", "ko": "추가"}, "s2b": {"en": "change", "ko": "변경"}, "s2c": {"en": "delete", "ko": "삭제"}}}
+      ]
+    },
+    {
+      "short": "DROP",
+      "kind": "solution",
+      "title": {"en": "Remove the object itself", "ko": "객체 자체를 없앤다"},
+      "body": [
+        {
+          "en": "DROP completely deletes a schema, domain, table, or index. The structure disappears and is hard to recover.",
+          "ko": "DROP은 스키마, 도메인, 테이블, 인덱스를 완전히 삭제한다. 구조가 사라지며 복구하기 어렵다."
+        },
+        {
+          "en": "DROP TABLE student CASCADE; forces deletion with dependent objects. RESTRICT refuses if another object refers to it.",
+          "ko": "DROP TABLE 학생 CASCADE;는 종속 객체까지 강제로 삭제한다. RESTRICT는 다른 객체가 참조 중이면 거부한다."
+        }
+      ],
+      "key": {"en": "CASCADE: force. RESTRICT: refuse.", "ko": "CASCADE는 강제, RESTRICT는 거부"},
+      "metrics": {"key": "DROP"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "red"}, {"from": "s3a", "to": "s3c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "student", "ko": "학생"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "all deleted", "ko": "연쇄 삭제"}}},
+        {"at": {"t2": ["s3a", 0]}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "refused", "ko": "거부"}}}
+      ]
+    },
+    {
+      "short": "TRUNCATE",
+      "kind": "solution",
+      "title": {"en": "Empty it quickly", "ko": "빠르게 비운다"},
+      "body": [
+        {
+          "en": "TRUNCATE deletes all rows quickly. WHERE cannot be used, and the structure, constraints, and indexes remain.",
+          "ko": "TRUNCATE는 모든 행을 빠르게 삭제한다. WHERE를 쓸 수 없고 구조, 제약조건, 인덱스는 남는다."
+        },
+        {
+          "en": "It is faster and uses fewer resources than DELETE, but generally cannot be rolled back.",
+          "ko": "DELETE보다 빠르고 자원을 적게 쓰지만 일반적으로 롤백할 수 없다."
+        }
+      ],
+      "key": {"en": "1,000 rows → 0 rows", "ko": "1,000행 → 0행"},
+      "metrics": {"key": "TRUNCATE"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "1,000 rows", "ko": "1,000행"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "all at once", "ko": "한 번에"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "0 rows", "ko": "0행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "What remains?", "ko": "무엇이 남는가"},
+      "body": [
+        {
+          "en": "DELETE removes rows with a condition and can be rolled back. TRUNCATE removes all rows and leaves the structure. DROP removes everything.",
+          "ko": "DELETE는 조건에 맞는 행을 지우고 롤백할 수 있다. TRUNCATE는 모든 행을 지우고 구조를 남긴다. DROP은 모두 없앤다."
+        },
+        {"en": "DELETE is DML, while TRUNCATE and DROP are DDL.", "ko": "DELETE는 DML이고 TRUNCATE와 DROP은 DDL이다."}
+      ],
+      "key": {"en": "Rows, all rows, table", "ko": "행, 모든 행, 테이블"},
+      "metrics": {"k": {"en": "remains", "ko": "남는 것"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "other rows", "ko": "다른 행"}}},
+        {"notes": {"s5a": {"en": "other rows", "ko": "다른 행"}, "s5b": {"en": "structure", "ko": "구조"}}},
+        {
+          "notes": {
+            "s5a": {"en": "other rows", "ko": "다른 행"},
+            "s5b": {"en": "structure", "ko": "구조"},
+            "s5c": {"en": "nothing", "ko": "없음"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which deletes all rows quickly but leaves the structure?", "ko": "모든 행을 빠르게 지우고 구조는 남기는 것은?"},
+      "choices": ["DELETE", "TRUNCATE", "DROP", "ALTER"],
+      "answer": 1,
+      "why": {"en": "WHERE cannot be used.", "ko": "WHERE를 쓸 수 없다."}
+    },
+    {
+      "q": {"en": "Which option refuses to delete an object in use?", "ko": "참조 중인 객체의 삭제를 거부하는 옵션은?"},
+      "choices": ["CASCADE", "RESTRICT", "MODIFY", "DEFAULT"],
+      "answer": 1,
+      "why": {"en": "CASCADE forces the deletion.", "ko": "CASCADE는 강제로 삭제한다."}
+    }
+  ]
+}

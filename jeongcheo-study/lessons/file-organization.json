@@ -1,0 +1,219 @@
+{
+  "id": "file-organization",
+  "title": {"en": "File Organization", "ko": "파일 편성"},
+  "subtitle": {"en": "How records are laid on the disk", "ko": "레코드를 디스크에 놓는 방법"},
+  "learn": [
+    {"en": "Sequential file", "ko": "순차 파일"},
+    {"en": "Direct file", "ko": "직접 파일"},
+    {"en": "Indexed file", "ko": "색인 파일"},
+    {"en": "VSAM and inverted file", "ko": "VSAM과 역파일"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sequential", "ko": "순차"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Direct", "ko": "직접"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Indexed", "ko": "색인"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "1001", "color": "blue", "x": -4, "y": 2},
+    {"id": "s2b", "label": "1002", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s2c", "label": "1003", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s2d", "label": "1004", "color": "blue", "x": 4.4, "y": 2},
+    {"id": "s3a", "label": "1003", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Hash", "ko": "해시"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Address 33", "ko": "주소 33"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "1003", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s5b", "label": {"en": "Block 1", "ko": "블록 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5c", "label": {"en": "Block 2", "ko": "블록 2"}, "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s6a", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 0, "y": 0},
+    {"id": "s6b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s6c", "label": {"en": "Address", "ko": "주소"}, "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s6d", "label": {"en": "Phone", "ko": "전화번호"}, "color": "purple", "x": 0, "y": -3.4}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
+    {"id": "t2", "label": "1003", "color": "orange"},
+    {"id": "t3", "label": {"en": "search", "ko": "검색"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Storage decides speed", "ko": "저장 방법이 속도를 정한다"},
+      "body": [
+        {
+          "en": "File organization is how records are physically stored and how search, insertion, deletion, and update are handled efficiently.",
+          "ko": "파일 편성은 레코드를 물리적으로 어떻게 저장하고 검색, 삽입, 삭제, 갱신을 효율적으로 처리할지 정하는 방법이다."
+        },
+        {"en": "It decides search speed, use of space, and ease of maintenance.", "ko": "검색 속도, 공간 활용, 유지보수성을 좌우한다."}
+      ],
+      "key": {"en": "Sequential, direct, indexed", "ko": "순차, 직접, 색인"},
+      "metrics": {"key": {"en": "File", "ko": "파일"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "in order", "ko": "순서대로"}}},
+        {"notes": {"s1a": {"en": "in order", "ko": "순서대로"}, "s1b": {"en": "calculate", "ko": "계산"}}},
+        {
+          "notes": {
+            "s1a": {"en": "in order", "ko": "순서대로"},
+            "s1b": {"en": "calculate", "ko": "계산"},
+            "s1c": {"en": "look up", "ko": "찾아보기"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Sequential", "ko": "순차 파일"},
+      "kind": "idea",
+      "title": {"en": "Logical order = physical order", "ko": "논리 순서 = 물리 순서"},
+      "body": [
+        {"en": "Records are stored sorted by key and accessed in order.", "ko": "키를 기준으로 정렬해 저장하고 순서대로 접근한다."},
+        {
+          "en": "It suits batch processing and tapes, but insertion needs rearranging and finding one record is slow.",
+          "ko": "배치 처리와 테이프에 알맞지만, 삽입하려면 재정렬해야 하고 특정 레코드를 찾는 것이 느리다."
+        }
+      ],
+      "key": {"en": "Payroll: from the first to the last", "ko": "급여 처리: 처음부터 끝까지"},
+      "metrics": {"key": {"en": "Sequential", "ko": "순차"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "blue"},
+        {"from": "s2c", "to": "s2d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "1st", "ko": "첫째"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "2nd", "ko": "둘째"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "3rd", "ko": "셋째"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "4th", "ko": "넷째"}}}
+      ]
+    },
+    {
+      "short": {"en": "Direct", "ko": "직접 파일"},
+      "kind": "idea",
+      "title": {"en": "Hashing finds the place", "ko": "해싱으로 자리를 찾는다"},
+      "body": [
+        {
+          "en": "The position is calculated directly with hashing. Access is very fast, and adding or deleting does not require copying the whole file.",
+          "ko": "해싱으로 위치를 직접 계산한다. 접근이 매우 빠르고, 추가나 삭제 때 파일 전체를 복사할 필요가 없다."
+        },
+        {
+          "en": "It suits real-time lookup, but collisions must be handled, the structure is complex, and it uses much storage.",
+          "ko": "실시간 조회에 알맞지만 충돌을 처리해야 하고 구조가 복잡하며 기억 공간을 많이 쓴다."
+        }
+      ],
+      "key": {"en": "Key → hash → address", "ko": "키 → 해시 → 주소"},
+      "metrics": {"key": {"en": "Direct", "ko": "직접"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "key", "ko": "키"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "calculate", "ko": "계산"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "at once", "ko": "바로 접근"}}}
+      ]
+    },
+    {
+      "short": {"en": "Indexed", "ko": "색인 파일"},
+      "kind": "idea",
+      "title": {"en": "Look at the index first", "ko": "색인을 먼저 본다"},
+      "body": [
+        {
+          "en": "An index with keys and physical addresses is managed separately. The index is referred to first.",
+          "ko": "키와 물리 주소를 담은 인덱스를 따로 관리하고, 인덱스를 먼저 참조한다."
+        },
+        {
+          "en": "Performance depends on the structure (B-tree, B+ tree). It suits large volumes and allows both sequential and direct access.",
+          "ko": "인덱스 구조(B 트리, B+ 트리)에 따라 성능이 달라진다. 대용량에 알맞고 순차 접근과 직접 접근이 모두 된다."
+        }
+      ],
+      "key": {"en": "Index → address → record", "ko": "인덱스 → 주소 → 레코드"},
+      "metrics": {"key": {"en": "Indexed", "ko": "색인"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "key", "ko": "키"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "address 0x33", "ko": "주소 0x33"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": "VSAM",
+      "kind": "idea",
+      "title": {"en": "Virtual storage, automatic split", "ko": "가상 기억, 자동 분할"},
+      "body": [
+        {
+          "en": "VSAM is a method of IBM mainframes that uses virtual storage. It extends the indexed sequential file.",
+          "ko": "VSAM은 가상 기억 장치를 활용하는 IBM 대형 시스템의 방식이다. 색인 순차 파일을 확장한 것이다."
+        },
+        {
+          "en": "It has key order and an index, splits and merges automatically by dynamic indexing, and allows both sequential and direct access.",
+          "ko": "키 순서와 인덱스가 있고, 동적 인덱싱으로 자동 분할하고 병합하며, 순차 접근과 직접 접근이 모두 된다."
+        }
+      ],
+      "key": {"en": "ISAM + dynamic index", "ko": "ISAM + 동적 인덱스"},
+      "metrics": {"key": "VSAM"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "purple"}, {"from": "s5a", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "key", "ko": "키"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "full", "ko": "가득 참"}}},
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "split", "ko": "분할"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "new", "ko": "새 블록"}}}
+      ]
+    },
+    {
+      "short": {"en": "Inverted", "ko": "역파일"},
+      "kind": "recap",
+      "title": {"en": "An index for every key", "ko": "검색 키마다 인덱스"},
+      "body": [
+        {
+          "en": "An inverted file is a variant of the indexed file with a separate index for each search key: name, address, phone.",
+          "ko": "역파일은 색인 파일의 변형으로 이름, 주소, 전화번호처럼 검색 키마다 인덱스를 따로 만든다."
+        },
+        {
+          "en": "Searching with several conditions is very fast, but all indexes must be updated on insertion and deletion, so storage and update cost much.",
+          "ko": "여러 조건의 검색이 매우 빠르지만 삽입과 삭제 때 모든 인덱스를 갱신해야 해서 저장과 갱신 비용이 크다."
+        }
+      ],
+      "key": {"en": "One data file, several indexes", "ko": "데이터 파일 하나에 인덱스 여러 개"},
+      "metrics": {"key": {"en": "Inverted", "ko": "역파일"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6b", "to": "s6a", "color": "blue"},
+        {"from": "s6c", "to": "s6a", "color": "orange"},
+        {"from": "s6d", "to": "s6a", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "Kim", "ko": "김민수"}}},
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "row 3", "ko": "3행"}}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "Seoul", "ko": "서울"}}},
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "row 3", "ko": "3행"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which file organization calculates the position with hashing?", "ko": "해싱으로 위치를 계산하는 파일 편성은?"},
+      "choices": [
+        {"en": "Sequential file", "ko": "순차 파일"},
+        {"en": "Direct file", "ko": "직접 파일"},
+        {"en": "Indexed file", "ko": "색인 파일"},
+        {"en": "Inverted file", "ko": "역파일"}
+      ],
+      "answer": 1,
+      "why": {"en": "Access is very fast.", "ko": "접근이 매우 빠르다."}
+    },
+    {
+      "q": {"en": "Which is suited for tapes and batch processing?", "ko": "테이프와 배치 처리에 알맞은 것은?"},
+      "choices": [
+        {"en": "Sequential file", "ko": "순차 파일"},
+        {"en": "Direct file", "ko": "직접 파일"},
+        "VSAM",
+        {"en": "Inverted file", "ko": "역파일"}
+      ],
+      "answer": 0,
+      "why": {"en": "Records are read in order.", "ko": "순서대로 읽는다."}
+    }
+  ]
+}

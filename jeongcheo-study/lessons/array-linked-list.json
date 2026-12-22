@@ -1,0 +1,202 @@
+{
+  "id": "array-linked-list",
+  "title": {"en": "Arrays & Linked Lists", "ko": "배열과 연결 리스트"},
+  "subtitle": {"en": "In a row, side by side or linked", "ko": "한 줄로, 붙여 놓거나 이어 놓거나"},
+  "learn": [
+    {"en": "Classification of data structures", "ko": "자료구조의 분류"},
+    {"en": "Array", "ko": "배열"},
+    {"en": "Linked list", "ko": "연결 리스트"},
+    {"en": "Comparison", "ko": "비교"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Linear", "ko": "선형"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Nonlinear", "ko": "비선형"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "File", "ko": "파일 구조"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "A", "color": "blue", "x": -4, "y": 2},
+    {"id": "s2b", "label": "B", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s2c", "label": "C", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s2d", "label": "D", "color": "blue", "x": 4.4, "y": 2},
+    {"id": "s3a", "label": "85", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "90", "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "77", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "60", "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "85", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "90", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "77", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "A", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "X", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "B", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "follow", "ko": "따라가기"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "link", "ko": "연결"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Kinds", "ko": "분류"},
+      "kind": "idea",
+      "title": {"en": "Linear, nonlinear, file", "ko": "선형, 비선형, 파일"},
+      "body": [
+        {
+          "en": "Linear: list, linked list, stack, queue, deque. Nonlinear: tree and graph. File structures: sequential, indexed, direct, indexed sequential, hashing.",
+          "ko": "선형은 선형 리스트, 연결 리스트, 스택, 큐, 데크, 비선형은 트리와 그래프, 파일 구조는 순차, 색인, 직접, 색인 순차, 해싱이다."
+        },
+        {"en": "They are used for sorting and searching.", "ko": "정렬과 검색에 활용한다."}
+      ],
+      "key": {"en": "Linear 1:1, nonlinear 1:N, N:M", "ko": "선형은 1:1, 비선형은 1:N과 N:M"},
+      "metrics": {"key": {"en": "Structure", "ko": "자료구조"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "stack, queue", "ko": "스택, 큐"}}},
+        {"notes": {"s1a": {"en": "stack, queue", "ko": "스택, 큐"}, "s1b": {"en": "tree, graph", "ko": "트리, 그래프"}}},
+        {
+          "notes": {
+            "s1a": {"en": "stack, queue", "ko": "스택, 큐"},
+            "s1b": {"en": "tree, graph", "ko": "트리, 그래프"},
+            "s1c": {"en": "sequential", "ko": "순차, 색인"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Linear", "ko": "선형 구조"},
+      "kind": "idea",
+      "title": {"en": "One before, one after", "ko": "앞에 하나, 뒤에 하나"},
+      "body": [
+        {
+          "en": "In a linear structure, data is arranged in one line and the relationship between front and back is 1:1.",
+          "ko": "선형 자료구조는 데이터가 한 줄로 나열되고 앞뒤 관계가 1:1이다."
+        },
+        {
+          "en": "It is accessed in order. It is used for function calls, process management, network packets, caches, and DFS and BFS.",
+          "ko": "순차적으로 접근한다. 함수 호출, 프로세스 관리, 네트워크 패킷, 캐시, DFS와 BFS에 쓴다."
+        }
+      ],
+      "key": "A → B → C",
+      "metrics": {"key": {"en": "Linear", "ko": "선형"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "blue"},
+        {"from": "s2c", "to": "s2d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "1st", "ko": "첫째"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "2nd", "ko": "둘째"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "3rd", "ko": "셋째"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "4th", "ko": "넷째"}}}
+      ]
+    },
+    {
+      "short": {"en": "Array", "ko": "배열"},
+      "kind": "idea",
+      "title": {"en": "Side by side in memory", "ko": "메모리에 나란히"},
+      "body": [
+        {
+          "en": "An array uses contiguous memory, so any element is accessed at once by its index. Test score tables are an example.",
+          "ko": "배열은 연속된 메모리를 쓰므로 인덱스로 어느 원소든 바로 접근한다. 시험 점수표가 그 예이다."
+        },
+        {
+          "en": "The size is fixed, and insertion and deletion are inefficient because the rest must be moved.",
+          "ko": "크기가 고정되고, 삽입과 삭제 때 나머지를 옮겨야 해서 비효율적이다."
+        }
+      ],
+      "key": {"en": "a[2] at once", "ko": "a[2]에 바로 접근"},
+      "metrics": {"key": {"en": "Index", "ko": "인덱스"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": "a[0]"}},
+        {"notes": {"s3a": "a[0]", "s3b": "a[1]"}},
+        {"notes": {"s3a": "a[0]", "s3b": "a[1]", "s3c": "a[2]"}},
+        {"notes": {"s3a": "a[0]", "s3b": "a[1]", "s3c": "a[2]", "s3d": "a[3]"}}
+      ]
+    },
+    {
+      "short": {"en": "Linked list", "ko": "연결 리스트"},
+      "kind": "idea",
+      "title": {"en": "Data + address of the next", "ko": "데이터 + 다음 주소"},
+      "body": [
+        {
+          "en": "Each node has data and a pointer to the next node. Memory need not be contiguous.",
+          "ko": "노드마다 데이터와 다음 노드의 주소(포인터)가 있다. 메모리가 연속일 필요가 없다."
+        },
+        {
+          "en": "It must be followed from the front, so direct access is impossible. Kinds: singly, doubly, and circular. A music playlist is an example.",
+          "ko": "앞에서부터 따라가야 하므로 직접 접근은 할 수 없다. 단일, 이중, 원형이 있다. 음악 재생목록이 그 예이다."
+        }
+      ],
+      "key": "85 → 90 → 77",
+      "metrics": {"key": {"en": "Pointer", "ko": "포인터"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "next: 0x3F", "ko": "다음: 0x3F"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "next: 0x9A", "ko": "다음: 0x9A"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": "NULL"}}
+      ]
+    },
+    {
+      "short": {"en": "Insert", "ko": "삽입"},
+      "kind": "solution",
+      "title": {"en": "Change two pointers", "ko": "포인터 두 개만 바꾼다"},
+      "body": [
+        {
+          "en": "To put X between A and B, A points to X and X points to B. Nothing is moved.",
+          "ko": "A와 B 사이에 X를 넣으려면 A가 X를, X가 B를 가리키게 한다. 옮길 것이 없다."
+        },
+        {"en": "In an array, all the elements after it would be pushed back one by one.", "ko": "배열이라면 뒤의 원소를 모두 한 칸씩 밀어야 한다."}
+      ],
+      "key": "A → X → B",
+      "metrics": {"key": {"en": "Insert", "ko": "삽입"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": {"en": "next: X", "ko": "다음: X"}}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "next: B", "ko": "다음: B"}}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "same", "ko": "그대로"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Fast to read, or fast to change", "ko": "읽기가 빠르거나, 바꾸기가 빠르거나"},
+      "body": [
+        {"en": "Array: direct access is fast, but insertion and deletion are slow.", "ko": "배열은 직접 접근이 빠르지만 삽입과 삭제가 느리다."},
+        {
+          "en": "Linked list: insertion and deletion are fast, but it must be searched in order and needs memory for pointers.",
+          "ko": "연결 리스트는 삽입과 삭제가 빠르지만 순차 탐색해야 하고 포인터 공간이 필요하다."
+        }
+      ],
+      "key": {"en": "Array: reading. List: changing.", "ko": "배열은 읽기, 리스트는 바꾸기"},
+      "metrics": {"k": {"en": "strong", "ko": "강점"}},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "access", "ko": "접근"}}},
+        {"notes": {"s6a": {"en": "access", "ko": "접근"}, "s6b": {"en": "insert, delete", "ko": "삽입, 삭제"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is an advantage of a linked list over an array?", "ko": "배열과 비교한 연결 리스트의 장점은?"},
+      "choices": [
+        {"en": "Direct access by index", "ko": "인덱스로 직접 접근"},
+        {"en": "Efficient insertion and deletion", "ko": "효율적인 삽입과 삭제"},
+        {"en": "No extra memory", "ko": "추가 메모리가 없음"},
+        {"en": "Contiguous memory", "ko": "연속된 메모리"}
+      ],
+      "answer": 1,
+      "why": {"en": "Only pointers change.", "ko": "포인터만 바꾸면 된다."}
+    },
+    {
+      "q": {"en": "Which is a nonlinear data structure?", "ko": "비선형 자료구조는?"},
+      "choices": [{"en": "Stack", "ko": "스택"}, {"en": "Queue", "ko": "큐"}, {"en": "Tree", "ko": "트리"}, {"en": "Deque", "ko": "데크"}],
+      "answer": 2,
+      "why": {"en": "A tree is a 1:N relationship.", "ko": "트리는 1:N 관계이다."}
+    }
+  ]
+}

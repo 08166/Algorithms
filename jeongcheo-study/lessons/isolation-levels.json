@@ -1,0 +1,188 @@
+{
+  "id": "isolation-levels",
+  "title": {"en": "Isolation Levels", "ko": "격리 수준"},
+  "subtitle": {"en": "How strictly to separate transactions", "ko": "트랜잭션을 얼마나 엄격하게 떼어 놓을까"},
+  "learn": [
+    {"en": "Three read problems", "ko": "세 가지 읽기 문제"},
+    {"en": "Four isolation levels", "ko": "네 가지 격리 수준"},
+    {"en": "Accuracy and performance", "ko": "정확성과 성능"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "T1: A = 50", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "A", "color": "gray", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "T2 reads", "ko": "T2 읽기"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "T1: 1st", "ko": "T1: 1번째"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "T2: UPDATE", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "T1: 2nd", "ko": "T1: 2번째"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "T1: 1st", "ko": "T1: 1번째"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "T2: INSERT", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "T1: 2nd", "ko": "T1: 2번째"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "Uncommitted", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": "Committed", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": "Repeatable", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "Serializable", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": "Uncommitted", "color": "red", "x": -4, "y": 2},
+    {"id": "s6b", "label": "Committed", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "Repeatable", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": "Serializable", "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "50", "color": "orange"},
+    {"id": "t2", "label": "A", "color": "orange"},
+    {"id": "t3", "label": {"en": "rows", "ko": "행"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "level", "ko": "수준"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "Dirty Read",
+      "kind": "problem",
+      "title": {"en": "Reading what is not confirmed", "ko": "확정되지 않은 것을 읽는다"},
+      "body": [
+        {"en": "Dirty read: data that has not been committed yet is read.", "ko": "Dirty Read는 아직 COMMIT되지 않은 데이터를 읽는 것이다."},
+        {"en": "If T1 is rolled back, T2 has read a value that never existed.", "ko": "T1이 롤백되면 T2는 존재한 적 없는 값을 읽은 셈이 된다."}
+      ],
+      "key": {"en": "T2 read 50, but it returned to 100", "ko": "T2는 50을 읽었지만 100으로 돌아갔다"},
+      "metrics": {"key": "Dirty Read"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "red"}, {"from": "s1b", "to": "s1c", "color": "gray"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "not committed", "ko": "미확정"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "50"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "50"}}
+      ]
+    },
+    {
+      "short": "Non-repeatable",
+      "kind": "problem",
+      "title": {"en": "The same row, a different value", "ko": "같은 행, 다른 값"},
+      "body": [
+        {
+          "en": "Non-repeatable read: the same query in one transaction gives a different value, because another transaction updated and committed.",
+          "ko": "Non-repeatable Read는 한 트랜잭션에서 같은 쿼리를 했는데 값이 달라지는 것이다. 다른 트랜잭션이 갱신하고 COMMIT했기 때문이다."
+        },
+        {"en": "1st: 100, 2nd: 50.", "ko": "첫 번째는 100, 두 번째는 50이다."}
+      ],
+      "key": "100 → 50",
+      "metrics": {"key": "Non-repeatable"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "100"}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "COMMIT"}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": "50"}}
+      ]
+    },
+    {
+      "short": "Phantom Read",
+      "kind": "problem",
+      "title": {"en": "Rows that were not there", "ko": "없던 행이 나타난다"},
+      "body": [
+        {
+          "en": "Phantom read: the set of rows changes when searching with the same condition, because another transaction inserted or deleted rows.",
+          "ko": "Phantom Read는 같은 조건으로 조회했는데 행의 집합이 달라지는 것이다. 다른 트랜잭션이 행을 삽입하거나 삭제했기 때문이다."
+        },
+        {"en": "1st: 2 rows, 2nd: 3 rows.", "ko": "첫 번째는 2행, 두 번째는 3행이다."}
+      ],
+      "key": {"en": "2 rows → 3 rows", "ko": "2행 → 3행"},
+      "metrics": {"key": "Phantom"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "2 rows", "ko": "2행"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "COMMIT"}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "3 rows", "ko": "3행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Levels 1", "ko": "수준 1"},
+      "kind": "idea",
+      "title": {"en": "The two loose ones", "ko": "느슨한 두 수준"},
+      "body": [
+        {
+          "en": "Read Uncommitted is the lowest. It allows dirty, non-repeatable, and phantom reads.",
+          "ko": "Read Uncommitted는 가장 낮은 수준으로 Dirty, Non-repeatable, Phantom을 모두 허용한다."
+        },
+        {
+          "en": "Read Committed reads only committed data. It is the default of most commercial DBMSs and allows non-repeatable and phantom reads.",
+          "ko": "Read Committed는 COMMIT된 데이터만 읽는다. 대부분의 상용 DBMS의 기본값이며 Non-repeatable과 Phantom을 허용한다."
+        }
+      ],
+      "key": {"en": "Read Committed: no dirty read", "ko": "Read Committed는 Dirty Read 방지"},
+      "metrics": {"k": {"en": "allowed", "ko": "허용"}},
+      "show": ["s4a", "s4b"],
+      "frames": [
+        {"notes": {"s4a": {"en": "all three", "ko": "셋 다"}}},
+        {"notes": {"s4a": {"en": "all three", "ko": "셋 다"}, "s4b": {"en": "two", "ko": "두 가지"}}}
+      ]
+    },
+    {
+      "short": {"en": "Levels 2", "ko": "수준 2"},
+      "kind": "idea",
+      "title": {"en": "The two strict ones", "ko": "엄격한 두 수준"},
+      "body": [
+        {
+          "en": "Repeatable Read guarantees the same value for the same row. It allows only phantom reads.",
+          "ko": "Repeatable Read는 같은 SELECT가 같은 값을 돌려주도록 보장한다. Phantom만 허용한다."
+        },
+        {
+          "en": "Serializable is the highest. It is the same as running in sequence and prevents all three.",
+          "ko": "Serializable은 가장 높은 수준으로 순차 실행과 같으며 셋을 모두 막는다."
+        }
+      ],
+      "key": {"en": "Serializable: nothing allowed", "ko": "Serializable은 모두 방지"},
+      "metrics": {"k": {"en": "allowed", "ko": "허용"}},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "phantom only", "ko": "Phantom만"}}},
+        {"notes": {"s5a": {"en": "phantom only", "ko": "Phantom만"}, "s5b": {"en": "none", "ko": "없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Trade-off", "ko": "맞교환"},
+      "kind": "recap",
+      "title": {"en": "The stricter, the slower", "ko": "엄격할수록 느리다"},
+      "body": [
+        {
+          "en": "The higher the level, the more accurate, but the lower the concurrency and performance.",
+          "ko": "수준이 높을수록 정확하지만 동시성과 성능은 떨어진다."
+        },
+        {
+          "en": "Going up, dirty, non-repeatable, and phantom reads disappear one at a time.",
+          "ko": "한 단계 올라갈 때마다 Dirty, Non-repeatable, Phantom이 하나씩 사라진다."
+        }
+      ],
+      "key": {"en": "3 → 2 → 1 → 0 problems", "ko": "문제 3 → 2 → 1 → 0개"},
+      "metrics": {"key": {"en": "Isolation", "ko": "격리"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "red"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": "3"}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": "2"}},
+        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": "1"}},
+        {"at": {"t4": ["s6d", 0]}, "notes": {"s6d": "0"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which level prevents dirty reads but allows non-repeatable reads?",
+        "ko": "Dirty Read는 막지만 Non-repeatable Read는 허용하는 수준은?"
+      },
+      "choices": ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"],
+      "answer": 1,
+      "why": {"en": "It reads only committed data.", "ko": "COMMIT된 데이터만 읽는다."}
+    },
+    {
+      "q": {"en": "Which problem changes the set of rows with the same condition?", "ko": "같은 조건인데 행의 집합이 달라지는 문제는?"},
+      "choices": ["Dirty Read", "Non-repeatable Read", "Phantom Read", {"en": "Deadlock", "ko": "교착상태"}],
+      "answer": 2,
+      "why": {"en": "Rows are inserted or deleted.", "ko": "행이 삽입되거나 삭제된다."}
+    }
+  ]
+}

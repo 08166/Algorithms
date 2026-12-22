@@ -1,0 +1,185 @@
+{
+  "id": "transaction-states",
+  "title": {"en": "Transaction States", "ko": "트랜잭션의 상태"},
+  "subtitle": {"en": "From active to committed or aborted", "ko": "실행에서 완료 또는 철회까지"},
+  "learn": [
+    {"en": "COMMIT and ROLLBACK", "ko": "COMMIT과 ROLLBACK"},
+    {"en": "Five states", "ko": "다섯 가지 상태"},
+    {"en": "ACID properties", "ko": "ACID 특성"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "read(A)", "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": "A = A + 20", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": "write(A)", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": "COMMIT", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": {"en": "Active", "ko": "실행"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Partial", "ko": "부분 완료"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Committed", "ko": "완료"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Active", "ko": "실행"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Failed", "ko": "실패"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Aborted", "ko": "철회"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "123", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Transaction", "ko": "트랜잭션"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "456", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Atomicity", "ko": "원자성"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Isolation", "ko": "격리성"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Durability", "ko": "영속성"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "A", "color": "orange"},
+    {"id": "t2", "label": "T1", "color": "orange"},
+    {"id": "t3", "label": "1000", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Unit of work", "ko": "작업 단위"},
+      "kind": "idea",
+      "title": {"en": "One logical bundle", "ko": "하나의 논리적 묶음"},
+      "body": [
+        {
+          "en": "A transaction is one logical unit of work, all reflected or all discarded: bank transfer, order processing, stock deduction.",
+          "ko": "트랜잭션은 전부 반영되거나 전부 폐기되는 하나의 논리적 작업 단위이다. 계좌 이체, 주문 처리, 재고 차감이 그 예이다."
+        },
+        {
+          "en": "Points on a card: read(A) → A = A + 20 → write(A) → COMMIT.",
+          "ko": "카드 적립: read(A) → A = A + 20 → write(A) → COMMIT"
+        }
+      ],
+      "key": {"en": "read → calculate → write → COMMIT", "ko": "읽기 → 계산 → 쓰기 → COMMIT"},
+      "metrics": {"key": {"en": "Unit of work", "ko": "작업 단위"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "orange"},
+        {"from": "s1c", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "100"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "120"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "saved", "ko": "기록"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "confirmed", "ko": "확정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Normal", "ko": "정상 흐름"},
+      "kind": "idea",
+      "title": {"en": "Active, partially committed, committed", "ko": "실행, 부분 완료, 완료"},
+      "body": [
+        {
+          "en": "Active: it is running. Partially committed: the operations are finished but it is not committed yet. Committed: COMMIT is complete.",
+          "ko": "실행(Active)은 수행 중, 부분 완료(Partially Committed)는 연산은 끝났지만 아직 Commit되지 않은 상태, 완료(Committed)는 COMMIT까지 끝난 상태이다."
+        },
+        {"en": "After COMMIT the result is kept continuously.", "ko": "COMMIT 뒤에는 결과가 지속적으로 유지된다."}
+      ],
+      "key": {"en": "Active → partially committed → committed", "ko": "실행 → 부분 완료 → 완료"},
+      "metrics": {"key": {"en": "Committed", "ko": "완료"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "running", "ko": "수행 중"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "operations done", "ko": "연산 끝"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": "COMMIT"}}
+      ]
+    },
+    {
+      "short": {"en": "Failure", "ko": "실패 흐름"},
+      "kind": "problem",
+      "title": {"en": "Failed, aborted", "ko": "실패, 철회"},
+      "body": [
+        {
+          "en": "If an error occurs in the active or partially committed state, it becomes failed.",
+          "ko": "실행이나 부분 완료 상태에서 오류가 나면 실패(Failed)가 된다."
+        },
+        {"en": "After ROLLBACK returns it to the previous state, it is aborted.", "ko": "ROLLBACK으로 이전 상태로 되돌리면 철회(Aborted)가 된다."}
+      ],
+      "key": {"en": "Active → failed → aborted", "ko": "실행 → 실패 → 철회"},
+      "metrics": {"key": {"en": "Aborted", "ko": "철회"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "running", "ko": "수행 중"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "error", "ko": "오류"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": "ROLLBACK"}}
+      ]
+    },
+    {
+      "short": {"en": "Atomicity", "ko": "원자성"},
+      "kind": "idea",
+      "title": {"en": "All or nothing", "ko": "전부 아니면 전무"},
+      "body": [
+        "BEGIN TRANSACTION; UPDATE accounts SET balance = balance - 1000 WHERE id = 123; UPDATE accounts SET balance = balance + 1000 WHERE id = 456; COMMIT;",
+        {
+          "en": "If an error occurs in the middle, both are cancelled. COMMIT and ROLLBACK guarantee it.",
+          "ko": "중간에 오류가 나면 둘 다 취소한다. COMMIT과 ROLLBACK이 보장한다."
+        }
+      ],
+      "key": {"en": "− 1000 and + 1000 together", "ko": "− 1000과 + 1000은 함께"},
+      "metrics": {"key": {"en": "Atomicity", "ko": "원자성"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "− 1000"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "one bundle", "ko": "한 묶음"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "+ 1000"}}
+      ]
+    },
+    {
+      "short": "ACID",
+      "kind": "recap",
+      "title": {"en": "Four promises", "ko": "네 가지 약속"},
+      "body": [
+        {
+          "en": "Atomicity: all or nothing. Consistency: integrity and constraints are kept before and after, so the total does not change.",
+          "ko": "원자성은 전부 아니면 전무이다. 일관성은 전후로 무결성과 제약조건이 유지되어 전체 합계가 변하지 않는 것이다."
+        },
+        {
+          "en": "Isolation: transactions running at the same time do not interfere. Durability: committed results survive failures thanks to logs and checkpoints.",
+          "ko": "격리성(고립성)은 동시에 실행되어도 서로 간섭하지 않는 것이다. 영속성은 로그와 체크포인트 덕분에 COMMIT된 결과가 장애에도 남는 것이다."
+        }
+      ],
+      "key": {"en": "Atomicity, Consistency, Isolation, Durability", "ko": "원자성, 일관성, 격리성, 영속성"},
+      "metrics": {"key": "ACID"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "all or none", "ko": "전부 또는 전무"}}},
+        {"notes": {"s5a": {"en": "all or none", "ko": "전부 또는 전무"}, "s5b": {"en": "rules kept", "ko": "규칙 유지"}}},
+        {
+          "notes": {
+            "s5a": {"en": "all or none", "ko": "전부 또는 전무"},
+            "s5b": {"en": "rules kept", "ko": "규칙 유지"},
+            "s5c": {"en": "no interference", "ko": "간섭 없음"}
+          }
+        },
+        {
+          "notes": {
+            "s5a": {"en": "all or none", "ko": "전부 또는 전무"},
+            "s5b": {"en": "rules kept", "ko": "규칙 유지"},
+            "s5c": {"en": "no interference", "ko": "간섭 없음"},
+            "s5d": {"en": "permanent", "ko": "영구 보존"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the state when all operations are done but COMMIT is not?", "ko": "연산은 모두 끝났지만 아직 COMMIT되지 않은 상태는?"},
+      "choices": [
+        {"en": "Active", "ko": "실행"},
+        {"en": "Partially committed", "ko": "부분 완료"},
+        {"en": "Committed", "ko": "완료"},
+        {"en": "Aborted", "ko": "철회"}
+      ],
+      "answer": 1,
+      "why": {"en": "It can still fail.", "ko": "아직 실패할 수도 있다."}
+    },
+    {
+      "q": {"en": "What is the state after ROLLBACK?", "ko": "ROLLBACK을 마친 상태는?"},
+      "choices": [{"en": "Failed", "ko": "실패"}, {"en": "Aborted", "ko": "철회"}, {"en": "Committed", "ko": "완료"}, {"en": "Active", "ko": "실행"}],
+      "answer": 1,
+      "why": {"en": "It was returned to the previous state.", "ko": "이전 상태로 되돌아갔다."}
+    }
+  ]
+}

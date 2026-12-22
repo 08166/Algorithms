@@ -1,0 +1,209 @@
+{
+  "id": "distributed-database",
+  "title": {"en": "Distributed Database", "ko": "분산 데이터베이스"},
+  "subtitle": {"en": "Many places, one database", "ko": "여러 곳에 있지만 하나처럼"},
+  "learn": [{"en": "Concept and components", "ko": "개념과 구성 요소"}, {"en": "Transparency", "ko": "투명성"}, {"en": "Pros and cons", "ko": "장단점"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s1b", "label": {"en": "Seoul", "ko": "서울"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s1c", "label": {"en": "Busan", "ko": "부산"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s1d", "label": {"en": "Jeju", "ko": "제주"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s2a", "label": {"en": "Processor", "ko": "분산 처리기"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Regional DB", "ko": "분산 DB"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Network", "ko": "통신 네트워크"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "SQL", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "DBMS", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Busan", "ko": "부산"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s4b", "label": {"en": "Seoul", "ko": "서울"}, "color": "red", "x": 3.4, "y": 0},
+    {"id": "s4c", "label": {"en": "Busan copy", "ko": "부산 복제본"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s5a", "label": {"en": "Speed", "ko": "속도"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Availability", "ko": "가용성"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Expansion", "ko": "확장"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Autonomy", "ko": "지역 자치성"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Cost", "ko": "비용"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Network", "ko": "통신망"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Errors", "ko": "오류"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Spread out, used as one", "ko": "흩어져 있지만 하나로 쓴다"},
+      "body": [
+        {
+          "en": "Data is stored and managed on several computers connected by a network, and users use it as if it were one.",
+          "ko": "네트워크로 연결된 여러 컴퓨터에 데이터를 분산해 저장하고 관리하며 사용자는 하나처럼 쓴다."
+        },
+        {
+          "en": "Goals: distribution of data and processing, transparency, distributed transactions (atomicity), consistency, and security.",
+          "ko": "목표는 데이터와 처리의 분산, 투명성 보장, 분산 트랜잭션 지원(원자성), 일관성 유지, 보안 강화이다."
+        }
+      ],
+      "key": {"en": "Seoul + Busan + Jeju = one DB", "ko": "서울 + 부산 + 제주 = DB 하나"},
+      "metrics": {"key": {"en": "Distributed", "ko": "분산"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1a", "to": "s1c", "color": "blue"},
+        {"from": "s1a", "to": "s1d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "SELECT"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "part", "ko": "일부"}}},
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "part", "ko": "일부"}}},
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "part", "ko": "일부"}}}
+      ]
+    },
+    {
+      "short": {"en": "Components", "ko": "구성 요소"},
+      "kind": "idea",
+      "title": {"en": "Processor, database, network", "ko": "처리기, 데이터베이스, 네트워크"},
+      "body": [
+        {
+          "en": "The distributed processor runs transactions on each node. The distributed database is the regional database.",
+          "ko": "분산 처리기는 각 노드에서 트랜잭션을 실행한다. 분산 데이터베이스는 지역별 데이터베이스이다."
+        },
+        {"en": "The communication network connects the nodes.", "ko": "통신 네트워크가 노드를 연결한다."}
+      ],
+      "key": {"en": "Processor + database + network", "ko": "처리기 + DB + 네트워크"},
+      "metrics": {"key": {"en": "Components", "ko": "구성 요소"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "runs", "ko": "실행"}}},
+        {"notes": {"s2a": {"en": "runs", "ko": "실행"}, "s2b": {"en": "stores", "ko": "저장"}}},
+        {"notes": {"s2a": {"en": "runs", "ko": "실행"}, "s2b": {"en": "stores", "ko": "저장"}, "s2c": {"en": "connects", "ko": "연결"}}}
+      ]
+    },
+    {
+      "short": {"en": "Location", "ko": "위치 투명성"},
+      "kind": "idea",
+      "title": {"en": "You need not know where", "ko": "어디 있는지 몰라도 된다"},
+      "body": [
+        {
+          "en": "Location transparency: the physical location need not be known. The same SQL works whichever server holds the data.",
+          "ko": "위치 투명성은 물리적 위치를 몰라도 되는 것이다. 데이터가 어느 서버에 있든 같은 SQL을 쓴다."
+        },
+        {
+          "en": "Replication transparency: even with several copies, it is used as if there were one.",
+          "ko": "중복(복제) 투명성은 복제본이 여러 개 있어도 하나처럼 쓰는 것이다."
+        }
+      ],
+      "key": {"en": "SELECT * FROM customer; anywhere", "ko": "어디서나 SELECT * FROM 고객;"},
+      "metrics": {"key": {"en": "Transparency", "ko": "투명성"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "customer?", "ko": "고객?"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "finds it", "ko": "위치를 찾음"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "found", "ko": "결과"}}}
+      ]
+    },
+    {
+      "short": {"en": "Concurrency, failure", "ko": "병행, 장애"},
+      "kind": "idea",
+      "title": {"en": "It works in spite of it", "ko": "그래도 동작한다"},
+      "body": [
+        {
+          "en": "Concurrency transparency: there is no conflict even with simultaneous access.",
+          "ko": "병행 투명성은 동시에 접근해도 충돌 없이 처리되는 것이다."
+        },
+        {
+          "en": "Failure transparency: service continues with another copy even if some servers fail.",
+          "ko": "장애 투명성은 일부 서버에 장애가 나도 다른 복제본으로 서비스가 이어지는 것이다."
+        }
+      ],
+      "key": {"en": "Seoul fails → Busan answers", "ko": "서울 장애 → 부산이 응답"},
+      "metrics": {"key": {"en": "Failure", "ko": "장애 투명성"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4a", "to": "s4c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "SELECT"}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "failure", "ko": "장애"}}},
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "switch", "ko": "전환"}}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "answers", "ko": "응답"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pros", "ko": "장점"},
+      "kind": "idea",
+      "title": {"en": "Near, reliable, expandable", "ko": "가깝고, 믿을 수 있고, 늘릴 수 있다"},
+      "body": [
+        {
+          "en": "Query time is shorter, sharing, reliability, and availability improve, and gradual expansion is possible.",
+          "ko": "질의 처리 시간이 짧아지고 공유성, 신뢰성, 가용성이 좋아지며 점진적으로 확장할 수 있다."
+        },
+        {"en": "Each region has autonomy, and parallel processing is possible.", "ko": "지역마다 자치성이 있고 병렬 처리를 할 수 있다."}
+      ],
+      "key": {"en": "Local autonomy, parallel processing", "ko": "지역 자치성, 병렬 처리"},
+      "metrics": {"k": {"en": "strong", "ko": "장점"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "near", "ko": "가까움"}}},
+        {"notes": {"s5a": {"en": "near", "ko": "가까움"}, "s5b": {"en": "copies", "ko": "복제본"}}},
+        {
+          "notes": {"s5a": {"en": "near", "ko": "가까움"}, "s5b": {"en": "copies", "ko": "복제본"}, "s5c": {"en": "add nodes", "ko": "노드 추가"}}
+        },
+        {
+          "notes": {
+            "s5a": {"en": "near", "ko": "가까움"},
+            "s5b": {"en": "copies", "ko": "복제본"},
+            "s5c": {"en": "add nodes", "ko": "노드 추가"},
+            "s5d": {"en": "each node", "ko": "노드별 관리"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Cons", "ko": "단점"},
+      "kind": "recap",
+      "title": {"en": "Complex and costly", "ko": "복잡하고 비싸다"},
+      "body": [
+        {
+          "en": "Software development and management cost more, and hardware cost rises.",
+          "ko": "소프트웨어 개발과 관리 비용이 많이 들고 하드웨어 비용도 는다."
+        },
+        {
+          "en": "If the network slows down, the whole slows down, and errors are more likely.",
+          "ko": "통신망이 느려지면 전체가 느려지고 오류가 생길 가능성도 커진다."
+        }
+      ],
+      "key": {"en": "Slow network → slow DB", "ko": "통신망이 느리면 DB도 느리다"},
+      "metrics": {"k": {"en": "weak", "ko": "단점"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "high", "ko": "높음"}}},
+        {"notes": {"s6a": {"en": "high", "ko": "높음"}, "s6b": {"en": "depends", "ko": "영향 큼"}}},
+        {"notes": {"s6a": {"en": "high", "ko": "높음"}, "s6b": {"en": "depends", "ko": "영향 큼"}, "s6c": {"en": "more", "ko": "증가"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which transparency lets you use data without knowing its location?", "ko": "데이터의 위치를 몰라도 쓸 수 있게 하는 투명성은?"},
+      "choices": [
+        {"en": "Location", "ko": "위치 투명성"},
+        {"en": "Replication", "ko": "중복 투명성"},
+        {"en": "Concurrency", "ko": "병행 투명성"},
+        {"en": "Failure", "ko": "장애 투명성"}
+      ],
+      "answer": 0,
+      "why": {"en": "The same SQL works anywhere.", "ko": "어디에 있든 같은 SQL을 쓴다."}
+    },
+    {
+      "q": {"en": "Which is a disadvantage of a distributed database?", "ko": "분산 데이터베이스의 단점은?"},
+      "choices": [
+        {"en": "No local autonomy", "ko": "지역 자치성이 없다"},
+        {"en": "Higher development and management cost", "ko": "개발과 관리 비용이 높다"},
+        {"en": "Expansion is impossible", "ko": "확장할 수 없다"},
+        {"en": "No parallel processing", "ko": "병렬 처리가 불가능하다"}
+      ],
+      "answer": 1,
+      "why": {"en": "The structure is complex.", "ko": "구조가 복잡하기 때문이다."}
+    }
+  ]
+}

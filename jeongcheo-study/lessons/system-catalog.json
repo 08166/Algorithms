@@ -1,0 +1,137 @@
+{
+  "id": "system-catalog",
+  "title": {"en": "System Catalog", "ko": "시스템 카탈로그"},
+  "subtitle": {"en": "Data about data", "ko": "데이터에 대한 데이터"},
+  "learn": [
+    {"en": "Concept of the system catalog", "ko": "시스템 카탈로그의 개념"},
+    {"en": "Stored metadata", "ko": "저장되는 메타데이터"},
+    {"en": "Automatic update", "ko": "자동 갱신"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Student", "ko": "학생 테이블"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Catalog", "ko": "카탈로그"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Table", "ko": "테이블"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "View", "ko": "뷰"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Index", "ko": "인덱스"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Account", "ko": "계정, 권한"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "CREATE TABLE", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "DBMS", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Catalog", "ko": "카탈로그"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "SELECT", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": "UPDATE", "color": "red", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "table", "ko": "테이블"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "The dictionary of the DBMS", "ko": "DBMS의 사전"},
+      "body": [
+        {
+          "en": "The system catalog (data dictionary) is a system database that stores definitions and constraints of the objects the DBMS needs.",
+          "ko": "시스템 카탈로그(데이터 사전)는 DBMS가 필요로 하는 객체의 정의와 제약조건을 저장한 시스템 데이터베이스이다."
+        },
+        {"en": "The information stored in it is called metadata.", "ko": "여기에 저장된 정보를 메타데이터라고 한다."}
+      ],
+      "key": {"en": "Metadata = data about data", "ko": "메타데이터 = 데이터에 대한 데이터"},
+      "metrics": {"key": {"en": "Catalog", "ko": "카탈로그"}},
+      "show": ["s1a", "s1b"],
+      "frames": [
+        {"notes": {"s1a": {"en": "2701, Kim", "ko": "2701, 김민수"}}},
+        {"notes": {"s1a": {"en": "2701, Kim", "ko": "2701, 김민수"}, "s1b": {"en": "columns, types", "ko": "열, 타입"}}}
+      ]
+    },
+    {
+      "short": {"en": "Contents", "ko": "내용"},
+      "kind": "idea",
+      "title": {"en": "Tables, views, indexes, accounts", "ko": "테이블, 뷰, 인덱스, 계정"},
+      "body": [
+        {
+          "en": "Information on tables, views, indexes, user accounts, and access rights is stored.",
+          "ko": "테이블, 뷰, 인덱스, 사용자 계정, 접근 권한의 정보가 저장된다."
+        },
+        {
+          "en": "It is the core of security management, because it knows who can do what.",
+          "ko": "누가 무엇을 할 수 있는지 알고 있으므로 보안 관리의 핵심이다."
+        }
+      ],
+      "key": {"en": "Who, what, where", "ko": "누가, 무엇을, 어디서"},
+      "metrics": {"key": {"en": "Metadata", "ko": "메타데이터"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "structure", "ko": "구조"}}},
+        {"notes": {"s2a": {"en": "structure", "ko": "구조"}, "s2b": {"en": "definition", "ko": "정의"}}},
+        {
+          "notes": {"s2a": {"en": "structure", "ko": "구조"}, "s2b": {"en": "definition", "ko": "정의"}, "s2c": {"en": "position", "ko": "위치"}}
+        },
+        {
+          "notes": {
+            "s2a": {"en": "structure", "ko": "구조"},
+            "s2b": {"en": "definition", "ko": "정의"},
+            "s2c": {"en": "position", "ko": "위치"},
+            "s2d": {"en": "who", "ko": "누구"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Update", "ko": "갱신"},
+      "kind": "solution",
+      "title": {"en": "The DBMS changes it", "ko": "DBMS가 고친다"},
+      "body": [
+        {"en": "When DDL is executed, the DBMS updates the catalog automatically.", "ko": "DDL을 실행하면 DBMS가 카탈로그를 자동으로 갱신한다."},
+        {"en": "CREATE TABLE → the information of the new table is recorded.", "ko": "CREATE TABLE → 새 테이블의 정보가 기록된다."}
+      ],
+      "key": {"en": "DDL → automatic update", "ko": "DDL → 자동 갱신"},
+      "metrics": {"key": {"en": "Automatic", "ko": "자동"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "DDL"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "automatic", "ko": "자동"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "recorded", "ko": "기록"}}}
+      ]
+    },
+    {
+      "short": {"en": "User", "ko": "사용자"},
+      "kind": "recap",
+      "title": {"en": "Look, but do not touch", "ko": "보기만 하고 고치지는 못한다"},
+      "body": [
+        {"en": "A user can look it up with SELECT.", "ko": "사용자는 SELECT로 조회할 수 있다."},
+        {"en": "A user cannot change it directly with INSERT, UPDATE, or DELETE.", "ko": "INSERT, UPDATE, DELETE로 직접 고칠 수는 없다."}
+      ],
+      "key": {"en": "SELECT ok, UPDATE no", "ko": "SELECT 가능, UPDATE 불가"},
+      "metrics": {"k": {"en": "user", "ko": "사용자"}},
+      "show": ["s4a", "s4b"],
+      "frames": [
+        {"notes": {"s4a": {"en": "ok", "ko": "가능"}}},
+        {"notes": {"s4a": {"en": "ok", "ko": "가능"}, "s4b": {"en": "refused", "ko": "거부"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is correct about the system catalog?", "ko": "시스템 카탈로그에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "Users update it directly.", "ko": "사용자가 직접 갱신한다."},
+        {"en": "It cannot be searched with SELECT.", "ko": "SELECT로 조회할 수 없다."},
+        {"en": "The DBMS updates it automatically.", "ko": "DBMS가 자동으로 갱신한다."},
+        {"en": "It stores only student data.", "ko": "학생 데이터만 저장한다."}
+      ],
+      "answer": 2,
+      "why": {"en": "It is updated when DDL runs.", "ko": "DDL을 실행할 때 갱신된다."}
+    },
+    {
+      "q": {"en": "What is the information stored in the system catalog called?", "ko": "시스템 카탈로그에 저장된 정보를 무엇이라 하는가?"},
+      "choices": [
+        {"en": "Metadata", "ko": "메타데이터"},
+        {"en": "Instance", "ko": "인스턴스"},
+        {"en": "Backup", "ko": "백업"},
+        {"en": "Log", "ko": "로그"}
+      ],
+      "answer": 0,
+      "why": {"en": "It is data about data.", "ko": "데이터에 대한 데이터이다."}
+    }
+  ]
+}

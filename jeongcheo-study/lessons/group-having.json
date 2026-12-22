@@ -1,0 +1,164 @@
+{
+  "id": "group-having",
+  "title": {"en": "GROUP BY and HAVING", "ko": "GROUP BY와 HAVING"},
+  "subtitle": {"en": "Bundle rows and calculate", "ko": "행을 묶어서 계산한다"},
+  "learn": [
+    {"en": "Aggregate functions", "ko": "집계 함수"},
+    {"en": "GROUP BY", "ko": "GROUP BY"},
+    {"en": "HAVING", "ko": "HAVING"},
+    {"en": "WHERE and HAVING", "ko": "WHERE와 HAVING의 차이"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "80, 90, 100", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "AVG", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "90", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Grade", "ko": "성적"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s2b", "label": "C100", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": "C200", "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": "C100", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": "C200", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Rows", "ko": "행"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s4b", "label": "WHERE", "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s4c", "label": "GROUP BY", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s4d", "label": "HAVING", "color": "red", "x": 3.2, "y": 2},
+    {"id": "s4e", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 6, "y": 2},
+    {"id": "s5a", "label": "WHERE", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "GROUP BY", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "HAVING", "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "score", "ko": "점수"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Aggregate", "ko": "집계 함수"},
+      "kind": "idea",
+      "title": {"en": "Many rows, one value", "ko": "여러 행이 값 하나로"},
+      "body": [
+        {
+          "en": "COUNT, SUM, AVG, MAX, and MIN turn several rows into one result.",
+          "ko": "COUNT, SUM, AVG, MAX, MIN은 여러 행을 하나의 결과로 만든다."
+        },
+        {
+          "en": "COUNT(*) counts all rows. Alone, an aggregate function works without GROUP BY.",
+          "ko": "COUNT(*)의 *는 모든 행을 뜻한다. 단독으로 쓰면 GROUP BY 없이도 된다."
+        }
+      ],
+      "key": "80, 90, 100 → AVG 90",
+      "metrics": {"key": "AVG"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "3 rows", "ko": "3행"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "average", "ko": "평균"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "1 row", "ko": "1행"}}}
+      ]
+    },
+    {
+      "short": "GROUP BY",
+      "kind": "solution",
+      "title": {"en": "The same values together", "ko": "같은 값끼리 묶는다"},
+      "body": [
+        {
+          "en": "SELECT course_no, AVG(score) AS average FROM grade GROUP BY course_no;",
+          "ko": "SELECT 과목번호, AVG(점수) AS 평균 FROM 성적 GROUP BY 과목번호;"
+        },
+        {"en": "The average is calculated for each course. AS gives an alias.", "ko": "과목별로 평균을 구한다. AS는 별칭을 붙인다."}
+      ],
+      "key": "C100: 85, C200: 70",
+      "metrics": {"key": "GROUP BY"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2a", "to": "s2c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "4 rows", "ko": "4행"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "AVG 85"}},
+        {"at": {"t2": ["s2a", 0]}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": "AVG 70"}}
+      ]
+    },
+    {
+      "short": "HAVING",
+      "kind": "solution",
+      "title": {"en": "A condition on groups", "ko": "그룹에 거는 조건"},
+      "body": [
+        {
+          "en": "HAVING filters groups. HAVING AVG(score) >= 80 leaves only C100.",
+          "ko": "HAVING은 그룹을 거른다. HAVING AVG(점수) >= 80이면 C100만 남는다."
+        },
+        {"en": "It is used with GROUP BY, and aggregate functions can be used in it.", "ko": "GROUP BY와 함께 쓰며 집계 함수를 사용할 수 있다."}
+      ],
+      "key": {"en": "70 < 80 → C200 is removed", "ko": "70 < 80 → C200 제외"},
+      "metrics": {"key": "HAVING"},
+      "show": ["s3a", "s3b"],
+      "frames": [
+        {"notes": {"s3a": {"en": "85, kept", "ko": "85, 남음"}}},
+        {"notes": {"s3a": {"en": "85, kept", "ko": "85, 남음"}, "s3b": {"en": "70, removed", "ko": "70, 제외"}}}
+      ]
+    },
+    {
+      "short": {"en": "WHERE or HAVING", "ko": "WHERE와 HAVING"},
+      "kind": "idea",
+      "title": {"en": "Before or after grouping", "ko": "묶기 전인가, 후인가"},
+      "body": [
+        {
+          "en": "WHERE filters rows before grouping. HAVING filters groups after grouping.",
+          "ko": "WHERE는 그룹화 이전에 행을 거르고, HAVING은 그룹화 이후에 그룹을 거른다."
+        },
+        {"en": "Aggregate functions cannot be used in WHERE.", "ko": "WHERE에는 집계 함수를 쓸 수 없다."}
+      ],
+      "key": {"en": "WHERE: rows. HAVING: groups.", "ko": "WHERE는 행, HAVING은 그룹"},
+      "metrics": {"key": "WHERE, HAVING"},
+      "show": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "orange"},
+        {"from": "s4c", "to": "s4d", "color": "purple"},
+        {"from": "s4d", "to": "s4e", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "all", "ko": "전체"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "filter rows", "ko": "행 거르기"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "group", "ko": "묶기"}}},
+        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": {"en": "filter groups", "ko": "그룹 거르기"}}},
+        {"at": {"t2": ["s4e", 0]}, "notes": {"s4e": {"en": "left", "ko": "남은 것"}}}
+      ]
+    },
+    {
+      "short": {"en": "Together", "ko": "함께 쓰기"},
+      "kind": "recap",
+      "title": {"en": "Read it in order", "ko": "순서대로 읽는다"},
+      "body": [
+        {
+          "en": "SELECT course, COUNT(*) FROM grade WHERE score >= 90 GROUP BY course HAVING COUNT(*) >= 1;",
+          "ko": "SELECT 과목이름, COUNT(*) FROM 성적 WHERE 점수 >= 90 GROUP BY 과목이름 HAVING COUNT(*) >= 1;"
+        },
+        {"en": "Rows with 90 or more → group by course → courses with 1 or more.", "ko": "90점 이상인 행 → 과목별로 묶기 → 1명 이상인 과목이다."}
+      ],
+      "key": {"en": "90 or more → by course → 1 or more", "ko": "90점 이상 → 과목별 → 1명 이상"},
+      "metrics": {"key": {"en": "Read", "ko": "읽기"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "orange"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "score ≥ 90", "ko": "점수 ≥ 90"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "by course", "ko": "과목별"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "count ≥ 1", "ko": "개수 ≥ 1"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which clause filters groups by COUNT(*) >= 3?", "ko": "COUNT(*) >= 3으로 그룹을 거르는 절은?"},
+      "choices": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+      "answer": 1,
+      "why": {"en": "Aggregate functions cannot be in WHERE.", "ko": "WHERE에는 집계 함수를 쓸 수 없다."}
+    },
+    {
+      "q": {"en": "Which function counts rows?", "ko": "행의 개수를 세는 함수는?"},
+      "choices": ["SUM", "AVG", "COUNT", "MAX"],
+      "answer": 2,
+      "why": {"en": "COUNT(*) counts every row.", "ko": "COUNT(*)는 모든 행을 센다."}
+    }
+  ]
+}

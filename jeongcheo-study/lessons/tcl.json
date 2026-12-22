@@ -1,0 +1,160 @@
+{
+  "id": "tcl",
+  "title": "TCL: COMMIT, ROLLBACK, SAVEPOINT",
+  "subtitle": {"en": "Confirm, cancel, mark", "ko": "확정, 취소, 표시"},
+  "learn": [
+    {"en": "COMMIT and ROLLBACK", "ko": "COMMIT과 ROLLBACK"},
+    {"en": "SAVEPOINT", "ko": "SAVEPOINT"},
+    {"en": "Tracing example", "ko": "순서 추적"},
+    {"en": "SET TRANSACTION", "ko": "SET TRANSACTION"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "COMMIT", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "ROLLBACK", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "SAVEPOINT", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "UPDATE", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "COMMIT", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "DB", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "UPDATE A", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "s1", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "UPDATE B", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "UPDATE A", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "UPDATE B", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "DELETE C", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "READ ONLY", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "SERIALIZABLE", "color": "purple", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "change", "ko": "변경"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "All or nothing", "ko": "전부 아니면 전무"},
+      "body": [
+        {
+          "en": "A transaction is a logical unit of work: all succeed (commit) or all fail (rollback). TCL manages it to keep consistency and integrity.",
+          "ko": "트랜잭션은 작업의 논리적 단위로, 전부 성공(Commit)하거나 전부 실패(Rollback)한다. TCL은 이를 관리해 일관성과 무결성을 지킨다."
+        },
+        {"en": "COMMIT and ROLLBACK are sometimes classified as DCL.", "ko": "COMMIT과 ROLLBACK은 DCL로 분류하기도 한다."}
+      ],
+      "key": "COMMIT, ROLLBACK, SAVEPOINT",
+      "metrics": {"key": "TCL"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "confirm", "ko": "확정"}}},
+        {"notes": {"s1a": {"en": "confirm", "ko": "확정"}, "s1b": {"en": "cancel", "ko": "취소"}}},
+        {"notes": {"s1a": {"en": "confirm", "ko": "확정"}, "s1b": {"en": "cancel", "ko": "취소"}, "s1c": {"en": "mark", "ko": "저장점"}}}
+      ]
+    },
+    {
+      "short": "COMMIT",
+      "kind": "solution",
+      "title": {"en": "It is permanent", "ko": "영구히 남는다"},
+      "body": [
+        {
+          "en": "COMMIT reflects the changes permanently. After it, ROLLBACK cannot cancel them.",
+          "ko": "COMMIT은 변경을 영구적으로 반영한다. 실행한 뒤에는 ROLLBACK으로 취소할 수 없다."
+        },
+        {"en": "All previous savepoints disappear.", "ko": "이전에 만든 SAVEPOINT도 모두 사라진다."}
+      ],
+      "key": {"en": "After COMMIT, no way back", "ko": "COMMIT 뒤에는 되돌릴 수 없다"},
+      "metrics": {"key": "COMMIT"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "changed", "ko": "변경"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "confirm", "ko": "확정"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "permanent", "ko": "영구 저장"}}}
+      ]
+    },
+    {
+      "short": "SAVEPOINT",
+      "kind": "solution",
+      "title": {"en": "Mark a middle point", "ko": "중간 지점을 표시한다"},
+      "body": [
+        {
+          "en": "SAVEPOINT s1; marks a point, and ROLLBACK TO s1; returns only to that point.",
+          "ko": "SAVEPOINT s1;로 지점을 표시하고 ROLLBACK TO s1;로 그 지점까지만 되돌린다."
+        },
+        {"en": "ROLLBACK; without a name returns to the start of the transaction.", "ko": "이름 없이 ROLLBACK;을 쓰면 트랜잭션의 시작으로 돌아간다."}
+      ],
+      "key": "ROLLBACK TO s1",
+      "metrics": {"key": "SAVEPOINT"},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "kept", "ko": "유지"}}},
+        {"notes": {"s3a": {"en": "kept", "ko": "유지"}, "s3b": {"en": "point", "ko": "저장점"}}},
+        {
+          "notes": {"s3a": {"en": "kept", "ko": "유지"}, "s3b": {"en": "point", "ko": "저장점"}, "s3c": {"en": "cancelled", "ko": "취소"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Trace", "ko": "추적"},
+      "kind": "solution",
+      "title": {"en": "What is left at the end?", "ko": "마지막에 무엇이 남는가"},
+      "body": [
+        {
+          "en": "UPDATE A → SAVEPOINT s1 → UPDATE B → SAVEPOINT s2 → DELETE C → ROLLBACK TO s2 → ROLLBACK TO s1 → COMMIT.",
+          "ko": "UPDATE A → SAVEPOINT s1 → UPDATE B → SAVEPOINT s2 → DELETE C → ROLLBACK TO s2 → ROLLBACK TO s1 → COMMIT을 실행한다."
+        },
+        {
+          "en": "ROLLBACK TO s2 cancels C, and ROLLBACK TO s1 cancels B. Only A is stored.",
+          "ko": "ROLLBACK TO s2로 C가, ROLLBACK TO s1로 B가 취소된다. A만 저장된다."
+        }
+      ],
+      "key": {"en": "Only A remains", "ko": "A만 남는다"},
+      "metrics": {"key": {"en": "Trace", "ko": "추적"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "stored", "ko": "저장"}}},
+        {"notes": {"s4a": {"en": "stored", "ko": "저장"}, "s4b": {"en": "by s1", "ko": "s1로 취소"}}},
+        {
+          "notes": {"s4a": {"en": "stored", "ko": "저장"}, "s4b": {"en": "by s1", "ko": "s1로 취소"}, "s4c": {"en": "by s2", "ko": "s2로 취소"}}
+        }
+      ]
+    },
+    {
+      "short": "SET TRANSACTION",
+      "kind": "recap",
+      "title": {"en": "Set its nature", "ko": "성격을 정한다"},
+      "body": [
+        {
+          "en": "SET TRANSACTION READ ONLY; allows only reading. SET TRANSACTION ISOLATION LEVEL SERIALIZABLE; sets the isolation level.",
+          "ko": "SET TRANSACTION READ ONLY;는 읽기만 허용하고, SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;은 격리 수준을 정한다."
+        },
+        {"en": "COMMIT and ROLLBACK cannot be used inside a trigger.", "ko": "트리거 안에서는 COMMIT과 ROLLBACK을 쓸 수 없다."}
+      ],
+      "key": "READ ONLY, ISOLATION LEVEL",
+      "metrics": {"key": "SET TRANSACTION"},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "read only", "ko": "읽기 전용"}}},
+        {"notes": {"s5a": {"en": "read only", "ko": "읽기 전용"}, "s5b": {"en": "highest", "ko": "가장 엄격"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "UPDATE A; SAVEPOINT s1; UPDATE B; ROLLBACK TO s1; COMMIT; What is stored?",
+        "ko": "UPDATE A; SAVEPOINT s1; UPDATE B; ROLLBACK TO s1; COMMIT; 저장되는 것은?"
+      },
+      "choices": [{"en": "A and B", "ko": "A와 B"}, {"en": "Only A", "ko": "A만"}, {"en": "Only B", "ko": "B만"}, {"en": "Nothing", "ko": "없음"}],
+      "answer": 1,
+      "why": {"en": "B was cancelled by returning to s1.", "ko": "s1로 돌아가며 B가 취소되었다."}
+    },
+    {
+      "q": {"en": "What happens to savepoints after COMMIT?", "ko": "COMMIT 뒤에 SAVEPOINT는 어떻게 되는가?"},
+      "choices": [
+        {"en": "They remain.", "ko": "남는다."},
+        {"en": "They all disappear.", "ko": "모두 사라진다."},
+        {"en": "Only the last remains.", "ko": "마지막 것만 남는다."},
+        {"en": "They are copied.", "ko": "복사된다."}
+      ],
+      "answer": 1,
+      "why": {"en": "You can no longer return.", "ko": "더 이상 되돌아갈 수 없다."}
+    }
+  ]
+}

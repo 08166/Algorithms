@@ -1,0 +1,187 @@
+{
+  "id": "locking",
+  "title": {"en": "Locking & 2PL", "ko": "로킹과 2단계 로킹"},
+  "subtitle": {"en": "Lock before you use", "ko": "쓰기 전에 잠근다"},
+  "learn": [
+    {"en": "Locking granularity", "ko": "로킹 단위"},
+    {"en": "Shared and exclusive locks", "ko": "공유 잠금과 배타 잠금"},
+    {"en": "Two-phase locking", "ko": "2단계 로킹"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "LOCK(A)", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Work", "ko": "작업"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "UNLOCK(A)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Table", "ko": "테이블"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": "S + S", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "S + X", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "X + X", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "LOCK(A)", "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": "LOCK(B)", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": "UNLOCK(A)", "color": "green", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "UNLOCK(B)", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": "T1", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "T2", "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Serializable", "ko": "직렬성"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Deadlock", "ko": "교착상태"}, "color": "red", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "T1", "color": "orange"}, {"id": "t2", "label": {"en": "wait", "ko": "대기"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "LOCK, work, UNLOCK", "ko": "LOCK, 작업, UNLOCK"},
+      "body": [
+        {
+          "en": "Locking prevents other transactions from reading or writing data freely. When the work ends, it is unlocked. It is similar to a critical section in an operating system.",
+          "ko": "로킹은 다른 트랜잭션이 데이터를 함부로 읽거나 쓰지 못하게 잠그는 것이다. 작업이 끝나면 UNLOCK한다. 운영체제의 임계 구역과 비슷하다."
+        },
+        {"en": "T2 waits until T1 unlocks.", "ko": "T2는 T1이 풀 때까지 기다린다."}
+      ],
+      "key": {"en": "LOCK → work → UNLOCK", "ko": "LOCK → 작업 → UNLOCK"},
+      "metrics": {"key": "LOCK"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "locked", "ko": "잠금"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "read, write", "ko": "읽기, 쓰기"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "released", "ko": "해제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Granularity", "ko": "로킹 단위"},
+      "kind": "idea",
+      "title": {"en": "Lock wide or narrow", "ko": "넓게 잠글까, 좁게 잠글까"},
+      "body": [
+        {
+          "en": "The unit can be a file, table, record, or field. A large unit has few locks, simple management, and low overhead, but low concurrency.",
+          "ko": "단위는 파일, 테이블, 레코드, 필드가 될 수 있다. 크게 잡으면 잠금 수가 적고 관리가 단순하며 오버헤드가 작지만 병행성이 낮다."
+        },
+        {
+          "en": "A small unit has many locks, complex management, and high overhead, but high concurrency.",
+          "ko": "작게 잡으면 잠금 수가 많고 관리가 복잡하며 오버헤드가 크지만 병행성이 높다."
+        }
+      ],
+      "key": {"en": "Large unit → concurrency ↓, overhead ↓", "ko": "단위가 크면 병행성 ↓, 오버헤드 ↓"},
+      "metrics": {"k": {"en": "concurrency", "ko": "병행성"}},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": {"en": "low", "ko": "낮음"}}},
+        {"notes": {"s2a": {"en": "low", "ko": "낮음"}, "s2b": {"en": "high", "ko": "높음"}}}
+      ]
+    },
+    {
+      "short": {"en": "S and X", "ko": "S와 X"},
+      "kind": "idea",
+      "title": {"en": "Read together, write alone", "ko": "읽기는 함께, 쓰기는 혼자"},
+      "body": [
+        {
+          "en": "A shared lock (S-Lock) allows only reading, and several transactions can hold it.",
+          "ko": "공유 잠금(S-Lock)은 읽기만 할 수 있고 여러 트랜잭션이 동시에 걸 수 있다."
+        },
+        {
+          "en": "An exclusive lock (X-Lock) allows reading and writing, and only one can hold it.",
+          "ko": "배타 잠금(X-Lock)은 읽기와 쓰기를 모두 할 수 있고 하나만 걸 수 있다."
+        }
+      ],
+      "key": {"en": "Only S with S is allowed", "ko": "S와 S만 함께 가능"},
+      "metrics": {"k": {"en": "together", "ko": "함께"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "ok", "ko": "가능"}}},
+        {"notes": {"s3a": {"en": "ok", "ko": "가능"}, "s3b": {"en": "wait", "ko": "대기"}}},
+        {"notes": {"s3a": {"en": "ok", "ko": "가능"}, "s3b": {"en": "wait", "ko": "대기"}, "s3c": {"en": "wait", "ko": "대기"}}}
+      ]
+    },
+    {
+      "short": "2PL",
+      "kind": "solution",
+      "title": {"en": "Grow, then shrink", "ko": "늘리고, 줄인다"},
+      "body": [
+        {
+          "en": "Two-phase locking is the standard way to guarantee serializability. In the growing phase only LOCK is possible, and in the shrinking phase only UNLOCK.",
+          "ko": "2단계 로킹(2PL)은 직렬성을 보장하는 표준 방법이다. 확장 단계에서는 LOCK만, 축소 단계에서는 UNLOCK만 할 수 있다."
+        },
+        {"en": "After the first UNLOCK, no new LOCK is allowed.", "ko": "한 번 UNLOCK하면 새로 LOCK할 수 없다."}
+      ],
+      "key": "LOCK, LOCK, UNLOCK, UNLOCK",
+      "metrics": {"key": "2PL"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "blue"},
+        {"from": "s4c", "to": "s4d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "growing", "ko": "확장"}}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "growing", "ko": "확장"}}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "shrinking", "ko": "축소"}}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": {"en": "shrinking", "ko": "축소"}}}
+      ]
+    },
+    {
+      "short": {"en": "Limit", "ko": "한계"},
+      "kind": "problem",
+      "title": {"en": "Deadlock is not prevented", "ko": "교착상태는 막지 못한다"},
+      "body": [
+        {"en": "2PL guarantees serializability but cannot prevent deadlock.", "ko": "2PL은 직렬성을 보장하지만 교착상태는 방지하지 못한다."},
+        {"en": "T1 holds A and wants B, and T2 holds B and wants A.", "ko": "T1은 A를 잡고 B를 원하고, T2는 B를 잡고 A를 원한다."}
+      ],
+      "key": {"en": "Each waits for the other", "ko": "서로를 기다린다"},
+      "metrics": {"key": {"en": "Deadlock", "ko": "교착상태"}},
+      "show": ["s5a", "s5b"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "red"}, {"from": "s5b", "to": "s5a", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "has A, wants B", "ko": "A 보유, B 요청"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "has B, wants A", "ko": "B 보유, A 요청"}}}
+      ]
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Remember the direction", "ko": "방향을 기억한다"},
+      "body": [
+        {
+          "en": "Large unit: few locks, low concurrency. Small unit: many locks, high concurrency.",
+          "ko": "단위가 크면 잠금은 적고 병행성은 낮다. 작으면 잠금은 많고 병행성은 높다."
+        },
+        {
+          "en": "S is compatible only with S. 2PL: serializable yes, deadlock-free no.",
+          "ko": "S는 S하고만 함께할 수 있다. 2PL은 직렬성 O, 교착상태 방지 X이다."
+        }
+      ],
+      "key": {"en": "Serializable O, deadlock-free X", "ko": "직렬성 O, 교착 방지 X"},
+      "metrics": {"key": "2PL"},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "guaranteed", "ko": "보장"}}},
+        {"notes": {"s6a": {"en": "guaranteed", "ko": "보장"}, "s6b": {"en": "possible", "ko": "발생 가능"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What happens when the locking unit becomes smaller?", "ko": "로킹 단위가 작아지면 어떻게 되는가?"},
+      "choices": [
+        {"en": "Concurrency falls.", "ko": "병행성이 낮아진다."},
+        {"en": "The number of locks falls.", "ko": "잠금 수가 줄어든다."},
+        {"en": "Concurrency and overhead both rise.", "ko": "병행성과 오버헤드가 모두 커진다."},
+        {"en": "Management becomes simple.", "ko": "관리가 단순해진다."}
+      ],
+      "answer": 2,
+      "why": {"en": "Many small locks must be managed.", "ko": "작은 잠금을 많이 관리해야 한다."}
+    },
+    {
+      "q": {"en": "Which does 2PL NOT guarantee?", "ko": "2PL이 보장하지 못하는 것은?"},
+      "choices": [
+        {"en": "Serializability", "ko": "직렬성"},
+        {"en": "Prevention of deadlock", "ko": "교착상태 방지"},
+        {"en": "Growing phase", "ko": "확장 단계"},
+        {"en": "Shrinking phase", "ko": "축소 단계"}
+      ],
+      "answer": 1,
+      "why": {"en": "Transactions can wait for each other.", "ko": "서로 기다릴 수 있다."}
+    }
+  ]
+}

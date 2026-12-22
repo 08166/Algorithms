@@ -1,0 +1,227 @@
+{
+  "id": "relational-algebra",
+  "title": {"en": "Relational Algebra", "ko": "관계 대수"},
+  "subtitle": {"en": "Say how to get the data, step by step", "ko": "데이터를 어떻게 얻을지 순서대로 말한다"},
+  "learn": [
+    {"en": "Procedural language", "ko": "절차적 언어"},
+    {"en": "Select and project", "ko": "셀렉트와 프로젝트"},
+    {"en": "Join", "ko": "조인"},
+    {"en": "Division", "ko": "디비전"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Select σ", "ko": "셀렉트 σ"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": {"en": "Project π", "ko": "프로젝트 π"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": {"en": "Join ⋈", "ko": "조인 ⋈"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": {"en": "Division ÷", "ko": "디비전 ÷"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "σ", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "π", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s4b", "label": {"en": "Join ⋈", "ko": "조인 ⋈"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s4c", "label": {"en": "Grade", "ko": "성적"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s4d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5a", "label": {"en": "Student R", "ko": "학생 R"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s5b", "label": "÷", "color": "purple", "x": 0, "y": 0},
+    {"id": "s5c", "label": {"en": "English S", "ko": "영어 S"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s5d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s6a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "σ", "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "π", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "column", "ko": "열"}, "color": "orange"},
+    {"id": "t3", "label": "2701", "color": "orange"},
+    {"id": "t4", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "How to get it", "ko": "어떻게 구하는가"},
+      "body": [
+        {
+          "en": "Relational algebra is a procedural language that specifies how to derive the desired information, including the order of operations.",
+          "ko": "관계 대수는 원하는 정보를 어떻게(How) 구할지 연산 순서까지 명시하는 절차적 언어이다."
+        },
+        {
+          "en": "It is the theoretical base of SQL and is used for query optimization. The pure relational operators are select, project, join, and division.",
+          "ko": "SQL의 이론적 기초이고 질의 최적화에 쓰인다. 순수 관계 연산자는 셀렉트, 프로젝트, 조인, 디비전이다."
+        }
+      ],
+      "key": "σ, π, ⋈, ÷",
+      "metrics": {"key": {"en": "Procedural", "ko": "절차적"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "rows", "ko": "행"}}},
+        {"notes": {"s1a": {"en": "rows", "ko": "행"}, "s1b": {"en": "columns", "ko": "열"}}},
+        {"notes": {"s1a": {"en": "rows", "ko": "행"}, "s1b": {"en": "columns", "ko": "열"}, "s1c": {"en": "combine", "ko": "결합"}}},
+        {
+          "notes": {
+            "s1a": {"en": "rows", "ko": "행"},
+            "s1b": {"en": "columns", "ko": "열"},
+            "s1c": {"en": "combine", "ko": "결합"},
+            "s1d": {"en": "divide", "ko": "나누기"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Select σ", "ko": "셀렉트 σ"},
+      "kind": "idea",
+      "title": {"en": "Cut horizontally", "ko": "가로로 자른다"},
+      "body": [
+        {
+          "en": "Select takes the tuples that satisfy a condition: a horizontal subset. Notation: σ condition (relation).",
+          "ko": "셀렉트는 조건을 만족하는 튜플을 고른다. 수평적 부분 집합이다. 표기는 σ조건(릴레이션)이다."
+        },
+        {
+          "en": "σ department='Electronics' (Student) returns the 2 rows of the electronics department.",
+          "ko": "σ학과='전자과'(학생)는 전자과 학생 2행을 돌려준다."
+        }
+      ],
+      "key": {"en": "4 rows → 2 rows", "ko": "4행 → 2행"},
+      "metrics": {"key": "σ"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "4 rows", "ko": "4행"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "condition", "ko": "조건"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "2 rows", "ko": "2행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Project π", "ko": "프로젝트 π"},
+      "kind": "idea",
+      "title": {"en": "Cut vertically", "ko": "세로로 자른다"},
+      "body": [
+        {
+          "en": "Project extracts only the desired attributes: a vertical subset. Notation: π attributes (relation).",
+          "ko": "프로젝트는 원하는 속성만 뽑는다. 수직적 부분 집합이다. 표기는 π속성(릴레이션)이다."
+        },
+        {
+          "en": "π ID, name (Student) leaves 4 rows and 2 columns. Duplicate rows are removed.",
+          "ko": "π학번,이름(학생)은 4행 2열이 된다. 중복된 행은 제거된다."
+        }
+      ],
+      "key": {"en": "4 columns → 2 columns", "ko": "4열 → 2열"},
+      "metrics": {"key": "π"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "4 columns", "ko": "4열"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "2 columns", "ko": "2열"}}}
+      ]
+    },
+    {
+      "short": {"en": "Join ⋈", "ko": "조인 ⋈"},
+      "kind": "idea",
+      "title": {"en": "Combine by a common attribute", "ko": "공통 속성으로 합친다"},
+      "body": [
+        {
+          "en": "Join combines two relations based on a common attribute to make a new relation. Notation: R ⋈ S.",
+          "ko": "조인은 공통 속성을 기준으로 두 릴레이션을 합쳐 새 릴레이션을 만든다. 표기는 R ⋈ S이다."
+        },
+        {
+          "en": "Student ⋈ Grade joins by the student ID and gives ID, name, course, and grade. The duplicated attribute is removed.",
+          "ko": "학생 ⋈ 성적은 학번으로 결합하여 학번, 이름, 과목, 학점을 만든다. 중복된 속성은 제거한다."
+        }
+      ],
+      "key": {"en": "Common attribute: student ID", "ko": "공통 속성: 학번"},
+      "metrics": {"key": "⋈"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4c", "to": "s4b", "color": "orange"},
+        {"from": "s4b", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "same ID", "ko": "같은 학번"}}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": {"en": "one row", "ko": "한 행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Division ÷", "ko": "디비전 ÷"},
+      "kind": "idea",
+      "title": {"en": "Those who have all", "ko": "모두 가진 것을 찾는다"},
+      "body": [
+        {
+          "en": "R ÷ S finds the tuples of R related to every tuple of S. R must contain all the attributes of S.",
+          "ko": "R ÷ S는 S의 모든 튜플과 관련된 R의 튜플을 구한다. R은 S의 속성을 모두 포함해야 한다."
+        },
+        {
+          "en": "Only the attributes of R that are not in S remain. If S is course = English, the course attribute is removed from the result.",
+          "ko": "결과에는 R의 속성 중 S에 없는 속성만 남는다. S가 과목 = 영어이면 결과에서 과목 속성은 빠진다."
+        }
+      ],
+      "key": {"en": "The used condition disappears", "ko": "조건에 쓴 속성은 사라진다"},
+      "metrics": {"key": "÷"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5c", "to": "s5b", "color": "orange"},
+        {"from": "s5b", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "ID, course", "ko": "학번, 과목"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "match", "ko": "일치"}}},
+        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": {"en": "no course", "ko": "과목 제외"}}}
+      ]
+    },
+    {
+      "short": {"en": "Remember", "ko": "기억"},
+      "kind": "recap",
+      "title": {"en": "Shape of the operators", "ko": "기호의 모양으로"},
+      "body": [
+        {
+          "en": "Select is horizontal and project is vertical. Join widens and division narrows.",
+          "ko": "셀렉트는 가로, 프로젝트는 세로이다. 조인은 넓히고 디비전은 좁힌다."
+        },
+        {
+          "en": "π ID (σ department='Electronics' (Student)) means select first, then project.",
+          "ko": "π학번(σ학과='전자과'(학생))은 먼저 행을 고르고 그다음 열을 뽑으라는 뜻이다."
+        }
+      ],
+      "key": {"en": "Inside first", "ko": "안쪽부터"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "s6d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "table", "ko": "테이블"}}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "rows", "ko": "행 선택"}}},
+        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "columns", "ko": "열 추출"}}},
+        {"at": {"t4": ["s6d", 0]}, "notes": {"s6d": {"en": "answer", "ko": "답"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which operator extracts columns?", "ko": "열을 추출하는 연산자는?"},
+      "choices": ["σ", "π", "⋈", "÷"],
+      "answer": 1,
+      "why": {"en": "σ selects rows.", "ko": "σ는 행을 고른다."}
+    },
+    {
+      "q": {"en": "What kind of language is relational algebra?", "ko": "관계 대수는 어떤 언어인가?"},
+      "choices": [
+        {"en": "Procedural", "ko": "절차적 언어"},
+        {"en": "Non-procedural", "ko": "비절차적 언어"},
+        {"en": "Machine", "ko": "기계어"},
+        {"en": "Markup", "ko": "마크업 언어"}
+      ],
+      "answer": 0,
+      "why": {"en": "It specifies the order of operations.", "ko": "연산의 순서를 명시한다."}
+    }
+  ]
+}

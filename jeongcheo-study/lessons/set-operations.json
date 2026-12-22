@@ -1,0 +1,180 @@
+{
+  "id": "set-operations",
+  "title": {"en": "Set Operations", "ko": "일반 집합 연산"},
+  "subtitle": {"en": "Union, intersection, difference, Cartesian product", "ko": "합집합, 교집합, 차집합, 교차곱"},
+  "learn": [
+    {"en": "Union and intersection", "ko": "합집합과 교집합"},
+    {"en": "Difference", "ko": "차집합"},
+    {"en": "Cartesian product", "ko": "카티션 프로덕트"},
+    {"en": "Counting degree and cardinality", "ko": "차수와 카디널리티 계산"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s1b", "label": "∪", "color": "purple", "x": 0, "y": 0},
+    {"id": "s1c", "label": {"en": "Transfer", "ko": "전학생"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s1d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": "∩", "color": "purple", "x": 0, "y": 0},
+    {"id": "s2c", "label": {"en": "Transfer", "ko": "전학생"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": "R", "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s3b", "label": "−", "color": "purple", "x": 0, "y": 0},
+    {"id": "s3c", "label": "S", "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s3d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s4a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s4b", "label": "×", "color": "purple", "x": 0, "y": 0},
+    {"id": "s4c", "label": {"en": "Grade", "ko": "성적"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s4d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s5a", "label": "R", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "S", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Degree", "ko": "차수"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Cardinality", "ko": "카디널리티"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Union ∪", "ko": "합집합 ∪"},
+      "kind": "idea",
+      "title": {"en": "Add all, remove duplicates", "ko": "모두 더하고 중복은 뺀다"},
+      "body": [
+        {
+          "en": "Union R ∪ S gathers the tuples of both relations and removes duplicates.",
+          "ko": "합집합 R ∪ S는 두 릴레이션의 튜플을 모두 모으고 중복을 제거한다."
+        },
+        {"en": "Student (3) ∪ transfer student (2) with 1 in common gives 4 tuples.", "ko": "학생 3명 ∪ 전학생 2명에서 1명이 겹치면 4개 튜플이 된다."}
+      ],
+      "key": "3 + 2 − 1 = 4",
+      "metrics": {"key": "∪"},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1c", "to": "s1b", "color": "orange"},
+        {"from": "s1b", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "3"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "− 1"}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": "4"}}
+      ]
+    },
+    {
+      "short": {"en": "Intersection ∩", "ko": "교집합 ∩"},
+      "kind": "idea",
+      "title": {"en": "Only what is in both", "ko": "둘 다 있는 것만"},
+      "body": [
+        {"en": "Intersection R ∩ S leaves only the tuples that are in both.", "ko": "교집합 R ∩ S는 양쪽에 모두 있는 튜플만 남긴다."},
+        {"en": "Student ∩ transfer student gives 1 tuple.", "ko": "학생 ∩ 전학생은 1개 튜플이다."}
+      ],
+      "key": {"en": "Common to both", "ko": "공통인 것"},
+      "metrics": {"key": "∩"},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2c", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "s2d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "3"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "both?", "ko": "둘 다?"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": "1"}}
+      ]
+    },
+    {
+      "short": {"en": "Difference −", "ko": "차집합 −"},
+      "kind": "idea",
+      "title": {"en": "In R, not in S", "ko": "R에는 있고 S에는 없다"},
+      "body": [
+        {"en": "Difference R − S leaves the tuples that are in R but not in S.", "ko": "차집합 R − S는 R에는 있고 S에는 없는 튜플을 남긴다."},
+        {
+          "en": "If 1 of 4 students is in S, 3 remain. R − S and S − R are different.",
+          "ko": "4명 중 1명이 S에 있으면 3명이 남는다. R − S와 S − R은 다르다."
+        }
+      ],
+      "key": "4 − 1 = 3",
+      "metrics": {"key": "−"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3c", "to": "s3b", "color": "orange"},
+        {"from": "s3b", "to": "s3d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "4"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "in S?", "ko": "S에 있나?"}}},
+        {"at": {"t1": ["s3d", 0]}, "notes": {"s3d": "3"}}
+      ]
+    },
+    {
+      "short": {"en": "Cartesian ×", "ko": "교차곱 ×"},
+      "kind": "idea",
+      "title": {"en": "Every combination", "ko": "모든 경우의 수"},
+      "body": [
+        {
+          "en": "The Cartesian product R × S makes every possible combination of tuples.",
+          "ko": "카티션 프로덕트(교차곱) R × S는 가능한 모든 튜플의 조합을 만든다."
+        },
+        {"en": "Student (3) × Grade (2) gives 6 tuples.", "ko": "학생 3개 × 성적 2개이면 6개 튜플이 된다."}
+      ],
+      "key": "3 × 2 = 6",
+      "metrics": {"key": "×"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4c", "to": "s4b", "color": "orange"},
+        {"from": "s4b", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "3"}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "all pairs", "ko": "모든 짝"}}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": "6"}}
+      ]
+    },
+    {
+      "short": {"en": "Count", "ko": "개수 계산"},
+      "kind": "recap",
+      "title": {"en": "Add columns, multiply rows", "ko": "열은 더하고 행은 곱한다"},
+      "body": [
+        {
+          "en": "In a Cartesian product, the degree is added and the cardinality is multiplied.",
+          "ko": "교차곱에서는 차수는 더하고 카디널리티는 곱한다."
+        },
+        {
+          "en": "If R has degree 4 and cardinality 5, and S has degree 6 and cardinality 7, the result has degree 10 and cardinality 35.",
+          "ko": "R이 차수 4, 카디널리티 5이고 S가 차수 6, 카디널리티 7이면 결과는 차수 10, 카디널리티 35이다."
+        }
+      ],
+      "key": "4 + 6 = 10, 5 × 7 = 35",
+      "metrics": {"key": {"en": "Count", "ko": "개수"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": "4, 5"}},
+        {"notes": {"s5a": "4, 5", "s5b": "6, 7"}},
+        {"notes": {"s5a": "4, 5", "s5b": "6, 7", "s5c": "4 + 6 = 10"}},
+        {"notes": {"s5a": "4, 5", "s5b": "6, 7", "s5c": "4 + 6 = 10", "s5d": "5 × 7 = 35"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "R has degree 3 and cardinality 4, and S has degree 2 and cardinality 5. What are the degree and cardinality of R × S?",
+        "ko": "R은 차수 3, 카디널리티 4이고 S는 차수 2, 카디널리티 5이다. R × S의 차수와 카디널리티는?"
+      },
+      "choices": ["5, 20", "6, 9", "5, 9", "6, 20"],
+      "answer": 0,
+      "why": "3 + 2 = 5, 4 × 5 = 20"
+    },
+    {
+      "q": {"en": "Which operation finds the tuples in R but not in S?", "ko": "R에는 있고 S에는 없는 튜플을 구하는 연산은?"},
+      "choices": [
+        {"en": "Union", "ko": "합집합"},
+        {"en": "Intersection", "ko": "교집합"},
+        {"en": "Difference", "ko": "차집합"},
+        {"en": "Cartesian product", "ko": "교차곱"}
+      ],
+      "answer": 2,
+      "why": {"en": "The order matters.", "ko": "순서에 따라 결과가 다르다."}
+    }
+  ]
+}

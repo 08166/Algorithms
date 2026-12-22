@@ -1,0 +1,209 @@
+{
+  "id": "index",
+  "title": {"en": "Index", "ko": "인덱스"},
+  "subtitle": {"en": "Find without searching everything", "ko": "전부 뒤지지 않고 찾는다"},
+  "learn": [
+    {"en": "Concept of an index", "ko": "인덱스의 개념"},
+    {"en": "How it works", "ko": "동작 원리"},
+    {"en": "Hash and B+ tree", "ko": "해시와 B+ 트리"},
+    {"en": "Pros and cons", "ko": "장단점"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Row 1", "ko": "1행"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": {"en": "Row 2", "ko": "2행"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": {"en": "Row 3", "ko": "3행"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": {"en": "Row 500", "ko": "500행"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": "2081533", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "CREATE INDEX", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Index", "ko": "인덱스"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Hash", "ko": "해시"}, "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "B+ tree", "ko": "B+ 트리"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Search", "ko": "검색"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Load", "ko": "부하"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Sort", "ko": "정렬"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": "UNIQUE", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": "INSERT", "color": "blue", "x": 0, "y": 0},
+    {"id": "s6b", "label": {"en": "Table", "ko": "테이블"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s6c", "label": {"en": "Index", "ko": "인덱스"}, "color": "orange", "x": 0, "y": 3.4}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "search", "ko": "검색"}, "color": "orange"},
+    {"id": "t2", "label": "2081533", "color": "orange"},
+    {"id": "t3", "label": {"en": "ID", "ko": "학번"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "row", "ko": "행"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Full scan", "ko": "전체 검색"},
+      "kind": "problem",
+      "title": {"en": "Read one by one", "ko": "하나씩 읽는다"},
+      "body": [
+        {
+          "en": "Without an index, all rows must be read to find student 2081533.",
+          "ko": "인덱스가 없으면 학번 2081533을 찾기 위해 모든 행을 읽어야 한다."
+        },
+        {"en": "The more data there is, the slower it gets.", "ko": "데이터가 많을수록 느려진다."}
+      ],
+      "key": {"en": "1,000,000 rows one by one", "ko": "100만 행을 하나씩"},
+      "metrics": {"key": {"en": "Full scan", "ko": "전체 검색"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "blue"},
+        {"from": "s1c", "to": "s1d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "no", "ko": "아님"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "no", "ko": "아님"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "no", "ko": "아님"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Key and address", "ko": "키와 주소"},
+      "body": [
+        {
+          "en": "An index is an auxiliary data structure for fast searching. It has pairs of [key value, address] and is stored separately from the table.",
+          "ko": "인덱스는 빠른 검색을 위한 보조 데이터 구조이다. [키값, 주소] 쌍으로 이루어지며 테이블과 독립된 공간에 저장된다."
+        },
+        {
+          "en": "The key is found in the index file, and the actual data is read from the data file with the address.",
+          "ko": "인덱스 파일에서 키를 찾고, 그 주소로 데이터 파일에서 실제 데이터를 읽는다."
+        }
+      ],
+      "key": {"en": "Index → address 500 → data", "ko": "인덱스 → 주소 500 → 데이터"},
+      "metrics": {"key": {"en": "Address", "ko": "주소"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "key", "ko": "키"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "address 500", "ko": "주소 500"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "row found", "ko": "행 찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Create", "ko": "만들기"},
+      "kind": "solution",
+      "title": "CREATE INDEX",
+      "body": [
+        {
+          "en": "CREATE UNIQUE INDEX IDX_student_ID ON student (ID ASC); DROP INDEX IDX_student_ID;",
+          "ko": "CREATE UNIQUE INDEX IDX_학생_학번 ON 학생 (학번 ASC); DROP INDEX IDX_학생_학번;"
+        },
+        {
+          "en": "UNIQUE prevents duplicates. By custom the name is IDX_table_column.",
+          "ko": "UNIQUE는 중복을 막는다. 이름은 관례로 IDX_테이블명_컬럼명을 쓴다."
+        }
+      ],
+      "key": {"en": "IDX_table_column", "ko": "IDX_테이블명_컬럼명"},
+      "metrics": {"key": "CREATE INDEX"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "ID", "ko": "학번"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": {"en": "sort", "ko": "정렬"}}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "sorted keys", "ko": "정렬된 키"}}}
+      ]
+    },
+    {
+      "short": {"en": "Hash, B+", "ko": "해시, B+ 트리"},
+      "kind": "idea",
+      "title": {"en": "Equal, or a range", "ko": "같은 값인가, 범위인가"},
+      "body": [
+        {
+          "en": "A hash index maps a key to a bucket. It is special for equality (=) but weak for ranges and sorting.",
+          "ko": "해시 인덱스는 키를 버킷에 대응시킨다. 동등 비교(=)에 특화되었지만 범위 검색과 정렬에 약하다."
+        },
+        {
+          "en": "A B+ tree is a sorted tree, good for ranges (<, BETWEEN), prefixes, sequential scan, and ORDER BY. Most DBMSs use it by default.",
+          "ko": "B+ 트리는 정렬된 트리라 범위 검색(<, BETWEEN), 접두 검색, 순차 스캔, ORDER BY에 모두 좋다. 대부분의 DBMS가 기본으로 쓴다."
+        }
+      ],
+      "key": {"en": "= hash, BETWEEN B+ tree", "ko": "=는 해시, BETWEEN은 B+ 트리"},
+      "metrics": {"k": {"en": "strong at", "ko": "강점"}},
+      "show": ["s4a", "s4b"],
+      "frames": [{"notes": {"s4a": "="}}, {"notes": {"s4a": "=", "s4b": "<, BETWEEN"}}]
+    },
+    {
+      "short": {"en": "Pros", "ko": "장점"},
+      "kind": "idea",
+      "title": {"en": "Fast and light", "ko": "빠르고 가볍다"},
+      "body": [
+        {
+          "en": "Search speed rises, and the system load (I/O, CPU, memory) falls because full scans are reduced.",
+          "ko": "검색 속도가 빨라지고, 전체 검색이 줄어 시스템 부하(I/O, CPU, 메모리)가 준다."
+        },
+        {
+          "en": "Sorting and grouping become efficient, and a unique index prevents duplicates.",
+          "ko": "정렬과 그룹화가 효율적이고, 고유 인덱스는 중복을 막는다."
+        }
+      ],
+      "key": {"en": "SELECT is faster", "ko": "SELECT가 빨라진다"},
+      "metrics": {"k": {"en": "better", "ko": "좋아짐"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "fast", "ko": "빠름"}}},
+        {"notes": {"s5a": {"en": "fast", "ko": "빠름"}, "s5b": {"en": "less", "ko": "감소"}}},
+        {"notes": {"s5a": {"en": "fast", "ko": "빠름"}, "s5b": {"en": "less", "ko": "감소"}, "s5c": {"en": "ready", "ko": "이미 정렬"}}},
+        {
+          "notes": {
+            "s5a": {"en": "fast", "ko": "빠름"},
+            "s5b": {"en": "less", "ko": "감소"},
+            "s5c": {"en": "ready", "ko": "이미 정렬"},
+            "s5d": {"en": "no duplicate", "ko": "중복 방지"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Cons", "ko": "단점"},
+      "kind": "recap",
+      "title": {"en": "Each change updates two places", "ko": "바꿀 때마다 두 곳을 고친다"},
+      "body": [
+        {
+          "en": "It needs extra storage, and INSERT, UPDATE, and DELETE become slower because the index is also updated.",
+          "ko": "추가 저장 공간이 필요하고, 인덱스도 갱신해야 하므로 INSERT, UPDATE, DELETE가 느려진다."
+        },
+        {
+          "en": "Too many indexes have the opposite effect, and they must be rebuilt regularly.",
+          "ko": "지나치게 많으면 역효과가 나고, 주기적으로 재구성해야 한다."
+        }
+      ],
+      "key": {"en": "More indexes → slower DML", "ko": "인덱스가 많으면 DML이 느려진다"},
+      "metrics": {"key": "DML"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6a", "to": "s6c", "color": "blue"}],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "1 row", "ko": "1행"}}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "stored", "ko": "저장"}}},
+        {"at": {"t4": ["s6a", 0]}},
+        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "updated too", "ko": "함께 갱신"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is a disadvantage of an index?", "ko": "인덱스의 단점은?"},
+      "choices": [
+        {"en": "SELECT becomes slower.", "ko": "SELECT가 느려진다."},
+        {"en": "INSERT, UPDATE, and DELETE become slower.", "ko": "INSERT, UPDATE, DELETE가 느려진다."},
+        {"en": "Sorting becomes impossible.", "ko": "정렬할 수 없다."},
+        {"en": "Duplicates increase.", "ko": "중복이 늘어난다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The index must also be updated.", "ko": "인덱스도 함께 갱신해야 한다."}
+    },
+    {
+      "q": {"en": "Which index is good for range searches?", "ko": "범위 검색에 좋은 인덱스는?"},
+      "choices": [{"en": "Hash", "ko": "해시"}, {"en": "B+ tree", "ko": "B+ 트리"}, {"en": "Stack", "ko": "스택"}, {"en": "Queue", "ko": "큐"}],
+      "answer": 1,
+      "why": {"en": "Its keys are sorted.", "ko": "키가 정렬되어 있다."}
+    }
+  ]
+}

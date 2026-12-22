@@ -1,0 +1,138 @@
+{
+  "id": "subquery",
+  "title": {"en": "Subquery", "ko": "하위 질의"},
+  "subtitle": {"en": "A SELECT inside SQL", "ko": "SQL 안의 또 다른 SELECT"},
+  "learn": [
+    {"en": "Concept of a subquery", "ko": "하위 질의의 개념"},
+    {"en": "Single-value comparison", "ko": "값 하나와 비교"},
+    {"en": "IN with several values", "ko": "여러 값과 비교하는 IN"},
+    {"en": "Position of a subquery", "ko": "하위 질의의 위치"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Hong's team?", "ko": "홍길동의 팀?"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "T1", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Members", "ko": "팀원"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Subquery", "ko": "하위 질의"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Main query", "ko": "메인 질의"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "1000", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "2000", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "3000", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "WHERE", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "HAVING", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "FROM", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "T1", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Unknown value", "ko": "모르는 값"},
+      "kind": "problem",
+      "title": {"en": "Who is on Hong's team?", "ko": "홍길동과 같은 팀은?"},
+      "body": [
+        {
+          "en": "To find members of the same team as Hong, you must first know Hong's team.",
+          "ko": "홍길동과 같은 팀의 직원을 찾으려면 먼저 홍길동의 팀을 알아야 한다."
+        },
+        {"en": "Two questions can be put into one statement.", "ko": "두 번의 질문을 한 문장에 담을 수 있다."}
+      ],
+      "key": {"en": "First the team, then the members", "ko": "먼저 팀, 그다음 팀원"},
+      "metrics": {"key": {"en": "Question", "ko": "질문"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "1st", "ko": "첫째"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "answer", "ko": "답"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "2nd", "ko": "둘째"}}}
+      ]
+    },
+    {
+      "short": {"en": "Single value", "ko": "값 하나"},
+      "kind": "solution",
+      "title": {"en": "The inner one runs first", "ko": "안쪽이 먼저 실행된다"},
+      "body": [
+        {
+          "en": "SELECT name FROM employee WHERE team = (SELECT team FROM employee WHERE name = 'Hong');",
+          "ko": "SELECT 이름 FROM 직원 WHERE 팀코드 = (SELECT 팀코드 FROM 직원 WHERE 이름 = '홍길동');"
+        },
+        {
+          "en": "The subquery runs first and its result is passed to the main query. Parentheses are required.",
+          "ko": "하위 질의가 먼저 수행되어 결과를 메인 질의에 전달한다. 괄호는 꼭 필요하다."
+        }
+      ],
+      "key": {"en": "(subquery) → main query", "ko": "(하위 질의) → 메인 질의"},
+      "metrics": {"key": {"en": "Subquery", "ko": "하위 질의"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "orange"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "T1"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "team = T1", "ko": "팀 = T1"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "members", "ko": "팀원"}}}
+      ]
+    },
+    {
+      "short": "IN",
+      "kind": "solution",
+      "title": {"en": "Any one of several", "ko": "여러 값 중 하나"},
+      "body": [
+        {
+          "en": "SELECT name FROM student WHERE ID IN (SELECT ID FROM grade WHERE course_no = 'C100');",
+          "ko": "SELECT 이름 FROM 학생 WHERE 학번 IN (SELECT 학번 FROM 성적 WHERE 과목번호 = 'C100');"
+        },
+        {"en": "When the subquery returns several rows, IN is used instead of =.", "ko": "하위 질의의 결과가 여러 행이면 = 대신 IN을 쓴다."}
+      ],
+      "key": "IN (1000, 3000)",
+      "metrics": {"key": "IN"},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "in", "ko": "있음"}}},
+        {"notes": {"s3a": {"en": "in", "ko": "있음"}, "s3b": {"en": "not in", "ko": "없음"}}},
+        {"notes": {"s3a": {"en": "in", "ko": "있음"}, "s3b": {"en": "not in", "ko": "없음"}, "s3c": {"en": "in", "ko": "있음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Position", "ko": "위치"},
+      "kind": "recap",
+      "title": "WHERE, HAVING, FROM",
+      "body": [
+        {
+          "en": "A subquery can be in WHERE, HAVING, and FROM. In FROM, the result is used like a table.",
+          "ko": "하위 질의는 WHERE, HAVING, FROM에 쓸 수 있다. FROM에 쓰면 결과를 테이블처럼 사용한다."
+        },
+        {
+          "en": "If a single value is expected, use =, and if several values are possible, use IN.",
+          "ko": "값이 하나이면 =, 여러 개일 수 있으면 IN을 쓴다."
+        }
+      ],
+      "key": {"en": "One: =, several: IN", "ko": "하나면 =, 여럿이면 IN"},
+      "metrics": {"k": {"en": "position", "ko": "위치"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "value", "ko": "값"}}},
+        {"notes": {"s4a": {"en": "value", "ko": "값"}, "s4b": {"en": "group value", "ko": "그룹 값"}}},
+        {
+          "notes": {"s4a": {"en": "value", "ko": "값"}, "s4b": {"en": "group value", "ko": "그룹 값"}, "s4c": {"en": "table", "ko": "테이블"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which runs first?", "ko": "먼저 실행되는 것은?"},
+      "choices": [
+        {"en": "The main query", "ko": "메인 질의"},
+        {"en": "The subquery", "ko": "하위 질의"},
+        "ORDER BY",
+        {"en": "They run at the same time", "ko": "동시에 실행"}
+      ],
+      "answer": 1,
+      "why": {"en": "Its result is passed to the main query.", "ko": "결과를 메인 질의에 전달한다."}
+    },
+    {
+      "q": {"en": "Which operator is used when a subquery returns several rows?", "ko": "하위 질의가 여러 행을 돌려줄 때 쓰는 연산자는?"},
+      "choices": ["=", "IN", "LIKE", "AS"],
+      "answer": 1,
+      "why": {"en": "= compares with a single value.", "ko": "=는 값 하나와 비교한다."}
+    }
+  ]
+}

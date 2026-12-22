@@ -1,0 +1,184 @@
+{
+  "id": "database-security",
+  "title": {"en": "Database Security", "ko": "데이터베이스 보안"},
+  "subtitle": {"en": "Hide the contents, limit the access", "ko": "내용을 숨기고 접근을 제한한다"},
+  "learn": [{"en": "Encryption", "ko": "암호화"}, "DAC, MAC, RBAC", {"en": "Points to note in security", "ko": "보안 적용 시 주의점"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Symmetric", "ko": "비밀키"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Public key", "ko": "공개키"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Control", "ko": "접근 통제"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Owner", "ko": "소유자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": "kim", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": "lee", "color": "gray", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": {"en": "Level 2 user", "ko": "2급 사용자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Label", "ko": "등급 비교"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Level 1 doc", "ko": "1급 문서"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "kim", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Role: sales", "ko": "역할: 영업"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Order table", "ko": "주문 테이블"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Access", "ko": "접근 제어"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Encryption", "ko": "암호화"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Audit", "ko": "감사"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Backup", "ko": "백업"}, "color": "green", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "right", "ko": "권한"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Encryption", "ko": "암호화"},
+      "kind": "idea",
+      "title": {"en": "Unreadable without the key", "ko": "열쇠가 없으면 못 읽는다"},
+      "body": [
+        {
+          "en": "Encryption prevents unauthorized users from seeing data when it is stored or transmitted. Returning it is decryption.",
+          "ko": "암호화는 저장하거나 전송할 때 권한 없는 사용자가 내용을 보지 못하게 한다. 원래대로 되돌리는 것은 복호화이다."
+        },
+        {
+          "en": "Symmetric key: the same key, fast, hard to exchange (DES, AES, ARIA, SEED, IDEA, RC4). Public key: safe key exchange, slow (RSA, ECC).",
+          "ko": "비밀키(대칭)는 같은 키를 쓰고 빠르지만 키 교환이 어렵다(DES, AES, ARIA, SEED, IDEA, RC4). 공개키(비대칭)는 키 교환이 안전하지만 느리다(RSA, ECC)."
+        }
+      ],
+      "key": {"en": "Symmetric: fast. Public: safe exchange.", "ko": "대칭은 빠름, 공개키는 안전한 교환"},
+      "metrics": {"k": {"en": "example", "ko": "예"}},
+      "show": ["s1a", "s1b"],
+      "frames": [{"notes": {"s1a": "AES, ARIA"}}, {"notes": {"s1a": "AES, ARIA", "s1b": "RSA, ECC"}}]
+    },
+    {
+      "short": {"en": "Access control", "ko": "접근 통제"},
+      "kind": "idea",
+      "title": {"en": "Only as much as needed", "ko": "필요한 만큼만"},
+      "body": [
+        {
+          "en": "Access control allows access only within the permitted range. The principle is least privilege.",
+          "ko": "접근 통제는 허용된 범위 안에서만 접근하게 하는 것이다. 최소 권한의 원칙을 따른다."
+        },
+        {"en": "A user who only reads receives only SELECT.", "ko": "조회만 하는 사용자에게는 SELECT만 준다."}
+      ],
+      "key": {"en": "Reading only → SELECT only", "ko": "조회만 한다 → SELECT만"},
+      "metrics": {"key": {"en": "Least privilege", "ko": "최소 권한"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "red"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "SELECT only", "ko": "SELECT만"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "read", "ko": "조회"}}}
+      ]
+    },
+    {
+      "short": "DAC",
+      "kind": "idea",
+      "title": {"en": "The owner decides", "ko": "소유자가 정한다"},
+      "body": [
+        {
+          "en": "Discretionary access control: the owner of the data grants and revokes at will.",
+          "ko": "임의적 접근 통제(DAC)는 데이터의 소유자가 권한을 부여하고 회수한다."
+        },
+        {"en": "GRANT and REVOKE of SQL are typical.", "ko": "SQL의 GRANT와 REVOKE가 대표적이다."}
+      ],
+      "key": {"en": "Owner → GRANT", "ko": "소유자 → GRANT"},
+      "metrics": {"key": "DAC"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "decides", "ko": "결정"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": "GRANT"}},
+        {"at": {"t2": ["s3a", 0]}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "none", "ko": "없음"}}}
+      ]
+    },
+    {
+      "short": "MAC",
+      "kind": "idea",
+      "title": {"en": "The label decides", "ko": "등급이 정한다"},
+      "body": [
+        {
+          "en": "Mandatory access control: access is decided automatically by security labels. It is used in the military and government.",
+          "ko": "강제적 접근 통제(MAC)는 보안 등급(Label)에 따라 자동으로 정해진다. 군사, 정부 기관에서 쓴다."
+        },
+        {"en": "Even the owner cannot change it at will.", "ko": "소유자도 마음대로 바꿀 수 없다."}
+      ],
+      "key": {"en": "Level 2 cannot read level 1", "ko": "2급은 1급 문서를 읽을 수 없다"},
+      "metrics": {"key": "MAC"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": "2 < 1"}},
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": {"en": "refused", "ko": "거부"}}}
+      ]
+    },
+    {
+      "short": "RBAC",
+      "kind": "idea",
+      "title": {"en": "The role decides", "ko": "역할이 정한다"},
+      "body": [
+        {
+          "en": "Role-based access control: permissions are given to roles, and roles are given to users. It is used in ERP and DBMSs.",
+          "ko": "역할 기반 접근 통제(RBAC)는 역할에 권한을 주고 사용자에게 역할을 준다. ERP와 DBMS에서 쓴다."
+        },
+        {"en": "When someone changes departments, only the role is changed.", "ko": "부서를 옮기면 역할만 바꾸면 된다."}
+      ],
+      "key": {"en": "User → role → permission", "ko": "사용자 → 역할 → 권한"},
+      "metrics": {"key": "RBAC"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "user", "ko": "사용자"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "role", "ko": "역할"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": "SELECT, INSERT"}}
+      ]
+    },
+    {
+      "short": {"en": "Points", "ko": "주의점"},
+      "kind": "recap",
+      "title": {"en": "Six habits", "ko": "여섯 가지 습관"},
+      "body": [
+        {
+          "en": "Access control (least privilege, encrypted authentication, logs of sensitive access), data encryption (personal and financial data, key management), and vulnerability management (regular checks and patches, removing unnecessary services).",
+          "ko": "접근 제어(최소 권한, 암호화된 인증, 민감 접근 로그), 데이터 암호화(개인 정보와 금융 정보, 키 관리), 취약점 관리(정기 점검과 패치, 불필요한 서비스 제거)이다."
+        },
+        {
+          "en": "Backup and restoration, audit and monitoring (audit log, real time), and security policy and training.",
+          "ko": "백업과 복원, 감사와 모니터링(Audit Log, 실시간), 보안 정책과 교육이다."
+        }
+      ],
+      "key": {"en": "Protect, check, back up, train", "ko": "막고, 점검하고, 백업하고, 교육한다"},
+      "metrics": {"key": {"en": "Security", "ko": "보안"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "least privilege", "ko": "최소 권한"}}},
+        {"notes": {"s6a": {"en": "least privilege", "ko": "최소 권한"}, "s6b": {"en": "keys", "ko": "키 관리"}}},
+        {
+          "notes": {"s6a": {"en": "least privilege", "ko": "최소 권한"}, "s6b": {"en": "keys", "ko": "키 관리"}, "s6c": {"en": "log", "ko": "로그"}}
+        },
+        {
+          "notes": {
+            "s6a": {"en": "least privilege", "ko": "최소 권한"},
+            "s6b": {"en": "keys", "ko": "키 관리"},
+            "s6c": {"en": "log", "ko": "로그"},
+            "s6d": {"en": "restore", "ko": "복원"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which access control uses security labels?", "ko": "보안 등급(Label)을 이용하는 접근 통제는?"},
+      "choices": ["DAC", "MAC", "RBAC", "GRANT"],
+      "answer": 1,
+      "why": {"en": "It is decided automatically.", "ko": "등급에 따라 자동으로 정해진다."}
+    },
+    {
+      "q": {"en": "Which gives permissions to roles?", "ko": "역할에 권한을 주는 방식은?"},
+      "choices": ["DAC", "MAC", "RBAC", "2PL"],
+      "answer": 2,
+      "why": "Role-Based Access Control"
+    }
+  ]
+}

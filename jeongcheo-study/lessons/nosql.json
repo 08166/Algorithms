@@ -1,0 +1,152 @@
+{
+  "id": "nosql",
+  "title": "NoSQL",
+  "subtitle": "Not Only SQL",
+  "learn": [
+    {"en": "Concept of NoSQL", "ko": "NoSQL의 개념"},
+    {"en": "Three features", "ko": "세 가지 특징"},
+    {"en": "Four types", "ko": "네 가지 종류"},
+    {"en": "Updating MongoDB", "ko": "MongoDB의 갱신"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "name, age", "ko": "이름, 나이"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "name, tags", "ko": "이름, 태그"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "name, map", "ko": "이름, 지도"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Data", "ko": "데이터"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "Server 1", "ko": "서버 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "Server 2", "ko": "서버 2"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s2d", "label": {"en": "Server 3", "ko": "서버 3"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s3a", "label": {"en": "Document", "ko": "문서"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Column", "ko": "컬럼"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Key-value", "ko": "키-값"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Graph", "ko": "그래프"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Seoul 1", "ko": "서울 1"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Seoul 2", "ko": "서울 2"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Busan", "ko": "부산"}, "color": "gray", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Fixed schema", "ko": "고정된 스키마"},
+      "kind": "problem",
+      "title": {"en": "Data that does not fit a table", "ko": "표에 안 맞는 데이터"},
+      "body": [
+        {
+          "en": "Social media posts, logs, and JSON documents differ in shape each time, so a fixed table is inconvenient.",
+          "ko": "SNS 글, 로그, JSON 문서는 모양이 매번 달라서 고정된 표에 담기 불편하다."
+        },
+        {
+          "en": "NoSQL (Not Only SQL) is a non-relational database without a fixed schema for unstructured and semi-structured data.",
+          "ko": "NoSQL(Not Only SQL)은 비정형, 반정형 데이터를 위한, 스키마가 고정되지 않은 비관계형 데이터베이스이다."
+        }
+      ],
+      "key": {"en": "Each document has a different shape", "ko": "문서마다 모양이 다르다"},
+      "metrics": {"key": "NoSQL"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "doc 1", "ko": "문서 1"}}},
+        {"notes": {"s1a": {"en": "doc 1", "ko": "문서 1"}, "s1b": {"en": "doc 2", "ko": "문서 2"}}},
+        {
+          "notes": {"s1a": {"en": "doc 1", "ko": "문서 1"}, "s1b": {"en": "doc 2", "ko": "문서 2"}, "s1c": {"en": "doc 3", "ko": "문서 3"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "idea",
+      "title": {"en": "Non-relational, flexible, scalable", "ko": "비관계형, 유연성, 확장성"},
+      "body": [
+        {
+          "en": "Non-relational model: it does not depend on tables and joins. Schema flexibility: no definition is needed in advance.",
+          "ko": "비관계형 모델이라 표와 조인에 매이지 않는다. 스키마 유연성이 있어 사전 정의가 필요 없다."
+        },
+        {
+          "en": "Scalability: it handles large volumes by adding servers (scale-out).",
+          "ko": "확장성이 있어 서버를 늘리는 수평 확장(Scale-out)으로 대규모 데이터를 분산 처리한다."
+        }
+      ],
+      "key": {"en": "Scale-out: add servers", "ko": "Scale-out: 서버를 늘린다"},
+      "metrics": {"key": "Scale-out"},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2a", "to": "s2c", "color": "blue"},
+        {"from": "s2a", "to": "s2d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "large", "ko": "대용량"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "part", "ko": "일부"}}},
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "part", "ko": "일부"}}},
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "added", "ko": "추가"}}}
+      ]
+    },
+    {
+      "short": {"en": "Types", "ko": "종류"},
+      "kind": "idea",
+      "title": {"en": "Document, column, key-value, graph", "ko": "문서, 컬럼, 키-값, 그래프"},
+      "body": [
+        {
+          "en": "Document: MongoDB, Couchbase. Column: Cassandra, HBase.",
+          "ko": "문서형은 MongoDB, Couchbase, 컬럼형은 Cassandra, HBase이다."
+        },
+        {"en": "Key-value: Redis, DynamoDB. Graph: Neo4j.", "ko": "키-값형은 Redis, DynamoDB, 그래프형은 Neo4j이다."}
+      ],
+      "key": {"en": "MongoDB = document", "ko": "MongoDB = 문서"},
+      "metrics": {"k": {"en": "product", "ko": "제품"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": "MongoDB"}},
+        {"notes": {"s3a": "MongoDB", "s3b": "Cassandra"}},
+        {"notes": {"s3a": "MongoDB", "s3b": "Cassandra", "s3c": "Redis"}},
+        {"notes": {"s3a": "MongoDB", "s3b": "Cassandra", "s3c": "Redis", "s3d": "Neo4j"}}
+      ]
+    },
+    {
+      "short": {"en": "Update", "ko": "갱신"},
+      "kind": "recap",
+      "title": "update_one, update_many",
+      "body": [
+        {
+          "en": "In Python: collection.update_one({'city': 'Seoul'}, {'$set': {'grade': 'A'}}) changes only the first matching document.",
+          "ko": "파이썬에서 collection.update_one({'city': '서울'}, {'$set': {'grade': 'A'}})는 조건에 맞는 첫 문서만 바꾼다."
+        },
+        {
+          "en": "update_many changes all matching documents. $set specifies the new value.",
+          "ko": "update_many는 조건에 맞는 문서를 모두 바꾼다. $set이 새 값을 지정한다."
+        }
+      ],
+      "key": {"en": "one: first only, many: all", "ko": "one은 첫 문서만, many는 모두"},
+      "metrics": {"key": "update_one"},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "changed", "ko": "변경"}}},
+        {"notes": {"s4a": {"en": "changed", "ko": "변경"}, "s4b": {"en": "not yet", "ko": "그대로"}}},
+        {
+          "notes": {"s4a": {"en": "changed", "ko": "변경"}, "s4b": {"en": "not yet", "ko": "그대로"}, "s4c": {"en": "no match", "ko": "조건 불일치"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is a document database?", "ko": "문서형 데이터베이스는?"},
+      "choices": ["Redis", "Neo4j", "MongoDB", "Cassandra"],
+      "answer": 2,
+      "why": {"en": "It stores documents similar to JSON.", "ko": "JSON과 비슷한 문서를 저장한다."}
+    },
+    {
+      "q": {"en": "Which is a feature of NoSQL?", "ko": "NoSQL의 특징은?"},
+      "choices": [
+        {"en": "A fixed schema", "ko": "고정된 스키마"},
+        {"en": "Schema flexibility", "ko": "스키마 유연성"},
+        {"en": "Joins are required", "ko": "조인이 필수"},
+        {"en": "Only one server", "ko": "서버 한 대만 사용"}
+      ],
+      "answer": 1,
+      "why": {"en": "No definition is needed in advance.", "ko": "사전 정의가 필요 없다."}
+    }
+  ]
+}

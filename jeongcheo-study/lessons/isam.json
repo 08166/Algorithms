@@ -1,0 +1,160 @@
+{
+  "id": "isam",
+  "title": {"en": "ISAM", "ko": "색인 순차 파일(ISAM)"},
+  "subtitle": {"en": "A sequential file with an index", "ko": "순차 파일에 인덱스를 더하다"},
+  "learn": [
+    {"en": "Three areas", "ko": "세 가지 영역"},
+    {"en": "Track, cylinder, master index", "ko": "트랙, 실린더, 마스터 인덱스"},
+    {"en": "Overflow area", "ko": "오버플로우 영역"},
+    {"en": "Pros and cons", "ko": "장단점"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Prime", "ko": "기본 영역"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Index", "ko": "색인 영역"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Master", "ko": "마스터"}, "color": "red", "x": -4, "y": 2},
+    {"id": "s2b", "label": {"en": "Cylinder", "ko": "실린더"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s2c", "label": {"en": "Track", "ko": "트랙"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s2d", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s3a", "label": {"en": "Record", "ko": "레코드"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "Prime", "ko": "기본 영역"}, "color": "green", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": {"en": "Cylinder", "ko": "실린더"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Independent", "ko": "독립"}, "color": "red", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "Sequential", "ko": "순차 접근"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Direct", "ko": "직접 접근"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"}, {"id": "t2", "label": "1005", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Areas", "ko": "영역"},
+      "kind": "idea",
+      "title": {"en": "Prime, index, overflow", "ko": "기본, 색인, 오버플로우"},
+      "body": [
+        {
+          "en": "ISAM adds an index to a sequential file. The prime area stores data in key order.",
+          "ko": "ISAM은 순차 파일에 인덱스를 더한 것이다. 기본 영역(Prime)에는 데이터를 키 순서로 저장한다."
+        },
+        {
+          "en": "The index area holds the indexes, and the overflow area is used when the prime area is full.",
+          "ko": "색인 영역에는 인덱스가 있고, 기본 영역이 차면 오버플로우 영역을 쓴다."
+        }
+      ],
+      "key": {"en": "Prime + index + overflow", "ko": "기본 + 색인 + 오버플로우"},
+      "metrics": {"key": "ISAM"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "data", "ko": "데이터"}}},
+        {"notes": {"s1a": {"en": "data", "ko": "데이터"}, "s1b": {"en": "position", "ko": "위치"}}},
+        {
+          "notes": {"s1a": {"en": "data", "ko": "데이터"}, "s1b": {"en": "position", "ko": "위치"}, "s1c": {"en": "extra", "ko": "넘친 것"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Index levels", "ko": "색인의 단계"},
+      "kind": "idea",
+      "title": {"en": "Master, cylinder, track", "ko": "마스터, 실린더, 트랙"},
+      "body": [
+        {
+          "en": "The track index points to positions by track, and the cylinder index points to groups of tracks.",
+          "ko": "트랙 인덱스는 트랙 단위, 실린더 인덱스는 여러 트랙을 묶은 실린더 단위의 위치를 가리킨다."
+        },
+        {"en": "The master index is the top level and manages the cylinder indexes.", "ko": "마스터 인덱스는 실린더 인덱스를 관리하는 최상위 인덱스이다."}
+      ],
+      "key": {"en": "Master → cylinder → track → record", "ko": "마스터 → 실린더 → 트랙 → 레코드"},
+      "metrics": {"key": {"en": "Index", "ko": "색인"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "red"},
+        {"from": "s2b", "to": "s2c", "color": "orange"},
+        {"from": "s2c", "to": "s2d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "top", "ko": "최상위"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "cylinder 3", "ko": "3번 실린더"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "track 5", "ko": "5번 트랙"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Overflow", "ko": "오버플로우"},
+      "kind": "solution",
+      "title": {"en": "Inside the cylinder, or separate", "ko": "실린더 안, 아니면 따로"},
+      "body": [
+        {
+          "en": "The cylinder overflow area is inside each cylinder for that cylinder only.",
+          "ko": "실린더 오버플로우 영역은 각 실린더 안에 있고 그 실린더만 쓴다."
+        },
+        {
+          "en": "The independent overflow area is separate and shared by all cylinders.",
+          "ko": "독립 오버플로우 영역은 따로 있으며 모든 실린더가 함께 쓴다."
+        }
+      ],
+      "key": {"en": "Own first, then shared", "ko": "먼저 자기 것, 그다음 공용"},
+      "metrics": {"key": {"en": "Overflow", "ko": "오버플로우"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "green"},
+        {"from": "s3c", "to": "s3d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "insert", "ko": "삽입"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "full", "ko": "가득 참"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "full", "ko": "가득 참"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "recap",
+      "title": {"en": "Both ways, but it ages", "ko": "두 방법 모두, 하지만 느려진다"},
+      "body": [
+        {
+          "en": "Both sequential and direct access are possible, and it is much faster than a sequential file.",
+          "ko": "순차 접근과 직접 접근이 모두 되고 순차 파일보다 훨씬 빠르다."
+        },
+        {
+          "en": "On insertion and deletion the index stays and the overflow area is used. As overflow grows, performance falls and it must be reorganized.",
+          "ko": "삽입과 삭제 때 인덱스는 그대로 두고 오버플로우 영역을 쓴다. 오버플로우가 많아지면 성능이 떨어져 재구성해야 한다."
+        }
+      ],
+      "key": {"en": "Overflow ↑ → reorganize", "ko": "오버플로우 ↑ → 재구성"},
+      "metrics": {"k": {"en": "point", "ko": "요점"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "possible", "ko": "가능"}}},
+        {"notes": {"s4a": {"en": "possible", "ko": "가능"}, "s4b": {"en": "possible", "ko": "가능"}}},
+        {
+          "notes": {"s4a": {"en": "possible", "ko": "가능"}, "s4b": {"en": "possible", "ko": "가능"}, "s4c": {"en": "slower", "ko": "느려짐"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is the top-level index of ISAM?", "ko": "ISAM에서 최상위 인덱스는?"},
+      "choices": [
+        {"en": "Track index", "ko": "트랙 인덱스"},
+        {"en": "Cylinder index", "ko": "실린더 인덱스"},
+        {"en": "Master index", "ko": "마스터 인덱스"},
+        {"en": "Prime index", "ko": "기본 인덱스"}
+      ],
+      "answer": 2,
+      "why": {"en": "It manages the cylinder indexes.", "ko": "실린더 인덱스를 관리한다."}
+    },
+    {
+      "q": {"en": "Which area is NOT part of ISAM?", "ko": "ISAM의 구성 영역이 아닌 것은?"},
+      "choices": [
+        {"en": "Prime area", "ko": "기본 영역"},
+        {"en": "Index area", "ko": "색인 영역"},
+        {"en": "Overflow area", "ko": "오버플로우 영역"},
+        {"en": "Hash area", "ko": "해시 영역"}
+      ],
+      "answer": 3,
+      "why": {"en": "Hashing is used by direct files.", "ko": "해싱은 직접 파일이 쓴다."}
+    }
+  ]
+}

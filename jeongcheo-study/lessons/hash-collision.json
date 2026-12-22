@@ -1,0 +1,183 @@
+{
+  "id": "hash-collision",
+  "title": {"en": "Collision & Overflow", "ko": "충돌과 오버플로우"},
+  "subtitle": {"en": "Two keys, one address", "ko": "키는 둘인데 주소는 하나"},
+  "learn": [
+    {"en": "Slot, bucket, synonym", "ko": "슬롯, 버킷, 동의어"},
+    {"en": "Collision and overflow", "ko": "충돌과 오버플로우"},
+    {"en": "Open addressing", "ko": "개방 주소법"},
+    {"en": "Chaining and rehashing", "ko": "체이닝과 재해싱"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Slot 1", "ko": "슬롯 1"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Slot 2", "ko": "슬롯 2"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Bucket 70", "ko": "버킷 70"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "1234", "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": "70", "color": "red", "x": 0, "y": 0},
+    {"id": "s2c", "label": "1331", "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": {"en": "Next", "ko": "다음 칸"}, "color": "gray", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": {"en": "Slot 1", "ko": "슬롯 1"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Slot 2", "ko": "슬롯 2"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "1428", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "1331", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "70", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "71", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "70", "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "1234", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "1331", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "1331", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "h1 = 70", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "h2 = 15", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"}, {"id": "t2", "label": "1331", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Terms", "ko": "용어"},
+      "kind": "idea",
+      "title": {"en": "Slot, bucket, synonym", "ko": "슬롯, 버킷, 동의어"},
+      "body": [
+        {"en": "A slot holds one record, and several slots make a bucket.", "ko": "슬롯은 레코드 1개를 저장하는 최소 단위이고, 슬롯이 여러 개 모이면 버킷이다."},
+        {
+          "en": "Synonyms are the set of records with the same home address. More synonyms mean more collisions.",
+          "ko": "동의어(Synonym)는 같은 홈 주소를 갖는 레코드의 집합이다. 동의어가 많을수록 충돌이 잦다."
+        }
+      ],
+      "key": {"en": "Bucket 70 = slot 1 + slot 2", "ko": "버킷 70 = 슬롯 1 + 슬롯 2"},
+      "metrics": {"key": {"en": "Bucket", "ko": "버킷"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": "1234"}},
+        {"notes": {"s1a": "1234", "s1b": "1331"}},
+        {"notes": {"s1a": "1234", "s1b": "1331", "s1c": {"en": "2 slots", "ko": "슬롯 2개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Collision", "ko": "충돌"},
+      "kind": "problem",
+      "title": {"en": "The same address", "ko": "같은 주소가 나온다"},
+      "body": [
+        {
+          "en": "A collision occurs when different keys have the same address. It cannot be avoided completely.",
+          "ko": "충돌은 서로 다른 키가 같은 주소를 갖는 것이다. 완전히 피할 수는 없다."
+        },
+        {"en": "1234 % 97 = 70 and 1331 % 97 = 70.", "ko": "1234 % 97 = 70이고 1331 % 97 = 70이다."}
+      ],
+      "key": "1234 → 70 ← 1331",
+      "metrics": {"key": {"en": "Collision", "ko": "충돌"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2c", "to": "s2b", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "% 97"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "70"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "% 97"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "again 70", "ko": "또 70"}}}
+      ]
+    },
+    {
+      "short": {"en": "Overflow", "ko": "오버플로우"},
+      "kind": "problem",
+      "title": {"en": "No slot left", "ko": "남은 칸이 없다"},
+      "body": [
+        {
+          "en": "Overflow occurs when all slots of the bucket are full and nothing more can be stored.",
+          "ko": "오버플로우는 버킷의 슬롯이 모두 차서 더 저장할 수 없는 것이다."
+        },
+        {
+          "en": "With one slot, a collision is an overflow at once. With several slots, a collision may not be an overflow. More slots reduce it.",
+          "ko": "슬롯이 하나면 충돌이 곧 오버플로우이다. 여러 개면 충돌해도 오버플로우가 아닐 수 있다. 슬롯을 늘리면 확률이 줄어든다."
+        }
+      ],
+      "key": {"en": "Collision ≠ overflow", "ko": "충돌 ≠ 오버플로우"},
+      "metrics": {"key": {"en": "Overflow", "ko": "오버플로우"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": "1234"}},
+        {"notes": {"s3a": "1234", "s3b": "1331"}},
+        {"notes": {"s3a": "1234", "s3b": "1331", "s3c": {"en": "no room", "ko": "자리 없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Open addressing", "ko": "개방 주소법"},
+      "kind": "solution",
+      "title": {"en": "Go to the next empty slot", "ko": "다음 빈 칸으로 간다"},
+      "body": [
+        {
+          "en": "Linear open addressing looks for the next empty slot in order. No pointer or extra space is needed.",
+          "ko": "선형 개방 주소법은 다음 빈 슬롯을 차례로 찾아 저장한다. 포인터나 추가 공간이 필요 없다."
+        },
+        {"en": "Its problem is primary clustering, where data gathers in one place.", "ko": "데이터가 한곳에 몰리는 1차 군집이 문제이다."}
+      ],
+      "key": {"en": "70 full → 71", "ko": "70이 참 → 71"},
+      "metrics": {"key": {"en": "Open", "ko": "개방"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "orange"}, {"from": "s4b", "to": "s4c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "% 97 = 70"}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "full", "ko": "사용 중"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "stored", "ko": "저장"}}}
+      ]
+    },
+    {
+      "short": {"en": "Chaining", "ko": "체이닝"},
+      "kind": "solution",
+      "title": {"en": "Link at the same address", "ko": "같은 주소에 줄줄이 잇는다"},
+      "body": [
+        {
+          "en": "Closed addressing (chaining) connects records with the same address in a linked list.",
+          "ko": "폐쇄 주소법(체이닝)은 같은 주소의 레코드를 연결 리스트로 잇는다."
+        },
+        {"en": "It is stable even with many collisions but needs memory for pointers.", "ko": "충돌이 많아도 안정적이지만 포인터를 위한 메모리가 더 든다."}
+      ],
+      "key": "70 → 1234 → 1331",
+      "metrics": {"key": {"en": "Chaining", "ko": "체이닝"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "purple"}, {"from": "s5b", "to": "s5c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "address", "ko": "주소"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "1st", "ko": "첫째"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "2nd", "ko": "둘째"}}}
+      ]
+    },
+    {
+      "short": {"en": "Rehashing", "ko": "재해싱"},
+      "kind": "recap",
+      "title": {"en": "Calculate again", "ko": "다시 계산한다"},
+      "body": [
+        {
+          "en": "Rehashing calculates the address again with another hash function. It costs more but spreads data well.",
+          "ko": "재해싱은 다른 해시 함수로 주소를 다시 계산한다. 계산 비용이 크지만 고르게 퍼진다."
+        },
+        {"en": "Next slot, list, another function: these are the three solutions.", "ko": "다음 칸, 연결 리스트, 다른 함수가 세 가지 해결 방법이다."}
+      ],
+      "key": {"en": "h1 → 70 (full), h2 → 15", "ko": "h1 → 70 (참), h2 → 15"},
+      "metrics": {"key": {"en": "Rehashing", "ko": "재해싱"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "key", "ko": "키"}}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": {"en": "full", "ko": "사용 중"}}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": {"en": "stored", "ko": "저장"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the set of records with the same home address called?", "ko": "같은 홈 주소를 갖는 레코드의 집합은?"},
+      "choices": [{"en": "Slot", "ko": "슬롯"}, {"en": "Bucket", "ko": "버킷"}, {"en": "Synonym", "ko": "동의어"}, {"en": "Cluster", "ko": "군집"}],
+      "answer": 2,
+      "why": {"en": "Synonyms cause collisions.", "ko": "동의어가 충돌을 일으킨다."}
+    },
+    {
+      "q": {"en": "Which method links colliding records in a list?", "ko": "충돌한 레코드를 리스트로 잇는 방법은?"},
+      "choices": [
+        {"en": "Linear open addressing", "ko": "선형 개방 주소법"},
+        {"en": "Chaining", "ko": "체이닝"},
+        {"en": "Rehashing", "ko": "재해싱"},
+        {"en": "Division", "ko": "제산법"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is also called closed addressing.", "ko": "폐쇄 주소법이라고도 한다."}
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "recovery",
+  "title": {"en": "Recovery", "ko": "회복 기법"},
+  "subtitle": {"en": "Return to a normal state after a failure", "ko": "장애 뒤에 정상 상태로 되돌린다"},
+  "learn": [
+    {"en": "Kinds of recovery", "ko": "회복의 분류"},
+    {"en": "REDO and UNDO", "ko": "REDO와 UNDO"},
+    {"en": "Immediate and deferred update", "ko": "즉시 갱신과 지연 갱신"},
+    {"en": "Checkpoint and shadow paging", "ko": "체크포인트와 그림자 페이징"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Transaction", "ko": "트랜잭션"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "System", "ko": "시스템"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Media", "ko": "미디어"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "T1", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": "T2", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Change", "ko": "변경"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Log", "ko": "로그"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "DB", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Change", "ko": "변경"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Log", "ko": "로그"}, "color": "gray", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": "COMMIT", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "DB", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Old log", "ko": "이전 로그"}, "color": "gray", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Checkpoint", "ko": "체크포인트"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "New log", "ko": "이후 로그"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Old page", "ko": "기존 페이지"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Copy", "ko": "복사본"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "New page", "ko": "새 페이지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Mon: full", "ko": "월: 전체"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Tue", "ko": "화"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Wed", "ko": "수"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "page", "ko": "페이지"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Kinds", "ko": "분류"},
+      "kind": "idea",
+      "title": {"en": "Transaction, system, media", "ko": "트랜잭션, 시스템, 미디어"},
+      "body": [
+        {
+          "en": "Recovery restores lost or damaged data to its previous normal state and guarantees atomicity and durability.",
+          "ko": "회복은 손실되거나 손상된 데이터를 이전의 정상 상태로 복구하여 원자성과 영속성을 보장한다."
+        },
+        {
+          "en": "Transaction recovery is for errors during execution. System recovery is for power failure or memory damage (log + checkpoint). Media recovery is for disk damage (backup + log).",
+          "ko": "트랜잭션 회복은 실행 중 오류, 시스템 회복은 정전이나 메모리 손상(로그 + 체크포인트), 미디어 회복은 디스크 손상(백업 + 로그)에 대한 것이다."
+        }
+      ],
+      "key": {"en": "Disk damage → backup + log", "ko": "디스크 손상 → 백업 + 로그"},
+      "metrics": {"k": {"en": "means", "ko": "수단"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "log", "ko": "로그"}}},
+        {"notes": {"s1a": {"en": "log", "ko": "로그"}, "s1b": {"en": "log, checkpoint", "ko": "로그, 체크포인트"}}},
+        {
+          "notes": {
+            "s1a": {"en": "log", "ko": "로그"},
+            "s1b": {"en": "log, checkpoint", "ko": "로그, 체크포인트"},
+            "s1c": {"en": "backup, log", "ko": "백업, 로그"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "REDO, UNDO",
+      "kind": "idea",
+      "title": {"en": "Do again, or cancel", "ko": "다시 하거나, 취소하거나"},
+      "body": [
+        {
+          "en": "REDO reflects again, using the log, what was committed but not yet written to the database. It ensures durability.",
+          "ko": "REDO는 COMMIT되었지만 DB에 반영되지 못한 것을 로그로 다시 반영한다. 영속성을 지킨다."
+        },
+        {"en": "UNDO cancels what was not committed. It ensures atomicity.", "ko": "UNDO는 COMMIT되지 않은 변경을 취소한다. 원자성을 지킨다."}
+      ],
+      "key": {"en": "Committed → REDO, not committed → UNDO", "ko": "COMMIT O → REDO, COMMIT X → UNDO"},
+      "metrics": {"key": "REDO, UNDO"},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": "COMMIT, REDO"}},
+        {"notes": {"s2a": "COMMIT, REDO", "s2b": {"en": "no COMMIT, UNDO", "ko": "COMMIT X, UNDO"}}}
+      ]
+    },
+    {
+      "short": {"en": "Immediate", "ko": "즉시 갱신"},
+      "kind": "solution",
+      "title": {"en": "Write right away", "ko": "바로 쓴다"},
+      "body": [
+        {
+          "en": "Immediate update reflects changes in the database even before COMMIT. All changes must be logged.",
+          "ko": "즉시 갱신은 COMMIT 전이라도 곧바로 DB에 반영한다. 모든 변경을 로그에 기록해야 한다."
+        },
+        {"en": "After a failure both REDO and UNDO are needed.", "ko": "장애가 나면 REDO와 UNDO가 모두 필요하다."}
+      ],
+      "key": {"en": "Immediate = REDO + UNDO", "ko": "즉시 = REDO + UNDO"},
+      "metrics": {"key": {"en": "Immediate", "ko": "즉시 갱신"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "gray"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "UPDATE"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "recorded", "ko": "기록"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "before COMMIT", "ko": "COMMIT 전 반영"}}}
+      ]
+    },
+    {
+      "short": {"en": "Deferred", "ko": "지연 갱신"},
+      "kind": "solution",
+      "title": {"en": "Only in the log until COMMIT", "ko": "COMMIT까지는 로그에만"},
+      "body": [
+        {
+          "en": "Deferred update writes only to the log until COMMIT and reflects it in the database at COMMIT.",
+          "ko": "지연 갱신은 COMMIT 전까지 로그에만 기록하고 COMMIT 시점에 DB에 반영한다."
+        },
+        {
+          "en": "UNDO is unnecessary because the database was not touched. Only REDO is needed.",
+          "ko": "DB를 건드리지 않았으므로 UNDO가 필요 없고 REDO만 필요하다."
+        }
+      ],
+      "key": {"en": "Deferred = REDO only", "ko": "지연 = REDO만"},
+      "metrics": {"key": {"en": "Deferred", "ko": "지연 갱신"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "gray"},
+        {"from": "s4c", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "UPDATE"}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": {"en": "recorded", "ko": "기록"}}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "confirmed", "ko": "확정"}}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": {"en": "reflected", "ko": "반영"}}}
+      ]
+    },
+    {
+      "short": {"en": "Checkpoint", "ko": "체크포인트"},
+      "kind": "solution",
+      "title": {"en": "Start from here", "ko": "여기서부터 다시"},
+      "body": [
+        {
+          "en": "The state and log are saved regularly during normal operation, by time or by a condition such as the number of transactions or log size.",
+          "ko": "정상 동작 중에 상태와 로그를 주기적으로 저장한다. 일정 시간이나 트랜잭션 수, 로그 크기 같은 조건으로 정한다."
+        },
+        {
+          "en": "After a failure only the log after that point is processed, so recovery is short.",
+          "ko": "장애가 나면 그 이후의 로그만 처리하므로 복구 시간이 짧다."
+        }
+      ],
+      "key": {"en": "Only after the checkpoint", "ko": "체크포인트 이후만"},
+      "metrics": {"key": {"en": "Checkpoint", "ko": "체크포인트"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "skip", "ko": "건너뜀"}}},
+        {"notes": {"s5a": {"en": "skip", "ko": "건너뜀"}, "s5b": {"en": "saved", "ko": "저장"}}},
+        {"notes": {"s5a": {"en": "skip", "ko": "건너뜀"}, "s5b": {"en": "saved", "ko": "저장"}, "s5c": "REDO, UNDO"}},
+        {
+          "notes": {
+            "s5a": {"en": "skip", "ko": "건너뜀"},
+            "s5b": {"en": "saved", "ko": "저장"},
+            "s5c": "REDO, UNDO",
+            "s5d": {"en": "power off", "ko": "정전"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Shadow paging", "ko": "그림자 페이징"},
+      "kind": "solution",
+      "title": {"en": "Work on a copy", "ko": "사본에서 작업한다"},
+      "body": [
+        {
+          "en": "A copy of the page (shadow page) is made and work is done on one side. At COMMIT the new page replaces the old one, and at ROLLBACK the old page is kept.",
+          "ko": "페이지의 사본(Shadow Page)을 만들고 복사본 위에서 작업한다. COMMIT되면 새 페이지로 교체하고 ROLLBACK되면 기존 페이지를 유지한다."
+        },
+        {"en": "No log is used, so there is no log overhead and recovery is fast.", "ko": "로그를 쓰지 않아 로그 부담이 없고 복구가 빠르다."}
+      ],
+      "key": {"en": "COMMIT: replace. ROLLBACK: keep.", "ko": "COMMIT은 교체, ROLLBACK은 유지"},
+      "metrics": {"key": {"en": "Shadow", "ko": "그림자"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "gray"}, {"from": "s6b", "to": "s6c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "kept", "ko": "보관"}}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": {"en": "work", "ko": "작업"}}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": "COMMIT"}}
+      ]
+    },
+    {
+      "short": {"en": "Backup", "ko": "차등 백업"},
+      "kind": "recap",
+      "title": {"en": "Since the last full backup", "ko": "마지막 전체 백업 이후"},
+      "body": [
+        {
+          "en": "A differential backup saves everything changed since the last full backup. If Monday is full, Wednesday saves the changes of both Tuesday and Wednesday.",
+          "ko": "차등 백업은 마지막 전체 백업 이후 변경된 데이터를 모두 저장한다. 월요일이 전체 백업이면 수요일에는 화요일과 수요일의 변경분을 모두 저장한다."
+        },
+        {
+          "en": "Recovery needs only the full backup and the last differential, but the size grows over time.",
+          "ko": "복구에는 전체 백업과 마지막 차등 백업만 있으면 되지만 시간이 지날수록 커진다."
+        }
+      ],
+      "key": {"en": "Full + last differential", "ko": "전체 + 마지막 차등"},
+      "metrics": {"key": {"en": "Differential", "ko": "차등"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": "100 GB"}},
+        {"notes": {"s7a": "100 GB", "s7b": {"en": "1 day", "ko": "1일분"}}},
+        {"notes": {"s7a": "100 GB", "s7b": {"en": "1 day", "ko": "1일분"}, "s7c": {"en": "2 days", "ko": "2일분"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which update technique needs only REDO?", "ko": "REDO만 필요한 갱신 기법은?"},
+      "choices": [
+        {"en": "Immediate update", "ko": "즉시 갱신"},
+        {"en": "Deferred update", "ko": "지연 갱신"},
+        {"en": "Shadow paging", "ko": "그림자 페이징"},
+        {"en": "Locking", "ko": "로킹"}
+      ],
+      "answer": 1,
+      "why": {"en": "The database is untouched before COMMIT.", "ko": "COMMIT 전에는 DB를 건드리지 않는다."}
+    },
+    {
+      "q": {"en": "What is needed to recover from disk damage?", "ko": "디스크 손상에서 회복할 때 필요한 것은?"},
+      "choices": [
+        {"en": "Backup and log", "ko": "백업과 로그"},
+        {"en": "Only the checkpoint", "ko": "체크포인트만"},
+        {"en": "Only UNDO", "ko": "UNDO만"},
+        {"en": "Shared lock", "ko": "공유 잠금"}
+      ],
+      "answer": 0,
+      "why": {"en": "This is media recovery.", "ko": "미디어 회복이다."}
+    }
+  ]
+}

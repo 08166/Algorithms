@@ -1,0 +1,220 @@
+{
+  "id": "concurrency-control",
+  "title": {"en": "Concurrency Control", "ko": "병행 제어"},
+  "subtitle": {"en": "Many at once, as if one by one", "ko": "동시에 해도 차례로 한 것처럼"},
+  "learn": [
+    {"en": "Purpose of concurrency control", "ko": "병행 제어의 목적"},
+    {"en": "Four problems", "ko": "네 가지 문제점"},
+    {"en": "Kinds of techniques", "ko": "기법의 종류"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "T1", "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s1b", "label": {"en": "Control", "ko": "병행 제어"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s1c", "label": "T2", "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s1d", "label": "A", "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2a", "label": "T1", "color": "red", "x": -3.4, "y": 0},
+    {"id": "s2b", "label": "A = 100", "color": "gray", "x": 0, "y": 0},
+    {"id": "s2c", "label": "T2", "color": "blue", "x": 0, "y": -3.4},
+    {"id": "s2d", "label": {"en": "Result", "ko": "결과"}, "color": "orange", "x": 3.4, "y": 0},
+    {"id": "s3a", "label": "T1", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": "T2", "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": "A", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "B", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Total", "ko": "합계"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "T1", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "T2", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "T3", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Locking", "ko": "로킹"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Timestamp", "ko": "타임스탬프"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": "OCC", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "MVCC", "color": "green", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "update", "ko": "갱신"}, "color": "orange"},
+    {"id": "t2", "label": "80", "color": "orange"},
+    {"id": "t3", "label": {"en": "rollback", "ko": "롤백"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "The same result as serial execution", "ko": "직렬 실행과 같은 결과"},
+      "body": [
+        {
+          "en": "Concurrency control keeps consistency and isolation so that users sharing data at the same time do not interfere. The result must equal serial execution.",
+          "ko": "병행 제어는 여러 사용자가 데이터를 동시에 공유해도 서로 간섭하지 않고 일관성과 격리성을 유지하게 한다. 결과가 직렬 실행과 같아야 한다."
+        },
+        {
+          "en": "Purposes: maximum sharing, consistency, maximum system use, and minimum response time.",
+          "ko": "목적은 공유의 최대화, 일관성 보장, 시스템 활용도의 최대화, 응답 시간의 최소화이다."
+        }
+      ],
+      "key": {"en": "Concurrent = serial result", "ko": "동시 실행 = 직렬 결과"},
+      "metrics": {"key": {"en": "Concurrency", "ko": "병행 제어"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1c", "to": "s1b", "color": "orange"},
+        {"from": "s1b", "to": "s1d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "− 20"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "in order", "ko": "차례대로"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "correct", "ko": "정확"}}}
+      ]
+    },
+    {
+      "short": {"en": "Lost update", "ko": "갱신 분실"},
+      "kind": "problem",
+      "title": {"en": "One result disappears", "ko": "한쪽 결과가 사라진다"},
+      "body": [
+        {
+          "en": "Lost update: two transactions update the same data at the same time, and one result is lost.",
+          "ko": "갱신 분실(Lost Update)은 같은 데이터를 동시에 갱신하여 한쪽 결과가 사라지는 것이다."
+        },
+        {
+          "en": "Both read 100. T1 writes 80, then T2 writes 70. The withdrawal of 20 disappears.",
+          "ko": "둘 다 100을 읽는다. T1이 80을 쓰고 T2가 70을 쓰면 T1이 뺀 20이 사라진다."
+        }
+      ],
+      "key": {"en": "100 − 20 − 30 = 50, but 70", "ko": "50이어야 하는데 70"},
+      "metrics": {"key": {"en": "Lost Update", "ko": "갱신 분실"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "red"},
+        {"from": "s2c", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "− 20"}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "80"}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": "70"}}
+      ]
+    },
+    {
+      "short": {"en": "Dirty", "ko": "비완료 의존성"},
+      "kind": "problem",
+      "title": {"en": "Relying on what is not finished", "ko": "끝나지 않은 것에 기댄다"},
+      "body": [
+        {
+          "en": "Uncommitted dependency (dirty read): T2 reads a change that T1 has not committed, and then T1 is rolled back.",
+          "ko": "비완료 의존성(Dirty Read)은 아직 COMMIT되지 않은 변경을 읽었는데 그 트랜잭션이 롤백되는 것이다."
+        },
+        {"en": "T2 continues working with a wrong value.", "ko": "T2는 잘못된 값으로 작업을 이어 간다."}
+      ],
+      "key": {"en": "T1 rollback → T2 is wrong", "ko": "T1 롤백 → T2가 틀림"},
+      "metrics": {"key": "Dirty Read"},
+      "show": ["s3a", "s3b"],
+      "frames": [{"notes": {"s3a": "ROLLBACK"}}, {"notes": {"s3a": "ROLLBACK", "s3b": {"en": "wrong value", "ko": "잘못된 값"}}}]
+    },
+    {
+      "short": {"en": "Inconsistency", "ko": "모순성"},
+      "kind": "problem",
+      "title": {"en": "Half changed, half not", "ko": "반은 바뀌고 반은 그대로"},
+      "body": [
+        {
+          "en": "Inconsistency: while one transaction updates several items, another reads a state where only some are reflected.",
+          "ko": "모순성(Inconsistency)은 여러 항목을 갱신하는 중에 다른 트랜잭션이 일부만 반영된 상태를 읽는 것이다."
+        },
+        {
+          "en": "A is reduced by 30 but B is not yet increased: the total is 120, not 150.",
+          "ko": "A는 30이 줄었지만 B는 아직 늘지 않아 합계가 150이 아니라 120이 된다."
+        }
+      ],
+      "key": {"en": "70 + 50 = 120 (should be 150)", "ko": "70 + 50 = 120 (원래 150)"},
+      "metrics": {"key": {"en": "Inconsistency", "ko": "모순성"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": "100 → 70"}},
+        {"notes": {"s4a": "100 → 70", "s4b": "50"}},
+        {"notes": {"s4a": "100 → 70", "s4b": "50", "s4c": "120"}}
+      ]
+    },
+    {
+      "short": {"en": "Cascading", "ko": "연쇄 복귀"},
+      "kind": "problem",
+      "title": {"en": "One rollback pulls others", "ko": "하나가 여럿을 되돌린다"},
+      "body": [
+        {
+          "en": "Cascading rollback: when one transaction is rolled back, the transactions that referred to its data are also rolled back.",
+          "ko": "연쇄 복귀(Cascading Rollback)는 한 트랜잭션이 롤백되면 그 데이터를 참조한 다른 트랜잭션까지 롤백되는 것이다."
+        },
+        {"en": "T1 → T2 → T3 fall like dominoes.", "ko": "T1 → T2 → T3이 도미노처럼 되돌아간다."}
+      ],
+      "key": "T1 → T2 → T3",
+      "metrics": {"key": {"en": "Cascading", "ko": "연쇄 복귀"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "red"}, {"from": "s5b", "to": "s5c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": "ROLLBACK"}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": "ROLLBACK"}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": "ROLLBACK"}}
+      ]
+    },
+    {
+      "short": {"en": "Techniques", "ko": "기법"},
+      "kind": "recap",
+      "title": {"en": "Four ways", "ko": "네 가지 방법"},
+      "body": [
+        {
+          "en": "Locking (S-Lock, X-Lock) is the most basic and traditional. Timestamp ordering uses unique times.",
+          "ko": "로킹(S-Lock, X-Lock)은 가장 기본적이고 전통적인 방법이다. 타임스탬프는 고유한 시간 순서를 이용한다."
+        },
+        {
+          "en": "Optimistic control (OCC) suits environments with few conflicts, and multiversion control (MVCC) keeps several versions so that reading needs no lock.",
+          "ko": "낙관적 병행 제어(OCC)는 충돌이 드문 환경에 맞고, 다중 버전(MVCC)은 여러 버전을 두어 잠금 없이 읽는다."
+        }
+      ],
+      "key": {"en": "Lock, time, check later, versions", "ko": "잠금, 시간, 나중 검사, 버전"},
+      "metrics": {"k": {"en": "idea", "ko": "핵심"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "lock", "ko": "잠금"}}},
+        {"notes": {"s6a": {"en": "lock", "ko": "잠금"}, "s6b": {"en": "time order", "ko": "시간 순서"}}},
+        {
+          "notes": {
+            "s6a": {"en": "lock", "ko": "잠금"},
+            "s6b": {"en": "time order", "ko": "시간 순서"},
+            "s6c": {"en": "check later", "ko": "나중 검사"}
+          }
+        },
+        {
+          "notes": {
+            "s6a": {"en": "lock", "ko": "잠금"},
+            "s6b": {"en": "time order", "ko": "시간 순서"},
+            "s6c": {"en": "check later", "ko": "나중 검사"},
+            "s6d": {"en": "versions", "ko": "여러 버전"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Two transactions update the same data and one result disappears. What is this?",
+        "ko": "같은 데이터를 동시에 갱신해 한쪽 결과가 사라지는 문제는?"
+      },
+      "choices": [
+        {"en": "Lost update", "ko": "갱신 분실"},
+        {"en": "Inconsistency", "ko": "모순성"},
+        {"en": "Cascading rollback", "ko": "연쇄 복귀"},
+        {"en": "Phantom read", "ko": "Phantom Read"}
+      ],
+      "answer": 0,
+      "why": {"en": "One write covers the other.", "ko": "한쪽 쓰기가 다른 쪽을 덮는다."}
+    },
+    {
+      "q": {"en": "Which is NOT a purpose of concurrency control?", "ko": "병행 제어의 목적이 아닌 것은?"},
+      "choices": [
+        {"en": "Maximum sharing", "ko": "공유의 최대화"},
+        {"en": "Consistency", "ko": "일관성 보장"},
+        {"en": "Maximum response time", "ko": "응답 시간의 최대화"},
+        {"en": "Maximum system use", "ko": "시스템 활용도의 최대화"}
+      ],
+      "answer": 2,
+      "why": {"en": "Response time should be minimized.", "ko": "응답 시간은 최소화해야 한다."}
+    }
+  ]
+}

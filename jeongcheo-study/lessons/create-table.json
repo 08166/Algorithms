@@ -1,0 +1,241 @@
+{
+  "id": "create-table",
+  "title": {"en": "CREATE: DDL", "ko": "CREATE: 정의어"},
+  "subtitle": {"en": "Create tables with rules", "ko": "규칙이 있는 테이블을 만든다"},
+  "learn": [
+    {"en": "Categories of SQL", "ko": "SQL의 분류"},
+    {"en": "CREATE TABLE and constraints", "ko": "CREATE TABLE과 제약조건"},
+    {"en": "Foreign key options", "ko": "외래키 옵션"},
+    {"en": "Schema, domain, view, index", "ko": "스키마, 도메인, 뷰, 인덱스"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "DDL", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": "DML", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": "DCL", "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": "TCL", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "ID", "ko": "학번"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Year", "ko": "학년"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "NOT NULL", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": "UNIQUE", "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": "PRIMARY KEY", "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": "CHECK", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Delete parent", "ko": "부모 삭제"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Option", "ko": "옵션"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Child", "ko": "자식"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "T", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "F", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "X", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "View", "ko": "뷰"}, "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Index", "ko": "인덱스"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "s7a", "label": "3 <> 1", "color": "blue", "x": -4, "y": 2},
+    {"id": "s7b", "label": "3 <> 2", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s7c", "label": "3 <> NULL", "color": "red", "x": 1.6, "y": 2},
+    {"id": "s7d", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"}, {"id": "t2", "label": "3", "color": "orange"}],
+  "steps": [
+    {
+      "short": "SQL",
+      "kind": "idea",
+      "title": {"en": "Definition, manipulation, control", "ko": "정의, 조작, 제어"},
+      "body": [
+        {
+          "en": "SQL is the standard declarative query language that defines, manipulates, and controls data in a relational database.",
+          "ko": "SQL은 관계형 데이터베이스에서 데이터를 정의, 조작, 제어하는 선언적 표준 질의 언어이다."
+        },
+        {
+          "en": "DDL: CREATE, ALTER, DROP, TRUNCATE. DML: SELECT, INSERT, UPDATE, DELETE. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK, SAVEPOINT.",
+          "ko": "DDL은 CREATE, ALTER, DROP, TRUNCATE, DML은 SELECT, INSERT, UPDATE, DELETE, DCL은 GRANT, REVOKE, TCL은 COMMIT, ROLLBACK, SAVEPOINT이다."
+        }
+      ],
+      "key": "DDL, DML, DCL, TCL",
+      "metrics": {"key": "SQL"},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "structure", "ko": "구조"}}},
+        {"notes": {"s1a": {"en": "structure", "ko": "구조"}, "s1b": {"en": "contents", "ko": "내용"}}},
+        {
+          "notes": {"s1a": {"en": "structure", "ko": "구조"}, "s1b": {"en": "contents", "ko": "내용"}, "s1c": {"en": "permission", "ko": "권한"}}
+        },
+        {
+          "notes": {
+            "s1a": {"en": "structure", "ko": "구조"},
+            "s1b": {"en": "contents", "ko": "내용"},
+            "s1c": {"en": "permission", "ko": "권한"},
+            "s1d": {"en": "transaction", "ko": "트랜잭션"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "CREATE TABLE",
+      "kind": "solution",
+      "title": {"en": "Name, type, constraint", "ko": "이름, 타입, 제약조건"},
+      "body": [
+        {
+          "en": "CREATE TABLE student (ID INT PRIMARY KEY, name VARCHAR(20) NOT NULL, year INT DEFAULT 1 CHECK (year BETWEEN 1 AND 4));",
+          "ko": "CREATE TABLE 학생 (학번 INT PRIMARY KEY, 이름 VARCHAR(20) NOT NULL, 학년 INT DEFAULT 1 CHECK (학년 BETWEEN 1 AND 4));"
+        },
+        {
+          "en": "The definition is recorded in the data dictionary. In syntax notation, { } is repetition, [ ] is optional, and | is a choice.",
+          "ko": "정의한 내용은 데이터 사전에 기록된다. 문법 표기에서 { }는 반복, [ ]는 생략 가능, |는 선택이다."
+        }
+      ],
+      "key": {"en": "Name + type + constraint", "ko": "이름 + 타입 + 제약조건"},
+      "metrics": {"key": "CREATE TABLE"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": "PRIMARY KEY"}},
+        {"notes": {"s2a": "PRIMARY KEY", "s2b": "NOT NULL"}},
+        {"notes": {"s2a": "PRIMARY KEY", "s2b": "NOT NULL", "s2c": "DEFAULT 1"}}
+      ]
+    },
+    {
+      "short": {"en": "Constraints", "ko": "제약조건"},
+      "kind": "idea",
+      "title": {"en": "What the DBMS refuses", "ko": "DBMS가 거부하는 것"},
+      "body": [
+        {
+          "en": "NOT NULL refuses an empty value, UNIQUE refuses duplicates but allows NULL, and PRIMARY KEY is NOT NULL + UNIQUE.",
+          "ko": "NOT NULL은 빈 값을, UNIQUE는 중복을 거부하지만 NULL은 허용한다. PRIMARY KEY는 NOT NULL + UNIQUE이다."
+        },
+        {
+          "en": "DEFAULT gives a value when none is entered, and CHECK limits the range of values.",
+          "ko": "DEFAULT는 입력이 없을 때 기본값을 넣고, CHECK는 값의 범위를 제한한다."
+        }
+      ],
+      "key": "PRIMARY KEY = NOT NULL + UNIQUE",
+      "metrics": {"k": {"en": "refuses", "ko": "거부"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "empty", "ko": "빈 값"}}},
+        {"notes": {"s3a": {"en": "empty", "ko": "빈 값"}, "s3b": {"en": "duplicate", "ko": "중복"}}},
+        {
+          "notes": {"s3a": {"en": "empty", "ko": "빈 값"}, "s3b": {"en": "duplicate", "ko": "중복"}, "s3c": {"en": "both", "ko": "둘 다"}}
+        },
+        {
+          "notes": {
+            "s3a": {"en": "empty", "ko": "빈 값"},
+            "s3b": {"en": "duplicate", "ko": "중복"},
+            "s3c": {"en": "both", "ko": "둘 다"},
+            "s3d": {"en": "out of range", "ko": "범위 밖"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "FOREIGN KEY",
+      "kind": "solution",
+      "title": {"en": "When the parent disappears", "ko": "부모가 사라질 때"},
+      "body": [
+        {
+          "en": "FOREIGN KEY (dept) REFERENCES department(code) ON DELETE CASCADE ON UPDATE CASCADE",
+          "ko": "FOREIGN KEY (학과) REFERENCES 학과(코드) ON DELETE CASCADE ON UPDATE CASCADE"
+        },
+        {
+          "en": "CASCADE changes the child together, SET NULL makes the child value NULL, and RESTRICT or NO ACTION refuses while a child refers to it.",
+          "ko": "CASCADE는 자식도 함께 처리하고, SET NULL은 자식 값을 NULL로 바꾸며, RESTRICT와 NO ACTION은 자식이 참조 중이면 거부한다."
+        }
+      ],
+      "key": {"en": "Delete the parent → what about the child?", "ko": "부모 삭제 → 자식은?"},
+      "metrics": {"key": "ON DELETE"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "red"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "DELETE"}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": "CASCADE"}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "deleted too", "ko": "함께 삭제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Schema, domain", "ko": "스키마, 도메인"},
+      "kind": "solution",
+      "title": {"en": "Group and value set", "ko": "묶음과 값의 집합"},
+      "body": [
+        {
+          "en": "CREATE SCHEMA school AUTHORIZATION kim; makes a group of objects owned by a user.",
+          "ko": "CREATE SCHEMA 학교 AUTHORIZATION kim;은 사용자가 소유하는 객체의 묶음을 만든다."
+        },
+        {
+          "en": "CREATE DOMAIN success CHAR(1) DEFAULT 'T' CONSTRAINT success CHECK (VALUE IN ('T', 'F')); defines the values an attribute can have.",
+          "ko": "CREATE DOMAIN success CHAR(1) DEFAULT 'T' CONSTRAINT success CHECK (VALUE IN ('T', 'F'));는 속성이 가질 수 있는 값을 정의한다."
+        }
+      ],
+      "key": {"en": "success = 'T' or 'F'", "ko": "success는 'T' 또는 'F'"},
+      "metrics": {"key": "DOMAIN"},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "ok", "ko": "허용"}}},
+        {"notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "ok", "ko": "허용"}}},
+        {"notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "ok", "ko": "허용"}, "s5c": {"en": "refused", "ko": "거부"}}}
+      ]
+    },
+    {
+      "short": {"en": "View, index", "ko": "뷰, 인덱스"},
+      "kind": "solution",
+      "title": {"en": "A window and a shortcut", "ko": "창문과 지름길"},
+      "body": [
+        {
+          "en": "CREATE VIEW v AS SELECT ID, name FROM student WHERE year = 4 WITH CHECK OPTION; makes a virtual table without storing data.",
+          "ko": "CREATE VIEW v AS SELECT 학번, 이름 FROM 학생 WHERE 학년 = 4 WITH CHECK OPTION;은 데이터를 저장하지 않는 가상 테이블을 만든다."
+        },
+        {
+          "en": "CREATE UNIQUE INDEX stud_idx ON student (department ASC); speeds up searching.",
+          "ko": "CREATE UNIQUE INDEX stud_idx ON 학생 (학과 ASC);는 검색 속도를 높인다."
+        }
+      ],
+      "key": {"en": "View: virtual. Index: fast search.", "ko": "뷰는 가상, 인덱스는 빠른 검색"},
+      "metrics": {"k": {"en": "object", "ko": "객체"}},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "virtual", "ko": "가상 테이블"}}},
+        {"notes": {"s6a": {"en": "virtual", "ko": "가상 테이블"}, "s6b": {"en": "fast", "ko": "빠른 검색"}}}
+      ]
+    },
+    {
+      "short": "NOT IN, NULL",
+      "kind": "recap",
+      "title": {"en": "The trap of NULL", "ko": "NULL의 함정"},
+      "body": [
+        {
+          "en": "If the subquery result contains NULL, NOT IN returns no rows.",
+          "ko": "서브쿼리 결과에 NULL이 있으면 NOT IN은 아무 행도 돌려주지 않는다."
+        },
+        {
+          "en": "column <> 1 AND column <> 2 AND column <> NULL: a comparison with NULL is unknown, so the whole can never be true.",
+          "ko": "열 <> 1 AND 열 <> 2 AND 열 <> NULL로 해석되는데, NULL과의 비교는 알 수 없음이므로 전체가 참이 될 수 없다."
+        }
+      ],
+      "key": {"en": "NOT IN (1, 2, NULL) → no rows", "ko": "NOT IN (1, 2, NULL) → 결과 없음"},
+      "metrics": {"key": "NULL"},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "flows": [
+        {"from": "s7a", "to": "s7b", "color": "blue"},
+        {"from": "s7b", "to": "s7c", "color": "blue"},
+        {"from": "s7c", "to": "s7d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s7a", 0]}, "notes": {"s7a": {"en": "true", "ko": "참"}}},
+        {"at": {"t2": ["s7b", 0]}, "notes": {"s7b": {"en": "true", "ko": "참"}}},
+        {"at": {"t2": ["s7c", 0]}, "notes": {"s7c": {"en": "unknown", "ko": "알 수 없음"}}},
+        {"at": {"t2": ["s7d", 0]}, "notes": {"s7d": {"en": "no rows", "ko": "없음"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which constraint refuses duplicates but allows NULL?", "ko": "중복은 거부하지만 NULL은 허용하는 제약조건은?"},
+      "choices": ["PRIMARY KEY", "UNIQUE", "NOT NULL", "DEFAULT"],
+      "answer": 1,
+      "why": {"en": "PRIMARY KEY refuses NULL too.", "ko": "PRIMARY KEY는 NULL도 거부한다."}
+    },
+    {
+      "q": {"en": "Which is a DDL statement?", "ko": "DDL에 해당하는 것은?"},
+      "choices": ["SELECT", "GRANT", "CREATE", "COMMIT"],
+      "answer": 2,
+      "why": "CREATE, ALTER, DROP, TRUNCATE"
+    }
+  ]
+}

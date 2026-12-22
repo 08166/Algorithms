@@ -1,0 +1,169 @@
+{
+  "id": "expression-notation",
+  "title": {"en": "Prefix, Infix, Postfix", "ko": "전위, 중위, 후위 표기"},
+  "subtitle": {"en": "Where does the operator go?", "ko": "연산자를 어디에 둘까"},
+  "learn": [
+    {"en": "Three notations", "ko": "세 가지 표기법"},
+    {"en": "Conversion with parentheses", "ko": "괄호로 변환하기"},
+    {"en": "Calculating postfix with a stack", "ko": "스택으로 후위식 계산하기"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Prefix", "ko": "전위"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Infix", "ko": "중위"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Postfix", "ko": "후위"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "+", "color": "red", "x": 0, "y": 0},
+    {"id": "s2b", "label": "*", "color": "orange", "x": 0.5, "y": 3.5},
+    {"id": "s2c", "label": "C", "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "s2d", "label": "A", "color": "blue", "x": 0.5, "y": 7},
+    {"id": "s2e", "label": "B", "color": "blue", "x": 4, "y": 3.5},
+    {"id": "s3a", "label": "A*B + C*D", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Parentheses", "ko": "괄호 묶기"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "AB*CD*+", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "A*B + C*D", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Parentheses", "ko": "괄호 묶기"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "+*AB*CD", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "[3, 4]", "color": "blue", "x": -4, "y": 2},
+    {"id": "s5b", "label": "[7]", "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": "[7, 2]", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": "[14]", "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "see", "ko": "보기"}, "color": "orange"},
+    {"id": "t2", "label": "+", "color": "orange"},
+    {"id": "t3", "label": {"en": "stack", "ko": "스택"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Three", "ko": "세 가지"},
+      "kind": "idea",
+      "title": {"en": "Front, middle, back", "ko": "앞, 가운데, 뒤"},
+      "body": [
+        {
+          "en": "Prefix (Polish) puts the operator in front: + A B. Infix puts it in the middle: A + B.",
+          "ko": "전위 표기(Prefix, Polish)는 연산자를 앞에 둔다: + A B. 중위 표기(Infix)는 가운데 둔다: A + B."
+        },
+        {
+          "en": "Postfix (reverse Polish) puts it at the back: A B +. They correspond to preorder, inorder, and postorder of an expression tree.",
+          "ko": "후위 표기(Postfix, Reverse Polish)는 뒤에 둔다: A B +. 수식 트리의 전위, 중위, 후위 운행과 같다."
+        }
+      ],
+      "key": "+AB, A+B, AB+",
+      "metrics": {"key": {"en": "Operator", "ko": "연산자"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": "+ A B"}},
+        {"notes": {"s1a": "+ A B", "s1b": "A + B"}},
+        {"notes": {"s1a": "+ A B", "s1b": "A + B", "s1c": "A B +"}}
+      ]
+    },
+    {
+      "short": {"en": "Tree", "ko": "수식 트리"},
+      "kind": "idea",
+      "title": {"en": "Operators inside, operands at the leaves", "ko": "연산자는 안쪽, 피연산자는 리프"},
+      "body": [
+        {
+          "en": "In an expression tree, operators are internal nodes and operands are leaves.",
+          "ko": "수식 트리에서 연산자는 내부 노드, 피연산자는 리프 노드이다."
+        },
+        {"en": "A * B + C: the root is + because it is calculated last.", "ko": "A * B + C에서는 마지막에 계산하는 +가 루트이다."}
+      ],
+      "key": {"en": "Last operation = root", "ko": "마지막 연산이 루트"},
+      "metrics": {"key": {"en": "Tree", "ko": "수식 트리"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "red"},
+        {"from": "s2a", "to": "s2c", "color": "red"},
+        {"from": "s2b", "to": "s2d", "color": "orange"},
+        {"from": "s2b", "to": "s2e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "last", "ko": "마지막"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "first", "ko": "먼저"}}},
+        {"at": {"t1": ["s2d", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "To postfix", "ko": "후위로 변환"},
+      "kind": "solution",
+      "title": {"en": "Parenthesize, move back, remove", "ko": "묶고, 뒤로 보내고, 지운다"},
+      "body": [
+        {
+          "en": "(A * B) + (C * D): add parentheses for each operation → ((A * B) + (C * D)) → move operators behind their parentheses → A B * C D * +.",
+          "ko": "(A * B) + (C * D)를 연산마다 괄호로 묶는다 → ((A * B) + (C * D)) → 연산자를 자기 괄호 뒤로 옮긴다 → A B * C D * +이다."
+        },
+        {"en": "The order of operands does not change.", "ko": "피연산자의 순서는 바뀌지 않는다."}
+      ],
+      "key": "AB*CD*+",
+      "metrics": {"key": {"en": "Postfix", "ko": "후위"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "infix", "ko": "중위"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "move back", "ko": "뒤로 이동"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "postfix", "ko": "후위"}}}
+      ]
+    },
+    {
+      "short": {"en": "To prefix", "ko": "전위로 변환"},
+      "kind": "solution",
+      "title": {"en": "Move to the front", "ko": "앞으로 보낸다"},
+      "body": [
+        {
+          "en": "Moving operators in front of their parentheses gives + * A B * C D.",
+          "ko": "연산자를 자기 괄호 앞으로 옮기면 + * A B * C D가 된다."
+        },
+        {"en": "To return to infix, calculate in units of an operator and two operands.", "ko": "중위로 되돌릴 때는 연산자 하나와 피연산자 둘씩 묶는다."}
+      ],
+      "key": "+*AB*CD",
+      "metrics": {"key": {"en": "Prefix", "ko": "전위"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "infix", "ko": "중위"}}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "move front", "ko": "앞으로 이동"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "prefix", "ko": "전위"}}}
+      ]
+    },
+    {
+      "short": {"en": "Calculate", "ko": "계산"},
+      "kind": "recap",
+      "title": {"en": "A stack solves postfix", "ko": "후위식은 스택으로 푼다"},
+      "body": [
+        {
+          "en": "Operands are pushed. When an operator comes, two are popped, calculated, and the result is pushed.",
+          "ko": "피연산자는 push한다. 연산자가 나오면 두 개를 pop해 계산하고 결과를 push한다."
+        },
+        {"en": "3 4 + 2 *: push 3, push 4, + gives 7, push 2, * gives 14.", "ko": "3 4 + 2 *: 3과 4를 넣고, +로 7, 2를 넣고, *로 14가 된다."}
+      ],
+      "key": "(3 + 4) * 2 = 14",
+      "metrics": {"key": {"en": "Stack", "ko": "스택"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "orange"},
+        {"from": "s5c", "to": "s5d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": "push"}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": "+"}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": "push 2"}},
+        {"at": {"t3": ["s5d", 0]}, "notes": {"s5d": "*"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the postfix of (A + B) * C?", "ko": "(A + B) * C의 후위 표기는?"},
+      "choices": ["*+ABC", "AB+C*", "ABC+*", "A+B*C"],
+      "answer": 1,
+      "why": {"en": "A + B is calculated first.", "ko": "A + B를 먼저 계산한다."}
+    },
+    {
+      "q": {"en": "What is the result of the postfix expression 5 2 - 3 *?", "ko": "후위식 5 2 - 3 *의 결과는?"},
+      "choices": ["9", "1", "-1", "6"],
+      "answer": 0,
+      "why": "(5 − 2) * 3 = 9"
+    }
+  ]
+}

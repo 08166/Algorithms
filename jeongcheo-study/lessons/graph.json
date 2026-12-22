@@ -1,0 +1,199 @@
+{
+  "id": "graph",
+  "title": {"en": "Graph", "ko": "그래프"},
+  "subtitle": {"en": "Points and lines", "ko": "점과 선"},
+  "learn": [
+    {"en": "Vertices and edges", "ko": "정점과 간선"},
+    {"en": "Kinds of graphs", "ko": "그래프의 종류"},
+    {"en": "Maximum number of edges", "ko": "최대 간선 수"},
+    {"en": "Spanning tree and cyclomatic complexity", "ko": "신장 트리와 순환 복잡도"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Seoul", "ko": "서울"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Daejeon", "ko": "대전"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Busan", "ko": "부산"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Directed", "ko": "방향"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Undirected", "ko": "무방향"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Weighted", "ko": "가중치"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Complete", "ko": "완전"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Directed", "ko": "방향"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Undirected", "ko": "무방향"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": "A", "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": "B", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": "C", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "D", "color": "blue", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Edges E", "ko": "간선 E"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Nodes N", "ko": "노드 N"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "V(G)", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Path", "ko": "최단 경로"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Flow", "ko": "최대 유량"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": "DFS", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "BFS", "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "train", "ko": "열차"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "road", "ko": "도로"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "A set of vertices and edges", "ko": "정점과 간선의 집합"},
+      "body": [
+        {
+          "en": "A graph expresses relationships with a set of vertices and edges. Unlike a tree, it may have a cycle.",
+          "ko": "그래프는 정점(Vertex)과 간선(Edge)의 집합으로 관계를 표현한다. 트리와 달리 사이클이 있을 수 있다."
+        },
+        {"en": "Maps, networks, and social networks are examples.", "ko": "지도, 네트워크, 소셜 네트워크가 그 예이다."}
+      ],
+      "key": {"en": "Station = vertex, rail = edge", "ko": "역은 정점, 선로는 간선"},
+      "metrics": {"key": {"en": "Vertex, edge", "ko": "정점, 간선"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "vertex", "ko": "정점"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "vertex", "ko": "정점"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "vertex", "ko": "정점"}}}
+      ]
+    },
+    {
+      "short": {"en": "Kinds", "ko": "종류"},
+      "kind": "idea",
+      "title": {"en": "Directed, undirected, complete", "ko": "방향, 무방향, 완전"},
+      "body": [
+        {
+          "en": "A directed graph has direction, and an undirected graph does not. A weighted graph has costs on edges.",
+          "ko": "방향 그래프는 간선에 방향이 있고 무방향 그래프는 없다. 가중치 그래프는 간선에 비용이 있다."
+        },
+        {
+          "en": "In a complete graph all vertices are connected to each other. A subgraph is a part of a graph.",
+          "ko": "완전 그래프는 모든 정점이 서로 연결된 것이다. 부분 그래프는 그래프의 일부이다."
+        }
+      ],
+      "key": {"en": "One-way street = directed", "ko": "일방통행 = 방향 그래프"},
+      "metrics": {"k": {"en": "edge", "ko": "간선"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "one way", "ko": "한쪽"}}},
+        {"notes": {"s2a": {"en": "one way", "ko": "한쪽"}, "s2b": {"en": "both ways", "ko": "양쪽"}}},
+        {
+          "notes": {"s2a": {"en": "one way", "ko": "한쪽"}, "s2b": {"en": "both ways", "ko": "양쪽"}, "s2c": {"en": "cost", "ko": "비용"}}
+        },
+        {
+          "notes": {
+            "s2a": {"en": "one way", "ko": "한쪽"},
+            "s2b": {"en": "both ways", "ko": "양쪽"},
+            "s2c": {"en": "cost", "ko": "비용"},
+            "s2d": {"en": "all", "ko": "모두 연결"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Max edges", "ko": "최대 간선 수"},
+      "kind": "idea",
+      "title": {"en": "n(n − 1), and half of it", "ko": "n(n − 1)과 그 절반"},
+      "body": [
+        {"en": "With n vertices, a directed graph has up to n(n - 1) edges.", "ko": "정점이 n개이면 방향 그래프의 최대 간선 수는 n(n - 1)이다."},
+        {
+          "en": "An undirected graph has half: n(n - 1) / 2. With n = 6: 30 and 15.",
+          "ko": "무방향 그래프는 그 절반인 n(n - 1) / 2이다. n = 6이면 각각 30과 15이다."
+        }
+      ],
+      "key": "n = 6: 30, 15",
+      "metrics": {"key": {"en": "Maximum", "ko": "최대"}},
+      "show": ["s3a", "s3b"],
+      "frames": [{"notes": {"s3a": "6 × 5 = 30"}}, {"notes": {"s3a": "6 × 5 = 30", "s3b": "30 ÷ 2 = 15"}}]
+    },
+    {
+      "short": {"en": "Spanning tree", "ko": "신장 트리"},
+      "kind": "idea",
+      "title": {"en": "All vertices, no cycle", "ko": "모든 정점, 사이클 없이"},
+      "body": [
+        {
+          "en": "A spanning tree is a subgraph that includes all vertices without a cycle. It has n - 1 edges.",
+          "ko": "신장 트리는 모든 정점을 포함하면서 사이클이 없는 부분 그래프이다. 간선은 n - 1개이다."
+        },
+        {"en": "Connecting 4 cities needs at least 3 roads.", "ko": "도시 4개를 이으려면 도로가 적어도 3개 필요하다."}
+      ],
+      "key": {"en": "n = 4 → 3 edges", "ko": "n = 4 → 간선 3개"},
+      "metrics": {"key": {"en": "Spanning tree", "ko": "신장 트리"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "blue"},
+        {"from": "s4c", "to": "s4d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "1"}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": "2"}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": "3"}},
+        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": "4"}}
+      ]
+    },
+    {
+      "short": "McCabe",
+      "kind": "idea",
+      "title": "V(G) = E − N + 2",
+      "body": [
+        {
+          "en": "Cyclomatic complexity (McCabe) measures the complexity of a control structure by the number of logical paths, based on a control flow graph.",
+          "ko": "순환 복잡도(McCabe)는 제어 흐름도를 바탕으로 논리적 경로의 수를 세어 제어 구조의 복잡도를 측정한다."
+        },
+        {
+          "en": "V(G) = E - N + 2. With 18 edges and 12 nodes, it is 8. The larger it is, the more test cases are needed.",
+          "ko": "V(G) = E - N + 2이다. 간선 18개, 노드 12개이면 8이다. 값이 클수록 테스트 케이스가 늘어난다."
+        }
+      ],
+      "key": "18 − 12 + 2 = 8",
+      "metrics": {"key": "V(G)"},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [{"notes": {"s5a": "18"}}, {"notes": {"s5a": "18", "s5b": "12"}}, {"notes": {"s5a": "18", "s5b": "12", "s5c": "8"}}]
+    },
+    {
+      "short": {"en": "Uses", "ko": "응용"},
+      "kind": "recap",
+      "title": {"en": "Shortest path and more", "ko": "최단 경로와 그 밖"},
+      "body": [
+        {
+          "en": "Shortest path: Dijkstra, Bellman-Ford, Floyd-Warshall. Network flow: maximum flow and minimum cut. Traversal: DFS and BFS.",
+          "ko": "최단 경로는 다익스트라, 벨만-포드, 플로이드-워셜, 네트워크 플로우는 최대 유량과 최소 컷, 탐색은 DFS와 BFS이다."
+        },
+        {"en": "DFS uses a stack and BFS uses a queue.", "ko": "DFS는 스택, BFS는 큐를 쓴다."}
+      ],
+      "key": {"en": "DFS: stack, BFS: queue", "ko": "DFS는 스택, BFS는 큐"},
+      "metrics": {"k": {"en": "algorithm", "ko": "알고리즘"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}}},
+        {"notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}, "s6b": {"en": "min cut", "ko": "최소 컷"}}},
+        {
+          "notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}, "s6b": {"en": "min cut", "ko": "최소 컷"}, "s6c": {"en": "stack", "ko": "스택"}}
+        },
+        {
+          "notes": {
+            "s6a": {"en": "Dijkstra", "ko": "다익스트라"},
+            "s6b": {"en": "min cut", "ko": "최소 컷"},
+            "s6c": {"en": "stack", "ko": "스택"},
+            "s6d": {"en": "queue", "ko": "큐"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the maximum number of edges in a directed graph with 5 vertices?", "ko": "정점이 5개인 방향 그래프의 최대 간선 수는?"},
+      "choices": ["10", "20", "25", "5"],
+      "answer": 1,
+      "why": "5 × 4 = 20"
+    },
+    {
+      "q": {"en": "If there are 10 edges and 8 nodes, what is the cyclomatic complexity?", "ko": "간선 10개, 노드 8개일 때 순환 복잡도는?"},
+      "choices": ["2", "4", "18", "20"],
+      "answer": 1,
+      "why": "10 − 8 + 2 = 4"
+    }
+  ]
+}

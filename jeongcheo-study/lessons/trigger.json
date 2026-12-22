@@ -1,0 +1,155 @@
+{
+  "id": "trigger",
+  "title": {"en": "Trigger", "ko": "트리거"},
+  "subtitle": {"en": "It runs by itself when something happens", "ko": "일이 생기면 저절로 실행된다"},
+  "learn": [
+    {"en": "Concept of a trigger", "ko": "트리거의 개념"},
+    {"en": "BEFORE and AFTER", "ko": "BEFORE와 AFTER"},
+    {"en": "Row and statement", "ko": "행 단위와 문장 단위"},
+    {"en": "Restrictions", "ko": "제한 사항"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "INSERT order", "ko": "주문 INSERT"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Trigger", "ko": "트리거"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Stock", "ko": "재고"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "DML", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": "DDL", "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": "BEFORE", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "UPDATE", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "AFTER", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Row", "ko": "행 단위"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Statement", "ko": "문장 단위"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": "COMMIT", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "ROLLBACK", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "UPDATE", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "pay", "ko": "급여"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "An event calls it", "ko": "이벤트가 부른다"},
+      "body": [
+        {
+          "en": "A trigger is a stored procedure that runs automatically when a specific event occurs. The user does not call it.",
+          "ko": "트리거는 특정 이벤트가 일어나면 자동으로 실행되는 저장 프로시저이다. 사용자가 직접 호출하지 않는다."
+        },
+        {
+          "en": "When an order is inserted, for example, the stock is reduced automatically.",
+          "ko": "예를 들어 주문이 삽입되면 재고가 자동으로 줄어든다."
+        }
+      ],
+      "key": {"en": "INSERT order → stock − 1", "ko": "주문 INSERT → 재고 − 1"},
+      "metrics": {"key": {"en": "Trigger", "ko": "트리거"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "red"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "event", "ko": "이벤트"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "fires", "ko": "자동 실행"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "10 → 9"}}
+      ]
+    },
+    {
+      "short": {"en": "Kinds", "ko": "종류"},
+      "kind": "idea",
+      "title": {"en": "DML trigger, DDL trigger", "ko": "DML 트리거, DDL 트리거"},
+      "body": [
+        {"en": "A DML trigger reacts to INSERT, UPDATE, and DELETE.", "ko": "DML 트리거는 INSERT, UPDATE, DELETE에 반응한다."},
+        {"en": "A DDL trigger reacts to CREATE, ALTER, and DROP.", "ko": "DDL 트리거는 CREATE, ALTER, DROP에 반응한다."}
+      ],
+      "key": {"en": "Contents or structure", "ko": "내용인가, 구조인가"},
+      "metrics": {"k": {"en": "event", "ko": "이벤트"}},
+      "show": ["s2a", "s2b"],
+      "frames": [{"notes": {"s2a": "INSERT"}}, {"notes": {"s2a": "INSERT", "s2b": "CREATE"}}]
+    },
+    {
+      "short": {"en": "Timing", "ko": "시점"},
+      "kind": "idea",
+      "title": {"en": "Before or after", "ko": "앞인가, 뒤인가"},
+      "body": [
+        {
+          "en": "BEFORE runs before the event and suits checking a value. AFTER runs after the event and suits recording.",
+          "ko": "BEFORE는 이벤트 전에 실행되어 값 검사에, AFTER는 이벤트 후에 실행되어 기록에 알맞다."
+        },
+        {
+          "en": "For example, BEFORE checks whether the pay is negative, and AFTER leaves a change log.",
+          "ko": "예를 들어 BEFORE로 급여가 음수인지 검사하고, AFTER로 변경 기록을 남긴다."
+        }
+      ],
+      "key": {"en": "BEFORE → event → AFTER", "ko": "BEFORE → 이벤트 → AFTER"},
+      "metrics": {"key": "BEFORE, AFTER"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3b", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "check", "ko": "검사"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "change", "ko": "변경"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "record", "ko": "기록"}}}
+      ]
+    },
+    {
+      "short": {"en": "Syntax", "ko": "문법"},
+      "kind": "solution",
+      "title": "FOR EACH ROW",
+      "body": [
+        {
+          "en": "CREATE OR REPLACE TRIGGER t1 AFTER INSERT OR UPDATE ON orders FOR EACH ROW WHEN (condition) BEGIN ... END;",
+          "ko": "CREATE OR REPLACE TRIGGER t1 AFTER INSERT OR UPDATE ON 주문 FOR EACH ROW WHEN (조건) BEGIN ... END;"
+        },
+        {
+          "en": "With FOR EACH ROW it runs for each row, and without it, once for the whole statement.",
+          "ko": "FOR EACH ROW가 있으면 행마다, 없으면 문장 전체에 한 번 실행된다."
+        }
+      ],
+      "key": {"en": "3 rows changed → row 3 times, statement once", "ko": "3행 변경 → 행 단위 3번, 문장 단위 1번"},
+      "metrics": {"key": "FOR EACH ROW"},
+      "show": ["s4a", "s4b"],
+      "frames": [
+        {"notes": {"s4a": {"en": "3 times", "ko": "3번"}}},
+        {"notes": {"s4a": {"en": "3 times", "ko": "3번"}, "s4b": {"en": "once", "ko": "1번"}}}
+      ]
+    },
+    {
+      "short": {"en": "Restriction", "ko": "제한"},
+      "kind": "recap",
+      "title": {"en": "No COMMIT inside", "ko": "안에서 COMMIT 금지"},
+      "body": [
+        {
+          "en": "COMMIT and ROLLBACK cannot be used inside a trigger. It belongs to the transaction that called it.",
+          "ko": "트리거 안에서는 COMMIT과 ROLLBACK을 쓸 수 없다. 자신을 부른 트랜잭션에 속하기 때문이다."
+        },
+        {"en": "Too many triggers make the flow hard to understand.", "ko": "트리거가 너무 많으면 흐름을 파악하기 어렵다."}
+      ],
+      "key": {"en": "COMMIT, ROLLBACK are not allowed", "ko": "COMMIT, ROLLBACK 불가"},
+      "metrics": {"key": {"en": "Restriction", "ko": "제한"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "no", "ko": "불가"}}},
+        {"notes": {"s5a": {"en": "no", "ko": "불가"}, "s5b": {"en": "no", "ko": "불가"}}},
+        {"notes": {"s5a": {"en": "no", "ko": "불가"}, "s5b": {"en": "no", "ko": "불가"}, "s5c": {"en": "ok", "ko": "가능"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which runs automatically when an event occurs?", "ko": "이벤트가 일어나면 자동으로 실행되는 것은?"},
+      "choices": [
+        {"en": "Procedure", "ko": "프로시저"},
+        {"en": "Function", "ko": "함수"},
+        {"en": "Trigger", "ko": "트리거"},
+        {"en": "View", "ko": "뷰"}
+      ],
+      "answer": 2,
+      "why": {"en": "The user does not call it.", "ko": "사용자가 호출하지 않는다."}
+    },
+    {
+      "q": {"en": "Which cannot be used inside a trigger?", "ko": "트리거 안에서 쓸 수 없는 것은?"},
+      "choices": ["UPDATE", "INSERT", "COMMIT", "SELECT"],
+      "answer": 2,
+      "why": {"en": "Transaction control is not allowed.", "ko": "트랜잭션 제어는 할 수 없다."}
+    }
+  ]
+}

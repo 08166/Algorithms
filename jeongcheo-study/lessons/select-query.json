@@ -1,0 +1,206 @@
+{
+  "id": "select-query",
+  "title": "SELECT",
+  "subtitle": {"en": "Find the rows you want", "ko": "원하는 행을 찾는다"},
+  "learn": [
+    {"en": "Syntax and execution order", "ko": "문법과 실행 순서"},
+    {"en": "WHERE and logical operators", "ko": "WHERE와 논리 연산자"},
+    {"en": "LIKE and BETWEEN", "ko": "LIKE와 BETWEEN"},
+    {"en": "ORDER BY", "ko": "ORDER BY"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "SELECT", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "FROM", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "WHERE", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "WHERE", "color": "orange", "x": -5.2, "y": 2},
+    {"id": "s2b", "label": "GROUP BY", "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s2c", "label": "HAVING", "color": "red", "x": 0.4, "y": 2},
+    {"id": "s2d", "label": "SELECT", "color": "green", "x": 3.2, "y": 2},
+    {"id": "s2e", "label": "ORDER BY", "color": "blue", "x": 6, "y": 2},
+    {"id": "s3a", "label": {"en": "Kim: elec. 4", "ko": "김: 전자 4"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Lee: elec. 2", "ko": "이: 전자 2"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Park: comp. 4", "ko": "박: 컴공 4"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Park", "ko": "박영수"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Paul", "ko": "박12"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Pa", "ko": "박"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "79", "color": "red", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "80", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": "85", "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": "86", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "4 Kim", "ko": "4 김"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "4 Park", "ko": "4 박"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "3 Choi", "ko": "3 최"}, "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "read", "ko": "읽기"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Syntax", "ko": "문법"},
+      "kind": "idea",
+      "title": {"en": "Six clauses", "ko": "여섯 개의 절"},
+      "body": [
+        {
+          "en": "SELECT [ALL | DISTINCT] attribute FROM relation [WHERE] [GROUP BY] [HAVING] [ORDER BY].",
+          "ko": "SELECT [ALL | DISTINCT] 속성 FROM 릴레이션 [WHERE] [GROUP BY] [HAVING] [ORDER BY]"
+        },
+        {
+          "en": "DML searches, inserts, deletes, and changes stored data without touching the structure. SELECT is used most. DISTINCT removes duplicates.",
+          "ko": "DML은 구조를 건드리지 않고 저장된 데이터를 검색, 삽입, 삭제, 변경한다. SELECT를 가장 많이 쓴다. DISTINCT는 중복을 제거한다."
+        }
+      ],
+      "key": {"en": "SELECT what FROM where", "ko": "SELECT 무엇을 FROM 어디서"},
+      "metrics": {"key": "SELECT"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "column", "ko": "열"}}},
+        {"notes": {"s1a": {"en": "column", "ko": "열"}, "s1b": {"en": "table", "ko": "테이블"}}},
+        {
+          "notes": {"s1a": {"en": "column", "ko": "열"}, "s1b": {"en": "table", "ko": "테이블"}, "s1c": {"en": "condition", "ko": "조건"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "실행 순서"},
+      "kind": "idea",
+      "title": {"en": "Not the order you write", "ko": "쓰는 순서와 다르다"},
+      "body": [
+        {
+          "en": "It runs in the order FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.",
+          "ko": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순서로 실행된다."
+        },
+        {
+          "en": "That is why an alias made in SELECT cannot normally be used in WHERE.",
+          "ko": "그래서 SELECT에서 만든 별칭은 보통 WHERE에서 쓸 수 없다."
+        }
+      ],
+      "key": {"en": "SELECT runs near the end", "ko": "SELECT는 뒤에서 실행된다"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "s2c", "color": "purple"},
+        {"from": "s2c", "to": "s2d", "color": "red"},
+        {"from": "s2d", "to": "s2e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "rows", "ko": "행 거르기"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "group", "ko": "묶기"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "groups", "ko": "그룹 거르기"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "columns", "ko": "열"}}},
+        {"at": {"t1": ["s2e", 0]}, "notes": {"s2e": {"en": "sort", "ko": "정렬"}}}
+      ]
+    },
+    {
+      "short": "WHERE",
+      "kind": "solution",
+      "title": "AND, OR",
+      "body": [
+        {
+          "en": "SELECT name FROM student WHERE department = 'Electronics' AND year = 4;",
+          "ko": "SELECT 이름 FROM 학생 WHERE 학과 = '전자공학' AND 학년 = 4;"
+        },
+        {"en": "AND requires all conditions, and OR requires only one.", "ko": "AND는 모든 조건을, OR는 하나만 만족하면 된다."}
+      ],
+      "key": {"en": "AND: all. OR: one.", "ko": "AND는 모두, OR는 하나"},
+      "metrics": {"key": "WHERE"},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "selected", "ko": "선택"}}},
+        {"notes": {"s3a": {"en": "selected", "ko": "선택"}, "s3b": {"en": "no", "ko": "제외"}}},
+        {"notes": {"s3a": {"en": "selected", "ko": "선택"}, "s3b": {"en": "no", "ko": "제외"}, "s3c": {"en": "no", "ko": "제외"}}}
+      ]
+    },
+    {
+      "short": "LIKE",
+      "kind": "solution",
+      "title": {"en": "% and _", "ko": "%와 _"},
+      "body": [
+        {
+          "en": "LIKE searches by a pattern. % is any string of 0 or more characters, and _ is exactly 1 character.",
+          "ko": "LIKE는 문자열 패턴으로 검색한다. %는 0개 이상의 임의 문자열, _는 임의의 1글자이다."
+        },
+        {
+          "en": "'Pa%' finds Pa, Park, and Paul. 'Pa__' finds only 4 characters: Park and Paul.",
+          "ko": "'박%'는 박, 박영수, 박철, 박12를 찾는다. '박__'는 정확히 3글자인 박영수, 박12만 찾는다."
+        }
+      ],
+      "key": {"en": "% any length, _ one character", "ko": "%는 길이 자유, _는 한 글자"},
+      "metrics": {"key": "LIKE"},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "both", "ko": "둘 다"}}},
+        {"notes": {"s4a": {"en": "both", "ko": "둘 다"}, "s4b": {"en": "both", "ko": "둘 다"}}},
+        {"notes": {"s4a": {"en": "both", "ko": "둘 다"}, "s4b": {"en": "both", "ko": "둘 다"}, "s4c": {"en": "% only", "ko": "%만"}}}
+      ]
+    },
+    {
+      "short": "BETWEEN",
+      "kind": "solution",
+      "title": {"en": "Both ends included", "ko": "양쪽 끝을 포함한다"},
+      "body": [
+        {
+          "en": "score BETWEEN 80 AND 85 is the same as score >= 80 AND score <= 85.",
+          "ko": "점수 BETWEEN 80 AND 85는 점수 >= 80 AND 점수 <= 85와 같다."
+        },
+        {
+          "en": "It is used with numbers, characters, and dates. OR cannot be used in place of AND.",
+          "ko": "숫자, 문자, 날짜에 쓸 수 있다. AND 자리에 OR는 쓸 수 없다."
+        }
+      ],
+      "key": {"en": "80, 85 are included", "ko": "80과 85도 포함"},
+      "metrics": {"key": "BETWEEN"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "no", "ko": "제외"}}},
+        {"notes": {"s5a": {"en": "no", "ko": "제외"}, "s5b": {"en": "included", "ko": "포함"}}},
+        {"notes": {"s5a": {"en": "no", "ko": "제외"}, "s5b": {"en": "included", "ko": "포함"}, "s5c": {"en": "included", "ko": "포함"}}},
+        {
+          "notes": {
+            "s5a": {"en": "no", "ko": "제외"},
+            "s5b": {"en": "included", "ko": "포함"},
+            "s5c": {"en": "included", "ko": "포함"},
+            "s5d": {"en": "no", "ko": "제외"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "ORDER BY",
+      "kind": "recap",
+      "title": {"en": "Sort the result", "ko": "결과를 정렬한다"},
+      "body": [
+        {
+          "en": "ORDER BY year DESC, name ASC sorts by year from high to low, and by name within the same year. The default is ASC.",
+          "ko": "ORDER BY 학년 DESC, 이름 ASC는 학년을 내림차순으로, 같은 학년이면 이름순으로 정렬한다. 기본값은 ASC이다."
+        },
+        {"en": "The first column has priority. The stored order does not change.", "ko": "먼저 적은 열이 우선한다. 실제 저장 순서는 바뀌지 않는다."}
+      ],
+      "key": {"en": "ASC up, DESC down", "ko": "ASC 오름, DESC 내림"},
+      "metrics": {"key": "ORDER BY"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "1st", "ko": "첫째"}}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": {"en": "2nd", "ko": "둘째"}}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": {"en": "3rd", "ko": "셋째"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which pattern finds names that start with K and have exactly 3 characters?", "ko": "K로 시작하고 정확히 3글자인 값을 찾는 패턴은?"},
+      "choices": ["'K%'", "'K__'", "'_K_'", "'%K'"],
+      "answer": 1,
+      "why": {"en": "_ is exactly one character.", "ko": "_는 정확히 한 글자이다."}
+    },
+    {
+      "q": {"en": "Which clause runs first?", "ko": "가장 먼저 실행되는 절은?"},
+      "choices": ["HAVING", "ORDER BY", "WHERE", "SELECT"],
+      "answer": 2,
+      "why": "WHERE → GROUP BY → HAVING → SELECT → ORDER BY"
+    }
+  ]
+}

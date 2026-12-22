@@ -1,0 +1,187 @@
+{
+  "id": "other-search",
+  "title": {"en": "Other Search Methods", "ko": "그 밖의 검색"},
+  "subtitle": {"en": "Block, interpolation, Fibonacci, tree", "ko": "블록, 보간, 피보나치, 트리"},
+  "learn": [
+    {"en": "Binary search tree", "ko": "이진 탐색 트리"},
+    {"en": "Block search", "ko": "블록 검색"},
+    {"en": "Interpolation search", "ko": "제어(보간) 검색"},
+    {"en": "Fibonacci search", "ko": "피보나치 검색"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "8", "color": "blue", "x": 0, "y": 0},
+    {"id": "s1b", "label": "4", "color": "orange", "x": 0.5, "y": 3.5},
+    {"id": "s1c", "label": "12", "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "s1d", "label": "2", "color": "blue", "x": 0.5, "y": 7},
+    {"id": "s1e", "label": "6", "color": "green", "x": 4, "y": 3.5},
+    {"id": "s2a", "label": {"en": "Index", "ko": "인덱스"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Block 2", "ko": "블록 2"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "55", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "90?", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Predict", "ko": "위치 예측"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Position 90", "ko": "90번째"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "13", "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": "8", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": "5", "color": "blue", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": "3", "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Linear", "ko": "선형"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Binary", "ko": "이분"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Hashing", "ko": "해싱"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "6", "color": "orange"},
+    {"id": "t2", "label": "55", "color": "orange"},
+    {"id": "t3", "label": "90", "color": "orange"},
+    {"id": "t4", "label": {"en": "range", "ko": "구간"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Tree", "ko": "이진 트리 검색"},
+      "kind": "idea",
+      "title": {"en": "Smaller left, larger right", "ko": "작으면 왼쪽, 크면 오른쪽"},
+      "body": [
+        {
+          "en": "In a binary search tree, smaller values go left and larger ones right. Search, insertion, and deletion are fast.",
+          "ko": "이진 탐색 트리(BST)는 작으면 왼쪽, 크면 오른쪽으로 간다. 탐색, 삽입, 삭제가 빠르다."
+        },
+        {"en": "Balanced trees such as AVL and red-black trees keep stable performance.", "ko": "AVL, 레드블랙 같은 균형 트리는 성능이 안정적이다."}
+      ],
+      "key": {"en": "6 → left, right", "ko": "6 → 왼쪽, 오른쪽"},
+      "metrics": {"key": "BST"},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1a", "to": "s1c", "color": "blue"},
+        {"from": "s1b", "to": "s1d", "color": "orange"},
+        {"from": "s1b", "to": "s1e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "6 < 8"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "6 > 4"}},
+        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Block", "ko": "블록 검색"},
+      "kind": "idea",
+      "title": {"en": "First the block, then inside", "ko": "블록을 먼저, 그 안은 나중에"},
+      "body": [
+        {
+          "en": "Data is divided into blocks. The block is found first with an auxiliary index table, and the inside is searched linearly.",
+          "ko": "데이터를 블록으로 나눈다. 보조 인덱스 테이블로 블록을 먼저 찾고 그 안은 선형으로 찾는다."
+        },
+        {
+          "en": "It works even if not completely sorted, and suits large data with a high access cost.",
+          "ko": "완전히 정렬되지 않아도 되고, 데이터가 크고 메모리 접근 비용이 클 때 알맞다."
+        }
+      ],
+      "key": {"en": "Index → block → linear", "ko": "인덱스 → 블록 → 선형"},
+      "metrics": {"key": {"en": "Block", "ko": "블록"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "41 ~ 80"}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "linear", "ko": "선형 검색"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Interpolation", "ko": "보간 검색"},
+      "kind": "idea",
+      "title": {"en": "Guess the position by value", "ko": "값으로 위치를 짐작한다"},
+      "body": [
+        {
+          "en": "Interpolation (control) search predicts the position from the size of the key, as when opening a dictionary near the back for Z.",
+          "ko": "제어 검색(보간 검색)은 키값의 크기로 위치를 예측한다. 사전에서 ㅎ을 찾을 때 뒤쪽을 펴는 것과 같다."
+        },
+        {
+          "en": "It is efficient for uniformly distributed numbers: average O(log log n), worst O(n). Implementation is complex.",
+          "ko": "고르게 분포한 숫자에 효율적이다. 평균 O(log log n), 최악 O(n)이고 구현이 복잡하다."
+        }
+      ],
+      "key": {"en": "90 in 1 ~ 100 → near 90 %", "ko": "1 ~ 100에서 90 → 90% 근처"},
+      "metrics": {"key": {"en": "Predict", "ko": "예측"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "key", "ko": "키"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "90 %"}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Fibonacci", "ko": "피보나치 검색"},
+      "kind": "idea",
+      "title": {"en": "Split by 1, 1, 2, 3, 5, 8", "ko": "1, 1, 2, 3, 5, 8로 나눈다"},
+      "body": [
+        {
+          "en": "It is similar to binary search but divides the range by the Fibonacci sequence.",
+          "ko": "이분 검색과 비슷하지만 피보나치 수열로 구간을 나눈다."
+        },
+        {
+          "en": "It is O(log n) and can reduce the number of accesses. It is used for sequential access devices such as tapes.",
+          "ko": "O(log n)이고 접근 횟수를 줄일 수 있어 테이프 같은 순차 접근 장치에 쓴다."
+        }
+      ],
+      "key": "13 → 8 + 5 → 5 + 3",
+      "metrics": {"key": {"en": "Fibonacci", "ko": "피보나치"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "blue"},
+        {"from": "s4c", "to": "s4d", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s4a", 0]}, "notes": {"s4a": {"en": "range", "ko": "구간"}}},
+        {"at": {"t4": ["s4b", 0]}, "notes": {"s4b": {"en": "split", "ko": "분할"}}},
+        {"at": {"t4": ["s4c", 0]}, "notes": {"s4c": {"en": "split", "ko": "분할"}}},
+        {"at": {"t4": ["s4d", 0]}, "notes": {"s4d": {"en": "narrow", "ko": "좁아짐"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Choose by the data", "ko": "데이터를 보고 고른다"},
+      "body": [
+        {
+          "en": "Linear O(n): unsorted and small. Binary O(log n): sorted. Hashing O(1) on average: direct calculation.",
+          "ko": "선형 O(n)은 정렬되지 않은 작은 데이터, 이분 O(log n)은 정렬된 데이터, 해싱 평균 O(1)은 위치를 직접 계산할 때 쓴다."
+        },
+        {"en": "Interpolation: uniform numbers. Block: partly sorted.", "ko": "보간은 고르게 분포한 숫자, 블록은 부분적으로 정렬된 데이터에 쓴다."}
+      ],
+      "key": "n, log n, 1",
+      "metrics": {"k": {"en": "average", "ko": "평균"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": "O(n)"}},
+        {"notes": {"s5a": "O(n)", "s5b": "O(log n)"}},
+        {"notes": {"s5a": "O(n)", "s5b": "O(log n)", "s5c": "O(1)"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which search predicts the position from the value of the key?", "ko": "키값의 크기로 위치를 예측하는 검색은?"},
+      "choices": [
+        {"en": "Linear", "ko": "선형 검색"},
+        {"en": "Block", "ko": "블록 검색"},
+        {"en": "Interpolation", "ko": "보간 검색"},
+        {"en": "Fibonacci", "ko": "피보나치 검색"}
+      ],
+      "answer": 2,
+      "why": {"en": "It suits a uniform distribution.", "ko": "고르게 분포한 데이터에 알맞다."}
+    },
+    {
+      "q": {"en": "Which search has an average of O(1)?", "ko": "평균 시간 복잡도가 O(1)인 검색은?"},
+      "choices": [
+        {"en": "Hashing", "ko": "해싱"},
+        {"en": "Binary", "ko": "이분 검색"},
+        {"en": "Linear", "ko": "선형 검색"},
+        {"en": "Fibonacci", "ko": "피보나치 검색"}
+      ],
+      "answer": 0,
+      "why": {"en": "The address is calculated directly.", "ko": "주소를 직접 계산한다."}
+    }
+  ]
+}

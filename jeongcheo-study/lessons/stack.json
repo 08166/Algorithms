@@ -1,0 +1,197 @@
+{
+  "id": "stack",
+  "title": {"en": "Stack", "ko": "스택"},
+  "subtitle": {"en": "Last in, first out", "ko": "나중에 넣은 것이 먼저 나온다"},
+  "learn": [
+    {"en": "LIFO structure", "ko": "LIFO 구조"},
+    {"en": "Push and overflow", "ko": "Push와 오버플로우"},
+    {"en": "Pop and underflow", "ko": "Pop과 언더플로우"},
+    {"en": "Applications", "ko": "스택의 응용"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "A", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "B", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "C", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "D", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "TOP + 1", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "TOP − 1", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "D", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "push", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "pop", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "top", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Expression", "ko": "수식 계산"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Interrupt", "ko": "인터럽트"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Back", "ko": "뒤로 가기"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": "[1]", "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "[1, 2]", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "[1]", "color": "red", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": "[1, 3]", "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t1", "label": "D", "color": "orange"}, {"id": "t2", "label": {"en": "stack", "ko": "스택"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "LIFO",
+      "kind": "idea",
+      "title": {"en": "Like a pile of plates", "ko": "접시 쌓기처럼"},
+      "body": [
+        {
+          "en": "A stack inserts and deletes at only one end. The last one in is the first one out (LIFO).",
+          "ko": "스택은 한쪽 끝에서만 삽입과 삭제를 한다. 나중에 들어간 것이 먼저 나온다(LIFO)."
+        },
+        {"en": "The end where work happens is TOP and the bottom is Bottom.", "ko": "작업이 일어나는 끝을 TOP, 바닥을 Bottom이라고 한다."}
+      ],
+      "key": {"en": "In: A, B, C. Out: C, B, A", "ko": "입력 A, B, C → 출력 C, B, A"},
+      "metrics": {"key": "LIFO"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [{"notes": {"s1a": "Bottom"}}, {"notes": {"s1a": "Bottom", "s1c": "TOP"}}]
+    },
+    {
+      "short": "Push",
+      "kind": "solution",
+      "title": {"en": "TOP goes up, then store", "ko": "TOP을 올리고 넣는다"},
+      "body": [
+        {
+          "en": "TOP ← TOP + 1; if TOP > n then Overflow else Stack(TOP) ← item",
+          "ko": "TOP ← TOP + 1; TOP > n이면 Overflow, 아니면 Stack(TOP) ← item"
+        },
+        {"en": "Inserting into a full stack is an overflow.", "ko": "가득 찬 스택에 넣으려고 하면 오버플로우이다."}
+      ],
+      "key": "TOP 2 → 3",
+      "metrics": {"key": "Push"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "orange"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "item"}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "n?"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "D stored", "ko": "D 저장"}}}
+      ]
+    },
+    {
+      "short": "Pop",
+      "kind": "solution",
+      "title": {"en": "Take out, then TOP goes down", "ko": "꺼내고 TOP을 내린다"},
+      "body": [
+        {
+          "en": "if TOP = 0 then Underflow else remove Stack(TOP); TOP ← TOP - 1",
+          "ko": "TOP = 0이면 Underflow, 아니면 Stack(TOP)을 꺼내고 TOP ← TOP - 1"
+        },
+        {"en": "Taking out of an empty stack is an underflow.", "ko": "빈 스택에서 꺼내려고 하면 언더플로우이다."}
+      ],
+      "key": "TOP 3 → 2",
+      "metrics": {"key": "Pop"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "green"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "TOP = D"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": "2"}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "out", "ko": "나옴"}}}
+      ]
+    },
+    {
+      "short": {"en": "Operations", "ko": "연산"},
+      "kind": "idea",
+      "title": "push, pop, top, isEmpty, isFull",
+      "body": [
+        {"en": "top (peek) only looks at the top without deleting it.", "ko": "top(peek)은 맨 위를 보기만 하고 삭제하지 않는다."},
+        {"en": "isEmpty checks whether it is empty, and isFull whether it is full.", "ko": "isEmpty는 비었는지, isFull은 가득 찼는지 확인한다."}
+      ],
+      "key": {"en": "top does not delete", "ko": "top은 삭제하지 않는다"},
+      "metrics": {"k": {"en": "change", "ko": "변화"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": "+ 1"}},
+        {"notes": {"s4a": "+ 1", "s4b": "− 1"}},
+        {"notes": {"s4a": "+ 1", "s4b": "− 1", "s4c": {"en": "none", "ko": "없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Uses", "ko": "응용"},
+      "kind": "idea",
+      "title": {"en": "Return to the latest", "ko": "가장 최근으로 돌아간다"},
+      "body": [
+        {
+          "en": "Function call stack, expression calculation (infix → postfix), compilers, and interrupt handling (save the current state, run the ISR, return).",
+          "ko": "함수 호출 스택, 수식 계산(중위 → 후위), 컴파일러, 인터럽트 처리(현재 상태를 저장하고 ISR을 실행한 뒤 복귀)에 쓴다."
+        },
+        {
+          "en": "Back and forward in a browser and suspending and resuming execution are also examples.",
+          "ko": "브라우저의 뒤로 가기와 앞으로 가기, 실행의 중단과 재개도 그 예이다."
+        }
+      ],
+      "key": {"en": "main → f → g, return g → f → main", "ko": "호출 main → f → g, 복귀 g → f → main"},
+      "metrics": {"k": {"en": "example", "ko": "예"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "return address", "ko": "복귀 주소"}}},
+        {"notes": {"s5a": {"en": "return address", "ko": "복귀 주소"}, "s5b": {"en": "postfix", "ko": "후위"}}},
+        {
+          "notes": {
+            "s5a": {"en": "return address", "ko": "복귀 주소"},
+            "s5b": {"en": "postfix", "ko": "후위"},
+            "s5c": {"en": "state", "ko": "상태 저장"}
+          }
+        },
+        {
+          "notes": {
+            "s5a": {"en": "return address", "ko": "복귀 주소"},
+            "s5b": {"en": "postfix", "ko": "후위"},
+            "s5c": {"en": "state", "ko": "상태 저장"},
+            "s5d": {"en": "history", "ko": "방문 기록"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Trace", "ko": "추적"},
+      "kind": "recap",
+      "title": "push 1, push 2, pop, push 3",
+      "body": [
+        {
+          "en": "push(1) → [1], push(2) → [1, 2], pop() → [1], push(3) → [1, 3].",
+          "ko": "push(1) → [1], push(2) → [1, 2], pop() → [1], push(3) → [1, 3]이다."
+        },
+        {"en": "The popped value is 2, and TOP is 3 at the end.", "ko": "꺼낸 값은 2이고 마지막 TOP은 3이다."}
+      ],
+      "key": "[1, 3]",
+      "metrics": {"key": {"en": "Trace", "ko": "추적"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "blue"},
+        {"from": "s6c", "to": "s6d", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": "push 1"}},
+        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": "push 2"}},
+        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": "pop → 2"}},
+        {"at": {"t2": ["s6d", 0]}, "notes": {"s6d": "push 3"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "push(A), push(B), pop(), push(C), pop(). What comes out in order?",
+        "ko": "push(A), push(B), pop(), push(C), pop()을 하면 나오는 순서는?"
+      },
+      "choices": ["A, B", "B, C", "A, C", "C, B"],
+      "answer": 1,
+      "why": {"en": "B comes out first, then C.", "ko": "B가 먼저, 그다음 C가 나온다."}
+    },
+    {
+      "q": {"en": "What is inserting into a full stack called?", "ko": "가득 찬 스택에 넣으려는 상황을 무엇이라 하는가?"},
+      "choices": [
+        {"en": "Underflow", "ko": "언더플로우"},
+        {"en": "Overflow", "ko": "오버플로우"},
+        {"en": "Collision", "ko": "충돌"},
+        {"en": "Deadlock", "ko": "교착상태"}
+      ],
+      "answer": 1,
+      "why": {"en": "The storage is exceeded.", "ko": "저장 공간을 초과했다."}
+    }
+  ]
+}

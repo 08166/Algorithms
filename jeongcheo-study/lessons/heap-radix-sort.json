@@ -1,0 +1,187 @@
+{
+  "id": "heap-radix-sort",
+  "title": {"en": "Heap & Radix Sort", "ko": "힙 정렬과 기수 정렬"},
+  "subtitle": {"en": "A priority tree, and digits", "ko": "우선순위 트리, 그리고 자릿수"},
+  "learn": [
+    {"en": "Heap and heap sort", "ko": "힙과 힙 정렬"},
+    {"en": "Radix sort", "ko": "기수 정렬"},
+    {"en": "Comparison of all sorts", "ko": "전체 정렬 비교"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "9", "color": "red", "x": 0, "y": 0},
+    {"id": "s1b", "label": "7", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s1c", "label": "8", "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s1d", "label": "5", "color": "blue", "x": 0.5, "y": 7},
+    {"id": "s1e", "label": "3", "color": "blue", "x": 4, "y": 3.5},
+    {"id": "s2a", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": 1.5, "y": -2},
+    {"id": "s2b", "label": {"en": "Array end", "ko": "배열 끝"}, "color": "green", "x": 1.5, "y": 1.5},
+    {"id": "s2c", "label": {"en": "Rebuild", "ko": "재구성"}, "color": "purple", "x": -2, "y": 1.5},
+    {"id": "s2d", "label": {"en": "Done", "ko": "완료"}, "color": "gray", "x": 1.5, "y": 4.9},
+    {"id": "s3a", "label": "32 15 12", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "32 12 15", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "12 15 32", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Bubble", "ko": "버블"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Quick", "ko": "퀵"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Merge", "ko": "병합"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Heap", "ko": "힙"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Heap", "ko": "힙"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Quick", "ko": "퀵"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Merge", "ko": "병합"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": "≥", "color": "orange"},
+    {"id": "t2", "label": {"en": "max", "ko": "최댓값"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "digit", "ko": "자릿수"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Heap", "ko": "힙"},
+      "kind": "idea",
+      "title": {"en": "The largest is at the root", "ko": "가장 큰 값이 루트에"},
+      "body": [
+        {
+          "en": "A heap is a complete binary tree. In a max heap, a parent is always larger than or equal to its children.",
+          "ko": "힙은 완전 이진 트리이다. 최대 힙에서는 부모가 항상 자식보다 크거나 같다."
+        },
+        {"en": "So the root is the maximum.", "ko": "그래서 루트가 최댓값이다."}
+      ],
+      "key": "9 ≥ 7, 9 ≥ 8",
+      "metrics": {"key": {"en": "Max heap", "ko": "최대 힙"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "red"},
+        {"from": "s1a", "to": "s1c", "color": "red"},
+        {"from": "s1b", "to": "s1d", "color": "green"},
+        {"from": "s1b", "to": "s1e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "maximum", "ko": "최댓값"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "≤ 9"}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": "≤ 7"}}
+      ]
+    },
+    {
+      "short": {"en": "Heap sort", "ko": "힙 정렬"},
+      "kind": "solution",
+      "title": {"en": "Take the root, rebuild", "ko": "루트를 꺼내고 다시 만든다"},
+      "body": [
+        {
+          "en": "The root is taken out and put at the end of the array, and the rest is rebuilt as a heap. This is repeated.",
+          "ko": "루트를 꺼내 배열의 끝에 두고 나머지를 다시 힙으로 만든다. 이를 되풀이한다."
+        },
+        {
+          "en": "It is O(n log n) in every case, the space is O(1), and it is unstable.",
+          "ko": "모든 경우에 O(n log n)이고 공간은 O(1)이며 불안정 정렬이다."
+        }
+      ],
+      "key": {"en": "9 → end, then 8, then 7", "ko": "9를 끝에, 그다음 8, 그다음 7"},
+      "metrics": {"key": {"en": "Rebuild", "ko": "재구성"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "red"},
+        {"from": "s2b", "to": "s2c", "color": "green"},
+        {"from": "s2c", "to": "s2a", "color": "purple"},
+        {"from": "s2b", "to": "s2d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "9"}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "9 stored", "ko": "9 저장"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "8 to root", "ko": "8이 루트로"}}},
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "8"}}
+      ]
+    },
+    {
+      "short": {"en": "Radix", "ko": "기수 정렬"},
+      "kind": "solution",
+      "title": {"en": "From the ones digit", "ko": "일의 자리부터"},
+      "body": [
+        {
+          "en": "Values are distributed into buckets by digit: ones, then tens, then hundreds. It is not based on comparison, and it is stable.",
+          "ko": "자릿수별로 버킷에 분배한다. 일의 자리, 십의 자리, 백의 자리 순서이다. 비교 기반이 아니며 안정 정렬이다."
+        },
+        {
+          "en": "[32, 15, 12] → ones: [32, 12, 15] → tens: [12, 15, 32].",
+          "ko": "[32, 15, 12] → 일의 자리 [32, 12, 15] → 십의 자리 [12, 15, 32]이다."
+        }
+      ],
+      "key": {"en": "Ones → tens", "ko": "일의 자리 → 십의 자리"},
+      "metrics": {"key": {"en": "Digit", "ko": "자릿수"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "start", "ko": "시작"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": {"en": "ones", "ko": "일의 자리"}}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "tens", "ko": "십의 자리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Time", "ko": "시간 비교"},
+      "kind": "idea",
+      "title": {"en": "Average and worst", "ko": "평균과 최악"},
+      "body": [
+        {
+          "en": "Bubble, selection, insertion: average O(n^2). Shell: average about O(n^1.5).",
+          "ko": "버블, 선택, 삽입은 평균 O(n^2), 쉘은 평균 약 O(n^1.5)이다."
+        },
+        {
+          "en": "Quick: average O(n log n), worst O(n^2). Merge and heap: always O(n log n).",
+          "ko": "퀵은 평균 O(n log n), 최악 O(n^2)이고, 병합과 힙은 언제나 O(n log n)이다."
+        }
+      ],
+      "key": {"en": "Always n log n: merge, heap", "ko": "언제나 n log n: 병합, 힙"},
+      "metrics": {"k": {"en": "worst", "ko": "최악"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": "O(n²)"}},
+        {"notes": {"s4a": "O(n²)", "s4b": "O(n²)"}},
+        {"notes": {"s4a": "O(n²)", "s4b": "O(n²)", "s4c": "O(n log n)"}},
+        {"notes": {"s4a": "O(n²)", "s4b": "O(n²)", "s4c": "O(n log n)", "s4d": "O(n log n)"}}
+      ]
+    },
+    {
+      "short": {"en": "Space, stable", "ko": "공간, 안정성"},
+      "kind": "recap",
+      "title": {"en": "Two tables to remember", "ko": "외울 두 가지"},
+      "body": [
+        {
+          "en": "Extra space O(1): bubble, selection, insertion, shell, heap. Quick: O(log n) ~ O(n). Merge: O(n).",
+          "ko": "추가 공간 O(1)은 버블, 선택, 삽입, 쉘, 힙이고, 퀵은 O(log n) ~ O(n), 병합은 O(n)이다."
+        },
+        {"en": "Stable: bubble, insertion, merge, radix.", "ko": "안정 정렬은 버블, 삽입, 병합, 기수이다."}
+      ],
+      "key": {"en": "Unstable: selection, shell, quick, heap", "ko": "불안정: 선택, 쉘, 퀵, 힙"},
+      "metrics": {"k": {"en": "space", "ko": "공간"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": "O(1)"}},
+        {"notes": {"s5a": "O(1)", "s5b": "O(log n) ~"}},
+        {"notes": {"s5a": "O(1)", "s5b": "O(log n) ~", "s5c": "O(n)"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which sort uses a complete binary tree?", "ko": "완전 이진 트리를 이용하는 정렬은?"},
+      "choices": [
+        {"en": "Radix", "ko": "기수 정렬"},
+        {"en": "Heap", "ko": "힙 정렬"},
+        {"en": "Shell", "ko": "쉘 정렬"},
+        {"en": "Bubble", "ko": "버블 정렬"}
+      ],
+      "answer": 1,
+      "why": {"en": "The root of the heap is taken out.", "ko": "힙의 루트를 꺼낸다."}
+    },
+    {
+      "q": {"en": "Which sort is not based on comparison?", "ko": "비교를 기반으로 하지 않는 정렬은?"},
+      "choices": [
+        {"en": "Quick", "ko": "퀵 정렬"},
+        {"en": "Merge", "ko": "병합 정렬"},
+        {"en": "Radix", "ko": "기수 정렬"},
+        {"en": "Heap", "ko": "힙 정렬"}
+      ],
+      "answer": 2,
+      "why": {"en": "It distributes by digit.", "ko": "자릿수별로 분배한다."}
+    }
+  ]
+}

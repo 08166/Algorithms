@@ -1,0 +1,165 @@
+{
+  "id": "clustered-index",
+  "title": {"en": "Clustered & Non-clustered", "ko": "클러스터드와 넌 클러스터드"},
+  "subtitle": {"en": "Is the data itself sorted?", "ko": "데이터 자체가 정렬되어 있는가"},
+  "learn": [
+    {"en": "Clustered index", "ko": "클러스터드 인덱스"},
+    {"en": "Non-clustered index", "ko": "넌 클러스터드 인덱스"},
+    {"en": "Search process", "ko": "검색 과정"},
+    {"en": "Comparison", "ko": "비교"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Page 1", "ko": "1페이지"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Page 2", "ko": "2페이지"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Page 3", "ko": "3페이지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "900?", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Index 700", "ko": "인덱스 700"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Page 3", "ko": "3페이지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "500, 300, 700", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "400, 200, 100", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "600, 900, 800", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Root 600", "ko": "루트 600"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Index 02", "ko": "인덱스 02"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Data page 3", "ko": "데이터 3페이지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Clustered", "ko": "클러스터드"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Non-clust.", "ko": "넌 클러스터드"}, "color": "orange", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "900", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Clustered", "ko": "클러스터드"},
+      "kind": "idea",
+      "title": {"en": "Data in the order of the key", "ko": "키 순서대로 놓인 데이터"},
+      "body": [
+        {
+          "en": "A clustered index rearranges the data itself in the order of the index key. Physical order = index order.",
+          "ko": "클러스터드 인덱스는 데이터 자체를 인덱스 키의 순서대로 재정렬한다. 물리적 순서가 곧 인덱스 순서이다."
+        },
+        {
+          "en": "Only one is possible per table, usually on the primary key. It suits range searches.",
+          "ko": "테이블에 하나만 만들 수 있고 보통 기본키에 만든다. 범위 검색에 유리하다."
+        }
+      ],
+      "key": {"en": "One per table", "ko": "테이블당 하나"},
+      "metrics": {"key": {"en": "Clustered", "ko": "클러스터드"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": "100 ~ 300"}},
+        {"notes": {"s1a": "100 ~ 300", "s1b": "400 ~ 600"}},
+        {"notes": {"s1a": "100 ~ 300", "s1b": "400 ~ 600", "s1c": "700 ~ 900"}}
+      ]
+    },
+    {
+      "short": {"en": "Find 900", "ko": "900 찾기"},
+      "kind": "solution",
+      "title": {"en": "Representative value, then page", "ko": "대푯값에서 페이지로"},
+      "body": [
+        {
+          "en": "The index has [representative value, page number]: 100-1, 400-2, 700-3. A data page is a storage unit of a fixed size.",
+          "ko": "인덱스에는 [대푯값, 페이지 번호]가 있다: 100-1, 400-2, 700-3. 데이터 페이지는 일정한 크기의 저장 단위이다."
+        },
+        {"en": "900 is 700 or more → page 3 → 900.", "ko": "900은 700 이상 → 3페이지 → 900을 찾는다."}
+      ],
+      "key": {"en": "900 → 700 → page 3", "ko": "900 → 700 → 3페이지"},
+      "metrics": {"key": {"en": "Page", "ko": "페이지"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "search", "ko": "검색"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "700-3"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "found", "ko": "찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Non-clustered", "ko": "넌 클러스터드"},
+      "kind": "idea",
+      "title": {"en": "The data stays as it is", "ko": "데이터는 그대로 둔다"},
+      "body": [
+        {
+          "en": "A non-clustered index does not rearrange the table. A separate index structure holds the key and address (row locator).",
+          "ko": "넌 클러스터드 인덱스는 테이블을 재구성하지 않는다. 별도의 인덱스 구조에 키값과 주소(Row Locator)를 둔다."
+        },
+        {
+          "en": "Several are possible per table. It suits searching for a few specific values.",
+          "ko": "한 테이블에 여러 개를 만들 수 있다. 특정 값을 소량 검색할 때 유리하다."
+        }
+      ],
+      "key": {"en": "Row ID = page-row", "ko": "ROW ID = 페이지-행"},
+      "metrics": {"key": "Row Locator"},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "page 1", "ko": "1페이지"}}},
+        {"notes": {"s3a": {"en": "page 1", "ko": "1페이지"}, "s3b": {"en": "page 2", "ko": "2페이지"}}},
+        {
+          "notes": {"s3a": {"en": "page 1", "ko": "1페이지"}, "s3b": {"en": "page 2", "ko": "2페이지"}, "s3c": {"en": "page 3", "ko": "3페이지"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Find 900 again", "ko": "다시 900 찾기"},
+      "kind": "solution",
+      "title": {"en": "Root, index page, row ID", "ko": "루트, 인덱스 페이지, ROW ID"},
+      "body": [
+        {
+          "en": "In the root index 600 points to index page 02. There 900 has the row ID 3-2.",
+          "ko": "루트 인덱스에서 600이 인덱스 페이지 02를 가리키고, 거기서 900의 ROW ID는 3-2이다."
+        },
+        {
+          "en": "The second row of data page 3 is 900. The keys within an index page are sorted.",
+          "ko": "데이터 3페이지의 두 번째 행이 900이다. 인덱스 페이지 안의 키값은 정렬되어 있다."
+        }
+      ],
+      "key": {"en": "Root → page 02 → 3-2 → data", "ko": "루트 → 02 → 3-2 → 데이터"},
+      "metrics": {"key": "ROW ID"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "600-02"}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": "900: 3-2"}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "2nd row", "ko": "두 번째 행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "One or several", "ko": "하나인가, 여럿인가"},
+      "body": [
+        {
+          "en": "Clustered: sorted data, one per table, index → data, good for ranges and sorting, inefficient for insertion and modification.",
+          "ko": "클러스터드는 데이터가 정렬되고, 테이블당 하나이며, 인덱스 → 데이터로 찾고, 범위 검색과 정렬에 좋지만 삽입과 수정에 비효율적이다."
+        },
+        {
+          "en": "Non-clustered: unsorted data, several per table, index → address → data, good for single values, relatively efficient for updating.",
+          "ko": "넌 클러스터드는 데이터가 정렬되지 않고, 여러 개를 만들 수 있으며, 인덱스 → 주소 → 데이터로 찾고, 단일 값 검색에 좋고 갱신에 비교적 효율적이다."
+        }
+      ],
+      "key": {"en": "Range: clustered. Single: non-clustered.", "ko": "범위는 클러스터드, 단일 값은 넌 클러스터드"},
+      "metrics": {"k": {"en": "count", "ko": "개수"}},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "one", "ko": "1개"}}},
+        {"notes": {"s5a": {"en": "one", "ko": "1개"}, "s5b": {"en": "several", "ko": "여러 개"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "How many clustered indexes can a table have?", "ko": "한 테이블에 만들 수 있는 클러스터드 인덱스의 수는?"},
+      "choices": ["0", "1", "2", {"en": "No limit", "ko": "제한 없음"}],
+      "answer": 1,
+      "why": {"en": "The data can be sorted in only one order.", "ko": "데이터는 한 가지 순서로만 정렬할 수 있다."}
+    },
+    {
+      "q": {"en": "What does the row ID 3-2 mean?", "ko": "ROW ID 3-2의 뜻은?"},
+      "choices": [
+        {"en": "The 2nd row of page 3", "ko": "3페이지의 두 번째 행"},
+        {"en": "The 3rd row of page 2", "ko": "2페이지의 세 번째 행"},
+        {"en": "3 minus 2", "ko": "3 빼기 2"},
+        {"en": "Index number 32", "ko": "32번 인덱스"}
+      ],
+      "answer": 0,
+      "why": {"en": "It is page-row.", "ko": "페이지-행이다."}
+    }
+  ]
+}

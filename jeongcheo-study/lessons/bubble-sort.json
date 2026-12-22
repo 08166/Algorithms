@@ -1,0 +1,132 @@
+{
+  "id": "bubble-sort",
+  "title": {"en": "Bubble Sort", "ko": "버블 정렬"},
+  "subtitle": {"en": "Compare neighbors and swap", "ko": "이웃과 비교하고 바꾼다"},
+  "learn": [{"en": "Method", "ko": "동작 방식"}, {"en": "Result of each pass", "ko": "회전별 결과"}, {"en": "Characteristics", "ko": "특징"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "5 3", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "5 > 3", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "3 5", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "3", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s2b", "label": "4", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "s2c", "label": "1", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "s2d", "label": "2", "color": "blue", "x": 3.2, "y": 2},
+    {"id": "s2e", "label": "5", "color": "green", "x": 6, "y": 2},
+    {"id": "s3a", "label": "34125", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "31245", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "12345", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Time", "ko": "시간"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Space", "ko": "공간"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Stable", "ko": "안정성"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "5", "color": "orange"}, {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Method", "ko": "방식"},
+      "kind": "idea",
+      "title": {"en": "The large one goes back", "ko": "큰 값이 뒤로 간다"},
+      "body": [
+        {
+          "en": "Two adjacent elements are compared, and if the front one is larger, they are swapped.",
+          "ko": "인접한 두 원소를 비교해 앞이 더 크면 서로 바꾼다."
+        },
+        {"en": "The large value moves back one step at a time like a rising bubble.", "ko": "큰 값이 거품이 올라가듯 한 칸씩 뒤로 이동한다."}
+      ],
+      "key": {"en": "5 > 3 → swap", "ko": "5 > 3 → 교환"},
+      "metrics": {"key": {"en": "Swap", "ko": "교환"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "orange"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "neighbors", "ko": "이웃"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "compare", "ko": "비교"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "swapped", "ko": "교환"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pass 1", "ko": "1회전"},
+      "kind": "solution",
+      "title": {"en": "5 goes to the end", "ko": "5가 맨 뒤로"},
+      "body": [
+        "[5, 3, 4, 1, 2] → [3, 5, 4, 1, 2] → [3, 4, 5, 1, 2] → [3, 4, 1, 5, 2] → [3, 4, 1, 2, 5]",
+        {"en": "After one pass the largest value is fixed at the end.", "ko": "1회전이 끝나면 가장 큰 값이 맨 뒤에 확정된다."}
+      ],
+      "key": "[3, 4, 1, 2, 5]",
+      "metrics": {"key": {"en": "Pass 1", "ko": "1회전"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "blue"},
+        {"from": "s2c", "to": "s2d", "color": "blue"},
+        {"from": "s2d", "to": "s2e", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}},
+        {"at": {"t1": ["s2b", 0]}},
+        {"at": {"t1": ["s2c", 0]}},
+        {"at": {"t1": ["s2d", 0]}},
+        {"at": {"t1": ["s2e", 0]}, "notes": {"s2e": {"en": "fixed", "ko": "확정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pass 2, 3", "ko": "2, 3회전"},
+      "kind": "solution",
+      "title": {"en": "Repeat with the rest", "ko": "나머지로 되풀이"},
+      "body": [
+        {"en": "Pass 2: [3, 1, 2, 4, 5]. Pass 3: [1, 2, 3, 4, 5].", "ko": "2회전 결과는 [3, 1, 2, 4, 5], 3회전 결과는 [1, 2, 3, 4, 5]이다."},
+        {"en": "The part to compare becomes shorter by one each time.", "ko": "비교할 구간이 회전마다 하나씩 짧아진다."}
+      ],
+      "key": {"en": "The n largest are fixed after n passes", "ko": "n회전 뒤에는 큰 값 n개가 확정"},
+      "metrics": {"key": {"en": "Pass", "ko": "회전"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "pass 1", "ko": "1회전"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "pass 2", "ko": "2회전"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "pass 3", "ko": "3회전"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "recap",
+      "title": {"en": "Simple but slow", "ko": "단순하지만 느리다"},
+      "body": [
+        {
+          "en": "The time complexity is O(n^2) for average and worst cases, and the basic form also always compares n(n - 1) / 2 times.",
+          "ko": "시간 복잡도는 O(n^2)이다. 기본형은 최상의 경우에도 n(n - 1) / 2번 비교한다."
+        },
+        {
+          "en": "The extra space is O(1) because it is sorted in place, and it is stable.",
+          "ko": "제자리 정렬이라 추가 공간은 O(1)이고 안정 정렬이다."
+        }
+      ],
+      "key": {"en": "5 items → 4 + 3 + 2 + 1 = 10", "ko": "5개 → 4 + 3 + 2 + 1 = 10번"},
+      "metrics": {"k": {"en": "result", "ko": "결과"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": "O(n²)"}},
+        {"notes": {"s4a": "O(n²)", "s4b": "O(1)"}},
+        {"notes": {"s4a": "O(n²)", "s4b": "O(1)", "s4c": {"en": "stable", "ko": "안정"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "After pass 1 of ascending bubble sort, what is [4, 2, 3, 1]?", "ko": "[4, 2, 3, 1]을 오름차순 버블 정렬할 때 1회전 결과는?"},
+      "choices": ["[1, 2, 3, 4]", "[2, 3, 1, 4]", "[2, 4, 3, 1]", "[1, 4, 2, 3]"],
+      "answer": 1,
+      "why": {"en": "4 moves to the end.", "ko": "4가 맨 뒤로 간다."}
+    },
+    {
+      "q": {"en": "Which is correct about bubble sort?", "ko": "버블 정렬에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It uses a pivot.", "ko": "피벗을 쓴다."},
+        {"en": "It compares adjacent elements.", "ko": "인접한 원소를 비교한다."},
+        {"en": "It is unstable.", "ko": "불안정 정렬이다."},
+        {"en": "It is O(n log n).", "ko": "O(n log n)이다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The large value moves back.", "ko": "큰 값이 뒤로 이동한다."}
+    }
+  ]
+}

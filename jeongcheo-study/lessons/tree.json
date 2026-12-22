@@ -1,0 +1,245 @@
+{
+  "id": "tree",
+  "title": {"en": "Tree", "ko": "트리"},
+  "subtitle": {"en": "Branches from one root", "ko": "뿌리 하나에서 뻗는 가지"},
+  "learn": [
+    {"en": "Nonlinear structures", "ko": "비선형 구조"},
+    {"en": "Terms of a tree", "ko": "트리의 용어"},
+    {"en": "Degree and depth", "ko": "차수와 깊이"},
+    {"en": "Applications", "ko": "트리의 응용"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "A", "color": "blue", "x": 0, "y": 0},
+    {"id": "s1b", "label": "B", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s1c", "label": "C", "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s1d", "label": "D", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s1e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s2a", "label": "A", "color": "red", "x": 0, "y": 0},
+    {"id": "s2b", "label": "B", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s2c", "label": "C", "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s2d", "label": "D", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s2e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s3a", "label": "A", "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": "B", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "s3c", "label": "C", "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s3d", "label": "D", "color": "green", "x": 0.5, "y": 7},
+    {"id": "s3e", "label": "E", "color": "green", "x": 4, "y": 3.5},
+    {"id": "s4a", "label": "A", "color": "blue", "x": 0, "y": 0},
+    {"id": "s4b", "label": "B", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s4c", "label": "C", "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "s4d", "label": "D", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s4e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s5a", "label": "A", "color": "blue", "x": -4, "y": 2},
+    {"id": "s5b", "label": "B", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": "F", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": "I", "color": "red", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": "BST", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Trie", "ko": "트라이"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": "DOM", "color": "orange", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "path", "ko": "경로"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "see", "ko": "보기"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "level", "ko": "레벨"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Nonlinear", "ko": "비선형"},
+      "kind": "idea",
+      "title": {"en": "One connects to many", "ko": "하나가 여럿과 연결된다"},
+      "body": [
+        {
+          "en": "In a nonlinear structure, one item is connected to several in a hierarchy or network: 1:N or N:M. Trees and graphs belong here.",
+          "ko": "비선형 자료구조는 하나가 여러 데이터와 계층이나 망으로 연결된다(1:N, N:M). 트리와 그래프가 있다."
+        },
+        {
+          "en": "It can be accessed non-sequentially by following edges, and insertion and deletion are flexible.",
+          "ko": "간선을 따라 비순차적으로 접근할 수 있고 삽입과 삭제가 유연하다."
+        }
+      ],
+      "key": {"en": "Tree: hierarchy. Graph: network.", "ko": "트리는 계층, 그래프는 망"},
+      "metrics": {"key": {"en": "Nonlinear", "ko": "비선형"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1a", "to": "s1c", "color": "blue"},
+        {"from": "s1b", "to": "s1d", "color": "green"},
+        {"from": "s1b", "to": "s1e", "color": "green"}
+      ],
+      "frames": [{"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "1:N"}}, {"at": {"t1": ["s1b", 0]}}, {"at": {"t1": ["s1d", 0]}}]
+    },
+    {
+      "short": {"en": "Tree", "ko": "트리"},
+      "kind": "idea",
+      "title": {"en": "No cycle, one root", "ko": "사이클이 없고 루트는 하나"},
+      "body": [
+        {
+          "en": "A tree is a special graph without a cycle. There is exactly one root, and only one path from the root to any node.",
+          "ko": "트리는 사이클이 없는 특수한 그래프이다. 루트는 반드시 하나이고, 루트에서 어떤 노드로 가는 경로도 하나뿐이다."
+        },
+        {"en": "File systems, database indexes, and organization charts are examples.", "ko": "파일 시스템, 데이터베이스 인덱스, 조직도가 그 예이다."}
+      ],
+      "key": {"en": "Only one path from A to D", "ko": "A에서 D로 가는 길은 하나"},
+      "metrics": {"key": {"en": "Root", "ko": "루트"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "red"},
+        {"from": "s2a", "to": "s2c", "color": "red"},
+        {"from": "s2b", "to": "s2d", "color": "green"},
+        {"from": "s2b", "to": "s2e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "root", "ko": "루트"}}},
+        {"at": {"t1": ["s2b", 0]}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "only path", "ko": "유일한 경로"}}}
+      ]
+    },
+    {
+      "short": {"en": "Family", "ko": "가족 관계"},
+      "kind": "idea",
+      "title": {"en": "Parent, child, sibling, ancestor", "ko": "부모, 자식, 형제, 조상"},
+      "body": [
+        {
+          "en": "B is the parent of D and E, and D and E are its children. D and E are siblings. The ancestors of D are A and B.",
+          "ko": "B는 D와 E의 부모이고 D와 E는 B의 자식이다. D와 E는 형제이다. D의 조상은 A와 B이다."
+        },
+        {
+          "en": "A node with degree 0 is a terminal (leaf) node: C, D, E. A node with one or more children is an internal node.",
+          "ko": "차수가 0인 노드는 단말(리프) 노드로 C, D, E이다. 자식이 하나 이상 있으면 내부 노드이다."
+        }
+      ],
+      "key": {"en": "Leaves: C, D, E", "ko": "리프: C, D, E"},
+      "metrics": {"key": {"en": "Leaf", "ko": "단말"}},
+      "show": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3a", "to": "s3c", "color": "blue"},
+        {"from": "s3b", "to": "s3d", "color": "blue"},
+        {"from": "s3b", "to": "s3e", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "parent", "ko": "부모"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": {"en": "child", "ko": "자식"}}},
+        {"at": {"t2": ["s3b", 0]}},
+        {"at": {"t2": ["s3e", 0]}, "notes": {"s3e": {"en": "sibling", "ko": "형제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Degree, level", "ko": "차수, 레벨"},
+      "kind": "idea",
+      "title": {"en": "Count children, count floors", "ko": "자식을 세고, 층을 센다"},
+      "body": [
+        {
+          "en": "The degree of a node is the number of its children. The degree of a tree is the largest of them.",
+          "ko": "노드의 차수는 자식의 수이다. 트리의 차수는 그중 가장 큰 값이다."
+        },
+        {
+          "en": "If the root is level 0, A is 0, B and C are 1, and D and E are 2. The depth is the largest level: 2.",
+          "ko": "루트를 레벨 0으로 하면 A는 0, B와 C는 1, D와 E는 2이다. 깊이는 가장 큰 레벨인 2이다."
+        }
+      ],
+      "key": {"en": "Degree 2, depth 2", "ko": "차수 2, 깊이 2"},
+      "metrics": {"key": {"en": "Degree", "ko": "차수"}},
+      "show": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4a", "to": "s4c", "color": "blue"},
+        {"from": "s4b", "to": "s4d", "color": "green"},
+        {"from": "s4b", "to": "s4e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "level 0", "ko": "레벨 0"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "level 1", "ko": "레벨 1"}}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": {"en": "level 2", "ko": "레벨 2"}}}
+      ]
+    },
+    {
+      "short": {"en": "Example", "ko": "예제"},
+      "kind": "solution",
+      "title": "A(B(D, E, F(I)), C(G, H(J)))",
+      "body": [
+        {
+          "en": "The root is A. The degree of A is 2, B is 3, and C is 2, so the degree of the tree is 3.",
+          "ko": "루트는 A이다. A의 차수는 2, B는 3, C는 2이므로 트리의 차수는 3이다."
+        },
+        {
+          "en": "Terminal nodes: D, E, I, G, J. The ancestors of I are A, B, and F. With root level 0, the depth is 3.",
+          "ko": "단말 노드는 D, E, I, G, J이다. I의 조상은 A, B, F이다. 루트를 레벨 0으로 하면 깊이는 3이다."
+        }
+      ],
+      "key": "A → B → F → I",
+      "metrics": {"key": {"en": "Depth", "ko": "깊이"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "green"},
+        {"from": "s5c", "to": "s5d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "level 0", "ko": "레벨 0"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "level 1", "ko": "레벨 1"}}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "level 2", "ko": "레벨 2"}}},
+        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": {"en": "level 3", "ko": "레벨 3"}}}
+      ]
+    },
+    {
+      "short": {"en": "Uses", "ko": "응용"},
+      "kind": "recap",
+      "title": {"en": "Wherever there are levels", "ko": "층이 있는 곳이면 어디나"},
+      "body": [
+        {
+          "en": "Directory structure, database indexes and query optimization, and hierarchical data such as XML, JSON, and DOM.",
+          "ko": "디렉터리 구조, 데이터베이스 인덱스와 쿼리 최적화, XML, JSON, DOM 같은 계층적 데이터에 쓴다."
+        },
+        {
+          "en": "Binary search trees (search), heaps (priority queue), tries (string search, autocompletion), network routing, decision trees, and minimax trees.",
+          "ko": "이진 탐색 트리(검색), 힙(우선순위 큐), 트라이(문자열 검색, 자동 완성), 네트워크 라우팅, 의사결정 트리, 미니맥스 트리도 있다."
+        }
+      ],
+      "key": {"en": "Heap: priority. Trie: strings.", "ko": "힙은 우선순위, 트라이는 문자열"},
+      "metrics": {"k": {"en": "use", "ko": "용도"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "search", "ko": "검색"}}},
+        {"notes": {"s6a": {"en": "search", "ko": "검색"}, "s6b": {"en": "priority", "ko": "우선순위"}}},
+        {
+          "notes": {"s6a": {"en": "search", "ko": "검색"}, "s6b": {"en": "priority", "ko": "우선순위"}, "s6c": {"en": "strings", "ko": "문자열"}}
+        },
+        {
+          "notes": {
+            "s6a": {"en": "search", "ko": "검색"},
+            "s6b": {"en": "priority", "ko": "우선순위"},
+            "s6c": {"en": "strings", "ko": "문자열"},
+            "s6d": {"en": "web page", "ko": "웹 문서"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is a node with degree 0 called?", "ko": "차수가 0인 노드를 무엇이라 하는가?"},
+      "choices": [
+        {"en": "Root", "ko": "루트 노드"},
+        {"en": "Terminal node", "ko": "단말 노드"},
+        {"en": "Internal node", "ko": "내부 노드"},
+        {"en": "Parent", "ko": "부모 노드"}
+      ],
+      "answer": 1,
+      "why": {"en": "It has no children.", "ko": "자식이 없는 노드이다."}
+    },
+    {
+      "q": {"en": "Which is NOT a feature of a tree?", "ko": "트리의 특징이 아닌 것은?"},
+      "choices": [
+        {"en": "It has one root.", "ko": "루트가 하나이다."},
+        {"en": "It has a cycle.", "ko": "사이클이 있다."},
+        {"en": "It is hierarchical.", "ko": "계층 구조이다."},
+        {"en": "There is one path from the root to a node.", "ko": "루트에서 노드까지 경로가 하나이다."}
+      ],
+      "answer": 1,
+      "why": {"en": "A tree is a graph without a cycle.", "ko": "트리는 사이클이 없는 그래프이다."}
+    }
+  ]
+}

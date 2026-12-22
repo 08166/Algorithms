@@ -1,0 +1,155 @@
+{
+  "id": "insertion-sort",
+  "title": {"en": "Insertion Sort", "ko": "삽입 정렬"},
+  "subtitle": {"en": "Insert into the right place", "ko": "알맞은 자리에 끼워 넣는다"},
+  "learn": [
+    {"en": "Method", "ko": "동작 방식"},
+    {"en": "Result of each pass", "ko": "회전별 결과"},
+    {"en": "Characteristics and shell sort", "ko": "특징과 쉘 정렬"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "3", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "4", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "5", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "53412", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "35412", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "34512", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "34512", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "13452", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "12345", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Best", "ko": "최상"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Worst", "ko": "최악"}, "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": "gap 4", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "gap 2", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "gap 1", "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Method", "ko": "방식"},
+      "kind": "idea",
+      "title": {"en": "Like sorting cards in your hand", "ko": "손에 든 카드처럼"},
+      "body": [
+        {
+          "en": "The front part is already sorted. A new element is inserted into the right place in it, starting from the second element.",
+          "ko": "앞부분은 이미 정렬되어 있다. 두 번째 원소부터 꺼내 앞부분의 알맞은 위치에 삽입한다."
+        },
+        {"en": "Larger elements are pushed back one by one.", "ko": "더 큰 원소는 한 칸씩 뒤로 민다."}
+      ],
+      "key": "[3, 5] + 4 → [3, 4, 5]",
+      "metrics": {"key": {"en": "Insert", "ko": "삽입"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "sorted", "ko": "정렬됨"}}},
+        {"notes": {"s1a": {"en": "sorted", "ko": "정렬됨"}, "s1b": {"en": "insert here", "ko": "여기에 삽입"}}},
+        {
+          "notes": {
+            "s1a": {"en": "sorted", "ko": "정렬됨"},
+            "s1b": {"en": "insert here", "ko": "여기에 삽입"},
+            "s1c": {"en": "pushed back", "ko": "뒤로 밀림"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Pass 1, 2", "ko": "1, 2회전"},
+      "kind": "solution",
+      "title": {"en": "3 and 4 find their places", "ko": "3과 4가 자리를 찾는다"},
+      "body": [
+        {
+          "en": "[5, 3, 4, 1, 2]: 3 goes in front of 5 → pass 1: [3, 5, 4, 1, 2].",
+          "ko": "[5, 3, 4, 1, 2]에서 3이 5 앞으로 간다 → 1회전 [3, 5, 4, 1, 2]이다."
+        },
+        {"en": "4 goes between 3 and 5 → pass 2: [3, 4, 5, 1, 2].", "ko": "4가 3과 5 사이로 간다 → 2회전 [3, 4, 5, 1, 2]이다."}
+      ],
+      "key": "[3, 4, 5, 1, 2]",
+      "metrics": {"key": {"en": "Pass 2", "ko": "2회전"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "start", "ko": "시작"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "pass 1", "ko": "1회전"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "pass 2", "ko": "2회전"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pass 3, 4", "ko": "3, 4회전"},
+      "kind": "solution",
+      "title": {"en": "1 and 2 go to the front", "ko": "1과 2가 앞으로"},
+      "body": [
+        {"en": "Pass 3: [1, 3, 4, 5, 2]. Pass 4: [1, 2, 3, 4, 5].", "ko": "3회전은 [1, 3, 4, 5, 2], 4회전은 [1, 2, 3, 4, 5]이다."},
+        {"en": "The front part grows by one each time.", "ko": "정렬된 앞부분이 하나씩 길어진다."}
+      ],
+      "key": "[1, 2, 3, 4, 5]",
+      "metrics": {"key": {"en": "Pass 4", "ko": "4회전"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "pass 2", "ko": "2회전"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "pass 3", "ko": "3회전"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "pass 4", "ko": "4회전"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "idea",
+      "title": {"en": "Fast if almost sorted", "ko": "거의 정렬되어 있으면 빠르다"},
+      "body": [
+        {
+          "en": "Best O(n): if already sorted, it only compares. Average and worst O(n^2).",
+          "ko": "최상은 O(n)이다. 이미 정렬되어 있으면 비교만 한다. 평균과 최악은 O(n^2)이다."
+        },
+        {
+          "en": "Space O(1), stable, efficient for small data but not for large.",
+          "ko": "공간은 O(1)이고 안정 정렬이다. 작은 데이터에 효율적이고 큰 데이터에는 비효율적이다."
+        }
+      ],
+      "key": {"en": "Sorted: n − 1 comparisons", "ko": "정렬된 경우 비교 n − 1번"},
+      "metrics": {"k": {"en": "time", "ko": "시간"}},
+      "show": ["s4a", "s4b"],
+      "frames": [{"notes": {"s4a": "O(n)"}}, {"notes": {"s4a": "O(n)", "s4b": "O(n²)"}}]
+    },
+    {
+      "short": {"en": "Shell", "ko": "쉘 정렬"},
+      "kind": "recap",
+      "title": {"en": "Insertion with a gap", "ko": "간격을 둔 삽입 정렬"},
+      "body": [
+        {
+          "en": "Shell sort improves insertion sort. Elements a certain gap apart are sorted first, and the gap is reduced.",
+          "ko": "쉘 정렬은 삽입 정렬을 개선한 것이다. 일정한 간격(gap)만큼 떨어진 원소를 먼저 정렬하고 간격을 줄여 간다."
+        },
+        {
+          "en": "It reduces comparisons and swaps: best O(n log n), average about O(n^1.5), worst O(n^2). It is unstable.",
+          "ko": "비교와 교환이 줄어든다. 최상 O(n log n), 평균 약 O(n^1.5), 최악 O(n^2)이며 불안정 정렬이다."
+        }
+      ],
+      "key": "gap 4 → 2 → 1",
+      "metrics": {"key": "gap"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "far", "ko": "멀리"}}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "closer", "ko": "가까이"}}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "insertion", "ko": "삽입 정렬"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "After pass 2 of ascending insertion sort, what is [9, 6, 7, 3, 5]?",
+        "ko": "[9, 6, 7, 3, 5]를 오름차순 삽입 정렬할 때 2회전 결과는?"
+      },
+      "choices": ["[6, 9, 7, 3, 5]", "[6, 7, 9, 3, 5]", "[3, 6, 7, 9, 5]", "[3, 5, 7, 9, 6]"],
+      "answer": 1,
+      "why": "[6, 9, 7, 3, 5] → [6, 7, 9, 3, 5]"
+    },
+    {
+      "q": {"en": "Which sort improves insertion sort using a gap?", "ko": "간격(gap)을 이용해 삽입 정렬을 개선한 것은?"},
+      "choices": [{"en": "Heap", "ko": "힙"}, {"en": "Shell", "ko": "쉘"}, {"en": "Radix", "ko": "기수"}, {"en": "Bubble", "ko": "버블"}],
+      "answer": 1,
+      "why": {"en": "The gap becomes smaller.", "ko": "간격을 줄여 간다."}
+    }
+  ]
+}

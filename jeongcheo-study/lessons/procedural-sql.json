@@ -1,0 +1,204 @@
+{
+  "id": "procedural-sql",
+  "title": {"en": "Procedures & Functions", "ko": "절차형 SQL"},
+  "subtitle": {"en": "Put logic inside the database", "ko": "데이터베이스 안에 로직을 넣는다"},
+  "learn": [
+    {"en": "Procedural SQL", "ko": "절차형 SQL"},
+    {"en": "PL/SQL block", "ko": "PL/SQL 블록"},
+    {"en": "Stored procedure", "ko": "저장 프로시저"},
+    {"en": "User-defined function", "ko": "사용자 정의 함수"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Procedure", "ko": "프로시저"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Function", "ko": "함수"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Trigger", "ko": "트리거"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Block", "ko": "블록"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "PL/SQL engine", "ko": "PL/SQL 엔진"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "SQL executor", "ko": "SQL 실행기"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "DECLARE", "color": "gray", "x": -4, "y": 2},
+    {"id": "s3b", "label": "BEGIN", "color": "green", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": "EXCEPTION", "color": "gray", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": "END", "color": "red", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": "IN", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Procedure", "ko": "프로시저"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "OUT", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "85", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Function", "ko": "함수"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "P", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Procedure", "ko": "프로시저"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Function", "ko": "함수"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "block", "ko": "블록"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "run", "ko": "실행"}, "color": "orange"},
+    {"id": "t3", "label": "7", "color": "orange"},
+    {"id": "t4", "label": "85", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Conditions and loops in SQL", "ko": "SQL에 조건과 반복을"},
+      "body": [
+        {
+          "en": "Ordinary SQL is declarative. Procedural SQL adds continuous execution, branches, and loops (IF, CASE, LOOP, WHILE, FOR).",
+          "ko": "일반 SQL은 선언적이다. 절차형 SQL은 연속 실행, 조건 분기, 반복(IF, CASE, LOOP, WHILE, FOR)을 더해 복잡한 로직을 DB 안에서 수행한다."
+        },
+        {
+          "en": "It is modular, reusable, and easy to maintain: stored procedures, user-defined functions, and triggers.",
+          "ko": "모듈화하고 재사용할 수 있어 유지보수가 쉽다. 저장 프로시저, 사용자 정의 함수, 트리거가 있다."
+        }
+      ],
+      "key": "SQL + IF, LOOP",
+      "metrics": {"key": {"en": "Procedural SQL", "ko": "절차형 SQL"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "work", "ko": "작업"}}},
+        {"notes": {"s1a": {"en": "work", "ko": "작업"}, "s1b": {"en": "value", "ko": "값 반환"}}},
+        {
+          "notes": {"s1a": {"en": "work", "ko": "작업"}, "s1b": {"en": "value", "ko": "값 반환"}, "s1c": {"en": "automatic", "ko": "자동 실행"}}
+        }
+      ]
+    },
+    {
+      "short": "PL/SQL",
+      "kind": "idea",
+      "title": {"en": "The procedural extension of Oracle", "ko": "Oracle의 절차적 확장"},
+      "body": [
+        {
+          "en": "PL/SQL has variables and constants, a block structure, and integration with database objects.",
+          "ko": "PL/SQL은 변수와 상수를 선언하고, 블록 구조로 모듈화하며, DB 객체와 통합된다."
+        },
+        {
+          "en": "When a block is sent to the server, the PL/SQL engine processes the procedural part itself and passes SQL to the SQL Statement Executor.",
+          "ko": "블록을 서버에 보내면 PL/SQL 엔진이 절차적 부분은 직접 처리하고 SQL은 SQL Statement Executor로 넘긴다."
+        }
+      ],
+      "key": {"en": "Procedure: engine. SQL: executor.", "ko": "절차는 엔진, SQL은 실행기"},
+      "metrics": {"key": {"en": "Engine", "ko": "엔진"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "send", "ko": "전송"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "IF, LOOP"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "SELECT"}}
+      ]
+    },
+    {
+      "short": {"en": "Block", "ko": "블록"},
+      "kind": "idea",
+      "title": "DECLARE, BEGIN, EXCEPTION, END",
+      "body": [
+        {
+          "en": "DECLARE (optional) declares variables, constants, and cursors. BEGIN (required) is the execution part.",
+          "ko": "DECLARE(선택)는 변수, 상수, 커서를 선언한다. BEGIN(필수)은 실행부이다."
+        },
+        {
+          "en": "EXCEPTION (optional) handles errors. END; / (required) ends the block.",
+          "ko": "EXCEPTION(선택)은 예외를 처리한다. END; /(필수)는 블록을 끝낸다."
+        }
+      ],
+      "key": {"en": "Required: BEGIN, END", "ko": "필수는 BEGIN과 END"},
+      "metrics": {"key": {"en": "Block", "ko": "블록"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "gray"},
+        {"from": "s3b", "to": "s3c", "color": "green"},
+        {"from": "s3c", "to": "s3d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "optional", "ko": "선택"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "required", "ko": "필수"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "optional", "ko": "선택"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": {"en": "required", "ko": "필수"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure", "ko": "저장 프로시저"},
+      "kind": "solution",
+      "title": {"en": "Save frequent SQL", "ko": "자주 쓰는 SQL을 저장한다"},
+      "body": [
+        {
+          "en": "CREATE OR REPLACE PROCEDURE raise (p_id IN NUMBER) IS BEGIN UPDATE employee SET pay = pay * 1.1 WHERE id = p_id; END; /",
+          "ko": "CREATE OR REPLACE PROCEDURE 인상 (p_id IN NUMBER) IS BEGIN UPDATE 직원 SET 급여 = 급여 * 1.1 WHERE id = p_id; END; /"
+        },
+        {
+          "en": "It is compiled in advance, so it is fast and reusable. A procedure has no RETURN value. Parameters are IN (input, default), OUT (returns a result), and INOUT.",
+          "ko": "미리 컴파일되어 빠르고 재사용할 수 있다. 프로시저는 RETURN으로 값을 돌려주지 않는다. 매개변수는 IN(입력, 기본값), OUT(결과 전달), INOUT이 있다."
+        }
+      ],
+      "key": "IN, OUT, INOUT",
+      "metrics": {"key": "PROCEDURE"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "p_id = 7"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "UPDATE"}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "result", "ko": "결과"}}}
+      ]
+    },
+    {
+      "short": {"en": "Function", "ko": "사용자 정의 함수"},
+      "kind": "solution",
+      "title": {"en": "It must return one value", "ko": "반드시 값 하나를 돌려준다"},
+      "body": [
+        {
+          "en": "CREATE OR REPLACE FUNCTION grade (s IN NUMBER) RETURN CHAR IS BEGIN IF s >= 60 THEN RETURN 'P'; END IF; RETURN 'F'; END;",
+          "ko": "CREATE OR REPLACE FUNCTION 합격 (s IN NUMBER) RETURN CHAR IS BEGIN IF s >= 60 THEN RETURN 'P'; END IF; RETURN 'F'; END;"
+        },
+        {
+          "en": "The return type must be specified, only IN parameters are used, and RETURN is required. It can be called inside SQL such as SELECT and WHERE.",
+          "ko": "반환형을 지정하고 매개변수는 IN만 쓰며 RETURN이 꼭 필요하다. SELECT, WHERE 같은 SQL 안에서 호출할 수 있다."
+        }
+      ],
+      "key": {"en": "grade(85) → 'P'", "ko": "합격(85) → 'P'"},
+      "metrics": {"key": "RETURN"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": "IN"}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": "s ≥ 60"}},
+        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": "RETURN"}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Work or value", "ko": "작업인가, 값인가"},
+      "body": [
+        {
+          "en": "A procedure is for work and is executed by a call. A function is for a value and is used inside SQL.",
+          "ko": "프로시저는 작업을 하고 호출로 실행한다. 함수는 값을 구하고 SQL 안에서 쓴다."
+        },
+        {"en": "Both are blocks stored in the database.", "ko": "둘 다 데이터베이스에 저장된 블록이다."}
+      ],
+      "key": {"en": "Function = RETURN required", "ko": "함수 = RETURN 필수"},
+      "metrics": {"k": "RETURN"},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "none", "ko": "없음"}}},
+        {"notes": {"s6a": {"en": "none", "ko": "없음"}, "s6b": {"en": "required", "ko": "필수"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which must return one value with RETURN?", "ko": "RETURN으로 반드시 값 하나를 돌려주는 것은?"},
+      "choices": [
+        {"en": "Stored procedure", "ko": "저장 프로시저"},
+        {"en": "User-defined function", "ko": "사용자 정의 함수"},
+        {"en": "Trigger", "ko": "트리거"},
+        {"en": "View", "ko": "뷰"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is called inside SQL.", "ko": "SQL 안에서 호출한다."}
+    },
+    {
+      "q": {"en": "Which parts of a PL/SQL block are required?", "ko": "PL/SQL 블록에서 필수인 부분은?"},
+      "choices": ["DECLARE, BEGIN", "BEGIN, END", "EXCEPTION, END", "DECLARE, EXCEPTION"],
+      "answer": 1,
+      "why": {"en": "DECLARE and EXCEPTION are optional.", "ko": "DECLARE와 EXCEPTION은 선택이다."}
+    }
+  ]
+}

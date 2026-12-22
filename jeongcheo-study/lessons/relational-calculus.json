@@ -1,0 +1,157 @@
+{
+  "id": "relational-calculus",
+  "title": {"en": "Relational Calculus", "ko": "관계 해석"},
+  "subtitle": {"en": "Say only what you want", "ko": "무엇을 원하는지만 말한다"},
+  "learn": [
+    {"en": "Non-procedural language", "ko": "비절차적 언어"},
+    {"en": "Tuple and domain calculus", "ko": "튜플 해석과 도메인 해석"},
+    {"en": "Quantifiers", "ko": "정량자"},
+    {"en": "Comparison with algebra", "ko": "관계 대수와 비교"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Condition", "ko": "조건"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "DBMS", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "t", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "t ∈ Student", "ko": "t ∈ 학생"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Row", "ko": "행"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "ID", "ko": "학번"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "∀", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": "∃", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Algebra", "ko": "관계 대수"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Calculus", "ko": "관계 해석"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"}, {"id": "t2", "label": "t", "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "What, not how", "ko": "어떻게가 아니라 무엇을"},
+      "body": [
+        {
+          "en": "Relational calculus is a non-procedural language that defines only what (What) is wanted. It is the theoretical base of SQL.",
+          "ko": "관계 해석은 무엇(What)을 원하는지만 정의하는 비절차적 언어이다. SQL의 이론적 토대이다."
+        },
+        {
+          "en": "It uses predicate calculus of mathematics: logic, variables, and conditions.",
+          "ko": "수학의 술어 해석, 즉 논리와 변수와 조건을 사용한다."
+        }
+      ],
+      "key": {"en": "Condition only, no order", "ko": "조건만 있고 순서는 없다"},
+      "metrics": {"key": {"en": "What", "ko": "무엇"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "what", "ko": "무엇을"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "decides how", "ko": "방법 결정"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "answer", "ko": "답"}}}
+      ]
+    },
+    {
+      "short": {"en": "Tuple calculus", "ko": "튜플 관계 해석"},
+      "kind": "idea",
+      "title": {"en": "Variable = one row", "ko": "변수가 한 행"},
+      "body": [
+        {"en": "In tuple relational calculus (TRC), a variable means one tuple.", "ko": "튜플 관계 해석(TRC)에서는 변수가 튜플 하나를 뜻한다."},
+        {
+          "en": "{ t | t ∈ Student ∧ t.department = 'Computer' } means the tuples t of Student whose department is Computer.",
+          "ko": "{ t | t ∈ 학생 ∧ t.학과 = '컴퓨터공학' }은 학과가 컴퓨터공학인 학생 튜플 t의 집합이다."
+        }
+      ],
+      "key": {"en": "{ t | condition }", "ko": "{ t | 조건 }"},
+      "metrics": {"key": "TRC"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "variable", "ko": "변수"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "true?", "ko": "참인가?"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "result", "ko": "결과"}}}
+      ]
+    },
+    {
+      "short": {"en": "Domain calculus", "ko": "도메인 관계 해석"},
+      "kind": "idea",
+      "title": {"en": "Variable = one value", "ko": "변수가 한 값"},
+      "body": [
+        {
+          "en": "In domain relational calculus (DRC), a variable means a value of an attribute.",
+          "ko": "도메인 관계 해석(DRC)에서는 변수가 속성값 하나를 뜻한다."
+        },
+        {
+          "en": "{ <name, ID> | ∃ department ( <name, ID, department> ∈ Student ∧ department = 'Computer' ) }",
+          "ko": "{ <이름, 학번> | ∃학과 ( <이름, 학번, 학과> ∈ 학생 ∧ 학과 = '컴퓨터공학' ) }"
+        }
+      ],
+      "key": {"en": "{ <value, value> | condition }", "ko": "{ <값, 값> | 조건 }"},
+      "metrics": {"key": "DRC"},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "value", "ko": "값"}}},
+        {"notes": {"s3a": {"en": "value", "ko": "값"}, "s3b": {"en": "value", "ko": "값"}}},
+        {
+          "notes": {"s3a": {"en": "value", "ko": "값"}, "s3b": {"en": "value", "ko": "값"}, "s3c": {"en": "<name, ID>", "ko": "<이름, 학번>"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Quantifiers", "ko": "정량자"},
+      "kind": "idea",
+      "title": {"en": "All, or at least one", "ko": "모두, 아니면 하나라도"},
+      "body": [
+        {"en": "The universal quantifier ∀ means for all.", "ko": "전칭 정량자 ∀는 '모든 것에 대하여'라는 뜻이다."},
+        {"en": "The existential quantifier ∃ means there is at least one.", "ko": "존재 정량자 ∃는 '적어도 하나가 존재한다'는 뜻이다."}
+      ],
+      "key": {"en": "∀ = All, ∃ = Exist", "ko": "∀ 모두(All), ∃ 존재(Exist)"},
+      "metrics": {"key": "∀ ∃"},
+      "show": ["s4a", "s4b"],
+      "frames": [
+        {"notes": {"s4a": {"en": "for all", "ko": "모든"}}},
+        {"notes": {"s4a": {"en": "for all", "ko": "모든"}, "s4b": {"en": "at least one", "ko": "하나 이상"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Algebra and calculus", "ko": "대수와 해석"},
+      "body": [
+        {
+          "en": "Algebra is procedural, uses operators such as select, project, and join, and states the order.",
+          "ko": "관계 대수는 절차적이고 셀렉트, 프로젝트, 조인 같은 연산자를 쓰며 순서를 명시한다."
+        },
+        {
+          "en": "Calculus is non-procedural, uses logic, variables, and quantifiers, and defines only conditions. Their expressive power is the same.",
+          "ko": "관계 해석은 비절차적이고 논리, 변수, 정량자를 쓰며 조건만 정의한다. 표현할 수 있는 능력은 서로 같다."
+        }
+      ],
+      "key": {"en": "Algebra: how. Calculus: what.", "ko": "대수는 어떻게, 해석은 무엇"},
+      "metrics": {"k": {"en": "method", "ko": "방식"}},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "procedural", "ko": "절차적"}}},
+        {"notes": {"s5a": {"en": "procedural", "ko": "절차적"}, "s5b": {"en": "non-procedural", "ko": "비절차적"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which symbol means there is at least one?", "ko": "적어도 하나가 존재한다는 뜻의 기호는?"},
+      "choices": ["∀", "∃", "σ", "π"],
+      "answer": 1,
+      "why": {"en": "∀ means for all.", "ko": "∀는 모든 것을 뜻한다."}
+    },
+    {
+      "q": {"en": "Which describes relational calculus?", "ko": "관계 해석에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It is procedural.", "ko": "절차적이다."},
+        {"en": "It defines only what is wanted.", "ko": "무엇을 원하는지만 정의한다."},
+        {"en": "It states the order of operations.", "ko": "연산 순서를 명시한다."},
+        {"en": "It uses σ and π.", "ko": "σ와 π를 사용한다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The rest describe relational algebra.", "ko": "나머지는 관계 대수의 설명이다."}
+    }
+  ]
+}

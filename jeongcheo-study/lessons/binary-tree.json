@@ -1,0 +1,219 @@
+{
+  "id": "binary-tree",
+  "title": {"en": "Binary Trees & Traversal", "ko": "이진 트리와 운행법"},
+  "subtitle": {"en": "At most two children", "ko": "자식은 많아야 둘"},
+  "learn": [
+    {"en": "Kinds of binary trees", "ko": "이진 트리의 종류"},
+    {"en": "Maximum number of nodes", "ko": "최대 노드 수"},
+    {"en": "Preorder, inorder, postorder", "ko": "전위, 중위, 후위 운행"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Level 1", "ko": "레벨 1"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": {"en": "Level 2", "ko": "레벨 2"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": {"en": "Level 3", "ko": "레벨 3"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": {"en": "Depth 3", "ko": "깊이 3"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Full", "ko": "정 이진"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Complete", "ko": "완전 이진"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Skewed", "ko": "사향"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "A", "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": "B", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s3c", "label": "C", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "s3d", "label": "D", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s3e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s4a", "label": "A", "color": "blue", "x": 0, "y": 0},
+    {"id": "s4b", "label": "B", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s4c", "label": "C", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "s4d", "label": "D", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s4e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s5a", "label": "A", "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "B", "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "s5c", "label": "C", "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "s5d", "label": "D", "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s5e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s6a", "label": {"en": "Preorder", "ko": "전위"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Inorder", "ko": "중위"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Postorder", "ko": "후위"}, "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "visit", "ko": "방문"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Binary tree", "ko": "이진 트리"},
+      "kind": "idea",
+      "title": {"en": "Degree 2 or less", "ko": "차수가 2 이하"},
+      "body": [
+        {
+          "en": "In a binary tree every node has at most two children, a left and a right.",
+          "ko": "이진 트리는 모든 노드의 자식이 왼쪽과 오른쪽, 많아야 두 개인 트리이다."
+        },
+        {
+          "en": "Counting the root as level 1, level k has up to 2^(k-1) nodes, and depth h has up to 2^h - 1 nodes.",
+          "ko": "루트를 레벨 1로 세면 레벨 k의 최대 노드 수는 2^(k-1), 깊이 h의 전체 최대 노드 수는 2^h - 1이다."
+        }
+      ],
+      "key": {"en": "Depth 5 → 2^5 − 1 = 31", "ko": "깊이 5 → 2^5 − 1 = 31"},
+      "metrics": {"key": {"en": "Maximum", "ko": "최대"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": "1"}},
+        {"notes": {"s1a": "1", "s1b": "2"}},
+        {"notes": {"s1a": "1", "s1b": "2", "s1c": "4"}},
+        {"notes": {"s1a": "1", "s1b": "2", "s1c": "4", "s1d": "1 + 2 + 4 = 7"}}
+      ]
+    },
+    {
+      "short": {"en": "Kinds", "ko": "종류"},
+      "kind": "idea",
+      "title": {"en": "Full, complete, skewed", "ko": "정, 완전, 사향"},
+      "body": [
+        {
+          "en": "Full binary tree: every node has 0 or 2 children. Complete: all levels except the last are full, and the last is filled from the left.",
+          "ko": "정 이진 트리는 모든 노드의 자식이 0개 또는 2개이다. 완전 이진 트리는 마지막 레벨을 뺀 모든 레벨이 차 있고 마지막 레벨은 왼쪽부터 채워진다."
+        },
+        {"en": "Skewed: children are only on one side.", "ko": "사향 이진 트리는 한쪽으로만 자식이 있다."}
+      ],
+      "key": {"en": "Skewed = almost a list", "ko": "사향 = 거의 리스트"},
+      "metrics": {"k": {"en": "shape", "ko": "모양"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "0 or 2", "ko": "0 또는 2"}}},
+        {"notes": {"s2a": {"en": "0 or 2", "ko": "0 또는 2"}, "s2b": {"en": "from the left", "ko": "왼쪽부터"}}},
+        {
+          "notes": {
+            "s2a": {"en": "0 or 2", "ko": "0 또는 2"},
+            "s2b": {"en": "from the left", "ko": "왼쪽부터"},
+            "s2c": {"en": "one side", "ko": "한쪽만"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Preorder", "ko": "전위"},
+      "kind": "solution",
+      "title": {"en": "Root, left, right", "ko": "루트, 왼쪽, 오른쪽"},
+      "body": [
+        {"en": "Preorder visits the root first: root → left → right.", "ko": "전위 운행(Preorder)은 루트를 먼저 방문한다. 루트 → 왼쪽 → 오른쪽이다."},
+        {"en": "For A(B(D, E), C), it is A B D E C.", "ko": "A(B(D, E), C)이면 A B D E C이다."}
+      ],
+      "key": "A B D E C",
+      "metrics": {"key": {"en": "Preorder", "ko": "전위"}},
+      "show": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3a", "to": "s3c", "color": "blue"},
+        {"from": "s3b", "to": "s3d", "color": "green"},
+        {"from": "s3b", "to": "s3e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "1"}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": "2"}},
+        {"at": {"t1": ["s3d", 0]}, "notes": {"s3d": "3"}},
+        {"at": {"t1": ["s3b", 0]}},
+        {"at": {"t1": ["s3e", 0]}, "notes": {"s3e": "4"}},
+        {"at": {"t1": ["s3b", 0]}},
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": "5"}}
+      ]
+    },
+    {
+      "short": {"en": "Inorder", "ko": "중위"},
+      "kind": "solution",
+      "title": {"en": "Left, root, right", "ko": "왼쪽, 루트, 오른쪽"},
+      "body": [
+        {
+          "en": "Inorder visits the root in the middle: left → root → right.",
+          "ko": "중위 운행(Inorder)은 루트를 가운데 방문한다. 왼쪽 → 루트 → 오른쪽이다."
+        },
+        {"en": "For A(B(D, E), C), it is D B E A C.", "ko": "A(B(D, E), C)이면 D B E A C이다."}
+      ],
+      "key": "D B E A C",
+      "metrics": {"key": {"en": "Inorder", "ko": "중위"}},
+      "show": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4a", "to": "s4c", "color": "blue"},
+        {"from": "s4b", "to": "s4d", "color": "green"},
+        {"from": "s4b", "to": "s4e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s4a", 0]}},
+        {"at": {"t1": ["s4b", 0]}},
+        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": "1"}},
+        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": "2"}},
+        {"at": {"t1": ["s4e", 0]}, "notes": {"s4e": "3"}},
+        {"at": {"t1": ["s4b", 0]}},
+        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "4"}},
+        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": "5"}}
+      ]
+    },
+    {
+      "short": {"en": "Postorder", "ko": "후위"},
+      "kind": "solution",
+      "title": {"en": "Left, right, root", "ko": "왼쪽, 오른쪽, 루트"},
+      "body": [
+        {"en": "Postorder visits the root last: left → right → root.", "ko": "후위 운행(Postorder)은 루트를 마지막에 방문한다. 왼쪽 → 오른쪽 → 루트이다."},
+        {"en": "For A(B(D, E), C), it is D E B C A.", "ko": "A(B(D, E), C)이면 D E B C A이다."}
+      ],
+      "key": "D E B C A",
+      "metrics": {"key": {"en": "Postorder", "ko": "후위"}},
+      "show": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5a", "to": "s5c", "color": "blue"},
+        {"from": "s5b", "to": "s5d", "color": "green"},
+        {"from": "s5b", "to": "s5e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}},
+        {"at": {"t1": ["s5b", 0]}},
+        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": "1"}},
+        {"at": {"t1": ["s5b", 0]}},
+        {"at": {"t1": ["s5e", 0]}, "notes": {"s5e": "2"}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": "3"}},
+        {"at": {"t1": ["s5a", 0]}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": "4"}},
+        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": "5"}}
+      ]
+    },
+    {
+      "short": {"en": "Practice", "ko": "연습"},
+      "kind": "recap",
+      "title": "A(B(D), C(E(G, H), F))",
+      "body": [
+        {
+          "en": "D is the left child of B. Preorder: A B D C E G H F. Inorder: D B A G E H C F.",
+          "ko": "D는 B의 왼쪽 자식이다. 전위는 A B D C E G H F, 중위는 D B A G E H C F이다."
+        },
+        {
+          "en": "Postorder: D B G H E F C A. The name tells when the root is visited.",
+          "ko": "후위는 D B G H E F C A이다. 이름이 루트를 방문하는 때를 말해 준다."
+        }
+      ],
+      "key": {"en": "Pre: first, in: middle, post: last", "ko": "전위는 먼저, 중위는 가운데, 후위는 나중"},
+      "metrics": {"k": {"en": "root", "ko": "루트"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "first", "ko": "처음"}}},
+        {"notes": {"s6a": {"en": "first", "ko": "처음"}, "s6b": {"en": "middle", "ko": "가운데"}}},
+        {"notes": {"s6a": {"en": "first", "ko": "처음"}, "s6b": {"en": "middle", "ko": "가운데"}, "s6c": {"en": "last", "ko": "마지막"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "What is the maximum number of nodes in a binary tree of depth 4 (root = level 1)?",
+        "ko": "깊이가 4인 이진 트리의 최대 노드 수는? (루트 = 레벨 1)"
+      },
+      "choices": ["8", "15", "16", "31"],
+      "answer": 1,
+      "why": "2^4 − 1 = 15"
+    },
+    {
+      "q": {"en": "For A(B(D, E), C), what is the postorder?", "ko": "A(B(D, E), C)의 후위 운행 결과는?"},
+      "choices": ["A B D E C", "D B E A C", "D E B C A", "C E D B A"],
+      "answer": 2,
+      "why": {"en": "The root comes last.", "ko": "루트가 마지막이다."}
+    }
+  ]
+}

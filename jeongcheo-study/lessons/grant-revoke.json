@@ -1,0 +1,144 @@
+{
+  "id": "grant-revoke",
+  "title": {"en": "GRANT and REVOKE", "ko": "GRANT와 REVOKE"},
+  "subtitle": {"en": "Give and take back permissions", "ko": "권한을 주고 거둔다"},
+  "learn": [
+    {"en": "Object and system privileges", "ko": "객체 권한과 시스템 권한"},
+    {"en": "GRANT and its option", "ko": "GRANT와 옵션"},
+    {"en": "REVOKE and CASCADE", "ko": "REVOKE와 CASCADE"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Object", "ko": "객체 권한"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "System", "ko": "시스템 권한"}, "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "GRANT", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "kim", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "kim", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "lee", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "kim", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "lee", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "SELECT", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "GRANT", "color": "red", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "SELECT", "color": "orange"}, {"id": "t2", "label": {"en": "revoke", "ko": "회수"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "DCL",
+      "kind": "idea",
+      "title": {"en": "Protect the data", "ko": "데이터를 지킨다"},
+      "body": [
+        {
+          "en": "DCL controls user permissions and security to prevent leakage and damage. The DBA performs it.",
+          "ko": "DCL은 사용자의 권한과 보안을 제어하여 유출과 손상을 막는다. DBA가 수행한다."
+        },
+        {
+          "en": "Object privileges are SELECT, INSERT, UPDATE, and DELETE. System privileges are CREATE SESSION (connect), CREATE TABLE, SEQUENCE, VIEW, and PROCEDURE.",
+          "ko": "객체 권한은 SELECT, INSERT, UPDATE, DELETE이고, 시스템 권한은 CREATE SESSION(접속), CREATE TABLE, SEQUENCE, VIEW, PROCEDURE이다."
+        }
+      ],
+      "key": {"en": "Object: a table. System: the DBMS.", "ko": "객체 권한은 테이블, 시스템 권한은 DBMS"},
+      "metrics": {"k": {"en": "privilege", "ko": "권한"}},
+      "show": ["s1a", "s1b"],
+      "frames": [{"notes": {"s1a": "SELECT"}}, {"notes": {"s1a": "SELECT", "s1b": "CREATE SESSION"}}]
+    },
+    {
+      "short": "GRANT",
+      "kind": "solution",
+      "title": {"en": "Give it to a user", "ko": "사용자에게 준다"},
+      "body": [
+        {
+          "en": "GRANT SELECT, INSERT ON student TO kim; gives an object privilege. GRANT CREATE SESSION TO kim; gives a system privilege.",
+          "ko": "GRANT SELECT, INSERT ON 학생 TO kim;은 객체 권한을, GRANT CREATE SESSION TO kim;은 시스템 권한을 준다."
+        },
+        {"en": "The DBA or the owner of the object can grant it.", "ko": "DBA나 객체의 소유자가 부여할 수 있다."}
+      ],
+      "key": {"en": "GRANT privilege ON object TO user", "ko": "GRANT 권한 ON 객체 TO 사용자"},
+      "metrics": {"key": "GRANT"},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "owner", "ko": "소유자"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "SELECT"}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "can read", "ko": "조회 가능"}}}
+      ]
+    },
+    {
+      "short": "WITH GRANT OPTION",
+      "kind": "solution",
+      "title": {"en": "Pass it on", "ko": "다시 나눠 준다"},
+      "body": [
+        {"en": "GRANT SELECT ON student TO kim WITH GRANT OPTION;", "ko": "GRANT SELECT ON 학생 TO kim WITH GRANT OPTION;"},
+        {
+          "en": "Kim can give the received privilege to other users such as lee.",
+          "ko": "kim은 받은 권한을 lee 같은 다른 사용자에게 다시 부여할 수 있다."
+        }
+      ],
+      "key": "DBA → kim → lee",
+      "metrics": {"key": "GRANT OPTION"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "red"}, {"from": "s3b", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "grants", "ko": "부여"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "grants again", "ko": "다시 부여"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "received", "ko": "받음"}}}
+      ]
+    },
+    {
+      "short": "REVOKE CASCADE",
+      "kind": "solution",
+      "title": {"en": "Take back in a chain", "ko": "연쇄로 거둔다"},
+      "body": [
+        {
+          "en": "REVOKE SELECT ON student FROM kim CASCADE; also cancels the privilege kim gave to lee.",
+          "ko": "REVOKE SELECT ON 학생 FROM kim CASCADE;는 kim이 lee에게 준 권한까지 연쇄로 취소한다."
+        },
+        {"en": "GRANT goes with TO, and REVOKE goes with FROM.", "ko": "GRANT는 TO, REVOKE는 FROM과 짝이다."}
+      ],
+      "key": {"en": "kim and lee both lose it", "ko": "kim과 lee 모두 잃는다"},
+      "metrics": {"key": "REVOKE"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "red"}, {"from": "s4b", "to": "s4c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "REVOKE"}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "lost", "ko": "회수"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "lost too", "ko": "함께 회수"}}}
+      ]
+    },
+    {
+      "short": "GRANT OPTION FOR",
+      "kind": "recap",
+      "title": {"en": "Only the right to pass on", "ko": "나눠 줄 권한만"},
+      "body": [
+        {
+          "en": "REVOKE GRANT OPTION FOR SELECT ON student FROM kim; takes back only the right to grant to others.",
+          "ko": "REVOKE GRANT OPTION FOR SELECT ON 학생 FROM kim;은 다른 사용자에게 부여할 수 있는 권한만 거둔다."
+        },
+        {"en": "Kim can still use SELECT.", "ko": "kim은 여전히 SELECT를 쓸 수 있다."}
+      ],
+      "key": {"en": "SELECT stays, granting stops", "ko": "SELECT는 유지, 부여는 불가"},
+      "metrics": {"k": "kim"},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "still ok", "ko": "유지"}}},
+        {"notes": {"s5a": {"en": "still ok", "ko": "유지"}, "s5b": {"en": "revoked", "ko": "회수"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which option lets a user pass on a received privilege?", "ko": "받은 권한을 다른 사용자에게 부여할 수 있게 하는 옵션은?"},
+      "choices": ["CASCADE", "WITH GRANT OPTION", "WITH CHECK OPTION", "RESTRICT"],
+      "answer": 1,
+      "why": {"en": "It is added at the end of GRANT.", "ko": "GRANT 끝에 붙인다."}
+    },
+    {
+      "q": {"en": "Which is the correct statement for taking back a privilege?", "ko": "권한을 회수하는 올바른 문장은?"},
+      "choices": ["REVOKE SELECT ON t TO kim", "REVOKE SELECT ON t FROM kim", "GRANT SELECT ON t FROM kim", "DROP SELECT ON t FROM kim"],
+      "answer": 1,
+      "why": {"en": "REVOKE goes with FROM.", "ko": "REVOKE는 FROM과 짝이다."}
+    }
+  ]
+}

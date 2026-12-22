@@ -1,0 +1,127 @@
+{
+  "id": "graph-representation",
+  "title": {"en": "Representing Graphs", "ko": "그래프의 표현"},
+  "subtitle": {"en": "Matrix or list", "ko": "행렬로, 또는 리스트로"},
+  "learn": [
+    {"en": "Adjacency matrix", "ko": "인접 행렬"},
+    {"en": "Symmetry of undirected graphs", "ko": "무방향 그래프의 대칭"},
+    {"en": "Adjacency list", "ko": "인접 리스트"},
+    {"en": "When to use which", "ko": "선택 기준"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Row 1", "ko": "1행"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Row 2", "ko": "2행"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Row 3", "ko": "3행"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "A12", "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": "A21", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Vertex 1", "ko": "정점 1"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "2", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "4", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Matrix", "ko": "인접 행렬"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "List", "ko": "인접 리스트"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "next", "ko": "다음"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Matrix", "ko": "인접 행렬"},
+      "kind": "idea",
+      "title": {"en": "1 if connected, 0 if not", "ko": "이어지면 1, 아니면 0"},
+      "body": [
+        {
+          "en": "An adjacency matrix is a two-dimensional array. Aij is 1 if there is an edge from Vi to Vj.",
+          "ko": "인접 행렬은 2차원 배열이다. Vi에서 Vj로 가는 간선이 있으면 Aij가 1이다."
+        },
+        {"en": "For 1 → 2 → 3, A12 = 1 and A23 = 1, and the rest are 0.", "ko": "1 → 2 → 3이면 A12 = 1, A23 = 1이고 나머지는 0이다."}
+      ],
+      "key": "A12 = 1, A13 = 0",
+      "metrics": {"key": {"en": "Matrix", "ko": "행렬"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": "0 1 0"}},
+        {"notes": {"s1a": "0 1 0", "s1b": "0 0 1"}},
+        {"notes": {"s1a": "0 1 0", "s1b": "0 0 1", "s1c": "0 0 0"}}
+      ]
+    },
+    {
+      "short": {"en": "Symmetry", "ko": "대칭"},
+      "kind": "idea",
+      "title": {"en": "Undirected is symmetric", "ko": "무방향이면 대칭이다"},
+      "body": [
+        {
+          "en": "In an undirected graph Aij = Aji, so the matrix is symmetric about the diagonal.",
+          "ko": "무방향 그래프는 Aij = Aji이므로 대각선을 기준으로 대칭이다."
+        },
+        {"en": "The sum of a row is the degree of the vertex.", "ko": "한 행의 합은 그 정점의 차수이다."}
+      ],
+      "key": "A12 = A21",
+      "metrics": {"key": {"en": "Symmetry", "ko": "대칭"}},
+      "show": ["s2a", "s2b"],
+      "frames": [{"notes": {"s2a": "1"}}, {"notes": {"s2a": "1", "s2b": "1"}}]
+    },
+    {
+      "short": {"en": "List", "ko": "인접 리스트"},
+      "kind": "idea",
+      "title": {"en": "Only the neighbors", "ko": "이웃만 적는다"},
+      "body": [
+        {
+          "en": "An adjacency list stores only the connected vertices of each vertex in a linked list.",
+          "ko": "인접 리스트는 정점마다 연결된 정점만 연결 리스트로 저장한다."
+        },
+        {"en": "If 1 is connected to 2 and 4: 1 → 2 → 4.", "ko": "1이 2, 4와 연결되면 1 → 2 → 4이다."}
+      ],
+      "key": "1 → 2 → 4",
+      "metrics": {"key": {"en": "List", "ko": "리스트"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "head", "ko": "시작"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "neighbor", "ko": "이웃"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "neighbor", "ko": "이웃"}}}
+      ]
+    },
+    {
+      "short": {"en": "Choose", "ko": "선택"},
+      "kind": "recap",
+      "title": {"en": "Many edges, or few", "ko": "간선이 많은가, 적은가"},
+      "body": [
+        {
+          "en": "Matrix: whether an edge exists is known in O(1) and implementation is simple, but n^2 space is needed and a sparse graph wastes memory. It suits few vertices and many edges.",
+          "ko": "행렬은 간선이 있는지 O(1)에 알고 구현이 단순하지만 n^2 공간이 필요해 희소 그래프에서는 메모리를 낭비한다. 노드가 적고 간선이 많을 때 유리하다."
+        },
+        {"en": "List: it suits many vertices and few edges.", "ko": "리스트는 노드가 많고 간선이 적을 때 유리하다."}
+      ],
+      "key": {"en": "Dense: matrix. Sparse: list.", "ko": "빽빽하면 행렬, 성기면 리스트"},
+      "metrics": {"k": {"en": "good for", "ko": "유리"}},
+      "show": ["s4a", "s4b"],
+      "frames": [
+        {"notes": {"s4a": {"en": "many edges", "ko": "간선 많음"}}},
+        {"notes": {"s4a": {"en": "many edges", "ko": "간선 많음"}, "s4b": {"en": "few edges", "ko": "간선 적음"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is an advantage of the adjacency matrix?", "ko": "인접 행렬의 장점은?"},
+      "choices": [
+        {"en": "Little memory", "ko": "메모리를 적게 쓴다"},
+        {"en": "Checking an edge takes O(1)", "ko": "간선의 존재를 O(1)에 확인한다"},
+        {"en": "Good for sparse graphs", "ko": "희소 그래프에 유리하다"},
+        {"en": "It uses linked lists", "ko": "연결 리스트를 쓴다"}
+      ],
+      "answer": 1,
+      "why": {"en": "Just look at Aij.", "ko": "Aij만 보면 된다."}
+    },
+    {
+      "q": {"en": "In an undirected graph, what is the adjacency matrix like?", "ko": "무방향 그래프의 인접 행렬은 어떤 모양인가?"},
+      "choices": [
+        {"en": "All 0", "ko": "모두 0"},
+        {"en": "Symmetric", "ko": "대칭"},
+        {"en": "Only one row", "ko": "한 행만 있음"},
+        {"en": "Always all 1", "ko": "항상 모두 1"}
+      ],
+      "answer": 1,
+      "why": "Aij = Aji"
+    }
+  ]
+}

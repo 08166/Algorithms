@@ -1,0 +1,182 @@
+{
+  "id": "sorting-overview",
+  "title": {"en": "Overview of Sorting", "ko": "정렬의 개요"},
+  "subtitle": {"en": "Put in order by a standard", "ko": "기준에 따라 줄을 세운다"},
+  "learn": [
+    {"en": "Internal and external sorting", "ko": "내부 정렬과 외부 정렬"},
+    {"en": "Classification by method", "ko": "방식별 분류"},
+    {"en": "Stability", "ko": "안정성"},
+    {"en": "Time complexity", "ko": "시간 복잡도"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": "5 3 4 1 2", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Sort", "ko": "정렬"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": "1 2 3 4 5", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Internal", "ko": "내부 정렬"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "External", "ko": "외부 정렬"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Shell", "ko": "쉘"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Quick", "ko": "퀵"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Radix", "ko": "기수"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Bubble", "ko": "버블"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Merge", "ko": "병합"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Quick", "ko": "퀵"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "n²", "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": "n log n", "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "What to consider", "ko": "고를 때 볼 것"},
+      "body": [
+        {
+          "en": "Sorting rearranges data by a specific standard, ascending or descending.",
+          "ko": "정렬은 데이터를 특정 기준에 따라 오름차순이나 내림차순으로 다시 나열하는 것이다."
+        },
+        {
+          "en": "Consider the amount of data, its initial arrangement, the distribution of key values, and the characteristics of the computer system.",
+          "ko": "데이터의 양, 초기 배열 상태, 키값의 분포 상태, 컴퓨터 시스템의 특성을 고려해 고른다."
+        }
+      ],
+      "key": "5 3 4 1 2 → 1 2 3 4 5",
+      "metrics": {"key": {"en": "Sorting", "ko": "정렬"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "orange"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "before", "ko": "전"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "standard", "ko": "기준"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "after", "ko": "후"}}}
+      ]
+    },
+    {
+      "short": {"en": "Internal, external", "ko": "내부, 외부"},
+      "kind": "idea",
+      "title": {"en": "In memory, or on disk", "ko": "메모리 안에서, 디스크에서"},
+      "body": [
+        {
+          "en": "Internal sorting is done in main memory: small data, fast, direct access.",
+          "ko": "내부 정렬은 주기억장치 안에서 한다. 데이터가 적을 때 쓰고 빠르다."
+        },
+        {
+          "en": "External sorting uses auxiliary storage for large data. Input and output speed decides performance.",
+          "ko": "외부 정렬은 보조기억장치를 써서 대용량을 정렬한다. 입출력 속도가 성능을 좌우한다."
+        }
+      ],
+      "key": {"en": "Small: internal. Large: external.", "ko": "적으면 내부, 많으면 외부"},
+      "metrics": {"k": {"en": "place", "ko": "장소"}},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": {"en": "memory", "ko": "메모리"}}},
+        {"notes": {"s2a": {"en": "memory", "ko": "메모리"}, "s2b": {"en": "disk, tape", "ko": "디스크, 테이프"}}}
+      ]
+    },
+    {
+      "short": {"en": "Methods", "ko": "방식별 분류"},
+      "kind": "idea",
+      "title": {"en": "Insert, exchange, select, distribute, merge", "ko": "삽입, 교환, 선택, 분배, 병합"},
+      "body": [
+        {
+          "en": "Insertion: insertion, shell. Exchange: selection, bubble, quick. Selection: heap. Distribution: radix. Merging: 2-way merge.",
+          "ko": "삽입 방식은 삽입, 쉘, 교환 방식은 선택, 버블, 퀵, 선택 방식은 힙, 분배 방식은 기수, 병합 방식은 2-way 병합 정렬이다."
+        },
+        {
+          "en": "External: 2-way and m-way for disks; balanced, oscillating, cascade, and polyphase merging for tapes.",
+          "ko": "외부 정렬은 디스크에 2-way, m-way 병합, 테이프에 균형, 진동(Oscillating), 계단식(Cascade), 다단계(Polyphase) 병합을 쓴다."
+        }
+      ],
+      "key": {"en": "Shell belongs to insertion", "ko": "쉘은 삽입 방식"},
+      "metrics": {"k": {"en": "method", "ko": "방식"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": {"en": "insertion", "ko": "삽입"}}},
+        {"notes": {"s3a": {"en": "insertion", "ko": "삽입"}, "s3b": {"en": "exchange", "ko": "교환"}}},
+        {
+          "notes": {"s3a": {"en": "insertion", "ko": "삽입"}, "s3b": {"en": "exchange", "ko": "교환"}, "s3c": {"en": "selection", "ko": "선택"}}
+        },
+        {
+          "notes": {
+            "s3a": {"en": "insertion", "ko": "삽입"},
+            "s3b": {"en": "exchange", "ko": "교환"},
+            "s3c": {"en": "selection", "ko": "선택"},
+            "s3d": {"en": "distribution", "ko": "분배"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Stability", "ko": "안정성"},
+      "kind": "idea",
+      "title": {"en": "Do equal keys keep their order?", "ko": "같은 키의 순서가 유지되나"},
+      "body": [
+        {
+          "en": "A stable sort keeps the original order of elements with the same key: A1, A2 stay A1, A2.",
+          "ko": "안정 정렬은 키가 같은 원소의 원래 순서를 유지한다. A1, A2가 그대로 A1, A2이다."
+        },
+        {
+          "en": "Stable: bubble, insertion, merge, radix. Unstable: selection, shell, quick, heap. It matters when sorting by several keys.",
+          "ko": "안정은 버블, 삽입, 병합, 기수, 불안정은 선택, 쉘, 퀵, 힙이다. 여러 키로 정렬할 때 중요하다."
+        }
+      ],
+      "key": {"en": "A1 A2 → A1 A2 (stable)", "ko": "A1 A2 → A1 A2 (안정)"},
+      "metrics": {"key": {"en": "Stable", "ko": "안정"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "stable", "ko": "안정"}}},
+        {"notes": {"s4a": {"en": "stable", "ko": "안정"}, "s4b": {"en": "stable", "ko": "안정"}}},
+        {
+          "notes": {"s4a": {"en": "stable", "ko": "안정"}, "s4b": {"en": "stable", "ko": "안정"}, "s4c": {"en": "unstable", "ko": "불안정"}}
+        },
+        {
+          "notes": {
+            "s4a": {"en": "stable", "ko": "안정"},
+            "s4b": {"en": "stable", "ko": "안정"},
+            "s4c": {"en": "unstable", "ko": "불안정"},
+            "s4d": {"en": "unstable", "ko": "불안정"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Complexity", "ko": "시간 복잡도"},
+      "kind": "recap",
+      "title": {"en": "From slow to fast", "ko": "느린 것에서 빠른 것으로"},
+      "body": [
+        {
+          "en": "O(n^2): bubble, selection, insertion. Improved: shell. O(n log n): quick (average), merge, heap. Special: radix.",
+          "ko": "O(n^2)은 버블, 선택, 삽입이다. 개선형은 쉘, O(n log n)은 퀵(평균), 병합, 힙, 특수형은 기수이다."
+        },
+        {
+          "en": "With 1,000 items, n^2 is 1,000,000 and n log n is about 10,000.",
+          "ko": "1,000개이면 n^2은 1,000,000이고 n log n은 약 10,000이다."
+        }
+      ],
+      "key": {"en": "n = 1,000: 1,000,000 or 10,000", "ko": "n = 1,000: 1,000,000과 10,000"},
+      "metrics": {"key": "O( )"},
+      "show": ["s5a", "s5b"],
+      "frames": [{"notes": {"s5a": "1,000,000"}}, {"notes": {"s5a": "1,000,000", "s5b": "10,000"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is an external sorting technique?", "ko": "외부 정렬 기법은?"},
+      "choices": [
+        {"en": "Quick", "ko": "퀵"},
+        {"en": "Heap", "ko": "힙"},
+        {"en": "Polyphase merge", "ko": "다단계 병합"},
+        {"en": "Insertion", "ko": "삽입"}
+      ],
+      "answer": 2,
+      "why": {"en": "It uses tapes.", "ko": "테이프를 이용한다."}
+    },
+    {
+      "q": {"en": "Which is a stable sort?", "ko": "안정 정렬은?"},
+      "choices": [{"en": "Selection", "ko": "선택"}, {"en": "Quick", "ko": "퀵"}, {"en": "Heap", "ko": "힙"}, {"en": "Merge", "ko": "병합"}],
+      "answer": 3,
+      "why": {"en": "Bubble, insertion, and radix are also stable.", "ko": "버블, 삽입, 기수도 안정 정렬이다."}
+    }
+  ]
+}

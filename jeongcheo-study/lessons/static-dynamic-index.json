@@ -1,0 +1,141 @@
+{
+  "id": "static-dynamic-index",
+  "title": {"en": "Static & Dynamic Indexing", "ko": "정적 인덱싱과 동적 인덱싱"},
+  "subtitle": {"en": "Is the structure fixed, or does it grow?", "ko": "구조가 고정인가, 자라는가"},
+  "learn": [{"en": "Static indexing", "ko": "정적 인덱싱"}, {"en": "Dynamic indexing", "ko": "동적 인덱싱"}, {"en": "Comparison", "ko": "비교"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s1b", "label": {"en": "Block 1", "ko": "블록 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s1c", "label": {"en": "Block 2", "ko": "블록 2"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s2a", "label": "35, 36, 37", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Block", "ko": "블록"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Full block", "ko": "꽉 찬 블록"}, "color": "orange", "x": 0, "y": 0},
+    {"id": "s3b", "label": {"en": "New block", "ko": "새 블록"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": {"en": "Block", "ko": "기존 블록"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": {"en": "Static", "ko": "정적"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Dynamic", "ko": "동적"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"},
+    {"id": "t2", "label": "37", "color": "orange"},
+    {"id": "t3", "label": {"en": "split", "ko": "분할"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Static", "ko": "정적"},
+      "kind": "idea",
+      "title": {"en": "The structure stays", "ko": "구조는 그대로"},
+      "body": [
+        {
+          "en": "In static indexing, the contents of the index may change, but its structure does not. The indexed sequential file is typical.",
+          "ko": "정적 인덱싱은 인덱스의 내용이 바뀌어도 구조는 그대로이다. 색인 순차 파일이 대표적이다."
+        },
+        {
+          "en": "The index and data are separate files. It suits data that changes little.",
+          "ko": "인덱스와 데이터는 별도의 파일이다. 변경이 적은 데이터에 알맞다."
+        }
+      ],
+      "key": {"en": "Contents change, frame does not", "ko": "내용은 바뀌고 틀은 그대로"},
+      "metrics": {"key": {"en": "Static", "ko": "정적"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "purple"}, {"from": "s1a", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "fixed", "ko": "고정"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "10 ~ 30"}},
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "40 ~ 60"}}
+      ]
+    },
+    {
+      "short": {"en": "Problem", "ko": "문제"},
+      "kind": "problem",
+      "title": {"en": "Many insertions, slower", "ko": "많이 넣으면 느려진다"},
+      "body": [
+        {
+          "en": "With many insertions and deletions, the index and data no longer match well, and performance falls.",
+          "ko": "삽입과 삭제가 많으면 인덱스와 데이터가 어긋나 성능이 떨어진다."
+        },
+        {"en": "It must be reorganized regularly.", "ko": "주기적으로 재구성해야 한다."}
+      ],
+      "key": {"en": "Overflow ↑ → speed ↓", "ko": "오버플로우 ↑ → 속도 ↓"},
+      "metrics": {"key": {"en": "Reorganize", "ko": "재구성"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "insert", "ko": "삽입"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "full", "ko": "가득 참"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "slower", "ko": "느려짐"}}}
+      ]
+    },
+    {
+      "short": {"en": "Dynamic", "ko": "동적"},
+      "kind": "solution",
+      "title": {"en": "Split when full", "ko": "가득 차면 나눈다"},
+      "body": [
+        {
+          "en": "In dynamic indexing, empty space is prepared in advance, and a full block is split automatically.",
+          "ko": "동적 인덱싱은 빈 공간을 미리 준비하고, 블록이 꽉 차면 자동으로 분할한다."
+        },
+        {
+          "en": "The structure adjusts to the amount of data. The virtual storage access method (VSAM) is typical.",
+          "ko": "데이터 양에 맞춰 구조가 조정된다. 가상 기억 접근 방식(VSAM)이 대표적이다."
+        }
+      ],
+      "key": {"en": "Full → split", "ko": "가득 참 → 분할"},
+      "metrics": {"key": {"en": "Split", "ko": "분할"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3a", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": "+ 37"}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": {"en": "half", "ko": "절반"}}},
+        {"at": {"t3": ["s3a", 0]}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "half", "ko": "절반"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Few changes, or many", "ko": "변경이 적은가, 많은가"},
+      "body": [
+        {
+          "en": "Static: fixed structure, indexed sequential, regular reorganization, good for few changes.",
+          "ko": "정적은 구조가 고정되고, 색인 순차 파일이며, 재구성이 필요하고, 변경이 적을 때 유리하다."
+        },
+        {
+          "en": "Dynamic: changing structure, VSAM, automatic split and merge, good for large databases with many changes.",
+          "ko": "동적은 구조가 변하고, VSAM이며, 자동으로 분할하고 병합하며, 변경이 많은 대규모 데이터베이스에 유리하다."
+        }
+      ],
+      "key": {"en": "Static: ISAM. Dynamic: VSAM.", "ko": "정적은 ISAM, 동적은 VSAM"},
+      "metrics": {"k": {"en": "example", "ko": "예"}},
+      "show": ["s4a", "s4b"],
+      "frames": [{"notes": {"s4a": "ISAM"}}, {"notes": {"s4a": "ISAM", "s4b": "VSAM"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which indexing splits a full block automatically?", "ko": "가득 찬 블록을 자동으로 분할하는 인덱싱은?"},
+      "choices": [
+        {"en": "Static", "ko": "정적 인덱싱"},
+        {"en": "Dynamic", "ko": "동적 인덱싱"},
+        {"en": "Trie", "ko": "트라이 색인"},
+        {"en": "Inverted", "ko": "역파일"}
+      ],
+      "answer": 1,
+      "why": {"en": "VSAM is typical.", "ko": "VSAM이 대표적이다."}
+    },
+    {
+      "q": {"en": "Which is a feature of static indexing?", "ko": "정적 인덱싱의 특징은?"},
+      "choices": [
+        {"en": "The structure changes with the data.", "ko": "구조가 데이터에 따라 바뀐다."},
+        {"en": "The index structure is fixed.", "ko": "인덱스의 구조가 고정된다."},
+        {"en": "No reorganization is needed.", "ko": "재구성이 필요 없다."},
+        {"en": "It suits frequent insertion.", "ko": "삽입이 많을 때 유리하다."}
+      ],
+      "answer": 1,
+      "why": {"en": "Only its contents change.", "ko": "내용만 바뀐다."}
+    }
+  ]
+}

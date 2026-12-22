@@ -1,0 +1,189 @@
+{
+  "id": "view",
+  "title": {"en": "View", "ko": "뷰"},
+  "subtitle": {"en": "A virtual table without data", "ko": "데이터가 없는 가상 테이블"},
+  "learn": [
+    {"en": "Concept of a view", "ko": "뷰의 개념"},
+    {"en": "Features of a view", "ko": "뷰의 특징"},
+    {"en": "Pros and cons", "ko": "장단점"},
+    {"en": "Materialized view", "ko": "머티리얼라이즈드 뷰"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "View", "ko": "뷰"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "ALTER VIEW", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": "DROP VIEW", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": "CREATE VIEW", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Table", "ko": "테이블"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "View 1", "ko": "뷰 1"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "View 2", "ko": "뷰 2"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Independence", "ko": "독립성"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Security", "ko": "보안성"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Convenience", "ko": "편의성"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "DML", "ko": "DML 제약"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "View", "ko": "일반 뷰"}, "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Materialized", "ko": "머티리얼"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "A window onto the table", "ko": "테이블을 보는 창문"},
+      "body": [
+        {
+          "en": "A view is a virtual table derived from base tables. It stores no actual data, only the definition.",
+          "ko": "뷰는 기본 테이블에서 유도된 가상 테이블이다. 실제 데이터는 저장하지 않고 정의만 저장한다."
+        },
+        {"en": "It is queried with SELECT like an ordinary table.", "ko": "일반 테이블처럼 SELECT로 조회한다."}
+      ],
+      "key": {"en": "Table → view → user", "ko": "테이블 → 뷰 → 사용자"},
+      "metrics": {"key": {"en": "View", "ko": "뷰"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "green"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "real data", "ko": "실제 데이터"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "definition", "ko": "정의"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "sees", "ko": "조회"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features 1", "ko": "특징 1"},
+      "kind": "idea",
+      "title": {"en": "No ALTER VIEW", "ko": "ALTER VIEW는 없다"},
+      "body": [
+        {
+          "en": "A view is made with CREATE VIEW. Standard SQL has no ALTER VIEW for changing its definition, so it is dropped and created again.",
+          "ko": "뷰는 CREATE VIEW로 만든다. 표준 SQL에는 뷰의 정의를 바꾸는 ALTER VIEW가 없으므로 DROP한 뒤 다시 CREATE한다."
+        },
+        {
+          "en": "A view can be based on another view (nesting). Insertion, update, and deletion are restricted.",
+          "ko": "뷰를 바탕으로 다른 뷰를 만들 수 있다(중첩). 삽입, 갱신, 삭제에는 제약이 있다."
+        }
+      ],
+      "key": "DROP → CREATE",
+      "metrics": {"key": {"en": "Redefine", "ko": "재정의"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "not allowed", "ko": "불가"}}},
+        {"notes": {"s2a": {"en": "not allowed", "ko": "불가"}, "s2b": {"en": "delete", "ko": "삭제"}}},
+        {
+          "notes": {
+            "s2a": {"en": "not allowed", "ko": "불가"},
+            "s2b": {"en": "delete", "ko": "삭제"},
+            "s2c": {"en": "make again", "ko": "다시 생성"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Features 2", "ko": "특징 2"},
+      "kind": "idea",
+      "title": {"en": "Remove the base, lose the view", "ko": "바탕이 사라지면 뷰도 사라진다"},
+      "body": [
+        {
+          "en": "If a view is removed, other views defined on it are also deleted.",
+          "ko": "뷰 하나를 제거하면 그 뷰를 바탕으로 정의된 다른 뷰도 함께 삭제된다."
+        },
+        {"en": "If the base table is removed, the view is removed automatically.", "ko": "기본 테이블이 제거되면 뷰도 자동으로 제거된다."}
+      ],
+      "key": {"en": "Table → view 1 → view 2", "ko": "테이블 → 뷰 1 → 뷰 2"},
+      "metrics": {"key": {"en": "Chain", "ko": "연쇄"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "red"}, {"from": "s3b", "to": "s3c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": "DROP"}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "deleted", "ko": "삭제"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "deleted", "ko": "삭제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pros and cons", "ko": "장단점"},
+      "kind": "idea",
+      "title": {"en": "Safe and simple, but limited", "ko": "안전하고 편하지만 제약이 있다"},
+      "body": [
+        {
+          "en": "Logical data independence, security (only necessary rows and columns are shown), consistency, and convenience (complex SQL becomes simple) are its strengths.",
+          "ko": "논리적 데이터 독립성, 보안성(필요한 행과 열만 보여 준다), 일관성, 편의성(복잡한 SQL이 단순해진다)이 장점이다."
+        },
+        {
+          "en": "Its weaknesses are that ALTER VIEW is impossible and that DML is restricted, especially for a view based on several tables.",
+          "ko": "ALTER VIEW를 쓸 수 없고, 특히 여러 테이블로 만든 뷰는 DML에 제약이 있는 것이 단점이다."
+        }
+      ],
+      "key": {"en": "The pay column is hidden", "ko": "급여 열을 숨긴다"},
+      "metrics": {"key": {"en": "Security", "ko": "보안성"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "structure", "ko": "구조 변경"}}},
+        {"notes": {"s4a": {"en": "structure", "ko": "구조 변경"}, "s4b": {"en": "hide", "ko": "숨기기"}}},
+        {
+          "notes": {
+            "s4a": {"en": "structure", "ko": "구조 변경"},
+            "s4b": {"en": "hide", "ko": "숨기기"},
+            "s4c": {"en": "simple SQL", "ko": "간단한 SQL"}
+          }
+        },
+        {
+          "notes": {
+            "s4a": {"en": "structure", "ko": "구조 변경"},
+            "s4b": {"en": "hide", "ko": "숨기기"},
+            "s4c": {"en": "simple SQL", "ko": "간단한 SQL"},
+            "s4d": {"en": "limited", "ko": "제한"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Materialized", "ko": "머티리얼라이즈드 뷰"},
+      "kind": "recap",
+      "title": {"en": "A view with stored results", "ko": "결과를 저장해 둔 뷰"},
+      "body": [
+        {
+          "en": "An ordinary view runs the query dynamically each time. A materialized view stores the result physically like a table.",
+          "ko": "일반 뷰는 실행할 때마다 질의를 동적으로 수행한다. 머티리얼라이즈드 뷰는 결과를 테이블처럼 물리적으로 저장한다."
+        },
+        {
+          "en": "Access is fast, so it is used to optimize complex queries in a data warehouse, but it must be refreshed.",
+          "ko": "접근 속도가 빨라 데이터 웨어하우스의 복잡한 질의를 최적화하는 데 쓰지만, 갱신해 주어야 한다."
+        }
+      ],
+      "key": {"en": "Stored → fast", "ko": "저장해 두어 빠르다"},
+      "metrics": {"key": {"en": "Materialized", "ko": "머티리얼라이즈드"}},
+      "show": ["s5a", "s5b"],
+      "frames": [
+        {"notes": {"s5a": {"en": "runs each time", "ko": "매번 실행"}}},
+        {"notes": {"s5a": {"en": "runs each time", "ko": "매번 실행"}, "s5b": {"en": "stored", "ko": "저장됨"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is correct about a view?", "ko": "뷰에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It stores actual data.", "ko": "실제 데이터를 저장한다."},
+        {"en": "Its definition is changed with ALTER VIEW.", "ko": "ALTER VIEW로 정의를 바꾼다."},
+        {"en": "It is a virtual table.", "ko": "가상 테이블이다."},
+        {"en": "DML has no restriction.", "ko": "DML에 제약이 없다."}
+      ],
+      "answer": 2,
+      "why": {"en": "Only the definition is stored.", "ko": "정의만 저장한다."}
+    },
+    {
+      "q": {"en": "Which view stores the result physically?", "ko": "결과를 물리적으로 저장하는 뷰는?"},
+      "choices": [
+        {"en": "Nested view", "ko": "중첩 뷰"},
+        {"en": "Materialized view", "ko": "머티리얼라이즈드 뷰"},
+        {"en": "System catalog", "ko": "시스템 카탈로그"},
+        {"en": "Index", "ko": "인덱스"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is faster than running the query each time.", "ko": "매번 질의를 수행하는 것보다 빠르다."}
+    }
+  ]
+}

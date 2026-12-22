@@ -1,0 +1,188 @@
+{
+  "id": "insert-update-delete",
+  "title": "INSERT, UPDATE, DELETE",
+  "subtitle": {"en": "Change the contents", "ko": "내용을 바꾼다"},
+  "learn": [
+    {"en": "INSERT INTO", "ko": "INSERT INTO"},
+    {"en": "UPDATE SET", "ko": "UPDATE SET"},
+    {"en": "DELETE FROM", "ko": "DELETE FROM"},
+    {"en": "When WHERE is omitted", "ko": "WHERE를 생략하면"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "2703, Park", "ko": "2703, 박지훈"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "INSERT", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "ID", "ko": "학번"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Course no.", "ko": "과목번호"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Grade", "ko": "학점"}, "color": "gray", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Score", "ko": "점수"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "2703", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "UPDATE", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": "2703", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "2701", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "2702", "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "2703", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "2701", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "2702", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "2703", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "INSERT", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "UPDATE", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "DELETE", "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t1", "label": "2703", "color": "orange"}],
+  "steps": [
+    {
+      "short": "INSERT INTO",
+      "kind": "solution",
+      "title": {"en": "Add a new row", "ko": "새 행을 넣는다"},
+      "body": [
+        {
+          "en": "INSERT INTO student (ID, name, year) VALUES (2703, 'Park', 1);",
+          "ko": "INSERT INTO 학생 (학번, 이름, 학년) VALUES (2703, '박지훈', 1);"
+        },
+        {
+          "en": "If values are given for all attributes, the attribute names can be omitted.",
+          "ko": "모든 속성의 값을 넣으면 속성 이름을 생략할 수 있다."
+        }
+      ],
+      "key": "INTO + VALUES",
+      "metrics": {"key": "INSERT"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "value", "ko": "값"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "INTO"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "3 rows", "ko": "3행"}}}
+      ]
+    },
+    {
+      "short": {"en": "Partial INSERT", "ko": "일부만 삽입"},
+      "kind": "solution",
+      "title": {"en": "The rest becomes NULL", "ko": "나머지는 NULL"},
+      "body": [
+        {
+          "en": "INSERT INTO grade (ID, course_no) VALUES (6000, 'C100');",
+          "ko": "INSERT INTO 성적 (학번, 과목번호) VALUES (6000, 'C100');"
+        },
+        {
+          "en": "When only some values are given, the names must be written, and the rest become NULL or the default value.",
+          "ko": "일부 값만 넣을 때는 속성 이름을 꼭 적어야 하고, 나머지는 NULL이나 기본값이 된다."
+        }
+      ],
+      "key": "6000, C100, NULL, NULL",
+      "metrics": {"key": "NULL"},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": "6000"}},
+        {"notes": {"s2a": "6000", "s2b": "C100"}},
+        {"notes": {"s2a": "6000", "s2b": "C100", "s2c": "NULL"}},
+        {"notes": {"s2a": "6000", "s2b": "C100", "s2c": "NULL", "s2d": "NULL"}}
+      ]
+    },
+    {
+      "short": "UPDATE SET",
+      "kind": "solution",
+      "title": {"en": "Change existing values", "ko": "있는 값을 고친다"},
+      "body": [
+        {
+          "en": "UPDATE student SET year = 2, department = 'Computer' WHERE ID = 2703;",
+          "ko": "UPDATE 학생 SET 학년 = 2, 학과 = '컴퓨터' WHERE 학번 = 2703;"
+        },
+        {"en": "Several columns can be changed at once.", "ko": "여러 열을 한 번에 바꿀 수 있다."}
+      ],
+      "key": {"en": "SET column = value", "ko": "SET 열 = 값"},
+      "metrics": {"key": "UPDATE"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "year 1", "ko": "1학년"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "SET year = 2", "ko": "SET 학년 = 2"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "year 2", "ko": "2학년"}}}
+      ]
+    },
+    {
+      "short": "DELETE FROM",
+      "kind": "solution",
+      "title": {"en": "Delete rows, keep the structure", "ko": "행은 지우고 구조는 남긴다"},
+      "body": [
+        {"en": "DELETE FROM student WHERE ID = 2703;", "ko": "DELETE FROM 학생 WHERE 학번 = 2703;"},
+        {"en": "Only the row disappears, and the table structure remains.", "ko": "행만 사라지고 테이블 구조는 남는다."}
+      ],
+      "key": {"en": "DELETE FROM table WHERE condition", "ko": "DELETE FROM 테이블 WHERE 조건"},
+      "metrics": {"key": "DELETE"},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "stays", "ko": "유지"}}},
+        {"notes": {"s4a": {"en": "stays", "ko": "유지"}, "s4b": {"en": "stays", "ko": "유지"}}},
+        {"notes": {"s4a": {"en": "stays", "ko": "유지"}, "s4b": {"en": "stays", "ko": "유지"}, "s4c": {"en": "deleted", "ko": "삭제"}}}
+      ]
+    },
+    {
+      "short": {"en": "No WHERE", "ko": "WHERE가 없으면"},
+      "kind": "problem",
+      "title": {"en": "All rows are affected", "ko": "모든 행이 바뀐다"},
+      "body": [
+        {"en": "UPDATE student SET year = 1; changes every student to year 1.", "ko": "UPDATE 학생 SET 학년 = 1;은 모든 학생을 1학년으로 바꾼다."},
+        {
+          "en": "DELETE FROM student; deletes all rows. Check the WHERE first with SELECT.",
+          "ko": "DELETE FROM 학생;은 모든 행을 지운다. 먼저 SELECT로 WHERE를 확인하자."
+        }
+      ],
+      "key": {"en": "Forget WHERE → everything", "ko": "WHERE를 잊으면 전부"},
+      "metrics": {"key": {"en": "Danger", "ko": "위험"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "changed", "ko": "변경됨"}}},
+        {"notes": {"s5a": {"en": "changed", "ko": "변경됨"}, "s5b": {"en": "changed", "ko": "변경됨"}}},
+        {
+          "notes": {"s5a": {"en": "changed", "ko": "변경됨"}, "s5b": {"en": "changed", "ko": "변경됨"}, "s5c": {"en": "changed", "ko": "변경됨"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Prepositions", "ko": "짝이 되는 말"},
+      "kind": "recap",
+      "title": "INTO, SET, FROM",
+      "body": [
+        {
+          "en": "INSERT goes with INTO, UPDATE with SET, and DELETE with FROM.",
+          "ko": "INSERT는 INTO, UPDATE는 SET, DELETE는 FROM과 짝이다."
+        },
+        {"en": "INSERT has no WHERE because the row does not exist yet.", "ko": "INSERT에는 아직 행이 없으므로 WHERE가 없다."}
+      ],
+      "key": "INSERT INTO, UPDATE SET, DELETE FROM",
+      "metrics": {"k": {"en": "pair", "ko": "짝"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": "INTO"}},
+        {"notes": {"s6a": "INTO", "s6b": "SET"}},
+        {"notes": {"s6a": "INTO", "s6b": "SET", "s6c": "FROM"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What happens with DELETE FROM student; without WHERE?", "ko": "WHERE 없이 DELETE FROM 학생;을 실행하면?"},
+      "choices": [
+        {"en": "The table is removed.", "ko": "테이블이 없어진다."},
+        {"en": "All rows are deleted.", "ko": "모든 행이 삭제된다."},
+        {"en": "An error occurs.", "ko": "오류가 난다."},
+        {"en": "Only the first row is deleted.", "ko": "첫 행만 삭제된다."}
+      ],
+      "answer": 1,
+      "why": {"en": "The structure remains.", "ko": "구조는 남는다."}
+    },
+    {
+      "q": {"en": "Which is the correct statement?", "ko": "올바른 문장은?"},
+      "choices": [
+        {"en": "INSERT student VALUES INTO (1)", "ko": "INSERT 학생 VALUES INTO (1)"},
+        {"en": "UPDATE student SET year = 2", "ko": "UPDATE 학생 SET 학년 = 2"},
+        {"en": "DELETE SET student", "ko": "DELETE SET 학생"},
+        {"en": "UPDATE INTO student", "ko": "UPDATE INTO 학생"}
+      ],
+      "answer": 1,
+      "why": {"en": "UPDATE goes with SET.", "ko": "UPDATE는 SET과 짝이다."}
+    }
+  ]
+}
