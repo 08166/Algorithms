@@ -1,0 +1,226 @@
+{
+  "id": "interface-identification",
+  "title": {"en": "Identifying Interface Targets", "ko": "인터페이스 대상 식별"},
+  "subtitle": {"en": "Which system talks to which system?", "ko": "어떤 시스템이 어떤 시스템과 대화하는가"},
+  "learn": [
+    {"en": "System architecture", "ko": "시스템 아키텍처"},
+    {"en": "Components of an interface", "ko": "인터페이스의 구성 요소"},
+    {"en": "Sending, receiving, and relay systems", "ko": "송신, 수신, 중계 시스템"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s1b", "label": {"en": "Network", "ko": "네트워크"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s1c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s1d", "label": {"en": "Database", "ko": "데이터"}, "color": "orange", "x": 4.4, "y": 2},
+    {"id": "s2a", "label": {"en": "Performance", "ko": "성능"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Maintenance", "ko": "유지보수"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Device, HW", "ko": "장치, HW"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Old, new SW", "ko": "기존, 새 SW"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Procedure", "ko": "절차"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Module", "ko": "모듈"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Protocol", "ko": "프로토콜"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Framework", "ko": "프레임워크"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "ERP", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "EAI server", "ko": "EAI 서버"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Accounting", "ko": "회계"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Sending", "ko": "송신"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Relay", "ko": "중계"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Receiving", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "sales", "ko": "매출 데이터"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Architecture", "ko": "아키텍처"},
+      "kind": "idea",
+      "title": {"en": "The blueprint of the system", "ko": "시스템의 청사진"},
+      "body": [
+        {
+          "en": "A system architecture is a design structure that shows hardware, software, data, and network elements and their relationships.",
+          "ko": "시스템 아키텍처는 하드웨어, 소프트웨어, 데이터, 네트워크 요소와 그 관계를 표현한 설계 구조이다."
+        },
+        {"en": "It serves as the blueprint of the whole system.", "ko": "전체 시스템의 청사진 역할을 한다."}
+      ],
+      "key": {"en": "Elements + relationships", "ko": "요소 + 관계"},
+      "metrics": {"key": {"en": "Blueprint", "ko": "청사진"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "purple"},
+        {"from": "s1c", "to": "s1d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "software", "ko": "소프트웨어"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "line", "ko": "연결"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "hardware", "ko": "하드웨어"}}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "data", "ko": "데이터"}}}
+      ]
+    },
+    {
+      "short": {"en": "Conditions", "ko": "조건"},
+      "kind": "solution",
+      "title": {"en": "Decide the conditions before drawing", "ko": "그리기 전에 조건을 정한다"},
+      "body": [
+        {
+          "en": "Architecture requirements are the conditions that must be included before drawing the architecture.",
+          "ko": "아키텍처 요구사항은 아키텍처를 그리기 전에 반드시 들어가야 할 조건을 도출한 것이다."
+        },
+        {
+          "en": "Performance (response time, throughput), security (encryption, access control), scalability (growth in users and data), and maintainability are examples.",
+          "ko": "성능(응답 속도, 처리량), 보안(암호화, 접근 제어), 확장성(사용자와 데이터 증가), 유지보수가 그 예이다."
+        }
+      ],
+      "key": {"en": "Conditions come before the drawing", "ko": "조건이 그림보다 먼저"},
+      "metrics": {"key": {"en": "Condition", "ko": "조건"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": {"en": "throughput", "ko": "처리량"}}},
+        {"notes": {"s2a": {"en": "throughput", "ko": "처리량"}, "s2b": {"en": "encrypt", "ko": "암호화"}}},
+        {
+          "notes": {
+            "s2a": {"en": "throughput", "ko": "처리량"},
+            "s2b": {"en": "encrypt", "ko": "암호화"},
+            "s2c": {"en": "more users", "ko": "사용자 증가"}
+          }
+        },
+        {
+          "notes": {
+            "s2a": {"en": "throughput", "ko": "처리량"},
+            "s2b": {"en": "encrypt", "ko": "암호화"},
+            "s2c": {"en": "more users", "ko": "사용자 증가"},
+            "s2d": {"en": "easy fix", "ko": "쉬운 수정"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Interface", "ko": "인터페이스"},
+      "kind": "idea",
+      "title": {"en": "The boundary where two sides meet", "ko": "양쪽이 만나는 경계"},
+      "body": [
+        {
+          "en": "An interface is the contact point where two objects or systems interact.",
+          "ko": "인터페이스는 두 개체나 시스템이 상호작용하는 경계이자 접점이다."
+        },
+        {
+          "en": "It covers devices controlled by software and the hardware that runs software, the connection between existing and new software, and the procedure for running software through ordered operations.",
+          "ko": "소프트웨어가 제어하는 장치와 소프트웨어를 실행하는 하드웨어, 기존 소프트웨어와 새 소프트웨어의 연결, 순서에 따라 소프트웨어를 실행하는 절차를 포함한다."
+        }
+      ],
+      "key": {"en": "HW, SW, procedure", "ko": "하드웨어, 소프트웨어, 절차"},
+      "metrics": {"key": {"en": "Contact", "ko": "접점"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "control", "ko": "제어"}}},
+        {"notes": {"s3a": {"en": "control", "ko": "제어"}, "s3b": {"en": "connect", "ko": "연결"}}},
+        {
+          "notes": {"s3a": {"en": "control", "ko": "제어"}, "s3b": {"en": "connect", "ko": "연결"}, "s3c": {"en": "in order", "ko": "순서대로"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Components", "ko": "구성 요소"},
+      "kind": "idea",
+      "title": {"en": "Module, protocol, framework", "ko": "모듈, 프로토콜, 프레임워크"},
+      "body": [
+        {
+          "en": "A module is an independent unit of code with a specific function. A protocol is a rule for transmission.",
+          "ko": "모듈은 특정 기능을 하는 코드의 독립된 단위이다. 프로토콜은 데이터를 전송하는 규칙이다."
+        },
+        {"en": "A framework provides the basic structure and tools.", "ko": "프레임워크는 기본 구조와 도구를 제공한다."}
+      ],
+      "key": {"en": "Unit, rule, base", "ko": "단위, 규칙, 뼈대"},
+      "metrics": {"key": {"en": "Components", "ko": "구성"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "unit", "ko": "독립 단위"}}},
+        {"notes": {"s4a": {"en": "unit", "ko": "독립 단위"}, "s4b": {"en": "rule", "ko": "전송 규칙"}}},
+        {
+          "notes": {"s4a": {"en": "unit", "ko": "독립 단위"}, "s4b": {"en": "rule", "ko": "전송 규칙"}, "s4c": {"en": "base", "ko": "기본 구조"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Identify", "ko": "식별"},
+      "kind": "solution",
+      "title": {"en": "Sending, relay, receiving", "ko": "송신, 중계, 수신"},
+      "body": [
+        {
+          "en": "Identification finds which systems the new system connects to, distinguishes sending, receiving, and relay, and documents them.",
+          "ko": "식별은 개발할 시스템이 어떤 시스템과 연결되는지 찾아 송신, 수신, 중계로 구분하고 문서로 남기는 것이다."
+        },
+        {
+          "en": "The sending system creates data and sends it as a linkage table or file. For example, an ERP sends sales data to accounting.",
+          "ko": "송신 시스템은 데이터를 만들어 연계 테이블이나 파일로 보낸다. 예를 들어 ERP가 매출 데이터를 회계 시스템으로 보낸다."
+        }
+      ],
+      "key": {"en": "ERP → EAI → accounting", "ko": "ERP → EAI → 회계"},
+      "metrics": {"key": {"en": "Role", "ko": "역할"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "send", "ko": "송신"}}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "relay", "ko": "중계"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "receive", "ko": "수신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Roles", "ko": "역할"},
+      "kind": "recap",
+      "title": {"en": "What each side does", "ko": "각자가 하는 일"},
+      "body": [
+        {
+          "en": "The receiving system converts the received data and stores it in the database or uses it in the application.",
+          "ko": "수신 시스템은 받은 데이터의 형식을 변환하여 DB에 저장하거나 애플리케이션에서 활용한다."
+        },
+        {
+          "en": "The relay system monitors the transfer: whether data was delivered properly and whether errors occurred. An EAI server is an example.",
+          "ko": "중계 시스템은 데이터가 잘 전송됐는지, 오류가 났는지 전달 과정을 감시하고 관리한다. EAI 서버가 그 예이다."
+        }
+      ],
+      "key": {"en": "Make, watch, convert", "ko": "만들고, 감시하고, 변환한다"},
+      "metrics": {"key": "EAI"},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "creates", "ko": "생성"}}},
+        {"notes": {"s6a": {"en": "creates", "ko": "생성"}, "s6b": {"en": "monitors", "ko": "감시"}}},
+        {
+          "notes": {
+            "s6a": {"en": "creates", "ko": "생성"},
+            "s6b": {"en": "monitors", "ko": "감시"},
+            "s6c": {"en": "converts, stores", "ko": "변환, 저장"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which system monitors whether data was delivered properly?", "ko": "데이터가 잘 전송됐는지 감시하는 시스템은?"},
+      "choices": [
+        {"en": "Sending system", "ko": "송신 시스템"},
+        {"en": "Relay system", "ko": "중계 시스템"},
+        {"en": "Receiving system", "ko": "수신 시스템"},
+        {"en": "Database", "ko": "데이터베이스"}
+      ],
+      "answer": 1,
+      "why": {"en": "An EAI server plays this role.", "ko": "EAI 서버가 이 역할을 한다."}
+    },
+    {
+      "q": {"en": "Which component is a rule for transmission?", "ko": "전송 규칙에 해당하는 구성 요소는?"},
+      "choices": [
+        {"en": "Module", "ko": "모듈"},
+        {"en": "Framework", "ko": "프레임워크"},
+        {"en": "Protocol", "ko": "프로토콜"},
+        {"en": "Table", "ko": "테이블"}
+      ],
+      "answer": 2,
+      "why": {"en": "A protocol is an agreed rule.", "ko": "프로토콜은 서로 약속한 규칙이다."}
+    }
+  ]
+}

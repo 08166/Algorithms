@@ -1,0 +1,269 @@
+{
+  "id": "public-key",
+  "title": {"en": "Public Key Encryption", "ko": "공개키 암호"},
+  "subtitle": {"en": "Lock with one key, unlock with the other", "ko": "한 키로 잠그고 다른 키로 연다"},
+  "learn": [
+    {"en": "Public and private keys", "ko": "공개키와 개인키"},
+    {"en": "Digital signature", "ko": "전자서명"},
+    "RSA, ElGamal, ECC",
+    "Diffie-Hellman"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s1b", "label": {"en": "Public key", "ko": "공개키"}, "color": "green", "x": -2.4, "y": 2},
+    {"id": "s1c", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Private key", "ko": "개인키"}, "color": "red", "x": 3.2, "y": 2},
+    {"id": "s1e", "label": {"en": "Receiver", "ko": "수신자"}, "color": "blue", "x": 6, "y": 2},
+    {"id": "s2a", "label": {"en": "Symmetric", "ko": "대칭키"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Public key", "ko": "공개키"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "Private key", "ko": "개인키"}, "color": "red", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": {"en": "Public key", "ko": "공개키"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Receiver", "ko": "수신자"}, "color": "blue", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "Primes", "ko": "두 소수"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Product", "ko": "곱"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Factor", "ko": "소인수분해"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": "HELLO", "color": "blue", "x": 0, "y": 0},
+    {"id": "s5b", "label": "ElGamal", "color": "purple", "x": 0.5, "y": 3.5},
+    {"id": "s5c", "label": {"en": "1st", "ko": "첫 번째"}, "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "s5d", "label": {"en": "2nd", "ko": "두 번째"}, "color": "orange", "x": 0.5, "y": 7},
+    {"id": "s6a", "label": "A", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Values", "ko": "계산값"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "B", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": "RSA", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s7b", "label": "ECC", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s7c", "label": "ElGamal, DH", "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s7d", "label": "Enigma", "color": "gray", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "document", "ko": "문서"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "number", "ko": "수"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "value", "ko": "계산값"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "A pair of different keys", "ko": "서로 다른 한 쌍의 키"},
+      "body": [
+        {
+          "en": "Public key encryption uses different keys for encryption and decryption, so it is also called asymmetric key encryption.",
+          "ko": "공개키 암호는 암호화와 복호화에 서로 다른 키를 사용하므로 비대칭키 암호라고도 한다."
+        },
+        {
+          "en": "The sender locks the message with the receiver's public key, and only the receiver can open it with the private key.",
+          "ko": "송신자는 수신자의 공개키로 잠그고, 수신자만 자신의 개인키로 열 수 있다."
+        }
+      ],
+      "key": {"en": "Public key locks, private key opens", "ko": "공개키로 잠그고 개인키로 연다"},
+      "metrics": {"key": {"en": "Key pair", "ko": "키 쌍"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "green"},
+        {"from": "s1c", "to": "s1d", "color": "orange"},
+        {"from": "s1d", "to": "s1e", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "plain", "ko": "평문"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "lock", "ko": "암호화"}}},
+        {"at": {"t1": ["s1c", 0]}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "unlock", "ko": "복호화"}}},
+        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": {"en": "plain", "ko": "평문"}}}
+      ]
+    },
+    {
+      "short": {"en": "Features", "ko": "특징"},
+      "kind": "idea",
+      "title": {"en": "Easy to share, slow to compute", "ko": "나누기 쉽고 계산은 느리다"},
+      "body": [
+        {
+          "en": "The public key can be given to anyone, so key distribution is easy. N users need only 2N keys.",
+          "ko": "공개키는 누구에게나 줄 수 있으므로 키 분배가 쉽다. N명에게 필요한 키는 2N개이다."
+        },
+        {
+          "en": "The algorithm is complex and slow. It is used for digital signatures, key exchange, authentication, and non-repudiation.",
+          "ko": "알고리즘이 복잡하고 느리다. 전자서명, 키 교환, 인증, 부인방지에 사용한다."
+        }
+      ],
+      "key": {"en": "Symmetric: N(N-1)/2. Public: 2N.", "ko": "대칭키 N(N-1)/2개, 공개키 2N개"},
+      "metrics": {"key": "2N"},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": {"en": "fast, 4,950 (100)", "ko": "빠름, 100명 4,950개"}}},
+        {
+          "notes": {"s2a": {"en": "fast, 4,950 (100)", "ko": "빠름, 100명 4,950개"}, "s2b": {"en": "slow, 200 (100)", "ko": "느림, 100명 200개"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Signature", "ko": "전자서명"},
+      "kind": "solution",
+      "title": {"en": "Sign with the private key", "ko": "개인키로 서명한다"},
+      "body": [
+        {
+          "en": "For a digital signature, the direction is reversed: the sender signs with the sender's own private key.",
+          "ko": "전자서명은 방향이 반대이다. 송신자가 자신의 개인키로 서명한다."
+        },
+        {
+          "en": "Anyone can verify it with the sender's public key. It proves who sent the message, and the sender cannot deny it.",
+          "ko": "누구나 송신자의 공개키로 검증할 수 있다. 누가 보냈는지 증명되고 송신자는 부인할 수 없다."
+        }
+      ],
+      "key": {"en": "Private key signs, public key verifies", "ko": "개인키로 서명, 공개키로 검증"},
+      "metrics": {"key": {"en": "Signature", "ko": "전자서명"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "red"},
+        {"from": "s3c", "to": "s3d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "document", "ko": "문서"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "sign", "ko": "서명"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "verify", "ko": "검증"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": {"en": "trusted", "ko": "확인됨"}}}
+      ]
+    },
+    {
+      "short": "RSA",
+      "kind": "idea",
+      "title": {"en": "Factoring a large number is hard", "ko": "큰 수의 소인수분해는 어렵다"},
+      "body": [
+        {
+          "en": "RSA was announced at MIT in 1978. Multiplying two large primes is easy, but factoring the product back is very difficult.",
+          "ko": "RSA는 1978년 MIT에서 발표되었다. 큰 소수 두 개를 곱하기는 쉽지만, 그 곱을 다시 소인수분해하기는 매우 어렵다는 점을 이용한다."
+        },
+        {"en": "It is widely used for encryption and digital signatures.", "ko": "암호화와 전자서명에 널리 쓰인다."}
+      ],
+      "key": "61 × 53 = 3233 → ?",
+      "metrics": {"key": {"en": "Factorization", "ko": "소인수분해"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "61, 53"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "3233"}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "very hard", "ko": "매우 어려움"}}}
+      ]
+    },
+    {
+      "short": "ElGamal",
+      "kind": "idea",
+      "title": {"en": "Discrete logarithm", "ko": "이산 대수"},
+      "body": [
+        {
+          "en": "ElGamal is based on the discrete logarithm problem. Even the same plaintext produces a different ciphertext each time.",
+          "ko": "ElGamal은 이산 대수 문제에 기반한다. 같은 평문이라도 암호화할 때마다 다른 암호문이 나온다."
+        },
+        {
+          "en": "The drawback is that the ciphertext is about twice as long as the plaintext.",
+          "ko": "암호문의 길이가 평문의 약 2배가 되는 것이 단점이다."
+        }
+      ],
+      "key": {"en": "Same text, different ciphertext", "ko": "같은 평문, 다른 암호문"},
+      "metrics": {"key": {"en": "Discrete log", "ko": "이산 대수"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "purple"},
+        {"from": "s5b", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s5a", 0]}},
+        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "random", "ko": "난수"}}},
+        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": "k9..x2"}},
+        {"at": {"t1": ["s5b", 0]}},
+        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": "p4..w7"}}
+      ]
+    },
+    {
+      "short": "Diffie-Hellman",
+      "kind": "idea",
+      "title": {"en": "Agree on a key in the open", "ko": "열린 곳에서 키를 맞춘다"},
+      "body": [
+        {
+          "en": "Diffie-Hellman is the first key exchange protocol. Both sides share a large prime and a primitive root, exchange calculated values, and each obtains the same secret key.",
+          "ko": "Diffie-Hellman은 최초의 키 교환 프로토콜이다. 큰 소수와 원시근을 공유하고 계산한 값을 주고받으면 양쪽이 같은 비밀키를 얻는다."
+        },
+        {
+          "en": "It is based on the discrete logarithm. It has no authentication, so it is weak against man-in-the-middle attacks.",
+          "ko": "이산 대수에 기반한다. 인증 기능이 없어 중간자 공격에 취약하다."
+        }
+      ],
+      "key": {"en": "The key itself is never sent", "ko": "키 자체는 보내지 않는다"},
+      "metrics": {"key": {"en": "Key exchange", "ko": "키 교환"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "s6b", "color": "green"},
+        {"from": "s6b", "to": "s6a", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "secret a", "ko": "비밀값 a"}}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "public", "ko": "공개"}}},
+        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "key K", "ko": "키 K"}}},
+        {"at": {"t4": ["s6b", 0]}},
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "key K", "ko": "키 K"}}}
+      ]
+    },
+    {
+      "short": "ECC, Enigma",
+      "kind": "recap",
+      "title": {"en": "Short key, and an old machine", "ko": "짧은 키, 그리고 옛 기계"},
+      "body": [
+        {
+          "en": "ECC (Elliptic Curve Cryptography) gives the same strength with a shorter key, so it suits smartphones and IoT devices.",
+          "ko": "ECC(타원곡선 암호)는 짧은 키로 같은 강도를 내므로 스마트폰과 IoT 기기에 알맞다."
+        },
+        {
+          "en": "Enigma is not a public key algorithm. It is an electromechanical rotor machine from World War II that replaced letters with a classical symmetric method.",
+          "ko": "Enigma는 공개키 암호가 아니다. 제2차 세계 대전 때 쓰인 전자기계식 회전자 암호기로, 글자를 치환하는 고전 대칭 암호이다."
+        }
+      ],
+      "key": {"en": "RSA: factoring. ECC: curve. ElGamal, DH: log.", "ko": "RSA는 소인수분해, ECC는 타원곡선, ElGamal과 DH는 이산 대수"},
+      "metrics": {"key": {"en": "Basis", "ko": "기반"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "frames": [
+        {"notes": {"s7a": {"en": "factoring", "ko": "소인수분해"}}},
+        {"notes": {"s7a": {"en": "factoring", "ko": "소인수분해"}, "s7b": {"en": "curve", "ko": "타원곡선"}}},
+        {
+          "notes": {
+            "s7a": {"en": "factoring", "ko": "소인수분해"},
+            "s7b": {"en": "curve", "ko": "타원곡선"},
+            "s7c": {"en": "discrete log", "ko": "이산 대수"}
+          }
+        },
+        {
+          "notes": {
+            "s7a": {"en": "factoring", "ko": "소인수분해"},
+            "s7b": {"en": "curve", "ko": "타원곡선"},
+            "s7c": {"en": "discrete log", "ko": "이산 대수"},
+            "s7d": {"en": "symmetric", "ko": "대칭 치환"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which algorithm is based on factoring large numbers?", "ko": "큰 수의 소인수분해에 기반한 알고리즘은?"},
+      "choices": ["AES", "ECC", "RSA", "SEED"],
+      "answer": 2,
+      "why": {"en": "RSA uses the difficulty of factorization.", "ko": "RSA는 소인수분해의 어려움을 이용한다."}
+    },
+    {
+      "q": {"en": "Which key does the sender use for a digital signature?", "ko": "전자서명을 만들 때 송신자가 쓰는 키는?"},
+      "choices": [
+        {"en": "The receiver's public key", "ko": "수신자의 공개키"},
+        {"en": "The sender's private key", "ko": "송신자의 개인키"},
+        {"en": "The receiver's private key", "ko": "수신자의 개인키"},
+        {"en": "A shared secret key", "ko": "공유한 비밀키"}
+      ],
+      "answer": 1,
+      "why": {"en": "The public key then verifies it.", "ko": "검증은 송신자의 공개키로 한다."}
+    }
+  ]
+}

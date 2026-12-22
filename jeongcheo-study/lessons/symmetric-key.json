@@ -1,0 +1,257 @@
+{
+  "id": "symmetric-key",
+  "title": {"en": "Symmetric Key Encryption", "ko": "대칭키 암호"},
+  "subtitle": {"en": "One key locks and unlocks", "ko": "하나의 키로 잠그고 연다"},
+  "learn": [
+    {"en": "Concept and number of keys", "ko": "개념과 키의 수"},
+    {"en": "Stream and block ciphers", "ko": "스트림 암호와 블록 암호"},
+    "DES, AES",
+    "ARIA, SEED, IDEA"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s1b", "label": {"en": "Key K", "ko": "키 K"}, "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s1c", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Key K", "ko": "키 K"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "s1e", "label": {"en": "Receiver", "ko": "수신자"}, "color": "blue", "x": 6, "y": 2},
+    {"id": "s2a", "label": {"en": "5 users", "ko": "5명"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "10 users", "ko": "10명"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "100 users", "ko": "100명"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Plaintext", "ko": "평문"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s3b", "label": "XOR", "color": "purple", "x": 0, "y": 0},
+    {"id": "s3c", "label": {"en": "Key stream", "ko": "키 스트림"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s3d", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s4a", "label": {"en": "Plaintext", "ko": "평문"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Blocks", "ko": "블록 분할"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "64-bit block", "ko": "64비트 블록"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "56-bit key", "ko": "56비트 키"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "16 rounds", "ko": "16라운드"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Brute force", "ko": "전사 공격"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "128-bit block", "ko": "128비트 블록"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Key", "ko": "키"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "SPN", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": "ARIA", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": "SEED", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": "IDEA", "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "bits", "ko": "비트"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "The same key on both sides", "ko": "양쪽이 같은 키를 쓴다"},
+      "body": [
+        {
+          "en": "Symmetric key encryption uses the same key for encryption and decryption. It is also called secret key or private key encryption.",
+          "ko": "대칭키 암호는 암호화와 복호화에 같은 키를 사용한다. 비밀키 암호, 개인키 암호라고도 한다."
+        },
+        {"en": "The algorithm is simple and fast, so it suits large amounts of data.", "ko": "알고리즘이 단순하고 빨라서 많은 데이터를 암호화하기에 알맞다."}
+      ],
+      "key": {"en": "Encryption key = decryption key", "ko": "암호화 키 = 복호화 키"},
+      "metrics": {"key": {"en": "Same key", "ko": "같은 키"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "purple"},
+        {"from": "s1c", "to": "s1d", "color": "orange"},
+        {"from": "s1d", "to": "s1e", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "plain", "ko": "평문"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "lock", "ko": "암호화"}}},
+        {"at": {"t1": ["s1c", 0]}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "unlock", "ko": "복호화"}}},
+        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": {"en": "plain", "ko": "평문"}}}
+      ]
+    },
+    {
+      "short": {"en": "Key problem", "ko": "키 문제"},
+      "kind": "problem",
+      "title": {"en": "How to hand over the key?", "ko": "키를 어떻게 전달할까?"},
+      "body": [
+        {
+          "en": "The same key must be shared safely first, so key distribution is difficult.",
+          "ko": "같은 키를 먼저 안전하게 나눠 가져야 하므로 키 분배가 어렵다."
+        },
+        {
+          "en": "N users need N(N-1)/2 keys. 5 users need 10 keys, and 100 users need 4,950, so management becomes hard.",
+          "ko": "N명에게 필요한 키는 N(N-1)/2개이다. 5명이면 10개, 100명이면 4,950개라서 관리가 어려워진다."
+        }
+      ],
+      "key": "5 × 4 / 2 = 10",
+      "metrics": {"key": "N(N-1)/2"},
+      "show": ["s2a", "s2b", "s2c"],
+      "frames": [
+        {"notes": {"s2a": {"en": "10 keys", "ko": "키 10개"}}},
+        {"notes": {"s2a": {"en": "10 keys", "ko": "키 10개"}, "s2b": {"en": "45 keys", "ko": "키 45개"}}},
+        {
+          "notes": {
+            "s2a": {"en": "10 keys", "ko": "키 10개"},
+            "s2b": {"en": "45 keys", "ko": "키 45개"},
+            "s2c": {"en": "4,950 keys", "ko": "키 4,950개"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Stream", "ko": "스트림"},
+      "kind": "idea",
+      "title": {"en": "Bit by bit with XOR", "ko": "비트 단위로 XOR 한다"},
+      "body": [
+        {
+          "en": "A stream cipher makes a key stream as long as the plaintext and encrypts bit by bit with XOR.",
+          "ko": "스트림 암호는 평문과 같은 길이의 키 스트림을 만들어 비트 단위로 XOR 연산하여 암호화한다."
+        },
+        {"en": "Examples are RC4, A5/1, LFSR, SEAL, WEP, and OFB mode.", "ko": "RC4, A5/1, LFSR, SEAL, WEP, OFB 등이 있다."}
+      ],
+      "key": "1011 ⊕ 0110 = 1101",
+      "metrics": {"key": "XOR"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3c", "to": "s3b", "color": "orange"},
+        {"from": "s3b", "to": "s3d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": "1011"}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": "⊕"}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": "1101"}}
+      ]
+    },
+    {
+      "short": {"en": "Block", "ko": "블록"},
+      "kind": "idea",
+      "title": {"en": "A fixed-size block at a time", "ko": "정해진 크기의 블록 단위로"},
+      "body": [
+        {
+          "en": "A block cipher divides the plaintext into blocks of a fixed size, such as 64 or 128 bits, and encrypts each block.",
+          "ko": "블록 암호는 평문을 64비트, 128비트 같은 일정한 크기의 블록으로 나누어 블록 단위로 암호화한다."
+        },
+        {"en": "Examples are DES, AES, ARIA, SEED, and IDEA.", "ko": "DES, AES, ARIA, SEED, IDEA 등이 있다."}
+      ],
+      "key": {"en": "Cut into blocks, then encrypt", "ko": "블록으로 자른 뒤 암호화"},
+      "metrics": {"key": {"en": "Block", "ko": "블록"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "purple"},
+        {"from": "s4c", "to": "s4d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "256 bit"}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "128 + 128"}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "per block", "ko": "블록마다"}}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": "256 bit"}}
+      ]
+    },
+    {
+      "short": "DES",
+      "kind": "problem",
+      "title": {"en": "64-bit block, 56-bit key", "ko": "64비트 블록, 56비트 키"},
+      "body": [
+        {
+          "en": "DES was developed by IBM and became the US standard in the 1970s. The block is 64 bits and the effective key is 56 bits.",
+          "ko": "DES는 IBM이 개발하여 1970년대에 미국 표준이 되었다. 블록은 64비트, 유효 키는 56비트이다."
+        },
+        {
+          "en": "It uses a Feistel structure with 16 rounds. The key is short, so it is weak against brute-force attacks.",
+          "ko": "Feistel 구조를 16라운드 반복한다. 키가 짧아서 전사 공격(무차별 대입)에 취약하다."
+        }
+      ],
+      "key": "64 / 56 / 16 / Feistel",
+      "metrics": {"key": "DES"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "input", "ko": "입력"}}},
+        {"notes": {"s5a": {"en": "input", "ko": "입력"}, "s5b": {"en": "short", "ko": "짧음"}}},
+        {"notes": {"s5a": {"en": "input", "ko": "입력"}, "s5b": {"en": "short", "ko": "짧음"}, "s5c": "Feistel"}},
+        {
+          "notes": {
+            "s5a": {"en": "input", "ko": "입력"},
+            "s5b": {"en": "short", "ko": "짧음"},
+            "s5c": "Feistel",
+            "s5d": {"en": "broken", "ko": "취약"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "AES",
+      "kind": "solution",
+      "title": {"en": "128-bit block, SPN structure", "ko": "128비트 블록, SPN 구조"},
+      "body": [
+        {
+          "en": "AES is the standard that replaced DES, and it is the most widely used. The block is 128 bits and the key is 128, 192, or 256 bits.",
+          "ko": "AES는 DES를 대체한 표준으로 가장 널리 쓰인다. 블록은 128비트, 키는 128, 192, 256비트이다."
+        },
+        {
+          "en": "It uses an SPN (Substitution-Permutation Network) structure. The longer key makes brute-force attacks impractical.",
+          "ko": "SPN(치환-순열) 구조를 사용한다. 키가 길어 전사 공격이 현실적으로 어렵다."
+        }
+      ],
+      "key": {"en": "DES: Feistel. AES: SPN.", "ko": "DES는 Feistel, AES는 SPN"},
+      "metrics": {"key": "AES"},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "input", "ko": "입력"}}},
+        {"notes": {"s6a": {"en": "input", "ko": "입력"}, "s6b": "128, 192, 256"}},
+        {"notes": {"s6a": {"en": "input", "ko": "입력"}, "s6b": "128, 192, 256", "s6c": {"en": "structure", "ko": "구조"}}}
+      ]
+    },
+    {
+      "short": "ARIA, SEED, IDEA",
+      "kind": "recap",
+      "title": {"en": "Two from Korea, one from Switzerland", "ko": "국내 두 개, 스위스 한 개"},
+      "body": [
+        {
+          "en": "ARIA is a Korean standard with a 128-bit block and a 128, 192, or 256-bit key. It is efficient in lightweight environments and hardware. SEED is a Korean 128-bit block cipher with a Feistel structure. It became an international standard in 2005 and was used in Internet banking.",
+          "ko": "ARIA는 국내 표준으로 블록 128비트, 키 128, 192, 256비트이며 경량 환경과 하드웨어에서 효율적이다. SEED는 국내에서 만든 128비트 블록 암호로 Feistel 구조이다. 2005년에 국제 표준이 되었고 인터넷 뱅킹에 쓰였다."
+        },
+        {
+          "en": "IDEA was made in Switzerland to replace DES. It mixes three operations, addition, multiplication, and XOR, and is used in PGP.",
+          "ko": "IDEA는 스위스에서 DES를 대체하려고 만들었다. 덧셈, 곱셈, XOR 세 연산을 섞으며 PGP에 쓰인다."
+        }
+      ],
+      "key": {"en": "All are symmetric block ciphers", "ko": "모두 대칭키 블록 암호"},
+      "metrics": {"key": {"en": "Block cipher", "ko": "블록 암호"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "Korea", "ko": "국내 표준"}}},
+        {"notes": {"s7a": {"en": "Korea", "ko": "국내 표준"}, "s7b": {"en": "Korea, 2005", "ko": "국내, 2005"}}},
+        {
+          "notes": {
+            "s7a": {"en": "Korea", "ko": "국내 표준"},
+            "s7b": {"en": "Korea, 2005", "ko": "국내, 2005"},
+            "s7c": {"en": "Switzerland", "ko": "스위스, PGP"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "How many keys do 5 users need with symmetric keys?", "ko": "대칭키 방식에서 5명에게 필요한 키의 수는?"},
+      "choices": ["5", "10", "20", "25"],
+      "answer": 1,
+      "why": "5 × 4 / 2 = 10"
+    },
+    {
+      "q": {"en": "Which description of AES is correct?", "ko": "AES에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It is a public key algorithm.", "ko": "공개키 알고리즘이다."},
+        {"en": "Its key is 56 bits.", "ko": "키가 56비트이다."},
+        {"en": "It uses an SPN structure with a 128-bit block.", "ko": "128비트 블록과 SPN 구조를 사용한다."},
+        {"en": "It is a stream cipher.", "ko": "스트림 암호이다."}
+      ],
+      "answer": 2,
+      "why": {"en": "56 bits and Feistel describe DES.", "ko": "56비트와 Feistel은 DES의 특징이다."}
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "encryption",
+  "title": {"en": "Encryption & Authentication", "ko": "암호화와 인증"},
+  "subtitle": {"en": "Plaintext to ciphertext and back", "ko": "평문을 암호문으로, 다시 평문으로"},
+  "learn": [
+    {"en": "Encryption and decryption", "ko": "암호화와 복호화"},
+    {"en": "Four goals of cryptography", "ko": "암호화의 4대 목표"},
+    {"en": "Authentication and authorization", "ko": "인증과 인가"},
+    "PKI"
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Plaintext", "ko": "평문"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s1b", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s1c", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Decrypt", "ko": "복호화"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "s1e", "label": {"en": "Plaintext", "ko": "평문"}, "color": "blue", "x": 6, "y": 2},
+    {"id": "s2a", "label": {"en": "Confidential", "ko": "기밀성"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Sign", "ko": "전자서명"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Receiver", "ko": "수신자"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Authentic.", "ko": "인증"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Authorize", "ko": "인가"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Resource", "ko": "자원"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "End entity", "ko": "가입자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s5b", "label": {"en": "RA", "ko": "등록기관"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": {"en": "CA", "ko": "인증기관"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Repository", "ko": "저장소"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": {"en": "Repository", "ko": "저장소"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "CRL", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "CP / CPS", "color": "blue", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "contract", "ko": "계약서"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "certificate", "ko": "인증서"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Encryption", "ko": "암호화"},
+      "kind": "idea",
+      "title": {"en": "Turn it into something unreadable", "ko": "읽을 수 없는 형태로 바꾼다"},
+      "body": [
+        {
+          "en": "Encryption uses a key to turn plaintext into ciphertext. Decryption turns the ciphertext back into plaintext.",
+          "ko": "암호화는 키를 사용해 평문을 암호문으로 바꾸는 것이고, 복호화는 암호문을 다시 평문으로 되돌리는 것이다."
+        },
+        {
+          "en": "Anyone can see the ciphertext on the way, but it cannot be read without the key.",
+          "ko": "전송 중에 암호문을 볼 수는 있어도 키가 없으면 읽을 수 없다."
+        }
+      ],
+      "key": {"en": "Plaintext ⇄ ciphertext", "ko": "평문 ⇄ 암호문"},
+      "metrics": {"key": {"en": "Key", "ko": "키"}},
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "purple"},
+        {"from": "s1c", "to": "s1d", "color": "orange"},
+        {"from": "s1d", "to": "s1e", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "HELLO"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "key", "ko": "키"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "X7#Q!"}},
+        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "key", "ko": "키"}}},
+        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": "HELLO"}}
+      ]
+    },
+    {
+      "short": {"en": "Goals 1", "ko": "목표 1"},
+      "kind": "solution",
+      "title": {"en": "Confidentiality and integrity", "ko": "기밀성과 무결성"},
+      "body": [
+        {"en": "Confidentiality is provided by symmetric and asymmetric key encryption.", "ko": "기밀성은 대칭키와 비대칭키 암호로 보장한다."},
+        {"en": "Integrity is provided by hashes and digital signatures.", "ko": "무결성은 해시와 전자서명으로 보장한다."}
+      ],
+      "key": {"en": "Hide: encryption. Check: hash.", "ko": "숨길 때는 암호, 확인할 때는 해시"},
+      "metrics": {"key": {"en": "Goal", "ko": "목표"}},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": {"en": "symmetric, asymmetric", "ko": "대칭키, 비대칭키"}}},
+        {"notes": {"s2a": {"en": "symmetric, asymmetric", "ko": "대칭키, 비대칭키"}, "s2b": {"en": "hash, signature", "ko": "해시, 전자서명"}}}
+      ]
+    },
+    {
+      "short": {"en": "Goals 2", "ko": "목표 2"},
+      "kind": "solution",
+      "title": {"en": "Authentication and non-repudiation", "ko": "인증과 부인방지"},
+      "body": [
+        {
+          "en": "Authentication confirms the other party with digital certificates and digital signatures.",
+          "ko": "인증은 디지털 인증서와 전자서명으로 상대를 확인한다."
+        },
+        {
+          "en": "Non-repudiation prevents the sender from later denying the message. It uses digital signatures based on public keys.",
+          "ko": "부인방지는 보낸 사람이 나중에 보내지 않았다고 말하지 못하게 한다. 공개키 기반 전자서명을 사용한다."
+        }
+      ],
+      "key": {"en": "Only the owner could have signed", "ko": "서명은 본인만 할 수 있다"},
+      "metrics": {"key": {"en": "Non-repudiation", "ko": "부인방지"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "my key", "ko": "내 개인키"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "signed", "ko": "서명됨"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "proof", "ko": "증거"}}}
+      ]
+    },
+    {
+      "short": {"en": "Two checks", "ko": "두 가지 확인"},
+      "kind": "idea",
+      "title": {"en": "Who are you, what may you do", "ko": "누구인가, 무엇을 할 수 있는가"},
+      "body": [
+        {
+          "en": "Authentication proves identity: who is this user? It checks an ID and password, for example.",
+          "ko": "인증(Authentication)은 누구인지 신원을 증명하는 것이다. 예를 들어 ID와 비밀번호를 확인한다."
+        },
+        {
+          "en": "Authorization controls permission: what may this user do? A general user can only read, and only an administrator can delete.",
+          "ko": "인가(Authorization)는 무엇을 할 수 있는지 권한을 통제하는 것이다. 일반 사용자는 조회만, 관리자만 삭제할 수 있다."
+        }
+      ],
+      "key": {"en": "Authentication first, authorization next", "ko": "인증이 먼저, 인가가 다음"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "purple"},
+        {"from": "s4c", "to": "s4d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "ID, password", "ko": "ID, 비밀번호"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "who", "ko": "본인 확인"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "read only", "ko": "조회만 허용"}}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": {"en": "read", "ko": "조회"}}}
+      ]
+    },
+    {
+      "short": "PKI 1",
+      "kind": "solution",
+      "title": {"en": "The certificate is issued", "ko": "인증서가 발급된다"},
+      "body": [
+        {
+          "en": "PKI (Public Key Infrastructure) guarantees that a public key really belongs to its owner, by means of a certificate.",
+          "ko": "PKI(공개키 기반 구조)는 공개키가 정말 그 사람의 것인지 인증서로 보증하는 체계이다."
+        },
+        {
+          "en": "The end entity applies, the RA (Registration Authority) checks identity, and the CA (Certification Authority) issues the certificate.",
+          "ko": "가입자(End Entity)가 신청하면 등록기관(RA)이 신원을 확인하고 인증기관(CA)이 인증서를 발급한다."
+        }
+      ],
+      "key": {"en": "RA checks, CA issues", "ko": "RA는 확인, CA는 발급"},
+      "metrics": {"key": "CA, RA"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "orange"},
+        {"from": "s5c", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": {"en": "apply", "ko": "신청"}}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": {"en": "check ID", "ko": "신원 확인"}}},
+        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": {"en": "issue", "ko": "발급"}}},
+        {"at": {"t4": ["s5d", 0]}, "notes": {"s5d": {"en": "stored", "ko": "보관"}}}
+      ]
+    },
+    {
+      "short": "PKI 2",
+      "kind": "recap",
+      "title": {"en": "Storage, revocation, policy", "ko": "저장, 폐기, 정책"},
+      "body": [
+        {
+          "en": "The repository keeps certificates and lets others look them up. The CRL (Certificate Revocation List) lists certificates that are no longer valid.",
+          "ko": "저장소는 인증서를 보관하고 조회하게 한다. CRL은 더 이상 유효하지 않은 인증서의 폐기 목록이다."
+        },
+        {
+          "en": "The CP (Certificate Policy) and CPS (Certification Practice Statement) set the rules for issuing and operating.",
+          "ko": "CP(인증서 정책)와 CPS(인증업무 준칙)는 발급과 운영의 규칙을 정한다."
+        }
+      ],
+      "key": {"en": "CRL = revoked certificates", "ko": "CRL = 폐기된 인증서 목록"},
+      "metrics": {"key": "CRL"},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "look up", "ko": "조회"}}},
+        {"notes": {"s6a": {"en": "look up", "ko": "조회"}, "s6b": {"en": "revoked", "ko": "폐기 목록"}}},
+        {
+          "notes": {"s6a": {"en": "look up", "ko": "조회"}, "s6b": {"en": "revoked", "ko": "폐기 목록"}, "s6c": {"en": "rules", "ko": "정책, 준칙"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What decides whether a user may delete a file?", "ko": "사용자가 파일을 삭제할 수 있는지 정하는 것은?"},
+      "choices": [
+        {"en": "Authentication", "ko": "인증"},
+        {"en": "Authorization", "ko": "인가"},
+        {"en": "Decryption", "ko": "복호화"},
+        {"en": "Hashing", "ko": "해시"}
+      ],
+      "answer": 1,
+      "why": {"en": "Authorization controls permissions.", "ko": "인가는 권한을 통제한다."}
+    },
+    {
+      "q": {"en": "Which PKI element issues certificates?", "ko": "PKI에서 인증서를 발급하는 것은?"},
+      "choices": ["RA", "CRL", "CA", {"en": "End entity", "ko": "가입자"}],
+      "answer": 2,
+      "why": {"en": "The RA checks identity and the CA issues.", "ko": "RA는 신원을 확인하고 CA가 발급한다."}
+    }
+  ]
+}

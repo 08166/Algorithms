@@ -1,0 +1,233 @@
+{
+  "id": "interface-linkage",
+  "title": {"en": "Linkage Methods & Technologies", "ko": "연계 방식과 연계 기술"},
+  "subtitle": {"en": "Connect directly, or through the middle", "ko": "바로 잇거나, 가운데를 거치거나"},
+  "learn": [
+    {"en": "Direct linkage", "ko": "직접 연계"},
+    {"en": "Indirect linkage", "ko": "간접 연계"},
+    {"en": "Linkage technologies", "ko": "연계 기술"},
+    {"en": "Web service", "ko": "웹 서비스"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sending", "ko": "송신"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Receiving", "ko": "수신"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "System A", "ko": "시스템 A"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s2b", "label": {"en": "System B", "ko": "시스템 B"}, "color": "orange", "x": 3.4, "y": 0},
+    {"id": "s2c", "label": {"en": "System C", "ko": "시스템 C"}, "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s3a", "label": {"en": "Sending", "ko": "송신"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s3b", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": -2.4, "y": 2},
+    {"id": "s3c", "label": "EAI", "color": "purple", "x": 0.4, "y": 2},
+    {"id": "s3d", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s3e", "label": {"en": "Receiving", "ko": "수신"}, "color": "green", "x": 6, "y": 2},
+    {"id": "s4a", "label": "DB Link", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": "DB Connection", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": "JDBC", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Port", "ko": "포트"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "User", "ko": "이용자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s6b", "label": "UDDI", "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s6c", "label": "WSDL", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s6d", "label": {"en": "Service", "ko": "서비스"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s7a", "label": {"en": "Direct", "ko": "직접 연계"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Indirect", "ko": "간접 연계"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Direct", "ko": "직접 연계"},
+      "kind": "idea",
+      "title": {"en": "No one in the middle", "ko": "중간이 없다"},
+      "body": [
+        {
+          "en": "Direct linkage connects the sending and receiving systems without a relay. Processing is fast, and it is simple and low-cost.",
+          "ko": "직접 연계는 중계 시스템 없이 송신과 수신 시스템을 바로 연결한다. 처리가 빠르고 단순하며 비용이 적게 든다."
+        },
+        {"en": "DB Link, API, and JDBC are typical.", "ko": "DB Link, API, JDBC가 대표적이다."}
+      ],
+      "key": {"en": "Fast, simple, cheap", "ko": "빠르고, 단순하고, 싸다"},
+      "metrics": {"key": {"en": "Direct", "ko": "직접"}},
+      "show": ["s1a", "s1b"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "send", "ko": "전송"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "at once", "ko": "바로 도착"}}}
+      ]
+    },
+    {
+      "short": {"en": "Coupling", "ko": "결합도"},
+      "kind": "problem",
+      "title": {"en": "One change, many repairs", "ko": "하나 바꾸면 여러 곳을 고친다"},
+      "body": [
+        {
+          "en": "The two systems are tightly coupled, so flexibility is low when something changes and building an integrated environment is hard.",
+          "ko": "두 시스템의 결합도가 높아 변경할 때 유연성이 낮고 통합 환경을 만들기 어렵다."
+        },
+        {
+          "en": "Security processing and business logic must be implemented for each interface.",
+          "ko": "보안 처리와 업무 로직을 인터페이스마다 따로 구현해야 한다."
+        }
+      ],
+      "key": {"en": "High coupling", "ko": "높은 결합도"},
+      "metrics": {"key": {"en": "Coupling", "ko": "결합도"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2a", "to": "s2c", "color": "red"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "changed", "ko": "변경"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "fix", "ko": "수정"}}},
+        {"at": {"t2": ["s2a", 0]}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "fix", "ko": "수정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Indirect", "ko": "간접 연계"},
+      "kind": "solution",
+      "title": {"en": "The EAI server in the middle", "ko": "가운데에 EAI 서버"},
+      "body": [
+        {
+          "en": "Indirect linkage goes through an EAI server and adapters. Monitoring and control are possible, different networks and protocols can be connected, and it responds flexibly to change.",
+          "ko": "간접 연계는 EAI 서버와 어댑터를 거친다. 모니터링과 통제가 가능하고 서로 다른 네트워크와 프로토콜도 연결할 수 있으며 변경에 유연하다."
+        },
+        {
+          "en": "The procedure is complex, performance may drop, and development and testing take longer.",
+          "ko": "절차가 복잡하고 성능이 떨어질 수 있으며 개발과 테스트 기간이 길다."
+        }
+      ],
+      "key": {"en": "Flexible but slower", "ko": "유연하지만 느릴 수 있다"},
+      "metrics": {"key": "EAI"},
+      "show": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "orange"},
+        {"from": "s3c", "to": "s3d", "color": "purple"},
+        {"from": "s3d", "to": "s3e", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "convert", "ko": "변환"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "monitor", "ko": "감시"}}},
+        {"at": {"t1": ["s3d", 0]}, "notes": {"s3d": {"en": "convert", "ko": "변환"}}},
+        {"at": {"t1": ["s3e", 0]}, "notes": {"s3e": {"en": "received", "ko": "수신"}}}
+      ]
+    },
+    {
+      "short": {"en": "DB based", "ko": "DB 기반"},
+      "kind": "idea",
+      "title": {"en": "Reach the other database", "ko": "상대 DB에 접근한다"},
+      "body": [
+        {
+          "en": "DB Link lets the receiving database refer directly to the sending database. DB Connection connects from the receiving WAS to the sending database through a connection pool.",
+          "ko": "DB Link는 수신 DB에서 송신 DB를 직접 참조한다. DB Connection은 수신 측 WAS에서 커넥션 풀로 송신 DB에 연결한다."
+        },
+        {"en": "JDBC connects a program to the database using a driver.", "ko": "JDBC는 드라이버를 사용해 프로그램에서 DB에 연결한다."}
+      ],
+      "key": {"en": "DB to DB, WAS to DB", "ko": "DB끼리, WAS에서 DB로"},
+      "metrics": {"k": {"en": "from", "ko": "출발"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": "DB → DB"}},
+        {"notes": {"s4a": "DB → DB", "s4b": "WAS → DB"}},
+        {"notes": {"s4a": "DB → DB", "s4b": "WAS → DB", "s4c": {"en": "driver", "ko": "드라이버"}}}
+      ]
+    },
+    {
+      "short": {"en": "Program based", "ko": "프로그램 기반"},
+      "kind": "idea",
+      "title": {"en": "API, hyperlink, socket", "ko": "API, 하이퍼링크, 소켓"},
+      "body": [
+        {
+          "en": "An API or Open API uses the interface provided by the sending system. HyperLink uses a link in a web application.",
+          "ko": "API와 Open API는 송신 시스템이 제공하는 인터페이스를 이용한다. HyperLink는 웹 애플리케이션의 링크를 이용한다."
+        },
+        {
+          "en": "With Socket, the server creates a socket and assigns a port, and connects when the client requests. A linkage solution uses an EAI server and adapters.",
+          "ko": "Socket은 서버가 소켓을 만들어 포트를 할당하고 클라이언트가 요청하면 연결한다. 연계 솔루션은 EAI 서버와 어댑터를 이용한다."
+        }
+      ],
+      "key": {"en": "Port waits for the client", "ko": "포트에서 클라이언트를 기다린다"},
+      "metrics": {"key": {"en": "Socket", "ko": "소켓"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": {"en": "connect", "ko": "연결 요청"}}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": "8080"}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "accepted", "ko": "연결 수락"}}}
+      ]
+    },
+    {
+      "short": {"en": "Web service", "ko": "웹 서비스"},
+      "kind": "idea",
+      "title": {"en": "Find it, read it, call it", "ko": "찾고, 읽고, 부른다"},
+      "body": [
+        {
+          "en": "UDDI is an XML-based registry where businesses register services. WSDL describes the service and its protocol. SOAP is the communication rule between objects.",
+          "ko": "UDDI는 비즈니스 서비스를 등록하는 XML 기반 레지스트리, WSDL은 서비스와 프로토콜을 기술하는 언어, SOAP은 객체 간 통신 규약이다."
+        },
+        {
+          "en": "The user searches UDDI, reads the WSDL, and calls the service with SOAP.",
+          "ko": "이용자는 UDDI에서 찾고 WSDL을 읽은 뒤 SOAP으로 서비스를 호출한다."
+        }
+      ],
+      "key": {"en": "UDDI find, WSDL describe, SOAP call", "ko": "UDDI 등록, WSDL 기술, SOAP 통신"},
+      "metrics": {"key": "SOAP"},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "s6d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "find", "ko": "검색"}}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "read", "ko": "명세 확인"}}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": {"en": "SOAP call", "ko": "SOAP 호출"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Speed or flexibility", "ko": "속도냐, 유연성이냐"},
+      "body": [
+        {
+          "en": "Direct linkage suits a small number of simple connections. Indirect linkage suits an environment where many systems must be integrated and monitored.",
+          "ko": "직접 연계는 단순한 연결이 몇 개일 때, 간접 연계는 여러 시스템을 통합하고 감시해야 할 때 알맞다."
+        },
+        {
+          "en": "The three elements of the web are standards, accessibility, and compatibility.",
+          "ko": "웹의 3요소는 웹 표준, 웹 접근성, 웹 호환성이다."
+        }
+      ],
+      "key": {"en": "Monitoring → indirect", "ko": "모니터링이 필요하면 간접"},
+      "metrics": {"k": {"en": "direct, indirect", "ko": "직접, 간접"}},
+      "show": ["s7a", "s7b"],
+      "frames": [
+        {"notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}}},
+        {"notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}, "s7b": {"en": "flexible, watched", "ko": "유연, 통제 가능"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which is an advantage of indirect linkage?", "ko": "간접 연계의 장점은?"},
+      "choices": [
+        {"en": "The fastest processing", "ko": "가장 빠른 처리"},
+        {"en": "Short development period", "ko": "짧은 개발 기간"},
+        {"en": "Monitoring and control", "ko": "모니터링과 통제"},
+        {"en": "No server needed", "ko": "서버가 필요 없음"}
+      ],
+      "answer": 2,
+      "why": {"en": "The EAI server watches the transfer.", "ko": "EAI 서버가 전송을 감시한다."}
+    },
+    {
+      "q": {"en": "Which describes a web service in XML?", "ko": "웹 서비스와 프로토콜을 기술하는 언어는?"},
+      "choices": ["UDDI", "WSDL", "SOAP", "JDBC"],
+      "answer": 1,
+      "why": {"en": "UDDI registers and SOAP communicates.", "ko": "UDDI는 등록, SOAP은 통신을 맡는다."}
+    }
+  ]
+}

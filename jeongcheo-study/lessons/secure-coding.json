@@ -1,0 +1,277 @@
+{
+  "id": "secure-coding",
+  "title": {"en": "Secure Software Development", "ko": "소프트웨어 개발 보안"},
+  "subtitle": {"en": "Security goes into every step of development", "ko": "개발의 모든 단계에 보안을 넣는다"},
+  "learn": [
+    {"en": "Concept of secure development", "ko": "개발 보안의 개념"},
+    {"en": "SDLC stages and products", "ko": "SDLC 단계와 산출물"},
+    {"en": "Seven touchpoints", "ko": "7가지 보안 활동"},
+    {"en": "Secure coding", "ko": "시큐어 코딩"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Design", "ko": "설계"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Code", "ko": "코드"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Release", "ko": "출시"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Analysis", "ko": "요구분석"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s2b", "label": {"en": "Design", "ko": "설계"}, "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s2c", "label": {"en": "Code", "ko": "구현"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s2d", "label": {"en": "Test", "ko": "테스트"}, "color": "green", "x": 3.2, "y": 2},
+    {"id": "s2e", "label": {"en": "Maintain", "ko": "유지보수"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "s3a", "label": {"en": "Analysis", "ko": "요구분석"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "SRS", "ko": "명세서"}, "color": "gray", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": {"en": "Design", "ko": "설계"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Data model", "ko": "설계서"}, "color": "gray", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "Corrective", "ko": "수정"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Preventive", "ko": "예방"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Perfective", "ko": "완전"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Adaptive", "ko": "적응"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Abuse case", "ko": "악용 사례"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Requirement", "ko": "보안 요구사항"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Risk", "ko": "위험 분석"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Risk test", "ko": "위험 기반"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Code review", "ko": "코드 검토"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Penetration", "ko": "침투 테스트"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Operations", "ko": "보안 운영"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s7a", "label": {"en": "Code", "ko": "코드"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Guide", "ko": "제거 가이드"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Safe code", "ko": "안전한 코드"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "weak spot", "ko": "약점"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "security", "ko": "보안 활동"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "requirement", "ko": "요구사항"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "code", "ko": "코드"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Too late", "ko": "늦은 보안"},
+      "kind": "problem",
+      "title": {"en": "A hole found after release is expensive", "ko": "출시한 뒤 찾은 구멍은 비싸다"},
+      "body": [
+        {
+          "en": "If security is checked only at the end, vulnerabilities made in requirements, design, and code reach the user as they are.",
+          "ko": "보안을 맨 끝에서만 점검하면 요구사항, 설계, 코드에서 생긴 취약점이 그대로 사용자에게 간다."
+        },
+        {"en": "Fixing one then means going back through design and code again.", "ko": "그때 고치려면 설계와 코드로 다시 돌아가야 한다."}
+      ],
+      "key": {"en": "Not just a check before release", "ko": "출시 직전 점검만으로는 부족하다"},
+      "metrics": {"key": {"en": "Vulnerability", "ko": "취약점"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "weak spot", "ko": "약점 발생"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "carried on", "ko": "그대로 전달"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "attacked", "ko": "침해"}}}
+      ]
+    },
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Reduce weak points during development", "ko": "개발 과정에서 취약점을 줄인다"},
+      "body": [
+        {
+          "en": "Secure development reduces vulnerabilities throughout development and makes software that is safe from hacking and intrusion.",
+          "ko": "소프트웨어 개발 보안은 개발 과정 전반에서 취약점을 줄여 해킹과 침해에 안전한 소프트웨어를 만드는 활동이다."
+        },
+        {
+          "en": "Security activities are carried out at every stage of the SDLC (Software Development Life Cycle): requirements, design, implementation, testing, and maintenance.",
+          "ko": "SDLC(소프트웨어 개발 생명 주기)의 요구분석, 설계, 구현, 테스트, 유지보수 단계마다 보안 활동을 한다."
+        }
+      ],
+      "key": {"en": "Every stage, not one stage", "ko": "한 단계가 아니라 모든 단계"},
+      "metrics": {"key": "SDLC"},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "purple"},
+        {"from": "s2c", "to": "s2d", "color": "orange"},
+        {"from": "s2d", "to": "s2e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "requirement", "ko": "보안 요구"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "threat model", "ko": "위협 모델링"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "secure code", "ko": "시큐어 코딩"}}},
+        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": {"en": "verify", "ko": "취약점 검증"}}},
+        {"at": {"t2": ["s2e", 0]}, "notes": {"s2e": {"en": "respond", "ko": "대응"}}}
+      ]
+    },
+    {
+      "short": {"en": "Stages 1", "ko": "단계 1"},
+      "kind": "idea",
+      "title": {"en": "Define, then draw the structure", "ko": "정의하고, 구조를 그린다"},
+      "body": [
+        {
+          "en": "Requirements analysis defines functions and performance. The product is the SRS (Software Requirements Specification).",
+          "ko": "요구사항 분석은 기능과 성능을 정의하며 산출물은 요구사항 명세서(SRS)이다."
+        },
+        {
+          "en": "Design decides the system structure and architecture, the database structure, the modules, and the UI. The products are the design document and the data model.",
+          "ko": "설계는 시스템 구조와 아키텍처, DB 구조, 모듈, UI를 정하며 산출물은 설계서와 데이터 모델이다."
+        }
+      ],
+      "key": {"en": "Analysis: SRS. Design: design document.", "ko": "분석은 명세서, 설계는 설계서"},
+      "metrics": {"key": {"en": "Products", "ko": "산출물"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "gray"},
+        {"from": "s3c", "to": "s3d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "what", "ko": "무엇을"}}},
+        {"at": {"t3": ["s3b", 0]}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "how", "ko": "어떻게"}}},
+        {"at": {"t3": ["s3d", 0]}, "notes": {"s3d": {"en": "data model", "ko": "데이터 모델"}}}
+      ]
+    },
+    {
+      "short": {"en": "Stages 2", "ko": "단계 2"},
+      "kind": "idea",
+      "title": {"en": "Build, check, keep running", "ko": "만들고, 확인하고, 유지한다"},
+      "body": [
+        {
+          "en": "Implementation writes the program and applies secure coding. Testing checks that requirements are met through unit, integration, system, and acceptance tests.",
+          "ko": "구현은 실제로 코딩하며 시큐어 코딩을 적용한다. 테스트는 단위, 통합, 시스템, 인수 테스트로 요구사항이 충족되는지 확인한다."
+        },
+        {
+          "en": "Operation and maintenance fixes errors found in real use and improves the software. It is divided into corrective, preventive, perfective, and adaptive maintenance.",
+          "ko": "운영과 유지보수는 실제 사용 중의 오류를 고치고 개선한다. 수정, 예방, 완전, 적응 유지보수로 나뉜다."
+        }
+      ],
+      "key": {"en": "Corrective, preventive, perfective, adaptive", "ko": "수정, 예방, 완전, 적응"},
+      "metrics": {"key": {"en": "Maintenance", "ko": "유지보수"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "fix errors", "ko": "오류 수정"}}},
+        {"notes": {"s4a": {"en": "fix errors", "ko": "오류 수정"}, "s4b": {"en": "avoid trouble", "ko": "미리 방지"}}},
+        {
+          "notes": {
+            "s4a": {"en": "fix errors", "ko": "오류 수정"},
+            "s4b": {"en": "avoid trouble", "ko": "미리 방지"},
+            "s4c": {"en": "add, improve", "ko": "기능 개선"}
+          }
+        },
+        {
+          "notes": {
+            "s4a": {"en": "fix errors", "ko": "오류 수정"},
+            "s4b": {"en": "avoid trouble", "ko": "미리 방지"},
+            "s4c": {"en": "add, improve", "ko": "기능 개선"},
+            "s4d": {"en": "new environment", "ko": "환경 변화"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Touchpoints 1", "ko": "보안 활동 1"},
+      "kind": "solution",
+      "title": {"en": "From requirements to risk", "ko": "요구사항에서 위험까지"},
+      "body": [
+        {
+          "en": "Development security methodologies put security into the whole SDLC systematically: define security requirements, prevent vulnerabilities, and verify at each stage. Seven touchpoints attach a security activity to each product.",
+          "ko": "개발 보안 방법론은 SDLC 전 과정에 보안을 체계적으로 넣어 단계마다 보안 요구를 정의하고 취약점을 예방하고 검증한다. 7가지 보안 활동은 산출물마다 보안 활동을 붙인 것이다."
+        },
+        {
+          "en": "Abuse cases look at requirements and use cases, security requirements look at requirements, and risk analysis looks at requirements, architecture and design, and test results.",
+          "ko": "악용 사례는 요구사항과 유스케이스, 보안 요구사항은 요구사항, 위험 분석은 요구사항과 구조 설계, 테스트 결과를 대상으로 한다."
+        }
+      ],
+      "key": {"en": "Abuse case: think as the attacker", "ko": "악용 사례는 공격자의 눈으로 본다"},
+      "metrics": {"k": {"en": "product", "ko": "산출물"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "use cases", "ko": "유스케이스"}}},
+        {"notes": {"s5a": {"en": "use cases", "ko": "유스케이스"}, "s5b": {"en": "requirements", "ko": "요구사항"}}},
+        {
+          "notes": {
+            "s5a": {"en": "use cases", "ko": "유스케이스"},
+            "s5b": {"en": "requirements", "ko": "요구사항"},
+            "s5c": {"en": "design, tests", "ko": "설계, 테스트"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Touchpoints 2", "ko": "보안 활동 2"},
+      "kind": "solution",
+      "title": {"en": "From test plan to the field", "ko": "테스트 계획에서 현장까지"},
+      "body": [
+        {
+          "en": "Risk-based security tests look at the test plan, code review looks at the code, and penetration tests look at test results and field feedback.",
+          "ko": "위험 기반 보안 테스트는 테스트 계획, 코드 검토는 코드, 침투 테스트는 테스트 결과와 현장 피드백을 대상으로 한다."
+        },
+        {"en": "Security operations look at feedback from the field.", "ko": "보안 운영은 현장 피드백을 대상으로 한다."}
+      ],
+      "key": {"en": "Code review ↔ code, penetration ↔ results", "ko": "코드 검토는 코드, 침투는 결과"},
+      "metrics": {"k": {"en": "product", "ko": "산출물"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "test plan", "ko": "테스트 계획"}}},
+        {"notes": {"s6a": {"en": "test plan", "ko": "테스트 계획"}, "s6b": {"en": "code", "ko": "코드"}}},
+        {
+          "notes": {
+            "s6a": {"en": "test plan", "ko": "테스트 계획"},
+            "s6b": {"en": "code", "ko": "코드"},
+            "s6c": {"en": "results, field", "ko": "결과, 현장"}
+          }
+        },
+        {
+          "notes": {
+            "s6a": {"en": "test plan", "ko": "테스트 계획"},
+            "s6b": {"en": "code", "ko": "코드"},
+            "s6c": {"en": "results, field", "ko": "결과, 현장"},
+            "s6d": {"en": "field", "ko": "현장 피드백"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Secure coding", "ko": "시큐어 코딩"},
+      "kind": "recap",
+      "title": {"en": "Prevent the weak point while writing", "ko": "작성할 때 약점을 막는다"},
+      "body": [
+        {
+          "en": "Secure coding is a coding technique that prevents vulnerabilities in advance. It follows criteria for removing security weaknesses at the implementation stage.",
+          "ko": "시큐어 코딩은 취약점을 사전에 예방하는 코딩 기법이다. 구현 단계에서 보안 약점을 제거하는 기준을 따른다."
+        },
+        {
+          "en": "Representative criteria are the OWASP Top 10 and the KISA guide for removing security weaknesses, which reflects it.",
+          "ko": "대표적인 기준은 OWASP Top 10과 이를 반영한 KISA의 보안 약점 제거 가이드이다."
+        }
+      ],
+      "key": {"en": "Used at the implementation stage", "ko": "구현 단계에서 적용"},
+      "metrics": {"key": "OWASP Top 10"},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "orange"}, {"from": "s7b", "to": "s7c", "color": "blue"}],
+      "frames": [
+        {"at": {"t4": ["s7a", 0]}, "notes": {"s7a": {"en": "written", "ko": "작성"}}},
+        {"at": {"t4": ["s7b", 0]}, "notes": {"s7b": {"en": "check", "ko": "약점 점검"}}},
+        {"at": {"t4": ["s7c", 0]}, "notes": {"s7c": {"en": "built", "ko": "구현"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which touchpoint uses the code itself as its target?", "ko": "코드 자체를 대상으로 하는 보안 활동은?"},
+      "choices": [
+        {"en": "Abuse case", "ko": "악용 사례"},
+        {"en": "Code review", "ko": "코드 검토"},
+        {"en": "Risk analysis", "ko": "위험 분석"},
+        {"en": "Security operations", "ko": "보안 운영"}
+      ],
+      "answer": 1,
+      "why": {"en": "Code review examines the source code.", "ko": "코드 검토는 소스코드를 살펴본다."}
+    },
+    {
+      "q": {"en": "Which statement about secure development is correct?", "ko": "소프트웨어 개발 보안에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It is done only after testing.", "ko": "테스트가 끝난 뒤에만 한다."},
+        {"en": "It is carried out at every SDLC stage.", "ko": "SDLC의 모든 단계에서 수행한다."},
+        {"en": "It replaces requirements analysis.", "ko": "요구사항 분석을 대신한다."},
+        {"en": "It is only for the operations team.", "ko": "운영팀만 하는 일이다."}
+      ],
+      "answer": 1,
+      "why": {"en": "Security belongs to every stage.", "ko": "보안은 모든 단계에 들어간다."}
+    }
+  ]
+}

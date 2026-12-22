@@ -1,0 +1,212 @@
+{
+  "id": "interface-processing",
+  "title": {"en": "Communication & Processing Types", "ko": "통신 유형과 처리 유형, 데이터 명세화"},
+  "subtitle": {"en": "Wait for the answer, or not", "ko": "응답을 기다리거나, 기다리지 않거나"},
+  "learn": [
+    {"en": "One-way, synchronous, asynchronous", "ko": "단방향, 동기, 비동기"},
+    {"en": "Deferred, batch, real time", "ko": "지연, 배치, 실시간"},
+    {"en": "Entity, table, and code definitions", "ko": "개체, 테이블, 코드 정의서"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sender", "ko": "송신"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Sender", "ko": "송신"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Sender", "ko": "송신"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Queue", "ko": "큐"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Real time", "ko": "실시간"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Deferred", "ko": "지연"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Batch", "ko": "배치"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Entity", "ko": "개체 정의서"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Table", "ko": "테이블 정의서"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Code", "ko": "코드 정의서"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Unit", "ko": "단위"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Item", "ko": "항목"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Code", "ko": "코드"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "log", "ko": "로그"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "payment", "ko": "결제"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "order", "ko": "주문"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "One-way", "ko": "단방향"},
+      "kind": "idea",
+      "title": {"en": "No answer needed", "ko": "응답이 필요 없다"},
+      "body": [
+        {
+          "en": "In one-way communication, the sender sends data and does not need a response.",
+          "ko": "단방향 통신은 데이터를 보내기만 하고 응답이 필요 없는 방식이다."
+        },
+        {"en": "Sending a log or a notification is an example.", "ko": "로그나 알림을 보내는 경우가 그 예이다."}
+      ],
+      "key": {"en": "Send and finish", "ko": "보내면 끝"},
+      "metrics": {"key": {"en": "One-way", "ko": "단방향"}},
+      "show": ["s1a", "s1b"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "send", "ko": "전송"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "received", "ko": "수신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Synchronous", "ko": "동기"},
+      "kind": "idea",
+      "title": {"en": "Stop and wait", "ko": "멈추고 기다린다"},
+      "body": [
+        {"en": "In synchronous communication, the sender waits until the response comes.", "ko": "동기 방식은 응답이 올 때까지 대기한다."},
+        {"en": "It suits a small transaction volume that needs a quick response.", "ko": "거래량이 적고 빠른 응답이 필요한 업무에 알맞다."}
+      ],
+      "key": {"en": "Request → wait → response", "ko": "요청 → 대기 → 응답"},
+      "metrics": {"key": {"en": "Synchronous", "ko": "동기"}},
+      "show": ["s2a", "s2b"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2a", "color": "green"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "processing", "ko": "처리 중"}}},
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "response", "ko": "응답 받음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Asynchronous", "ko": "비동기"},
+      "kind": "idea",
+      "title": {"en": "Do other work meanwhile", "ko": "그동안 다른 일을 한다"},
+      "body": [
+        {
+          "en": "In asynchronous communication, the sender does other work and handles the response when it comes.",
+          "ko": "비동기 방식은 요청을 보낸 뒤 다른 작업을 하다가 응답이 오면 처리한다."
+        },
+        {"en": "It suits a large transaction volume or work that may be delayed.", "ko": "거래량이 많거나 지연될 수 있는 업무에 알맞다."}
+      ],
+      "key": {"en": "A queue holds the requests", "ko": "큐가 요청을 받아 둔다"},
+      "metrics": {"key": {"en": "Asynchronous", "ko": "비동기"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "next work", "ko": "다음 작업"}}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": {"en": "waits", "ko": "대기"}}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "later", "ko": "나중에 처리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Processing", "ko": "처리 유형"},
+      "kind": "idea",
+      "title": {"en": "Now, later, or all at once", "ko": "바로, 모아서, 정해진 시간에"},
+      "body": [
+        {
+          "en": "Real-time processing handles each request immediately. Deferred processing gathers requests when the unit cost is high or they are better bundled.",
+          "ko": "실시간 처리는 요청을 즉시 처리한다. 지연 처리는 건별 처리 비용이 크거나 묶는 편이 나을 때 모아서 처리한다."
+        },
+        {"en": "Batch processing handles large amounts of data at a set time.", "ko": "배치 처리는 정해진 시간에 많은 데이터를 한꺼번에 처리한다."}
+      ],
+      "key": {"en": "2:00 a.m. batch", "ko": "새벽 2시 일괄 처리"},
+      "metrics": {"key": {"en": "When", "ko": "시점"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "frames": [
+        {"notes": {"s4a": {"en": "at once", "ko": "즉시"}}},
+        {"notes": {"s4a": {"en": "at once", "ko": "즉시"}, "s4b": {"en": "gathered", "ko": "모아서"}}},
+        {
+          "notes": {
+            "s4a": {"en": "at once", "ko": "즉시"},
+            "s4b": {"en": "gathered", "ko": "모아서"},
+            "s4c": {"en": "at 2 a.m.", "ko": "정해진 시간"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Definitions", "ko": "정의서"},
+      "kind": "solution",
+      "title": {"en": "Entity, table, code", "ko": "개체, 테이블, 코드"},
+      "body": [
+        {
+          "en": "To specify the data, three definitions are used. The entity definition lists entity types, attributes, and identifiers from conceptual modeling.",
+          "ko": "데이터를 명세할 때 세 가지 정의서를 사용한다. 개체 정의서는 개념 모델링에서 나온 개체 타입, 속성, 식별자를 적는다."
+        },
+        {
+          "en": "The table definition (logical and physical) lists attribute names, data types, lengths, keys, defaults, indexes, and business rules. The code definition lists code naming rules that are unique across the database and which codes to use.",
+          "ko": "테이블 정의서(논리, 물리)는 속성명, 자료형, 길이, Key, Default, Index, 업무 규칙을 적는다. 코드 정의서는 전체 DB에서 유일한 코드의 명명 규칙과 사용할 코드를 적는다."
+        }
+      ],
+      "key": {"en": "Data type and length → table definition", "ko": "자료형과 길이는 테이블 정의서"},
+      "metrics": {"k": {"en": "content", "ko": "내용"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "attributes", "ko": "속성, 식별자"}}},
+        {"notes": {"s5a": {"en": "attributes", "ko": "속성, 식별자"}, "s5b": {"en": "type, length", "ko": "자료형, 길이"}}},
+        {
+          "notes": {
+            "s5a": {"en": "attributes", "ko": "속성, 식별자"},
+            "s5b": {"en": "type, length", "ko": "자료형, 길이"},
+            "s5c": {"en": "naming rule", "ko": "명명 규칙"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Transfer spec", "ko": "송수신 명세"},
+      "kind": "recap",
+      "title": {"en": "Unit, item, code, security", "ko": "단위, 항목, 코드, 보안"},
+      "body": [
+        {
+          "en": "The transfer specification is written per table definition or file layout. Each item has its type, length, whether it is required, and whether it is an identifier.",
+          "ko": "송수신 명세는 테이블 정의서나 파일 레이아웃 단위로 작성한다. 항목마다 타입, 길이, 필수 여부, 식별자 여부를 적는다."
+        },
+        {
+          "en": "For code data, write whether it is a common code and the range of values. For security, check legal grounds and company rules, and decide what to encrypt.",
+          "ko": "코드 데이터는 공통 코드 여부와 코드값의 범위를 적는다. 보안은 법적 근거와 사내 규정을 확인하여 암호화 대상과 적용 여부를 정한다."
+        }
+      ],
+      "key": {"en": "Encrypt personal data", "ko": "개인정보는 암호화 대상"},
+      "metrics": {"key": {"en": "Specification", "ko": "명세"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "table, file", "ko": "테이블, 파일"}}},
+        {"notes": {"s6a": {"en": "table, file", "ko": "테이블, 파일"}, "s6b": {"en": "type, length", "ko": "타입, 길이"}}},
+        {
+          "notes": {
+            "s6a": {"en": "table, file", "ko": "테이블, 파일"},
+            "s6b": {"en": "type, length", "ko": "타입, 길이"},
+            "s6c": {"en": "range", "ko": "값의 범위"}
+          }
+        },
+        {
+          "notes": {
+            "s6a": {"en": "table, file", "ko": "테이블, 파일"},
+            "s6b": {"en": "type, length", "ko": "타입, 길이"},
+            "s6c": {"en": "range", "ko": "값의 범위"},
+            "s6d": {"en": "encrypt", "ko": "암호화"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which type does other work while waiting for the response?", "ko": "응답을 기다리는 동안 다른 작업을 하는 방식은?"},
+      "choices": [
+        {"en": "One-way", "ko": "단방향"},
+        {"en": "Synchronous", "ko": "동기"},
+        {"en": "Asynchronous", "ko": "비동기"},
+        {"en": "Batch", "ko": "배치"}
+      ],
+      "answer": 2,
+      "why": {"en": "It suits large or delayed transactions.", "ko": "거래량이 많거나 지연될 때 알맞다."}
+    },
+    {
+      "q": {"en": "Which document lists data types, lengths, and keys?", "ko": "자료형, 길이, Key를 적는 문서는?"},
+      "choices": [
+        {"en": "Entity definition", "ko": "개체 정의서"},
+        {"en": "Table definition", "ko": "테이블 정의서"},
+        {"en": "Code definition", "ko": "코드 정의서"},
+        {"en": "Test report", "ko": "테스트 보고서"}
+      ],
+      "answer": 1,
+      "why": {"en": "The table definition is close to the actual table.", "ko": "테이블 정의서는 실제 테이블에 가장 가깝다."}
+    }
+  ]
+}

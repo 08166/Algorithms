@@ -1,0 +1,240 @@
+{
+  "id": "interface-requirements",
+  "title": {"en": "Interface Requirements", "ko": "인터페이스 요구사항"},
+  "subtitle": {"en": "What must be decided before two systems connect", "ko": "두 시스템을 잇기 전에 정할 것"},
+  "learn": [
+    {"en": "Concept of interface requirements", "ko": "인터페이스 요구사항의 개념"},
+    {"en": "Internal and external", "ko": "내부와 외부"},
+    {"en": "Functional and non-functional", "ko": "기능과 비기능"},
+    {"en": "Items of the specification", "ko": "명세서 항목"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Interface", "ko": "인터페이스"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Payment", "ko": "결제"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Data format", "ko": "데이터 형식"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s2b", "label": {"en": "Protocol", "ko": "통신 규약"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s2c", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s2d", "label": {"en": "Constraint", "ko": "제약"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Order", "ko": "주문 모듈"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": {"en": "Stock", "ko": "재고 모듈"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s3c", "label": {"en": "Card company", "ko": "카드사"}, "color": "orange", "x": 0, "y": 3.4},
+    {"id": "s4a", "label": {"en": "Login", "ko": "로그인"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Search", "ko": "검색"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Order", "ko": "주문"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Payment", "ko": "결제"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Performance", "ko": "성능"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Usability", "ko": "사용성"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Target", "ko": "연계 대상"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Scope", "ko": "범위, 내용"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Method", "ko": "연계 방식"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s7a", "label": {"en": "Sent data", "ko": "송신 데이터"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Cycle", "ko": "주기"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Others", "ko": "기타"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Broken link", "ko": "끊긴 연결"},
+      "kind": "problem",
+      "title": {"en": "One weak connection stops the service", "ko": "연결 하나가 서비스를 멈춘다"},
+      "body": [
+        {
+          "en": "However well each module is made, the whole service cannot run if the connection between them is poor.",
+          "ko": "모듈 하나하나를 잘 만들어도 연결이 부실하면 전체 서비스가 돌아가지 않는다."
+        },
+        {"en": "So interfaces are defined from the early stage of development.", "ko": "그래서 인터페이스는 개발 초기부터 정의한다."}
+      ],
+      "key": {"en": "Define it early", "ko": "초기에 정의한다"},
+      "metrics": {"key": {"en": "Connection", "ko": "연결"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "red"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "sent", "ko": "전송"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "format differs", "ko": "형식 불일치"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "no data", "ko": "받지 못함"}}}
+      ]
+    },
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Describe how they connect", "ko": "연결 방법을 기술한다"},
+      "body": [
+        {
+          "en": "Interface requirements describe the input and output, data format, communication protocol, and constraints when a system connects to another system or a sub-module.",
+          "ko": "인터페이스 요구사항은 다른 시스템이나 하위 모듈과 연결될 때의 입출력, 데이터 형식, 통신 규약, 제약조건을 기술한 것이다."
+        },
+        {"en": "The specification also includes security and constraints.", "ko": "명세할 때는 보안과 제약 사항도 함께 적는다."}
+      ],
+      "key": {"en": "Format, protocol, constraint", "ko": "형식, 규약, 제약"},
+      "metrics": {"key": {"en": "Interface", "ko": "인터페이스"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "frames": [
+        {"notes": {"s2a": "JSON"}},
+        {"notes": {"s2a": "JSON", "s2b": "HTTPS"}},
+        {"notes": {"s2a": "JSON", "s2b": "HTTPS", "s2c": {"en": "encrypt", "ko": "암호화"}}},
+        {
+          "notes": {"s2a": "JSON", "s2b": "HTTPS", "s2c": {"en": "encrypt", "ko": "암호화"}, "s2d": {"en": "2 s limit", "ko": "2초 이내"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Internal, external", "ko": "내부, 외부"},
+      "kind": "idea",
+      "title": {"en": "Where is the other side?", "ko": "상대가 어디에 있는가"},
+      "body": [
+        {"en": "An internal interface connects modules inside the same system.", "ko": "내부 인터페이스는 같은 시스템 안의 모듈끼리 연결한다."},
+        {
+          "en": "An external interface connects to other systems, devices, or networks.",
+          "ko": "외부 인터페이스는 다른 시스템, 장치, 네트워크와 연결한다."
+        }
+      ],
+      "key": {"en": "Same system or another system", "ko": "같은 시스템인가, 다른 시스템인가"},
+      "metrics": {"key": {"en": "Boundary", "ko": "경계"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "order", "ko": "주문"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "internal", "ko": "내부"}}},
+        {"at": {"t2": ["s3a", 0]}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "external", "ko": "외부"}}}
+      ]
+    },
+    {
+      "short": {"en": "Functional", "ko": "기능적"},
+      "kind": "idea",
+      "title": {"en": "What does it do?", "ko": "무엇을 하는가"},
+      "body": [
+        {
+          "en": "Functional requirements define what the system does: input, output, processing procedure, and operating conditions.",
+          "ko": "기능적 요구사항은 시스템이 무엇을 하는지 정의한다. 입력, 출력, 처리 절차, 동작 조건이 해당한다."
+        },
+        {
+          "en": "Login, search, order, payment, and sending and receiving messages are examples.",
+          "ko": "로그인, 검색, 주문, 결제, 메시지 송수신이 그 예이다."
+        }
+      ],
+      "key": {"en": "Can be said as a verb", "ko": "동작으로 말할 수 있다"},
+      "metrics": {"key": {"en": "Function", "ko": "기능"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [{}]
+    },
+    {
+      "short": {"en": "Non-functional", "ko": "비기능적"},
+      "kind": "idea",
+      "title": {"en": "How well does it do it?", "ko": "얼마나 잘 하는가"},
+      "body": [
+        {
+          "en": "Non-functional requirements define under what conditions and at what level the function works. This is the quality of service (QoS).",
+          "ko": "비기능적 요구사항은 어떤 조건에서 어떤 수준으로 동작해야 하는지 정의한다. 서비스 품질(QoS)에 해당한다."
+        },
+        {
+          "en": "They include performance, security, stability, usability, scalability, and compatibility. For example: a response within 2 seconds, 10,000 users at once, encrypted transmission, and an intuitive UI.",
+          "ko": "성능, 보안, 안정성, 사용성, 확장성, 호환성이 있다. 2초 이내 응답, 동시 접속 10,000명, 전송 구간 암호화, 직관적인 UI가 그 예이다."
+        }
+      ],
+      "key": {"en": "Can be measured", "ko": "수치로 잴 수 있다"},
+      "metrics": {"key": "QoS"},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}}},
+        {"notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}}},
+        {"notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}, "s5c": "10,000"}},
+        {
+          "notes": {
+            "s5a": {"en": "2 s", "ko": "2초 이내"},
+            "s5b": {"en": "encrypt", "ko": "암호화"},
+            "s5c": "10,000",
+            "s5d": {"en": "intuitive", "ko": "직관적"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Items 1", "ko": "항목 1"},
+      "kind": "solution",
+      "title": {"en": "Who, what, and how", "ko": "누구와, 무엇을, 어떻게"},
+      "body": [
+        {
+          "en": "The document lets developers, testers, and operators understand the interface by the same standard.",
+          "ko": "문서화하면 개발자, 테스터, 운영자가 같은 기준으로 인터페이스를 이해할 수 있다."
+        },
+        {
+          "en": "It records the interface name (internal or external), the target system, the scope and content (which business data is exchanged), and the linkage method such as file transfer, database link, API call, or message queue.",
+          "ko": "인터페이스 이름(내부, 외부), 연계 대상 시스템, 연계 범위와 내용(어떤 업무 데이터를 주고받는지), 파일 전송, DB 연동, API 호출, 메시지 큐 같은 연계 방식을 적는다."
+        }
+      ],
+      "key": {"en": "Name, target, scope, method", "ko": "이름, 대상, 범위, 방식"},
+      "metrics": {"key": {"en": "Specification", "ko": "명세서"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": "IF-001"}},
+        {"notes": {"s6a": "IF-001", "s6b": {"en": "card firm", "ko": "카드사"}}},
+        {"notes": {"s6a": "IF-001", "s6b": {"en": "card firm", "ko": "카드사"}, "s6c": {"en": "payment", "ko": "결제 데이터"}}},
+        {
+          "notes": {"s6a": "IF-001", "s6b": {"en": "card firm", "ko": "카드사"}, "s6c": {"en": "payment", "ko": "결제 데이터"}, "s6d": "API"}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Items 2", "ko": "항목 2"},
+      "kind": "recap",
+      "title": {"en": "What data, how often", "ko": "어떤 데이터를 얼마나 자주"},
+      "body": [
+        {
+          "en": "It also records the sent data (items and formats), the cycle (real time, or periodic by day, week, or month), and other points such as security, error handling, and logs.",
+          "ko": "송신 데이터(항목과 형식), 인터페이스 주기(실시간, 일, 주, 월 단위), 보안과 오류 처리, 로그 기록 같은 기타 고려사항도 적는다."
+        },
+        {
+          "en": "A specification sheet has a classification, number, name, definition, details, output, source, and related requirements.",
+          "ko": "명세서 양식에는 요구사항 분류, 번호, 명칭, 정의, 세부 내용, 산출 정보, 출처, 관련 요구사항을 적는다."
+        }
+      ],
+      "key": {"en": "Developer salary is not an item", "ko": "개발자 인건비는 항목이 아니다"},
+      "metrics": {"key": {"en": "Cycle", "ko": "주기"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "items, format", "ko": "항목, 형식"}}},
+        {"notes": {"s7a": {"en": "items, format", "ko": "항목, 형식"}, "s7b": {"en": "real time, daily", "ko": "실시간, 매일"}}},
+        {
+          "notes": {
+            "s7a": {"en": "items, format", "ko": "항목, 형식"},
+            "s7b": {"en": "real time, daily", "ko": "실시간, 매일"},
+            "s7c": {"en": "error, log", "ko": "오류, 로그"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which one is a functional requirement?", "ko": "기능적 요구사항은?"},
+      "choices": [
+        {"en": "Response within 2 seconds", "ko": "2초 이내 응답"},
+        {"en": "Encrypted transmission", "ko": "전송 구간 암호화"},
+        {"en": "Create an order approval request", "ko": "주문 승인 요청 생성"},
+        {"en": "10,000 users at once", "ko": "동시 접속 10,000명"}
+      ],
+      "answer": 2,
+      "why": {"en": "It says what the system does.", "ko": "시스템이 하는 일을 말하고 있다."}
+    },
+    {
+      "q": {"en": "Which one is NOT a linkage method?", "ko": "연계 방식이 아닌 것은?"},
+      "choices": [
+        {"en": "File transfer", "ko": "파일 전송"},
+        {"en": "Inheritance", "ko": "상속"},
+        {"en": "API call", "ko": "API 호출"},
+        {"en": "Message queue", "ko": "메시지 큐"}
+      ],
+      "answer": 1,
+      "why": {"en": "Inheritance is a relationship between classes.", "ko": "상속은 클래스 사이의 관계이다."}
+    }
+  ]
+}

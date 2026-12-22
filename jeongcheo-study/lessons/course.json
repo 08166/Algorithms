@@ -145,9 +145,26 @@
     "dom": {"en": "DOM", "ko": "DOM (문서 객체 모델)"},
     "dom-events": {"en": "Event Handling", "ko": "HTML 이벤트 처리"},
     "dhtml-xml-location": {"en": "DHTML, XML & Location", "ko": "DHTML, XML, Location 객체"},
+    "secure-coding": {"en": "Secure Software Development", "ko": "소프트웨어 개발 보안"},
+    "secure-os": {"en": "Secure OS & Access Control", "ko": "Secure OS와 접근 통제"},
+    "security-triad": {"en": "Three Elements of Security", "ko": "정보보안의 3대 요소"},
+    "encryption": {"en": "Encryption & Authentication", "ko": "암호화와 인증"},
+    "symmetric-key": {"en": "Symmetric Key Encryption", "ko": "대칭키 암호"},
+    "public-key": {"en": "Public Key Encryption", "ko": "공개키 암호"},
+    "hash-function": {"en": "Hash Functions", "ko": "해시 함수"},
+    "interface-requirements": {"en": "Interface Requirements", "ko": "인터페이스 요구사항"},
+    "interface-analysis": {"en": "Analysis & Verification of Requirements", "ko": "인터페이스 요구사항 분석과 검증"},
+    "interface-verification": {"en": "Verification Methods", "ko": "요구사항 검증 방법"},
+    "interface-identification": {"en": "Identifying Interface Targets", "ko": "인터페이스 대상 식별"},
+    "interface-message": {"en": "Standard Message Structure", "ko": "인터페이스 데이터 표준과 전문 구조"},
+    "interface-linkage": {"en": "Linkage Methods & Technologies", "ko": "연계 방식과 연계 기술"},
+    "interface-processing": {"en": "Communication & Processing Types", "ko": "통신 유형과 처리 유형, 데이터 명세화"},
+    "interface-errors": {"en": "Interface Error Management", "ko": "인터페이스 오류 관리"},
+    "interface-design-docs": {"en": "Interface Design Documents", "ko": "인터페이스 설계서와 정의서"},
+    "middleware": {"en": "Middleware", "ko": "미들웨어"},
+    "middleware-types": {"en": "Types of Middleware", "ko": "미들웨어의 종류"},
     "recursion": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"},
     "methodology": {"en": "Development Methodologies", "ko": "소프트웨어 개발 방법론"},
-    "secure-coding": {"en": "Secure Software Development", "ko": "소프트웨어 개발 보안"},
     "system-security": {"en": "System Security", "ko": "시스템 보안"}
   },
   "exams": [
@@ -346,7 +363,25 @@
             "javascript-functions",
             "dom",
             "dom-events",
-            "dhtml-xml-location"
+            "dhtml-xml-location",
+            "secure-coding",
+            "secure-os",
+            "security-triad",
+            "encryption",
+            "symmetric-key",
+            "public-key",
+            "hash-function",
+            "interface-requirements",
+            "interface-analysis",
+            "interface-verification",
+            "interface-identification",
+            "interface-message",
+            "interface-linkage",
+            "interface-processing",
+            "interface-errors",
+            "interface-design-docs",
+            "middleware",
+            "middleware-types"
           ]
         }
       ]
@@ -426,7 +461,18 @@
             "javascript-functions",
             "dom",
             "dom-events",
-            "dhtml-xml-location"
+            "dhtml-xml-location",
+            "interface-requirements",
+            "interface-analysis",
+            "interface-verification",
+            "interface-identification",
+            "interface-message",
+            "interface-linkage",
+            "interface-processing",
+            "interface-errors",
+            "interface-design-docs",
+            "middleware",
+            "middleware-types"
           ]
         },
         {
@@ -537,6 +583,12 @@
           "lessons": [
             "methodology",
             "secure-coding",
+            "secure-os",
+            "security-triad",
+            "encryption",
+            "symmetric-key",
+            "public-key",
+            "hash-function",
             "system-security"
           ]
         }

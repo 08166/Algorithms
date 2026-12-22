@@ -1,0 +1,217 @@
+{
+  "id": "interface-errors",
+  "title": {"en": "Interface Error Management", "ko": "인터페이스 오류 관리"},
+  "subtitle": {"en": "Find where it broke, then send again", "ko": "어디서 났는지 찾고 다시 보낸다"},
+  "learn": [
+    {"en": "Errors to identify", "ko": "식별할 오류"},
+    {"en": "Where errors occur", "ko": "발생 영역"},
+    {"en": "Four error types", "ko": "네 가지 오류 유형"},
+    {"en": "How to handle errors", "ko": "처리 방법"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Transmission", "ko": "전송 오류"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Exception", "ko": "예외 상황"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Linkage", "ko": "연계 오류"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Sending", "ko": "송신"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Relay", "ko": "중계"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Receiving", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Server", "ko": "연계 서버"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Data", "ko": "연계 데이터"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Source DB", "ko": "원본 DB"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Sending", "ko": "송신 프로그램"}, "color": "red", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Receiving", "ko": "수신 프로그램"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Target DB", "ko": "대상 DB"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Log", "ko": "로그 기록"}, "color": "red", "x": -4, "y": 2},
+    {"id": "s5b", "label": {"en": "Cause", "ko": "원인 분석"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s5c", "label": {"en": "Correct", "ko": "데이터 보정"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Resend", "ko": "재전송"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6a", "label": "S", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "NET", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": "003", "color": "gray", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "record", "ko": "데이터"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "error", "ko": "오류"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Identify", "ko": "식별"},
+      "kind": "idea",
+      "title": {"en": "List possible errors in advance", "ko": "날 수 있는 오류를 미리 적는다"},
+      "body": [
+        {
+          "en": "For each interface in the internal and external interface list, possible errors are identified and the handling plan is specified.",
+          "ko": "내외부 인터페이스 목록의 인터페이스마다 발생할 수 있는 오류를 식별하고 처리 방안을 명세한다."
+        },
+        {
+          "en": "Targets are system and transmission errors, exceptions defined in the linkage program, and errors arising during linkage.",
+          "ko": "시스템과 전송 오류, 연계 프로그램에서 정의한 예외 상황, 연계 과정에서 생기는 오류가 대상이다."
+        }
+      ],
+      "key": {"en": "Error + handling plan", "ko": "오류 + 처리 방안"},
+      "metrics": {"key": {"en": "Target", "ko": "대상"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "system", "ko": "시스템"}}},
+        {"notes": {"s1a": {"en": "system", "ko": "시스템"}, "s1b": {"en": "in program", "ko": "프로그램 정의"}}},
+        {
+          "notes": {
+            "s1a": {"en": "system", "ko": "시스템"},
+            "s1b": {"en": "in program", "ko": "프로그램 정의"},
+            "s1c": {"en": "in process", "ko": "연계 과정"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Where", "ko": "발생 영역"},
+      "kind": "idea",
+      "title": {"en": "Three places on the road", "ko": "길 위의 세 곳"},
+      "body": [
+        {
+          "en": "Errors occur in the linkage program of the sending system, in the linkage service of the relay system, and in the linkage program of the receiving system.",
+          "ko": "오류는 송신 시스템의 연계 프로그램, 중계 시스템의 연계 서비스, 수신 시스템의 연계 프로그램에서 발생한다."
+        },
+        {"en": "The place decides who must check it.", "ko": "발생한 곳에 따라 확인할 담당이 달라진다."}
+      ],
+      "key": {"en": "Send ↔ relay ↔ receive", "ko": "송신 ↔ 중계 ↔ 수신"},
+      "metrics": {"key": {"en": "Area", "ko": "영역"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "program", "ko": "연계 프로그램"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "service", "ko": "연계 서비스"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "program", "ko": "연계 프로그램"}}}
+      ]
+    },
+    {
+      "short": {"en": "Server, data", "ko": "서버, 데이터"},
+      "kind": "problem",
+      "title": {"en": "The server stops, or the value is wrong", "ko": "서버가 멈췄거나, 값이 틀렸거나"},
+      "body": [
+        {
+          "en": "A linkage server error concerns the server itself: whether it is running, or whether it converts the transfer format correctly.",
+          "ko": "연계 서버 오류는 서버의 실행 여부, 송수신 전송 형식 변환 같은 서버 자체 기능의 오류이다."
+        },
+        {
+          "en": "A linkage data error means that the value of the transferred data is not valid.",
+          "ko": "연계 데이터 오류는 전송한 데이터의 값이 유효하지 않은 것이다."
+        }
+      ],
+      "key": {"en": "Date: 2027-13-40 → invalid", "ko": "날짜 2027-13-40 → 무효"},
+      "metrics": {"key": {"en": "Error", "ko": "오류"}},
+      "show": ["s3a", "s3b"],
+      "frames": [
+        {"notes": {"s3a": {"en": "not running", "ko": "실행 중단"}}},
+        {"notes": {"s3a": {"en": "not running", "ko": "실행 중단"}, "s3b": "2027-13-40"}}
+      ]
+    },
+    {
+      "short": {"en": "Programs", "ko": "프로그램"},
+      "kind": "problem",
+      "title": {"en": "Fail to take out, fail to put in", "ko": "꺼내지 못하거나, 넣지 못하거나"},
+      "body": [
+        {
+          "en": "A sending program error occurs when extracting data, such as missing database permission, or when converting it.",
+          "ko": "송신 연계 프로그램 오류는 데이터를 추출할 때 DB 접근 권한이 없거나 변환에 실패하여 생긴다."
+        },
+        {
+          "en": "A receiving program error occurs when converting data or reflecting it in the database.",
+          "ko": "수신 연계 프로그램 오류는 데이터를 변환하거나 DB에 반영할 때 생긴다."
+        }
+      ],
+      "key": {"en": "Extract: sending. Reflect: receiving.", "ko": "추출은 송신, 반영은 수신"},
+      "metrics": {"key": {"en": "Program", "ko": "프로그램"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "red"},
+        {"from": "s4c", "to": "s4d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "extract", "ko": "추출"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "convert", "ko": "변환"}}},
+        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": {"en": "reflect", "ko": "반영"}}}
+      ]
+    },
+    {
+      "short": {"en": "Handle", "ko": "처리"},
+      "kind": "solution",
+      "title": {"en": "Log, cause, correct, resend", "ko": "기록, 원인, 보정, 재전송"},
+      "body": [
+        {
+          "en": "The error code and details are recorded in the logs of the linkage server and both sides, and the cause is analyzed from the logs.",
+          "ko": "연계 서버와 송수신 로그 파일에 오류 코드와 상세 내용을 기록하고, 로그를 확인하여 원인을 분석한다."
+        },
+        {
+          "en": "For a data error, correct the data and send it again. For a connection error, check with the person in charge or check the system status, then send again.",
+          "ko": "데이터 오류는 보정한 뒤 다시 보내고, 접속 오류는 담당자나 시스템 상태를 확인한 뒤 다시 보낸다."
+        }
+      ],
+      "key": {"en": "Correct first, then resend", "ko": "보정 먼저, 그다음 재전송"},
+      "metrics": {"key": {"en": "Resend", "ko": "재전송"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "red"},
+        {"from": "s5b", "to": "s5c", "color": "purple"},
+        {"from": "s5c", "to": "s5d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": "E-D-001"}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "wrong date", "ko": "날짜 오류"}}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "fixed", "ko": "보정"}}},
+        {"at": {"t3": ["s5d", 0]}, "notes": {"s5d": {"en": "success", "ko": "성공"}}}
+      ]
+    },
+    {
+      "short": {"en": "Error code", "ko": "오류 코드"},
+      "kind": "recap",
+      "title": {"en": "Place + type + number", "ko": "발생처 + 유형 + 번호"},
+      "body": [
+        {
+          "en": "Error codes are divided by type and named with the place of occurrence, the type, and a serial number. Data, network, and encryption or decryption errors are typical types.",
+          "ko": "오류 코드는 유형별로 구분하고 발생처, 유형, 일련번호로 이름을 짓는다. 데이터 에러, 네트워크 에러, 암호화와 복호화 에러 등이 있다."
+        },
+        {
+          "en": "The specification documents the area, error code, message, description, and response plan after classification.",
+          "ko": "명세화는 오류를 식별하고 분류한 뒤 발생 영역, 오류 코드, 메시지, 설명, 대응 방안을 문서로 남기는 절차이다."
+        }
+      ],
+      "key": {"en": "S-NET-003 = sending, network, no. 3", "ko": "S-NET-003 = 송신, 네트워크, 3번"},
+      "metrics": {"key": {"en": "Code", "ko": "코드"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "place", "ko": "발생처"}}},
+        {"notes": {"s6a": {"en": "place", "ko": "발생처"}, "s6b": {"en": "type", "ko": "유형"}}},
+        {"notes": {"s6a": {"en": "place", "ko": "발생처"}, "s6b": {"en": "type", "ko": "유형"}, "s6c": {"en": "serial", "ko": "일련번호"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What should be done for a linkage data error?", "ko": "연계 데이터 오류의 처리 방법은?"},
+      "choices": [
+        {"en": "Correct the data and resend", "ko": "데이터를 보정한 뒤 재전송"},
+        {"en": "Reinstall the server", "ko": "서버를 다시 설치"},
+        {"en": "Delete the log", "ko": "로그를 삭제"},
+        {"en": "Ignore it", "ko": "무시"}
+      ],
+      "answer": 0,
+      "why": {"en": "The value is wrong, so it must be corrected first.", "ko": "값이 틀렸으므로 먼저 보정한다."}
+    },
+    {
+      "q": {"en": "Which program fails when data cannot be reflected in the target database?", "ko": "대상 DB에 반영하지 못했을 때 오류가 난 프로그램은?"},
+      "choices": [
+        {"en": "Sending program", "ko": "송신 연계 프로그램"},
+        {"en": "Receiving program", "ko": "수신 연계 프로그램"},
+        {"en": "Web browser", "ko": "웹 브라우저"},
+        {"en": "Compiler", "ko": "컴파일러"}
+      ],
+      "answer": 1,
+      "why": {"en": "Reflection happens on the receiving side.", "ko": "반영은 수신 쪽에서 일어난다."}
+    }
+  ]
+}

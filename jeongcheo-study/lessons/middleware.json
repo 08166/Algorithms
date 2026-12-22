@@ -1,0 +1,243 @@
+{
+  "id": "middleware",
+  "title": {"en": "Middleware", "ko": "미들웨어"},
+  "subtitle": {"en": "The layer that lets different systems talk", "ko": "서로 다른 시스템을 대화하게 하는 층"},
+  "learn": [
+    {"en": "Concept of middleware", "ko": "미들웨어의 개념"},
+    {"en": "Middleware solution", "ko": "미들웨어 솔루션"},
+    {"en": "DB middleware", "ko": "DB 미들웨어"},
+    {"en": "RPC and MOM", "ko": "RPC와 MOM"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Windows app", "ko": "윈도우 앱"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Mismatch", "ko": "불일치"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Linux app", "ko": "리눅스 앱"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Middleware", "ko": "미들웨어"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Middleware", "ko": "미들웨어"}, "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Solution", "ko": "솔루션"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Application", "ko": "애플리케이션"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s4b", "label": "ODBC, JDBC", "color": "purple", "x": 0.5, "y": 3.5},
+    {"id": "s4c", "label": "Oracle", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "s4d", "label": "MySQL", "color": "green", "x": 0.5, "y": 7},
+    {"id": "s5a", "label": "ADO, DAO", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": "OLE DB", "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": "DRDA", "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": "IDAPI", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": "RPC", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Sender", "ko": "송신"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Queue", "ko": "메시지 큐"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2", "label": "SQL", "color": "orange"},
+    {"id": "t3", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "message", "ko": "메시지"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Different systems", "ko": "이기종"},
+      "kind": "problem",
+      "title": {"en": "Everyone speaks a different language", "ko": "저마다 말이 다르다"},
+      "body": [
+        {
+          "en": "When operating systems and platforms differ, every application would have to handle each connection by itself.",
+          "ko": "운영체제와 플랫폼이 다르면 애플리케이션마다 연결 방법을 직접 처리해야 한다."
+        },
+        {"en": "The more systems there are, the more connections must be made.", "ko": "시스템이 늘어날수록 만들어야 할 연결도 늘어난다."}
+      ],
+      "key": {"en": "Someone must translate", "ko": "통역이 필요하다"},
+      "metrics": {"key": {"en": "Heterogeneous", "ko": "이기종"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "red"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "cannot read", "ko": "해석 불가"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "waiting", "ko": "대기"}}}
+      ]
+    },
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Between the OS and the application", "ko": "운영체제와 응용 사이"},
+      "body": [
+        {
+          "en": "Middleware is software in the middle layer between the operating system and applications. It connects clients with servers and different systems.",
+          "ko": "미들웨어는 운영체제와 애플리케이션 사이의 중간 계층 소프트웨어이다. 클라이언트와 서버의 통신, 이기종 시스템을 연결한다."
+        },
+        {
+          "en": "With a standardized interface, data exchange stays consistent. In a distributed environment it helps simultaneous processing, load balancing, and data consistency.",
+          "ko": "표준화된 인터페이스로 데이터 교환의 일관성을 유지한다. 분산 환경에서 동시 처리, 부하 분산, 자료의 일관성을 돕는다."
+        }
+      ],
+      "key": {"en": "Client ↔ middleware ↔ server", "ko": "클라이언트 ↔ 미들웨어 ↔ 서버"},
+      "metrics": {"key": {"en": "Middle", "ko": "중간 계층"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "translate", "ko": "중개"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "process", "ko": "처리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Enterprise", "ko": "엔터프라이즈"},
+      "kind": "idea",
+      "title": {"en": "The data road of a company", "ko": "기업의 데이터 통로"},
+      "body": [
+        {
+          "en": "Enterprise middleware carries data inside and outside a company and supports the flow of data. It extends operating system services to applications, links different environments, and gives performance and stability in distributed processing.",
+          "ko": "엔터프라이즈 미들웨어는 기업 안팎의 데이터를 운반하고 흐름을 지원한다. 운영체제의 서비스를 애플리케이션에 확장해 제공하고, 다른 환경을 연동하며, 분산 처리의 성능과 안정성을 높인다."
+        },
+        {
+          "en": "A middleware solution is a software package for communication. Middleware is the role, and a solution is a product that implements it.",
+          "ko": "미들웨어 솔루션은 통신을 담당하는 소프트웨어 패키지이다. 미들웨어는 역할이고, 솔루션은 그 역할을 구현한 제품이다."
+        }
+      ],
+      "key": {"en": "Role vs. product", "ko": "역할과 제품"},
+      "metrics": {"key": {"en": "Solution", "ko": "솔루션"}},
+      "show": ["s3a", "s3b"],
+      "frames": [
+        {"notes": {"s3a": {"en": "role", "ko": "역할"}}},
+        {"notes": {"s3a": {"en": "role", "ko": "역할"}, "s3b": {"en": "product", "ko": "제품"}}}
+      ]
+    },
+    {
+      "short": {"en": "DB middleware", "ko": "DB 미들웨어"},
+      "kind": "idea",
+      "title": {"en": "One SQL for many databases", "ko": "하나의 SQL로 여러 DB에"},
+      "body": [
+        {
+          "en": "DB middleware connects applications to databases (app-to-DB). With a common SQL interface, it accesses various DBMSs and remote databases without depending on a specific one.",
+          "ko": "DB 미들웨어는 애플리케이션과 DB를 연결한다(app-to-DB). 공통 SQL 인터페이스로 특정 DB에 종속되지 않고 여러 DBMS와 원격지 DB에 접근한다."
+        },
+        {"en": "ODBC is the standard made by Microsoft, and JDBC is for Java.", "ko": "ODBC는 마이크로소프트가 만든 표준이고, JDBC는 자바용이다."}
+      ],
+      "key": {"en": "Change the driver, keep the code", "ko": "드라이버만 바꾸고 코드는 그대로"},
+      "metrics": {"key": "app-to-DB"},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "purple"},
+        {"from": "s4b", "to": "s4d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "SQL"}},
+        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "driver", "ko": "드라이버"}}},
+        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "result", "ko": "결과"}}},
+        {"at": {"t2": ["s4b", 0]}},
+        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": {"en": "result", "ko": "결과"}}}
+      ]
+    },
+    {
+      "short": {"en": "More DB tools", "ko": "DB 기술 더 보기"},
+      "kind": "idea",
+      "title": {"en": "Names to match", "ko": "이름과 특징 짝짓기"},
+      "body": [
+        {
+          "en": "ADO (ActiveX Data Objects) is for Microsoft Windows, DAO (Data Access Objects) is for desktop databases such as Access, and .NET Data Provider is for .NET. OLE DB reaches various sources, including DBMSs and spreadsheets.",
+          "ko": "ADO(ActiveX Data Objects)는 마이크로소프트 윈도우용, DAO(Data Access Objects)는 Access 같은 데스크톱 DB용, .NET Data Provider는 .NET용이다. OLE DB는 DBMS뿐 아니라 스프레드시트 같은 다양한 데이터 원본에 접근한다."
+        },
+        {
+          "en": "IDAPI is an integrated database application interface, and DRDA is IBM's distributed relational database architecture.",
+          "ko": "IDAPI는 통합 데이터베이스 응용 인터페이스, DRDA는 IBM의 분산 관계형 DB 구조이다."
+        }
+      ],
+      "key": "DRDA = IBM",
+      "metrics": {"k": {"en": "feature", "ko": "특징"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": "Microsoft"}},
+        {"notes": {"s5a": "Microsoft", "s5b": {"en": "many sources", "ko": "다양한 원본"}}},
+        {"notes": {"s5a": "Microsoft", "s5b": {"en": "many sources", "ko": "다양한 원본"}, "s5c": "IBM"}},
+        {
+          "notes": {
+            "s5a": "Microsoft",
+            "s5b": {"en": "many sources", "ko": "다양한 원본"},
+            "s5c": "IBM",
+            "s5d": {"en": "integrated", "ko": "통합"}
+          }
+        }
+      ]
+    },
+    {
+      "short": "RPC",
+      "kind": "idea",
+      "title": {"en": "Call a far procedure like a local one", "ko": "먼 프로시저를 내 것처럼"},
+      "body": [
+        {
+          "en": "Communication middleware connects applications to applications (app-to-app) and manages requests and responses in a distributed environment.",
+          "ko": "통신 미들웨어는 애플리케이션끼리 연결하며(app-to-app) 분산 환경에서 요청과 응답을 관리한다."
+        },
+        {
+          "en": "RPC (Remote Procedure Call) calls a procedure on a remote computer as if it were local. Sun ONC, OMG CORBA, and gRPC are examples.",
+          "ko": "RPC(원격 프로시저 호출)는 원격 컴퓨터의 프로시저를 로컬에 있는 것처럼 호출한다. Sun ONC, OMG CORBA, gRPC가 그 예이다."
+        }
+      ],
+      "key": {"en": "add(1, 2) runs on the server", "ko": "add(1, 2)는 서버에서 실행"},
+      "metrics": {"key": "RPC"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "s6b", "color": "green"},
+        {"from": "s6b", "to": "s6a", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": "add(1, 2)"}},
+        {"at": {"t3": ["s6b", 0]}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "run", "ko": "실행"}}},
+        {"at": {"t3": ["s6b", 0]}},
+        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": "3"}}
+      ]
+    },
+    {
+      "short": "MOM",
+      "kind": "recap",
+      "title": {"en": "Leave a message, deliver later", "ko": "메시지를 맡기면 전해 준다"},
+      "body": [
+        {
+          "en": "MOM (Message-Oriented Middleware) guarantees asynchronous delivery of messages. The receiver can be busy or off.",
+          "ko": "MOM(메시지 지향 미들웨어)은 메시지 기반의 비동기 전달을 보장한다. 받는 쪽이 바쁘거나 꺼져 있어도 된다."
+        },
+        {
+          "en": "It is used to synchronize data between different distributed databases. Oracle MQ, JMS, and MSMQ are examples.",
+          "ko": "이기종 분산 DB의 데이터 동기화에 쓰인다. Oracle MQ, JMS, MSMQ가 그 예이다."
+        }
+      ],
+      "key": {"en": "RPC waits, MOM leaves it", "ko": "RPC는 기다리고, MOM은 맡긴다"},
+      "metrics": {"key": "MOM"},
+      "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7b", "to": "s7c", "color": "orange"}],
+      "frames": [
+        {"at": {"t4": ["s7a", 0]}, "notes": {"s7a": {"en": "next work", "ko": "다음 작업"}}},
+        {"at": {"t4": ["s7b", 0]}, "notes": {"s7b": {"en": "kept", "ko": "보관"}}},
+        {"at": {"t4": ["s7c", 0]}, "notes": {"s7c": {"en": "takes later", "ko": "나중에 꺼냄"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Where is middleware located?", "ko": "미들웨어가 있는 위치는?"},
+      "choices": [
+        {"en": "Inside the CPU", "ko": "CPU 안"},
+        {"en": "Between the OS and applications", "ko": "운영체제와 애플리케이션 사이"},
+        {"en": "Below the hardware", "ko": "하드웨어 아래"},
+        {"en": "Inside the monitor", "ko": "모니터 안"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is the middle layer.", "ko": "중간 계층이다."}
+    },
+    {
+      "q": {"en": "Which middleware delivers messages asynchronously?", "ko": "메시지를 비동기로 전달하는 미들웨어는?"},
+      "choices": ["RPC", "JDBC", "MOM", "ODBC"],
+      "answer": 2,
+      "why": {"en": "MOM keeps messages in a queue.", "ko": "MOM은 메시지를 큐에 보관한다."}
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "hash-function",
+  "title": {"en": "Hash Functions", "ko": "해시 함수"},
+  "subtitle": {"en": "Any input becomes a fixed-length value", "ko": "어떤 입력이든 길이가 정해진 값이 된다"},
+  "learn": [{"en": "Features of hashing", "ko": "해시의 특징"}, {"en": "Three resistances", "ko": "세 가지 저항성"}, "SHA, MD5, HAS-160"],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Input", "ko": "입력"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Hash", "ko": "해시 함수"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Hash value", "ko": "해시값"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Password", "ko": "비밀번호"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Hash", "ko": "해시"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Stored", "ko": "저장"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Hash value", "ko": "해시값"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "Attacker", "ko": "공격자"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Input?", "ko": "입력?"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Given x", "ko": "주어진 x"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Other y", "ko": "다른 y"}, "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Any x", "ko": "임의의 x"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Any y", "ko": "임의의 y"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Hash", "ko": "해시값"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": "SHA-256", "color": "green", "x": -5.2, "y": 2},
+    {"id": "s6b", "label": "MD5", "color": "red", "x": -2.4, "y": 2},
+    {"id": "s6c", "label": "RMD160", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "s6d", "label": "HAS-160", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "s6e", "label": "HAVAL", "color": "purple", "x": 6, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "search", "ko": "탐색"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Any length in, fixed length out", "ko": "길이가 달라도 결과 길이는 같다"},
+      "body": [
+        {
+          "en": "A hash function turns input of any length into an output of a fixed length. The result looks like a random number.",
+          "ko": "해시 함수는 임의 길이의 입력을 고정된 길이의 출력으로 바꾼다. 해시값은 난수처럼 보인다(의사 난수)."
+        },
+        {"en": "The same input always gives the same hash value.", "ko": "같은 입력은 항상 같은 해시값이 된다."}
+      ],
+      "key": {"en": "1 letter or 1 GB → 256 bits", "ko": "한 글자든 1GB든 → 256비트"},
+      "metrics": {"key": {"en": "Fixed length", "ko": "고정 길이"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "any length", "ko": "임의 길이"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "SHA-256"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "256 bit"}}
+      ]
+    },
+    {
+      "short": {"en": "One way", "ko": "단방향"},
+      "kind": "idea",
+      "title": {"en": "There is no way back", "ko": "되돌릴 수 없다"},
+      "body": [
+        {
+          "en": "Hashing is one-way. It has no key and no decryption, so the original cannot be restored from the hash value.",
+          "ko": "해시는 단방향이다. 복호화가 없으므로 해시값에서 원래 값을 되돌릴 수 없다."
+        },
+        {"en": "It is used for integrity checks, digital signatures, and blockchains.", "ko": "무결성 검사, 전자서명, 블록체인에 사용한다."}
+      ],
+      "key": {"en": "Encryption returns, hashing does not", "ko": "암호화는 되돌리고, 해시는 못 되돌린다"},
+      "metrics": {"key": {"en": "One-way", "ko": "단방향"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "one-way", "ko": "단방향"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "hash only", "ko": "해시값만"}}}
+      ]
+    },
+    {
+      "short": {"en": "Preimage", "ko": "역상"},
+      "kind": "solution",
+      "title": {"en": "Hash value → input is impossible", "ko": "해시값에서 입력을 못 찾는다"},
+      "body": [
+        {
+          "en": "Preimage resistance: given only a hash value, the original input cannot be found.",
+          "ko": "역상 저항성은 해시값만 보고 원래 입력을 찾을 수 없는 성질이다."
+        },
+        {
+          "en": "This is why a stolen hash value does not immediately reveal the password.",
+          "ko": "그래서 해시값이 새어 나가도 비밀번호가 바로 드러나지 않는다."
+        }
+      ],
+      "key": "H(?) = 9f2c",
+      "metrics": {"key": {"en": "Preimage", "ko": "역상"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3b", "to": "s3c", "color": "red"}],
+      "frames": [
+        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": "9f2c"}},
+        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": {"en": "try", "ko": "시도"}}},
+        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "not found", "ko": "찾지 못함"}}}
+      ]
+    },
+    {
+      "short": {"en": "2nd preimage", "ko": "제2역상"},
+      "kind": "solution",
+      "title": {"en": "Another input with the same hash", "ko": "해시가 같은 다른 입력"},
+      "body": [
+        {
+          "en": "Second preimage resistance: given one input, another input with the same hash value cannot be found.",
+          "ko": "제2역상 저항성은 주어진 입력과 해시값이 같은 다른 입력을 찾을 수 없는 성질이다."
+        },
+        {
+          "en": "It keeps someone from swapping a document for a forged one with the same hash.",
+          "ko": "해시값이 같은 위조 문서로 바꿔치기하지 못하게 한다."
+        }
+      ],
+      "key": {"en": "One input is fixed", "ko": "입력 하나가 정해져 있다"},
+      "metrics": {"key": {"en": "2nd preimage", "ko": "제2역상"}},
+      "show": ["s4a", "s4b"],
+      "frames": [{"notes": {"s4a": "H(x) = 9f2c"}}, {"notes": {"s4a": "H(x) = 9f2c", "s4b": "H(y) ≠ 9f2c"}}]
+    },
+    {
+      "short": {"en": "Collision", "ko": "충돌"},
+      "kind": "solution",
+      "title": {"en": "No pair with the same hash", "ko": "해시가 같은 쌍을 못 찾는다"},
+      "body": [
+        {
+          "en": "Collision resistance: any two different inputs with the same hash value cannot be found.",
+          "ko": "충돌 저항성은 해시값이 같은 서로 다른 두 입력을 찾을 수 없는 성질이다."
+        },
+        {
+          "en": "The attacker can choose both inputs freely, so this is the hardest to keep.",
+          "ko": "공격자가 두 입력을 모두 자유롭게 고를 수 있어 가장 지키기 어렵다."
+        }
+      ],
+      "key": {"en": "Both inputs are free", "ko": "두 입력을 모두 고를 수 있다"},
+      "metrics": {"key": {"en": "Collision", "ko": "충돌"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": {"en": "free", "ko": "자유"}}},
+        {"notes": {"s5a": {"en": "free", "ko": "자유"}, "s5b": {"en": "free", "ko": "자유"}}},
+        {
+          "notes": {"s5a": {"en": "free", "ko": "자유"}, "s5b": {"en": "free", "ko": "자유"}, "s5c": {"en": "must differ", "ko": "서로 달라야 함"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Algorithms", "ko": "종류"},
+      "kind": "recap",
+      "title": {"en": "SHA is used, MD5 is avoided", "ko": "SHA는 쓰고, MD5는 피한다"},
+      "body": [
+        {
+          "en": "SHA was announced by NIST in 1993. SHA-1 is 160 bits and weak now. SHA-256, 384, and 512 are used in blockchains and TLS. MD5 is 128 bits, collisions are easy to make, and it is not recommended.",
+          "ko": "SHA는 1993년 NIST가 발표하였다. SHA-1은 160비트로 지금은 취약하며, SHA-256, 384, 512는 블록체인과 TLS에 쓰인다. MD5는 128비트로 충돌을 만들기 쉬워 권장하지 않는다."
+        },
+        {
+          "en": "RMD160 is 160 bits, HAS-160 was made in Korea, and HAVAL has a variable output length.",
+          "ko": "RMD160은 160비트, HAS-160은 국내에서 만든 해시, HAVAL은 출력 길이가 가변이다."
+        }
+      ],
+      "key": "MD5 128, SHA-1 160, SHA-256 256",
+      "metrics": {"key": {"en": "Bits", "ko": "비트 수"}},
+      "show": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "frames": [
+        {"notes": {"s6a": "256"}},
+        {"notes": {"s6a": "256", "s6b": "128"}},
+        {"notes": {"s6a": "256", "s6b": "128", "s6c": "160"}},
+        {"notes": {"s6a": "256", "s6b": "128", "s6c": "160", "s6d": {"en": "Korea", "ko": "국내"}}},
+        {
+          "notes": {"s6a": "256", "s6b": "128", "s6c": "160", "s6d": {"en": "Korea", "ko": "국내"}, "s6e": {"en": "variable", "ko": "가변"}}
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which property means two different inputs with the same hash cannot be found?",
+        "ko": "해시값이 같은 서로 다른 두 입력을 찾을 수 없는 성질은?"
+      },
+      "choices": [
+        {"en": "Preimage resistance", "ko": "역상 저항성"},
+        {"en": "Collision resistance", "ko": "충돌 저항성"},
+        {"en": "Confidentiality", "ko": "기밀성"},
+        {"en": "Availability", "ko": "가용성"}
+      ],
+      "answer": 1,
+      "why": {"en": "Both inputs are free in a collision.", "ko": "충돌은 두 입력을 모두 자유롭게 고른다."}
+    },
+    {
+      "q": {"en": "Which statement about hash functions is wrong?", "ko": "해시 함수에 대한 설명으로 틀린 것은?"},
+      "choices": [
+        {"en": "The output length is fixed.", "ko": "출력 길이가 고정된다."},
+        {"en": "It can be decrypted with a key.", "ko": "키로 복호화할 수 있다."},
+        {"en": "It is used for integrity checks.", "ko": "무결성 검사에 쓰인다."},
+        {"en": "The same input gives the same value.", "ko": "같은 입력은 같은 값이 된다."}
+      ],
+      "answer": 1,
+      "why": {"en": "Hashing is one-way.", "ko": "해시는 단방향이다."}
+    }
+  ]
+}

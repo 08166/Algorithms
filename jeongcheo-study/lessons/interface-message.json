@@ -1,0 +1,196 @@
+{
+  "id": "interface-message",
+  "title": {"en": "Standard Message Structure", "ko": "인터페이스 데이터 표준과 전문 구조"},
+  "subtitle": {"en": "Every message has the same frame", "ko": "모든 전문은 같은 틀을 가진다"},
+  "learn": [
+    {"en": "Interface data standard", "ko": "인터페이스 데이터 표준"},
+    {"en": "Common, individual, and end parts", "ko": "공통부, 개별부, 종료부"},
+    {"en": "Length of each part", "ko": "각 부분의 길이"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Sender", "ko": "송신"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "20270105", "color": "red", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Common", "ko": "공통부"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Individual", "ko": "개별부"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "End", "ko": "종료부"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Interface ID", "ko": "인터페이스 ID"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s3b", "label": {"en": "Service code", "ko": "서비스 코드"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s3c", "label": {"en": "Result", "ko": "응답 결과"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s3d", "label": {"en": "Failure", "ko": "장애 정보"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Employee", "ko": "직원"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Approver", "ko": "승인자"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Device", "ko": "기기, 매체"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Test", "ko": "테스트 정보"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Length", "ko": "전문 길이"}, "color": "gray", "x": -5.2, "y": 2},
+    {"id": "s5b", "label": {"en": "System", "ko": "시스템"}, "color": "blue", "x": -2.4, "y": 2},
+    {"id": "s5c", "label": {"en": "Transaction", "ko": "거래"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s5d", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 2},
+    {"id": "s5e", "label": {"en": "End", "ko": "종료"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "s6a", "label": {"en": "Fixed head", "ko": "고정 앞부분"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "End", "ko": "종료"}, "color": "gray", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "message", "ko": "전문"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "read", "ko": "읽는 순서"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "No standard", "ko": "표준이 없으면"},
+      "kind": "problem",
+      "title": {"en": "Each system reads it differently", "ko": "시스템마다 다르게 읽는다"},
+      "body": [
+        {
+          "en": "If the exchanged data has no standard format, the receiver cannot tell what comes where.",
+          "ko": "주고받는 데이터에 표준 형식이 없으면 받는 쪽은 어디에 무엇이 있는지 알 수 없다."
+        },
+        {"en": "So the format of the exchanged message is defined as a standard.", "ko": "그래서 교환하는 전문의 형식을 표준으로 정의한다."}
+      ],
+      "key": {"en": "Agree on the format first", "ko": "형식부터 약속한다"},
+      "metrics": {"key": {"en": "Standard", "ko": "표준"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "red"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "date? amount?", "ko": "날짜? 금액?"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "cannot read", "ko": "해석 불가"}}}
+      ]
+    },
+    {
+      "short": {"en": "Three parts", "ko": "세 부분"},
+      "kind": "idea",
+      "title": {"en": "Common, individual, end", "ko": "공통부, 개별부, 종료부"},
+      "body": [
+        {"en": "A message is made up of a common part, an individual part, and an end part.", "ko": "전문은 공통부, 개별부, 종료부로 구성된다."},
+        {
+          "en": "The common part holds the standard interface items, the individual part holds business data, and the end part holds characters marking the end.",
+          "ko": "공통부에는 인터페이스 표준 항목, 개별부에는 업무 데이터, 종료부에는 끝을 표시하는 문자가 들어간다."
+        }
+      ],
+      "key": {"en": "Header, body, tail", "ko": "머리, 몸통, 꼬리"},
+      "metrics": {"key": {"en": "Message", "ko": "전문"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "standard items", "ko": "표준 항목"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "business data", "ko": "업무 데이터"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "end mark", "ko": "끝 표시"}}}
+      ]
+    },
+    {
+      "short": {"en": "System part", "ko": "시스템 공통부"},
+      "kind": "idea",
+      "title": {"en": "Information needed to connect", "ko": "연동에 필요한 정보"},
+      "body": [
+        {
+          "en": "The system common part holds information needed for linkage: interface ID, sending system information, service code, response result, and failure information.",
+          "ko": "시스템 공통부는 연동에 필요한 공통 정보이다. 인터페이스 ID, 전송 시스템 정보, 서비스 코드, 응답 결과, 장애 정보가 들어간다."
+        },
+        {"en": "It answers which interface this is and whether it succeeded.", "ko": "어떤 인터페이스인지, 성공했는지를 알려 준다."}
+      ],
+      "key": {"en": "About the connection", "ko": "연결에 대한 정보"},
+      "metrics": {"key": {"en": "System", "ko": "시스템"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "frames": [
+        {"notes": {"s3a": "IF-001"}},
+        {"notes": {"s3a": "IF-001", "s3b": "PAY01"}},
+        {"notes": {"s3a": "IF-001", "s3b": "PAY01", "s3c": "OK"}},
+        {"notes": {"s3a": "IF-001", "s3b": "PAY01", "s3c": "OK", "s3d": {"en": "none", "ko": "없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Transaction part", "ko": "거래 공통부"},
+      "kind": "idea",
+      "title": {"en": "Information needed for the business", "ko": "업무 처리에 필요한 정보"},
+      "body": [
+        {
+          "en": "The transaction common part holds information for processing the business: employee, approver, device, medium, and test information.",
+          "ko": "거래 공통부는 업무 처리에 필요한 정보이다. 직원, 승인자, 기기, 매체, 테스트 정보가 들어간다."
+        },
+        {"en": "It answers who made the transaction and with what.", "ko": "누가 무엇으로 거래했는지를 알려 준다."}
+      ],
+      "key": {"en": "About the transaction", "ko": "거래에 대한 정보"},
+      "metrics": {"key": {"en": "Transaction", "ko": "거래"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": {"en": "Kim", "ko": "김 대리"}}},
+        {"notes": {"s4a": {"en": "Kim", "ko": "김 대리"}, "s4b": {"en": "Lee", "ko": "이 팀장"}}},
+        {"notes": {"s4a": {"en": "Kim", "ko": "김 대리"}, "s4b": {"en": "Lee", "ko": "이 팀장"}, "s4c": "ATM"}},
+        {"notes": {"s4a": {"en": "Kim", "ko": "김 대리"}, "s4b": {"en": "Lee", "ko": "이 팀장"}, "s4c": "ATM", "s4d": "N"}}
+      ]
+    },
+    {
+      "short": {"en": "Layout", "ko": "구조"},
+      "kind": "solution",
+      "title": {"en": "Fixed, fixed, variable", "ko": "고정, 고정, 가변"},
+      "body": [
+        {
+          "en": "The message is laid out as message length 8, system common part 248, transaction common part 256, data n, and end 2.",
+          "ko": "전문은 전문 길이 8, 시스템 공통부 248, 거래 공통부 256, 데이터 n, 전문 종료 2의 순서로 구성한다."
+        },
+        {
+          "en": "The common parts have fixed lengths, and only the data part is variable. The first 8 plus 248 make 256.",
+          "ko": "공통부는 길이가 고정이고 데이터만 가변이다. 앞의 8과 248을 더하면 256이 된다."
+        }
+      ],
+      "key": "8 + 248 + 256 + n + 2",
+      "metrics": {"key": {"en": "Length", "ko": "길이"}},
+      "show": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "gray"},
+        {"from": "s5b", "to": "s5c", "color": "blue"},
+        {"from": "s5c", "to": "s5d", "color": "orange"},
+        {"from": "s5d", "to": "s5e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": "8"}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": "248"}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": "256"}},
+        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": "n"}},
+        {"at": {"t2": ["s5e", 0]}, "notes": {"s5e": "2"}}
+      ]
+    },
+    {
+      "short": {"en": "Check", "ko": "확인"},
+      "kind": "recap",
+      "title": {"en": "Fixed or variable?", "ko": "고정인가, 가변인가"},
+      "body": [
+        {
+          "en": "With data of 100 bytes, the whole message is 8 + 248 + 256 + 100 + 2 = 614 bytes.",
+          "ko": "데이터가 100바이트이면 전문 전체는 8 + 248 + 256 + 100 + 2 = 614바이트이다."
+        },
+        {"en": "Only the individual part changes with the business.", "ko": "업무에 따라 달라지는 것은 개별부뿐이다."}
+      ],
+      "key": "512 + 100 + 2 = 614",
+      "metrics": {"k": {"en": "length", "ko": "길이"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [{"notes": {"s6a": "512"}}, {"notes": {"s6a": "512", "s6b": "100"}}, {"notes": {"s6a": "512", "s6b": "100", "s6c": "2"}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which part holds the interface ID and service code?", "ko": "인터페이스 ID와 서비스 코드가 들어가는 부분은?"},
+      "choices": [
+        {"en": "System common part", "ko": "시스템 공통부"},
+        {"en": "Transaction common part", "ko": "거래 공통부"},
+        {"en": "Individual part", "ko": "개별부"},
+        {"en": "End part", "ko": "종료부"}
+      ],
+      "answer": 0,
+      "why": {"en": "It holds information needed for linkage.", "ko": "연동에 필요한 정보가 들어간다."}
+    },
+    {
+      "q": {"en": "Which part has a variable length?", "ko": "길이가 가변인 부분은?"},
+      "choices": [
+        {"en": "Message length", "ko": "전문 길이"},
+        {"en": "Transaction common part", "ko": "거래 공통부"},
+        {"en": "Data part", "ko": "데이터부"},
+        {"en": "End part", "ko": "종료부"}
+      ],
+      "answer": 2,
+      "why": {"en": "The size of business data differs each time.", "ko": "업무 데이터의 크기는 매번 다르다."}
+    }
+  ]
+}

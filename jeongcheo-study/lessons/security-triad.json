@@ -1,0 +1,248 @@
+{
+  "id": "security-triad",
+  "title": {"en": "Three Elements of Security", "ko": "정보보안의 3대 요소"},
+  "subtitle": {"en": "Confidentiality, integrity, availability", "ko": "기밀성, 무결성, 가용성"},
+  "learn": [
+    {"en": "Confidentiality", "ko": "기밀성"},
+    {"en": "Integrity", "ko": "무결성"},
+    {"en": "Availability", "ko": "가용성"},
+    {"en": "Threat to each element", "ko": "요소별 위협"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Confidential", "ko": "기밀성"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Availability", "ko": "가용성"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s2b", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "green", "x": -1.2, "y": 2},
+    {"id": "s2c", "label": {"en": "Network", "ko": "네트워크"}, "color": "gray", "x": 1.6, "y": 2},
+    {"id": "s2d", "label": {"en": "Receiver", "ko": "수신자"}, "color": "blue", "x": 4.4, "y": 2},
+    {"id": "s3a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s3b", "label": {"en": "Network", "ko": "네트워크"}, "color": "gray", "x": 0.5, "y": 3.5},
+    {"id": "s3c", "label": {"en": "Receiver", "ko": "수신자"}, "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "s3d", "label": {"en": "Attacker", "ko": "공격자"}, "color": "red", "x": 0.5, "y": 7},
+    {"id": "s4a", "label": {"en": "Original", "ko": "원본"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s4b", "label": {"en": "Hash", "ko": "해시"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s4c", "label": {"en": "Received", "ko": "받은 파일"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "s4d", "label": {"en": "Compare", "ko": "비교"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "label": {"en": "Sender", "ko": "송신자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Attacker", "ko": "공격자"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Receiver", "ko": "수신자"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s6b", "label": {"en": "Server A", "ko": "서버 A"}, "color": "red", "x": 3.4, "y": 0},
+    {"id": "s6c", "label": {"en": "Server B", "ko": "서버 B"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s7a", "label": {"en": "Confidential", "ko": "기밀성"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Availability", "ko": "가용성"}, "color": "orange", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "transfer", "ko": "송금"}, "color": "orange"},
+    {"id": "t5", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "CIA",
+      "kind": "idea",
+      "title": {"en": "Three things to protect", "ko": "지켜야 할 세 가지"},
+      "body": [
+        {
+          "en": "The three elements of information security are confidentiality, integrity, and availability.",
+          "ko": "정보보안의 3대 요소는 기밀성, 무결성, 가용성이다."
+        },
+        {"en": "A threat is judged by which of the three it breaks.", "ko": "위협은 셋 중 무엇을 깨뜨리는지로 구분한다."}
+      ],
+      "key": {"en": "Who sees, who changes, when usable", "ko": "누가 보나, 누가 고치나, 쓸 수 있나"},
+      "metrics": {"key": "CIA"},
+      "show": ["s1a", "s1b", "s1c"],
+      "frames": [
+        {"notes": {"s1a": {"en": "who sees", "ko": "볼 사람만"}}},
+        {"notes": {"s1a": {"en": "who sees", "ko": "볼 사람만"}, "s1b": {"en": "who changes", "ko": "고칠 사람만"}}},
+        {
+          "notes": {
+            "s1a": {"en": "who sees", "ko": "볼 사람만"},
+            "s1b": {"en": "who changes", "ko": "고칠 사람만"},
+            "s1c": {"en": "when needed", "ko": "필요할 때"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Confidentiality", "ko": "기밀성"},
+      "kind": "idea",
+      "title": {"en": "Only authorized users can see", "ko": "인가된 사용자만 본다"},
+      "body": [
+        {"en": "Confidentiality allows only authorized users to access information.", "ko": "기밀성은 인가된 사용자만 정보에 접근할 수 있게 하는 성질이다."},
+        {"en": "It is kept with encryption, access control, passwords, and firewalls.", "ko": "암호화, 접근 통제, 패스워드, 방화벽으로 지킨다."}
+      ],
+      "key": {"en": "Encryption, access control, firewall", "ko": "암호화, 접근 통제, 방화벽"},
+      "metrics": {"key": {"en": "Confidentiality", "ko": "기밀성"}},
+      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "green"},
+        {"from": "s2c", "to": "s2d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "message", "ko": "메시지"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "locked", "ko": "잠금"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "unreadable", "ko": "읽을 수 없음"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "read", "ko": "해독"}}}
+      ]
+    },
+    {
+      "short": {"en": "Sniffing", "ko": "스니핑"},
+      "kind": "problem",
+      "title": {"en": "The threat to confidentiality", "ko": "기밀성을 깨는 위협"},
+      "body": [
+        {"en": "Sniffing secretly reads data passing through the network.", "ko": "스니핑은 네트워크를 지나는 데이터를 몰래 엿보는 공격이다."},
+        {
+          "en": "Masquerading pretends to be another user and gets in with that identity.",
+          "ko": "신분 위장(Masquerading)은 다른 사용자인 것처럼 속여 접근하는 공격이다."
+        }
+      ],
+      "key": {"en": "Data is unchanged, but seen", "ko": "데이터는 그대로지만 새어 나간다"},
+      "metrics": {"key": {"en": "Sniffing", "ko": "스니핑"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "gray"},
+        {"from": "s3b", "to": "s3d", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "copied", "ko": "엿봄"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": {"en": "seen", "ko": "노출"}}},
+        {"at": {"t2": ["s3b", 0]}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "normal", "ko": "정상 수신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Integrity", "ko": "무결성"},
+      "kind": "idea",
+      "title": {"en": "Only changed in the authorized way", "ko": "인가된 방법으로만 바뀐다"},
+      "body": [
+        {
+          "en": "Integrity allows information to be modified only in an authorized way, so that it stays accurate and consistent.",
+          "ko": "무결성은 인가된 방법으로만 정보를 수정할 수 있게 하여 정확성과 일관성을 유지하는 성질이다."
+        },
+        {
+          "en": "Hashes, digital signatures, and integrity checking tools find changes.",
+          "ko": "해시, 전자서명, 무결성 검증 도구로 변경 여부를 확인한다."
+        }
+      ],
+      "key": {"en": "Compare the hash", "ko": "해시를 비교한다"},
+      "metrics": {"key": {"en": "Integrity", "ko": "무결성"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [
+        {"from": "s4a", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "s4c", "color": "purple"},
+        {"from": "s4c", "to": "s4d", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "file", "ko": "파일"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "9f2c"}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "9f2c"}},
+        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": {"en": "same", "ko": "변경 없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Tampering", "ko": "변조"},
+      "kind": "problem",
+      "title": {"en": "The threat to integrity", "ko": "무결성을 깨는 위협"},
+      "body": [
+        {
+          "en": "Tampering changes the content, malicious deletion removes it, and a man-in-the-middle attack changes data in the middle of a connection.",
+          "ko": "변조는 내용을 바꾸고, 악의적 삭제는 지우며, 중간자 공격은 통신 중간에서 데이터를 바꾼다."
+        },
+        {
+          "en": "A replay attack sends an intercepted message again as if it were a new one.",
+          "ko": "재전송 공격은 가로챈 메시지를 새것처럼 다시 보낸다."
+        }
+      ],
+      "key": {"en": "100 becomes 900 on the way", "ko": "가는 길에 100이 900이 된다"},
+      "metrics": {"key": {"en": "Tampering", "ko": "변조"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "red"}],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": "100"}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": "100 → 900"}},
+        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": "900"}}
+      ]
+    },
+    {
+      "short": {"en": "Availability", "ko": "가용성"},
+      "kind": "idea",
+      "title": {"en": "Usable when it is needed", "ko": "필요할 때 쓸 수 있다"},
+      "body": [
+        {
+          "en": "Availability lets authorized users access information at the right time whenever they need it.",
+          "ko": "가용성은 인가된 사용자가 필요할 때 적시에 정보에 접근할 수 있게 하는 성질이다."
+        },
+        {
+          "en": "It is kept with backup, redundancy, failure response, and HA (High Availability) design. The threats are DoS and DDoS.",
+          "ko": "백업, 이중화, 장애 대응, 고가용성(HA) 설계로 지킨다. 위협은 DoS와 DDoS이다."
+        }
+      ],
+      "key": {"en": "Server A fails, server B answers", "ko": "A 서버가 멈추면 B 서버가 응답"},
+      "metrics": {"key": "HA"},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6a", "to": "s6c", "color": "blue"}],
+      "frames": [
+        {"at": {"t5": ["s6a", 0]}, "notes": {"s6a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t5": ["s6b", 0]}, "notes": {"s6b": {"en": "down", "ko": "장애"}}},
+        {"at": {"t5": ["s6a", 0]}},
+        {"at": {"t5": ["s6c", 0]}, "notes": {"s6c": {"en": "answers", "ko": "응답"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Availability and continuity", "ko": "가용성과 연속성"},
+      "body": [
+        {
+          "en": "Availability is the ratio of time that normal service is provided. Continuity is the ability to keep the business going even in a disaster.",
+          "ko": "가용성은 정상 서비스를 제공하는 비율이고, 연속성은 재해가 나도 업무를 지속하는 능력이다."
+        },
+        {
+          "en": "Sniffing breaks confidentiality, replay and tampering break integrity, and DDoS breaks availability.",
+          "ko": "스니핑은 기밀성, 재전송과 변조는 무결성, DDoS는 가용성을 깨뜨린다."
+        }
+      ],
+      "key": {"en": "Match the threat to the element", "ko": "위협과 요소를 짝지어 기억"},
+      "metrics": {"key": {"en": "Threat", "ko": "위협"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}}},
+        {"notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}, "s7b": {"en": "tampering", "ko": "변조, 재전송"}}},
+        {"notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}, "s7b": {"en": "tampering", "ko": "변조, 재전송"}, "s7c": "DDoS"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which element does a DDoS attack break?", "ko": "DDoS 공격이 깨뜨리는 요소는?"},
+      "choices": [
+        {"en": "Confidentiality", "ko": "기밀성"},
+        {"en": "Integrity", "ko": "무결성"},
+        {"en": "Availability", "ko": "가용성"},
+        {"en": "Non-repudiation", "ko": "부인방지"}
+      ],
+      "answer": 2,
+      "why": {"en": "The service cannot be used when needed.", "ko": "필요할 때 서비스를 쓸 수 없게 된다."}
+    },
+    {
+      "q": {"en": "Which pair is matched correctly?", "ko": "바르게 짝지은 것은?"},
+      "choices": [
+        {"en": "Sniffing: integrity", "ko": "스니핑: 무결성"},
+        {"en": "Digital signature: integrity", "ko": "전자서명: 무결성"},
+        {"en": "Redundancy: confidentiality", "ko": "이중화: 기밀성"},
+        {"en": "Tampering: availability", "ko": "변조: 가용성"}
+      ],
+      "answer": 1,
+      "why": {"en": "A signature shows whether the content was changed.", "ko": "서명으로 내용이 바뀌었는지 확인한다."}
+    }
+  ]
+}

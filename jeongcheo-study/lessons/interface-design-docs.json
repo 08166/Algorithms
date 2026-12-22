@@ -1,0 +1,241 @@
+{
+  "id": "interface-design-docs",
+  "title": {"en": "Interface Design Documents", "ko": "인터페이스 설계서와 정의서"},
+  "subtitle": {"en": "One shows the whole, one shows the detail", "ko": "하나는 전체, 하나는 상세"},
+  "learn": [
+    {"en": "Interface design", "ko": "인터페이스 설계"},
+    {"en": "Design stages", "ko": "설계 단계"},
+    {"en": "Interface design document", "ko": "인터페이스 설계서"},
+    {"en": "Interface definition document", "ko": "인터페이스 정의서"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Subsystems", "ko": "서브시스템"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1b", "label": {"en": "Old, new SW", "ko": "기존, 새 SW"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "s1c", "label": {"en": "Device, HW", "ko": "장치, HW"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s1d", "label": {"en": "Procedure", "ko": "절차"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Analysis", "ko": "분석"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s2b", "label": {"en": "Design", "ko": "디자인"}, "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s2c", "label": {"en": "Build", "ko": "구현"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s2d", "label": {"en": "Test", "ko": "테스트"}, "color": "green", "x": 3.2, "y": 2},
+    {"id": "s2e", "label": {"en": "Maintain", "ko": "유지보수"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "s3a", "label": {"en": "Products", "ko": "산출물"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "Draft", "ko": "초안"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": {"en": "Compare", "ko": "비교, 보완"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Confirmed", "ko": "확정"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "ID, name", "ko": "ID, 명칭"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s4b", "label": {"en": "Method", "ko": "연계 방식"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s4c", "label": {"en": "Type", "ko": "통신, 처리"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4d", "label": {"en": "Cycle, format", "ko": "주기, 형식"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "IF-001", "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s5b", "label": {"en": "Performance", "ko": "요구 성능"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s5c", "label": {"en": "Data items", "ko": "데이터 항목"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s5d", "label": {"en": "Storage", "ko": "저장소"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": {"en": "Design doc", "ko": "설계서"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Definition", "ko": "정의서"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "interface", "ko": "인터페이스"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "document", "ko": "설계서"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Design", "ko": "설계"},
+      "kind": "idea",
+      "title": {"en": "Four things it covers", "ko": "설계가 다루는 네 가지"},
+      "body": [
+        {
+          "en": "Interface design covers the system structure and its subsystem relationships, and the connection between existing and new software.",
+          "ko": "인터페이스 설계는 시스템 구조와 서브시스템의 관계, 기존 소프트웨어와 새 소프트웨어의 연결을 다룬다."
+        },
+        {
+          "en": "It also covers the devices software controls and how hardware works, and the procedures carried out in order.",
+          "ko": "소프트웨어가 제어하는 장치와 하드웨어의 동작, 순서에 따라 진행되는 절차도 다룬다."
+        }
+      ],
+      "key": {"en": "Structure, SW, HW, procedure", "ko": "구조, SW, HW, 절차"},
+      "metrics": {"key": {"en": "Scope", "ko": "범위"}},
+      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "frames": [
+        {"notes": {"s1a": {"en": "relation", "ko": "관계"}}},
+        {"notes": {"s1a": {"en": "relation", "ko": "관계"}, "s1b": {"en": "connect", "ko": "연결"}}},
+        {
+          "notes": {"s1a": {"en": "relation", "ko": "관계"}, "s1b": {"en": "connect", "ko": "연결"}, "s1c": {"en": "control", "ko": "제어"}}
+        },
+        {
+          "notes": {
+            "s1a": {"en": "relation", "ko": "관계"},
+            "s1b": {"en": "connect", "ko": "연결"},
+            "s1c": {"en": "control", "ko": "제어"},
+            "s1d": {"en": "in order", "ko": "순서"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Stages", "ko": "설계 단계"},
+      "kind": "solution",
+      "title": {"en": "From analysis to maintenance", "ko": "분석에서 유지보수까지"},
+      "body": [
+        {
+          "en": "Requirements analysis finds the linkage items and understands the interaction with external systems. Design decides the data format, protocol, and type.",
+          "ko": "요구사항 분석에서 필요한 연계 항목을 찾고 외부 시스템과의 상호작용을 이해한다. 디자인에서 데이터 형식, 프로토콜, 유형을 정한다."
+        },
+        {
+          "en": "Implementation checks accuracy and performance, testing verifies functional and non-functional parts, and maintenance repeats tests after each change.",
+          "ko": "구현하며 정확성과 성능을 확인하고, 테스트에서 기능과 비기능을 모두 검증하며, 유지보수에서는 변경할 때마다 다시 테스트한다."
+        }
+      ],
+      "key": {"en": "Analyze, design, build, test, maintain", "ko": "분석, 디자인, 구현, 테스트, 유지보수"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s2a", "s2b", "s2c", "s2d", "s2e"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "blue"},
+        {"from": "s2b", "to": "s2c", "color": "purple"},
+        {"from": "s2c", "to": "s2d", "color": "orange"},
+        {"from": "s2d", "to": "s2e", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "items", "ko": "항목 도출"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "format", "ko": "형식 결정"}}},
+        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "accuracy", "ko": "정확성"}}},
+        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "verify", "ko": "검증"}}},
+        {"at": {"t1": ["s2e", 0]}, "notes": {"s2e": {"en": "repeat", "ko": "반복"}}}
+      ]
+    },
+    {
+      "short": {"en": "Design doc", "ko": "설계서"},
+      "kind": "idea",
+      "title": {"en": "What interfaces are there?", "ko": "어떤 것이 있나"},
+      "body": [
+        {
+          "en": "The interface design document shows the overall status and structure of interfaces. It consists of an interface list and definition documents.",
+          "ko": "인터페이스 설계서는 전체 인터페이스의 현황과 구조를 보여 준다. 인터페이스 목록과 정의서로 구성된다."
+        },
+        {
+          "en": "It is used to check common functions and data interfaces. A draft is written from the products so far, compared with the definition documents, completed, and confirmed.",
+          "ko": "공통 기능과 데이터 인터페이스를 확인하는 데 쓴다. 산출물을 바탕으로 초안을 만들고, 정의서와 비교하고 보완하여 확정한다."
+        }
+      ],
+      "key": {"en": "Draft → compare → confirm", "ko": "초안 → 비교, 보완 → 확정"},
+      "metrics": {"key": {"en": "Overview", "ko": "개요"}},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "orange"},
+        {"from": "s3c", "to": "s3d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": "v0.1"}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "with definition", "ko": "정의서와"}}},
+        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": "v1.0"}}
+      ]
+    },
+    {
+      "short": {"en": "List", "ko": "인터페이스 목록"},
+      "kind": "idea",
+      "title": {"en": "One interface per line", "ko": "한 줄에 인터페이스 하나"},
+      "body": [
+        {
+          "en": "The list records the ID, name, internal or external, linkage method, communication type, processing type, cycle, and data format.",
+          "ko": "목록에는 ID, 명칭, 대내외 구분, 연계 방식, 통신 유형, 처리 유형, 주기, 데이터 형식을 적는다."
+        },
+        {"en": "You can see at a glance which interfaces exist.", "ko": "어떤 인터페이스가 있는지 한눈에 볼 수 있다."}
+      ],
+      "key": {"en": "IF-001, payment, external, API, sync", "ko": "IF-001, 결제, 대외, API, 동기"},
+      "metrics": {"key": {"en": "List", "ko": "목록"}},
+      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "frames": [
+        {"notes": {"s4a": "IF-001"}},
+        {"notes": {"s4a": "IF-001", "s4b": "API"}},
+        {"notes": {"s4a": "IF-001", "s4b": "API", "s4c": {"en": "sync, real time", "ko": "동기, 실시간"}}},
+        {
+          "notes": {
+            "s4a": "IF-001",
+            "s4b": "API",
+            "s4c": {"en": "sync, real time", "ko": "동기, 실시간"},
+            "s4d": {"en": "always, JSON", "ko": "수시, JSON"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Definition", "ko": "정의서"},
+      "kind": "idea",
+      "title": {"en": "How does each one work?", "ko": "어떻게 동작하나"},
+      "body": [
+        {
+          "en": "The interface definition document holds the detailed implementation requirements of each interface.",
+          "ko": "인터페이스 정의서에는 각 인터페이스의 세부 구현 요건을 적는다."
+        },
+        {
+          "en": "It includes the interface ID, required performance, data items and attributes, system information, and data storage.",
+          "ko": "인터페이스 ID, 요구 성능, 데이터 항목과 속성, 시스템 정보, 데이터 저장소를 포함한다."
+        }
+      ],
+      "key": {"en": "One document per interface", "ko": "인터페이스마다 상세 기술"},
+      "metrics": {"key": {"en": "Detail", "ko": "상세"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "frames": [
+        {"notes": {"s5a": "ID"}},
+        {"notes": {"s5a": "ID", "s5b": {"en": "2 s", "ko": "2초"}}},
+        {"notes": {"s5a": "ID", "s5b": {"en": "2 s", "ko": "2초"}, "s5c": {"en": "type, length", "ko": "타입, 길이"}}},
+        {
+          "notes": {
+            "s5a": "ID",
+            "s5b": {"en": "2 s", "ko": "2초"},
+            "s5c": {"en": "type, length", "ko": "타입, 길이"},
+            "s5d": {"en": "PAY table", "ko": "결제 테이블"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "Map and floor plan", "ko": "지도와 평면도"},
+      "body": [
+        {
+          "en": "The design document answers which interfaces exist, and the definition document answers how each one works.",
+          "ko": "설계서는 어떤 인터페이스가 있는지, 정의서는 각각이 구체적으로 어떻게 동작하는지 답한다."
+        },
+        {"en": "The definition documents are part of the design document.", "ko": "정의서는 설계서를 구성하는 한 부분이다."}
+      ],
+      "key": {"en": "Design: overview. Definition: detail.", "ko": "설계서는 개요, 정의서는 상세"},
+      "metrics": {"k": {"en": "answers", "ko": "답하는 것"}},
+      "show": ["s6a", "s6b"],
+      "frames": [
+        {"notes": {"s6a": {"en": "what exists", "ko": "무엇이 있나"}}},
+        {"notes": {"s6a": {"en": "what exists", "ko": "무엇이 있나"}, "s6b": {"en": "how it works", "ko": "어떻게 동작하나"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which document describes detailed implementation requirements of each interface?",
+        "ko": "각 인터페이스의 세부 구현 요건을 적는 문서는?"
+      },
+      "choices": [
+        {"en": "Interface design document", "ko": "인터페이스 설계서"},
+        {"en": "Interface definition document", "ko": "인터페이스 정의서"},
+        {"en": "Requirements list", "ko": "요구사항 목록"},
+        {"en": "Error list", "ko": "오류 목록"}
+      ],
+      "answer": 1,
+      "why": {"en": "The design document shows the overview.", "ko": "설계서는 전체 개요를 보여 준다."}
+    },
+    {
+      "q": {"en": "What is NOT in the interface list?", "ko": "인터페이스 목록에 적지 않는 것은?"},
+      "choices": [
+        {"en": "Interface ID", "ko": "인터페이스 ID"},
+        {"en": "Linkage method", "ko": "연계 방식"},
+        {"en": "Developer's salary", "ko": "개발자의 급여"},
+        {"en": "Cycle", "ko": "주기"}
+      ],
+      "answer": 2,
+      "why": {"en": "Only connection information is recorded.", "ko": "연결에 대한 정보만 적는다."}
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "id": "interface-verification",
+  "title": {"en": "Verification Methods", "ko": "요구사항 검증 방법"},
+  "subtitle": {"en": "Ways to find errors without running code", "ko": "코드를 돌리지 않고 오류를 찾는 방법"},
+  "learn": [
+    {"en": "Prototyping, test design, CASE", "ko": "프로토타이핑, 테스트 설계, CASE"},
+    {"en": "Peer review", "ko": "동료 검토"},
+    {"en": "Walkthrough", "ko": "워크스루"},
+    {"en": "Inspection", "ko": "인스펙션"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Prototype", "ko": "시제품"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "New need", "ko": "숨은 요구"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Fast", "ko": "빠르게"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Within 2 s", "ko": "2초 이내"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": "CASE", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Impact", "ko": "영향 분석"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Author", "ko": "작성자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Colleagues", "ko": "동료"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Author", "ko": "작성자"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Distribute", "ko": "문서 배포"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Meeting", "ko": "짧은 회의"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Organize", "ko": "결함 정리"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Plan", "ko": "계획"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "s6b", "label": {"en": "Prepare", "ko": "사전 준비"}, "color": "purple", "x": -2.4, "y": 2},
+    {"id": "s6c", "label": {"en": "Meeting", "ko": "검토 회의"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s6d", "label": {"en": "Rework", "ko": "재작업"}, "color": "red", "x": 3.2, "y": 2},
+    {"id": "s6e", "label": {"en": "Follow-up", "ko": "추적"}, "color": "green", "x": 6, "y": 2},
+    {"id": "s7a", "label": {"en": "Peer", "ko": "동료 검토"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Walkthrough", "ko": "워크스루"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Inspection", "ko": "인스펙션"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "screen", "ko": "화면"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "document", "ko": "문서"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Prototyping", "ko": "프로토타이핑"},
+      "kind": "solution",
+      "title": {"en": "Show a trial product", "ko": "시제품을 보여 준다"},
+      "body": [
+        {"en": "A trial product is made and feedback is received from users.", "ko": "시제품을 만들어 사용자의 피드백을 받는다."},
+        {"en": "Hidden requirements that were not in the document are discovered.", "ko": "문서에 없던 숨겨진 요구사항을 발견할 수 있다."}
+      ],
+      "key": {"en": "Seeing brings out the real need", "ko": "봐야 진짜 요구가 나온다"},
+      "metrics": {"key": {"en": "Feedback", "ko": "피드백"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "shown", "ko": "제시"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "tries", "ko": "사용"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "found", "ko": "발견"}}}
+      ]
+    },
+    {
+      "short": {"en": "Test design", "ko": "테스트 설계"},
+      "kind": "solution",
+      "title": {"en": "Can it be tested?", "ko": "테스트할 수 있는가"},
+      "body": [
+        {
+          "en": "Test cases are written to check whether each requirement can be tested.",
+          "ko": "테스트 케이스를 작성하여 요구사항을 테스트할 수 있는지 확인한다."
+        },
+        {"en": "It reveals whether the requirement is unambiguous and measurable.", "ko": "모호하지 않고 측정할 수 있는지 드러난다."}
+      ],
+      "key": {"en": "'Fast' cannot be tested, '2 s' can", "ko": "'빠르게'는 못 재고 '2초'는 잰다"},
+      "metrics": {"key": {"en": "Measurable", "ko": "측정 가능"}},
+      "show": ["s2a", "s2b"],
+      "frames": [
+        {"notes": {"s2a": {"en": "ambiguous", "ko": "모호함"}}},
+        {"notes": {"s2a": {"en": "ambiguous", "ko": "모호함"}, "s2b": {"en": "testable", "ko": "측정 가능"}}}
+      ]
+    },
+    {
+      "short": "CASE",
+      "kind": "solution",
+      "title": {"en": "Tools follow the changes", "ko": "도구가 변경을 추적한다"},
+      "body": [
+        {
+          "en": "CASE (Computer Aided Software Engineering) tools automate the whole development process.",
+          "ko": "CASE는 개발의 전 과정을 자동화하는 도구이다."
+        },
+        {"en": "They track and analyze changes in requirements.", "ko": "요구사항의 변경을 추적하고 분석한다."}
+      ],
+      "key": {"en": "Prototype and test design first, then CASE", "ko": "프로토타입, 테스트 설계 다음에 CASE"},
+      "metrics": {"key": {"en": "Tracking", "ko": "변경 추적"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "changed", "ko": "변경"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "track", "ko": "추적"}}},
+        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "3 modules", "ko": "모듈 3개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Peer review", "ko": "동료 검토"},
+      "kind": "idea",
+      "title": {"en": "The author explains, colleagues find", "ko": "작성자가 설명, 동료가 찾는다"},
+      "body": [
+        {
+          "en": "The author explains the content and colleagues find defects. It is informal and short, and the author makes the improvements.",
+          "ko": "작성자가 내용을 설명하고 동료들이 결함을 찾는다. 비공식적이고 짧으며 작성자가 직접 개선한다."
+        },
+        {
+          "en": "It is quick, simple, and finds errors early, but the quality depends on the reviewers' expertise.",
+          "ko": "빠르고 간편하며 초기에 오류를 찾지만, 검토자의 전문성에 따라 품질이 달라진다."
+        }
+      ],
+      "key": {"en": "Informal and quick", "ko": "비공식, 빠르게"},
+      "metrics": {"key": {"en": "Peer", "ko": "동료"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "green"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "explains", "ko": "설명"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "finds", "ko": "결함 발견"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "improves", "ko": "개선"}}}
+      ]
+    },
+    {
+      "short": {"en": "Walkthrough", "ko": "워크스루"},
+      "kind": "idea",
+      "title": {"en": "Read it first, then a short meeting", "ko": "미리 읽고 짧게 모인다"},
+      "body": [
+        {
+          "en": "The document is distributed before the meeting. In a short meeting, logical defects are found by following examples.",
+          "ko": "회의 전에 문서를 나누어 주고, 짧은 회의에서 사례를 따라가며 논리적 결함을 찾는다."
+        },
+        {
+          "en": "Defects are organized after the meeting. It gives various viewpoints, but needs much time and effort.",
+          "ko": "결함은 회의가 끝난 뒤 정리한다. 다양한 시각을 얻을 수 있지만 시간과 노력이 많이 든다."
+        }
+      ],
+      "key": {"en": "Distribute before the meeting", "ko": "회의 전에 배포"},
+      "metrics": {"key": {"en": "Walkthrough", "ko": "워크스루"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": {"en": "in advance", "ko": "사전"}}},
+        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "examples", "ko": "사례 검토"}}},
+        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "afterwards", "ko": "회의 후"}}}
+      ]
+    },
+    {
+      "short": {"en": "Inspection", "ko": "인스펙션"},
+      "kind": "idea",
+      "title": {"en": "The most formal review", "ko": "가장 공식적인 검토"},
+      "body": [
+        {
+          "en": "Experts other than the author find defects in the order planning, preparation, review meeting, rework, and follow-up. Test engineers, customers, and quality assurance staff attend.",
+          "ko": "작성자가 아닌 전문가가 계획, 사전 준비, 검토 회의, 재작업(수정), 추적 순서로 결함을 찾는다. 테스트 엔지니어, 고객, 품질보증 담당자가 참석한다."
+        },
+        {
+          "en": "It is the most systematic and effective, but costs the most time and money. It is a static test technique.",
+          "ko": "가장 체계적이고 효과적이지만 시간과 비용이 가장 많이 든다. 정적 테스트 기법에 속한다."
+        }
+      ],
+      "key": {"en": "Plan → prepare → meet → rework → follow", "ko": "계획 → 준비 → 회의 → 수정 → 추적"},
+      "metrics": {"key": {"en": "Inspection", "ko": "인스펙션"}},
+      "show": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "blue"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "s6d", "color": "orange"},
+        {"from": "s6d", "to": "s6e", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t3": ["s6a", 0]}},
+        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "experts", "ko": "전문가"}}},
+        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "defects", "ko": "결함 발견"}}},
+        {"at": {"t3": ["s6d", 0]}, "notes": {"s6d": {"en": "fixed", "ko": "수정"}}},
+        {"at": {"t3": ["s6e", 0]}, "notes": {"s6e": {"en": "confirm", "ko": "확인"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교"},
+      "kind": "recap",
+      "title": {"en": "From informal to formal", "ko": "비공식에서 공식으로"},
+      "body": [
+        {
+          "en": "Peer review is quick, walkthrough collects various views, and inspection is formal and led by experts.",
+          "ko": "동료 검토는 빠르고, 워크스루는 다양한 시각을 모으며, 인스펙션은 전문가가 공식적으로 진행한다."
+        },
+        {"en": "Reviews find errors by reading, without running the program.", "ko": "검토는 프로그램을 실행하지 않고 읽어서 오류를 찾는다."}
+      ],
+      "key": {"en": "Who finds the defect?", "ko": "누가 결함을 찾는가"},
+      "metrics": {"key": {"en": "Formality", "ko": "공식성"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "informal", "ko": "비공식"}}},
+        {"notes": {"s7a": {"en": "informal", "ko": "비공식"}, "s7b": {"en": "short meeting", "ko": "짧은 회의"}}},
+        {
+          "notes": {
+            "s7a": {"en": "informal", "ko": "비공식"},
+            "s7b": {"en": "short meeting", "ko": "짧은 회의"},
+            "s7c": {"en": "formal", "ko": "공식"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which review is the most formal and led by experts other than the author?", "ko": "작성자가 아닌 전문가가 진행하는 가장 공식적인 검토는?"},
+      "choices": [
+        {"en": "Peer review", "ko": "동료 검토"},
+        {"en": "Walkthrough", "ko": "워크스루"},
+        {"en": "Inspection", "ko": "인스펙션"},
+        {"en": "Prototyping", "ko": "프로토타이핑"}
+      ],
+      "answer": 2,
+      "why": {"en": "It follows a fixed procedure from planning to follow-up.", "ko": "계획부터 추적까지 정해진 절차를 따른다."}
+    },
+    {
+      "q": {"en": "When is the document distributed in a walkthrough?", "ko": "워크스루에서 문서를 나누어 주는 때는?"},
+      "choices": [
+        {"en": "Before the meeting", "ko": "회의 전"},
+        {"en": "During the meeting", "ko": "회의 중"},
+        {"en": "After the meeting", "ko": "회의 후"},
+        {"en": "After release", "ko": "출시 후"}
+      ],
+      "answer": 0,
+      "why": {"en": "Reviewers read it in advance.", "ko": "검토자가 미리 읽고 온다."}
+    }
+  ]
+}

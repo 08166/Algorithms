@@ -1,0 +1,238 @@
+{
+  "id": "middleware-types",
+  "title": {"en": "Types of Middleware", "ko": "미들웨어의 종류"},
+  "subtitle": {"en": "ORB, TP monitor, WAS, and newer ones", "ko": "ORB, TP 모니터, WAS와 최신 기술"},
+  "learn": ["ORB", {"en": "TP monitor", "ko": "TP 모니터"}, "WAS", {"en": "OTM and newer middleware", "ko": "OTM과 최신 미들웨어"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Local object", "ko": "로컬 객체"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": "ORB", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Remote", "ko": "원격 객체"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Users", "ko": "사용자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "TP monitor", "ko": "TP 모니터"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Browser", "ko": "브라우저"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s3b", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "gray", "x": -1.2, "y": 2},
+    {"id": "s3c", "label": "WAS", "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s3d", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s4a", "label": {"en": "TP monitor", "ko": "TP 모니터"}, "color": "blue", "x": 0, "y": 0},
+    {"id": "s4b", "label": "ORB", "color": "purple", "x": 3.4, "y": 0},
+    {"id": "s4c", "label": "OTM", "color": "green", "x": 0, "y": 3.4},
+    {"id": "s5a", "label": "RESTful", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": "Kafka", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": "ZeroMQ", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Messaging", "ko": "메시징"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "s6b", "label": {"en": "Integration", "ko": "통합"}, "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "s6c", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "s6d", "label": {"en": "Web", "ko": "웹"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s7a", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "s7b", "label": {"en": "Network", "ko": "네트워크"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "s7c", "label": {"en": "Monitoring", "ko": "모니터링"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "s7d", "label": {"en": "Logging", "ko": "로깅"}, "color": "gray", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "transfer", "ko": "이체"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "function", "ko": "기능"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": "ORB",
+      "kind": "idea",
+      "title": {"en": "Objects talk across machines", "ko": "컴퓨터를 넘어 객체끼리"},
+      "body": [
+        {
+          "en": "ORB (Object Request Broker) is object-oriented middleware that implements the CORBA standard. Remote and local objects communicate with each other.",
+          "ko": "ORB(객체 요청 브로커)는 CORBA 표준을 구현한 객체 지향 미들웨어이다. 원격 객체와 로컬 객체가 서로 통신한다."
+        },
+        {
+          "en": "Interfaces are defined with IDL. Recently, transaction monitoring, a strength of TP monitors, has been added. Orbix is an example.",
+          "ko": "IDL로 인터페이스를 정의한다. 최근에는 TP 모니터의 장점인 트랜잭션 모니터링이 추가되었다. Orbix가 그 예이다."
+        }
+      ],
+      "key": "CORBA, IDL",
+      "metrics": {"key": "ORB"},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "call", "ko": "호출"}}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "IDL"}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "run", "ko": "실행"}}}
+      ]
+    },
+    {
+      "short": {"en": "TP monitor", "ko": "TP 모니터"},
+      "kind": "idea",
+      "title": {"en": "Watch every transaction", "ko": "트랜잭션을 감시한다"},
+      "body": [
+        {
+          "en": "A TP monitor watches transactions between sessions, systems, and databases in online business. It keeps fast responses even as users increase.",
+          "ko": "TP 모니터는 온라인 업무에서 세션, 시스템, DB 사이의 트랜잭션을 감시한다. 사용자가 늘어도 빠른 응답 속도를 유지한다."
+        },
+        {
+          "en": "It handles distributed transactions, cooperation between services, and reliable message queuing. Tuxedo is an example.",
+          "ko": "분산 트랜잭션, 서비스 간 협력, 안정적인 메시지 큐잉을 처리한다. Tuxedo가 그 예이다."
+        }
+      ],
+      "key": {"en": "Bank, airline reservation", "ko": "은행, 항공 예약"},
+      "metrics": {"key": {"en": "TP monitor", "ko": "TP 모니터"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "many", "ko": "다수"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "watch", "ko": "감시"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "commit", "ko": "확정"}}}
+      ]
+    },
+    {
+      "short": "WAS",
+      "kind": "idea",
+      "title": {"en": "Runs the web application", "ko": "웹 애플리케이션을 실행한다"},
+      "body": [
+        {
+          "en": "A WAS (Web Application Server) runs applications over HTTP and creates dynamic content such as database query results.",
+          "ko": "WAS(웹 애플리케이션 서버)는 HTTP로 애플리케이션을 수행하여 DB 조회 같은 동적 콘텐츠를 만든다."
+        },
+        {
+          "en": "Consider availability, performance, technical support, and cost when choosing. JBoss, JEUS, WebLogic, WebSphere, GlassFish, Jetty, Resin, and Tomcat are examples.",
+          "ko": "가용성, 성능, 기술 지원, 구축 비용을 고려해 선택한다. JBoss, JEUS, WebLogic, WebSphere, GlassFish, Jetty, Resin, Tomcat이 있다."
+        }
+      ],
+      "key": {"en": "Web server: static. WAS: dynamic.", "ko": "웹 서버는 정적, WAS는 동적"},
+      "metrics": {"key": "WAS"},
+      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3b", "to": "s3c", "color": "gray"},
+        {"from": "s3c", "to": "s3d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "static", "ko": "정적"}}},
+        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "dynamic", "ko": "동적"}}},
+        {"at": {"t1": ["s3d", 0]}, "notes": {"s3d": {"en": "query", "ko": "조회"}}}
+      ]
+    },
+    {
+      "short": "OTM",
+      "kind": "solution",
+      "title": {"en": "TP monitor + ORB", "ko": "TP 모니터 + ORB"},
+      "body": [
+        {
+          "en": "OTM (Object Transaction Monitor) combines a TP monitor with an ORB.",
+          "ko": "OTM(객체 트랜잭션 모니터)은 TP 모니터와 ORB를 합친 것이다."
+        },
+        {"en": "It is object-based and gives a flexible integrated environment.", "ko": "객체를 기반으로 하며 유연한 통합 환경을 제공한다."}
+      ],
+      "key": {"en": "Transaction + object", "ko": "트랜잭션 + 객체"},
+      "metrics": {"key": "OTM"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4c", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "transaction", "ko": "트랜잭션"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "combined", "ko": "결합"}}}
+      ]
+    },
+    {
+      "short": {"en": "Newer", "ko": "최신"},
+      "kind": "idea",
+      "title": "REST, Kafka, ZeroMQ",
+      "body": [
+        {
+          "en": "RESTful services work over HTTP and transfer the state of a resource in a representation.",
+          "ko": "RESTful 서비스는 HTTP를 기반으로 자원을 표현하고 그 상태를 전송한다."
+        },
+        {
+          "en": "Kafka is a distributed streaming platform that handles large amounts of data in real time. ZeroMQ is message-oriented, supports many languages, and scales with high performance.",
+          "ko": "Kafka는 대용량 데이터를 실시간으로 처리하는 분산 스트리밍 플랫폼이다. ZeroMQ는 메시지 지향이며 여러 언어를 지원하고 고성능으로 확장된다."
+        }
+      ],
+      "key": {"en": "Kafka: real-time streaming", "ko": "Kafka는 실시간 스트리밍"},
+      "metrics": {"k": {"en": "strength", "ko": "강점"}},
+      "show": ["s5a", "s5b", "s5c"],
+      "frames": [
+        {"notes": {"s5a": "HTTP"}},
+        {"notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}}},
+        {"notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}, "s5c": {"en": "many languages", "ko": "여러 언어"}}}
+      ]
+    },
+    {
+      "short": {"en": "By function 1", "ko": "기능별 1"},
+      "kind": "idea",
+      "title": {"en": "Message, integrate, protect, web", "ko": "메시징, 통합, 보안, 웹"},
+      "body": [
+        {
+          "en": "Messaging middleware delivers asynchronously, and integration middleware such as EAI joins business systems into one.",
+          "ko": "메시징 미들웨어는 비동기로 전달하고, 통합 미들웨어는 EAI처럼 업무 시스템을 하나로 잇는다."
+        },
+        {
+          "en": "Security middleware handles authentication, permissions, and encryption. Web middleware runs web applications and links services.",
+          "ko": "보안 미들웨어는 인증, 권한, 암호화를 맡고, 웹 미들웨어는 웹 애플리케이션 실행과 서비스 연동을 맡는다."
+        }
+      ],
+      "key": {"en": "Named after the job", "ko": "하는 일이 곧 이름"},
+      "metrics": {"k": {"en": "job", "ko": "하는 일"}},
+      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "frames": [
+        {"notes": {"s6a": {"en": "async", "ko": "비동기"}}},
+        {"notes": {"s6a": {"en": "async", "ko": "비동기"}, "s6b": "EAI"}},
+        {"notes": {"s6a": {"en": "async", "ko": "비동기"}, "s6b": "EAI", "s6c": {"en": "authentication", "ko": "인증, 권한"}}},
+        {
+          "notes": {
+            "s6a": {"en": "async", "ko": "비동기"},
+            "s6b": "EAI",
+            "s6c": {"en": "authentication", "ko": "인증, 권한"},
+            "s6d": {"en": "run app", "ko": "앱 실행"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "By function 2", "ko": "기능별 2"},
+      "kind": "recap",
+      "title": {"en": "Data, network, watch, record", "ko": "DB, 네트워크, 감시, 기록"},
+      "body": [
+        {
+          "en": "Database middleware manages data access, and network middleware manages resources efficiently and handles communication protocols.",
+          "ko": "DB 미들웨어는 데이터 접근을, 네트워크 미들웨어는 자원의 효율적 관리와 통신 프로토콜을 맡는다."
+        },
+        {
+          "en": "Monitoring middleware analyzes the operating state and performance, and logging middleware records events and logs.",
+          "ko": "모니터링 미들웨어는 동작 상태와 성능을 분석하고, 로깅 미들웨어는 이벤트와 로그를 기록한다."
+        }
+      ],
+      "key": {"en": "Monitoring: now. Logging: record.", "ko": "모니터링은 상태, 로깅은 기록"},
+      "metrics": {"k": {"en": "job", "ko": "하는 일"}},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "frames": [
+        {"notes": {"s7a": {"en": "access", "ko": "접근"}}},
+        {"notes": {"s7a": {"en": "access", "ko": "접근"}, "s7b": {"en": "protocol", "ko": "프로토콜"}}},
+        {
+          "notes": {"s7a": {"en": "access", "ko": "접근"}, "s7b": {"en": "protocol", "ko": "프로토콜"}, "s7c": {"en": "state", "ko": "상태, 성능"}}
+        },
+        {
+          "notes": {
+            "s7a": {"en": "access", "ko": "접근"},
+            "s7b": {"en": "protocol", "ko": "프로토콜"},
+            "s7c": {"en": "state", "ko": "상태, 성능"},
+            "s7d": {"en": "events", "ko": "이벤트"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which middleware creates dynamic web content?", "ko": "웹에서 동적 콘텐츠를 만드는 미들웨어는?"},
+      "choices": ["ORB", "WAS", "MOM", "RPC"],
+      "answer": 1,
+      "why": {"en": "Tomcat, JEUS, and WebLogic are WAS products.", "ko": "Tomcat, JEUS, WebLogic이 WAS 제품이다."}
+    },
+    {
+      "q": {"en": "What is OTM a combination of?", "ko": "OTM은 무엇을 합친 것인가?"},
+      "choices": ["ODBC + JDBC", {"en": "TP monitor + ORB", "ko": "TP 모니터 + ORB"}, "RPC + MOM", "WAS + EAI"],
+      "answer": 1,
+      "why": {"en": "It adds transactions to objects.", "ko": "객체에 트랜잭션 관리를 더한 것이다."}
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "interface-analysis",
+  "title": {"en": "Analysis & Verification of Requirements", "ko": "인터페이스 요구사항 분석과 검증"},
+  "subtitle": {"en": "Collect, sort, check, then freeze", "ko": "모으고, 나누고, 확인하고, 확정한다"},
+  "learn": [
+    {"en": "Analysis procedure", "ko": "분석 절차"},
+    {"en": "Verification procedure", "ko": "검증 절차"},
+    {"en": "Baseline", "ko": "베이스라인"},
+    {"en": "Quality evaluation items", "ko": "품질 평가 항목"}
+  ],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "All", "ko": "전체 목록"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Select", "ko": "요구사항 도출"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Material", "ko": "자료 준비"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Divide", "ko": "기능 구분"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Fill in", "ko": "분석, 보완"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Share", "ko": "공유"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Now", "ko": "지금"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "In design", "ko": "설계 중"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "After code", "ko": "구현 후"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Criteria", "ko": "검토 기준"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "Reviewers", "ko": "검토자"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Schedule", "ko": "일정 공지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "Spec", "ko": "명세서"}, "color": "blue", "x": 1.5, "y": -2},
+    {"id": "s5b", "label": {"en": "Error?", "ko": "오류?"}, "color": "purple", "x": 1.5, "y": 1.5},
+    {"id": "s5c", "label": {"en": "Fix", "ko": "수정 반영"}, "color": "orange", "x": -2, "y": 1.5},
+    {"id": "s5d", "label": {"en": "Approved", "ko": "승인"}, "color": "green", "x": 1.5, "y": 4.9},
+    {"id": "s6a", "label": {"en": "Reviewed", "ko": "검토 완료"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Approval", "ko": "승인"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Baseline", "ko": "베이스라인"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Completeness", "ko": "완전성"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s7b", "label": {"en": "Accuracy", "ko": "정확성"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s7c", "label": {"en": "Consistency", "ko": "일관성"}, "color": "red", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "requirement", "ko": "요구사항"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "specification", "ko": "명세서"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "plan", "ko": "계획"}, "color": "orange"},
+    {"id": "t4", "label": "v1.0", "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Analysis 1", "ko": "분석 1"},
+      "kind": "idea",
+      "title": {"en": "Pick out and prepare", "ko": "골라내고 준비한다"},
+      "body": [
+        {
+          "en": "Analysis clearly defines the exchange and interaction between systems. First, items related to external systems are selected from the list of development requirements and a specification is written.",
+          "ko": "분석은 여러 시스템의 교환과 상호작용을 명확히 정의하는 활동이다. 먼저 개발 요구사항 목록에서 외부와 관련된 것을 골라 명세서를 만든다."
+        },
+        {
+          "en": "Then reference material is prepared: the requirements definition, architecture documents, and the current system linkage status.",
+          "ko": "다음으로 요구사항 정의서, 아키텍처 문서, 현행 시스템 연계 현황 같은 자료를 준비한다."
+        }
+      ],
+      "key": {"en": "Elicit → prepare", "ko": "도출 → 자료 준비"},
+      "metrics": {"key": {"en": "Selection", "ko": "선별"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "gray"}, {"from": "s1b", "to": "s1c", "color": "blue"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "40"}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "external 8", "ko": "외부 관련 8"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "documents", "ko": "참고 문서"}}}
+      ]
+    },
+    {
+      "short": {"en": "Analysis 2", "ko": "분석 2"},
+      "kind": "idea",
+      "title": {"en": "Divide, fill in, share", "ko": "나누고, 보완하고, 공유한다"},
+      "body": [
+        {
+          "en": "Requirements are divided into functional and non-functional. They are compared with the list, omissions are filled in, and vague parts are corrected.",
+          "ko": "요구사항을 기능과 비기능으로 구분한다. 목록과 비교해 빠진 것을 보완하고 모호한 부분을 고친다."
+        },
+        {"en": "Finally, the result is shared with the stakeholders.", "ko": "마지막으로 이해관계자와 공유한다."}
+      ],
+      "key": {"en": "Divide → analyze → share", "ko": "구분 → 분석, 보완 → 공유"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "orange"}],
+      "frames": [
+        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "functional?", "ko": "기능, 비기능"}}},
+        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "missing 1", "ko": "누락 1건"}}},
+        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "stakeholders", "ko": "이해관계자"}}}
+      ]
+    },
+    {
+      "short": {"en": "Why verify?", "ko": "왜 검증하나"},
+      "kind": "problem",
+      "title": {"en": "A cheap mistake becomes expensive", "ko": "싼 실수가 비싸진다"},
+      "body": [
+        {
+          "en": "Verification confirms that requirements are accurate and complete before design and implementation.",
+          "ko": "검증은 설계와 구현을 하기 전에 요구사항이 정확하고 완전한지 확인하는 것이다."
+        },
+        {"en": "If they are incomplete, extra cost is needed for corrections later.", "ko": "불완전한 채로 진행하면 나중에 수정하는 데 추가 비용이 든다."}
+      ],
+      "key": {"en": "Verify before design", "ko": "설계 전에 검증한다"},
+      "metrics": {"key": {"en": "Cost", "ko": "비용"}},
+      "show": ["s3a", "s3b", "s3c"],
+      "frames": [
+        {"notes": {"s3a": {"en": "1 line", "ko": "문장 수정"}}},
+        {"notes": {"s3a": {"en": "1 line", "ko": "문장 수정"}, "s3b": {"en": "redraw", "ko": "다시 설계"}}},
+        {
+          "notes": {
+            "s3a": {"en": "1 line", "ko": "문장 수정"},
+            "s3b": {"en": "redraw", "ko": "다시 설계"},
+            "s3c": {"en": "rebuild", "ko": "다시 개발"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Verify 1", "ko": "검증 1"},
+      "kind": "solution",
+      "title": {"en": "Plan the review", "ko": "검토를 계획한다"},
+      "body": [
+        {
+          "en": "The review criteria and method are decided according to the size and period of the project.",
+          "ko": "프로젝트의 규모와 기간에 따라 검토 기준과 방법을 정한다."
+        },
+        {
+          "en": "Reviewers such as analysts, architects, users, and testers are selected, and the schedule and procedure are announced.",
+          "ko": "분석가, 아키텍트, 사용자, 테스터 같은 검토자를 선정하고 일정과 절차를 알린다."
+        }
+      ],
+      "key": {"en": "Criteria, reviewers, schedule", "ko": "기준, 검토자, 일정"},
+      "metrics": {"key": {"en": "Plan", "ko": "계획"}},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "size, period", "ko": "규모, 기간"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "selected", "ko": "선정"}}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "announced", "ko": "공지"}}}
+      ]
+    },
+    {
+      "short": {"en": "Verify 2", "ko": "검증 2"},
+      "kind": "solution",
+      "title": {"en": "Review, fix, review again", "ko": "검토하고, 고치고, 다시 본다"},
+      "body": [
+        {
+          "en": "Reviewers find errors, and the corrections are reflected. An error list and a corrective action report are written.",
+          "ko": "검토자가 오류를 찾으면 수정 사항을 반영한다. 오류 목록과 시정 조치서를 작성한다."
+        },
+        {"en": "The corrected specification is reviewed again.", "ko": "고친 명세서는 다시 검토한다."}
+      ],
+      "key": {"en": "Repeat until no error is left", "ko": "오류가 없을 때까지 반복"},
+      "metrics": {"key": {"en": "Error list", "ko": "오류 목록"}},
+      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "blue"},
+        {"from": "s5b", "to": "s5c", "color": "purple"},
+        {"from": "s5c", "to": "s5a", "color": "orange"},
+        {"from": "s5b", "to": "s5d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s5a", 0]}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "yes", "ko": "있음"}}},
+        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "action report", "ko": "시정 조치서"}}},
+        {"at": {"t2": ["s5a", 0]}},
+        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "no", "ko": "없음"}}},
+        {"at": {"t2": ["s5d", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Baseline", "ko": "베이스라인"},
+      "kind": "solution",
+      "title": {"en": "Freeze it as the standard", "ko": "기준선으로 확정한다"},
+      "body": [
+        {"en": "When the stakeholders approve, the requirements become the baseline.", "ko": "관계자가 승인하면 그 요구사항이 베이스라인(기준선)이 된다."},
+        {"en": "From then on, every change is judged against this baseline.", "ko": "이후의 모든 변경은 이 기준과 비교하여 판단한다."}
+      ],
+      "key": {"en": "Approved version = standard", "ko": "승인된 버전이 기준"},
+      "metrics": {"key": {"en": "Baseline", "ko": "기준선"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "purple"}],
+      "frames": [
+        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": "v1.0"}},
+        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "stakeholders", "ko": "관계자"}}},
+        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "fixed", "ko": "확정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Quality", "ko": "품질 평가"},
+      "kind": "recap",
+      "title": {"en": "Complete, accurate, consistent", "ko": "완전성, 정확성, 일관성"},
+      "body": [
+        {
+          "en": "Functional completeness is the ratio of elicited functions to all user functions, and quality completeness is the same ratio for non-functional requirements. Functional accuracy is the ratio of clearly described functions to elicited ones.",
+          "ko": "기능 완전성은 전체 사용자 기능 중 도출된 비율이고, 품질 완전성은 비기능 요구사항의 같은 비율이다. 기능 정확성은 도출된 기능 중 명확하게 기술된 비율이다."
+        },
+        {
+          "en": "Quality accuracy is whether non-functional requirements are specific enough to verify. Consistency is how free requirements are from conflict: conflicting requirements divided by elicited ones.",
+          "ko": "품질 정확성은 비기능 요구사항이 검증할 수 있을 만큼 구체적인 정도이다. 일관성은 충돌이 없는 정도로, 도출된 요구사항 중 충돌하는 수로 평가한다."
+        }
+      ],
+      "key": {"en": "Complete: nothing missing. Accurate: clear.", "ko": "완전성은 빠짐없이, 정확성은 분명하게"},
+      "metrics": {"k": {"en": "measure", "ko": "측정"}},
+      "show": ["s7a", "s7b", "s7c"],
+      "frames": [
+        {"notes": {"s7a": {"en": "elicited / all", "ko": "도출 / 전체"}}},
+        {"notes": {"s7a": {"en": "elicited / all", "ko": "도출 / 전체"}, "s7b": {"en": "clear / elicited", "ko": "명확 / 도출"}}},
+        {
+          "notes": {
+            "s7a": {"en": "elicited / all", "ko": "도출 / 전체"},
+            "s7b": {"en": "clear / elicited", "ko": "명확 / 도출"},
+            "s7c": {"en": "conflicts / elicited", "ko": "충돌 / 도출"}
+          }
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What becomes the standard for later changes once approved?", "ko": "승인된 뒤 이후 변경의 기준이 되는 것은?"},
+      "choices": [
+        {"en": "Error list", "ko": "오류 목록"},
+        {"en": "Baseline", "ko": "베이스라인"},
+        {"en": "Prototype", "ko": "프로토타입"},
+        {"en": "Test case", "ko": "테스트 케이스"}
+      ],
+      "answer": 1,
+      "why": {"en": "Changes are judged against the baseline.", "ko": "변경은 베이스라인과 비교해 판단한다."}
+    },
+    {
+      "q": {"en": "Which comes first in verification?", "ko": "검증 절차에서 가장 먼저 하는 것은?"},
+      "choices": [
+        {"en": "Setting the baseline", "ko": "베이스라인 설정"},
+        {"en": "Correcting errors", "ko": "오류 수정"},
+        {"en": "Making a review plan", "ko": "검토 계획 수립"},
+        {"en": "Sharing the result", "ko": "결과 공유"}
+      ],
+      "answer": 2,
+      "why": {"en": "Plan, then review and correct, then baseline.", "ko": "계획, 검토와 수정, 베이스라인 순서이다."}
+    }
+  ]
+}

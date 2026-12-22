@@ -1,0 +1,226 @@
+{
+  "id": "secure-os",
+  "title": {"en": "Secure OS & Access Control", "ko": "Secure OS와 접근 통제"},
+  "subtitle": {"en": "The operating system becomes the last wall", "ko": "운영체제가 마지막 방어선이 된다"},
+  "learn": ["Secure OS", "MAC, DAC, RBAC", {"en": "Purpose of Secure OS", "ko": "Secure OS의 목적"}, {"en": "Zero trust", "ko": "제로 트러스트"}],
+  "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "s1a", "label": {"en": "Attacker", "ko": "공격자"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s1b", "label": {"en": "Firewall", "ko": "방화벽"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s1c", "label": {"en": "OS", "ko": "운영체제"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": {"en": "Attacker", "ko": "공격자"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Security", "ko": "보안 기능"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s2c", "label": {"en": "Kernel", "ko": "커널"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "User (secret)", "ko": "2급 사용자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3b", "label": {"en": "System", "ko": "시스템"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s3c", "label": {"en": "Top secret", "ko": "1급 문서"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Owner", "ko": "소유자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4b", "label": {"en": "File", "ko": "파일"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s4c", "label": {"en": "User B", "ko": "사용자 B"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Role", "ko": "역할"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "s5c", "label": {"en": "Permission", "ko": "권한"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Stability", "ko": "안정성"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s6b", "label": {"en": "Security", "ko": "보안성"}, "color": "red", "x": 0, "y": 1.8},
+    {"id": "s6c", "label": {"en": "Reliability", "ko": "신뢰성"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s7a", "label": {"en": "Insider", "ko": "내부 사용자"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s7b", "label": {"en": "Verify", "ko": "인증, 인가"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "s7c", "label": {"en": "Resource", "ko": "자원"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s7d", "label": {"en": "Monitor", "ko": "모니터링"}, "color": "orange", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "t1", "label": {"en": "attack", "ko": "공격"}, "color": "orange"},
+    {"id": "t2", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t3", "label": {"en": "permission", "ko": "권한"}, "color": "orange"},
+    {"id": "t4", "label": {"en": "user", "ko": "사용자"}, "color": "orange"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Weak OS", "ko": "약한 OS"},
+      "kind": "problem",
+      "title": {"en": "A firewall alone is not enough", "ko": "방화벽만으로는 부족하다"},
+      "body": [
+        {
+          "en": "If the operating system itself has a flaw, an attacker who gets past the network security products can take the whole server.",
+          "ko": "운영체제 자체에 결함이 있으면 네트워크 보안 제품을 지나온 공격자가 서버 전체를 차지할 수 있다."
+        },
+        {"en": "The protection must also be inside the operating system.", "ko": "운영체제 안에도 보호 장치가 필요하다."}
+      ],
+      "key": {"en": "Outside wall gone, inside open", "ko": "바깥 벽이 뚫리면 안은 무방비"},
+      "metrics": {"key": {"en": "Flaw", "ko": "결함"}},
+      "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "red"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
+      "frames": [
+        {"at": {"t1": ["s1a", 0]}},
+        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "bypassed", "ko": "무력화"}}},
+        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "taken", "ko": "장악"}}}
+      ]
+    },
+    {
+      "short": "Secure OS",
+      "kind": "solution",
+      "title": {"en": "Security added to the kernel", "ko": "커널에 보안 기능을 더한다"},
+      "body": [
+        {
+          "en": "A Secure OS adds security functions to the kernel to block attacks caused by flaws in the operating system itself.",
+          "ko": "Secure OS는 커널에 보안 기능을 추가하여 운영체제 자체의 결함으로 생기는 공격을 막는다."
+        },
+        {
+          "en": "Even when network security products are disabled, it remains as the final protection. Security can be managed to fit the organization's policy and roles.",
+          "ko": "네트워크 보안 제품이 무력화되어도 최후의 보호 수단으로 남는다. 조직의 정책과 역할에 맞게 보안을 관리할 수 있다."
+        }
+      ],
+      "key": {"en": "Kernel + security", "ko": "커널 + 보안 기능"},
+      "metrics": {"key": {"en": "Kernel", "ko": "커널"}},
+      "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2b", "to": "s2c", "color": "green"}],
+      "frames": [
+        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "request", "ko": "접근 요청"}}},
+        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "blocked", "ko": "차단"}}},
+        {"at": {"t1": ["s2a", 0]}}
+      ]
+    },
+    {
+      "short": "MAC",
+      "kind": "idea",
+      "title": {"en": "The grade decides", "ko": "등급이 정한다"},
+      "body": [
+        {
+          "en": "MAC (Mandatory Access Control) compares the security grade of the user with the grade of the resource.",
+          "ko": "MAC(강제적 접근 통제)은 사용자의 보안 등급과 자원의 보안 등급을 비교하여 접근을 통제한다."
+        },
+        {
+          "en": "The system enforces it, so the owner cannot change the permission freely.",
+          "ko": "시스템이 강제하므로 소유자라도 권한을 마음대로 바꿀 수 없다."
+        }
+      ],
+      "key": {"en": "Grade against grade", "ko": "등급과 등급을 비교"},
+      "metrics": {"key": "MAC"},
+      "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
+      "frames": [
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "grade 2", "ko": "2급"}}},
+        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "2 < 1 : no", "ko": "등급 부족"}}},
+        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "denied", "ko": "거부"}}}
+      ]
+    },
+    {
+      "short": "DAC",
+      "kind": "idea",
+      "title": {"en": "The owner decides", "ko": "소유자가 정한다"},
+      "body": [
+        {
+          "en": "DAC (Discretionary Access Control) lets the owner of a resource grant access permission to other users.",
+          "ko": "DAC(임의적 접근 통제)은 자원의 소유자가 다른 사용자에게 접근 권한을 부여한다."
+        },
+        {
+          "en": "It is flexible, but the decision depends on each owner. File permissions in UNIX are an example.",
+          "ko": "유연하지만 판단이 소유자마다 다르다. UNIX의 파일 권한이 한 예이다."
+        }
+      ],
+      "key": {"en": "Owner grants", "ko": "소유자가 부여"},
+      "metrics": {"key": "DAC"},
+      "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
+      "frames": [
+        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "grant", "ko": "권한 부여"}}},
+        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "rw- → B"}},
+        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "allowed", "ko": "접근 가능"}}}
+      ]
+    },
+    {
+      "short": "RBAC",
+      "kind": "idea",
+      "title": {"en": "The role decides", "ko": "역할이 정한다"},
+      "body": [
+        {
+          "en": "RBAC (Role-Based Access Control) gives permissions to roles, and users receive them through their role.",
+          "ko": "RBAC(역할 기반 접근 통제)은 권한을 역할에 주고, 사용자는 맡은 역할을 통해 권한을 얻는다."
+        },
+        {
+          "en": "When someone changes departments, only the role changes. It suits organizations with frequent personnel changes.",
+          "ko": "부서를 옮기면 역할만 바꾸면 된다. 인사 이동이 잦은 조직에 알맞다."
+        }
+      ],
+      "key": {"en": "User → role → permission", "ko": "사용자 → 역할 → 권한"},
+      "metrics": {"key": "RBAC"},
+      "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
+      "frames": [
+        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": {"en": "joins", "ko": "배정"}}},
+        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": {"en": "accountant", "ko": "회계 담당"}}},
+        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": {"en": "ledger", "ko": "장부 조회"}}}
+      ]
+    },
+    {
+      "short": {"en": "Purpose", "ko": "목적"},
+      "kind": "solution",
+      "title": {"en": "Stability, security, reliability", "ko": "안정성, 보안성, 신뢰성"},
+      "body": [
+        {
+          "en": "Stability means service without interruption. Security means blocking intrusion into core servers and managing security in one place.",
+          "ko": "안정성은 중단 없는 서비스를 뜻하고, 보안성은 핵심 서버의 침입 차단과 통합 보안 관리를 뜻한다."
+        },
+        {"en": "Reliability means gaining trust by protecting important information.", "ko": "신뢰성은 중요한 정보를 보호하여 신뢰를 얻는 것이다."}
+      ],
+      "key": {"en": "Three goals of a Secure OS", "ko": "Secure OS의 세 가지 목적"},
+      "metrics": {"key": {"en": "Purpose", "ko": "목적"}},
+      "show": ["s6a", "s6b", "s6c"],
+      "frames": [
+        {"notes": {"s6a": {"en": "no stop", "ko": "중단 없음"}}},
+        {"notes": {"s6a": {"en": "no stop", "ko": "중단 없음"}, "s6b": {"en": "block", "ko": "침입 차단"}}},
+        {
+          "notes": {"s6a": {"en": "no stop", "ko": "중단 없음"}, "s6b": {"en": "block", "ko": "침입 차단"}, "s6c": {"en": "trust", "ko": "정보 보호"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Zero trust", "ko": "제로 트러스트"},
+      "kind": "recap",
+      "title": {"en": "Never trust, always verify", "ko": "믿지 않고 항상 확인한다"},
+      "body": [
+        {
+          "en": "Zero trust replaces the perimeter-based model. Insiders are not trusted automatically either, and every access is authenticated and authorized.",
+          "ko": "제로 트러스트는 경계 기반 모델을 대체한다. 내부 사용자도 자동으로 신뢰하지 않고 모든 접근을 인증하고 인가한다."
+        },
+        {
+          "en": "It uses MFA (multi-factor authentication), session-level access control, and continuous monitoring. It is effective against insider attacks and the spread of ransomware, and fits cloud and remote work.",
+          "ko": "MFA(다중 인증), 세션 단위 접근 통제, 지속적인 모니터링을 사용한다. 내부자 공격과 랜섬웨어 확산을 막는 데 효과적이며 클라우드와 원격 근무에 알맞다."
+        }
+      ],
+      "key": {"en": "Inside is not safe by default", "ko": "내부라고 안전하지 않다"},
+      "metrics": {"key": "MFA"},
+      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "flows": [
+        {"from": "s7a", "to": "s7b", "color": "blue"},
+        {"from": "s7b", "to": "s7c", "color": "purple"},
+        {"from": "s7c", "to": "s7d", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2": ["s7a", 0]}, "notes": {"s7a": {"en": "request", "ko": "요청"}}},
+        {"at": {"t2": ["s7b", 0]}, "notes": {"s7b": "MFA"}},
+        {"at": {"t2": ["s7c", 0]}, "notes": {"s7c": {"en": "one session", "ko": "세션 단위"}}},
+        {"at": {"t2": ["s7d", 0]}, "notes": {"s7d": {"en": "always", "ko": "계속 감시"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which access control compares security grades?", "ko": "보안 등급을 비교하여 접근을 통제하는 방식은?"},
+      "choices": ["DAC", "RBAC", "MAC", "MFA"],
+      "answer": 2,
+      "why": {"en": "MAC is enforced by grades.", "ko": "MAC은 등급에 따라 강제로 통제한다."}
+    },
+    {
+      "q": {"en": "Which statement about zero trust is correct?", "ko": "제로 트러스트에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "Users inside the network are trusted.", "ko": "네트워크 내부 사용자는 신뢰한다."},
+        {"en": "Every access is verified.", "ko": "모든 접근을 검증한다."},
+        {"en": "One login is valid forever.", "ko": "한 번 로그인하면 계속 유효하다."},
+        {"en": "It cannot be used in the cloud.", "ko": "클라우드에서는 쓸 수 없다."}
+      ],
+      "answer": 1,
+      "why": {"en": "No access is trusted automatically.", "ko": "어떤 접근도 자동으로 신뢰하지 않는다."}
+    }
+  ]
+}
