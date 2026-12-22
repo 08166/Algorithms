@@ -1,0 +1,267 @@
+{
+  "id": "architecture-patterns-2",
+  "title": {"en": "Architecture Patterns II", "ko": "아키텍처 패턴 2"},
+  "subtitle": {
+    "en": "Peer-to-peer, event-bus, MVC, blackboard, and interpreter patterns in motion.",
+    "ko": "피어 투 피어, 이벤트-버스, MVC, 블랙보드, 인터프리터 패턴의 동작"
+  },
+  "learn": [
+    {"en": "Peer-to-peer and event-bus", "ko": "피어 투 피어, 이벤트-버스"},
+    {"en": "Roles of model, view, and controller", "ko": "모델, 뷰, 컨트롤러의 역할"},
+    {"en": "Blackboard and interpreter", "ko": "블랙보드, 인터프리터"},
+    {"en": "Choosing among ten patterns", "ko": "열 가지 패턴 구별하기"}
+  ],
+  "metrics": [
+    {"id": "pro", "label": {"en": "Strength", "ko": "장점"}},
+    {"id": "con", "label": {"en": "Weakness", "ko": "단점"}},
+    {"id": "ex", "label": {"en": "Used in", "ko": "활용"}}
+  ],
+  "nodes": [
+    {"id": "p1", "label": {"en": "Peer 1", "ko": "피어 1"}, "color": "blue", "x": -2.5, "y": 1.5},
+    {"id": "p2", "label": {"en": "Peer 2", "ko": "피어 2"}, "color": "green", "x": 1.5, "y": -1.5},
+    {"id": "p3", "label": {"en": "Peer 3", "ko": "피어 3"}, "color": "orange", "x": 2, "y": 4},
+    {"id": "s1", "label": {"en": "Source 1", "ko": "소스 1"}, "color": "blue", "x": -3, "y": 0},
+    {"id": "s2", "label": {"en": "Source 2", "ko": "소스 2"}, "color": "blue", "x": -3, "y": 3.4},
+    {"id": "h1", "label": {"en": "Channel 1", "ko": "채널 1"}, "color": "orange", "x": 0.2, "y": 0},
+    {"id": "h2", "label": {"en": "Channel 2", "ko": "채널 2"}, "color": "orange", "x": 0.2, "y": 3.4},
+    {"id": "r1", "label": {"en": "Listener 1", "ko": "리스너 1"}, "color": "green", "x": 3.6, "y": 0},
+    {"id": "r2", "label": {"en": "Listener 2", "ko": "리스너 2"}, "color": "green", "x": 3.6, "y": 5.6},
+    {"id": "u", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": -3.5, "y": 1.5},
+    {"id": "ct", "label": {"en": "Controller", "ko": "컨트롤러"}, "color": "orange", "x": 0, "y": 1.5},
+    {"id": "mo", "label": {"en": "Model", "ko": "모델"}, "color": "green", "x": 3.6, "y": -1},
+    {"id": "vw", "label": {"en": "View", "ko": "뷰"}, "color": "blue", "x": 3.6, "y": 4},
+    {"id": "bb", "label": {"en": "Blackboard", "ko": "블랙보드"}, "color": "gray", "x": -0.5, "y": 2, "w": 2},
+    {"id": "k1", "label": {"en": "Sound", "ko": "음향 전문가"}, "color": "blue", "x": -2.5, "y": -0.8},
+    {"id": "k2", "label": {"en": "Words", "ko": "단어 전문가"}, "color": "purple", "x": 1.4, "y": -1.8},
+    {"id": "cn", "label": {"en": "Control", "ko": "컨트롤"}, "color": "orange", "x": 3.8, "y": 3.5},
+    {"id": "cx", "label": {"en": "Context", "ko": "문맥"}, "color": "gray", "x": 3.6, "y": -1.6},
+    {"id": "ex", "label": {"en": "Expression", "ko": "표현식"}, "color": "blue", "x": -2.6, "y": 1.6},
+    {"id": "tm", "label": {"en": "Terminal", "ko": "터미널"}, "color": "green", "x": 0.4, "y": -0.2},
+    {"id": "nt", "label": {"en": "Nonterminal", "ko": "논터미널"}, "color": "orange", "x": 0.8, "y": 4.2}
+  ],
+  "tokens": [
+    {"id": "m", "label": {"en": "data", "ko": "자료"}, "color": "green"},
+    {"id": "e", "label": {"en": "event", "ko": "이벤트"}, "color": "orange"},
+    {"id": "i", "label": {"en": "input", "ko": "입력"}, "color": "orange"},
+    {"id": "h1x", "label": "\"r-e\"", "color": "blue"},
+    {"id": "h2x", "label": "\"red\"", "color": "purple"},
+    {"id": "sx", "label": "1 + 2", "color": "blue"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Peer-to-peer", "ko": "P2P"},
+      "kind": "solution",
+      "title": {"en": "Peer-to-peer pattern", "ko": "피어 투 피어 패턴"},
+      "body": [
+        {
+          "en": "Every peer is both a client and a server. Peer 1 can request data from Peer 2 and serve Peer 3 at the same time.",
+          "ko": "모든 피어가 클라이언트이면서 서버이다. 피어 1은 피어 2에 자료를 요청하면서 피어 3에는 자료를 제공할 수 있다."
+        },
+        {
+          "en": "Another peer takes over when one stops, so availability is high. Data is spread out, so consistency and trust are hard to manage.",
+          "ko": "피어 하나가 멈춰도 다른 피어가 대신하므로 가용성이 높다. 자료가 흩어져 있어 일관성과 신뢰를 관리하기 어렵다."
+        }
+      ],
+      "metrics": {
+        "pro": {"en": "Availability", "ko": "가용성"},
+        "con": {"en": "Hard to keep consistent", "ko": "일관성 관리"},
+        "ex": {"en": "File sharing", "ko": "파일 공유"}
+      },
+      "show": ["p1", "p2", "p3"],
+      "flows": [{"from": "p2", "to": "p1", "color": "green"}, {"from": "p1", "to": "p3", "color": "blue"}],
+      "frames": [
+        {"at": {"m": ["p2", 0]}, "notes": {"p1": {"en": "request", "ko": "요청"}}},
+        {"at": {"m": ["p1", 0]}},
+        {"at": {"m": ["p1", 0]}, "notes": {"p3": {"en": "request", "ko": "요청"}}},
+        {"at": {"m": ["p3", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Event-bus", "ko": "이벤트-버스"},
+      "kind": "solution",
+      "title": {"en": "Event-bus pattern", "ko": "이벤트-버스 패턴"},
+      "body": [
+        {
+          "en": "A source publishes a message to a channel on the bus. Every listener that subscribed to the channel is notified.",
+          "ko": "소스가 버스의 채널에 메시지를 발행한다. 그 채널을 구독한 리스너가 모두 알림을 받는다."
+        },
+        {
+          "en": "The source does not know who is listening. New listeners can be added without changing the source.",
+          "ko": "소스는 누가 듣는지 모른다. 그래서 소스를 고치지 않고 리스너를 더할 수 있다."
+        }
+      ],
+      "key": {"en": "Four parts: source, listener, channel, bus", "ko": "구성 요소: 이벤트 소스, 리스너, 채널, 버스"},
+      "metrics": {
+        "pro": {"en": "Loose coupling", "ko": "느슨한 결합"},
+        "con": {"en": "Order is hard to follow", "ko": "흐름 파악이 어려움"},
+        "ex": {"en": "Notifications", "ko": "알림"}
+      },
+      "show": ["s1", "s2", "h1", "h2", "r1", "r2"],
+      "flows": [
+        {"from": "s1", "to": "h1", "color": "blue"},
+        {"from": "s2", "to": "h2", "color": "blue"},
+        {"from": "h1", "to": "r1", "color": "green"},
+        {"from": "h2", "to": "r1", "color": "green"},
+        {"from": "h2", "to": "r2", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"e": ["s2", 0]}, "notes": {"s2": {"en": "publish", "ko": "발행"}}},
+        {"at": {"e": ["h2", 0]}, "notes": {"h2": {"en": "on the bus", "ko": "버스"}}},
+        {"at": {"e": ["r2", 0]}, "notes": {"r1": {"en": "notified", "ko": "알림"}, "r2": {"en": "notified", "ko": "알림"}}}
+      ]
+    },
+    {
+      "short": "MVC",
+      "kind": "solution",
+      "title": {"en": "Model-view-controller pattern", "ko": "모델-뷰-컨트롤러 패턴 (MVC)"},
+      "body": [
+        {
+          "en": "The controller receives user input and routes it. The model holds the data and business logic. The view displays the model and stores no data of its own.",
+          "ko": "컨트롤러는 사용자의 입력을 받아 알맞은 곳으로 보낸다. 모델은 자료와 업무 논리를 가진다. 뷰는 모델을 화면에 보여 주고, 자료를 따로 저장하지 않는다."
+        },
+        {
+          "en": "Separating the screen from the logic lets one model have several views. Small programs may become more complex than necessary.",
+          "ko": "화면과 논리를 나누므로 모델 하나에 뷰를 여러 개 둘 수 있다. 작은 프로그램은 오히려 복잡해질 수 있다."
+        }
+      ],
+      "key": {
+        "en": "In MVC data moves in both directions. In pipe-filter it moves in one direction.",
+        "ko": "MVC는 자료를 양방향으로, 파이프-필터는 단방향으로 전달한다."
+      },
+      "metrics": {
+        "pro": {"en": "Maintainability", "ko": "유지보수성"},
+        "con": {"en": "More complex", "ko": "구현 복잡"},
+        "ex": {"en": "Web applications", "ko": "웹 애플리케이션"}
+      },
+      "show": ["u", "ct", "mo", "vw"],
+      "flows": [
+        {"from": "u", "to": "ct", "color": "orange", "label": {"en": "input", "ko": "입력"}},
+        {"from": "ct", "to": "mo", "color": "orange", "label": {"en": "update", "ko": "변경"}},
+        {"from": "mo", "to": "vw", "color": "green", "label": {"en": "notify", "ko": "알림"}},
+        {"from": "vw", "to": "u", "color": "blue", "label": {"en": "display", "ko": "표시"}}
+      ],
+      "frames": [
+        {"at": {"i": ["u", 0]}},
+        {"at": {"i": ["ct", 0]}, "notes": {"ct": {"en": "route", "ko": "분배"}}},
+        {"at": {"m": ["mo", 0]}, "notes": {"mo": {"en": "save", "ko": "저장"}}},
+        {"at": {"m": ["vw", 0]}, "notes": {"vw": {"en": "redraw", "ko": "다시 그림"}}}
+      ]
+    },
+    {
+      "short": {"en": "Blackboard", "ko": "블랙보드"},
+      "kind": "solution",
+      "title": {"en": "Blackboard pattern", "ko": "블랙보드 패턴"},
+      "body": [
+        {
+          "en": "It fits problems without a known solution, such as speech recognition. Several knowledge sources, like experts, write partial answers on a shared blackboard.",
+          "ko": "음성 인식처럼 정해진 해법이 없는 문제에 알맞다. 전문가 역할을 하는 여러 지식 소스가 공유 공간인 블랙보드에 부분적인 답을 적는다."
+        },
+        {
+          "en": "The control looks at the blackboard and decides who works next, until a good enough answer appears. The result can differ each time, so testing is hard.",
+          "ko": "컨트롤은 블랙보드를 보고 다음에 일할 지식 소스를 정하며, 쓸 만한 답이 나올 때까지 되풀이한다. 결과가 매번 다를 수 있어 테스트가 어렵다."
+        }
+      ],
+      "metrics": {
+        "pro": {"en": "No fixed solution needed", "ko": "해법이 없어도 됨"},
+        "con": {"en": "Hard to test", "ko": "테스트가 어려움"},
+        "ex": {"en": "Speech recognition", "ko": "음성 인식"}
+      },
+      "show": ["bb", "k1", "k2", "cn"],
+      "flows": [
+        {"from": "k1", "to": "bb", "color": "blue"},
+        {"from": "k2", "to": "bb", "color": "purple"},
+        {"from": "cn", "to": "bb", "color": "orange", "label": {"en": "inspect", "ko": "검사"}}
+      ],
+      "frames": [
+        {"at": {"h1x": ["k1", 0]}},
+        {"at": {"h1x": ["bb", 0]}, "notes": {"cn": {"en": "next: words", "ko": "다음: 단어"}}},
+        {"at": {"h1x": ["bb", 0], "h2x": ["k2", 0]}},
+        {"at": {"h2x": ["bb", 1]}, "notes": {"cn": {"en": "accepted", "ko": "채택"}}}
+      ]
+    },
+    {
+      "short": {"en": "Interpreter", "ko": "인터프리터"},
+      "kind": "solution",
+      "title": {"en": "Interpreter pattern", "ko": "인터프리터 패턴"},
+      "body": [
+        {
+          "en": "It interprets sentences written in a small language, and each grammar rule becomes a class.",
+          "ko": "작은 언어로 쓴 문장을 해석한다. 문법 규칙 하나를 클래스 하나로 만든다."
+        },
+        {
+          "en": "A terminal expression stands for one token, such as 1. A nonterminal expression combines others, such as 1 + 2. The context stores what is needed during interpretation.",
+          "ko": "터미널 표현식은 1처럼 토큰 하나를 나타낸다. 논터미널 표현식은 1 + 2처럼 다른 표현식을 조합한다. 문맥(Context)은 해석에 필요한 정보를 저장한다."
+        }
+      ],
+      "metrics": {
+        "pro": {"en": "Easy to add rules", "ko": "규칙 추가가 쉬움"},
+        "con": {"en": "Slow, narrow use", "ko": "느리고 용도가 좁음"},
+        "ex": {"en": "Query languages", "ko": "질의 언어"}
+      },
+      "show": ["cx", "ex", "tm", "nt"],
+      "flows": [
+        {"from": "ex", "to": "cx", "color": "gray"},
+        {"from": "ex", "to": "tm", "color": "green", "label": "1, 2"},
+        {"from": "ex", "to": "nt", "color": "orange", "label": "+"}
+      ],
+      "frames": [
+        {"at": {"sx": ["ex", 0]}},
+        {"at": {"sx": ["ex", 0]}, "notes": {"tm": "1, 2"}},
+        {"at": {"sx": ["nt", 0]}, "notes": {"nt": "1 + 2"}},
+        {"at": {"sx": ["nt", 0]}, "notes": {"nt": "= 3"}}
+      ]
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Matching a pattern to a problem", "ko": "문제에 맞는 패턴 고르기"},
+      "body": [
+        {
+          "en": "Levels of service: layered. One server, many clients: client-server. Divisible work: master-slave. One-way conversion: pipe-filter. Choosing among servers: broker.",
+          "ko": "단계로 나뉜 서비스는 레이어, 서버 하나와 여러 클라이언트는 클라이언트-서버, 나눌 수 있는 일은 마스터-슬레이브, 한 방향 변환은 파이프-필터, 여러 서버의 중개는 브로커이다."
+        },
+        {
+          "en": "Equal nodes: peer-to-peer. Publish and subscribe: event-bus. Screen apart from logic: MVC. No known solution: blackboard. Interpreting a language: interpreter.",
+          "ko": "대등한 노드는 피어 투 피어, 발행과 구독은 이벤트-버스, 화면과 논리의 분리는 MVC, 해법이 없는 문제는 블랙보드, 언어의 해석은 인터프리터이다."
+        }
+      ],
+      "key": {
+        "en": "Look for the clue in the question: compiler → pipe-filter, speech recognition → blackboard, Kafka → broker.",
+        "ko": "문제의 단서를 찾는다. 컴파일러는 파이프-필터, 음성 인식은 블랙보드, Kafka는 브로커이다."
+      },
+      "metrics": {},
+      "show": ["u", "ct", "mo", "vw"],
+      "flows": [
+        {"from": "u", "to": "ct", "color": "orange"},
+        {"from": "ct", "to": "mo", "color": "orange"},
+        {"from": "mo", "to": "vw", "color": "green"},
+        {"from": "vw", "to": "u", "color": "blue"}
+      ],
+      "frames": [{"at": {"m": ["mo", 0]}, "notes": {"ct": {"en": "which pattern?", "ko": "어떤 패턴?"}}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "In MVC, which part manages the data and business logic?", "ko": "MVC에서 자료와 업무 논리를 관리하는 요소는?"},
+      "choices": [
+        {"en": "Model", "ko": "모델"},
+        {"en": "View", "ko": "뷰"},
+        {"en": "Controller", "ko": "컨트롤러"},
+        {"en": "Listener", "ko": "리스너"}
+      ],
+      "answer": 0,
+      "why": {"en": "The view only displays, and the controller routes input.", "ko": "뷰는 표시만 하고, 컨트롤러는 입력을 분배한다."}
+    },
+    {
+      "q": {"en": "Which pattern fits speech recognition, where no exact solution is known?", "ko": "음성 인식처럼 정해진 해법이 없는 문제에 알맞은 패턴은?"},
+      "choices": [
+        {"en": "Layered", "ko": "레이어"},
+        {"en": "Pipe-filter", "ko": "파이프-필터"},
+        {"en": "Blackboard", "ko": "블랙보드"},
+        {"en": "Client-server", "ko": "클라이언트-서버"}
+      ],
+      "answer": 2,
+      "why": {"en": "Experts add partial answers to a shared space until a solution appears.", "ko": "전문가들이 공유 공간에 부분적인 답을 모아 해를 찾는다."}
+    }
+  ]
+}

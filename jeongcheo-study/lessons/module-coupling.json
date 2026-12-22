@@ -1,0 +1,250 @@
+{
+  "id": "module-coupling",
+  "title": {"en": "Modules and Coupling", "ko": "모듈과 결합도"},
+  "subtitle": {
+    "en": "Why modules should be independent, and the six levels of coupling from weakest to strongest.",
+    "ko": "모듈이 독립적이어야 하는 이유와 약한 것부터 강한 것까지 여섯 가지 결합도"
+  },
+  "learn": [
+    {"en": "What makes a module independent", "ko": "모듈의 독립성"},
+    {"en": "Data, stamp, and control coupling", "ko": "자료, 스탬프, 제어 결합도"},
+    {"en": "External, common, and content coupling", "ko": "외부, 공통, 내용 결합도"},
+    {"en": "The order from weak to strong", "ko": "약한 것부터 강한 것까지의 순서"}
+  ],
+  "metrics": [
+    {"id": "rank", "label": {"en": "Coupling", "ko": "결합도"}},
+    {"id": "pass", "label": {"en": "What is shared", "ko": "공유하는 것"}},
+    {"id": "q", "label": {"en": "Quality", "ko": "품질"}}
+  ],
+  "nodes": [
+    {"id": "a", "label": {"en": "Module A", "ko": "모듈 A"}, "color": "blue", "x": -2.5, "y": 1.5},
+    {"id": "b", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "orange", "x": 3, "y": 1.5},
+    {"id": "c", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "purple", "x": 3, "y": 5},
+    {"id": "g", "label": {"en": "Common area", "ko": "공통 영역"}, "color": "green", "x": 0, "y": -2, "w": 2},
+    {"id": "x", "label": {"en": "External file", "ko": "외부 파일"}, "color": "gray", "x": 0.3, "y": -2},
+    {"id": "rec", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 0.3, "y": -2}
+  ],
+  "tokens": [
+    {"id": "v", "label": {"en": "price", "ko": "가격"}, "color": "green"},
+    {"id": "s", "label": {"en": "record", "ko": "레코드"}, "color": "orange"},
+    {"id": "f", "label": "flag=2", "color": "red"},
+    {"id": "j", "label": {"en": "jump", "ko": "분기"}, "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Module", "ko": "모듈"},
+      "kind": "idea",
+      "title": {"en": "A module does one job", "ko": "모듈은 한 가지 일을 한다"},
+      "body": [
+        {
+          "en": "A module is a unit of code that performs one function. It can be compiled separately and reused.",
+          "ko": "모듈은 하나의 기능을 수행하는 코드 단위이다. 따로 컴파일하고 재사용할 수 있다."
+        },
+        {
+          "en": "Splitting a system into modules makes it easier to maintain, reuse, test, and extend, because each part can change without the others.",
+          "ko": "시스템을 모듈로 나누면 한 부분을 다른 부분과 상관없이 바꿀 수 있어 유지보수, 재사용, 테스트, 확장이 쉬워진다."
+        }
+      ],
+      "key": {
+        "en": "Independence is measured by coupling and cohesion: low coupling, high cohesion.",
+        "ko": "모듈의 독립성은 결합도와 응집도로 측정한다. 결합도는 낮게, 응집도는 높게 한다."
+      },
+      "metrics": {},
+      "show": ["a", "b", "c"],
+      "frames": [
+        {
+          "notes": {
+            "a": {"en": "one function", "ko": "한 가지 기능"},
+            "b": {"en": "one function", "ko": "한 가지 기능"},
+            "c": {"en": "one function", "ko": "한 가지 기능"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Data", "ko": "자료"},
+      "kind": "solution",
+      "title": {"en": "Data coupling", "ko": "자료 결합도"},
+      "body": [
+        {
+          "en": "Coupling is how much two modules depend on each other. In data coupling, A passes B only the values it needs.",
+          "ko": "결합도(Coupling)는 두 모듈이 서로 의존하는 정도이다. 자료 결합도(Data)에서는 A가 B에게 필요한 값만 전달한다."
+        },
+        {
+          "en": "B does not need to know anything about the inside of A. This is the best kind of coupling.",
+          "ko": "B는 A의 내부를 전혀 몰라도 된다. 가장 바람직한 결합도이다."
+        }
+      ],
+      "key": {"en": "Data coupling is the weakest coupling and gives the highest quality.", "ko": "자료 결합도가 가장 약하고 품질이 가장 좋다."},
+      "metrics": {"rank": {"en": "1 Data", "ko": "1 자료"}, "pass": {"en": "Single values", "ko": "필요한 값"}, "q": {"en": "Best", "ko": "가장 좋음"}},
+      "show": ["a", "b"],
+      "flows": [{"from": "a", "to": "b", "color": "green", "label": {"en": "price", "ko": "가격"}}],
+      "frames": [{"at": {"v": ["a", 0]}}, {"at": {"v": ["b", 0]}, "notes": {"b": {"en": "add tax", "ko": "세금 계산"}}}]
+    },
+    {
+      "short": {"en": "Stamp", "ko": "스탬프"},
+      "kind": "idea",
+      "title": {"en": "Stamp coupling", "ko": "스탬프 결합도"},
+      "body": [
+        {
+          "en": "Two modules use the same data structure, such as an array or a record, even if one of them needs only one field.",
+          "ko": "두 모듈이 배열이나 레코드 같은 자료구조를 함께 쓴다. 그중 한 필드만 필요해도 전체를 받는다."
+        },
+        {
+          "en": "When the format of the record changes, every module that receives it must be checked.",
+          "ko": "레코드의 형식이 바뀌면 그 레코드를 받는 모듈을 모두 살펴봐야 한다."
+        }
+      ],
+      "metrics": {"rank": {"en": "2 Stamp", "ko": "2 스탬프"}, "pass": {"en": "Data structure", "ko": "자료구조"}, "q": {"en": "Good", "ko": "좋음"}},
+      "show": ["a", "b", "rec"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "orange", "label": {"en": "whole record", "ko": "레코드 전체"}},
+        {"from": "a", "to": "rec", "color": "gray"},
+        {"from": "b", "to": "rec", "color": "gray"}
+      ],
+      "frames": [{"at": {"s": ["a", 0]}}, {"at": {"s": ["b", 0]}, "notes": {"b": {"en": "uses 1 field", "ko": "필드 1개만 사용"}}}]
+    },
+    {
+      "short": {"en": "Control", "ko": "제어"},
+      "kind": "problem",
+      "title": {"en": "Control coupling", "ko": "제어 결합도"},
+      "body": [
+        {
+          "en": "A passes a signal, such as a flag, that decides which logic B runs. A must therefore know how B works inside.",
+          "ko": "A가 플래그 같은 제어 신호를 보내 B가 실행할 논리를 정한다. 그래서 A는 B의 내부 동작을 알아야 한다."
+        },
+        {
+          "en": "If the signal goes from a lower module up to its caller, the lower module gives orders to the upper one. This is called inversion of authority.",
+          "ko": "신호가 하위 모듈에서 상위 모듈로 가면 하위 모듈이 상위 모듈에 명령하는 셈이 된다. 이를 권리 전도 현상이라 한다."
+        }
+      ],
+      "key": {
+        "en": "A value to compute with is data. A value that chooses the logic is control.",
+        "ko": "계산에 쓰는 값이면 자료, 논리를 고르는 값이면 제어이다."
+      },
+      "metrics": {"rank": {"en": "3 Control", "ko": "3 제어"}, "pass": {"en": "Flag", "ko": "제어 신호"}, "q": {"en": "Fair", "ko": "보통"}},
+      "show": ["a", "b"],
+      "flows": [{"from": "a", "to": "b", "color": "red", "label": {"en": "flag", "ko": "플래그"}}],
+      "frames": [{"at": {"f": ["a", 0]}}, {"at": {"f": ["b", 0]}, "notes": {"b": "if flag == 2"}}]
+    },
+    {
+      "short": {"en": "External", "ko": "외부"},
+      "kind": "problem",
+      "title": {"en": "External coupling", "ko": "외부 결합도"},
+      "body": [
+        {
+          "en": "The modules refer to a variable declared outside, or depend on the same external file format, device, or protocol.",
+          "ko": "다른 모듈이 외부로 선언한 변수를 참조하거나, 같은 외부 파일 형식, 장치, 프로토콜에 의존한다."
+        },
+        {"en": "When the external format changes, all of them must change together.", "ko": "외부 형식이 바뀌면 함께 고쳐야 한다."}
+      ],
+      "metrics": {
+        "rank": {"en": "4 External", "ko": "4 외부"},
+        "pass": {"en": "External variable, format", "ko": "외부 변수, 형식"},
+        "q": {"en": "Weak", "ko": "나쁨"}
+      },
+      "show": ["a", "b", "x"],
+      "flows": [{"from": "a", "to": "x", "color": "gray"}, {"from": "b", "to": "x", "color": "gray"}],
+      "frames": [
+        {"notes": {"x": {"en": "format v1", "ko": "형식 v1"}}},
+        {
+          "notes": {
+            "x": {"en": "format v2", "ko": "형식 v2"},
+            "a": {"en": "must change", "ko": "수정 필요"},
+            "b": {"en": "must change", "ko": "수정 필요"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Common", "ko": "공통"},
+      "kind": "problem",
+      "title": {"en": "Common coupling", "ko": "공통 결합도"},
+      "body": [
+        {
+          "en": "Several modules read and write one common data area, such as global variables.",
+          "ko": "여러 모듈이 전역 변수 같은 공통 자료 영역을 함께 읽고 쓴다."
+        },
+        {
+          "en": "When A changes the area, B and C are affected even though A never called them, so the cause of an error is hard to find.",
+          "ko": "A가 값을 바꾸면 A가 부르지도 않은 B와 C까지 영향을 받는다. 그래서 오류의 원인을 찾기 어렵다."
+        }
+      ],
+      "metrics": {"rank": {"en": "5 Common", "ko": "5 공통"}, "pass": {"en": "Global area", "ko": "전역 영역"}, "q": {"en": "Poor", "ko": "매우 나쁨"}},
+      "show": ["a", "b", "c", "g"],
+      "flows": [
+        {"from": "a", "to": "g", "color": "red", "label": {"en": "write", "ko": "쓰기"}},
+        {"from": "g", "to": "b", "color": "green", "label": {"en": "read", "ko": "읽기"}},
+        {"from": "g", "to": "c", "color": "green", "label": {"en": "read", "ko": "읽기"}}
+      ],
+      "frames": [
+        {"at": {"v": ["a", 0]}},
+        {"at": {"v": ["g", 0]}, "notes": {"g": {"en": "changed", "ko": "값 변경"}}},
+        {"at": {"v": ["g", 0]}, "notes": {"b": {"en": "affected", "ko": "영향"}, "c": {"en": "affected", "ko": "영향"}}}
+      ]
+    },
+    {
+      "short": {"en": "Content", "ko": "내용"},
+      "kind": "problem",
+      "title": {"en": "Content coupling", "ko": "내용 결합도"},
+      "body": [
+        {
+          "en": "A directly uses or changes the inside of B, for example by branching into the middle of B or editing its local data.",
+          "ko": "A가 B의 내부를 직접 쓰거나 바꾼다. B의 중간으로 분기하거나 B의 내부 자료를 고치는 경우이다."
+        },
+        {"en": "Any change inside B can break A.", "ko": "B의 안쪽을 조금만 고쳐도 A가 망가질 수 있다."}
+      ],
+      "key": {"en": "Content coupling is the strongest coupling and gives the lowest quality.", "ko": "내용 결합도가 가장 강하고 품질이 가장 나쁘다."},
+      "metrics": {
+        "rank": {"en": "6 Content", "ko": "6 내용"},
+        "pass": {"en": "Internal code", "ko": "내부 코드"},
+        "q": {"en": "Worst", "ko": "가장 나쁨"}
+      },
+      "show": ["a", "b"],
+      "flows": [{"from": "a", "to": "b", "color": "red", "label": {"en": "into the body", "ko": "내부로 분기"}}],
+      "frames": [{"at": {"j": ["a", 0]}}, {"at": {"j": ["b", 0]}, "notes": {"b": {"en": "inside B", "ko": "B의 내부"}}}]
+    },
+    {
+      "short": {"en": "Summary", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "From weak to strong", "ko": "약한 것부터 강한 것까지"},
+      "body": [
+        {
+          "en": "Data, stamp, control, external, common, content. The further right, the stronger the coupling and the lower the quality.",
+          "ko": "자료, 스탬프, 제어, 외부, 공통, 내용 순서이다. 뒤로 갈수록 결합이 강하고 품질이 낮다."
+        },
+        {
+          "en": "To lower coupling, pass only the values that are needed and do not share global data.",
+          "ko": "결합도를 낮추려면 필요한 값만 전달하고 전역 자료를 공유하지 않는다."
+        }
+      ],
+      "key": {"en": "Data < Stamp < Control < External < Common < Content", "ko": "자료 < 스탬프 < 제어 < 외부 < 공통 < 내용"},
+      "metrics": {},
+      "show": ["a", "b"],
+      "flows": [{"from": "a", "to": "b", "color": "green"}],
+      "frames": [{"at": {"v": ["a", 0]}}, {"at": {"v": ["b", 0]}, "notes": {"b": {"en": "values only", "ko": "값만 전달"}}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Module A passes a flag that selects which branch B runs. Which coupling is this?",
+        "ko": "모듈 A가 B의 실행 경로를 고르는 플래그를 전달한다. 어떤 결합도인가?"
+      },
+      "choices": [{"en": "Data", "ko": "자료"}, {"en": "Stamp", "ko": "스탬프"}, {"en": "Control", "ko": "제어"}, {"en": "Content", "ko": "내용"}],
+      "answer": 2,
+      "why": {"en": "The value controls the logic inside the other module.", "ko": "전달한 값이 다른 모듈의 내부 논리를 제어한다."}
+    },
+    {
+      "q": {"en": "Which list goes from weak to strong?", "ko": "약한 것부터 강한 순서로 옳은 것은?"},
+      "choices": [
+        {"en": "Data, stamp, common, content", "ko": "자료, 스탬프, 공통, 내용"},
+        {"en": "Stamp, data, control, common", "ko": "스탬프, 자료, 제어, 공통"},
+        {"en": "Data, common, external, content", "ko": "자료, 공통, 외부, 내용"},
+        {"en": "Content, common, control, data", "ko": "내용, 공통, 제어, 자료"}
+      ],
+      "answer": 0,
+      "why": {"en": "The full order is data, stamp, control, external, common, content.", "ko": "전체 순서는 자료, 스탬프, 제어, 외부, 공통, 내용이다."}
+    }
+  ]
+}

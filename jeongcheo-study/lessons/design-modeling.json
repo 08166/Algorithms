@@ -1,0 +1,281 @@
+{
+  "id": "design-modeling",
+  "title": {"en": "Software Design Modeling", "ko": "소프트웨어 설계 모델링"},
+  "subtitle": {
+    "en": "From what the system must do to how it will do it: design levels, principles, and the structure chart.",
+    "ko": "무엇을 만들지에서 어떻게 만들지로: 설계의 수준, 원리, 구조도"
+  },
+  "learn": [
+    {"en": "What design modeling produces", "ko": "설계 모델링의 결과물"},
+    {"en": "High-level and low-level design", "ko": "상위 설계와 하위 설계"},
+    {"en": "Five design principles", "ko": "설계의 다섯 가지 원리"},
+    {"en": "Fan-in and fan-out in a structure chart", "ko": "구조도의 팬인과 팬아웃"}
+  ],
+  "metrics": [
+    {"id": "lv", "label": {"en": "Level", "ko": "수준"}},
+    {"id": "out", "label": {"en": "Output", "ko": "산출물"}},
+    {"id": "fan", "label": {"en": "Fan-in / Fan-out", "ko": "팬인 / 팬아웃"}}
+  ],
+  "nodes": [
+    {"id": "req", "label": {"en": "Analysis", "ko": "요구 분석"}, "color": "orange", "x": -3.2, "y": 3.6},
+    {"id": "hi", "label": {"en": "High-level", "ko": "상위 설계"}, "color": "blue", "x": -0.6, "y": 3.6},
+    {"id": "lo", "label": {"en": "Low-level", "ko": "하위 설계"}, "color": "purple", "x": 2, "y": 3.6},
+    {"id": "imp", "label": {"en": "Coding", "ko": "구현"}, "color": "green", "x": 4.6, "y": 3.6},
+    {"id": "tst", "label": {"en": "Testing", "ko": "테스트"}, "color": "gray", "x": 7.2, "y": 3.6},
+    {"id": "st", "label": {"en": "Structure", "ko": "구조 모델"}, "color": "blue", "x": -1, "y": 5},
+    {"id": "bh", "label": {"en": "Behavior", "ko": "행위 모델"}, "color": "orange", "x": 4.5, "y": 5},
+    {"id": "sys", "label": {"en": "System", "ko": "시스템"}, "color": "purple", "x": 1.5, "y": 1.5},
+    {"id": "a", "label": "A", "color": "orange", "x": 0, "y": 0},
+    {"id": "b", "label": "B", "color": "blue", "x": -0.6, "y": 4.6},
+    {"id": "c", "label": "C", "color": "blue", "x": 2, "y": 2},
+    {"id": "d", "label": "D", "color": "blue", "x": 4.6, "y": -0.6},
+    {"id": "e", "label": "E", "color": "green", "x": 0.3, "y": 8.3},
+    {"id": "f", "label": "F", "color": "purple", "x": 4.3, "y": 4.3},
+    {"id": "g", "label": "G", "color": "green", "x": 5.3, "y": 8.3},
+    {"id": "h", "label": "H", "color": "green", "x": 8.3, "y": 5.3}
+  ],
+  "tokens": [
+    {"id": "m", "label": {"en": "What", "ko": "무엇을"}, "color": "orange"},
+    {"id": "h", "label": {"en": "How", "ko": "어떻게"}, "color": "blue"},
+    {"id": "k", "label": {"en": "call", "ko": "호출"}, "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "From what to how", "ko": "무엇에서 어떻게로"},
+      "kind": "idea",
+      "title": {"en": "Design turns requirements into a blueprint", "ko": "설계는 요구사항을 설계도로 바꾼다"},
+      "body": [
+        {
+          "en": "Analysis defines what the system must do. Design decides how to do it, and its models are the blueprint that coding follows.",
+          "ko": "분석은 시스템이 무엇을 해야 하는지 정한다. 설계는 그것을 어떻게 할지 정하며, 설계 모델은 구현이 따르는 설계도가 된다."
+        },
+        {
+          "en": "The life cycle runs through analysis, design, coding, testing, and maintenance. A mistake left in design becomes more expensive at every later stage.",
+          "ko": "소프트웨어 생명주기는 요구 분석, 설계, 구현, 테스트, 유지보수로 이어진다. 설계에 남은 잘못은 뒤로 갈수록 고치는 비용이 커진다."
+        }
+      ],
+      "key": {"en": "Analysis answers what. Design answers how.", "ko": "분석은 무엇(What)을, 설계는 어떻게(How)를 다룬다."},
+      "metrics": {"lv": {"en": "Overall", "ko": "전체"}, "out": {"en": "Design model", "ko": "설계 모델"}},
+      "show": ["req", "hi", "lo", "imp", "tst"],
+      "flows": [
+        {"from": "req", "to": "hi", "color": "orange"},
+        {"from": "hi", "to": "lo", "color": "blue"},
+        {"from": "lo", "to": "imp", "color": "purple"},
+        {"from": "imp", "to": "tst", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"m": ["req", 0]}, "notes": {"req": {"en": "requirements", "ko": "요구사항"}}},
+        {"at": {"m": ["hi", 0]}},
+        {"at": {"h": ["lo", 0]}, "notes": {"lo": {"en": "blueprint", "ko": "설계도"}}},
+        {"at": {"h": ["imp", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "High level", "ko": "상위 설계"},
+      "kind": "idea",
+      "title": {"en": "High-level design", "ko": "상위 설계"},
+      "body": [
+        {
+          "en": "High-level design, also called architectural or preliminary design, shows the whole system: its architecture, data, subsystems, interfaces, and user interface.",
+          "ko": "상위 설계는 아키텍처 설계 또는 예비 설계라고도 한다. 아키텍처, 데이터, 시스템 분할, 인터페이스, 사용자 인터페이스처럼 시스템 전체의 모습을 정한다."
+        },
+        {
+          "en": "It stays abstract. Typical outputs are an architecture diagram and an interface specification.",
+          "ko": "추상화 수준이 높다. 대표 산출물은 아키텍처 다이어그램과 인터페이스 명세서이다."
+        }
+      ],
+      "key": {
+        "en": "High-level design divides the system and defines how the parts talk to each other.",
+        "ko": "상위 설계는 시스템을 나누고 부분끼리 주고받는 방법을 정한다."
+      },
+      "metrics": {"lv": {"en": "High", "ko": "상위"}, "out": {"en": "Architecture diagram", "ko": "아키텍처 다이어그램"}},
+      "show": ["req", "hi", "lo", "imp", "tst"],
+      "flows": [{"from": "req", "to": "hi", "color": "orange"}],
+      "frames": [
+        {"at": {"m": ["req", 0]}},
+        {"at": {"m": ["hi", 0]}, "notes": {"hi": {"en": "architecture, data, UI", "ko": "아키텍처, 데이터, UI"}}}
+      ]
+    },
+    {
+      "short": {"en": "Low level", "ko": "하위 설계"},
+      "kind": "idea",
+      "title": {"en": "Low-level design", "ko": "하위 설계"},
+      "body": [
+        {
+          "en": "Low-level design, also called module or detailed design, describes the inside of each part: its modules, data structures, and algorithms.",
+          "ko": "하위 설계는 모듈 설계 또는 상세 설계라고도 한다. 각 부분의 안쪽인 모듈, 자료구조, 알고리즘을 정한다."
+        },
+        {
+          "en": "It is concrete enough to code from. Typical outputs are class diagrams, sequence diagrams, and pseudocode.",
+          "ko": "바로 코드로 옮길 수 있을 만큼 구체적이다. 대표 산출물은 클래스 다이어그램, 순차 다이어그램, 의사 코드이다."
+        }
+      ],
+      "key": {
+        "en": "Interfaces between parts belong to high-level design. Algorithms inside a part belong to low-level design.",
+        "ko": "부분 사이의 인터페이스는 상위 설계, 부분 안의 알고리즘은 하위 설계이다."
+      },
+      "metrics": {"lv": {"en": "Low", "ko": "하위"}, "out": {"en": "Class diagram, pseudocode", "ko": "클래스 다이어그램, 의사 코드"}},
+      "show": ["req", "hi", "lo", "imp", "tst"],
+      "flows": [{"from": "hi", "to": "lo", "color": "blue"}, {"from": "lo", "to": "imp", "color": "purple"}],
+      "frames": [
+        {"at": {"h": ["hi", 0]}},
+        {"at": {"h": ["lo", 0]}, "notes": {"lo": {"en": "modules, algorithms", "ko": "모듈, 알고리즘"}}},
+        {"at": {"h": ["imp", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Two models", "ko": "두 가지 모델"},
+      "kind": "idea",
+      "title": {"en": "Structural and behavioral models", "ko": "구조 모델과 행위 모델"},
+      "body": [
+        {
+          "en": "A structural model shows what the system is made of: components, interfaces, data structures, and how they are arranged.",
+          "ko": "구조 모델은 시스템이 무엇으로 이루어지는지 보여 준다. 구성 요소, 인터페이스, 자료구조와 그 배치가 여기에 들어간다."
+        },
+        {
+          "en": "A behavioral model shows what happens over time: the order of functions, data flow, state transitions, and events.",
+          "ko": "행위 모델은 시간에 따라 일어나는 일을 보여 준다. 기능의 순서, 자료의 흐름, 상태 전이, 사건의 순서가 여기에 들어간다."
+        }
+      ],
+      "key": {"en": "Structure is static, behavior is dynamic.", "ko": "구조 모델은 정적인 면, 행위 모델은 동적인 면이다."},
+      "metrics": {"lv": {"en": "Static / dynamic", "ko": "정적 / 동적"}, "out": {"en": "Two views", "ko": "두 관점"}},
+      "show": ["sys", "st", "bh"],
+      "flows": [
+        {"from": "sys", "to": "st", "color": "blue", "label": {"en": "parts", "ko": "구성"}},
+        {"from": "sys", "to": "bh", "color": "orange", "label": {"en": "order", "ko": "순서"}}
+      ],
+      "frames": [
+        {"notes": {"st": {"en": "components, data", "ko": "구성 요소, 자료"}}},
+        {"notes": {"bh": {"en": "states, events", "ko": "상태, 사건"}}}
+      ]
+    },
+    {
+      "short": {"en": "Principles", "ko": "설계 원리"},
+      "kind": "solution",
+      "title": {"en": "Principles of design", "ko": "설계의 원리"},
+      "body": [
+        {
+          "en": "Divide and conquer splits a large problem into small ones. Stepwise refinement moves from an outline to details one level at a time. Modularity builds the system from separate parts.",
+          "ko": "분할과 정복은 큰 문제를 작은 문제로 나눈다. 단계적 분해는 개요에서 세부로 한 수준씩 내려간다. 모듈화는 시스템을 독립된 부분으로 만든다."
+        },
+        {
+          "en": "Abstraction keeps the essentials and leaves out details. It has three kinds: procedural, data, and control. Information hiding keeps the inside of a module invisible to others.",
+          "ko": "추상화는 핵심만 남기고 세부를 감춘다. 과정 추상화, 데이터 추상화, 제어 추상화의 세 종류가 있다. 정보은닉은 모듈의 내부를 다른 모듈이 볼 수 없게 한다."
+        }
+      ],
+      "key": {"en": "Information hiding limits the effect of a change to one module.", "ko": "정보은닉을 하면 변경의 영향이 한 모듈 안에 머문다."},
+      "metrics": {"lv": {"en": "All levels", "ko": "모든 수준"}, "out": {"en": "Independent modules", "ko": "독립된 모듈"}},
+      "show": ["a", "b", "c", "d", "e", "f", "g", "h"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray"},
+        {"from": "a", "to": "c", "color": "gray"},
+        {"from": "a", "to": "d", "color": "gray"},
+        {"from": "b", "to": "e", "color": "gray"},
+        {"from": "b", "to": "f", "color": "gray"},
+        {"from": "c", "to": "f", "color": "gray"},
+        {"from": "d", "to": "f", "color": "gray"},
+        {"from": "f", "to": "g", "color": "gray"},
+        {"from": "f", "to": "h", "color": "gray"}
+      ],
+      "frames": [
+        {"notes": {"a": {"en": "whole problem", "ko": "전체 문제"}}},
+        {"notes": {"b": {"en": "divide", "ko": "분할"}, "d": {"en": "divide", "ko": "분할"}}},
+        {"notes": {"e": {"en": "refine", "ko": "세분화"}, "h": {"en": "refine", "ko": "세분화"}}}
+      ]
+    },
+    {
+      "short": {"en": "Structure chart", "ko": "구조도"},
+      "kind": "idea",
+      "title": {"en": "Reading a structure chart", "ko": "구조도 읽기"},
+      "body": [
+        {
+          "en": "Boxes are modules, and a line means that the upper module calls the lower one. The caller is the superordinate, and the called module is the subordinate.",
+          "ko": "상자는 모듈이고, 선은 위의 모듈이 아래 모듈을 호출한다는 뜻이다. 호출하는 쪽이 주종적 모듈(Superordinate), 호출되는 쪽이 종속적 모듈(Subordinate)이다."
+        },
+        {
+          "en": "Depth is the number of levels, and width is the largest number of modules on one level. This chart has depth 4 and width 3.",
+          "ko": "깊이(Depth)는 계층의 수, 너비(Width)는 한 계층에 놓인 모듈 수의 최댓값이다. 이 구조도는 깊이 4, 너비 3이다."
+        }
+      ],
+      "metrics": {"lv": {"en": "Depth 4, width 3", "ko": "깊이 4, 너비 3"}, "out": {"en": "Structure chart", "ko": "구조도"}},
+      "show": ["a", "b", "c", "d", "e", "f", "g", "h"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray"},
+        {"from": "a", "to": "c", "color": "gray"},
+        {"from": "a", "to": "d", "color": "gray"},
+        {"from": "b", "to": "e", "color": "gray"},
+        {"from": "b", "to": "f", "color": "gray"},
+        {"from": "c", "to": "f", "color": "gray"},
+        {"from": "d", "to": "f", "color": "gray"},
+        {"from": "f", "to": "g", "color": "gray"},
+        {"from": "f", "to": "h", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"k": ["a", 0]}, "notes": {"a": {"en": "level 1", "ko": "1계층"}}},
+        {"at": {"k": ["c", 0]}, "notes": {"c": {"en": "level 2", "ko": "2계층"}}},
+        {"at": {"k": ["f", 0]}, "notes": {"f": {"en": "level 3", "ko": "3계층"}}},
+        {"at": {"k": ["h", 0]}, "notes": {"h": {"en": "level 4", "ko": "4계층"}}}
+      ]
+    },
+    {
+      "short": {"en": "Fan-in, fan-out", "ko": "팬인, 팬아웃"},
+      "kind": "solution",
+      "title": {"en": "Counting fan-in and fan-out", "ko": "팬인과 팬아웃 세기"},
+      "body": [
+        {
+          "en": "Fan-in is the number of modules that call a module. B, C, and D call F, so its fan-in is 3.",
+          "ko": "팬인(Fan-in)은 그 모듈을 호출하는 모듈의 수이다. B, C, D가 F를 호출하므로 F의 팬인은 3이다."
+        },
+        {
+          "en": "Fan-out is the number of modules that a module calls. F calls G and H, so its fan-out is 2.",
+          "ko": "팬아웃(Fan-out)은 그 모듈이 호출하는 모듈의 수이다. F는 G와 H를 호출하므로 F의 팬아웃은 2이다."
+        }
+      ],
+      "key": {
+        "en": "Raise fan-in and lower fan-out. High fan-in means good reuse, but a fault there affects every caller, so test it more.",
+        "ko": "팬인은 높이고 팬아웃은 낮춘다. 팬인이 높으면 재사용이 잘된 것이지만, 고장 나면 호출하는 모듈이 모두 영향을 받으므로 더 많이 테스트한다."
+      },
+      "metrics": {"fan": "F: 3 / 2"},
+      "show": ["a", "b", "c", "d", "e", "f", "g", "h"],
+      "flows": [
+        {"from": "a", "to": "b", "color": "gray"},
+        {"from": "a", "to": "c", "color": "gray"},
+        {"from": "a", "to": "d", "color": "gray"},
+        {"from": "b", "to": "e", "color": "gray"},
+        {"from": "b", "to": "f", "color": "blue"},
+        {"from": "c", "to": "f", "color": "blue"},
+        {"from": "d", "to": "f", "color": "blue"},
+        {"from": "f", "to": "g", "color": "orange"},
+        {"from": "f", "to": "h", "color": "orange"}
+      ],
+      "frames": [{"notes": {"f": {"en": "fan-in 3", "ko": "팬인 3"}}}, {"notes": {"f": {"en": "fan-out 2", "ko": "팬아웃 2"}}}]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "In a structure chart, modules X, Y, and Z call M, and M calls N. What are the fan-in and fan-out of M?",
+        "ko": "구조도에서 X, Y, Z가 M을 호출하고 M은 N을 호출한다. M의 팬인과 팬아웃은?"
+      },
+      "choices": [
+        {"en": "1 and 3", "ko": "1, 3"},
+        {"en": "3 and 1", "ko": "3, 1"},
+        {"en": "3 and 3", "ko": "3, 3"},
+        {"en": "4 and 1", "ko": "4, 1"}
+      ],
+      "answer": 1,
+      "why": {"en": "Three modules call M, and M calls one.", "ko": "M을 호출하는 모듈이 3개, M이 호출하는 모듈이 1개이다."}
+    },
+    {
+      "q": {"en": "Which one belongs to low-level design?", "ko": "하위 설계에 속하는 것은?"},
+      "choices": [
+        {"en": "Dividing the system", "ko": "시스템 분할"},
+        {"en": "Interface design", "ko": "인터페이스 설계"},
+        {"en": "Algorithm design", "ko": "알고리즘 설계"},
+        {"en": "Architecture design", "ko": "아키텍처 설계"}
+      ],
+      "answer": 2,
+      "why": {"en": "Modules, data structures, and algorithms are decided in low-level design.", "ko": "모듈, 자료구조, 알고리즘은 하위 설계에서 정한다."}
+    }
+  ]
+}

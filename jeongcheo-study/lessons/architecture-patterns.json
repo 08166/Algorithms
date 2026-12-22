@@ -1,0 +1,268 @@
+{
+  "id": "architecture-patterns",
+  "title": {"en": "Architecture Patterns I", "ko": "아키텍처 패턴 1"},
+  "subtitle": {
+    "en": "Layered, client-server, master-slave, pipe-filter, and broker patterns in motion.",
+    "ko": "레이어, 클라이언트-서버, 마스터-슬레이브, 파이프-필터, 브로커 패턴의 동작"
+  },
+  "learn": [
+    {"en": "What an architecture pattern gives you", "ko": "아키텍처 패턴의 역할"},
+    {"en": "Layered and client-server", "ko": "레이어, 클라이언트-서버"},
+    {"en": "Master-slave and pipe-filter", "ko": "마스터-슬레이브, 파이프-필터"},
+    {"en": "Broker", "ko": "브로커"}
+  ],
+  "metrics": [
+    {"id": "pro", "label": {"en": "Strength", "ko": "장점"}},
+    {"id": "con", "label": {"en": "Weakness", "ko": "단점"}},
+    {"id": "ex", "label": {"en": "Used in", "ko": "활용"}}
+  ],
+  "nodes": [
+    {"id": "l3", "label": {"en": "Presentation", "ko": "프레젠테이션"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "l2", "label": {"en": "Application", "ko": "애플리케이션"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "l1", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "sv", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 1, "y": -1.5},
+    {"id": "c1", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "green", "x": -2, "y": 2.5},
+    {"id": "c2", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "green", "x": 1, "y": 3},
+    {"id": "c3", "label": {"en": "Client 3", "ko": "클라이언트 3"}, "color": "green", "x": 4, "y": 2.5},
+    {"id": "ms", "label": {"en": "Master", "ko": "마스터"}, "color": "orange", "x": 0, "y": 0},
+    {"id": "w1", "label": {"en": "Slave 1", "ko": "슬레이브 1"}, "color": "blue", "x": -0.6, "y": 4.6},
+    {"id": "w2", "label": {"en": "Slave 2", "ko": "슬레이브 2"}, "color": "blue", "x": 2, "y": 2},
+    {"id": "w3", "label": {"en": "Slave 3", "ko": "슬레이브 3"}, "color": "blue", "x": 4.6, "y": -0.6},
+    {"id": "so", "label": {"en": "Source", "ko": "소스"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "f1", "label": {"en": "Lexical", "ko": "어휘 분석"}, "color": "blue", "x": -1.5, "y": 2},
+    {"id": "f2", "label": {"en": "Syntax", "ko": "구문 분석"}, "color": "orange", "x": 1, "y": 2},
+    {"id": "f3", "label": {"en": "Code gen", "ko": "코드 생성"}, "color": "purple", "x": 3.5, "y": 2},
+    {"id": "si", "label": {"en": "Sink", "ko": "싱크"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "cl", "label": {"en": "Client", "ko": "클라이언트"}, "color": "green", "x": -3, "y": 1.6},
+    {"id": "br", "label": {"en": "Broker", "ko": "브로커"}, "color": "orange", "x": 0.4, "y": 1.6},
+    {"id": "b1", "label": {"en": "Server 1", "ko": "서버 1"}, "color": "blue", "x": 1.5, "y": -2},
+    {"id": "b2", "label": {"en": "Server 2", "ko": "서버 2"}, "color": "blue", "x": 4, "y": 1.6},
+    {"id": "b3", "label": {"en": "Server 3", "ko": "서버 3"}, "color": "blue", "x": 1.2, "y": 5.2}
+  ],
+  "tokens": [
+    {"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "a", "label": {"en": "result", "ko": "결과"}, "color": "green"},
+    {"id": "t1", "label": {"en": "task 1", "ko": "작업 1"}, "color": "blue"},
+    {"id": "t2", "label": {"en": "task 2", "ko": "작업 2"}, "color": "purple"},
+    {"id": "t3", "label": {"en": "task 3", "ko": "작업 3"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Pattern", "ko": "패턴"},
+      "kind": "idea",
+      "title": {"en": "A proven structure", "ko": "검증된 구조"},
+      "body": [
+        {
+          "en": "An architecture pattern is a reusable solution to a structural problem that appears again and again.",
+          "ko": "아키텍처 패턴은 설계에서 되풀이되는 구조 문제를 푸는, 재사용할 수 있는 해결책이다."
+        },
+        {
+          "en": "It saves time, gives the team a common language, and lets you predict the character of the system before building it.",
+          "ko": "개발 시간을 줄이고, 팀이 같은 말로 의논하게 하며, 만들기 전에 시스템의 특성을 예측하게 한다."
+        }
+      ],
+      "key": {
+        "en": "An architecture pattern covers the whole system. A design pattern covers a smaller part.",
+        "ko": "아키텍처 패턴은 시스템 전체를 다루고, 디자인 패턴은 그보다 좁은 범위를 다룬다."
+      },
+      "metrics": {},
+      "show": ["l3", "l2", "l1"],
+      "flows": [{"from": "l3", "to": "l2", "color": "blue"}, {"from": "l2", "to": "l1", "color": "orange"}],
+      "frames": [{"notes": {"l2": {"en": "structure", "ko": "구조"}}}]
+    },
+    {
+      "short": {"en": "Layered", "ko": "레이어"},
+      "kind": "solution",
+      "title": {"en": "Layered pattern", "ko": "레이어 패턴"},
+      "body": [
+        {
+          "en": "The system is divided into layers, and each layer uses only the layer below it. It is also called n-tier.",
+          "ko": "시스템을 계층으로 나누고, 각 계층은 바로 아래 계층만 사용한다. N-tier 패턴이라고도 한다."
+        },
+        {
+          "en": "Three layers: presentation, application, data. Four layers: presentation, business, persistence, data. Passing through many layers adds overhead.",
+          "ko": "3계층은 프레젠테이션, 애플리케이션, 데이터이다. 4계층은 프레젠테이션, 비즈니스, 퍼시스턴스, 데이터이다. 계층이 많으면 거쳐 가는 비용이 커진다."
+        }
+      ],
+      "key": {"en": "The OSI 7 layers are a typical example.", "ko": "OSI 7계층이 대표적인 예이다."},
+      "metrics": {
+        "pro": {"en": "Portability", "ko": "이식성"},
+        "con": {"en": "Overhead", "ko": "오버헤드"},
+        "ex": {"en": "OSI, desktop apps", "ko": "OSI, 데스크톱 앱"}
+      },
+      "show": ["l3", "l2", "l1"],
+      "flows": [{"from": "l3", "to": "l2", "color": "blue"}, {"from": "l2", "to": "l1", "color": "orange"}],
+      "frames": [
+        {"at": {"r": ["l3", 0]}},
+        {"at": {"r": ["l2", 0]}},
+        {"at": {"r": ["l1", 0]}},
+        {"at": {"a": ["l2", 0]}},
+        {"at": {"a": ["l3", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Client-server", "ko": "클라이언트-서버"},
+      "kind": "solution",
+      "title": {"en": "Client-server pattern", "ko": "클라이언트-서버 패턴"},
+      "body": [
+        {
+          "en": "One server offers a service to many clients. The server always waits, and communication starts when a client sends a request.",
+          "ko": "서버 하나가 여러 클라이언트에 서비스를 제공한다. 서버는 항상 기다리고, 클라이언트가 요청하면 통신이 시작된다."
+        },
+        {
+          "en": "Clients do not need to know where the server is, but every client is affected when the server stops.",
+          "ko": "클라이언트는 서버의 실제 위치를 몰라도 된다. 하지만 서버가 멈추면 모든 클라이언트가 영향을 받는다."
+        }
+      ],
+      "metrics": {
+        "pro": {"en": "Location transparency", "ko": "위치 투명성"},
+        "con": {"en": "Depends on the server", "ko": "서버에 의존"},
+        "ex": {"en": "E-mail, banking", "ko": "이메일, 은행"}
+      },
+      "show": ["sv", "c1", "c2", "c3"],
+      "flows": [
+        {"from": "c1", "to": "sv", "color": "orange"},
+        {"from": "c2", "to": "sv", "color": "orange"},
+        {"from": "c3", "to": "sv", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"r": ["c1", 0]}, "notes": {"sv": {"en": "waiting", "ko": "대기"}}},
+        {"at": {"r": ["sv", 0]}},
+        {"at": {"a": ["sv", 0]}},
+        {"at": {"a": ["c1", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Master-slave", "ko": "마스터-슬레이브"},
+      "kind": "solution",
+      "title": {"en": "Master-slave pattern", "ko": "마스터-슬레이브 패턴"},
+      "body": [
+        {
+          "en": "The master divides the work among slaves with the same structure. They work in parallel, and the master combines the results.",
+          "ko": "마스터가 구조가 같은 슬레이브들에 일을 나누어 준다. 슬레이브는 병렬로 처리하고, 마스터가 결과를 모은다."
+        },
+        {
+          "en": "The work continues even if one slave fails. Slaves do not share state, so it fits only problems that can be divided.",
+          "ko": "슬레이브 하나가 고장 나도 일은 계속된다. 상태를 공유하지 않으므로 나눌 수 있는 문제에만 쓸 수 있다."
+        }
+      ],
+      "metrics": {
+        "pro": {"en": "Fault tolerance", "ko": "장애 허용"},
+        "con": {"en": "Divisible work only", "ko": "나눌 수 있는 일만"},
+        "ex": {"en": "Parallel processing", "ko": "병렬 처리"}
+      },
+      "show": ["ms", "w1", "w2", "w3"],
+      "flows": [
+        {"from": "ms", "to": "w1", "color": "blue"},
+        {"from": "ms", "to": "w2", "color": "purple"},
+        {"from": "ms", "to": "w3", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t1": ["ms", -0.3], "t2": ["ms", 0], "t3": ["ms", 0.3]}, "notes": {"ms": {"en": "divide", "ko": "분할"}}},
+        {"at": {"t1": ["w1", 0], "t2": ["w2", 0], "t3": ["w3", 0]}},
+        {
+          "at": {"t1": ["w1", 0], "t2": ["w2", 0], "t3": ["w3", 0]},
+          "notes": {"w1": {"en": "parallel", "ko": "병렬"}, "w2": {"en": "parallel", "ko": "병렬"}, "w3": {"en": "parallel", "ko": "병렬"}}
+        },
+        {"at": {"a": ["ms", 0]}, "notes": {"ms": {"en": "combine", "ko": "취합"}}}
+      ]
+    },
+    {
+      "short": {"en": "Pipe-filter", "ko": "파이프-필터"},
+      "kind": "solution",
+      "title": {"en": "Pipe-filter pattern", "ko": "파이프-필터 패턴"},
+      "body": [
+        {
+          "en": "Data flows in one direction. Each filter changes the data, and a pipe carries the result to the next filter.",
+          "ko": "자료가 한 방향으로 흐른다. 필터가 자료를 변환하고, 파이프가 그 결과를 다음 필터로 나른다."
+        },
+        {
+          "en": "Filters can be replaced, added, or reused. Converting data at every step costs time, and sharing state is difficult.",
+          "ko": "필터를 바꾸거나 더하거나 재사용하기 쉽다. 단계마다 자료를 변환하느라 느려질 수 있고 상태를 공유하기 어렵다."
+        }
+      ],
+      "key": {
+        "en": "A compiler is the typical example: lexical, syntax, and semantic analysis, then code generation.",
+        "ko": "컴파일러가 대표적인 예이다. 어휘 분석, 구문 분석, 의미 분석, 코드 생성으로 이어진다."
+      },
+      "metrics": {
+        "pro": {"en": "Flexibility", "ko": "유연성"},
+        "con": {"en": "Conversion cost", "ko": "변환 부담"},
+        "ex": {"en": "Compiler", "ko": "컴파일러"}
+      },
+      "show": ["so", "f1", "f2", "f3", "si"],
+      "flows": [
+        {"from": "so", "to": "f1", "color": "gray"},
+        {"from": "f1", "to": "f2", "color": "blue"},
+        {"from": "f2", "to": "f3", "color": "orange"},
+        {"from": "f3", "to": "si", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1": ["so", 0]}},
+        {"at": {"t1": ["f1", 0]}, "notes": {"f1": {"en": "tokens", "ko": "토큰"}}},
+        {"at": {"t1": ["f2", 0]}, "notes": {"f2": {"en": "tree", "ko": "구문 트리"}}},
+        {"at": {"t1": ["f3", 0]}, "notes": {"f3": {"en": "machine code", "ko": "기계어"}}},
+        {"at": {"a": ["si", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Broker", "ko": "브로커"},
+      "kind": "solution",
+      "title": {"en": "Broker pattern", "ko": "브로커 패턴"},
+      "body": [
+        {
+          "en": "A broker stands between clients and servers in a distributed system. It receives a request and passes it to a suitable server.",
+          "ko": "분산 시스템에서 브로커가 클라이언트와 서버 사이에 선다. 요청을 받아 알맞은 서버에 전달한다."
+        },
+        {
+          "en": "Servers are easy to add, and the client does not see how the service is built. If the broker stops, the whole system can stop.",
+          "ko": "서버를 더하기 쉽고, 클라이언트에게는 구현이 보이지 않는다. 브로커가 멈추면 시스템 전체가 멈출 수 있다."
+        }
+      ],
+      "key": {"en": "The broker is a single point of failure.", "ko": "브로커는 단일 장애 지점이 된다."},
+      "metrics": {
+        "pro": {"en": "Scalability", "ko": "확장성"},
+        "con": {"en": "Single point of failure", "ko": "단일 장애 지점"},
+        "ex": "Kafka, RabbitMQ"
+      },
+      "show": ["cl", "br", "b1", "b2", "b3"],
+      "flows": [
+        {"from": "cl", "to": "br", "color": "orange"},
+        {"from": "br", "to": "b1", "color": "gray"},
+        {"from": "br", "to": "b2", "color": "blue"},
+        {"from": "br", "to": "b3", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"r": ["cl", 0]}},
+        {"at": {"r": ["br", 0]}, "notes": {"br": {"en": "which server?", "ko": "어느 서버?"}}},
+        {"at": {"r": ["b2", 0]}},
+        {"at": {"a": ["br", 0]}},
+        {"at": {"a": ["cl", 0]}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which pattern fits a compiler best?", "ko": "컴파일러에 가장 알맞은 패턴은?"},
+      "choices": [
+        {"en": "Broker", "ko": "브로커"},
+        {"en": "Pipe-filter", "ko": "파이프-필터"},
+        {"en": "Client-server", "ko": "클라이언트-서버"},
+        {"en": "Master-slave", "ko": "마스터-슬레이브"}
+      ],
+      "answer": 1,
+      "why": {"en": "Each stage changes its input and passes it on in one direction.", "ko": "각 단계가 입력을 변환해 한 방향으로 넘긴다."}
+    },
+    {
+      "q": {"en": "What is the main weakness of the broker pattern?", "ko": "브로커 패턴의 대표적인 단점은?"},
+      "choices": [
+        {"en": "Servers cannot be added", "ko": "서버를 추가할 수 없다"},
+        {"en": "Clients must know every server", "ko": "클라이언트가 모든 서버를 알아야 한다"},
+        {"en": "If the broker fails, everything can stop", "ko": "브로커가 고장 나면 전체가 멈출 수 있다"},
+        {"en": "Data flows in one direction only", "ko": "자료가 한 방향으로만 흐른다"}
+      ],
+      "answer": 2,
+      "why": {"en": "All messages pass through the broker.", "ko": "모든 메시지가 브로커를 지나기 때문이다."}
+    }
+  ]
+}
