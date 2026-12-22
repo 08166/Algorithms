@@ -49,7 +49,8 @@ fn covers(n: &Node, p: (f64, f64)) -> bool {
 /// 두 블록을 잇는 자리. 긴 블록에는 상대와 마주 보는 곳에 붙어 선이 곧게 간다
 fn anchors(from: &Node, to: &Node) -> ((f64, f64), (f64, f64)) {
     let mid = |n: &Node| n.x + n.w / 2.0;
-    let face = |x: f64, n: &Node| x.clamp(n.x + 0.5, n.x + n.w - 0.5);
+    // 폭이 1이면 두 한계가 같은 값인데 소수 오차로 뒤집힐 수 있어 clamp 를 쓰지 않는다
+    let face = |x: f64, n: &Node| x.min(n.x + n.w - 0.5).max(n.x + 0.5);
     let (a, b) = if to.w >= from.w { (mid(from), face(mid(from), to)) } else { (face(mid(to), from), mid(to)) };
     ((a, from.y + 0.5), (b, to.y + 0.5))
 }
@@ -368,5 +369,21 @@ pub fn Scene(
             {tokens}
             {notes}
         </svg>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::frame_box;
+    use crate::content::{lessons_of, load_exams, Lang};
+
+    /// 레슨의 좌표로 선과 화면 범위를 계산할 때 멈추지 않는지 검사한다
+    #[test]
+    fn every_scene_can_be_laid_out() {
+        for lang in [Lang::En, Lang::Ko] {
+            for l in load_exams(lang).iter().flat_map(|e| lessons_of(e, lang)) {
+                assert!(!frame_box(&l).contains("NaN"), "{}", l.id);
+            }
+        }
     }
 }
