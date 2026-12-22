@@ -1,0 +1,235 @@
+{
+  "id": "app-performance",
+  "title": {"en": "Application Performance", "ko": "애플리케이션 성능 개선"},
+  "subtitle": {"en": "Measure first, then find where the time is lost.", "ko": "먼저 재고, 그다음 시간이 새는 곳 찾기"},
+  "learn": [
+    {"en": "Performance metrics", "ko": "성능 측정 지표"},
+    {"en": "Load testing and monitoring tools", "ko": "성능 점검 도구와 모니터링 도구"},
+    {"en": "Causes of slow databases", "ko": "데이터베이스로 인한 성능 저하"},
+    {"en": "Risk monitoring", "ko": "위험 감시"}
+  ],
+  "metrics": [{"id": "m", "label": {"en": "Metric", "ko": "지표"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "rq", "label": {"en": "Input done", "ko": "입력 완료"}, "color": "orange", "x": -4, "y": 2},
+    {"id": "wk", "label": {"en": "Processing", "ko": "처리"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "st", "label": {"en": "Output begins", "ko": "출력 시작"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "en", "label": {"en": "Output done", "ko": "출력 완료"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "a1", "label": {"en": "CPU, memory", "ko": "CPU, 메모리"}, "color": "orange", "x": -3, "y": 1.5},
+    {"id": "a2", "label": {"en": "Availability", "ko": "가용성"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "a3", "label": {"en": "Scalability", "ko": "확장성"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "a4", "label": {"en": "Reliability", "ko": "안정성"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "l1", "label": {"en": "Logs", "ko": "로그"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "l2", "label": {"en": "Metrics", "ko": "메트릭"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "l3", "label": {"en": "Traces", "ko": "트레이스"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "ap", "label": {"en": "Tx A", "ko": "트랜잭션 A"}, "color": "blue", "x": -2, "y": 0},
+    {"id": "ab", "label": {"en": "Tx B", "ko": "트랜잭션 B"}, "color": "purple", "x": 1.5, "y": 0},
+    {"id": "tb", "label": {"en": "Table", "ko": "테이블"}, "color": "green", "x": -2, "y": 3.5},
+    {"id": "ua", "label": {"en": "App", "ko": "앱"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "po", "label": {"en": "Pool", "ko": "커넥션 풀"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "dd", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "lo", "label": {"en": "Internal logic", "ko": "내부 로직"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "cf", "label": {"en": "Settings", "ko": "환경 설정"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "nw", "label": {"en": "Network", "ko": "네트워크 장비"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "r1", "label": {"en": "Identify", "ko": "위험 식별"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "r2", "label": {"en": "Assess", "ko": "위험 평가"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "r3", "label": {"en": "Plan", "ko": "대응 계획"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "r4", "label": {"en": "Monitor", "ko": "모니터링"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "request", "ko": "요청"}, "color": "orange"}, {"id": "k", "label": "lock", "color": "red"}],
+  "steps": [
+    {
+      "short": {"en": "Time metrics", "ko": "시간 지표"},
+      "kind": "idea",
+      "title": {"en": "Throughput, response, turnaround", "ko": "처리량, 응답 시간, 경과 시간"},
+      "body": [
+        {
+          "en": "Response time: from the end of input until the response begins to be output. Turnaround time: from input until the output is complete.",
+          "ko": "응답 시간은 입력을 마친 때부터 응답 출력이 시작될 때까지, 경과 시간은 입력한 때부터 결과 출력이 끝날 때까지 걸리는 시간이다."
+        },
+        {"en": "Throughput is how much is processed in a given time.", "ko": "처리량은 주어진 시간에 처리할 수 있는 양이다."}
+      ],
+      "key": {"en": "Response: output begins. Turnaround: output ends.", "ko": "응답 시간은 출력 시작까지, 경과 시간은 출력 완료까지"},
+      "metrics": {"m": {"en": "Time", "ko": "시간"}},
+      "show": ["rq", "wk", "st", "en"],
+      "flows": [
+        {"from": "rq", "to": "wk", "color": "orange"},
+        {"from": "wk", "to": "st", "color": "blue"},
+        {"from": "st", "to": "en", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["rq", 0]}},
+        {"at": {"t": ["wk", 0]}},
+        {"at": {"t": ["st", 0]}, "notes": {"st": {"en": "response time", "ko": "응답 시간"}}},
+        {"at": {"t": ["en", 0]}, "notes": {"en": {"en": "turnaround time", "ko": "경과 시간"}}}
+      ]
+    },
+    {
+      "short": {"en": "Other metrics", "ko": "그 밖의 지표"},
+      "kind": "idea",
+      "title": {"en": "Resource usage and the -ilities", "ko": "자원 사용률과 가용성, 확장성, 안정성"},
+      "body": [
+        {
+          "en": "Resource usage: CPU, memory, and network used during processing. Availability: the ratio of time the application can be used.",
+          "ko": "자원 사용률은 처리 중에 쓰는 CPU, 메모리, 네트워크의 양이다. 가용성은 애플리케이션을 사용할 수 있는 시간의 비율이다."
+        },
+        {
+          "en": "Scalability: the ability to grow to handle more work. Reliability: how well it works for a certain period.",
+          "ko": "확장성은 더 많은 작업을 처리하도록 넓힐 수 있는 능력, 안정성은 일정 기간 잘 작동하는 정도이다."
+        }
+      ],
+      "key": {"en": "Usage, availability, scalability, reliability", "ko": "자원 사용률, 가용성, 확장성, 안정성"},
+      "metrics": {"m": {"en": "State", "ko": "상태"}},
+      "show": ["a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a1": {"en": "usage 70%", "ko": "사용률 70%"}}},
+        {"notes": {"a2": {"en": "usable time", "ko": "사용 가능 시간"}}},
+        {"notes": {"a3": {"en": "more servers", "ko": "서버 추가"}}},
+        {"notes": {"a4": {"en": "for a period", "ko": "일정 기간"}}}
+      ]
+    },
+    {
+      "short": {"en": "Tools", "ko": "분석 도구"},
+      "kind": "solution",
+      "title": {"en": "Analysis tools and observability", "ko": "분석 도구와 관측성"},
+      "body": [
+        {
+          "en": "Performance, load, and stress tools apply virtual load and check throughput and response. Monitoring tools watch resource usage while the application runs and diagnose failures.",
+          "ko": "성능, 부하, 스트레스 점검 도구는 가상의 부하를 주어 처리량과 응답 시간을 점검한다. 모니터링 도구는 실행 중의 자원 사용량을 보고 장애를 진단한다."
+        },
+        {
+          "en": "Observability means understanding the inside from outside data: logs record events, metrics are numbers, and traces follow the path of a request.",
+          "ko": "관측성은 외부로 나온 지표로 내부 상태를 이해하는 능력이다. 로그는 이벤트 기록, 메트릭은 수치, 트레이스는 요청이 지나간 경로이다."
+        }
+      ],
+      "key": {"en": "Observability = logs + metrics + traces", "ko": "관측성 = 로그 + 메트릭 + 트레이스"},
+      "metrics": {"key": {"en": "Observability", "ko": "관측성"}},
+      "show": ["l1", "l2", "l3"],
+      "frames": [
+        {"notes": {"l1": {"en": "event", "ko": "이벤트 기록"}}},
+        {"notes": {"l2": {"en": "number", "ko": "수치"}}},
+        {"notes": {"l3": {"en": "request path", "ko": "요청 경로"}}}
+      ]
+    },
+    {
+      "short": {"en": "DB lock", "ko": "DB 락"},
+      "kind": "problem",
+      "title": {"en": "Waiting for a lock", "ko": "락을 기다리느라 느려진다"},
+      "body": [
+        {
+          "en": "Excessive reads, updates, or index creation hold a lock, and other transactions wait until it is released.",
+          "ko": "과도한 조회나 갱신, 인덱스 생성이 락을 잡으면 다른 트랜잭션은 락이 풀릴 때까지 기다린다."
+        },
+        {
+          "en": "To reduce it: fewer transactions, a smaller lock range, shorter waiting time, and deadlock prevention.",
+          "ko": "줄이려면 트랜잭션 수, 락의 범위, 대기 시간을 줄이고 교착 상태를 예방한다."
+        }
+      ],
+      "key": {"en": "Narrow the lock, shorten the wait.", "ko": "락의 범위는 좁게, 대기 시간은 짧게"},
+      "metrics": {"key": {"en": "Lock", "ko": "락"}},
+      "show": ["ap", "ab", "tb"],
+      "flows": [{"from": "ap", "to": "tb", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["ap", 0]}},
+        {"at": {"k": ["tb", 0]}, "notes": {"tb": {"en": "locked by A", "ko": "A가 잠금"}}},
+        {"at": {"k": ["tb", 0]}, "notes": {"ab": {"en": "waiting", "ko": "대기 중"}}}
+      ]
+    },
+    {
+      "short": {"en": "Connection", "ko": "연결"},
+      "kind": "problem",
+      "title": {"en": "Connections and fetching", "ko": "연결과 데이터 조회"},
+      "body": [
+        {
+          "en": "Connection leak: the connection is not closed after use. Pool size: too small makes requests wait, and too large wastes resources.",
+          "ko": "연결 누수는 사용한 연결을 닫지 않을 때 생긴다. 커넥션 풀은 너무 작으면 요청이 기다리고, 너무 크면 자원을 낭비한다."
+        },
+        {
+          "en": "Unnecessary fetch: much more data is requested than needed. Frequent needless commits also slow the system down.",
+          "ko": "불필요한 DB Fetch는 필요한 것보다 훨씬 많은 데이터를 요청하는 경우이다. 불필요한 커밋이 잦아도 느려진다."
+        }
+      ],
+      "key": {"en": "Close it, size it, fetch only what is needed.", "ko": "닫고, 크기를 맞추고, 필요한 만큼만 조회"},
+      "metrics": {"key": {"en": "Connection leak", "ko": "연결 누수"}},
+      "show": ["ua", "po", "dd"],
+      "flows": [{"from": "ua", "to": "po", "color": "blue"}, {"from": "po", "to": "dd", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["ua", 0]}},
+        {"at": {"t": ["po", 0]}, "notes": {"po": {"en": "not returned", "ko": "반환 안 됨"}}},
+        {"at": {"t": ["ua", 0]}, "notes": {"po": {"en": "none left", "ko": "남은 연결 없음"}, "ua": {"en": "waiting", "ko": "대기 중"}}}
+      ]
+    },
+    {
+      "short": {"en": "Other causes", "ko": "그 밖의 원인"},
+      "kind": "problem",
+      "title": {"en": "Logic, settings, network", "ko": "내부 로직, 환경 설정, 네트워크"},
+      "body": [
+        {
+          "en": "Internal logic: loading large files, abnormal error handling, and external calls that run too long or time out.",
+          "ko": "내부 로직은 대량의 파일, 비정상적인 오류 처리, 오래 걸리거나 타임아웃이 나는 외부 호출이 원인이다."
+        },
+        {
+          "en": "Settings: a thread pool or heap memory that is too small. Network: transfer failure or delay between routers and L4 switches.",
+          "ko": "환경 설정은 스레드 풀이나 힙 메모리를 너무 작게 잡은 경우, 네트워크는 라우터나 L4 스위치 사이의 전송 실패와 지연이 원인이다."
+        }
+      ],
+      "key": {"en": "A small heap causes out-of-memory.", "ko": "힙이 작으면 메모리 부족이 생긴다."},
+      "metrics": {"key": {"en": "Heap, thread pool", "ko": "힙, 스레드 풀"}},
+      "show": ["lo", "cf", "nw"],
+      "frames": [
+        {"notes": {"lo": {"en": "slow external call", "ko": "느린 외부 호출"}}},
+        {"notes": {"cf": {"en": "heap full", "ko": "힙 메모리 가득"}}},
+        {"notes": {"nw": {"en": "delay, loss", "ko": "지연, 손실"}}}
+      ]
+    },
+    {
+      "short": {"en": "Risk", "ko": "위험 감시"},
+      "kind": "recap",
+      "title": {"en": "Risk monitoring", "ko": "위험 감시"},
+      "body": [
+        {
+          "en": "Keep watching for signs of risk: identify, assess, plan a response, and monitor.",
+          "ko": "위험 요소의 징후를 계속 살피는 활동이다. 위험 식별, 위험 평가, 위험 대응 계획 수립, 위험 모니터링의 순서로 진행한다."
+        },
+        {"en": "Assessment sets the priority from likelihood and impact.", "ko": "위험 평가에서는 발생 가능성과 영향도로 우선순위를 정한다."}
+      ],
+      "key": {"en": "Identify → assess → plan → monitor", "ko": "식별 → 평가 → 대응 계획 → 모니터링"},
+      "metrics": {"key": {"en": "Priority", "ko": "우선순위"}},
+      "show": ["r1", "r2", "r3", "r4"],
+      "flows": [
+        {"from": "r1", "to": "r2", "color": "blue"},
+        {"from": "r2", "to": "r3", "color": "orange"},
+        {"from": "r3", "to": "r4", "color": "purple"}
+      ],
+      "frames": [
+        {"notes": {"r1": {"en": "find all", "ko": "모두 파악"}}},
+        {"notes": {"r2": {"en": "likelihood, impact", "ko": "가능성, 영향도"}}},
+        {"notes": {"r3": {"en": "avoid, reduce", "ko": "방지, 최소화"}}},
+        {"notes": {"r4": {"en": "act and record", "ko": "실행과 기록"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which metric is the time from the end of input until output begins?", "ko": "입력을 마친 때부터 응답 출력이 시작될 때까지의 시간은?"},
+      "choices": [
+        {"en": "Throughput", "ko": "처리량"},
+        {"en": "Response time", "ko": "응답 시간"},
+        {"en": "Turnaround time", "ko": "경과 시간"},
+        {"en": "Availability", "ko": "가용성"}
+      ],
+      "answer": 1,
+      "why": {"en": "Turnaround time lasts until the output is complete.", "ko": "경과 시간은 출력이 끝날 때까지이다."}
+    },
+    {
+      "q": {"en": "A JDBC connection is not closed after use. What happens?", "ko": "사용한 JDBC 연결을 닫지 않으면 생기는 문제는?"},
+      "choices": [
+        {"en": "DB lock", "ko": "DB 락"},
+        {"en": "Connection leak", "ko": "연결 누수"},
+        {"en": "Unnecessary fetch", "ko": "불필요한 Fetch"},
+        {"en": "Heap full", "ko": "힙 메모리 가득"}
+      ],
+      "answer": 1,
+      "why": {"en": "Connections are not returned, and the pool runs out.", "ko": "연결이 반환되지 않아 풀이 고갈된다."}
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "white-box-test",
+  "title": {"en": "White Box Test", "ko": "화이트박스 테스트"},
+  "subtitle": {"en": "Open the code and walk through its paths.", "ko": "코드를 열어 놓고 경로를 따라가기"},
+  "learn": [
+    {"en": "What a white box test looks at", "ko": "화이트박스 테스트의 대상"},
+    {"en": "Basis path testing and cyclomatic complexity", "ko": "기초 경로 검사와 순환 복잡도"},
+    {"en": "Control structure testing", "ko": "제어 구조 검사"},
+    {"en": "Coverage criteria", "ko": "검증 기준"}
+  ],
+  "metrics": [{"id": "v", "label": "V(G)"}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "i", "label": {"en": "Input", "ko": "입력"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "c", "label": {"en": "Source code", "ko": "소스코드"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "o", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1", "label": "1: if", "color": "orange", "x": -0.6, "y": -1.4},
+    {"id": "n2", "label": "2: then", "color": "blue", "x": 3.4, "y": -1.4},
+    {"id": "n3", "label": "3: else", "color": "green", "x": -0.6, "y": 2.6},
+    {"id": "n4", "label": "4: end", "color": "gray", "x": 3.4, "y": 2.6},
+    {"id": "x1", "label": {"en": "Condition", "ko": "조건 검사"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "x2", "label": {"en": "Loop", "ko": "루프 검사"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "x3", "label": {"en": "Data flow", "ko": "데이터 흐름"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "k1", "label": {"en": "Statement", "ko": "문장"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "k2", "label": {"en": "Branch", "ko": "분기"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "k3", "label": {"en": "Condition", "ko": "조건"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "k4", "label": {"en": "Branch/cond.", "ko": "분기/조건"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "White box test", "ko": "화이트박스 테스트"},
+      "body": [
+        {
+          "en": "The source code is open, and every logical path in it is tested. All statements are run at least once so that the inside can be observed directly.",
+          "ko": "모듈의 원시 코드를 열어 놓은 상태에서 코드의 모든 논리적 경로를 테스트한다. 모든 문장을 한 번 이상 실행해 모듈 안의 작동을 직접 관찰한다."
+        },
+        {
+          "en": "It is a dynamic test because the program is actually run with test data.",
+          "ko": "테스트 데이터로 프로그램을 실제로 실행하므로 동적 테스트에 속한다."
+        }
+      ],
+      "key": {"en": "Structure-based, dynamic test", "ko": "구조 기반, 동적 테스트"},
+      "metrics": {"key": {"en": "Logical path", "ko": "논리적 경로"}},
+      "show": ["i", "c", "o"],
+      "flows": [{"from": "i", "to": "c", "color": "orange"}, {"from": "c", "to": "o", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["i", 0]}},
+        {"at": {"t": ["c", 0]}, "notes": {"c": {"en": "look inside", "ko": "내부를 들여다봄"}}},
+        {"at": {"t": ["o", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "What it finds", "ko": "찾는 오류"},
+      "kind": "idea",
+      "title": {"en": "Errors it can find", "ko": "찾을 수 있는 오류"},
+      "body": [
+        {
+          "en": "Logic errors, loop errors, path errors, loops without an exit, and wrong calculations.",
+          "ko": "논리 구조상의 오류, 반복문 오류, 수행 경로 오류, 탈출구가 없는 반복문, 틀린 계산식을 찾는다."
+        },
+        {
+          "en": "It is hard to notice that a required function is missing, because the test follows the code that exists.",
+          "ko": "있는 코드를 따라가는 테스트라서, 요구된 기능이 빠져 있는 것은 알아내기 어렵다."
+        }
+      ],
+      "key": {"en": "Good at logic, weak at missing requirements", "ko": "논리 오류에 강하고, 누락된 요구사항에 약하다"},
+      "metrics": {"key": {"en": "Logic, loop", "ko": "논리, 반복문"}},
+      "show": ["i", "c", "o"],
+      "flows": [{"from": "i", "to": "c", "color": "orange"}, {"from": "c", "to": "o", "color": "blue"}],
+      "frames": [
+        {"notes": {"c": {"en": "endless loop", "ko": "탈출구 없는 반복"}}},
+        {"notes": {"c": {"en": "wrong formula", "ko": "틀린 계산식"}}},
+        {"notes": {"o": {"en": "missing: not seen", "ko": "빠진 기능은 못 찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Basis path", "ko": "기초 경로"},
+      "kind": "solution",
+      "title": {"en": "Basis path testing", "ko": "기초 경로 검사"},
+      "body": [
+        {
+          "en": "Proposed by Tom McCabe. Draw the control flow graph, find the independent paths, and make a test case for each.",
+          "ko": "Tom McCabe가 제안했다. 제어 흐름 그래프를 그려 독립적인 실행 경로를 찾고, 경로마다 테스트 케이스를 만든다."
+        },
+        {"en": "For one if-else there are two paths: 1-2-4 and 1-3-4.", "ko": "if-else 하나라면 경로는 1-2-4와 1-3-4의 두 개이다."}
+      ],
+      "key": {"en": "One test case for each independent path", "ko": "독립 경로마다 테스트 케이스 하나"},
+      "metrics": {"key": {"en": "Control flow graph", "ko": "제어 흐름 그래프"}},
+      "show": ["n1", "n2", "n3", "n4"],
+      "flows": [
+        {"from": "n1", "to": "n2", "color": "orange"},
+        {"from": "n1", "to": "n3", "color": "orange"},
+        {"from": "n2", "to": "n4", "color": "blue"},
+        {"from": "n3", "to": "n4", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["n1", 0]}},
+        {"at": {"t": ["n2", 0]}, "notes": {"n2": {"en": "path 1", "ko": "경로 1"}}},
+        {"at": {"t": ["n4", 0]}},
+        {"at": {"t": ["n1", 0]}},
+        {"at": {"t": ["n3", 0]}, "notes": {"n3": {"en": "path 2", "ko": "경로 2"}}},
+        {"at": {"t": ["n4", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Complexity", "ko": "순환 복잡도"},
+      "kind": "solution",
+      "title": {"en": "Cyclomatic complexity", "ko": "순환 복잡도"},
+      "body": [
+        {
+          "en": "V(G) = E - N + 2P. E is the number of edges, N the number of nodes, and P the number of connected components (1 for a single module).",
+          "ko": "V(G) = E - N + 2P. E는 간선 수, N은 노드 수, P는 연결 성분 수(단일 모듈이면 1)이다."
+        },
+        {
+          "en": "This graph has 4 edges and 4 nodes, so V(G) = 4 - 4 + 2 = 2. The value equals the number of independent paths.",
+          "ko": "이 그래프는 간선 4개, 노드 4개이므로 V(G) = 4 - 4 + 2 = 2이다. 이 값이 독립 경로의 수이다."
+        }
+      ],
+      "key": {"en": "V(G) = E - N + 2 for a single module", "ko": "단일 모듈이면 V(G) = E - N + 2"},
+      "metrics": {"v": "4 - 4 + 2 = 2"},
+      "show": ["n1", "n2", "n3", "n4"],
+      "flows": [
+        {"from": "n1", "to": "n2", "color": "orange"},
+        {"from": "n1", "to": "n3", "color": "orange"},
+        {"from": "n2", "to": "n4", "color": "blue"},
+        {"from": "n3", "to": "n4", "color": "green"}
+      ],
+      "frames": [{"notes": {"n1": "N = 4"}}, {"notes": {"n4": "E = 4"}}, {"notes": {"n1": "V(G) = 2"}}]
+    },
+    {
+      "short": {"en": "Control structure", "ko": "제어 구조"},
+      "kind": "solution",
+      "title": {"en": "Control structure testing", "ko": "제어 구조 검사"},
+      "body": [
+        {
+          "en": "Condition testing tests the logical conditions in a module. Loop testing focuses on the loops.",
+          "ko": "조건 검사는 모듈 안의 논리적 조건을 테스트한다. 루프 검사는 반복 구조에 초점을 맞춘다."
+        },
+        {
+          "en": "Data flow testing focuses on where a variable is defined and where it is used.",
+          "ko": "데이터 흐름 검사는 변수가 정의된 위치와 사용된 위치에 초점을 맞춘다."
+        }
+      ],
+      "key": {"en": "Condition, loop, data flow", "ko": "조건 검사, 루프 검사, 데이터 흐름 검사"},
+      "metrics": {"key": {"en": "3 kinds", "ko": "3가지"}},
+      "show": ["x1", "x2", "x3"],
+      "frames": [
+        {"notes": {"x1": "if (c > 30)"}},
+        {"notes": {"x2": "for, while"}},
+        {"notes": {"x3": {"en": "defined → used", "ko": "정의 → 사용"}}}
+      ]
+    },
+    {
+      "short": {"en": "Criteria", "ko": "검증 기준"},
+      "kind": "recap",
+      "title": {"en": "Coverage criteria", "ko": "검증 기준"},
+      "body": [
+        {
+          "en": "Statement: every statement at least once. Branch: every branch at least once.",
+          "ko": "문장 검증은 모든 구문을, 분기 검증은 모든 분기를 한 번 이상 수행한다."
+        },
+        {
+          "en": "Condition: each condition is true at least once and false at least once. Branch/condition: satisfies both.",
+          "ko": "조건 검증은 조건이 참인 경우와 거짓인 경우를 한 번 이상 수행한다. 분기/조건 검증은 분기와 개별 조건을 모두 만족시킨다."
+        }
+      ],
+      "key": {"en": "Statement, branch, condition, branch/condition", "ko": "문장, 분기, 조건, 분기/조건"},
+      "metrics": {"key": {"en": "Test coverage", "ko": "검증 기준"}},
+      "show": ["k1", "k2", "k3", "k4"],
+      "frames": [
+        {"notes": {"k1": {"en": "every line", "ko": "모든 문장"}}},
+        {"notes": {"k2": {"en": "every branch", "ko": "모든 분기"}}},
+        {"notes": {"k3": {"en": "true and false", "ko": "참과 거짓"}}},
+        {"notes": {"k4": {"en": "both", "ko": "둘 다"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A control flow graph has 7 edges and 6 nodes. What is V(G) for this single module?",
+        "ko": "간선 7개, 노드 6개인 단일 모듈의 순환 복잡도는?"
+      },
+      "choices": ["1", "2", "3", "4"],
+      "answer": 2,
+      "why": "7 - 6 + 2 = 3."
+    },
+    {
+      "q": {"en": "Which one is a white box technique?", "ko": "화이트박스 테스트 기법은?"},
+      "choices": [
+        {"en": "Equivalence partitioning", "ko": "동치 분할 검사"},
+        {"en": "Boundary value analysis", "ko": "경계값 분석"},
+        {"en": "Loop testing", "ko": "루프 검사"},
+        {"en": "Comparison testing", "ko": "비교 검사"}
+      ],
+      "answer": 2,
+      "why": {"en": "It is part of control structure testing.", "ko": "제어 구조 검사에 속한다."}
+    }
+  ]
+}

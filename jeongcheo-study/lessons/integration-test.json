@@ -1,0 +1,246 @@
+{
+  "id": "integration-test",
+  "title": {"en": "Integration Test", "ko": "통합 테스트"},
+  "subtitle": {
+    "en": "Join the modules from the top, from the bottom, from both sides, or all at once.",
+    "ko": "위에서, 아래에서, 양쪽에서, 또는 한꺼번에 모듈을 잇기"
+  },
+  "learn": [
+    {"en": "Incremental and non-incremental", "ko": "점진적 방식과 비점진적 방식"},
+    {"en": "Top-down and stubs", "ko": "하향식과 스텁"},
+    {"en": "Bottom-up and drivers", "ko": "상향식과 드라이버"},
+    {"en": "Sandwich and big bang", "ko": "샌드위치와 빅뱅"}
+  ],
+  "metrics": [
+    {"id": "dir", "label": {"en": "Direction", "ko": "방향"}},
+    {"id": "dm", "label": {"en": "Dummy", "ko": "더미 모듈"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "u", "label": {"en": "Unit test", "ko": "단위 테스트"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "in", "label": {"en": "Integration", "ko": "통합 테스트"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "sy", "label": {"en": "System test", "ko": "시스템 테스트"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "m", "label": {"en": "Main", "ko": "제어 모듈"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "a", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "b", "label": {"en": "Member", "ko": "회원"}, "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "a1", "label": {"en": "Pay", "ko": "결제"}, "color": "orange", "x": 0.5, "y": 7},
+    {"id": "a2", "label": {"en": "Stock", "ko": "재고"}, "color": "orange", "x": 4, "y": 3.5},
+    {"id": "s1", "label": {"en": "Stub", "ko": "스텁"}, "color": "gray", "x": 0.5, "y": 7},
+    {"id": "s2", "label": {"en": "Stub", "ko": "스텁"}, "color": "gray", "x": 4, "y": 3.5},
+    {"id": "dr", "label": {"en": "Driver", "ko": "드라이버"}, "color": "gray", "x": 0.5, "y": 3.5},
+    {"id": "d2", "label": {"en": "Driver", "ko": "드라이버"}, "color": "gray", "x": 0, "y": 0}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "red"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Integration test", "ko": "통합 테스트"},
+      "body": [
+        {
+          "en": "Modules that work alone are combined, and errors in the interfaces and interactions between them are found.",
+          "ko": "따로 테스트한 모듈을 결합하면서 모듈 사이의 인터페이스와 상호 작용의 오류를 찾는다."
+        },
+        {
+          "en": "Incremental: join step by step, so errors are easy to locate and fix. Non-incremental (big bang): join everything first, suitable for small software, but errors are hard to locate.",
+          "ko": "점진적 방식은 단계적으로 통합해 오류를 찾고 고치기 쉽다. 비점진적 방식(빅뱅)은 전부 결합한 뒤 테스트하며, 소규모에 알맞지만 장애 위치를 알기 어렵다."
+        }
+      ],
+      "key": {"en": "Incremental: top-down, bottom-up. Non-incremental: big bang.", "ko": "점진적: 하향식, 상향식. 비점진적: 빅뱅"},
+      "metrics": {"key": {"en": "Interface", "ko": "인터페이스"}},
+      "show": ["u", "in", "sy"],
+      "flows": [{"from": "u", "to": "in", "color": "gray"}, {"from": "in", "to": "sy", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["u", 0]}},
+        {"at": {"t": ["in", 0]}, "notes": {"in": {"en": "interface errors", "ko": "인터페이스 오류"}}},
+        {"at": {"t": ["sy", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Top-down", "ko": "하향식"},
+      "kind": "solution",
+      "title": {"en": "Top-down integration", "ko": "하향식 통합 테스트"},
+      "body": [
+        {
+          "en": "Start from the main control module and join downward. Lower modules that are not ready are replaced with stubs.",
+          "ko": "주요 제어 모듈에서 시작해 아래로 통합한다. 아직 개발되지 않은 하위 모듈은 스텁(Stub)으로 대신한다."
+        },
+        {
+          "en": "The order is depth-first or breadth-first. The behavior of the system and its interfaces can be seen early, but many stubs are needed.",
+          "ko": "깊이 우선 또는 너비 우선으로 통합한다. 시스템의 동작과 인터페이스를 일찍 확인할 수 있지만 스텁이 많이 필요하다."
+        }
+      ],
+      "key": {"en": "Top → down, stub", "ko": "상위 → 하위, 스텁"},
+      "metrics": {"dir": {"en": "Down", "ko": "상위 → 하위"}, "dm": {"en": "Stub", "ko": "스텁"}},
+      "show": ["m", "a", "b", "s1", "s2"],
+      "flows": [
+        {"from": "m", "to": "a", "color": "purple"},
+        {"from": "m", "to": "b", "color": "purple"},
+        {"from": "a", "to": "s1", "color": "blue"},
+        {"from": "a", "to": "s2", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t": ["m", 0]}},
+        {"at": {"t": ["a", 0]}},
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "fake lower module", "ko": "가짜 하위 모듈"}}},
+        {"at": {"t": ["s2", 0]}, "notes": {"s2": {"en": "fixed answer", "ko": "정해진 값 반환"}}}
+      ]
+    },
+    {
+      "short": {"en": "Stub", "ko": "스텁"},
+      "kind": "solution",
+      "title": {"en": "What a stub does", "ko": "스텁의 역할"},
+      "body": [
+        {
+          "en": "A stub is a temporary dummy called by the upper module. It only returns a prepared answer, so it is easy to make.",
+          "ko": "스텁은 상위 모듈이 호출하는 임시 더미 모듈이다. 미리 정한 값만 돌려주므로 만들기 쉽다."
+        },
+        {"en": "When the real module is finished, it replaces the stub.", "ko": "실제 모듈이 완성되면 스텁과 바꾼다."}
+      ],
+      "key": {"en": "Stub: is called. It stands in for a lower module.", "ko": "스텁은 호출당하는 쪽, 하위 모듈을 대체"},
+      "metrics": {"dir": {"en": "Down", "ko": "상위 → 하위"}, "dm": {"en": "Stub", "ko": "스텁"}},
+      "show": ["m", "a", "s1", "a2"],
+      "flows": [
+        {"from": "m", "to": "a", "color": "purple"},
+        {"from": "a", "to": "s1", "color": "blue"},
+        {"from": "a", "to": "a2", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t": ["a", 0]}, "notes": {"a": "pay(100)"}},
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "always 'OK'", "ko": "항상 '성공'"}}},
+        {"at": {"t": ["a2", 0]}, "notes": {"a2": {"en": "real module", "ko": "실제 모듈"}}}
+      ]
+    },
+    {
+      "short": {"en": "Bottom-up", "ko": "상향식"},
+      "kind": "solution",
+      "title": {"en": "Bottom-up integration", "ko": "상향식 통합 테스트"},
+      "body": [
+        {
+          "en": "Start from the lowest modules, group them into a cluster, and join upward. Upper modules that are not ready are replaced with a driver.",
+          "ko": "최하위 모듈에서 시작해 클러스터로 묶고 위로 통합한다. 아직 개발되지 않은 상위 모듈은 드라이버(Driver)로 대신한다."
+        },
+        {
+          "en": "Defects of lower modules do not spread upward, but the whole structure cannot be seen early.",
+          "ko": "하위 모듈의 결함이 상위로 퍼지는 것을 막지만, 초기에 전체 구조를 파악하기 어렵다."
+        }
+      ],
+      "key": {"en": "Bottom → up, driver, cluster", "ko": "하위 → 상위, 드라이버, 클러스터"},
+      "metrics": {"dir": {"en": "Up", "ko": "하위 → 상위"}, "dm": {"en": "Driver", "ko": "드라이버"}, "key": {"en": "Cluster", "ko": "클러스터"}},
+      "show": ["dr", "a1", "a2"],
+      "flows": [{"from": "dr", "to": "a1", "color": "gray"}, {"from": "dr", "to": "a2", "color": "gray"}],
+      "frames": [
+        {"notes": {"a1": {"en": "cluster", "ko": "클러스터"}, "a2": {"en": "cluster", "ko": "클러스터"}}},
+        {"at": {"t": ["dr", 0]}, "notes": {"dr": {"en": "fake upper module", "ko": "가짜 상위 모듈"}}},
+        {"at": {"t": ["a1", 0]}},
+        {"at": {"t": ["a2", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Driver", "ko": "드라이버"},
+      "kind": "solution",
+      "title": {"en": "Order of bottom-up integration", "ko": "상향식 통합의 절차"},
+      "body": [
+        {
+          "en": "Combine lower modules into a cluster, write a driver that handles input and output, test the cluster, then remove the driver and move up to the real module.",
+          "ko": "하위 모듈을 클러스터로 결합하고, 입출력을 확인할 드라이버를 작성해 클러스터를 테스트한다. 끝나면 드라이버를 실제 모듈로 바꾸고 위로 올라간다."
+        },
+        {"en": "A driver calls the module and passes test input to it.", "ko": "드라이버는 테스트할 모듈을 호출하고 입력을 전달한다."}
+      ],
+      "key": {"en": "Driver: calls. It stands in for an upper module.", "ko": "드라이버는 호출하는 쪽, 상위 모듈을 대체"},
+      "metrics": {"dir": {"en": "Up", "ko": "하위 → 상위"}, "dm": {"en": "Driver", "ko": "드라이버"}},
+      "show": ["m", "a", "a1", "a2"],
+      "flows": [
+        {"from": "a", "to": "a1", "color": "blue"},
+        {"from": "a", "to": "a2", "color": "blue"},
+        {"from": "m", "to": "a", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["a1", 0]}, "notes": {"a1": {"en": "tested", "ko": "테스트 완료"}}},
+        {"at": {"t": ["a", 0]}, "notes": {"a": {"en": "driver replaced", "ko": "드라이버 교체"}}},
+        {"at": {"t": ["m", 0]}, "notes": {"m": {"en": "joined", "ko": "통합"}}}
+      ]
+    },
+    {
+      "short": {"en": "Sandwich", "ko": "샌드위치"},
+      "kind": "solution",
+      "title": {"en": "Sandwich and big bang", "ko": "샌드위치와 빅뱅"},
+      "body": [
+        {
+          "en": "Sandwich (mixed): bottom-up below and top-down above. Tests run in parallel and save time on large projects, but both stubs and drivers are needed, so it costs more.",
+          "ko": "샌드위치(혼합식)는 아래는 상향식, 위는 하향식으로 진행한다. 병렬 테스트로 시간을 아끼며 대규모 프로젝트에 쓰지만, 스텁과 드라이버가 모두 필요해 비용이 많이 든다."
+        },
+        {
+          "en": "Big bang: all real modules at once, without stubs or drivers. The cause of a failure is hard to isolate.",
+          "ko": "빅뱅은 스텁과 드라이버 없이 실제 모듈을 한꺼번에 테스트한다. 결함을 격리하기 어렵다."
+        }
+      ],
+      "key": {"en": "Sandwich: stub + driver. Big bang: neither.", "ko": "샌드위치는 둘 다, 빅뱅은 둘 다 없음"},
+      "metrics": {"dir": {"en": "Both / at once", "ko": "양방향 / 동시"}, "dm": {"en": "Both / none", "ko": "둘 다 / 없음"}},
+      "show": ["m", "a", "b", "a1", "a2"],
+      "flows": [
+        {"from": "m", "to": "a", "color": "purple"},
+        {"from": "m", "to": "b", "color": "purple"},
+        {"from": "a", "to": "a1", "color": "blue"},
+        {"from": "a", "to": "a2", "color": "blue"}
+      ],
+      "frames": [
+        {"notes": {"m": {"en": "top-down", "ko": "하향식"}, "a1": {"en": "bottom-up", "ko": "상향식"}}},
+        {"notes": {"a": {"en": "meet here", "ko": "가운데에서 만남"}}},
+        {"notes": {"m": {"en": "big bang: all at once", "ko": "빅뱅: 한꺼번에"}}}
+      ]
+    },
+    {
+      "short": {"en": "Recap", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Driver and stub", "ko": "드라이버와 스텁 비교"},
+      "body": [
+        {
+          "en": "Top-down uses stubs because the lower part is missing. Bottom-up uses drivers because the upper part is missing.",
+          "ko": "하향식은 아래가 비어 있으니 스텁을, 상향식은 위가 비어 있으니 드라이버를 쓴다."
+        },
+        {"en": "A driver is relatively hard to implement, and a stub is easy.", "ko": "드라이버는 구현이 비교적 어렵고 스텁은 쉽다."}
+      ],
+      "key": {"en": "Top-down: stub. Bottom-up: driver.", "ko": "하향식은 스텁, 상향식은 드라이버"},
+      "metrics": {"dm": {"en": "Stub, driver", "ko": "스텁, 드라이버"}},
+      "show": ["d2", "a", "s1", "s2"],
+      "flows": [
+        {"from": "d2", "to": "a", "color": "gray"},
+        {"from": "a", "to": "s1", "color": "blue"},
+        {"from": "a", "to": "s2", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t": ["d2", 0]}, "notes": {"d2": {"en": "calls", "ko": "호출하는 쪽"}}},
+        {"at": {"t": ["a", 0]}, "notes": {"a": {"en": "under test", "ko": "테스트 대상"}}},
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "is called", "ko": "호출되는 쪽"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "The lower modules are finished but the upper module is not. What is needed to test them?",
+        "ko": "하위 모듈은 완성되었고 상위 모듈은 아직 없다. 테스트에 필요한 것은?"
+      },
+      "choices": [
+        {"en": "Stub", "ko": "스텁"},
+        {"en": "Driver", "ko": "드라이버"},
+        {"en": "Oracle", "ko": "오라클"},
+        {"en": "Mock data only", "ko": "가짜 데이터만"}
+      ],
+      "answer": 1,
+      "why": {"en": "Something must call the lower modules in place of the upper one.", "ko": "상위 모듈 대신 하위 모듈을 호출해 줄 것이 필요하다."}
+    },
+    {
+      "q": {"en": "Which method uses neither stubs nor drivers?", "ko": "스텁과 드라이버를 모두 쓰지 않는 방식은?"},
+      "choices": [
+        {"en": "Top-down", "ko": "하향식"},
+        {"en": "Bottom-up", "ko": "상향식"},
+        {"en": "Sandwich", "ko": "샌드위치"},
+        {"en": "Big bang", "ko": "빅뱅"}
+      ],
+      "answer": 3,
+      "why": {"en": "All real modules are joined at once.", "ko": "실제 모듈을 한꺼번에 결합한다."}
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "black-box-test",
+  "title": {"en": "Black Box Test", "ko": "블랙박스 테스트"},
+  "subtitle": {"en": "Close the code and check the function against the specification.", "ko": "코드를 덮고 명세서와 기능을 맞춰 보기"},
+  "learn": [
+    {"en": "Equivalence partitioning", "ko": "동치 분할 검사"},
+    {"en": "Boundary value analysis", "ko": "경계값 분석"},
+    {"en": "Cause-effect graphing", "ko": "원인-효과 그래프 검사"},
+    {"en": "Error guessing and comparison testing", "ko": "오류 예측 검사와 비교 검사"}
+  ],
+  "metrics": [{"id": "in", "label": {"en": "Test input", "ko": "테스트 입력"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "i", "label": {"en": "Input", "ko": "입력"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "b", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "o", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "lo", "label": {"en": "Too small", "ko": "0 이하"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "ok", "label": {"en": "Valid", "ko": "유효"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "hi", "label": {"en": "Too big", "ko": "11 이상"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "v0", "label": "0", "color": "red", "x": -4, "y": 2},
+    {"id": "v1", "label": "1", "color": "green", "x": -1.2, "y": 2},
+    {"id": "v2", "label": "10", "color": "green", "x": 1.6, "y": 2},
+    {"id": "v3", "label": "11", "color": "red", "x": 4.4, "y": 2},
+    {"id": "c1", "label": {"en": "Logged in", "ko": "로그인됨"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "c2", "label": {"en": "Item chosen", "ko": "상품 선택"}, "color": "blue", "x": 1, "y": 3},
+    {"id": "c3", "label": {"en": "Button", "ko": "단추 클릭"}, "color": "blue", "x": 4, "y": 2.5},
+    {"id": "ef", "label": {"en": "In the cart", "ko": "장바구니 담김"}, "color": "green", "x": 1, "y": -1.5},
+    {"id": "ov", "label": {"en": "Old version", "ko": "기존 버전"}, "color": "gray", "x": 1.5, "y": 0},
+    {"id": "nv", "label": {"en": "New version", "ko": "새 버전"}, "color": "blue", "x": -2, "y": 3.5},
+    {"id": "cp", "label": {"en": "Compare", "ko": "비교"}, "color": "purple", "x": 1.5, "y": 3.5},
+    {"id": "wh", "label": {"en": "White box", "ko": "화이트박스"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "bl", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Black box test", "ko": "블랙박스 테스트"},
+      "body": [
+        {
+          "en": "It shows that each function works completely, looking at the requirements specification. It is also called functional testing.",
+          "ko": "요구사항 명세를 보면서 각 기능이 완전히 작동하는지 입증하는 테스트이다. 기능 테스트라고도 한다."
+        },
+        {
+          "en": "It is carried out at the interface: only input and output are seen. It finds interface errors, missing functions, performance errors, and start or end errors.",
+          "ko": "소프트웨어 인터페이스에서 입력과 출력만 보며 실시한다. 인터페이스 오류, 누락된 기능, 성능 오류, 시작과 종료 오류를 찾는다."
+        }
+      ],
+      "key": {"en": "Specification-based, functional test", "ko": "명세 기반, 기능 테스트"},
+      "metrics": {"key": {"en": "Function", "ko": "기능"}},
+      "show": ["i", "b", "o"],
+      "flows": [{"from": "i", "to": "b", "color": "orange"}, {"from": "b", "to": "o", "color": "gray"}],
+      "frames": [
+        {"at": {"t": ["i", 0]}},
+        {"at": {"t": ["b", 0]}, "notes": {"b": {"en": "inside unknown", "ko": "내부는 모름"}}},
+        {"at": {"r": ["o", 0]}, "notes": {"o": {"en": "as specified?", "ko": "명세와 같은가"}}}
+      ]
+    },
+    {
+      "short": {"en": "Partitioning", "ko": "동치 분할"},
+      "kind": "solution",
+      "title": {"en": "Equivalence partitioning", "ko": "동치 분할 검사"},
+      "body": [
+        {
+          "en": "Divide the input into valid and invalid groups and choose a representative value from each.",
+          "ko": "입력 자료를 타당한 값과 그렇지 않은 값의 그룹으로 나누고, 그룹마다 대표값을 골라 테스트한다."
+        },
+        {
+          "en": "If a quantity from 1 to 10 can be ordered, three values are enough: one below, one inside, one above.",
+          "ko": "1개부터 10개까지 주문할 수 있다면 범위 아래, 안, 위에서 하나씩 세 값이면 된다."
+        }
+      ],
+      "key": {"en": "One representative value from each group", "ko": "그룹마다 대표값 하나"},
+      "metrics": {"in": "-3, 5, 20", "key": {"en": "Group", "ko": "그룹"}},
+      "show": ["lo", "ok", "hi"],
+      "frames": [
+        {"at": {"t": ["lo", 0]}, "notes": {"lo": {"en": "-3: reject", "ko": "-3: 거부"}}},
+        {"at": {"t": ["ok", 0]}, "notes": {"ok": {"en": "5: accept", "ko": "5: 허용"}}},
+        {"at": {"t": ["hi", 0]}, "notes": {"hi": {"en": "20: reject", "ko": "20: 거부"}}}
+      ]
+    },
+    {
+      "short": {"en": "Boundary", "ko": "경계값"},
+      "kind": "solution",
+      "title": {"en": "Boundary value analysis", "ko": "경계값 분석"},
+      "body": [
+        {
+          "en": "Defects are more likely at the edges of a group than in the middle, so test the boundary values. It supplements equivalence partitioning.",
+          "ko": "결함은 그룹의 가운데보다 경계에서 나올 확률이 높으므로 경계값을 테스트한다. 동치 분할을 보완한 기법이다."
+        },
+        {
+          "en": "For 1 to 10, test 0, 1, 10, and 11. Writing < instead of <= is found here.",
+          "ko": "1부터 10까지라면 0, 1, 10, 11을 넣는다. <=를 <로 잘못 쓴 오류가 여기서 드러난다."
+        }
+      ],
+      "key": {"en": "The edge and just outside it", "ko": "경계와 그 바로 바깥"},
+      "metrics": {"in": "0, 1, 10, 11", "key": {"en": "Edge", "ko": "경계"}},
+      "show": ["v0", "v1", "v2", "v3"],
+      "frames": [
+        {"at": {"t": ["v0", 0]}, "notes": {"v0": {"en": "reject", "ko": "거부"}}},
+        {"at": {"t": ["v1", 0]}, "notes": {"v1": {"en": "accept", "ko": "허용"}}},
+        {"at": {"t": ["v2", 0]}, "notes": {"v2": {"en": "accept", "ko": "허용"}}},
+        {"at": {"t": ["v3", 0]}, "notes": {"v3": {"en": "reject", "ko": "거부"}}}
+      ]
+    },
+    {
+      "short": {"en": "Cause-effect", "ko": "원인-효과"},
+      "kind": "solution",
+      "title": {"en": "Cause-effect graphing", "ko": "원인-효과 그래프 검사"},
+      "body": [
+        {
+          "en": "Analyze systematically the relations between inputs and the situations that affect the output, and choose the most useful test cases.",
+          "ko": "입력 데이터 사이의 관계와 출력에 영향을 주는 상황을 체계적으로 분석해 효용성이 높은 테스트 케이스를 고른다."
+        },
+        {
+          "en": "Here the effect 'the item is in the cart' occurs only when all three causes hold.",
+          "ko": "여기서 '장바구니에 담김'이라는 효과는 세 원인이 모두 참일 때만 일어난다."
+        }
+      ],
+      "key": {"en": "Cause = input condition, effect = output", "ko": "원인 = 입력 조건, 효과 = 출력"},
+      "metrics": {"key": {"en": "Combination", "ko": "조건의 조합"}},
+      "show": ["c1", "c2", "c3", "ef"],
+      "flows": [
+        {"from": "c1", "to": "ef", "color": "blue"},
+        {"from": "c2", "to": "ef", "color": "blue"},
+        {"from": "c3", "to": "ef", "color": "blue"}
+      ],
+      "frames": [
+        {"notes": {"c1": {"en": "true", "ko": "참"}}},
+        {"notes": {"c1": {"en": "true", "ko": "참"}, "c2": {"en": "true", "ko": "참"}}},
+        {"notes": {"c1": {"en": "true", "ko": "참"}, "c2": {"en": "true", "ko": "참"}, "c3": {"en": "true", "ko": "참"}}},
+        {"at": {"r": ["ef", 0]}, "notes": {"ef": {"en": "effect", "ko": "효과"}}}
+      ]
+    },
+    {
+      "short": {"en": "Error guessing", "ko": "오류 예측"},
+      "kind": "solution",
+      "title": {"en": "Error guessing", "ko": "오류 예측 검사"},
+      "body": [
+        {
+          "en": "Test with past experience and intuition. It is a supplementary technique that finds errors other techniques miss.",
+          "ko": "과거의 경험이나 감각으로 테스트한다. 다른 기법으로 찾기 어려운 오류를 찾아내는 보충적인 기법이다."
+        },
+        {
+          "en": "For example, an empty value, a very long name, or pressing the button twice.",
+          "ko": "빈 값, 아주 긴 이름, 단추를 두 번 누르는 경우가 예이다."
+        }
+      ],
+      "key": {"en": "Experience and intuition, supplementary", "ko": "경험과 감각, 보충적 검사"},
+      "metrics": {"in": "'' , 0, null", "key": {"en": "Experience", "ko": "경험"}},
+      "show": ["i", "b", "o"],
+      "flows": [{"from": "i", "to": "b", "color": "orange"}, {"from": "b", "to": "o", "color": "gray"}],
+      "frames": [
+        {"at": {"t": ["i", 0]}, "notes": {"i": {"en": "empty value", "ko": "빈 값"}}},
+        {"at": {"t": ["b", 0]}},
+        {"at": {"r": ["o", 0]}, "notes": {"o": {"en": "error found", "ko": "오류 발견"}}}
+      ]
+    },
+    {
+      "short": {"en": "Comparison", "ko": "비교"},
+      "kind": "solution",
+      "title": {"en": "Comparison testing", "ko": "비교 검사"},
+      "body": [
+        {
+          "en": "Give several versions of a program the same test data and check whether the outputs are the same.",
+          "ko": "같은 테스트 자료를 여러 버전의 프로그램에 입력하고 같은 결과가 나오는지 테스트한다."
+        },
+        {"en": "It is useful when a payment module is replaced with a new one.", "ko": "결제 모듈을 새것으로 바꿀 때처럼 교체 전후를 비교할 때 쓴다."}
+      ],
+      "key": {"en": "Same input, several versions, same output?", "ko": "같은 입력, 여러 버전, 같은 출력인지"},
+      "metrics": {"in": {"en": "Same data", "ko": "같은 자료"}, "key": {"en": "Versions", "ko": "여러 버전"}},
+      "show": ["ov", "nv", "cp"],
+      "flows": [{"from": "ov", "to": "cp", "color": "gray"}, {"from": "nv", "to": "cp", "color": "blue"}],
+      "frames": [
+        {"notes": {"ov": {"en": "pay 100", "ko": "100원 결제"}, "nv": {"en": "pay 100", "ko": "100원 결제"}}},
+        {"at": {"r": ["cp", 0]}, "notes": {"cp": {"en": "same?", "ko": "같은가"}}}
+      ]
+    },
+    {
+      "short": {"en": "Compare", "ko": "비교 정리"},
+      "kind": "recap",
+      "title": {"en": "White box and black box", "ko": "화이트박스와 블랙박스 비교"},
+      "body": [
+        {
+          "en": "White box: inside, code, structure. Basis path testing and control structure testing.",
+          "ko": "화이트박스는 내부 동작, 코드, 구조가 대상이다. 기초 경로 검사, 제어 구조 검사가 있다."
+        },
+        {
+          "en": "Black box: function, requirements, user's position. Equivalence partitioning, boundary value, cause-effect, error guessing, comparison.",
+          "ko": "블랙박스는 기능, 요구사항, 사용자 입장이 대상이다. 동치 분할, 경계값, 원인-효과, 오류 예측, 비교 검사가 있다."
+        }
+      ],
+      "key": {"en": "Path, loop, condition, data flow → white. The rest → black.", "ko": "경로, 루프, 조건, 데이터 흐름은 화이트박스, 나머지는 블랙박스"},
+      "metrics": {"key": {"en": "Code / function", "ko": "코드 / 기능"}},
+      "show": ["wh", "bl"],
+      "frames": [
+        {"notes": {"wh": {"en": "path, control", "ko": "경로, 제어 구조"}}},
+        {"notes": {"bl": {"en": "partition, boundary", "ko": "분할, 경계값"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Scores from 0 to 100 are valid. Which set is boundary value analysis?", "ko": "0점부터 100점까지 유효할 때 경계값 분석의 입력은?"},
+      "choices": ["-50, 50, 150", "-1, 0, 100, 101", "10, 20, 30, 40", "50"],
+      "answer": 1,
+      "why": {"en": "The edges and the values just outside them.", "ko": "경계와 그 바로 바깥의 값이다."}
+    },
+    {
+      "q": {"en": "Which one is not a black box technique?", "ko": "블랙박스 테스트 기법이 아닌 것은?"},
+      "choices": [
+        {"en": "Cause-effect graphing", "ko": "원인-효과 그래프"},
+        {"en": "Error guessing", "ko": "오류 예측"},
+        {"en": "Data flow testing", "ko": "데이터 흐름 검사"},
+        {"en": "Comparison testing", "ko": "비교 검사"}
+      ],
+      "answer": 2,
+      "why": {"en": "It looks at variables in the code, so it is white box.", "ko": "코드 속 변수를 보므로 화이트박스이다."}
+    }
+  ]
+}

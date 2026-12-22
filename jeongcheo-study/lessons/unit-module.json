@@ -1,0 +1,243 @@
+{
+  "id": "unit-module",
+  "title": {"en": "Unit Modules and Modularization", "ko": "단위 모듈과 모듈화"},
+  "subtitle": {
+    "en": "Split a big problem, hide the details, build small parts, and test each one.",
+    "ko": "큰 문제를 나누고, 세부를 감추고, 작은 부품을 만들어 하나씩 시험한다"
+  },
+  "learn": [
+    {"en": "Unit module and how it is implemented", "ko": "단위 모듈의 개념과 구현 과정"},
+    {"en": "Divide and conquer", "ko": "분할과 정복"},
+    {"en": "Information hiding and data abstraction", "ko": "정보은닉과 자료 추상화"},
+    {"en": "White box and black box unit tests", "ko": "화이트박스와 블랙박스 단위 테스트"}
+  ],
+  "metrics": [
+    {"id": "in", "label": {"en": "Input", "ko": "입력"}},
+    {"id": "out", "label": {"en": "Output", "ko": "결과"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "ca", "label": {"en": "Caller", "ko": "호출 모듈"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "um", "label": {"en": "Unit module", "ko": "단위 모듈"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "up", "label": {"en": "Upper function", "ko": "상위 기능"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "sp", "label": {"en": "Spec", "ko": "기능 명세서"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "io", "label": {"en": "Input, output", "ko": "입출력 기능"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "al", "label": {"en": "Algorithm", "ko": "알고리즘"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "bp", "label": {"en": "Big problem", "ko": "큰 문제"}, "color": "red", "x": -4, "y": 2},
+    {"id": "s1", "label": {"en": "Part 1", "ko": "부분 1"}, "color": "blue", "x": 0.4, "y": -1},
+    {"id": "s2", "label": {"en": "Part 2", "ko": "부분 2"}, "color": "blue", "x": -0.6, "y": 4.4},
+    {"id": "cb", "label": {"en": "Whole answer", "ko": "전체 해답"}, "color": "green", "x": 4.2, "y": 2},
+    {"id": "us", "label": {"en": "Other module", "ko": "다른 모듈"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "if", "label": {"en": "Interface", "ko": "인터페이스"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "hd", "label": {"en": "Inside", "ko": "내부 구현"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "cu", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "ac", "label": {"en": "Account", "ko": "계좌"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "dt", "label": {"en": "Data", "ko": "내부 자료"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "wb", "label": {"en": "White box", "ko": "화이트박스"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "bb", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8},
+    {"id": "pl", "label": {"en": "Plan", "ko": "코딩 계획"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "cd", "label": {"en": "Coding", "ko": "코딩"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "cm", "label": {"en": "Compile", "ko": "컴파일"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "ts", "label": {"en": "Code test", "ko": "코드 테스트"}, "color": "green", "x": 4.4, "y": 2}
+  ],
+  "tokens": [
+    {"id": "v", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "c", "label": {"en": "code", "ko": "코드"}, "color": "blue"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Unit module", "ko": "단위 모듈"},
+      "kind": "idea",
+      "title": {"en": "Unit module", "ko": "단위 모듈"},
+      "body": [
+        {
+          "en": "A unit module implements one single action of the software. It starts when it receives a value from a user or another module.",
+          "ko": "단위 모듈은 소프트웨어의 여러 동작 중 한 가지 동작을 수행하는 기능을 모듈로 만든 것이다. 사용자나 다른 모듈에서 값을 받아 시작한다."
+        },
+        {
+          "en": "It can be compiled independently, called by or inserted into other modules, and combined into a larger function.",
+          "ko": "독립적으로 컴파일할 수 있고, 다른 모듈에서 호출하거나 삽입할 수 있으며, 결합해 더 큰 기능을 만든다."
+        }
+      ],
+      "key": {"en": "One module, one action, compiled on its own", "ko": "한 모듈은 한 가지 동작, 독립적인 컴파일 가능"},
+      "metrics": {"in": {"en": "Value", "ko": "전달받은 값"}, "key": {"en": "One action", "ko": "한 가지 동작"}},
+      "show": ["ca", "um", "up"],
+      "flows": [{"from": "ca", "to": "um", "color": "gray"}, {"from": "um", "to": "up", "color": "blue"}],
+      "frames": [
+        {"at": {"v": ["ca", 0]}},
+        {"at": {"v": ["um", 0]}, "notes": {"um": {"en": "starts here", "ko": "여기서 시작"}}},
+        {"at": {"v": ["up", 0]}, "notes": {"up": {"en": "combined", "ko": "결합"}}}
+      ]
+    },
+    {
+      "short": {"en": "Three steps", "ko": "구현 과정"},
+      "kind": "solution",
+      "title": {"en": "Implementing a unit module", "ko": "단위 모듈의 구현 과정"},
+      "body": [
+        {
+          "en": "First write the unit function specification: abstract the system, divide it into functions, and arrange them in a hierarchy with information hiding in mind.",
+          "ko": "먼저 단위 기능 명세서를 쓴다. 시스템을 추상화하고 기능별로 나누어 계층으로 구조화하며, 정보은닉을 고려한다."
+        },
+        {
+          "en": "Next implement input and output in the defined data format (CLI, GUI). Then implement the algorithm and check that it matches the user's request.",
+          "ko": "다음으로 명세서의 데이터 형식에 따라 입출력 기능을 구현한다(CLI, GUI 연동). 마지막으로 알고리즘을 구현하고 사용자의 요구와 맞는지 확인한다."
+        }
+      ],
+      "key": {"en": "Specification → input and output → algorithm", "ko": "단위 기능 명세서 → 입출력 기능 → 알고리즘"},
+      "metrics": {"out": {"en": "Module", "ko": "모듈"}},
+      "show": ["sp", "io", "al"],
+      "flows": [{"from": "sp", "to": "io", "color": "orange"}, {"from": "io", "to": "al", "color": "blue"}],
+      "frames": [
+        {"notes": {"sp": {"en": "what to build", "ko": "무엇을 만들지"}}},
+        {"notes": {"io": "CLI, GUI"}},
+        {"notes": {"al": {"en": "matches the request?", "ko": "요구와 일치하는지"}}}
+      ]
+    },
+    {
+      "short": {"en": "Divide, conquer", "ko": "분할과 정복"},
+      "kind": "solution",
+      "title": {"en": "Divide and conquer", "ko": "분할과 정복"},
+      "body": [
+        {
+          "en": "Divide: split a big problem into parts of about equal size that are solved independently. Conquer: solve each part, usually by recursion. Combine: put the answers together.",
+          "ko": "Divide는 큰 문제를 크기가 고르고 서로 독립인 부분 문제로 나누는 단계이다. Conquer는 부분 문제를 각각, 보통 재귀로 해결한다. Combine은 해답을 합친다."
+        },
+        {
+          "en": "Each module can be tested and debugged separately, so development time gets shorter.",
+          "ko": "모듈마다 따로 테스트하고 디버깅할 수 있어 개발 시간이 줄어든다."
+        }
+      ],
+      "key": "Divide → Conquer → Combine",
+      "metrics": {"key": {"en": "3 stages", "ko": "3단계"}},
+      "show": ["bp", "s1", "s2", "cb"],
+      "flows": [
+        {"from": "bp", "to": "s1", "color": "red"},
+        {"from": "bp", "to": "s2", "color": "red"},
+        {"from": "s1", "to": "cb", "color": "blue"},
+        {"from": "s2", "to": "cb", "color": "blue"}
+      ],
+      "frames": [{"notes": {"bp": "Divide"}}, {"notes": {"s1": "Conquer", "s2": "Conquer"}}, {"notes": {"cb": "Combine"}}]
+    },
+    {
+      "short": {"en": "Hiding", "ko": "정보은닉"},
+      "kind": "solution",
+      "title": {"en": "Information hiding", "ko": "정보은닉"},
+      "body": [
+        {
+          "en": "Modules that are difficult or likely to change are hidden from the other modules.",
+          "ko": "어렵거나 바뀔 가능성이 큰 모듈을 다른 모듈로부터 감춘다."
+        },
+        {
+          "en": "As long as the interface stays the same, the inside can be changed or a new module added without affecting the whole system.",
+          "ko": "모듈 사이의 인터페이스가 그대로이면 안쪽을 바꾸거나 새 모듈을 더해도 시스템 전체에 영향이 가지 않는다."
+        }
+      ],
+      "key": {"en": "Change the inside, keep the interface.", "ko": "내부는 바꿔도 인터페이스는 유지한다."},
+      "metrics": {"key": {"en": "Interface", "ko": "인터페이스"}},
+      "show": ["us", "if", "hd"],
+      "flows": [{"from": "us", "to": "if", "color": "gray"}, {"from": "if", "to": "hd", "color": "purple"}],
+      "frames": [
+        {"at": {"v": ["us", 0]}},
+        {"at": {"v": ["if", 0]}, "notes": {"if": {"en": "unchanged", "ko": "그대로"}}},
+        {"at": {"v": ["if", 0]}, "notes": {"hd": {"en": "replaced", "ko": "교체"}}}
+      ]
+    },
+    {
+      "short": {"en": "Abstraction", "ko": "자료 추상화"},
+      "kind": "solution",
+      "title": {"en": "Data abstraction", "ko": "자료 추상화"},
+      "body": [
+        {
+          "en": "Data and the operations on it are defined together, and the way the data is represented is hidden inside.",
+          "ko": "자료와 그 자료에 적용할 오퍼레이션을 함께 정의하고, 자료구조의 표현은 안에 감춘다."
+        },
+        {
+          "en": "The user of an account only knows deposit and withdraw, not how the balance is stored.",
+          "ko": "계좌를 쓰는 쪽은 입금과 출금만 알면 되고, 잔액을 어떻게 저장하는지는 몰라도 된다."
+        }
+      ],
+      "key": {"en": "Show only the minimum needed to use the data.", "ko": "사용에 필요한 최소한의 정보만 드러낸다."},
+      "metrics": {"in": "deposit()", "key": {"en": "Data + operations", "ko": "자료 + 연산"}},
+      "show": ["cu", "ac", "dt"],
+      "flows": [{"from": "cu", "to": "ac", "color": "green"}, {"from": "ac", "to": "dt", "color": "purple"}],
+      "frames": [
+        {"notes": {"cu": "deposit()"}},
+        {"notes": {"ac": "deposit(), withdraw()"}},
+        {"notes": {"dt": {"en": "not visible", "ko": "보이지 않음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Unit test", "ko": "단위 테스트"},
+      "kind": "solution",
+      "title": {"en": "Unit module test", "ko": "단위 모듈 테스트"},
+      "body": [
+        {
+          "en": "A white box test examines the inside: the logical paths of the source code, from the developer's viewpoint.",
+          "ko": "화이트박스 테스트는 내부를 본다. 소스코드의 논리적인 경로를 개발자 관점에서 시험한다."
+        },
+        {
+          "en": "A black box test checks whether the function works and matches the requirements without knowing the inside, from the user's viewpoint. A unit test cannot find system-level errors.",
+          "ko": "블랙박스 테스트는 내부를 모르는 상태에서 기능이 요구사항대로 작동하는지 사용자 관점에서 확인한다. 단위 테스트로는 시스템 수준의 오류를 찾을 수 없다."
+        }
+      ],
+      "key": {"en": "White box: inside, developer. Black box: function, user.", "ko": "화이트박스는 내부와 개발자, 블랙박스는 기능과 사용자"},
+      "metrics": {"key": {"en": "Inside / function", "ko": "내부 / 기능"}},
+      "show": ["wb", "bb"],
+      "frames": [
+        {"notes": {"wb": {"en": "every logical path", "ko": "논리 경로"}}},
+        {"notes": {"bb": {"en": "input and output only", "ko": "입력과 출력만"}}}
+      ]
+    },
+    {
+      "short": {"en": "Recap", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "Order of work and independence", "ko": "구현 단계의 작업 절차와 독립성"},
+      "body": [
+        {
+          "en": "The implementation stage goes through coding plan, coding, compile, and code test.",
+          "ko": "구현 단계는 코딩 계획, 코딩, 컴파일, 코드 테스트의 순서로 진행한다."
+        },
+        {
+          "en": "Good modules are independent: low coupling, high cohesion, and as little interaction as possible.",
+          "ko": "좋은 모듈은 독립성이 높다. 결합도는 낮추고 응집도는 높이며 모듈 사이의 상호 작용을 최소화한다."
+        }
+      ],
+      "key": {"en": "Low coupling, high cohesion", "ko": "낮은 결합도, 높은 응집도"},
+      "metrics": {"out": {"en": "Tested code", "ko": "테스트된 코드"}, "key": {"en": "Independence", "ko": "독립성"}},
+      "show": ["pl", "cd", "cm", "ts"],
+      "flows": [
+        {"from": "pl", "to": "cd", "color": "gray"},
+        {"from": "cd", "to": "cm", "color": "blue"},
+        {"from": "cm", "to": "ts", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"c": ["pl", 0]}},
+        {"at": {"c": ["cd", 0]}},
+        {"at": {"c": ["cm", 0]}},
+        {"at": {"c": ["ts", 0]}, "notes": {"ts": {"en": "works alone", "ko": "단독 실행"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "What is the last stage of divide and conquer?", "ko": "분할과 정복의 마지막 단계는?"},
+      "choices": ["Divide", "Conquer", "Combine", "Compile"],
+      "answer": 2,
+      "why": {"en": "The answers of the parts are put together into the whole answer.", "ko": "부분 해답을 합쳐 전체 해답을 만든다."}
+    },
+    {
+      "q": {
+        "en": "A tester checks only inputs and outputs and does not know the source code. Which test is this?",
+        "ko": "소스코드를 모르는 채 입력과 출력만 확인하는 테스트는?"
+      },
+      "choices": [
+        {"en": "White box test", "ko": "화이트박스 테스트"},
+        {"en": "Black box test", "ko": "블랙박스 테스트"},
+        {"en": "Compile", "ko": "컴파일"},
+        {"en": "Path test", "ko": "경로 테스트"}
+      ],
+      "answer": 1,
+      "why": {"en": "The inside is treated as a closed box.", "ko": "내부를 들여다보지 않는 상자로 다룬다."}
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "id": "configuration-management",
+  "title": {"en": "Configuration Management", "ko": "형상 관리"},
+  "subtitle": {"en": "Which outputs do we track, who approves a change, and how do we prove it?", "ko": "무엇을 관리하고, 누가 변경을 승인하며, 어떻게 확인하는가"},
+  "learn": [
+    {"en": "Configuration item and baseline", "ko": "형상 항목과 베이스라인"},
+    {"en": "Configuration control board (CCB)", "ko": "형상 통제 위원회(CCB)"},
+    {"en": "Identification, control, audit, status accounting", "ko": "식별, 통제, 감사, 기록과 보고"}
+  ],
+  "metrics": [
+    {"id": "q", "label": {"en": "Question", "ko": "질문"}},
+    {"id": "who", "label": {"en": "Who", "ko": "담당"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "dc", "label": {"en": "Documents", "ko": "문서"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "sr", "label": {"en": "Source code", "ko": "소스코드"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "cm", "label": {"en": "Configuration", "ko": "형상 관리"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "o1", "label": {"en": "Fixed bug", "ko": "고친 오류"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "o2", "label": {"en": "No history", "ko": "이력 없음"}, "color": "gray", "x": 0, "y": 1.8},
+    {"id": "o3", "label": {"en": "Bug again", "ko": "오류 재발"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "rq", "label": {"en": "Change request", "ko": "변경 요청"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "cb", "label": "CCB", "color": "purple", "x": 0, "y": 1.8},
+    {"id": "bl", "label": {"en": "Baseline", "ko": "베이스라인"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "p1", "label": {"en": "Identify", "ko": "식별"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "p2", "label": {"en": "Control", "ko": "통제"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "p3", "label": {"en": "Audit", "ko": "감사"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "p4", "label": {"en": "Record", "ko": "기록/보고"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "i1", "label": "Project ID", "color": "blue", "x": -4, "y": 2},
+    {"id": "i2", "label": "Doc ID", "color": "green", "x": -1.2, "y": 2},
+    {"id": "i3", "label": "Version ID", "color": "orange", "x": 1.6, "y": 2},
+    {"id": "i4", "label": "Draft ID", "color": "gray", "x": 4.4, "y": 2},
+    {"id": "c1", "label": {"en": "Review", "ko": "요청 검토"}, "color": "orange", "x": -5.2, "y": 2},
+    {"id": "c2", "label": {"en": "Document", "ko": "문서화"}, "color": "blue", "x": -2.4, "y": 2},
+    {"id": "c3", "label": {"en": "Track, test", "ko": "추적, 테스트"}, "color": "gray", "x": 0.4, "y": 2},
+    {"id": "c4", "label": {"en": "Approve", "ko": "승인"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "c5", "label": {"en": "Release", "ko": "배포"}, "color": "green", "x": 6, "y": 2}
+  ],
+  "tokens": [
+    {"id": "c", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "r", "label": {"en": "report", "ko": "보고서"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Configuration management", "ko": "형상 관리"},
+      "body": [
+        {
+          "en": "Configuration management tracks and controls changes to every document and piece of code produced during development.",
+          "ko": "형상 관리는 개발 단계에서 생성되는 모든 문서와 코드의 변경 사항을 체계적으로 추적하고 통제하는 활동이다."
+        },
+        {
+          "en": "Outputs chosen for management are called configuration items: requirements and design specifications, test designs, plans, source code.",
+          "ko": "관리 대상으로 선정한 산출물을 형상 항목(Configuration Item)이라 한다. 요구사항 명세서, 설계 명세서, 테스트 설계서, 각종 계획서, 소스코드가 있다."
+        }
+      ],
+      "key": {"en": "Not only code: documents are configuration items too.", "ko": "코드뿐 아니라 문서도 형상 항목이다."},
+      "metrics": {"q": {"en": "What to track", "ko": "무엇을 관리하나"}, "key": {"en": "Configuration item", "ko": "형상 항목"}},
+      "show": ["cm", "dc", "sr"],
+      "flows": [{"from": "dc", "to": "cm", "color": "blue"}, {"from": "sr", "to": "cm", "color": "green"}],
+      "frames": [
+        {"notes": {"dc": {"en": "requirements, design", "ko": "요구사항, 설계"}}},
+        {"notes": {"sr": {"en": "source, test code", "ko": "소스, 테스트 코드"}}},
+        {"notes": {"cm": {"en": "track and control", "ko": "추적과 통제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Why", "ko": "필요성"},
+      "kind": "problem",
+      "title": {"en": "Why it is needed", "ko": "형상 관리가 필요한 이유"},
+      "body": [
+        {
+          "en": "Without it, a fixed bug comes back, a file disappears, and the source and the executable do not match.",
+          "ko": "형상 관리가 없으면 고친 오류가 다시 나타나고, 쓰던 파일이 사라지며, 원시 코드와 실행 코드의 버전이 맞지 않는다."
+        },
+        {
+          "en": "Software is invisible, so progress is hard to see. Configuration management gives it visibility and traceability.",
+          "ko": "소프트웨어는 눈에 보이지 않아 진행 상황을 알기 어렵다. 형상 관리는 가시성과 추적 가능성을 준다."
+        }
+      ],
+      "key": {"en": "It gives visibility and traceability.", "ko": "가시성과 추적 가능성을 확보한다."},
+      "metrics": {"q": {"en": "Who changed it?", "ko": "누가 바꿨나"}, "key": {"en": "Visibility", "ko": "가시성"}},
+      "show": ["o1", "o2", "o3"],
+      "flows": [{"from": "o1", "to": "o2", "color": "green"}, {"from": "o2", "to": "o3", "color": "red"}],
+      "frames": [
+        {"at": {"c": ["o1", 0]}, "notes": {"o1": {"en": "fixed", "ko": "수정 완료"}}},
+        {"at": {"c": ["o2", 0]}, "notes": {"o2": {"en": "overwritten", "ko": "덮어씀"}}},
+        {"at": {"c": ["o3", 0]}, "notes": {"o3": {"en": "the old bug", "ko": "예전 오류"}}}
+      ]
+    },
+    {
+      "short": {"en": "Baseline", "ko": "베이스라인"},
+      "kind": "idea",
+      "title": {"en": "Baseline", "ko": "베이스라인"},
+      "body": [
+        {
+          "en": "A baseline is a set of configuration items that has been approved at a certain point and can serve as one complete output.",
+          "ko": "베이스라인(기준선)은 특정 시점에 승인되어 하나의 완전한 산출물로 쓸 수 있는 형상 항목의 집합이다."
+        },
+        {
+          "en": "It is the foundation for further development and can be changed only through the formal change control procedure.",
+          "ko": "이후 개발의 기초가 되며, 공식적인 변경 통제 절차를 거쳐야만 바꿀 수 있다."
+        }
+      ],
+      "key": {"en": "Changed only through formal change control", "ko": "공식 변경 통제 절차로만 변경"},
+      "metrics": {"q": {"en": "What is the reference?", "ko": "기준은 무엇인가"}, "key": {"en": "Baseline", "ko": "베이스라인"}},
+      "show": ["rq", "cb", "bl"],
+      "flows": [{"from": "rq", "to": "cb", "color": "orange"}, {"from": "cb", "to": "bl", "color": "purple"}],
+      "frames": [
+        {"notes": {"bl": {"en": "approved version", "ko": "승인된 버전"}}},
+        {"at": {"c": ["rq", 0]}, "notes": {"bl": {"en": "locked", "ko": "잠김"}}},
+        {"at": {"c": ["cb", 0]}, "notes": {"cb": {"en": "formal procedure", "ko": "공식 절차"}}}
+      ]
+    },
+    {
+      "short": "CCB",
+      "kind": "solution",
+      "title": {"en": "Configuration control board", "ko": "형상 통제 위원회"},
+      "body": [
+        {
+          "en": "The CCB accepts or rejects changes to configuration items. It is made up of people affected by the change: project, configuration, quality, and technical managers, and the customer.",
+          "ko": "형상 통제 위원회(CCB)는 형상 항목의 변경을 수락하거나 거절한다. 프로젝트 관리자, 형상, 품질, 기술 담당자, 고객처럼 변경의 영향을 받는 사람들로 구성한다."
+        },
+        {
+          "en": "It decides the configuration items and the baseline, and reviews and approves change requests. It does not write code.",
+          "ko": "형상 항목과 베이스라인 수립 여부를 정하고 변경 요청을 검토해 승인한다. 코드를 작성하는 조직이 아니다."
+        }
+      ],
+      "key": {"en": "The CCB decides. Developers write the code.", "ko": "CCB는 결정하고, 코드는 개발자가 작성한다."},
+      "metrics": {
+        "q": {"en": "Accept or reject?", "ko": "수락인가 거절인가"},
+        "who": {"en": "CCB", "ko": "형상 통제 위원회"},
+        "key": {"en": "Approval", "ko": "승인"}
+      },
+      "show": ["rq", "cb", "bl"],
+      "flows": [{"from": "rq", "to": "cb", "color": "orange"}, {"from": "cb", "to": "bl", "color": "purple"}],
+      "frames": [
+        {"at": {"c": ["rq", 0]}},
+        {"at": {"c": ["cb", 0]}, "notes": {"cb": {"en": "review", "ko": "검토"}}},
+        {"at": {"c": ["bl", 0]}, "notes": {"bl": {"en": "updated", "ko": "갱신"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure", "ko": "절차"},
+      "kind": "solution",
+      "title": {"en": "The four activities", "ko": "형상 관리 절차"},
+      "body": [
+        {
+          "en": "After a plan is made: identification, control, audit, and status accounting.",
+          "ko": "계획을 세운 뒤 형상 식별, 형상 통제, 형상 감사, 형상 기록과 보고를 수행한다."
+        },
+        {
+          "en": "Identification is the most basic activity: without knowing what the items are, nothing can be controlled.",
+          "ko": "가장 기본이 되는 활동은 식별이다. 대상이 무엇인지 알아야 통제할 수 있다."
+        }
+      ],
+      "key": {"en": "Identify → control → audit → record and report", "ko": "식별 → 통제 → 감사 → 기록/보고"},
+      "metrics": {"key": {"en": "4 activities", "ko": "활동 4가지"}},
+      "show": ["p1", "p2", "p3", "p4"],
+      "flows": [
+        {"from": "p1", "to": "p2", "color": "blue"},
+        {"from": "p2", "to": "p3", "color": "purple"},
+        {"from": "p3", "to": "p4", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"p1": {"en": "what", "ko": "무엇을"}}},
+        {"notes": {"p2": {"en": "approve changes", "ko": "변경 승인"}}},
+        {"notes": {"p3": {"en": "correct?", "ko": "정확한가"}}},
+        {"notes": {"p4": {"en": "tell everyone", "ko": "상태 공유"}}}
+      ]
+    },
+    {
+      "short": {"en": "Identification", "ko": "식별"},
+      "kind": "solution",
+      "title": {"en": "Configuration identification", "ko": "형상 식별"},
+      "body": [
+        {
+          "en": "Select the outputs that need change control and give each an ID and management number so that it can be traced.",
+          "ko": "변경 통제가 필요한 산출물을 골라 ID와 관리번호를 붙여 추적할 수 있게 한다."
+        },
+        {
+          "en": "The identifier is used as the file name, so the kind and version of a document can be seen from its name.",
+          "ko": "식별자를 파일명으로 쓰므로 이름만 보고 문서의 종류와 버전을 알 수 있다."
+        }
+      ],
+      "key": {"en": "Project ID, document ID, version ID, draft ID", "ko": "프로젝트, 문서, 버전, 초안 ID"},
+      "metrics": {
+        "q": {"en": "What is it called?", "ko": "이름은 무엇인가"},
+        "who": {"en": "Project manager", "ko": "프로젝트 관리자"},
+        "key": {"en": "ID", "ko": "식별자"}
+      },
+      "show": ["i1", "i2", "i3", "i4"],
+      "flows": [
+        {"from": "i1", "to": "i2", "color": "blue"},
+        {"from": "i2", "to": "i3", "color": "green"},
+        {"from": "i3", "to": "i4", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"i1": "SHOP"}},
+        {"notes": {"i2": "SRS"}},
+        {"notes": {"i3": "v1.2"}},
+        {"notes": {"i4": {"en": "draft 3", "ko": "초안 3"}}}
+      ]
+    },
+    {
+      "short": {"en": "Control", "ko": "통제"},
+      "kind": "solution",
+      "title": {"en": "Configuration control", "ko": "형상 통제"},
+      "body": [
+        {
+          "en": "Requests are reviewed, approved ones are documented, tracked, and tested, and the tested change is approved and released.",
+          "ko": "변경 요청을 검토하고, 승인되면 문서화해 추적하고 테스트한다. 테스트를 거친 변경을 승인해 반영하고 배포한다."
+        },
+        {"en": "It is carried out through the CCB and protects the baseline.", "ko": "CCB의 운영을 통해 이루어지며 기준선을 지킨다."}
+      ],
+      "key": {"en": "Review → document → track → test → approve → document and release", "ko": "요청 검토 → 문서화 → 추적 → 테스트 → 승인 → 문서화와 배포"},
+      "metrics": {
+        "q": {"en": "Is the change proper?", "ko": "적절한 변경인가"},
+        "who": {"en": "CCB", "ko": "형상 통제 위원회"},
+        "key": {"en": "Change control", "ko": "변경 통제"}
+      },
+      "show": ["c1", "c2", "c3", "c4", "c5"],
+      "flows": [
+        {"from": "c1", "to": "c2", "color": "orange"},
+        {"from": "c2", "to": "c3", "color": "blue"},
+        {"from": "c3", "to": "c4", "color": "gray"},
+        {"from": "c4", "to": "c5", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"c": ["c1", 0]}},
+        {"at": {"c": ["c2", 0]}},
+        {"at": {"c": ["c3", 0]}},
+        {"at": {"c": ["c4", 0]}},
+        {"at": {"c": ["c5", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Audit, record", "ko": "감사, 기록"},
+      "kind": "recap",
+      "title": {"en": "Audit and status accounting", "ko": "형상 감사와 기록/보고"},
+      "body": [
+        {
+          "en": "An audit evaluates the integrity of the baseline. A third party, not the developer or maintainer, checks it objectively.",
+          "ko": "형상 감사는 기준선의 무결성을 평가한다. 개발자나 유지보수 담당자가 아닌 제3자가 객관적으로 확인한다."
+        },
+        {
+          "en": "Status accounting records what happened, who did it, when, and what it affected, and reports it regularly.",
+          "ko": "형상 기록/보고는 무슨 일이, 누구에 의해, 언제 일어났고 무엇에 영향을 주었는지 기록해 주기적으로 보고한다."
+        }
+      ],
+      "key": {"en": "Audit: third party, integrity. Record: what, who, when, effect.", "ko": "감사는 제3자와 무결성, 기록은 무엇을, 누가, 언제, 영향"},
+      "metrics": {"who": {"en": "Third party / manager", "ko": "제3자 / 형상 담당자"}, "key": {"en": "Integrity", "ko": "무결성"}},
+      "show": ["p1", "p2", "p3", "p4"],
+      "flows": [
+        {"from": "p1", "to": "p2", "color": "blue"},
+        {"from": "p2", "to": "p3", "color": "purple"},
+        {"from": "p3", "to": "p4", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"p3": {"en": "third party", "ko": "제3자"}}},
+        {"at": {"r": ["p3", 0]}, "notes": {"p3": {"en": "integrity", "ko": "무결성 확인"}}},
+        {"at": {"r": ["p4", 0]}, "notes": {"p4": {"en": "who, when, what", "ko": "누가, 언제, 무엇을"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which activity has a third party evaluate the integrity of the baseline?", "ko": "제3자가 기준선의 무결성을 평가하는 활동은?"},
+      "choices": [
+        {"en": "Identification", "ko": "형상 식별"},
+        {"en": "Control", "ko": "형상 통제"},
+        {"en": "Audit", "ko": "형상 감사"},
+        {"en": "Status accounting", "ko": "형상 기록/보고"}
+      ],
+      "answer": 2,
+      "why": {"en": "Neither developers nor maintainers audit their own work.", "ko": "개발자나 유지보수 담당자가 스스로 감사하지 않는다."}
+    },
+    {
+      "q": {"en": "Which is not a role of the CCB?", "ko": "CCB의 역할이 아닌 것은?"},
+      "choices": [
+        {"en": "Approve a change", "ko": "변경 승인"},
+        {"en": "Decide the baseline", "ko": "베이스라인 수립 결정"},
+        {"en": "Fix the source code", "ko": "소스코드 직접 수정"},
+        {"en": "Review a request", "ko": "변경 요청 검토"}
+      ],
+      "answer": 2,
+      "why": {"en": "That is the work of the developer.", "ko": "개발자가 하는 일이다."}
+    }
+  ]
+}

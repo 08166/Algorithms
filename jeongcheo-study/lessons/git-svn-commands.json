@@ -1,0 +1,196 @@
+{
+  "id": "git-svn-commands",
+  "title": {"en": "Git and SVN Commands", "ko": "Git과 SVN 주요 명령어"},
+  "subtitle": {
+    "en": "Follow one file through the working folder, the staging area, and the repositories.",
+    "ko": "파일 하나가 작업 폴더에서 원격 저장소까지 가는 길"
+  },
+  "learn": [
+    "add, commit, push",
+    {"en": "fetch and pull", "ko": "fetch와 pull"},
+    "branch, checkout, merge",
+    "SVN: import, checkout, commit, update"
+  ],
+  "metrics": [{"id": "cmd", "label": {"en": "Command", "ko": "명령어"}}, {"id": "to", "label": {"en": "Moves to", "ko": "도착하는 곳"}}],
+  "nodes": [
+    {"id": "wd", "label": {"en": "Working folder", "ko": "작업 폴더"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "st", "label": {"en": "Staging", "ko": "스테이징"}, "color": "orange", "x": -1.2, "y": 2},
+    {"id": "lo", "label": {"en": "Local", "ko": "지역 저장소"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "re", "label": {"en": "Remote", "ko": "원격 저장소"}, "color": "purple", "x": 4.4, "y": 2},
+    {"id": "m1", "label": "main", "color": "blue", "x": -3.4, "y": 1.2},
+    {"id": "m2", "label": "commit 2", "color": "blue", "x": -0.2, "y": 1.2},
+    {"id": "b1", "label": "feature", "color": "green", "x": 0.2, "y": 5},
+    {"id": "m3", "label": {"en": "merge", "ko": "병합"}, "color": "purple", "x": 4, "y": 1.2},
+    {"id": "im", "label": {"en": "My folder", "ko": "내 폴더"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "sr", "label": {"en": "SVN server", "ko": "SVN 서버"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "wc", "label": {"en": "Working copy", "ko": "작업 사본"}, "color": "blue", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "f", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
+    {"id": "n", "label": {"en": "new code", "ko": "새 코드"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": "init, clone",
+      "kind": "idea",
+      "title": {"en": "Getting a repository: init, clone", "ko": "저장소 만들기: init, clone"},
+      "body": [
+        {
+          "en": "init creates a new local repository. clone copies an existing remote repository, history included.",
+          "ko": "init은 새 지역 저장소를 만든다. clone은 이미 있는 원격 저장소를 이력까지 복사해 내려받는다."
+        },
+        {"en": "remote registers the address of a remote repository.", "ko": "remote는 원격 저장소의 주소를 등록할 때 쓴다."}
+      ],
+      "key": {"en": "init: new. clone: copy. remote: register.", "ko": "init은 새로 만들기, clone은 복사, remote는 원격 등록"},
+      "metrics": {"cmd": "init, clone, remote", "to": {"en": "Local", "ko": "지역 저장소"}},
+      "show": ["wd", "lo", "re"],
+      "flows": [{"from": "re", "to": "lo", "color": "purple"}],
+      "frames": [
+        {"notes": {"lo": "git init"}},
+        {"at": {"f": ["re", 0]}, "notes": {"re": "git clone"}},
+        {"at": {"f": ["lo", 0]}, "notes": {"lo": {"en": "copied", "ko": "복사됨"}}}
+      ]
+    },
+    {
+      "short": "add, commit",
+      "kind": "solution",
+      "title": {"en": "add and commit", "ko": "add와 commit"},
+      "body": [
+        {
+          "en": "add puts the changed files into the staging area. commit saves what is staged into the local repository.",
+          "ko": "add는 변경한 파일을 스테이징 영역에 올린다. commit은 올라간 내용을 지역 저장소에 저장한다."
+        },
+        {"en": "Until this point nothing has been sent to the remote.", "ko": "여기까지는 원격 저장소에 아무것도 전달되지 않는다."}
+      ],
+      "key": {"en": "add → staging, commit → local", "ko": "add는 스테이징으로, commit은 지역 저장소로"},
+      "metrics": {"cmd": "add, commit", "to": {"en": "Local", "ko": "지역 저장소"}},
+      "show": ["wd", "st", "lo", "re"],
+      "flows": [{"from": "wd", "to": "st", "color": "gray"}, {"from": "st", "to": "lo", "color": "orange"}],
+      "frames": [
+        {"at": {"f": ["wd", 0]}, "notes": {"wd": {"en": "modified", "ko": "수정"}}},
+        {"at": {"f": ["st", 0]}, "notes": {"st": "git add"}},
+        {"at": {"f": ["lo", 0]}, "notes": {"lo": "git commit"}},
+        {"at": {"f": ["lo", 0]}, "notes": {"re": {"en": "not yet", "ko": "아직 없음"}}}
+      ]
+    },
+    {
+      "short": "push",
+      "kind": "solution",
+      "title": {"en": "push", "ko": "push"},
+      "body": [
+        {
+          "en": "push uploads local commits to the remote repository so that others can receive them.",
+          "ko": "push는 지역 저장소의 커밋을 원격 저장소에 올려 다른 사람이 받을 수 있게 한다."
+        },
+        {"en": "The order is always add, commit, push.", "ko": "순서는 언제나 add, commit, push이다."}
+      ],
+      "key": "add → commit → push",
+      "metrics": {"cmd": "push", "to": {"en": "Remote", "ko": "원격 저장소"}},
+      "show": ["wd", "st", "lo", "re"],
+      "flows": [
+        {"from": "wd", "to": "st", "color": "gray"},
+        {"from": "st", "to": "lo", "color": "orange"},
+        {"from": "lo", "to": "re", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"f": ["wd", 0]}},
+        {"at": {"f": ["st", 0]}, "notes": {"st": "git add"}},
+        {"at": {"f": ["lo", 0]}, "notes": {"lo": "git commit"}},
+        {"at": {"f": ["re", 0]}, "notes": {"re": "git push"}}
+      ]
+    },
+    {
+      "short": "fetch, pull",
+      "kind": "solution",
+      "title": {"en": "fetch and pull", "ko": "fetch와 pull"},
+      "body": [
+        {
+          "en": "fetch only downloads new commits from the remote. My working files do not change.",
+          "ko": "fetch는 원격 저장소의 새 커밋을 받아 오기만 한다. 작업 중인 파일은 바뀌지 않는다."
+        },
+        {"en": "pull downloads them and merges them right away.", "ko": "pull은 받아 온 뒤 바로 병합까지 한다."}
+      ],
+      "key": "pull = fetch + merge",
+      "metrics": {"cmd": "fetch, pull", "to": {"en": "Local / working folder", "ko": "지역 / 작업 폴더"}},
+      "show": ["wd", "lo", "re"],
+      "flows": [{"from": "re", "to": "lo", "color": "purple"}, {"from": "lo", "to": "wd", "color": "blue"}],
+      "frames": [
+        {"at": {"n": ["re", 0]}},
+        {"at": {"n": ["lo", 0]}, "notes": {"lo": "git fetch"}},
+        {"at": {"n": ["lo", 0]}, "notes": {"wd": {"en": "unchanged", "ko": "그대로"}}},
+        {"at": {"n": ["wd", 0]}, "notes": {"wd": "git pull"}}
+      ]
+    },
+    {
+      "short": "branch, merge",
+      "kind": "solution",
+      "title": {"en": "branch, checkout, merge", "ko": "branch, checkout, merge"},
+      "body": [
+        {
+          "en": "branch creates a new line of work and checkout moves to it. The main line is not affected.",
+          "ko": "branch는 새 작업 줄기를 만들고, checkout은 그 브랜치로 이동한다. 메인 줄기에는 영향이 없다."
+        },
+        {"en": "merge joins the given branch into the current branch.", "ko": "merge는 지정한 브랜치를 현재 브랜치에 병합한다."}
+      ],
+      "key": {"en": "Create → move → merge into the current branch", "ko": "만들기 → 이동 → 현재 브랜치에 병합"},
+      "metrics": {"cmd": "branch, checkout, merge", "to": {"en": "Current branch", "ko": "현재 브랜치"}},
+      "show": ["m1", "m2", "b1", "m3"],
+      "flows": [
+        {"from": "m1", "to": "m2", "color": "blue"},
+        {"from": "m1", "to": "b1", "color": "green"},
+        {"from": "m2", "to": "m3", "color": "blue"},
+        {"from": "b1", "to": "m3", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"m1": "git branch feature"}},
+        {"at": {"n": ["b1", 0]}, "notes": {"b1": "git checkout feature"}},
+        {"at": {"n": ["m3", 0]}, "notes": {"m3": "git merge feature"}}
+      ]
+    },
+    {
+      "short": "SVN",
+      "kind": "recap",
+      "title": {"en": "SVN commands", "ko": "SVN 주요 명령어"},
+      "body": [
+        {
+          "en": "import stores the first source in an empty repository. checkout brings files to my workspace. commit reflects my changes on the server directly. update synchronizes my workspace with the latest version.",
+          "ko": "import는 비어 있는 서버 저장소에 처음 소스를 저장한다. checkout은 저장소의 파일을 작업 공간으로 가져온다. commit은 변경을 곧바로 서버에 반영한다. update는 작업 공간을 최신 버전과 맞춘다."
+        },
+        {
+          "en": "diff shows the difference between versions, info shows file information, and merge joins work from another directory.",
+          "ko": "diff는 버전 사이의 차이를, info는 파일 정보를 보여 준다. merge는 다른 디렉터리의 작업을 합친다."
+        }
+      ],
+      "key": {"en": "Git commit → local. SVN commit → server.", "ko": "Git의 commit은 지역 저장소로, SVN의 commit은 서버로"},
+      "metrics": {"cmd": "import, checkout, commit, update", "to": {"en": "Server", "ko": "서버"}},
+      "show": ["im", "sr", "wc"],
+      "flows": [{"from": "im", "to": "sr", "color": "gray"}, {"from": "sr", "to": "wc", "color": "purple"}],
+      "frames": [
+        {"at": {"f": ["im", 0]}, "notes": {"im": "svn import"}},
+        {"at": {"f": ["sr", 0]}},
+        {"at": {"f": ["wc", 0]}, "notes": {"wc": "svn checkout"}},
+        {"at": {"f": ["sr", 0]}, "notes": {"sr": "svn commit"}},
+        {"at": {"n": ["wc", 0]}, "notes": {"wc": "svn update"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which command stores staged changes in the local repository?", "ko": "스테이징된 변경을 지역 저장소에 저장하는 명령어는?"},
+      "choices": ["add", "commit", "push", "fetch"],
+      "answer": 1,
+      "why": {"en": "push is needed to send it to the remote.", "ko": "원격 저장소에 보내려면 push가 필요하다."}
+    },
+    {
+      "q": {"en": "What is the difference between fetch and pull?", "ko": "fetch와 pull의 차이는?"},
+      "choices": [
+        {"en": "fetch also merges", "ko": "fetch는 병합까지 한다"},
+        {"en": "pull also merges", "ko": "pull은 병합까지 한다"},
+        {"en": "fetch uploads", "ko": "fetch는 업로드한다"},
+        {"en": "There is none", "ko": "차이가 없다"}
+      ],
+      "answer": 1,
+      "why": {"en": "pull is fetch followed by merge.", "ko": "pull은 fetch 다음에 merge를 이어서 한다."}
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "id": "test-case-oracle",
+  "title": {"en": "Test Cases, Oracles, Scenarios", "ko": "테스트 케이스, 오라클, 시나리오"},
+  "subtitle": {"en": "What to put in, what should come out, and how we know it is right.", "ko": "무엇을 넣고, 무엇이 나와야 하며, 맞는지 어떻게 아는가"},
+  "learn": [
+    {"en": "Test case and its components", "ko": "테스트 케이스와 구성 요소"},
+    {"en": "Four test oracles", "ko": "테스트 오라클 4종"},
+    {"en": "Test scenario and environment", "ko": "테스트 시나리오와 테스트 환경"}
+  ],
+  "metrics": [{"id": "cov", "label": {"en": "Range", "ko": "검증 범위"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "i", "label": {"en": "Input", "ko": "입력값"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "s", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "e", "label": {"en": "Expected", "ko": "예상 결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "w1", "label": {"en": "Plan review", "ko": "계획 검토"}, "color": "gray", "x": -5.2, "y": 2},
+    {"id": "w2", "label": {"en": "Risk", "ko": "위험 평가"}, "color": "red", "x": -2.4, "y": 2},
+    {"id": "w3", "label": {"en": "Structure", "ko": "구조 설계"}, "color": "blue", "x": 0.4, "y": 2},
+    {"id": "w4", "label": {"en": "Define", "ko": "케이스 정의"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "w5", "label": {"en": "Run", "ko": "수행"}, "color": "green", "x": 6, "y": 2},
+    {"id": "ac", "label": {"en": "Actual", "ko": "실제 결과"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "cp", "label": {"en": "Compare", "ko": "비교"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "or", "label": {"en": "Oracle", "ko": "오라클"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "o1", "label": {"en": "True", "ko": "참"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "o2", "label": {"en": "Consistent", "ko": "일관성 검사"}, "color": "blue", "x": 0.4, "y": -1.2},
+    {"id": "o3", "label": {"en": "Sampling", "ko": "샘플링"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "o4", "label": {"en": "Heuristic", "ko": "휴리스틱"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "c1", "label": {"en": "Case 1", "ko": "케이스 1"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "c2", "label": {"en": "Case 2", "ko": "케이스 2"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": {"en": "Case 3", "ko": "케이스 3"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "sw", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "vm", "label": {"en": "Virtual", "ko": "가상 시스템"}, "color": "purple", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "v", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Test case", "ko": "테스트 케이스"},
+      "kind": "idea",
+      "title": {"en": "Test case", "ko": "테스트 케이스"},
+      "body": [
+        {
+          "en": "A test case is a specification of a test item made up of designed input values, execution conditions, and expected results. It is a product of specification-based testing.",
+          "ko": "테스트 케이스는 설계된 입력값, 실행 조건, 기대 결과로 이루어진 테스트 항목의 명세서이다. 명세 기반 테스트의 설계 산출물이다."
+        },
+        {"en": "Writing it at the design stage prevents errors and saves effort.", "ko": "설계 단계에 미리 작성하면 오류를 막고 테스트 수행의 낭비를 줄인다."}
+      ],
+      "key": {"en": "Input + condition + expected result", "ko": "입력값 + 실행 조건 + 기대 결과"},
+      "metrics": {"key": {"en": "Expected result", "ko": "기대 결과"}},
+      "show": ["i", "s", "e"],
+      "flows": [{"from": "i", "to": "s", "color": "orange"}, {"from": "s", "to": "e", "color": "blue"}],
+      "frames": [
+        {"at": {"v": ["i", 0]}, "notes": {"i": "2, 3"}},
+        {"at": {"v": ["s", 0]}, "notes": {"s": {"en": "add", "ko": "더하기"}}},
+        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "should be 5", "ko": "5가 나와야 함"}}}
+      ]
+    },
+    {
+      "short": {"en": "Procedure", "ko": "작성 절차"},
+      "kind": "solution",
+      "title": {"en": "Writing test cases", "ko": "테스트 케이스 작성 절차"},
+      "body": [
+        {
+          "en": "Review the plan and collect material, assess risk and set priorities, define the test requirements, design the structure and method, define the cases, check their validity, and run them.",
+          "ko": "테스트 계획 검토와 자료 확보, 위험 평가와 우선순위 결정, 테스트 요구사항 정의, 구조 설계와 방법 결정, 케이스 정의, 타당성 확인과 유지보수, 테스트 수행의 순서이다."
+        },
+        {"en": "Exceptional situations such as wrong input or overload need cases too.", "ko": "잘못된 입력, 과부하 같은 예외 상황도 케이스로 만든다."}
+      ],
+      "key": {
+        "en": "Review → priority → requirements → structure → define → validate → run",
+        "ko": "계획 검토 → 우선순위 → 요구사항 → 구조 설계 → 정의 → 타당성 확인 → 수행"
+      },
+      "metrics": {"key": {"en": "Reusable", "ko": "재사용성"}},
+      "show": ["w1", "w2", "w3", "w4", "w5"],
+      "flows": [
+        {"from": "w1", "to": "w2", "color": "gray"},
+        {"from": "w2", "to": "w3", "color": "red"},
+        {"from": "w3", "to": "w4", "color": "blue"},
+        {"from": "w4", "to": "w5", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"v": ["w1", 0]}},
+        {"at": {"v": ["w2", 0]}, "notes": {"w2": {"en": "priority", "ko": "우선순위"}}},
+        {"at": {"v": ["w3", 0]}},
+        {"at": {"v": ["w4", 0]}, "notes": {"w4": {"en": "check validity", "ko": "타당성 확인"}}},
+        {"at": {"v": ["w5", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Components", "ko": "구성 요소"},
+      "kind": "solution",
+      "title": {"en": "Components of a test case", "ko": "테스트 케이스의 구성 요소"},
+      "body": [
+        {
+          "en": "ISO/IEC/IEEE 29119-3 lists the identifier, test item, input specification, output specification, environmental needs, special procedure requirement, and interface dependencies.",
+          "ko": "ISO/IEC/IEEE 29119-3에서는 식별자, 테스트 항목, 입력 명세, 출력 명세, 환경 설정, 특수 절차 요구, 의존성 기술을 든다."
+        },
+        {
+          "en": "The output specification is the expected result. The dependency is the relation between test cases.",
+          "ko": "출력 명세는 기대 결과를, 의존성 기술은 테스트 케이스 사이의 관계를 적는다."
+        }
+      ],
+      "key": {"en": "Identifier, item, input, output, environment, procedure, dependency", "ko": "식별자, 항목, 입력, 출력, 환경, 절차, 의존성"},
+      "metrics": {"key": "ISO/IEC/IEEE 29119-3"},
+      "show": ["i", "s", "e"],
+      "flows": [{"from": "i", "to": "s", "color": "orange"}, {"from": "s", "to": "e", "color": "blue"}],
+      "frames": [
+        {"notes": {"i": {"en": "input spec", "ko": "입력 명세"}}},
+        {"notes": {"s": {"en": "item, environment", "ko": "항목, 환경"}}},
+        {"notes": {"e": {"en": "output spec", "ko": "출력 명세"}}}
+      ]
+    },
+    {
+      "short": {"en": "Oracle", "ko": "오라클"},
+      "kind": "idea",
+      "title": {"en": "Test oracle", "ko": "테스트 오라클"},
+      "body": [
+        {
+          "en": "A test oracle is a means of judging whether a test result is true or false. It compares the result with a true value defined in advance.",
+          "ko": "테스트 오라클은 테스트 결과가 참인지 거짓인지 판단하기 위해 미리 정의한 참값과 비교하는 기법이다."
+        },
+        {
+          "en": "Without it, we only know that something came out, not that it is right.",
+          "ko": "오라클이 없으면 결과가 나왔다는 것만 알고 맞는지는 알 수 없다."
+        }
+      ],
+      "key": {"en": "Oracle = the reference for true or false", "ko": "오라클 = 참과 거짓을 가르는 기준"},
+      "metrics": {"key": {"en": "True value", "ko": "참값"}},
+      "show": ["ac", "cp", "or"],
+      "flows": [{"from": "ac", "to": "cp", "color": "blue"}, {"from": "or", "to": "cp", "color": "green"}],
+      "frames": [
+        {"at": {"r": ["ac", 0]}, "notes": {"ac": "5"}},
+        {"at": {"r": ["cp", 0]}, "notes": {"or": "5"}},
+        {"at": {"r": ["cp", 0]}, "notes": {"cp": {"en": "match: pass", "ko": "일치: 통과"}}}
+      ]
+    },
+    {
+      "short": {"en": "Kinds", "ko": "오라클 종류"},
+      "kind": "solution",
+      "title": {"en": "Four oracles", "ko": "오라클의 종류"},
+      "body": [
+        {
+          "en": "True: gives the right result for every input, so it can detect every error. Consistent: checks that the result is the same before and after a change.",
+          "ko": "참(True) 오라클은 모든 입력값에 대해 기대 결과를 주므로 발생한 오류를 모두 검출한다. 일관성 검사 오라클은 변경 전과 후의 결과가 같은지 확인한다."
+        },
+        {
+          "en": "Sampling: gives expected results only for some selected inputs. Heuristic: improves sampling, giving right results for some inputs and an estimate for the rest.",
+          "ko": "샘플링 오라클은 선정한 몇몇 입력값에 대해서만 기대 결과를 준다. 휴리스틱 오라클은 샘플링을 개선해 몇몇 값은 정확히, 나머지는 추정으로 처리한다."
+        }
+      ],
+      "key": {
+        "en": "True: all. Sampling: some. Heuristic: some + estimate. Consistent: before = after.",
+        "ko": "참은 전부, 샘플링은 일부, 휴리스틱은 일부+추정, 일관성은 전후 비교"
+      },
+      "metrics": {"cov": {"en": "All / some", "ko": "전부 / 일부"}},
+      "show": ["o1", "o2", "o3", "o4"],
+      "frames": [
+        {"notes": {"o1": {"en": "every input", "ko": "모든 입력값"}}},
+        {"notes": {"o2": {"en": "before = after", "ko": "변경 전후 동일"}}},
+        {"notes": {"o3": {"en": "some inputs", "ko": "일부 입력값"}}},
+        {"notes": {"o4": {"en": "some + estimate", "ko": "일부 + 추정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Scenario", "ko": "시나리오"},
+      "kind": "solution",
+      "title": {"en": "Test scenario", "ko": "테스트 시나리오"},
+      "body": [
+        {
+          "en": "A test scenario is a set of test cases that describes the order in which they run.",
+          "ko": "테스트 시나리오는 여러 테스트 케이스의 집합으로, 케이스의 동작 순서를 기술한 문서이다."
+        },
+        {
+          "en": "Write scenarios separately by system, module, and item, based on the requirements and design documents.",
+          "ko": "시스템별, 모듈별, 항목별로 나누어 작성하고, 고객의 요구사항과 설계 문서를 토대로 한다."
+        }
+      ],
+      "key": {"en": "Case: one item. Scenario: the order of the cases.", "ko": "케이스는 항목 하나, 시나리오는 케이스들의 순서"},
+      "metrics": {"key": {"en": "Order", "ko": "순서"}},
+      "show": ["c1", "c2", "c3"],
+      "flows": [{"from": "c1", "to": "c2", "color": "orange"}, {"from": "c2", "to": "c3", "color": "orange"}],
+      "frames": [
+        {"at": {"v": ["c1", 0]}, "notes": {"c1": {"en": "log in", "ko": "로그인"}}},
+        {"at": {"v": ["c2", 0]}, "notes": {"c2": {"en": "add to cart", "ko": "장바구니 담기"}}},
+        {"at": {"v": ["c3", 0]}, "notes": {"c3": {"en": "pay", "ko": "결제"}}}
+      ]
+    },
+    {
+      "short": {"en": "Environment", "ko": "환경"},
+      "kind": "recap",
+      "title": {"en": "Test environment", "ko": "테스트 환경 구축"},
+      "body": [
+        {
+          "en": "Prepare hardware, software, and a network that are the same as or similar to the real system, because the environment strongly affects the result.",
+          "ko": "실제 운영 시스템과 같거나 비슷한 사양의 하드웨어, 소프트웨어, 네트워크를 갖춘다. 환경이 결과에 큰 영향을 주기 때문이다."
+        },
+        {
+          "en": "When a separate physical environment is difficult, use virtual machines, the cloud, and VLANs.",
+          "ko": "물리적으로 독립된 환경을 만들기 어려우면 가상 머신, 클라우드, VLAN을 이용한다."
+        }
+      ],
+      "key": {"en": "Hardware, software, virtual system", "ko": "하드웨어 기반, 소프트웨어 기반, 가상 시스템 기반"},
+      "metrics": {"key": {"en": "Similar to production", "ko": "운영 환경과 유사"}},
+      "show": ["hw", "sw", "vm"],
+      "flows": [{"from": "hw", "to": "sw", "color": "gray"}, {"from": "sw", "to": "vm", "color": "blue"}],
+      "frames": [
+        {"notes": {"hw": {"en": "server, network", "ko": "서버, 네트워크"}}},
+        {"notes": {"sw": {"en": "app and data", "ko": "앱과 데이터"}}},
+        {"notes": {"vm": "VM, VLAN"}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which oracle gives exact results for some inputs and estimates the rest?",
+        "ko": "일부 입력값은 정확히, 나머지는 추정으로 처리하는 오라클은?"
+      },
+      "choices": [
+        {"en": "True", "ko": "참"},
+        {"en": "Consistent", "ko": "일관성 검사"},
+        {"en": "Sampling", "ko": "샘플링"},
+        {"en": "Heuristic", "ko": "휴리스틱"}
+      ],
+      "answer": 3,
+      "why": {"en": "It improves the sampling oracle with estimation.", "ko": "샘플링 오라클에 추정을 더해 개선한 것이다."}
+    },
+    {
+      "q": {"en": "What describes the order in which several test cases run?", "ko": "여러 테스트 케이스의 동작 순서를 기술한 것은?"},
+      "choices": [
+        {"en": "Test oracle", "ko": "테스트 오라클"},
+        {"en": "Test scenario", "ko": "테스트 시나리오"},
+        {"en": "Test environment", "ko": "테스트 환경"},
+        {"en": "Test data", "ko": "테스트 데이터"}
+      ],
+      "answer": 1,
+      "why": {"en": "A scenario is a set of cases put in order.", "ko": "시나리오는 케이스를 순서대로 엮은 집합이다."}
+    }
+  ]
+}

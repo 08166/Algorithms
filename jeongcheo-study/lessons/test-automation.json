@@ -1,0 +1,243 @@
+{
+  "id": "test-automation",
+  "title": {"en": "Test Automation and Harness", "ko": "테스트 자동화와 테스트 하네스"},
+  "subtitle": {
+    "en": "Tools that repeat the test for us, and the parts that make a module testable.",
+    "ko": "테스트를 대신 반복하는 도구와, 모듈을 시험할 수 있게 해 주는 부품"
+  },
+  "learn": [
+    {"en": "Tools for each test stage", "ko": "테스트 단계별 자동화 도구"},
+    {"en": "Data-driven and keyword-driven", "ko": "데이터 주도와 키워드 주도"},
+    {"en": "Parts of a test harness", "ko": "테스트 하네스의 구성 요소"},
+    {"en": "Unit test frameworks", "ko": "단위 테스트 지원 도구"}
+  ],
+  "metrics": [{"id": "tool", "label": {"en": "Tool", "ko": "도구"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "p1", "label": {"en": "Plan", "ko": "계획"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "p2", "label": {"en": "Design", "ko": "분석, 설계"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "p3", "label": {"en": "Execute", "ko": "수행"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "p4", "label": {"en": "Manage", "ko": "관리"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "k1", "label": {"en": "Static", "ko": "정적 분석"}, "color": "gray", "x": -3, "y": 1.5},
+    {"id": "k2", "label": {"en": "Execution", "ko": "테스트 실행"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "k3", "label": {"en": "Performance", "ko": "성능 테스트"}, "color": "red", "x": 0.4, "y": 4.2},
+    {"id": "k4", "label": {"en": "Control", "ko": "테스트 통제"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "sh", "label": {"en": "Spreadsheet", "ko": "스프레드시트"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "sc", "label": {"en": "Script", "ko": "스크립트"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "ap", "label": {"en": "App", "ko": "애플리케이션"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "tc", "label": {"en": "Test case", "ko": "테스트 케이스"}, "color": "orange", "x": -4, "y": 2},
+    {"id": "dr", "label": {"en": "Driver", "ko": "드라이버"}, "color": "gray", "x": -1.2, "y": 2},
+    {"id": "mo", "label": {"en": "Target", "ko": "대상 모듈"}, "color": "blue", "x": 1.6, "y": 2},
+    {"id": "st", "label": {"en": "Stub", "ko": "스텁"}, "color": "gray", "x": 4.4, "y": 2},
+    {"id": "su", "label": {"en": "Test suite", "ko": "테스트 슈트"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "sp", "label": {"en": "Test script", "ko": "테스트 스크립트"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "mk", "label": {"en": "Mock object", "ko": "목 오브젝트"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "j1", "label": "JUnit", "color": "orange", "x": -3, "y": 1.5},
+    {"id": "j2", "label": "NUnit", "color": "purple", "x": 0.4, "y": -1.2},
+    {"id": "j3", "label": "XCTest", "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "j4", "label": "Selenium", "color": "green", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [
+    {"id": "t", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Automation", "ko": "자동화"},
+      "kind": "idea",
+      "title": {"en": "Test automation", "ko": "테스트 자동화 도구"},
+      "body": [
+        {
+          "en": "Repeated test work is given to tools to improve consistency and productivity.",
+          "ko": "반복되는 테스트 과정을 도구로 자동화해 일관성과 생산성을 높인다."
+        },
+        {
+          "en": "Advantages: shorter time, less manpower, objective evaluation. Disadvantages: training, effort to apply it to each stage, purchase and maintenance cost.",
+          "ko": "장점은 시간 단축, 인력 비용 절감, 객관적인 평가 기준이다. 단점은 도구 교육, 단계별 적용에 드는 노력, 구매와 유지 비용이다."
+        }
+      ],
+      "key": {"en": "Choose a suitable tool for each case, not one tool for everything.", "ko": "모든 과정에 같은 도구가 아니라 상황에 맞는 도구를 고른다."},
+      "metrics": {"key": {"en": "Consistency", "ko": "일관성"}},
+      "show": ["sh", "sc", "ap"],
+      "flows": [{"from": "sh", "to": "sc", "color": "green"}, {"from": "sc", "to": "ap", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["sh", 0]}},
+        {"at": {"t": ["sc", 0]}, "notes": {"sc": {"en": "again and again", "ko": "반복 실행"}}},
+        {"at": {"r": ["ap", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "By stage", "ko": "단계별"},
+      "kind": "solution",
+      "title": {"en": "Tools by test stage", "ko": "테스트 단계별 도구"},
+      "body": [
+        {
+          "en": "Plan: requirements management. Analysis and design: test case generation.",
+          "ko": "계획 단계는 요구사항 관리 도구, 분석 및 설계 단계는 테스트 케이스 생성 도구를 쓴다."
+        },
+        {
+          "en": "Execution: test automation, static analysis, dynamic analysis, performance test, monitoring. Management: coverage analysis, configuration management, defect tracking.",
+          "ko": "수행 단계는 테스트 자동화, 정적 분석, 동적 분석, 성능 테스트, 모니터링 도구를, 관리 단계는 커버리지 분석, 형상 관리, 결함 추적 도구를 쓴다."
+        }
+      ],
+      "key": {"en": "Requirements → test cases → execution → tracking", "ko": "요구사항 관리 → 케이스 생성 → 실행 → 결함 추적"},
+      "metrics": {"tool": {"en": "Differs by stage", "ko": "단계마다 다름"}},
+      "show": ["p1", "p2", "p3", "p4"],
+      "flows": [
+        {"from": "p1", "to": "p2", "color": "blue"},
+        {"from": "p2", "to": "p3", "color": "purple"},
+        {"from": "p3", "to": "p4", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"p1": {"en": "requirements", "ko": "요구사항 관리"}}},
+        {"notes": {"p2": {"en": "case generation", "ko": "케이스 생성"}}},
+        {"notes": {"p3": {"en": "run, analyze", "ko": "실행, 분석"}}},
+        {"notes": {"p4": {"en": "defect tracking", "ko": "결함 추적"}}}
+      ]
+    },
+    {
+      "short": {"en": "Kinds", "ko": "유형"},
+      "kind": "solution",
+      "title": {"en": "Kinds of tools", "ko": "자동화 도구의 유형"},
+      "body": [
+        {
+          "en": "Static analysis finds coding standard, style, and complexity problems without running the program. Execution tools run scripts.",
+          "ko": "정적 분석 도구는 프로그램을 실행하지 않고 코딩 표준, 스타일, 복잡도를 살핀다. 테스트 실행 도구는 스크립트를 실행한다."
+        },
+        {
+          "en": "Performance tools create virtual users and measure throughput and response time. Control tools handle planning, execution, and defects. Harness tools make a component testable.",
+          "ko": "성능 테스트 도구는 가상의 사용자를 만들어 처리량과 응답 시간을 잰다. 테스트 통제 도구는 계획, 수행, 결함을 관리한다. 테스트 하네스 도구는 컴포넌트를 테스트할 수 있게 해 준다."
+        }
+      ],
+      "key": {"en": "Static, execution, performance, control, harness", "ko": "정적 분석, 실행, 성능, 통제, 하네스"},
+      "metrics": {"tool": {"en": "5 kinds", "ko": "5가지"}},
+      "show": ["k1", "k2", "k3", "k4"],
+      "frames": [
+        {"notes": {"k1": {"en": "not executed", "ko": "실행 없이 분석"}}},
+        {"notes": {"k2": {"en": "script", "ko": "스크립트"}}},
+        {"notes": {"k3": {"en": "virtual users", "ko": "가상의 사용자"}}},
+        {"notes": {"k4": {"en": "plan, defects", "ko": "계획, 결함 관리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Data, keyword", "ko": "데이터, 키워드"},
+      "kind": "solution",
+      "title": {"en": "Data-driven and keyword-driven", "ko": "데이터 주도와 키워드 주도"},
+      "body": [
+        {
+          "en": "Data-driven: test data is stored in a spreadsheet, and the same test case is repeated with different data.",
+          "ko": "데이터 주도 접근 방식은 테스트 데이터를 스프레드시트에 저장하고, 같은 테스트 케이스를 데이터만 바꿔 반복한다."
+        },
+        {
+          "en": "Keyword-driven: keywords that stand for actions are stored together with the data, and the test is defined by the keywords.",
+          "ko": "키워드 주도 접근 방식은 수행할 동작을 나타내는 키워드를 데이터와 함께 저장하고, 키워드로 테스트를 정의한다."
+        }
+      ],
+      "key": {"en": "Data-driven: data. Keyword-driven: action + data.", "ko": "데이터 주도는 데이터, 키워드 주도는 동작 + 데이터"},
+      "metrics": {"tool": {"en": "Execution tool", "ko": "테스트 실행 도구"}, "key": {"en": "Spreadsheet", "ko": "스프레드시트"}},
+      "show": ["sh", "sc", "ap"],
+      "flows": [{"from": "sh", "to": "sc", "color": "green"}, {"from": "sc", "to": "ap", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["sh", 0]}, "notes": {"sh": "kim, 1234"}},
+        {"at": {"t": ["ap", 0]}, "notes": {"ap": {"en": "login test", "ko": "로그인 테스트"}}},
+        {"at": {"t": ["sh", 0]}, "notes": {"sh": "click, kim, 1234"}},
+        {"at": {"t": ["ap", 0]}, "notes": {"ap": {"en": "keyword: click", "ko": "키워드: click"}}}
+      ]
+    },
+    {
+      "short": {"en": "Harness", "ko": "하네스"},
+      "kind": "solution",
+      "title": {"en": "Test harness", "ko": "테스트 하네스"},
+      "body": [
+        {
+          "en": "A harness is the code and data prepared to test a component. The driver passes the test case to the target module, and stubs stand in for missing modules.",
+          "ko": "테스트 하네스는 컴포넌트를 시험하려고 마련한 코드와 데이터이다. 드라이버가 테스트 케이스를 대상 모듈에 전달하고, 스텁이 빠진 모듈을 대신한다."
+        },
+        {"en": "The driver then compares the actual result with the expected one.", "ko": "드라이버는 실행 결과를 받아 예상 결과와 비교할 수 있게 한다."}
+      ],
+      "key": {"en": "Driver, stub, suite, case, script, mock object", "ko": "드라이버, 스텁, 슈트, 케이스, 스크립트, 목 오브젝트"},
+      "metrics": {"key": {"en": "6 parts", "ko": "구성 요소 6가지"}},
+      "show": ["tc", "dr", "mo", "st"],
+      "flows": [
+        {"from": "tc", "to": "dr", "color": "orange"},
+        {"from": "dr", "to": "mo", "color": "gray"},
+        {"from": "mo", "to": "st", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t": ["tc", 0]}},
+        {"at": {"t": ["dr", 0]}, "notes": {"dr": {"en": "calls", "ko": "호출"}}},
+        {"at": {"t": ["mo", 0]}, "notes": {"mo": {"en": "under test", "ko": "테스트 대상"}}},
+        {"at": {"t": ["st", 0]}, "notes": {"st": {"en": "stands in", "ko": "대신 응답"}}},
+        {"at": {"r": ["dr", 0]}, "notes": {"dr": {"en": "compare", "ko": "비교"}}}
+      ]
+    },
+    {
+      "short": {"en": "Suite, script", "ko": "슈트, 스크립트"},
+      "kind": "solution",
+      "title": {"en": "Suite, script, mock object", "ko": "슈트, 스크립트, 목 오브젝트"},
+      "body": [
+        {
+          "en": "A test suite is a set of tests to be run in a certain order. A test script is a file written in a script language that runs the cases and reports the results.",
+          "ko": "테스트 슈트는 일정한 순서로 수행할 테스트의 집합이다. 테스트 스크립트는 테스트 케이스를 수행하고 결과를 보고하도록 스크립트 언어로 쓴 파일이다."
+        },
+        {
+          "en": "A mock object is given the user's behavior in advance as conditions and acts accordingly.",
+          "ko": "목 오브젝트는 사용자의 행위를 조건부로 미리 입력해 두면 그 상황에 맞는 행위를 수행하는 객체이다."
+        }
+      ],
+      "key": {"en": "Suite: set. Script: how to run. Mock: programmed behavior.", "ko": "슈트는 집합, 스크립트는 실행 절차, 목은 예정된 행위"},
+      "metrics": {"key": {"en": "Prepared behavior", "ko": "예정된 행위"}},
+      "show": ["su", "sp", "mk"],
+      "frames": [
+        {"notes": {"su": {"en": "a set of cases", "ko": "케이스의 묶음"}}},
+        {"notes": {"sp": {"en": "steps to run", "ko": "실행 절차"}}},
+        {"notes": {"mk": {"en": "when A, do B", "ko": "A이면 B"}}}
+      ]
+    },
+    {
+      "short": {"en": "Unit tools", "ko": "단위 도구"},
+      "kind": "recap",
+      "title": {"en": "Unit test tools", "ko": "단위 테스트 지원 도구"},
+      "body": [
+        {
+          "en": "JUnit: Java. NUnit: .NET. XCTest: Apple (Swift). PyUnit: Python. PHPUnit: PHP. CppUnit and Google Test: C++. Jasmine, Mocha, Karma: JavaScript.",
+          "ko": "JUnit은 Java, NUnit은 .NET, XCTest는 애플(Swift), PyUnit은 Python, PHPUnit은 PHP, CppUnit과 Google Test는 C++, Jasmine과 Mocha, Karma는 자바스크립트용이다."
+        },
+        {
+          "en": "Mockito, EasyMock, and PowerMock create mock objects for Java. Selenium tests web applications in various browsers.",
+          "ko": "Mockito, EasyMock, PowerMock은 Java에서 목 객체를 만든다. Selenium은 여러 브라우저에서 웹 애플리케이션을 테스트한다."
+        }
+      ],
+      "key": {"en": "xUnit: the name hints at the language.", "ko": "xUnit 계열은 이름에서 언어를 짐작할 수 있다."},
+      "metrics": {"tool": "xUnit"},
+      "show": ["j1", "j2", "j3", "j4"],
+      "frames": [
+        {"notes": {"j1": "Java"}},
+        {"notes": {"j2": ".NET"}},
+        {"notes": {"j3": "Swift"}},
+        {"notes": {"j4": {"en": "web browser", "ko": "웹 브라우저"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which part passes the test input to the target module and calls it?", "ko": "대상 모듈에 테스트 입력을 전달하고 호출하는 구성 요소는?"},
+      "choices": [
+        {"en": "Test driver", "ko": "테스트 드라이버"},
+        {"en": "Test stub", "ko": "테스트 스텁"},
+        {"en": "Test suite", "ko": "테스트 슈트"},
+        {"en": "Mock object", "ko": "목 오브젝트"}
+      ],
+      "answer": 0,
+      "why": {"en": "It takes the place of the upper module.", "ko": "상위 모듈의 자리를 대신한다."}
+    },
+    {
+      "q": {"en": "Which pair is correct?", "ko": "도구와 언어가 바르게 짝지어진 것은?"},
+      "choices": ["JUnit, Python", "NUnit, .NET", "XCTest, PHP", "Jasmine, Java"],
+      "answer": 1,
+      "why": {
+        "en": "JUnit is for Java, XCTest for Swift, Jasmine for JavaScript.",
+        "ko": "JUnit은 Java, XCTest는 Swift, Jasmine은 자바스크립트용이다."
+      }
+    }
+  ]
+}

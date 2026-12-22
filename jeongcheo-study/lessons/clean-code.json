@@ -1,0 +1,203 @@
+{
+  "id": "clean-code",
+  "title": {"en": "Clean Code and Source Code Optimization", "ko": "클린 코드와 소스코드 최적화"},
+  "subtitle": {"en": "Code that is easy to read, change, and extend.", "ko": "읽기 쉽고 바꾸기 쉬운 코드"},
+  "learn": [
+    {"en": "Clean code and bad code", "ko": "좋은 코드와 나쁜 코드"},
+    {"en": "Spaghetti code and alien code", "ko": "스파게티 코드와 외계인 코드"},
+    {"en": "Principles of clean code", "ko": "클린 코드의 작성 원칙"},
+    {"en": "Software quality goals", "ko": "소프트웨어 품질 목표"}
+  ],
+  "metrics": [{"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}, {"id": "n", "label": {"en": "Count", "ko": "가짓수"}}],
+  "nodes": [
+    {"id": "bad", "label": {"en": "Bad code", "ko": "나쁜 코드"}, "color": "red", "x": -2.4, "y": 1.8},
+    {"id": "good", "label": {"en": "Clean code", "ko": "클린 코드"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "sp", "label": {"en": "Spaghetti", "ko": "스파게티 코드"}, "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "al", "label": {"en": "Alien", "ko": "외계인 코드"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "p1", "label": {"en": "Readability", "ko": "가독성"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "p2", "label": {"en": "Simplicity", "ko": "단순성"}, "color": "green", "x": -2.4, "y": 2},
+    {"id": "p3", "label": {"en": "Independence", "ko": "의존성 배제"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "p4", "label": {"en": "No duplicates", "ko": "중복 최소화"}, "color": "red", "x": 3.2, "y": 2},
+    {"id": "p5", "label": {"en": "Abstraction", "ko": "추상화"}, "color": "purple", "x": 6, "y": 2},
+    {"id": "ca", "label": {"en": "Caller", "ko": "사용 클래스"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "it", "label": {"en": "Interface", "ko": "인터페이스"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "im", "label": {"en": "Class", "ko": "구현 클래스"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "u1", "label": {"en": "Split classes", "ko": "클래스 분할"}, "color": "blue", "x": -5.2, "y": 2},
+    {"id": "u2", "label": {"en": "Good names", "ko": "좋은 이름"}, "color": "green", "x": -2.4, "y": 2},
+    {"id": "u3", "label": {"en": "Format", "ko": "코딩 형식"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "u4", "label": {"en": "Loose coupling", "ko": "느슨한 결합"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "u5", "label": {"en": "Comments", "ko": "적절한 주석"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "g1", "label": {"en": "Correctness", "ko": "정확성"}, "color": "green", "x": -5.2, "y": 2},
+    {"id": "g2", "label": {"en": "Reliability", "ko": "신뢰성"}, "color": "blue", "x": -2.4, "y": 2},
+    {"id": "g3", "label": {"en": "Usability", "ko": "사용 용이성"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "g4", "label": {"en": "Efficiency", "ko": "효율성"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "g5", "label": {"en": "Integrity", "ko": "무결성"}, "color": "red", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "change", "ko": "변경"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Clean, bad", "ko": "좋은, 나쁜"},
+      "kind": "idea",
+      "title": {"en": "Clean code and bad code", "ko": "좋은 코드와 나쁜 코드"},
+      "body": [
+        {
+          "en": "Clean code is well arranged. Duplicates are removed, functions are small, names have meaning, and bugs are easy to find.",
+          "ko": "좋은 코드는 깔끔하게 정리된 코드이다. 중복을 없애고 함수가 작으며 이름에 의미가 있어 버그를 찾기 쉽다."
+        },
+        {
+          "en": "Bad code is hard for other developers to understand: meaningless names, duplicated logic, high coupling, and few documents.",
+          "ko": "나쁜 코드는 다른 개발자가 이해하기 어려운 코드이다. 의미 없는 이름, 중복된 로직, 높은 결합도, 문서 부족이 특징이다."
+        }
+      ],
+      "key": {"en": "Easy to read, change, and extend", "ko": "읽기 쉽고, 변경과 추가가 쉬운 코드"},
+      "metrics": {"key": {"en": "Readability", "ko": "가독성"}},
+      "show": ["bad", "good"],
+      "flows": [{"from": "bad", "to": "good", "color": "green"}],
+      "frames": [{"notes": {"bad": "int d, x1;"}}, {"notes": {"good": "int elapsedDays;"}}]
+    },
+    {
+      "short": {"en": "Spaghetti, alien", "ko": "스파게티, 외계인"},
+      "kind": "problem",
+      "title": {"en": "Spaghetti code and alien code", "ko": "스파게티 코드와 외계인 코드"},
+      "body": [
+        {
+          "en": "Spaghetti code: the control of the logic is not organized and is tangled. Adding patches makes it more complex.",
+          "ko": "스파게티 코드는 처리 로직의 제어가 정리되지 않고 서로 얽혀 있는 코드이다. 덧붙일수록 복잡도가 커진다."
+        },
+        {
+          "en": "Alien code: it is very old or has no documents or developers left, so maintenance is hard.",
+          "ko": "외계인 코드는 아주 오래되었거나 참고 문서, 개발자가 없어 유지보수가 어려운 코드이다."
+        }
+      ],
+      "key": {"en": "Spaghetti: tangled. Alien: nobody knows it.", "ko": "스파게티는 얽힘, 외계인은 아는 사람이 없음"},
+      "metrics": {"key": {"en": "Maintenance", "ko": "유지보수"}},
+      "show": ["sp", "al"],
+      "frames": [
+        {"at": {"t": ["sp", 0]}, "notes": {"sp": {"en": "tangled", "ko": "얽혀 있음"}}},
+        {"at": {"t": ["al", 0]}, "notes": {"al": {"en": "no document", "ko": "문서 없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Principles", "ko": "작성 원칙"},
+      "kind": "solution",
+      "title": {"en": "Five principles", "ko": "클린 코드의 작성 원칙 5가지"},
+      "body": [
+        {
+          "en": "Readability: clear terms and indentation. Simplicity: one function does one thing. Independence: minimize the effect on other modules.",
+          "ko": "가독성은 이해하기 쉬운 용어와 들여쓰기, 단순성은 한 번에 한 가지 기능, 의존성 배제는 다른 모듈에 미치는 영향의 최소화이다."
+        },
+        {
+          "en": "Minimal duplication: use common code. Abstraction: show the outline above and implement the details below.",
+          "ko": "중복성 최소화는 공통 코드를 쓰는 것, 추상화는 상위에서 간략하게 나타내고 상세 내용은 하위에서 구현하는 것이다."
+        }
+      ],
+      "key": {"en": "Readability, simplicity, independence, no duplication, abstraction", "ko": "가독성, 단순성, 의존성 배제, 중복성 최소화, 추상화"},
+      "metrics": {"key": {"en": "Principles", "ko": "작성 원칙"}, "n": "5"},
+      "show": ["p1", "p2", "p3", "p4", "p5"],
+      "frames": [
+        {"notes": {"p1": {"en": "indentation", "ko": "들여쓰기"}}},
+        {"notes": {"p2": {"en": "one job", "ko": "한 가지 기능"}}},
+        {"notes": {"p3": {"en": "small effect", "ko": "영향 최소화"}}},
+        {"notes": {"p4": {"en": "common code", "ko": "공통 코드"}}},
+        {"notes": {"p5": {"en": "details below", "ko": "상세는 하위에"}}}
+      ]
+    },
+    {
+      "short": {"en": "Types", "ko": "최적화 유형"},
+      "kind": "solution",
+      "title": {"en": "Ways to optimize source code", "ko": "소스코드 최적화 유형"},
+      "body": [
+        {
+          "en": "Split classes so that each has one role and high cohesion. Use names that are easy to remember and pronounce.",
+          "ko": "클래스를 나누어 하나의 역할만 맡기고 응집도를 높인다. 기억하기 좋고 발음하기 쉬운 이름을 쓴다."
+        },
+        {
+          "en": "Follow the coding format: the calling function in front, the called function behind it, and local variables at the start of the function. Comment only where needed.",
+          "ko": "호출하는 함수는 앞에, 호출되는 함수는 뒤에 두고 지역 변수는 함수의 처음에 선언하는 등 코딩 형식을 지킨다. 주석은 꼭 필요한 곳에 단다."
+        }
+      ],
+      "key": {"en": "Classes, names, format, loose coupling, comments", "ko": "클래스 분할, 좋은 이름, 코딩 형식, 느슨한 결합, 적절한 주석"},
+      "metrics": {"key": {"en": "Optimization", "ko": "최적화 유형"}, "n": "5"},
+      "show": ["u1", "u2", "u3", "u4", "u5"],
+      "frames": [
+        {"notes": {"u1": {"en": "one role", "ko": "하나의 역할"}}},
+        {"notes": {"u2": {"en": "naming rule", "ko": "이름 규칙"}}},
+        {"notes": {"u3": {"en": "caller first", "ko": "호출하는 쪽 먼저"}}},
+        {"notes": {"u4": {"en": "interface", "ko": "인터페이스"}}},
+        {"notes": {"u5": {"en": "only if needed", "ko": "필요한 곳만"}}}
+      ]
+    },
+    {
+      "short": {"en": "Loose coupling", "ko": "느슨한 결합"},
+      "kind": "solution",
+      "title": {"en": "Loosely coupled classes", "ko": "느슨한 결합"},
+      "body": [
+        {"en": "Classes depend on an interface, not directly on each other.", "ko": "클래스끼리 직접 의존하지 않고 인터페이스에 의존하게 한다."},
+        {
+          "en": "When the implementation class is replaced, the calling class does not change.",
+          "ko": "구현 클래스를 바꿔도 호출하는 클래스는 고치지 않는다."
+        }
+      ],
+      "key": {"en": "Depend on the interface.", "ko": "구현이 아니라 인터페이스에 의존"},
+      "metrics": {"key": {"en": "Loosely coupled", "ko": "느슨한 결합"}},
+      "show": ["ca", "it", "im"],
+      "flows": [{"from": "ca", "to": "it", "color": "blue"}, {"from": "im", "to": "it", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["im", 0]}, "notes": {"im": {"en": "replaced", "ko": "교체"}}},
+        {"notes": {"it": {"en": "same", "ko": "그대로"}, "ca": {"en": "no change", "ko": "변경 없음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Quality", "ko": "품질 목표"},
+      "kind": "recap",
+      "title": {"en": "Software quality goals", "ko": "소프트웨어 품질 목표"},
+      "body": [
+        {
+          "en": "Correctness: satisfies the functions the user requires. Reliability: works without errors for a given time. Usability: easy to use with little effort.",
+          "ko": "정확성은 사용자의 요구 기능을 충족하는 정도, 신뢰성은 주어진 시간 동안 오류 없이 수행하는 정도, 사용 용이성은 적은 노력으로 쉽게 쓸 수 있는 정도이다."
+        },
+        {
+          "en": "Efficiency: the resources needed to perform the function. Integrity: controls use or changes that are not permitted.",
+          "ko": "효율성은 기능을 수행하는 데 드는 자원의 정도, 무결성은 허용되지 않은 사용이나 자료 변경을 제어하는 정도이다."
+        }
+      ],
+      "key": {"en": "Correctness ≠ reliability: meets requirements, runs without errors", "ko": "정확성은 요구 충족, 신뢰성은 오류 없는 수행"},
+      "metrics": {"key": {"en": "Quality", "ko": "품질 목표"}, "n": "5"},
+      "show": ["g1", "g2", "g3", "g4", "g5"],
+      "frames": [
+        {"notes": {"g1": {"en": "requirements", "ko": "요구 충족"}}},
+        {"notes": {"g2": {"en": "no errors", "ko": "오류 없이"}}},
+        {"notes": {"g3": {"en": "easy", "ko": "쉬운 사용"}}},
+        {"notes": {"g4": {"en": "resources", "ko": "자원"}}},
+        {"notes": {"g5": {"en": "unauthorized change", "ko": "허용 안 된 변경"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "A program is very old and has no documents or developers left. What is it called?",
+        "ko": "아주 오래되었고 문서와 개발자가 없어 유지보수가 어려운 코드는?"
+      },
+      "choices": [
+        {"en": "Clean code", "ko": "클린 코드"},
+        {"en": "Alien code", "ko": "외계인 코드"},
+        {"en": "Spaghetti code", "ko": "스파게티 코드"},
+        {"en": "Pseudocode", "ko": "의사코드"}
+      ],
+      "answer": 1,
+      "why": {"en": "Spaghetti code means tangled control flow.", "ko": "스파게티 코드는 제어 흐름이 얽힌 코드이다."}
+    },
+    {
+      "q": {"en": "Which one is not a principle of clean code?", "ko": "클린 코드의 작성 원칙이 아닌 것은?"},
+      "choices": [
+        {"en": "Readability", "ko": "가독성"},
+        {"en": "Simplicity", "ko": "단순성"},
+        {"en": "Stronger dependency", "ko": "의존성 강화"},
+        {"en": "Abstraction", "ko": "추상화"}
+      ],
+      "answer": 2,
+      "why": {"en": "Dependency on other modules should be minimized.", "ko": "다른 모듈에 대한 의존은 최소화한다."}
+    }
+  ]
+}

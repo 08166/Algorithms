@@ -1,0 +1,195 @@
+{
+  "id": "ui-design",
+  "title": {"en": "UI Design Process and Tools", "ko": "UI 설계 단계와 설계 도구"},
+  "subtitle": {"en": "From defining the problem to a prototype that moves.", "ko": "문제 정의에서 움직이는 프로토타입까지"},
+  "learn": [
+    {"en": "Six steps of UI design", "ko": "UI 설계의 6단계"},
+    {"en": "Wireframe and mockup", "ko": "와이어프레임과 목업"},
+    {"en": "Storyboard and prototype", "ko": "스토리보드와 프로토타입"},
+    {"en": "Kansei engineering and HCI", "ko": "감성 공학과 HCI"}
+  ],
+  "metrics": [{"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}, {"id": "mv", "label": {"en": "Interactive?", "ko": "상호 작용"}}],
+  "nodes": [
+    {"id": "s1", "label": {"en": "Problem", "ko": "문제 정의"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2", "label": {"en": "User model", "ko": "사용자 모델 정의"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s3", "label": {"en": "Task", "ko": "작업 분석"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4", "label": {"en": "Object", "ko": "객체와 기능 정의"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "s5", "label": {"en": "UI definition", "ko": "UI 정의"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s6", "label": {"en": "Evaluation", "ko": "디자인 평가"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "wf", "label": {"en": "Wireframe", "ko": "와이어프레임"}, "color": "gray", "x": -4, "y": 2},
+    {"id": "mk", "label": {"en": "Mockup", "ko": "목업"}, "color": "blue", "x": -1.2, "y": 2},
+    {"id": "sb", "label": {"en": "Storyboard", "ko": "스토리보드"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "pr", "label": {"en": "Prototype", "ko": "프로토타입"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "k1", "label": {"en": "Type 1", "ko": "1류"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "k2", "label": {"en": "Type 2", "ko": "2류"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "k3", "label": {"en": "Type 3", "ko": "3류"}, "color": "purple", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "design", "ko": "설계"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Steps 1-3", "ko": "1~3단계"},
+      "kind": "idea",
+      "title": {"en": "Design steps 1 to 3", "ko": "UI 설계 단계 1~3"},
+      "body": [
+        {
+          "en": "Problem definition: the purpose of the system and the problem to solve. User model definition: user characteristics and the level of knowledge, from beginner to expert.",
+          "ko": "문제 정의에서는 시스템의 목적과 해결할 문제를 정한다. 사용자 모델 정의에서는 사용자의 특성을 정하고 지식 정도에 따라 초보자, 중급자, 숙련자로 나눈다."
+        },
+        {
+          "en": "Task analysis: the user's characteristics are broken down to define the work to be done.",
+          "ko": "작업 분석에서는 사용자의 특징을 세분화하고 수행할 작업을 정의한다."
+        }
+      ],
+      "key": {"en": "Problem → user model → task", "ko": "문제 정의 → 사용자 모델 정의 → 작업 분석"},
+      "metrics": {"key": {"en": "Steps 1 ~ 3", "ko": "1 ~ 3단계"}},
+      "show": ["s1", "s2", "s3"],
+      "flows": [{"from": "s1", "to": "s2", "color": "blue"}, {"from": "s2", "to": "s3", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["s1", 0]}, "notes": {"s1": {"en": "purpose", "ko": "목적"}}},
+        {"at": {"t": ["s2", 0]}, "notes": {"s2": {"en": "beginner, expert", "ko": "초보자, 숙련자"}}},
+        {"at": {"t": ["s3", 0]}, "notes": {"s3": {"en": "work to do", "ko": "할 일"}}}
+      ]
+    },
+    {
+      "short": {"en": "Steps 4-6", "ko": "4~6단계"},
+      "kind": "idea",
+      "title": {"en": "Design steps 4 to 6", "ko": "UI 설계 단계 4~6"},
+      "body": [
+        {
+          "en": "Object and function definition: decide which interface expresses the task. UI definition: set the objects that show the state of the system through input and output devices.",
+          "ko": "컴퓨터 오브젝트 및 기능 정의에서는 작업을 어떤 인터페이스로 표현할지 정한다. 사용자 인터페이스 정의에서는 물리적인 입출력 장치로 시스템의 상태를 나타낼 상호 작용 오브젝트를 정한다."
+        },
+        {
+          "en": "Design evaluation: check whether it suits the user's ability and is easy to use. GOMS and heuristics are used.",
+          "ko": "디자인 평가에서는 사용자의 능력에 맞고 쓰기 편한지 평가한다. GOMS와 휴리스틱을 쓴다."
+        }
+      ],
+      "key": {"en": "Object and function → UI → evaluation", "ko": "오브젝트와 기능 정의 → UI 정의 → 디자인 평가"},
+      "metrics": {"key": {"en": "GOMS, heuristics", "ko": "GOMS, 휴리스틱"}},
+      "show": ["s4", "s5", "s6"],
+      "flows": [{"from": "s4", "to": "s5", "color": "purple"}, {"from": "s5", "to": "s6", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["s4", 0]}, "notes": {"s4": {"en": "expression", "ko": "표현 방법"}}},
+        {"at": {"t": ["s5", 0]}, "notes": {"s5": {"en": "state shown", "ko": "상태 표시"}}},
+        {"at": {"t": ["s6", 0]}, "notes": {"s6": "GOMS"}}
+      ]
+    },
+    {
+      "short": {"en": "Wireframe", "ko": "와이어프레임"},
+      "kind": "solution",
+      "title": {"en": "Wireframe and mockup", "ko": "와이어프레임과 목업"},
+      "body": [
+        {
+          "en": "Wireframe: draws the layout and skeleton of each screen with lines at the early planning stage. Hand drawing, PowerPoint, and Sketch are used.",
+          "ko": "와이어프레임은 기획 초기에 화면 단위의 레이아웃과 뼈대를 선으로 그린 것이다. 손 그림, 파워포인트, Sketch 등을 쓴다."
+        },
+        {
+          "en": "Mockup: a static model closer to the real product. It looks real but does not work.",
+          "ko": "목업은 실제 제품과 더 비슷하게 만든 정적인 모형이다. 시각적으로만 구현되고 동작하지 않는다."
+        }
+      ],
+      "key": {"en": "Wireframe: skeleton. Mockup: static model.", "ko": "와이어프레임은 뼈대, 목업은 정적인 모형"},
+      "metrics": {"key": {"en": "Static", "ko": "정적"}, "mv": {"en": "No", "ko": "없음"}},
+      "show": ["wf", "mk", "sb", "pr"],
+      "frames": [
+        {"at": {"t": ["wf", 0]}, "notes": {"wf": {"en": "skeleton", "ko": "뼈대"}}},
+        {"at": {"t": ["mk", 0]}, "notes": {"mk": {"en": "looks real", "ko": "실제처럼 보임"}}}
+      ]
+    },
+    {
+      "short": {"en": "Storyboard", "ko": "스토리보드"},
+      "kind": "solution",
+      "title": {"en": "Storyboard", "ko": "스토리보드"},
+      "body": [
+        {
+          "en": "It shows the interaction between users, tasks, and interfaces in order, and helps developers and designers communicate.",
+          "ko": "사용자와 작업, 인터페이스 사이의 상호 작용을 순서대로 시각화한 문서로, 개발자와 디자이너의 의사소통을 돕는다."
+        },
+        {
+          "en": "The title and author go at the top, the UI screen on the left, and the description on the right. Steps: menu structure, style, then design.",
+          "ko": "위쪽에 제목과 작성자, 왼쪽에 UI 화면, 오른쪽에 설명을 적는다. 메뉴 구성도 만들기, 스타일 확정하기, 설계하기의 순서로 만든다."
+        }
+      ],
+      "key": {"en": "Screens in order + description", "ko": "순서대로 놓은 화면 + 설명"},
+      "metrics": {"key": {"en": "Description", "ko": "설명"}, "mv": {"en": "Described", "ko": "글로 설명"}},
+      "show": ["wf", "mk", "sb", "pr"],
+      "flows": [{"from": "wf", "to": "mk", "color": "gray"}, {"from": "mk", "to": "sb", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["wf", 0]}},
+        {"at": {"t": ["mk", 0]}},
+        {"at": {"t": ["sb", 0]}, "notes": {"sb": {"en": "order, description", "ko": "순서, 설명"}}}
+      ]
+    },
+    {
+      "short": {"en": "Prototype", "ko": "프로토타입"},
+      "kind": "solution",
+      "title": {"en": "Prototype", "ko": "프로토타입"},
+      "body": [
+        {
+          "en": "Interaction is added to the wireframe or storyboard, so it works like the real product.",
+          "ko": "와이어프레임이나 스토리보드에 상호 작용을 적용해 실제로 동작하는 것처럼 만든 동적인 모형이다."
+        },
+        {
+          "en": "Users can try it before development, so requirements are checked early. Axure and InVision Studio are examples of tools.",
+          "ko": "개발하기 전에 사용자가 써 볼 수 있어 요구사항을 일찍 확인한다. Axure, InVision Studio가 도구의 예이다."
+        }
+      ],
+      "key": {"en": "Mockup is static, prototype is dynamic.", "ko": "목업은 정적, 프로토타입은 동적"},
+      "metrics": {"key": {"en": "Dynamic", "ko": "동적"}, "mv": {"en": "Yes", "ko": "있음"}},
+      "show": ["wf", "mk", "sb", "pr"],
+      "flows": [
+        {"from": "wf", "to": "mk", "color": "gray"},
+        {"from": "mk", "to": "sb", "color": "blue"},
+        {"from": "sb", "to": "pr", "color": "orange"}
+      ],
+      "frames": [{"at": {"t": ["sb", 0]}}, {"at": {"t": ["pr", 0]}, "notes": {"pr": {"en": "click works", "ko": "클릭하면 동작"}}}]
+    },
+    {
+      "short": {"en": "Kansei", "ko": "감성 공학"},
+      "kind": "recap",
+      "title": {"en": "Kansei engineering and HCI", "ko": "감성 공학과 HCI"},
+      "body": [
+        {
+          "en": "Kansei engineering turns human feelings and images into physical design elements. Type 1 analyzes words such as adjectives, and type 2 adds lifestyle and culture.",
+          "ko": "감성 공학은 사람의 감성과 이미지를 물리적인 설계 요소로 바꾸는 공학적 접근이다. 1류는 형용사 같은 어휘를 분석하고, 2류는 여기에 생활양식과 문화를 더한다."
+        },
+        {
+          "en": "Type 3 measures the senses physiologically and quantifies them. HCI studies how people and computers can interact easily and usefully.",
+          "ko": "3류는 감각을 생리적으로 측정해 정량화한다. HCI는 사람과 컴퓨터가 쉽고 쓸모 있게 상호 작용하도록 연구하는 분야이다."
+        }
+      ],
+      "key": {"en": "1: words. 2: lifestyle. 3: measured senses.", "ko": "1류는 어휘, 2류는 생활양식, 3류는 생리적 측정"},
+      "metrics": {"key": {"en": "Type 1, 2, 3", "ko": "1류, 2류, 3류"}},
+      "show": ["k1", "k2", "k3"],
+      "frames": [
+        {"notes": {"k1": {"en": "soft, cool", "ko": "부드러운, 시원한"}}},
+        {"notes": {"k2": {"en": "+ lifestyle", "ko": "+ 생활양식"}}},
+        {"notes": {"k3": {"en": "measured", "ko": "측정값"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which design tool adds interaction and works like the real product?", "ko": "상호 작용을 적용해 실제처럼 동작하는 설계 도구는?"},
+      "choices": [
+        {"en": "Wireframe", "ko": "와이어프레임"},
+        {"en": "Mockup", "ko": "목업"},
+        {"en": "Prototype", "ko": "프로토타입"},
+        {"en": "Menu structure", "ko": "메뉴 구성도"}
+      ],
+      "answer": 2,
+      "why": {"en": "A mockup looks real, but it is static.", "ko": "목업은 실제처럼 보이지만 정적이다."}
+    },
+    {
+      "q": {"en": "In which step are GOMS and heuristics used?", "ko": "GOMS와 휴리스틱을 쓰는 UI 설계 단계는?"},
+      "choices": [
+        {"en": "Problem definition", "ko": "문제 정의"},
+        {"en": "Task analysis", "ko": "작업 분석"},
+        {"en": "UI definition", "ko": "사용자 인터페이스 정의"},
+        {"en": "Design evaluation", "ko": "디자인 평가"}
+      ],
+      "answer": 3,
+      "why": {"en": "They evaluate how easy the design is to use.", "ko": "쓰기 편한지 평가하는 방법이다."}
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "id": "test-basics",
+  "title": {"en": "Software Testing Basics", "ko": "소프트웨어 테스트의 개요"},
+  "subtitle": {"en": "Why we test, how the work proceeds, and seven principles to keep in mind.", "ko": "왜 테스트하고, 어떤 순서로 하며, 무엇을 잊지 말아야 하는가"},
+  "learn": [
+    {"en": "Purpose and process of testing", "ko": "테스트의 목적과 프로세스"},
+    {"en": "Tests by purpose", "ko": "목적에 따른 테스트"},
+    {"en": "Seven principles of testing", "ko": "테스트의 7가지 원리"}
+  ],
+  "metrics": [{"id": "out", "label": {"en": "Output", "ko": "산출물"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "a", "label": {"en": "Quality", "ko": "품질 향상"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "b", "label": {"en": "Find errors", "ko": "오류 발견"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c", "label": {"en": "Prevent", "ko": "오류 예방"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "p1", "label": {"en": "Plan", "ko": "계획, 제어"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "p2", "label": {"en": "Design", "ko": "분석, 설계"}, "color": "purple", "x": -1.2, "y": 2},
+    {"id": "p3", "label": {"en": "Execute", "ko": "구현, 실행"}, "color": "orange", "x": 1.6, "y": 2},
+    {"id": "p4", "label": {"en": "Report", "ko": "평가, 보고"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "rc", "label": {"en": "Recovery", "ko": "회복"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "sc", "label": {"en": "Security", "ko": "안전"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "rg", "label": {"en": "Regression", "ko": "회귀"}, "color": "purple", "x": 0.4, "y": 4.2},
+    {"id": "pl", "label": {"en": "Parallel", "ko": "병행"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "m1", "label": {"en": "Module A", "ko": "모듈 A"}, "color": "gray", "x": -3, "y": 1.5},
+    {"id": "m2", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "m3", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "gray", "x": 0.4, "y": 4.2},
+    {"id": "m4", "label": {"en": "Module D", "ko": "모듈 D"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "tc", "label": {"en": "Test cases", "ko": "테스트 케이스"}, "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "ap", "label": {"en": "App", "ko": "애플리케이션"}, "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "nb", "label": {"en": "No defects", "ko": "결함 없음"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "us", "label": {"en": "User", "ko": "사용자"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "rq", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "purple", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [
+    {"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "orange"},
+    {"id": "d", "label": {"en": "defect", "ko": "결함"}, "color": "red"}
+  ],
+  "steps": [
+    {
+      "short": {"en": "Purpose", "ko": "목적"},
+      "kind": "idea",
+      "title": {"en": "What testing is", "ko": "소프트웨어 테스트"},
+      "body": [
+        {
+          "en": "Testing finds defects in software to check whether it satisfies the behavior, performance, usability, and stability described in the requirements.",
+          "ko": "테스트는 요구사항에 적힌 동작, 성능, 사용성, 안정성을 만족하는지 확인하려고 소프트웨어의 결함을 찾는 활동이다."
+        },
+        {
+          "en": "It is seen from three viewpoints: improving quality, finding hidden errors, and preventing errors early through reviews and inspections.",
+          "ko": "세 관점에서 본다. 반복 테스트로 신뢰도를 높이는 품질 향상, 잠재 오류를 찾는 오류 발견, 리뷰와 인스펙션으로 미리 찾는 오류 예방이다."
+        }
+      ],
+      "key": {"en": "Improve quality, find errors, prevent errors", "ko": "품질 향상, 오류 발견, 오류 예방"},
+      "metrics": {"key": {"en": "3 viewpoints", "ko": "세 가지 관점"}},
+      "show": ["a", "b", "c"],
+      "frames": [
+        {"notes": {"a": {"en": "repeat the tests", "ko": "반복 테스트"}}},
+        {"notes": {"b": {"en": "hidden error", "ko": "잠재 오류"}}},
+        {"notes": {"c": {"en": "code review", "ko": "코드 리뷰"}}}
+      ]
+    },
+    {
+      "short": {"en": "Process", "ko": "프로세스"},
+      "kind": "solution",
+      "title": {"en": "Test process", "ko": "테스트 프로세스"},
+      "body": [
+        {
+          "en": "Plan and control: purpose, scope, schedule, resources. Analyze and design: read the requirements and design test cases and scenarios.",
+          "ko": "계획 및 제어에서 목적, 범위, 일정, 자원을 정한다. 분석 및 설계에서 요구사항을 분석해 테스트 케이스와 시나리오를 설계한다."
+        },
+        {
+          "en": "Implement and execute: set up the environment, run, and analyze. Evaluate and report: manage defects and write the report.",
+          "ko": "구현 및 실행에서 환경을 설정하고 테스트를 실행한다. 평가 및 보고에서 결함을 관리하고 보고서를 쓴다."
+        }
+      ],
+      "key": {"en": "Plan → design → execute → report", "ko": "계획/제어 → 분석/설계 → 구현/실행 → 평가/보고"},
+      "metrics": {"out": {"en": "Plan, design, result, defect report", "ko": "계획서, 설계 문서, 결과 보고서, 결함 보고서"}},
+      "show": ["p1", "p2", "p3", "p4"],
+      "flows": [
+        {"from": "p1", "to": "p2", "color": "blue"},
+        {"from": "p2", "to": "p3", "color": "purple"},
+        {"from": "p3", "to": "p4", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t": ["p1", 0]}, "notes": {"p1": {"en": "test plan", "ko": "테스트 계획서"}}},
+        {"at": {"t": ["p2", 0]}, "notes": {"p2": {"en": "test cases", "ko": "테스트 케이스"}}},
+        {"at": {"t": ["p3", 0]}, "notes": {"p3": {"en": "run", "ko": "실행"}}},
+        {"at": {"d": ["p4", 0]}, "notes": {"p4": {"en": "defect report", "ko": "결함 보고서"}}}
+      ]
+    },
+    {
+      "short": {"en": "By purpose", "ko": "목적별 테스트"},
+      "kind": "solution",
+      "title": {"en": "Tests by purpose", "ko": "목적에 따른 테스트"},
+      "body": [
+        {
+          "en": "Recovery: make it fail on purpose and see if it recovers. Security: is it protected from illegal access? Regression: did a change cause a new defect? Parallel: give the old and new systems the same data and compare.",
+          "ko": "회복은 고의로 실패시켜 복구되는지, 안전은 불법 침입을 막는지, 회귀는 수정한 코드에 새 결함이 없는지 확인한다. 병행은 기존 시스템과 변경된 시스템에 같은 데이터를 넣어 결과를 비교한다."
+        },
+        {
+          "en": "Performance measures response time and throughput, stress applies excessive load, and structural evaluates logic paths and complexity.",
+          "ko": "성능은 응답 시간과 처리량을 재고, 강도는 과도한 부하를 주며, 구조는 논리 경로와 복잡도를 평가한다."
+        }
+      ],
+      "key": {"en": "Regression = after a change. Parallel = old and new together.", "ko": "회귀는 변경 뒤에, 병행은 신구 시스템을 함께"},
+      "metrics": {"key": {"en": "7 kinds", "ko": "7가지"}},
+      "show": ["rc", "sc", "rg", "pl"],
+      "frames": [
+        {"notes": {"rc": {"en": "fail, then restore", "ko": "실패시킨 뒤 복구"}}},
+        {"notes": {"sc": {"en": "illegal access", "ko": "불법 침입"}}},
+        {"notes": {"rg": {"en": "after a fix", "ko": "수정한 뒤"}}},
+        {"notes": {"pl": {"en": "same data, compare", "ko": "같은 데이터로 비교"}}}
+      ]
+    },
+    {
+      "short": {"en": "Testability", "ko": "품질 척도"},
+      "kind": "idea",
+      "title": {"en": "Testability", "ko": "테스트 용이성의 척도"},
+      "body": [
+        {
+          "en": "Testability is how easily a program can be tested. It must be considered from the design stage.",
+          "ko": "테스트 용이성은 프로그램을 얼마나 쉽게 테스트할 수 있는지를 나타내며, 설계 단계부터 고려한다."
+        },
+        {
+          "en": "Operability (few bugs), observability (output is clear), controllability (inputs control the output), decomposability (modules tested independently), simplicity, stability, understandability.",
+          "ko": "작동성(버그가 적음), 관찰성(출력이 명확함), 조종성(입력 조합으로 출력을 만듦), 분해성(모듈을 독립적으로 시험), 단순성, 안정성, 이해성이 있다."
+        }
+      ],
+      "key": {"en": "Observability: output. Controllability: input.", "ko": "관찰성은 출력, 조종성은 입력에 초점"},
+      "metrics": {"key": {"en": "7 measures", "ko": "7가지 척도"}},
+      "show": ["tc", "ap"],
+      "flows": [{"from": "tc", "to": "ap", "color": "orange"}],
+      "frames": [
+        {"notes": {"tc": {"en": "controllability", "ko": "조종성"}}},
+        {"at": {"t": ["tc", 0]}},
+        {"at": {"t": ["ap", 0]}, "notes": {"ap": {"en": "observability", "ko": "관찰성"}}}
+      ]
+    },
+    {
+      "short": {"en": "Limits", "ko": "테스트의 한계"},
+      "kind": "idea",
+      "title": {"en": "Principles 1 to 3", "ko": "원리 1~3"},
+      "body": [
+        {
+          "en": "Testing shows that defects exist. Finding none does not prove that there are none.",
+          "ko": "테스팅은 결함이 존재함을 밝히는 활동이다. 결함이 발견되지 않았다고 결함이 없다고 증명할 수는 없다."
+        },
+        {
+          "en": "Exhaustive testing is impossible, so use risk and priority. Start testing early in development.",
+          "ko": "완벽한 테스팅은 불가능하므로 위험 분석과 우선순위에 따라 집중한다. 테스팅은 개발 초기에 시작한다."
+        }
+      ],
+      "key": {"en": "Exhaustive testing is impossible.", "ko": "완벽한 테스팅은 불가능하다."},
+      "metrics": {"key": {"en": "Risk, early start", "ko": "위험, 조기 시작"}},
+      "show": ["tc", "ap"],
+      "flows": [{"from": "tc", "to": "ap", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["tc", 0]}, "notes": {"tc": {"en": "infinite inputs", "ko": "무한한 입력값"}}},
+        {"at": {"t": ["ap", 0]}, "notes": {"ap": {"en": "found", "ko": "결함 발견"}}},
+        {"at": {"d": ["ap", 0]}, "notes": {"ap": {"en": "maybe more", "ko": "더 있을 수 있음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Clustering", "ko": "결함 집중"},
+      "kind": "problem",
+      "title": {"en": "Principles 4 and 5: clustering, pesticide paradox", "ko": "원리 4, 5: 결함 집중과 살충제 패러독스"},
+      "body": [
+        {
+          "en": "Defect clustering: most defects are concentrated in a small number of modules. This follows the Pareto principle (80 to 20).",
+          "ko": "결함 집중은 결함의 대부분이 소수의 특정 모듈에 몰려 있다는 원리이다. 파레토의 법칙(80대 20)을 따른다."
+        },
+        {
+          "en": "Pesticide paradox: when the same test cases are repeated, they stop finding new defects. Review and improve them regularly.",
+          "ko": "살충제 패러독스는 같은 테스트 케이스를 반복하면 더 이상 새 결함을 찾지 못한다는 원리이다. 테스트 케이스를 주기적으로 고쳐야 한다."
+        }
+      ],
+      "key": {"en": "Clustering: where. Pesticide paradox: same tests.", "ko": "결함 집중은 위치, 살충제 패러독스는 반복"},
+      "metrics": {"key": {"en": "Pareto 80:20", "ko": "파레토 80:20"}},
+      "show": ["m1", "m2", "m3", "m4"],
+      "frames": [
+        {"at": {"d": ["m2", 0]}, "notes": {"m2": {"en": "80% of defects", "ko": "결함의 80%"}}},
+        {"at": {"t": ["m2", 0]}, "notes": {"m2": {"en": "same test", "ko": "같은 테스트"}}},
+        {"at": {"t": ["m2", 0]}, "notes": {"m2": {"en": "finds nothing new", "ko": "더는 못 찾음"}}}
+      ]
+    },
+    {
+      "short": {"en": "Context", "ko": "정황, 궤변"},
+      "kind": "recap",
+      "title": {"en": "Principles 6 and 7", "ko": "원리 6, 7"},
+      "body": [
+        {
+          "en": "Testing depends on context: the method differs by business domain and environment.",
+          "ko": "테스팅은 정황에 의존한다. 비즈니스 도메인과 실행 환경에 따라 다르게 수행한다."
+        },
+        {
+          "en": "Absence of errors fallacy: even with no defects, software that does not satisfy the user's requirements cannot be called high quality.",
+          "ko": "오류-부재의 궤변은 결함이 없어도 사용자의 요구사항을 충족하지 못하면 품질이 높다고 할 수 없다는 뜻이다."
+        }
+      ],
+      "key": {"en": "No defects does not mean good quality.", "ko": "결함이 없다고 품질이 좋은 것은 아니다."},
+      "metrics": {"key": {"en": "Requirement", "ko": "요구사항"}},
+      "show": ["nb", "us", "rq"],
+      "flows": [{"from": "nb", "to": "us", "color": "green"}, {"from": "us", "to": "rq", "color": "orange"}],
+      "frames": [
+        {"notes": {"nb": {"en": "0 defects", "ko": "결함 0개"}}},
+        {"notes": {"us": {"en": "not what I asked", "ko": "원한 것이 아님"}}},
+        {"notes": {"rq": {"en": "not satisfied", "ko": "충족하지 못함"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "After fixing a login bug, the team checks that nothing else was broken. Which test is this?",
+        "ko": "로그인 오류를 고친 뒤 다른 기능에 새 결함이 없는지 확인하는 테스트는?"
+      },
+      "choices": [
+        {"en": "Recovery", "ko": "회복"},
+        {"en": "Regression", "ko": "회귀"},
+        {"en": "Stress", "ko": "강도"},
+        {"en": "Parallel", "ko": "병행"}
+      ],
+      "answer": 1,
+      "why": {"en": "Regression testing is done after a change.", "ko": "회귀 테스트는 변경한 뒤에 수행한다."}
+    },
+    {
+      "q": {
+        "en": "Repeating the same test cases no longer finds defects. What is this called?",
+        "ko": "같은 테스트 케이스를 반복하면 결함을 더 찾지 못하는 현상은?"
+      },
+      "choices": [
+        {"en": "Defect clustering", "ko": "결함 집중"},
+        {"en": "Pareto principle", "ko": "파레토의 법칙"},
+        {"en": "Pesticide paradox", "ko": "살충제 패러독스"},
+        {"en": "Absence of errors fallacy", "ko": "오류-부재의 궤변"}
+      ],
+      "answer": 2,
+      "why": {"en": "Just as insects build resistance to a pesticide.", "ko": "벌레가 살충제에 내성을 갖는 것에 빗댄 말이다."}
+    }
+  ]
+}

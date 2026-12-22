@@ -1,0 +1,158 @@
+{
+  "id": "ui-types",
+  "title": {"en": "Types and Elements of UI", "ko": "UI의 종류와 요소"},
+  "subtitle": {"en": "From typed commands to voice, gestures, and bendable screens.", "ko": "명령어 입력에서 음성, 동작, 휘어지는 화면까지"},
+  "learn": [
+    {"en": "CLI and GUI", "ko": "CLI와 GUI"},
+    {"en": "NUI and OUI", "ko": "NUI와 OUI"},
+    {"en": "TUI, WUI, and touch UI", "ko": "TUI, WUI, 터치 UI"},
+    {"en": "Radio button, checkbox, toggle, dropdown", "ko": "라디오 버튼, 체크박스, 토글, 드롭다운"}
+  ],
+  "metrics": [{"id": "in", "label": {"en": "Input", "ko": "입력 방식"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "cl", "label": "CLI", "color": "gray", "x": -2.4, "y": 1.8},
+    {"id": "gu", "label": "GUI", "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "dt", "label": {"en": "Desktop", "ko": "데스크톱"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "mo", "label": {"en": "Mobile", "ko": "모바일"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "we", "label": {"en": "Web", "ko": "웹"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "nu", "label": "NUI", "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "ou", "label": "OUI", "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "tu", "label": "TUI", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "wu", "label": "WUI", "color": "blue", "x": 0, "y": 1.8},
+    {"id": "to", "label": {"en": "Touch UI", "ko": "터치 UI"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "e1", "label": {"en": "Radio", "ko": "라디오 버튼"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "e2", "label": {"en": "Checkbox", "ko": "체크박스"}, "color": "green", "x": 0.4, "y": -1.2},
+    {"id": "e3", "label": {"en": "Toggle", "ko": "토글 버튼"}, "color": "orange", "x": 0.4, "y": 4.2},
+    {"id": "e4", "label": {"en": "Dropdown", "ko": "드롭다운"}, "color": "purple", "x": 3.8, "y": 1.5}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "input", "ko": "입력"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": "CLI, GUI",
+      "kind": "idea",
+      "title": {"en": "CLI and GUI", "ko": "CLI와 GUI"},
+      "body": [
+        {
+          "en": "CLI: the user types commands as text. It uses few resources, but commands must be memorized. An example is COPY A.txt B.txt.",
+          "ko": "CLI는 텍스트로 명령어를 입력하는 방식이다. 자원을 적게 쓰지만 명령어를 외워야 한다. COPY A.txt B.txt가 예이다."
+        },
+        {
+          "en": "GUI: the user clicks or drags graphic elements such as icons and menus. It is easy, but uses more resources.",
+          "ko": "GUI는 아이콘과 메뉴 같은 그래픽 요소를 클릭하거나 드래그한다. 쉽지만 자원을 더 많이 쓴다."
+        }
+      ],
+      "key": {"en": "CLI: text command. GUI: graphics and mouse.", "ko": "CLI는 텍스트 명령, GUI는 그래픽과 마우스"},
+      "metrics": {"in": {"en": "Keyboard / mouse", "ko": "키보드 / 마우스"}},
+      "show": ["cl", "gu"],
+      "flows": [{"from": "cl", "to": "gu", "color": "gray"}],
+      "frames": [
+        {"at": {"t": ["cl", 0]}, "notes": {"cl": "COPY A.txt B.txt"}},
+        {"at": {"t": ["gu", 0]}, "notes": {"gu": {"en": "drag a file", "ko": "파일 끌어다 놓기"}}}
+      ]
+    },
+    {
+      "short": {"en": "GUI kinds", "ko": "GUI 종류"},
+      "kind": "idea",
+      "title": {"en": "Three kinds of GUI", "ko": "GUI의 세 가지 유형"},
+      "body": [
+        {
+          "en": "Desktop GUI: Windows, macOS, and Linux on personal computers. Mobile GUI: Android and iOS on mobile devices.",
+          "ko": "데스크톱 GUI는 윈도우, macOS, 리눅스 같은 개인용 컴퓨터, 모바일 GUI는 안드로이드와 iOS 같은 모바일 기기에서 쓴다."
+        },
+        {"en": "Web GUI: used in web browsers and web applications.", "ko": "웹 GUI는 웹 브라우저와 웹 애플리케이션에서 쓴다."}
+      ],
+      "key": {"en": "Desktop, mobile, web", "ko": "데스크톱, 모바일, 웹"},
+      "metrics": {"in": {"en": "Mouse, touch", "ko": "마우스, 터치"}},
+      "show": ["dt", "mo", "we"],
+      "frames": [{"notes": {"dt": "Windows, macOS"}}, {"notes": {"mo": "Android, iOS"}}, {"notes": {"we": {"en": "browser", "ko": "브라우저"}}}]
+    },
+    {
+      "short": "NUI, OUI",
+      "kind": "solution",
+      "title": {"en": "NUI and OUI", "ko": "NUI와 OUI"},
+      "body": [
+        {
+          "en": "NUI: recognizes natural actions of the user, such as voice, gestures, and touch, without commands or special devices.",
+          "ko": "NUI는 음성, 몸짓, 터치 같은 사용자의 자연스러운 동작을 인식한다. 명령어나 별도의 장치가 필요 없다."
+        },
+        {
+          "en": "OUI: considers the physical form of the interface, so everyday objects themselves become input and output devices.",
+          "ko": "OUI는 인터페이스의 물리적 형태까지 고려해, 주변 사물 자체가 입출력 장치가 되는 방식이다."
+        }
+      ],
+      "key": {"en": "NUI: natural action. OUI: the object itself.", "ko": "NUI는 자연스러운 동작, OUI는 사물 자체"},
+      "metrics": {"in": {"en": "Voice, gesture, object", "ko": "음성, 동작, 사물"}},
+      "show": ["nu", "ou"],
+      "frames": [
+        {"at": {"t": ["nu", 0]}, "notes": {"nu": {"en": "voice, gesture", "ko": "음성, 몸짓"}}},
+        {"at": {"t": ["ou", 0]}, "notes": {"ou": {"en": "bendable display", "ko": "휘어지는 화면"}}}
+      ]
+    },
+    {
+      "short": "TUI, WUI, touch",
+      "kind": "solution",
+      "title": {"en": "TUI, WUI, and touch UI", "ko": "TUI, WUI, 터치 UI"},
+      "body": [
+        {
+          "en": "TUI: works with text words such as RUN, STOP, and WAIT. WUI: browses and operates web pages in a web browser.",
+          "ko": "TUI는 RUN, STOP, WAIT 같은 텍스트 단어로 상호 작용한다. WUI는 웹 브라우저로 인터넷과 웹 페이지를 열람하고 조작한다."
+        },
+        {
+          "en": "Touch UI: smart TVs, smartphones, and laptops are operated by touch.",
+          "ko": "터치 UI는 스마트 TV, 스마트폰, 노트북 등을 접촉으로 조작한다."
+        }
+      ],
+      "key": {"en": "Text, web, touch", "ko": "텍스트, 웹, 터치"},
+      "metrics": {"in": {"en": "Text, browser, touch", "ko": "텍스트, 브라우저, 터치"}},
+      "show": ["tu", "wu", "to"],
+      "frames": [
+        {"notes": {"tu": "RUN, STOP"}},
+        {"notes": {"wu": {"en": "web page", "ko": "웹 페이지"}}},
+        {"notes": {"to": {"en": "smartphone", "ko": "스마트폰"}}}
+      ]
+    },
+    {
+      "short": {"en": "Elements", "ko": "UI 요소"},
+      "kind": "recap",
+      "title": {"en": "UI elements", "ko": "UI 요소"},
+      "body": [
+        {
+          "en": "Radio button: chooses only one of several items. Checkbox: chooses several items at once.",
+          "ko": "라디오 버튼은 여러 항목 중 하나만, 체크박스는 여러 개를 동시에 선택할 수 있다."
+        },
+        {
+          "en": "Toggle button: turns an item on or off. Dropdown: shows a default value and opens the list of items when pressed.",
+          "ko": "토글 버튼은 항목을 on/off 할 때 쓴다. 드롭다운(목록 상자)은 기본값을 보여 주다가 누르면 항목 목록이 나타난다."
+        }
+      ],
+      "key": {"en": "Radio: one. Checkbox: many.", "ko": "라디오 버튼은 하나, 체크박스는 여러 개"},
+      "metrics": {"key": {"en": "One / many", "ko": "하나 / 여러 개"}},
+      "show": ["e1", "e2", "e3", "e4"],
+      "frames": [
+        {"notes": {"e1": {"en": "only one", "ko": "하나만"}}},
+        {"notes": {"e2": {"en": "several", "ko": "여러 개"}}},
+        {"notes": {"e3": "on / off"}},
+        {"notes": {"e4": {"en": "open the list", "ko": "목록 펼치기"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which UI recognizes the user's voice and gestures?", "ko": "사용자의 음성과 몸짓을 인식하는 UI는?"},
+      "choices": ["CLI", "GUI", "NUI", "TUI"],
+      "answer": 2,
+      "why": {"en": "N stands for natural.", "ko": "N은 Natural(자연스러운)이다."}
+    },
+    {
+      "q": {"en": "A form asks for one gender and several hobbies. Which elements fit?", "ko": "성별은 하나, 취미는 여러 개 고르게 하려면?"},
+      "choices": [
+        {"en": "Radio button, checkbox", "ko": "라디오 버튼, 체크박스"},
+        {"en": "Checkbox, radio button", "ko": "체크박스, 라디오 버튼"},
+        {"en": "Toggle, radio button", "ko": "토글, 라디오 버튼"},
+        {"en": "Dropdown, toggle", "ko": "드롭다운, 토글"}
+      ],
+      "answer": 0,
+      "why": {"en": "A radio button allows one, a checkbox allows several.", "ko": "라디오 버튼은 하나, 체크박스는 여러 개를 고른다."}
+    }
+  ]
+}

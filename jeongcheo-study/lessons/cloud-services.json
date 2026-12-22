@@ -1,0 +1,146 @@
+{
+  "id": "cloud-services",
+  "title": {"en": "Infrastructure and Cloud Services", "ko": "개발 인프라와 클라우드 서비스"},
+  "subtitle": {"en": "Own it, rent it, or mix both, and how much of it the provider runs.", "ko": "직접 갖출지, 빌릴지, 섞을지, 그리고 제공사가 어디까지 맡는지"},
+  "learn": [
+    {"en": "On-premise, cloud, hybrid", "ko": "온프레미스, 클라우드, 하이브리드"},
+    "IaaS, PaaS, SaaS, FaaS",
+    {"en": "Containers and virtual machines", "ko": "컨테이너와 가상머신"}
+  ],
+  "metrics": [{"id": "who", "label": {"en": "Who runs it", "ko": "운영 주체"}}, {"id": "ex", "label": {"en": "Example", "ko": "예"}}],
+  "nodes": [
+    {"id": "op", "label": {"en": "On-premise", "ko": "온프레미스"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "hy", "label": {"en": "Hybrid", "ko": "하이브리드"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "cl", "label": {"en": "Cloud", "ko": "클라우드"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "ia", "label": "IaaS", "color": "gray", "x": -4, "y": 2},
+    {"id": "pa", "label": "PaaS", "color": "blue", "x": -1.2, "y": 2},
+    {"id": "sa", "label": "SaaS", "color": "green", "x": 1.6, "y": 2},
+    {"id": "fa", "label": "FaaS", "color": "orange", "x": 4.4, "y": 2},
+    {"id": "ev", "label": {"en": "Event", "ko": "이벤트"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "fn", "label": {"en": "Function", "ko": "함수"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "re", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "a1", "label": {"en": "App", "ko": "앱"}, "color": "blue", "x": -4.6, "y": -0.2},
+    {"id": "go", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "orange", "x": -1.8, "y": -0.2},
+    {"id": "hv", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "gray", "x": 1, "y": -0.2},
+    {"id": "a2", "label": {"en": "Container", "ko": "컨테이너"}, "color": "green", "x": -3, "y": 4.4},
+    {"id": "ho", "label": {"en": "Host OS", "ko": "호스트 OS"}, "color": "gray", "x": 1, "y": 4.4}
+  ],
+  "tokens": [{"id": "x", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Infrastructure", "ko": "인프라"},
+      "kind": "idea",
+      "title": {"en": "Three ways to build an environment", "ko": "개발 환경 인프라 구성 방식"},
+      "body": [
+        {
+          "en": "On-premise: build the environment on your own equipment, on an intranet cut off from the outside. Cloud: rent it from a provider such as Amazon, Google, or Microsoft.",
+          "ko": "온프레미스는 외부 인터넷을 차단한 인트라넷에서 직접 갖춘 장비로 환경을 만든다. 클라우드는 아마존, 구글, 마이크로소프트 같은 제공사의 서비스를 빌린다."
+        },
+        {"en": "Hybrid mixes the two.", "ko": "하이브리드는 두 방식을 섞어 쓴다."}
+      ],
+      "key": {"en": "Own, rent, or mix", "ko": "직접 구축, 임대, 혼용"},
+      "metrics": {"who": {"en": "You / provider", "ko": "직접 / 제공사"}},
+      "show": ["op", "hy", "cl"],
+      "flows": [{"from": "op", "to": "hy", "color": "gray"}, {"from": "cl", "to": "hy", "color": "blue"}],
+      "frames": [
+        {"notes": {"op": {"en": "intranet only", "ko": "인트라넷만"}}},
+        {"notes": {"cl": {"en": "rented", "ko": "임대"}}},
+        {"notes": {"hy": {"en": "both", "ko": "혼용"}}}
+      ]
+    },
+    {
+      "short": {"en": "Service models", "ko": "서비스 모델"},
+      "kind": "solution",
+      "title": {"en": "IaaS, PaaS, SaaS", "ko": "IaaS, PaaS, SaaS"},
+      "body": [
+        {
+          "en": "You use only what you need over the internet and pay for what you use.",
+          "ko": "인터넷으로 필요한 만큼 빌려 쓰고 사용한 만큼 비용을 낸다."
+        },
+        {
+          "en": "IaaS provides infrastructure such as virtual machines and storage. PaaS provides an environment to develop, run, and test. SaaS provides a finished application.",
+          "ko": "IaaS는 가상머신, 스토리지 같은 인프라를, PaaS는 개발, 실행, 테스트 환경을, SaaS는 완성된 애플리케이션을 제공한다."
+        }
+      ],
+      "key": {"en": "IaaS: infrastructure. PaaS: platform. SaaS: software.", "ko": "IaaS는 인프라, PaaS는 플랫폼, SaaS는 소프트웨어"},
+      "metrics": {"who": {"en": "Provider runs more to the right", "ko": "오른쪽일수록 제공사가 더 맡음"}, "ex": "EC2 / App Engine / Gmail"},
+      "show": ["ia", "pa", "sa"],
+      "flows": [{"from": "ia", "to": "pa", "color": "gray"}, {"from": "pa", "to": "sa", "color": "blue"}],
+      "frames": [{"notes": {"ia": "AWS EC2"}}, {"notes": {"pa": "Heroku, App Engine"}}, {"notes": {"sa": "Gmail, Office 365"}}]
+    },
+    {
+      "short": "FaaS",
+      "kind": "solution",
+      "title": {"en": "FaaS: serverless functions", "ko": "FaaS: 서버리스 함수"},
+      "body": [
+        {
+          "en": "A function runs only when an event occurs. The developer does not manage a server.",
+          "ko": "이벤트가 일어날 때만 함수가 실행된다. 개발자가 서버를 관리하지 않는다."
+        },
+        {
+          "en": "Serverless does not mean there is no server. The provider runs it.",
+          "ko": "서버리스는 서버가 없다는 뜻이 아니라, 서버를 제공사가 맡는다는 뜻이다."
+        }
+      ],
+      "key": {"en": "Event → function → result", "ko": "이벤트 → 함수 → 결과"},
+      "metrics": {"who": {"en": "Provider", "ko": "제공사"}, "ex": "AWS Lambda"},
+      "show": ["ev", "fn", "re"],
+      "flows": [{"from": "ev", "to": "fn", "color": "gray"}, {"from": "fn", "to": "re", "color": "orange"}],
+      "frames": [
+        {"at": {"x": ["ev", 0]}, "notes": {"ev": {"en": "file uploaded", "ko": "파일 업로드"}}},
+        {"at": {"x": ["fn", 0]}, "notes": {"fn": {"en": "runs now", "ko": "이때만 실행"}}},
+        {"at": {"x": ["re", 0]}, "notes": {"fn": {"en": "stopped", "ko": "종료"}}}
+      ]
+    },
+    {
+      "short": {"en": "Containers", "ko": "컨테이너"},
+      "kind": "recap",
+      "title": {"en": "Containers and virtual machines", "ko": "컨테이너와 가상머신"},
+      "body": [
+        {
+          "en": "A container bundles an application with everything it needs to run: code, runtime, system tools, libraries.",
+          "ko": "컨테이너는 애플리케이션과 실행에 필요한 코드, 런타임, 시스템 도구, 라이브러리를 하나로 묶은 패키지이다."
+        },
+        {
+          "en": "A virtual machine virtualizes a whole operating system. A container shares the host's kernel, so it is light and starts fast.",
+          "ko": "가상머신은 운영체제를 통째로 가상화한다. 컨테이너는 호스트의 커널을 함께 쓰므로 가볍고 빠르게 시작한다."
+        }
+      ],
+      "key": {"en": "VM: a whole OS. Container: only what the app needs.", "ko": "가상머신은 OS 전체, 컨테이너는 앱에 필요한 것만"},
+      "metrics": {"who": "-", "ex": "Docker"},
+      "show": ["a1", "go", "hv", "a2", "ho"],
+      "flows": [
+        {"from": "a1", "to": "go", "color": "blue"},
+        {"from": "go", "to": "hv", "color": "orange"},
+        {"from": "a2", "to": "ho", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"go": {"en": "heavy", "ko": "무거움"}}},
+        {"notes": {"a2": {"en": "light, fast", "ko": "가볍고 빠름"}}},
+        {"notes": {"ho": {"en": "shared kernel", "ko": "커널 공유"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Gmail is used in a browser without installing anything. Which model is it?",
+        "ko": "설치 없이 브라우저에서 쓰는 Gmail은 어떤 모델인가?"
+      },
+      "choices": ["IaaS", "PaaS", "SaaS", "FaaS"],
+      "answer": 2,
+      "why": {"en": "A finished application is provided as a service.", "ko": "완성된 애플리케이션을 서비스로 제공한다."}
+    },
+    {
+      "q": {"en": "Why is a container lighter than a virtual machine?", "ko": "컨테이너가 가상머신보다 가벼운 까닭은?"},
+      "choices": [
+        {"en": "It has no code", "ko": "코드가 없어서"},
+        {"en": "It shares the host's kernel", "ko": "호스트의 커널을 함께 써서"},
+        {"en": "It has no library", "ko": "라이브러리가 없어서"},
+        {"en": "It runs without an OS", "ko": "운영체제 없이 실행되어서"}
+      ],
+      "answer": 1,
+      "why": {"en": "A virtual machine carries a whole guest OS.", "ko": "가상머신은 게스트 OS를 통째로 갖는다."}
+    }
+  ]
+}

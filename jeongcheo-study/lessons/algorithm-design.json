@@ -1,0 +1,234 @@
+{
+  "id": "algorithm-design",
+  "title": {"en": "Algorithm Design Techniques", "ko": "알고리즘 설계 기법"},
+  "subtitle": {"en": "Six ways to break a problem down.", "ko": "문제를 푸는 여섯 가지 방법"},
+  "learn": [
+    {"en": "Divide and conquer", "ko": "분할 정복법"},
+    {"en": "Dynamic programming", "ko": "동적 계획법"},
+    {"en": "Greedy method", "ko": "탐욕법"},
+    {"en": "Backtracking, branch and bound, approximation", "ko": "퇴각 검색법, 분기 한정법, 근사 해법"}
+  ],
+  "metrics": [{"id": "ex", "label": {"en": "Examples", "ko": "예"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "w", "label": "5 2 4 1", "color": "gray", "x": 0, "y": 0},
+    {"id": "l", "label": "5 2", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "r", "label": "4 1", "color": "orange", "x": 3.5, "y": 0.5},
+    {"id": "s1", "label": "2 5", "color": "blue", "x": -2, "y": 3.5},
+    {"id": "s2", "label": "1 4", "color": "orange", "x": 1.5, "y": 0},
+    {"id": "sm", "label": "1 2 4 5", "color": "green", "x": 1.5, "y": 3.5},
+    {"id": "f1", "label": "F1 = 1", "color": "gray", "x": -5.2, "y": 2},
+    {"id": "f2", "label": "F2 = 1", "color": "gray", "x": -2.4, "y": 2},
+    {"id": "f3", "label": "F3 = 2", "color": "blue", "x": 0.4, "y": 2},
+    {"id": "f4", "label": "F4 = 3", "color": "purple", "x": 3.2, "y": 2},
+    {"id": "f5", "label": "F5 = 5", "color": "green", "x": 6, "y": 2},
+    {"id": "g1", "label": "4", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "g2", "label": "1", "color": "gray", "x": 0, "y": 1.8},
+    {"id": "g3", "label": "1", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "q", "label": {"en": "Start", "ko": "시작"}, "color": "gray", "x": 0, "y": 0},
+    {"id": "q1", "label": {"en": "Row 1: col 1", "ko": "1행: 1열"}, "color": "red", "x": 0.5, "y": 3.5},
+    {"id": "q2", "label": {"en": "Row 1: col 2", "ko": "1행: 2열"}, "color": "green", "x": 3.5, "y": 0.5},
+    {"id": "b0", "label": {"en": "Start", "ko": "시작"}, "color": "gray", "x": 0, "y": 0},
+    {"id": "b1", "label": {"en": "Cost 10", "ko": "비용 10"}, "color": "green", "x": 0.5, "y": 3.5},
+    {"id": "b2", "label": {"en": "Bound 12", "ko": "하한 12"}, "color": "red", "x": 3.5, "y": 0.5},
+    {"id": "n1", "label": {"en": "NP-hard", "ko": "NP-Hard"}, "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "n2", "label": {"en": "Approximate", "ko": "근사 해법"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "n3", "label": {"en": "Near optimal", "ko": "근사값"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "now", "ko": "현재"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Divide", "ko": "분할"},
+      "kind": "solution",
+      "title": {"en": "Divide and conquer: divide", "ko": "분할 정복법: 분할"},
+      "body": [
+        {
+          "en": "Divide the problem until it cannot be divided, solve the parts, and combine them. It is a top-down approach.",
+          "ko": "문제를 더 나눌 수 없을 때까지 나누고, 각각을 풀어 다시 결합한다. Top-Down 방식이다."
+        },
+        {
+          "en": "Quick sort and merge sort are examples. Here merge sort divides 5 2 4 1.",
+          "ko": "퀵 정렬과 병합 정렬이 예이다. 여기서는 병합 정렬이 5 2 4 1을 나눈다."
+        }
+      ],
+      "key": {"en": "Divide → conquer → combine", "ko": "분할 → 정복 → 결합"},
+      "metrics": {"ex": {"en": "Quick, merge sort", "ko": "퀵, 병합 정렬"}, "key": "Top-down"},
+      "show": ["w", "l", "r"],
+      "flows": [{"from": "w", "to": "l", "color": "blue"}, {"from": "w", "to": "r", "color": "orange"}],
+      "frames": [{"at": {"t": ["w", 0]}}, {"notes": {"l": {"en": "half", "ko": "절반"}, "r": {"en": "half", "ko": "절반"}}}]
+    },
+    {
+      "short": {"en": "Combine", "ko": "결합"},
+      "kind": "solution",
+      "title": {"en": "Divide and conquer: combine", "ko": "분할 정복법: 정복과 결합"},
+      "body": [
+        {
+          "en": "Each half is sorted, and the sorted halves are merged into the answer.",
+          "ko": "절반을 각각 정렬하고, 정렬된 두 부분을 합쳐 답을 얻는다."
+        },
+        {
+          "en": "The parts are independent, so parallel processing is possible. Recursion and combining cost extra time.",
+          "ko": "부분 문제가 서로 독립적이라 병렬 처리가 가능하다. 대신 재귀 호출과 병합에 추가 시간이 든다."
+        }
+      ],
+      "key": {"en": "Independent parts, parallel processing", "ko": "독립적인 부분 문제, 병렬 처리 가능"},
+      "metrics": {"ex": {"en": "Quick, merge sort", "ko": "퀵, 병합 정렬"}, "key": {"en": "Combine", "ko": "결합"}},
+      "show": ["s1", "s2", "sm"],
+      "flows": [{"from": "s1", "to": "sm", "color": "blue"}, {"from": "s2", "to": "sm", "color": "orange"}],
+      "frames": [
+        {"notes": {"s1": {"en": "sorted", "ko": "정렬됨"}, "s2": {"en": "sorted", "ko": "정렬됨"}}},
+        {"at": {"t": ["sm", 0]}, "notes": {"sm": {"en": "merged", "ko": "병합"}}}
+      ]
+    },
+    {
+      "short": {"en": "Dynamic", "ko": "동적 계획"},
+      "kind": "solution",
+      "title": {"en": "Dynamic programming", "ko": "동적 계획법"},
+      "body": [
+        {
+          "en": "Solve the smallest subproblems first, store the results, and use them for larger ones. It is a bottom-up approach.",
+          "ko": "가장 작은 부분 문제부터 풀어 결과를 저장하고, 그 답으로 더 큰 문제를 푼다. Bottom-Up 방식이다."
+        },
+        {
+          "en": "It needs optimal substructure and overlapping subproblems. It is fast but uses more memory. Floyd's algorithm and Fibonacci numbers are examples.",
+          "ko": "최적 부분 구조와 중복 부분 문제라는 두 조건이 필요하다. 빠르지만 저장 공간이 더 든다. 플로이드 알고리즘과 피보나치 수열이 예이다."
+        }
+      ],
+      "key": {"en": "Store and reuse: F5 = F4 + F3", "ko": "저장하고 다시 쓰기: F5 = F4 + F3"},
+      "metrics": {"ex": {"en": "Floyd, Fibonacci", "ko": "플로이드, 피보나치"}, "key": "Bottom-up"},
+      "show": ["f1", "f2", "f3", "f4", "f5"],
+      "flows": [
+        {"from": "f1", "to": "f2", "color": "gray"},
+        {"from": "f2", "to": "f3", "color": "gray"},
+        {"from": "f3", "to": "f4", "color": "blue"},
+        {"from": "f4", "to": "f5", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["f1", 0]}},
+        {"at": {"t": ["f3", 0]}, "notes": {"f3": "1 + 1"}},
+        {"at": {"t": ["f4", 0]}, "notes": {"f4": "2 + 1"}},
+        {"at": {"t": ["f5", 0]}, "notes": {"f5": "3 + 2"}}
+      ]
+    },
+    {
+      "short": {"en": "Greedy", "ko": "탐욕법"},
+      "kind": "solution",
+      "title": {"en": "Greedy method", "ko": "탐욕법"},
+      "body": [
+        {
+          "en": "At each step take what looks best now. It is fast, simple, and uses little memory. Kruskal's and Dijkstra's algorithms are examples.",
+          "ko": "단계마다 지금 가장 좋아 보이는 것을 고른다. 빠르고 단순하며 메모리를 적게 쓴다. 크루스칼 알고리즘과 다익스트라 알고리즘이 예이다."
+        },
+        {
+          "en": "The optimum is not always guaranteed. To pay 6 with coins 1, 3, 4, greedy gives 4 + 1 + 1, but 3 + 3 uses fewer coins.",
+          "ko": "항상 최적해를 보장하지는 않는다. 1, 3, 4원 동전으로 6원을 낼 때 탐욕법은 4 + 1 + 1이지만 3 + 3이 동전을 덜 쓴다."
+        }
+      ],
+      "key": {"en": "Local best is not always the global best.", "ko": "지역 최적이 전체 최적은 아닐 수 있다."},
+      "metrics": {"ex": {"en": "Kruskal, Dijkstra", "ko": "크루스칼, 다익스트라"}, "key": {"en": "Local optimum", "ko": "지역 최적"}},
+      "show": ["g1", "g2", "g3"],
+      "flows": [{"from": "g1", "to": "g2", "color": "orange"}, {"from": "g2", "to": "g3", "color": "gray"}],
+      "frames": [
+        {"at": {"t": ["g1", 0]}, "notes": {"g1": {"en": "largest first", "ko": "가장 큰 것부터"}}},
+        {"at": {"t": ["g2", 0]}},
+        {"at": {"t": ["g3", 0]}, "notes": {"g3": {"en": "3 coins, best is 2", "ko": "3개, 최적은 2개"}}}
+      ]
+    },
+    {
+      "short": {"en": "Backtracking", "ko": "퇴각 검색"},
+      "kind": "solution",
+      "title": {"en": "Backtracking", "ko": "퇴각 검색법"},
+      "body": [
+        {
+          "en": "Search the possibilities one by one, and when a path cannot succeed, go back to the previous step and try another.",
+          "ko": "가능성을 하나씩 찾아가다가 답이 될 수 없는 길이면 이전 단계로 되돌아가 다른 길을 찾는다."
+        },
+        {
+          "en": "It is used for the N-Queen problem. With 4 queens, column 1 in the first row fails, and column 2 succeeds.",
+          "ko": "N-Queen 문제에 쓴다. 퀸이 4개일 때 첫 행의 1열은 실패하고 2열은 성공한다."
+        }
+      ],
+      "key": {"en": "Dead end → go back", "ko": "막히면 되돌아간다"},
+      "metrics": {"ex": "N-Queen", "key": {"en": "Go back", "ko": "되돌아가기"}},
+      "show": ["q", "q1", "q2"],
+      "flows": [{"from": "q", "to": "q1", "color": "red"}, {"from": "q", "to": "q2", "color": "green"}],
+      "frames": [
+        {"at": {"t": ["q", 0]}},
+        {"at": {"t": ["q1", 0]}, "notes": {"q1": {"en": "dead end", "ko": "막힘"}}},
+        {"at": {"t": ["q", 0]}, "notes": {"q": {"en": "go back", "ko": "되돌아감"}}},
+        {"at": {"t": ["q2", 0]}, "notes": {"q2": "2, 4, 1, 3"}}
+      ]
+    },
+    {
+      "short": {"en": "Branch, bound", "ko": "분기 한정"},
+      "kind": "solution",
+      "title": {"en": "Branch and bound", "ko": "분기 한정법"},
+      "body": [
+        {
+          "en": "Branches whose bound cannot be better than the best answer so far are cut off.",
+          "ko": "지금까지 찾은 답보다 나아질 수 없는 범위의 가지는 잘라 내며 답을 찾는다."
+        },
+        {
+          "en": "If a solution of cost 10 is known, a branch that costs at least 12 need not be searched. Best-first search and the A* algorithm are examples.",
+          "ko": "비용 10인 답을 이미 찾았다면, 아무리 적어도 12가 드는 가지는 볼 필요가 없다. 최적 우선 탐색과 A* 알고리즘이 예이다."
+        }
+      ],
+      "key": {"en": "Out of bound → prune", "ko": "한정 범위를 벗어나면 가지치기"},
+      "metrics": {"ex": {"en": "Best-first, A*", "ko": "최적 우선 탐색, A*"}, "key": {"en": "Pruning", "ko": "가지치기"}},
+      "show": ["b0", "b1", "b2"],
+      "flows": [{"from": "b0", "to": "b1", "color": "green"}, {"from": "b0", "to": "b2", "color": "red"}],
+      "frames": [
+        {"at": {"t": ["b0", 0]}},
+        {"at": {"t": ["b1", 0]}, "notes": {"b1": {"en": "best so far", "ko": "현재 최선"}}},
+        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "cut", "ko": "가지치기"}}}
+      ]
+    },
+    {
+      "short": {"en": "Approximation", "ko": "근사"},
+      "kind": "recap",
+      "title": {"en": "Approximation algorithm", "ko": "근사 해법"},
+      "body": [
+        {
+          "en": "For very complex problems such as NP-hard ones, find an answer close to the optimum within the given time.",
+          "ko": "NP-Hard 문제처럼 복잡도가 매우 높은 문제에서 주어진 시간 안에 최적해에 가까운 답을 구한다."
+        },
+        {"en": "It is evaluated by time complexity, space complexity, and precision.", "ko": "시간 복잡도, 공간 복잡도, 정밀도로 평가한다."}
+      ],
+      "key": {"en": "Not exact, but close and fast", "ko": "정확하지는 않아도 가깝고 빠르게"},
+      "metrics": {"ex": {"en": "NP-hard", "ko": "NP-Hard 문제"}, "key": {"en": "Near optimal", "ko": "근사값"}},
+      "show": ["n1", "n2", "n3"],
+      "flows": [{"from": "n1", "to": "n2", "color": "red"}, {"from": "n2", "to": "n3", "color": "purple"}],
+      "frames": [
+        {"at": {"t": ["n1", 0]}, "notes": {"n1": {"en": "too long", "ko": "너무 오래 걸림"}}},
+        {"at": {"t": ["n2", 0]}},
+        {"at": {"t": ["n3", 0]}, "notes": {"n3": {"en": "close enough", "ko": "충분히 가까움"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "Which technique stores the results of overlapping subproblems and reuses them?",
+        "ko": "중복되는 부분 문제의 결과를 저장해 다시 쓰는 기법은?"
+      },
+      "choices": [
+        {"en": "Greedy", "ko": "탐욕법"},
+        {"en": "Dynamic programming", "ko": "동적 계획법"},
+        {"en": "Backtracking", "ko": "퇴각 검색법"},
+        {"en": "Divide and conquer", "ko": "분할 정복법"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is a bottom-up method that needs storage.", "ko": "저장 공간을 쓰는 Bottom-Up 방식이다."}
+    },
+    {
+      "q": {"en": "Which pair is correct?", "ko": "기법과 예가 바르게 짝지어진 것은?"},
+      "choices": [
+        {"en": "Divide and conquer, Kruskal", "ko": "분할 정복법, 크루스칼"},
+        {"en": "Greedy, Dijkstra", "ko": "탐욕법, 다익스트라"},
+        {"en": "Dynamic programming, quick sort", "ko": "동적 계획법, 퀵 정렬"},
+        {"en": "Backtracking, Floyd", "ko": "퇴각 검색법, 플로이드"}
+      ],
+      "answer": 1,
+      "why": {"en": "Dijkstra chooses the nearest node at every step.", "ko": "다익스트라는 매번 가장 가까운 노드를 고른다."}
+    }
+  ]
+}

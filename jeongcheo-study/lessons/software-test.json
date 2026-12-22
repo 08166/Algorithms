@@ -1,0 +1,207 @@
+{
+  "id": "software-test",
+  "title": {"en": "V-Model and Test Levels", "ko": "V-모델과 테스트 레벨"},
+  "subtitle": {"en": "Every development stage has a test that checks it.", "ko": "개발 단계마다 짝이 되는 테스트가 있다"},
+  "learn": [
+    {"en": "Pairs in the V-model", "ko": "V-모델의 짝"},
+    {"en": "Unit, integration, system, acceptance", "ko": "단위, 통합, 시스템, 인수 테스트"},
+    {"en": "Alpha and beta tests", "ko": "알파 테스트와 베타 테스트"}
+  ],
+  "metrics": [
+    {"id": "who", "label": {"en": "Who", "ko": "수행자"}},
+    {"id": "where", "label": {"en": "Where", "ko": "장소"}},
+    {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
+  ],
+  "nodes": [
+    {"id": "d1", "label": {"en": "Requirements", "ko": "요구사항"}, "color": "green", "x": -3.5, "y": 3.5},
+    {"id": "d2", "label": {"en": "Analysis", "ko": "분석"}, "color": "orange", "x": -1, "y": 4},
+    {"id": "d3", "label": {"en": "Design", "ko": "설계"}, "color": "blue", "x": 1.5, "y": 4.5},
+    {"id": "d4", "label": {"en": "Code", "ko": "구현"}, "color": "purple", "x": 4, "y": 5},
+    {"id": "t4", "label": {"en": "Unit", "ko": "단위 테스트"}, "color": "purple", "x": 5, "y": 4},
+    {"id": "t3", "label": {"en": "Integration", "ko": "통합 테스트"}, "color": "blue", "x": 4.5, "y": 1.5},
+    {"id": "t2", "label": {"en": "System", "ko": "시스템 테스트"}, "color": "orange", "x": 4, "y": -1},
+    {"id": "t1", "label": {"en": "Acceptance", "ko": "인수 테스트"}, "color": "green", "x": 3.5, "y": -3.5},
+    {"id": "m", "label": {"en": "Module", "ko": "모듈"}, "color": "purple", "x": 0, "y": 1.8},
+    {"id": "ma", "label": {"en": "Module A", "ko": "모듈 A"}, "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "mb", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "al", "label": {"en": "All modules", "ko": "전체 시스템"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "en", "label": {"en": "Real-like env.", "ko": "유사 환경"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "a1", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -3, "y": 1.5},
+    {"id": "a2", "label": {"en": "Operation", "ko": "운영상"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "a3", "label": {"en": "Contract", "ko": "계약"}, "color": "blue", "x": 0.4, "y": 4.2},
+    {"id": "a4", "label": {"en": "Regulation", "ko": "규정"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "dv", "label": {"en": "Alpha", "ko": "알파"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "us", "label": {"en": "Beta", "ko": "베타"}, "color": "green", "x": 2.4, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "V-model", "ko": "V-모델"},
+      "kind": "idea",
+      "title": {"en": "V-model", "ko": "V-모델"},
+      "body": [
+        {
+          "en": "Development goes down the left side and testing goes up the right side. Blocks at the same height are a pair.",
+          "ko": "왼쪽으로 개발 단계가 내려가고 오른쪽으로 테스트 단계가 올라간다. 같은 높이에 있는 것끼리 짝이다."
+        },
+        {
+          "en": "Requirements and acceptance, analysis and system, design and integration, coding and unit.",
+          "ko": "요구사항은 인수 테스트, 분석은 시스템 테스트, 설계는 통합 테스트, 구현은 단위 테스트와 짝을 이룬다."
+        }
+      ],
+      "key": {"en": "Requirements-acceptance, analysis-system, design-integration, code-unit", "ko": "요구사항-인수, 분석-시스템, 설계-통합, 구현-단위"},
+      "metrics": {"key": {"en": "Same height = pair", "ko": "같은 높이 = 짝"}},
+      "show": ["d1", "d2", "d3", "d4", "t4", "t3", "t2", "t1"],
+      "flows": [
+        {"from": "d1", "to": "d2", "color": "green"},
+        {"from": "d2", "to": "d3", "color": "orange"},
+        {"from": "d3", "to": "d4", "color": "blue"},
+        {"from": "t4", "to": "t3", "color": "purple"},
+        {"from": "t3", "to": "t2", "color": "blue"},
+        {"from": "t2", "to": "t1", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t": ["d1", 0]}},
+        {"at": {"t": ["d4", 0]}},
+        {"at": {"t": ["t4", 0]}, "notes": {"t4": {"en": "pair of code", "ko": "구현의 짝"}}},
+        {"at": {"t": ["t3", 0]}, "notes": {"t3": {"en": "pair of design", "ko": "설계의 짝"}}},
+        {"at": {"t": ["t2", 0]}, "notes": {"t2": {"en": "pair of analysis", "ko": "분석의 짝"}}},
+        {"at": {"t": ["t1", 0]}, "notes": {"t1": {"en": "pair of requirements", "ko": "요구사항의 짝"}}}
+      ]
+    },
+    {
+      "short": {"en": "Unit", "ko": "단위"},
+      "kind": "solution",
+      "title": {"en": "Unit test", "ko": "단위 테스트"},
+      "body": [
+        {
+          "en": "The developer tests one unit of source code on its own, without considering the parts connected to it.",
+          "ko": "개발자가 원시 코드를 대상으로, 연계되는 다른 부분은 고려하지 않고 단위 자체에만 집중해 테스트한다."
+        },
+        {"en": "Class testing in object orientation belongs here.", "ko": "객체지향의 클래스 테스팅이 여기에 해당한다."}
+      ],
+      "key": {"en": "One module, tested alone by the developer", "ko": "모듈 하나를 개발자가 독립적으로"},
+      "metrics": {"who": {"en": "Developer", "ko": "개발자"}, "key": {"en": "Module", "ko": "모듈"}},
+      "show": ["m"],
+      "frames": [
+        {"at": {"t": ["m", 0]}, "notes": {"m": {"en": "only this unit", "ko": "이 단위만"}}},
+        {"notes": {"m": {"en": "passed", "ko": "통과"}}}
+      ]
+    },
+    {
+      "short": {"en": "Integration", "ko": "통합"},
+      "kind": "solution",
+      "title": {"en": "Integration test", "ko": "통합 테스트"},
+      "body": [
+        {
+          "en": "Modules that passed the unit test are combined, and the interfaces between them are tested.",
+          "ko": "단위 테스트를 통과한 모듈을 결합하면서 컴포넌트 사이의 인터페이스와 연동 기능을 테스트한다."
+        },
+        {
+          "en": "Non-incremental: all at once. Incremental: step by step, top-down, bottom-up, or mixed.",
+          "ko": "비점진적 방식은 모두 결합해 한 번에, 점진적 방식은 하향식, 상향식, 혼합식으로 단계적으로 테스트한다."
+        }
+      ],
+      "key": {"en": "Interface between modules", "ko": "모듈 사이의 인터페이스"},
+      "metrics": {"who": {"en": "Developer, tester", "ko": "개발자, 테스터"}, "key": {"en": "Interface", "ko": "인터페이스"}},
+      "show": ["ma", "mb"],
+      "flows": [{"from": "ma", "to": "mb", "color": "purple"}],
+      "frames": [
+        {"at": {"t": ["ma", 0]}, "notes": {"ma": {"en": "passed alone", "ko": "단위 통과"}}},
+        {"at": {"t": ["mb", 0]}, "notes": {"mb": {"en": "does it connect?", "ko": "연동되는가"}}}
+      ]
+    },
+    {
+      "short": {"en": "System", "ko": "시스템"},
+      "kind": "solution",
+      "title": {"en": "System test", "ko": "시스템 테스트"},
+      "body": [
+        {
+          "en": "The completed system is tested in an environment as close as possible to the real one.",
+          "ko": "완성된 시스템을 실제 환경과 가능한 한 비슷한 환경에서 테스트한다."
+        },
+        {
+          "en": "It is carried out by a test organization independent of the development team, and performance requirements must be clear beforehand.",
+          "ko": "개발 조직과 독립된 테스트 조직이 수행하며, 성능 같은 요구사항이 미리 명확해야 한다."
+        }
+      ],
+      "key": {"en": "Independent test team, environment like the real one", "ko": "독립된 테스트 조직, 실제와 유사한 환경"},
+      "metrics": {"who": {"en": "Independent team", "ko": "독립된 테스트 조직"}, "where": {"en": "Real-like env.", "ko": "실제와 유사한 환경"}},
+      "show": ["al", "en"],
+      "flows": [{"from": "al", "to": "en", "color": "blue"}],
+      "frames": [
+        {"notes": {"al": {"en": "all functions work", "ko": "기능 이상 없음"}}},
+        {"at": {"t": ["en", 0]}, "notes": {"en": {"en": "performance, load", "ko": "성능, 부하"}}}
+      ]
+    },
+    {
+      "short": {"en": "Acceptance", "ko": "인수"},
+      "kind": "solution",
+      "title": {"en": "Acceptance test", "ko": "인수 테스트"},
+      "body": [
+        {
+          "en": "The last and highest level. The user checks in the real environment whether the requirements are fulfilled.",
+          "ko": "테스트 레벨의 가장 마지막 상위 레벨이다. 사용자가 실사용 환경에서 요구사항이 이행되었는지 확인한다."
+        },
+        {
+          "en": "User: is it suitable to use? Operational: by the system administrator. Contract: are the acceptance terms met? Regulation: does it follow laws and guidelines?",
+          "ko": "사용자 인수는 사용의 적절성, 운영상 인수는 시스템 관리자의 확인, 계약 인수는 인수 조건 준수, 규정 인수는 법규와 지침 준수를 확인한다."
+        }
+      ],
+      "key": {"en": "The tester is the user.", "ko": "수행하는 주체는 사용자이다."},
+      "metrics": {"who": {"en": "User", "ko": "사용자"}, "where": {"en": "Real environment", "ko": "실사용 환경"}},
+      "show": ["a1", "a2", "a3", "a4"],
+      "frames": [
+        {"notes": {"a1": {"en": "suitable to use", "ko": "사용의 적절성"}}},
+        {"notes": {"a2": {"en": "administrator", "ko": "시스템 관리자"}}},
+        {"notes": {"a3": {"en": "contract terms", "ko": "인수 조건"}}},
+        {"notes": {"a4": {"en": "law, guideline", "ko": "법규, 지침"}}}
+      ]
+    },
+    {
+      "short": {"en": "Alpha, beta", "ko": "알파, 베타"},
+      "kind": "recap",
+      "title": {"en": "Alpha test and beta test", "ko": "알파 테스트와 베타 테스트"},
+      "body": [
+        {
+          "en": "Alpha: the user tests at the developer's site, together with the developer.",
+          "ko": "알파 테스트는 개발자의 장소에서 사용자가 개발자와 함께 확인하며 수행한다."
+        },
+        {
+          "en": "Beta: selected users test in their own environment for a certain time and report problems to the developer.",
+          "ko": "베타 테스트는 선정된 다수의 사용자가 자신의 사용 환경에서 일정 기간 써 보고 문제점을 개발 조직에 알린다."
+        }
+      ],
+      "key": {"en": "Alpha: developer's site. Beta: user's site. The user tests in both.", "ko": "알파는 개발자 장소, 베타는 사용자 장소. 둘 다 사용자가 수행"},
+      "metrics": {"who": {"en": "User", "ko": "사용자"}, "where": {"en": "Developer / user site", "ko": "개발자 장소 / 사용자 장소"}},
+      "show": ["dv", "us"],
+      "flows": [{"from": "dv", "to": "us", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["dv", 0]}, "notes": {"dv": {"en": "developer watches", "ko": "개발자가 지켜봄"}}},
+        {"at": {"t": ["us", 0]}, "notes": {"us": {"en": "on my own PC", "ko": "내 환경에서"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "In the V-model, which test is the pair of the design stage?", "ko": "V-모델에서 설계 단계와 짝을 이루는 테스트는?"},
+      "choices": [
+        {"en": "Unit", "ko": "단위 테스트"},
+        {"en": "Integration", "ko": "통합 테스트"},
+        {"en": "System", "ko": "시스템 테스트"},
+        {"en": "Acceptance", "ko": "인수 테스트"}
+      ],
+      "answer": 1,
+      "why": {"en": "The design defines how modules are connected.", "ko": "설계에서 정한 모듈의 연결을 통합 테스트로 확인한다."}
+    },
+    {
+      "q": {
+        "en": "Selected users try the program at home and report problems. Which test is this?",
+        "ko": "선정된 사용자가 자기 집에서 프로그램을 써 보고 문제를 알려 주는 테스트는?"
+      },
+      "choices": [{"en": "Alpha", "ko": "알파"}, {"en": "Beta", "ko": "베타"}, {"en": "Unit", "ko": "단위"}, {"en": "Contract", "ko": "계약 인수"}],
+      "answer": 1,
+      "why": {"en": "The place is the user's site.", "ko": "장소가 사용자 쪽이다."}
+    }
+  ]
+}

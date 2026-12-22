@@ -1,0 +1,236 @@
+{
+  "id": "time-complexity",
+  "title": {"en": "Time Complexity and Cyclomatic Complexity", "ko": "시간 복잡도와 순환 복잡도"},
+  "subtitle": {"en": "Count the operations, then count the paths.", "ko": "연산 횟수를 세고, 경로 수를 세기"},
+  "learn": [
+    {"en": "Big O, theta, omega", "ko": "빅오, 세타, 오메가 표기"},
+    {"en": "Order of growth", "ko": "복잡도의 크기 순서"},
+    {"en": "Complexity of sorts", "ko": "정렬별 시간 복잡도"},
+    {"en": "Three ways to get cyclomatic complexity", "ko": "순환 복잡도 계산 3가지"}
+  ],
+  "metrics": [{"id": "o", "label": {"en": "Complexity", "ko": "복잡도"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "n1", "label": "n = 10", "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "n2", "label": "n = 1,000", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "om", "label": {"en": "Big Ω", "ko": "빅 오메가"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "th", "label": {"en": "Big θ", "ko": "빅 세타"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "bo", "label": {"en": "Big O", "ko": "빅 오"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "c1", "label": "O(1)", "color": "green", "x": -5.2, "y": 2},
+    {"id": "c2", "label": "O(log n)", "color": "blue", "x": -2.4, "y": 2},
+    {"id": "c3", "label": "O(n)", "color": "gray", "x": 0.4, "y": 2},
+    {"id": "c4", "label": "O(n log n)", "color": "orange", "x": 3.2, "y": 2},
+    {"id": "c5", "label": "O(n²)", "color": "red", "x": 6, "y": 2},
+    {"id": "s1", "label": {"en": "Bubble, etc.", "ko": "버블, 선택"}, "color": "red", "x": -3, "y": 1.5},
+    {"id": "s2", "label": {"en": "Insertion", "ko": "삽입"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "s3", "label": {"en": "Heap, merge", "ko": "힙, 병합"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "s4", "label": {"en": "Quick", "ko": "퀵"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "t0", "label": "T(n)", "color": "gray", "x": 0, "y": 0},
+    {"id": "t1", "label": "T(n/2)", "color": "blue", "x": 0.5, "y": 3.5},
+    {"id": "t2", "label": "T(n/2)", "color": "blue", "x": 3.5, "y": 0.5},
+    {"id": "g1", "label": "1: if", "color": "orange", "x": -2, "y": 0},
+    {"id": "g2", "label": "2: then", "color": "blue", "x": 1.5, "y": 0},
+    {"id": "g3", "label": "3: else", "color": "green", "x": -2, "y": 3.5},
+    {"id": "g4", "label": "4: end", "color": "gray", "x": 1.5, "y": 3.5}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"}],
+  "steps": [
+    {
+      "short": {"en": "Concept", "ko": "개념"},
+      "kind": "idea",
+      "title": {"en": "Time complexity", "ko": "시간 복잡도"},
+      "body": [
+        {
+          "en": "It counts how many operations are executed, not the actual seconds. It shows the pattern of growth when the number of data n increases.",
+          "ko": "실제 걸린 시간이 아니라 연산의 실행 횟수를 나타낸다. 자료의 수 n이 늘어날 때 횟수가 늘어나는 대략적인 모양을 본다."
+        },
+        {
+          "en": "A single loop over n items: 10 → 1,000 items means 100 times more operations.",
+          "ko": "자료를 한 번 훑는 반복문이라면 자료가 10개에서 1,000개가 될 때 연산도 100배가 된다."
+        }
+      ],
+      "key": {"en": "Number of operations, not time", "ko": "시간이 아니라 연산 횟수"},
+      "metrics": {"o": "O(n)", "key": {"en": "Growth", "ko": "증가 모양"}},
+      "show": ["n1", "n2"],
+      "flows": [{"from": "n1", "to": "n2", "color": "blue"}],
+      "frames": [
+        {"notes": {"n1": {"en": "10 operations", "ko": "연산 10번"}}},
+        {"notes": {"n2": {"en": "1,000 operations", "ko": "연산 1,000번"}}}
+      ]
+    },
+    {
+      "short": {"en": "Notation", "ko": "표기법"},
+      "kind": "idea",
+      "title": {"en": "Big O, big theta, big omega", "ko": "빅오, 빅세타, 빅오메가"},
+      "body": [
+        {
+          "en": "Big O expresses the worst case: it never takes more than this. Big omega expresses the best case: never less than this. Big theta is described as the average case.",
+          "ko": "Big-O는 최악의 경우로, 실행 횟수가 이보다 많을 수 없다. Big-Ω는 최상의 경우로, 이보다 적을 수 없다. Big-θ는 평균의 경우로 설명한다."
+        },
+        {
+          "en": "Strictly speaking, O is an upper bound, Ω a lower bound, and θ holds when both are of the same order.",
+          "ko": "엄밀히는 O가 상한, Ω가 하한이고, θ는 상한과 하한의 차수가 같을 때 쓴다."
+        }
+      ],
+      "key": {"en": "Exam: O worst, θ average, Ω best", "ko": "시험에서는 O 최악, θ 평균, Ω 최상"},
+      "metrics": {"key": {"en": "Upper bound", "ko": "상한"}},
+      "show": ["om", "th", "bo"],
+      "frames": [
+        {"notes": {"om": {"en": "best", "ko": "최상"}}},
+        {"notes": {"th": {"en": "average", "ko": "평균"}}},
+        {"notes": {"bo": {"en": "worst", "ko": "최악"}}}
+      ]
+    },
+    {
+      "short": {"en": "Order", "ko": "크기 순서"},
+      "kind": "solution",
+      "title": {"en": "Order of growth", "ko": "복잡도의 크기 순서"},
+      "body": [
+        {
+          "en": "O(1): hash function. O(log n): binary search. O(n): sequential search. O(n log n): quick, heap, and merge sort. O(n²): bubble, insertion, and selection sort.",
+          "ko": "O(1)은 해시 함수, O(log n)은 이진 탐색, O(n)은 순차 탐색, O(n log n)은 퀵, 힙, 병합 정렬, O(n²)은 버블, 삽입, 선택 정렬이다."
+        },
+        {
+          "en": "For n = 1,024: 1, 10, 1,024, 10,240, and 1,048,576. Exponential time O(Cⁿ) is even larger.",
+          "ko": "n이 1,024이면 1, 10, 1,024, 10,240, 1,048,576번이다. 지수 시간 O(Cⁿ)은 이보다 더 크다."
+        }
+      ],
+      "key": "1 < log n < n < n log n < n² < 2ⁿ",
+      "metrics": {"o": "n = 1,024", "key": {"en": "Growth", "ko": "증가 속도"}},
+      "show": ["c1", "c2", "c3", "c4", "c5"],
+      "flows": [
+        {"from": "c1", "to": "c2", "color": "green"},
+        {"from": "c2", "to": "c3", "color": "blue"},
+        {"from": "c3", "to": "c4", "color": "gray"},
+        {"from": "c4", "to": "c5", "color": "orange"}
+      ],
+      "frames": [
+        {"notes": {"c1": "1"}},
+        {"notes": {"c2": "10"}},
+        {"notes": {"c3": "1,024"}},
+        {"notes": {"c4": "10,240"}},
+        {"notes": {"c5": "1,048,576"}}
+      ]
+    },
+    {
+      "short": {"en": "Sorts", "ko": "정렬"},
+      "kind": "solution",
+      "title": {"en": "Complexity of sorts", "ko": "정렬별 시간 복잡도"},
+      "body": [
+        {
+          "en": "Selection and bubble sort: O(n²) in every case. Insertion sort: O(n) at best, when already sorted, and otherwise O(n²).",
+          "ko": "선택 정렬과 버블 정렬은 모든 경우에 O(n²)이다. 삽입 정렬은 이미 정렬되어 있으면 O(n), 그 밖에는 O(n²)이다."
+        },
+        {
+          "en": "Heap and merge sort: O(n log n) in every case. Quick sort: O(n log n) on average, but O(n²) at worst.",
+          "ko": "힙 정렬과 병합 정렬은 모든 경우에 O(n log n)이다. 퀵 정렬은 평균 O(n log n)이지만 최악이면 O(n²)이다."
+        }
+      ],
+      "key": {"en": "Quick sort's worst case is O(n²).", "ko": "퀵 정렬의 최악은 O(n²)"},
+      "metrics": {"o": {"en": "Best / worst", "ko": "최상 / 최악"}, "key": {"en": "Quick sort", "ko": "퀵 정렬"}},
+      "show": ["s1", "s2", "s3", "s4"],
+      "frames": [{"notes": {"s1": "n²"}}, {"notes": {"s2": "n / n²"}}, {"notes": {"s3": "n log n"}}, {"notes": {"s4": "n log n / n²"}}]
+    },
+    {
+      "short": {"en": "Recurrence", "ko": "점화식"},
+      "kind": "solution",
+      "title": {"en": "Formula for divide and conquer", "ko": "분할 정복의 계산 공식"},
+      "body": [
+        {
+          "en": "T(n) = aT(n/b) + f(n). a is the number of subproblems, n/b is their size, and f(n) is the work to divide and combine.",
+          "ko": "T(n) = aT(n/b) + f(n). a는 부분 문제의 개수, n/b는 부분 문제의 크기, f(n)은 나누고 합치는 데 드는 작업이다."
+        },
+        {
+          "en": "Merge sort: two halves and n to merge, so T(n) = 2T(n/2) + n, which is O(n log n).",
+          "ko": "병합 정렬은 절반짜리 2개와 병합 작업 n이므로 T(n) = 2T(n/2) + n이고, O(n log n)이 된다."
+        }
+      ],
+      "key": "T(n) = aT(n/b) + f(n)",
+      "metrics": {"o": "O(n log n)", "key": "a = 2, b = 2"},
+      "show": ["t0", "t1", "t2"],
+      "flows": [{"from": "t0", "to": "t1", "color": "blue"}, {"from": "t0", "to": "t2", "color": "blue"}],
+      "frames": [
+        {"notes": {"t0": {"en": "merge: n", "ko": "병합: n"}}},
+        {"notes": {"t1": {"en": "half", "ko": "절반"}, "t2": {"en": "half", "ko": "절반"}}},
+        {"notes": {"t0": "2T(n/2) + n"}}
+      ]
+    },
+    {
+      "short": {"en": "Cyclomatic", "ko": "순환 복잡도"},
+      "kind": "solution",
+      "title": {"en": "McCabe's cyclomatic complexity", "ko": "McCabe의 순환 복잡도"},
+      "body": [
+        {
+          "en": "The difficulty of understanding a program is measured by the complexity of its control flow graph. It is closely related to the number of errors.",
+          "ko": "프로그램의 이해 난이도를 제어 흐름 그래프의 복잡도로 잰다. 오류의 개수와 밀접한 관계가 있다."
+        },
+        {"en": "Keep it at 10 or less, and split the module if it is larger.", "ko": "10을 넘지 않도록 하고, 넘으면 모듈을 나눈다."}
+      ],
+      "key": {"en": "10 or less", "ko": "10 이하"},
+      "metrics": {"o": "V(G) = 2", "key": {"en": "Up to 10", "ko": "최대 10"}},
+      "show": ["g1", "g2", "g3", "g4"],
+      "flows": [
+        {"from": "g1", "to": "g2", "color": "orange"},
+        {"from": "g1", "to": "g3", "color": "orange"},
+        {"from": "g2", "to": "g4", "color": "blue"},
+        {"from": "g3", "to": "g4", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t": ["g1", 0]}},
+        {"at": {"t": ["g2", 0]}, "notes": {"g2": {"en": "path 1", "ko": "경로 1"}}},
+        {"at": {"t": ["g3", 0]}, "notes": {"g3": {"en": "path 2", "ko": "경로 2"}}},
+        {"at": {"t": ["g4", 0]}}
+      ]
+    },
+    {
+      "short": {"en": "Calculation", "ko": "계산"},
+      "kind": "recap",
+      "title": {"en": "Three ways to calculate", "ko": "계산 방식 3가지"},
+      "body": [
+        {
+          "en": "Edges - nodes + 2 = 4 - 4 + 2 = 2. Closed regions + 1 = 1 + 1 = 2.",
+          "ko": "화살표 수 - 노드 수 + 2 = 4 - 4 + 2 = 2. 영역(폐구간) 수 + 1 = 1 + 1 = 2."
+        },
+        {
+          "en": "From the code: decisions and conditions + 1. One if gives 1 + 1 = 2. All three give the same value.",
+          "ko": "코드에서는 의사결정과 조건의 수 + 1로 센다. if 하나이므로 1 + 1 = 2이다. 세 방법의 값이 같다."
+        }
+      ],
+      "key": {"en": "E - N + 2 = regions + 1 = decisions + 1", "ko": "E - N + 2 = 영역 수 + 1 = 판단 수 + 1"},
+      "metrics": {"o": "2", "key": {"en": "3 ways", "ko": "3가지 방식"}},
+      "show": ["g1", "g2", "g3", "g4"],
+      "flows": [
+        {"from": "g1", "to": "g2", "color": "orange"},
+        {"from": "g1", "to": "g3", "color": "orange"},
+        {"from": "g2", "to": "g4", "color": "blue"},
+        {"from": "g3", "to": "g4", "color": "green"}
+      ],
+      "frames": [
+        {"notes": {"g4": "4 - 4 + 2"}},
+        {"notes": {"g4": {"en": "1 region + 1", "ko": "영역 1 + 1"}}},
+        {"notes": {"g1": {"en": "1 if + 1", "ko": "if 1개 + 1"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which sort is O(n log n) even in the worst case?", "ko": "최악의 경우에도 O(n log n)인 정렬은?"},
+      "choices": [
+        {"en": "Quick sort", "ko": "퀵 정렬"},
+        {"en": "Insertion sort", "ko": "삽입 정렬"},
+        {"en": "Heap sort", "ko": "힙 정렬"},
+        {"en": "Bubble sort", "ko": "버블 정렬"}
+      ],
+      "answer": 2,
+      "why": {"en": "Quick sort becomes O(n²) in the worst case.", "ko": "퀵 정렬은 최악이면 O(n²)이다."}
+    },
+    {
+      "q": {
+        "en": "A control flow graph has 9 edges and 7 nodes. What is the cyclomatic complexity?",
+        "ko": "화살표 9개, 노드 7개인 제어 흐름 그래프의 순환 복잡도는?"
+      },
+      "choices": ["2", "3", "4", "5"],
+      "answer": 2,
+      "why": "9 - 7 + 2 = 4."
+    }
+  ]
+}

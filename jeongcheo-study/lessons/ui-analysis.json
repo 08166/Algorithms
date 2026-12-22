@@ -1,0 +1,175 @@
+{
+  "id": "ui-analysis",
+  "title": {"en": "UI Environment Analysis", "ko": "UI 환경 분석"},
+  "subtitle": {"en": "Before drawing a screen, find out who uses it and why.", "ko": "화면을 그리기 전에 누가 왜 쓰는지 알아내기"},
+  "learn": [
+    {"en": "User trend analysis", "ko": "사용자 경향 분석"},
+    {"en": "Function and design analysis", "ko": "기능 및 설계 분석"},
+    {"en": "UI requirement elements", "ko": "UI 요구사항 요소"},
+    {"en": "Context scenario and persona", "ko": "정황 시나리오와 페르소나"}
+  ],
+  "metrics": [{"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}, {"id": "n", "label": {"en": "Count", "ko": "가짓수"}}],
+  "nodes": [
+    {"id": "us", "label": {"en": "Users", "ko": "사용자 그룹"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "iv", "label": {"en": "Interview", "ko": "인터뷰"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "rq", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "f1", "label": {"en": "Operability", "ko": "조작성"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "f2", "label": {"en": "Prevention", "ko": "오류 방지"}, "color": "red", "x": 0.4, "y": -1.2},
+    {"id": "f3", "label": {"en": "Few steps", "ko": "최소 조작"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "f4", "label": {"en": "Information", "ko": "정보 전달력"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "q1", "label": {"en": "Data", "ko": "데이터 요구"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "q2", "label": {"en": "Function", "ko": "기능 요구"}, "color": "orange", "x": 0.4, "y": -1.2},
+    {"id": "q3", "label": {"en": "Quality", "ko": "제품, 서비스 품질"}, "color": "green", "x": 0.4, "y": 4.2},
+    {"id": "q4", "label": {"en": "Constraint", "ko": "제약 사항"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "pe", "label": {"en": "Persona", "ko": "페르소나"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "sc", "label": {"en": "Scenario", "ko": "정황 시나리오"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "ui", "label": {"en": "First image", "ko": "초기 모양"}, "color": "green", "x": 3.2, "y": 1.8}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "request", "ko": "요구"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Trends", "ko": "경향 분석"},
+      "kind": "idea",
+      "title": {"en": "User trend analysis", "ko": "사용자 경향 분석"},
+      "body": [
+        {
+          "en": "Learn the trends of past and present UIs, write down the weak points of the current UI, and identify user requirements.",
+          "ko": "기존과 현재의 UI 경향을 알고 현재 UI의 단점을 적으며, 사용자의 요구사항을 파악한다."
+        },
+        {
+          "en": "Do not define the user group too narrowly, and ask clear, specific questions that do not lead the answer.",
+          "ko": "사용자 그룹을 너무 좁게 정하지 말고, 답을 유도하지 않는 명확하고 구체적인 질문을 한다."
+        }
+      ],
+      "key": {"en": "Various users, clear questions, feedback, security", "ko": "다양한 사용자, 명확한 질문, 피드백, 보안"},
+      "metrics": {"key": {"en": "User group", "ko": "사용자 그룹"}},
+      "show": ["us", "iv", "rq"],
+      "flows": [{"from": "us", "to": "iv", "color": "blue"}, {"from": "iv", "to": "rq", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["us", 0]}, "notes": {"us": {"en": "various groups", "ko": "다양한 그룹"}}},
+        {"at": {"t": ["iv", 0]}, "notes": {"iv": {"en": "specific question", "ko": "구체적인 질문"}}},
+        {"at": {"t": ["rq", 0]}, "notes": {"rq": {"en": "written down", "ko": "정리"}}}
+      ]
+    },
+    {
+      "short": {"en": "Functions", "ko": "기능 분석"},
+      "kind": "solution",
+      "title": {"en": "Function and design analysis", "ko": "기능 및 설계 분석"},
+      "body": [
+        {
+          "en": "Operability: is it convenient to operate, for example scrolling and mouse movement? Error prevention: can mistakes be foreseen, and are button names clear?",
+          "ko": "기능 조작성은 스크롤바나 마우스 동선처럼 조작이 편한지, 오류 방지는 실수를 예상했고 버튼의 이름이 명확한지 본다."
+        },
+        {
+          "en": "Minimum operation: can the work be done in few steps? Information: is important information delivered simply and consistently?",
+          "ko": "최소한의 조작은 적은 단계로 업무를 처리할 수 있는지, 정보 전달력은 중요한 정보가 간결하고 일관되게 전달되는지 본다."
+        }
+      ],
+      "key": {"en": "Operability, error prevention, minimum operation, information", "ko": "조작성, 오류 방지, 최소 조작, 정보 전달력"},
+      "metrics": {"key": {"en": "Analysis", "ko": "분석 항목"}, "n": "4"},
+      "show": ["f1", "f2", "f3", "f4"],
+      "frames": [
+        {"notes": {"f1": {"en": "scroll, mouse", "ko": "스크롤, 동선"}}},
+        {"notes": {"f2": {"en": "clear buttons", "ko": "명확한 버튼"}}},
+        {"notes": {"f3": {"en": "short flow", "ko": "짧은 동선"}}},
+        {"notes": {"f4": {"en": "simple", "ko": "간결하게"}}}
+      ]
+    },
+    {
+      "short": {"en": "Elements", "ko": "요구사항 요소"},
+      "kind": "solution",
+      "title": {"en": "UI requirement elements", "ko": "UI 요구사항 요소"},
+      "body": [
+        {
+          "en": "Data requirement: the objects and their attributes, such as the title and sender of an email. Functional requirement: what the user does, written with verbs.",
+          "ko": "데이터 요구는 메일의 제목과 송신자처럼 다룰 객체와 속성이다. 기능 요구는 사용자가 실행할 일을 동사형으로 적는다."
+        },
+        {
+          "en": "Product and service quality: emotional quality and measurable system capability. Constraint: cost, deadline, and regulations.",
+          "ko": "제품, 서비스 품질은 감성 품질과 정량화할 수 있는 처리 능력이다. 제약 사항은 비용, 데드라인, 규제이다."
+        }
+      ],
+      "key": {"en": "Data, function, quality, constraint", "ko": "데이터, 기능, 제품과 서비스 품질, 제약 사항"},
+      "metrics": {"key": {"en": "Requirement", "ko": "요구사항"}, "n": "4"},
+      "show": ["q1", "q2", "q3", "q4"],
+      "frames": [
+        {"notes": {"q1": {"en": "title, sender", "ko": "제목, 송신자"}}},
+        {"notes": {"q2": {"en": "write, send", "ko": "작성한다, 보낸다"}}},
+        {"notes": {"q3": {"en": "response 1 s", "ko": "응답 1초"}}},
+        {"notes": {"q4": {"en": "cost, deadline", "ko": "비용, 데드라인"}}}
+      ]
+    },
+    {
+      "short": {"en": "Scenario", "ko": "시나리오"},
+      "kind": "solution",
+      "title": {"en": "Context scenario", "ko": "정황 시나리오"},
+      "body": [
+        {
+          "en": "This is the step of imagining the first shape of the service, and it is the most basic scenario in defining requirements.",
+          "ko": "개발할 서비스의 초기 모양을 상상하는 단계로, 요구사항 정의에서 가장 기초가 되는 시나리오이다."
+        },
+        {
+          "en": "Write it from the user's point of view, focusing on ideal operation, following the 5W1H, briefly and clearly. Combine the same functions in one scenario and ask outside experts for a review.",
+          "ko": "사용자 관점에서 이상적인 동작에 초점을 두고 육하원칙에 따라 간단명료하게 쓴다. 같은 동작 기능은 하나로 합치고 외부 전문가에게 검토를 받는다."
+        }
+      ],
+      "key": {"en": "User's view, ideal operation, 5W1H", "ko": "사용자 관점, 이상적 동작, 육하원칙"},
+      "metrics": {"key": {"en": "5W1H", "ko": "육하원칙"}},
+      "show": ["pe", "sc", "ui"],
+      "flows": [{"from": "pe", "to": "sc", "color": "purple"}, {"from": "sc", "to": "ui", "color": "orange"}],
+      "frames": [
+        {"at": {"t": ["pe", 0]}},
+        {"at": {"t": ["sc", 0]}, "notes": {"sc": {"en": "who, when, why", "ko": "누가, 언제, 왜"}}},
+        {"at": {"t": ["ui", 0]}, "notes": {"ui": {"en": "imagined", "ko": "상상한 모습"}}}
+      ]
+    },
+    {
+      "short": {"en": "Persona", "ko": "페르소나"},
+      "kind": "recap",
+      "title": {"en": "Persona", "ko": "페르소나"},
+      "body": [
+        {
+          "en": "A persona is an imaginary person set up in detail to represent the characteristics, goals, and behavior of the target users.",
+          "ko": "페르소나는 목표 사용자의 특성, 목표, 행동 패턴을 대표하도록 구체적으로 설정한 가상의 인물이다."
+        },
+        {
+          "en": "Instead of an abstract group, a profile like a real person helps to reflect the user's needs.",
+          "ko": "추상적인 집단 대신 실제 인물 같은 프로필을 두면 사용자의 요구와 경험을 더 잘 반영할 수 있다."
+        }
+      ],
+      "key": {"en": "An imaginary but concrete user", "ko": "가상이지만 구체적인 사용자"},
+      "metrics": {"key": {"en": "Imaginary user", "ko": "가상의 인물"}},
+      "show": ["pe", "sc", "ui"],
+      "flows": [{"from": "pe", "to": "sc", "color": "purple"}, {"from": "sc", "to": "ui", "color": "orange"}],
+      "frames": [
+        {"notes": {"pe": {"en": "age 34, night shift", "ko": "34세, 야간 근무"}}},
+        {"notes": {"sc": {"en": "orders on a phone", "ko": "휴대폰으로 주문"}}},
+        {"notes": {"ui": {"en": "dark, big buttons", "ko": "어두운 화면, 큰 버튼"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {"en": "Which UI requirement element covers cost, deadline, and regulations?", "ko": "비용, 데드라인, 규제가 속하는 UI 요구사항 요소는?"},
+      "choices": [
+        {"en": "Data requirement", "ko": "데이터 요구"},
+        {"en": "Functional requirement", "ko": "기능 요구"},
+        {"en": "Quality", "ko": "제품, 서비스 품질"},
+        {"en": "Constraint", "ko": "제약 사항"}
+      ],
+      "answer": 3,
+      "why": {"en": "It is a condition that limits the design.", "ko": "설계를 제한하는 조건이다."}
+    },
+    {
+      "q": {"en": "Which one is correct about a context scenario?", "ko": "정황 시나리오에 대한 설명으로 옳은 것은?"},
+      "choices": [
+        {"en": "It is written from the developer's view", "ko": "개발자 관점에서 쓴다"},
+        {"en": "It focuses on ideal operation", "ko": "이상적인 동작에 초점을 둔다"},
+        {"en": "It lists only errors", "ko": "오류만 나열한다"},
+        {"en": "It is written after release", "ko": "출시 후에 쓴다"}
+      ],
+      "answer": 1,
+      "why": {"en": "It is written from the user's view in an ideal situation.", "ko": "사용자 관점에서 이상적인 상황을 쓴다."}
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "test-coverage",
+  "title": {"en": "Test Coverage", "ko": "테스트 커버리지"},
+  "subtitle": {"en": "One condition, if (a > 0 && b > 0): how many cases are enough?", "ko": "조건문 하나, if (a > 0 && b > 0)에 케이스는 몇 개면 될까"},
+  "learn": [
+    {"en": "Function, line, and code coverage", "ko": "기능, 라인, 코드 커버리지"},
+    {"en": "Statement, decision, condition", "ko": "구문, 결정, 조건 커버리지"},
+    {"en": "MC/DC and multiple condition", "ko": "변경 조건/결정과 다중 조건 커버리지"}
+  ],
+  "metrics": [{"id": "n", "label": {"en": "Cases", "ko": "케이스 수"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
+  "nodes": [
+    {"id": "fu", "label": {"en": "Function", "ko": "기능 기반"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "li", "label": {"en": "Line", "ko": "라인"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "co", "label": {"en": "Code", "ko": "코드"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "tt", "label": {"en": "T and T", "ko": "T, T"}, "color": "green", "x": -2, "y": 0},
+    {"id": "tf", "label": {"en": "T and F", "ko": "T, F"}, "color": "orange", "x": 1.5, "y": 0},
+    {"id": "ft", "label": {"en": "F and T", "ko": "F, T"}, "color": "blue", "x": -2, "y": 3.5},
+    {"id": "ff", "label": {"en": "F and F", "ko": "F, F"}, "color": "gray", "x": 1.5, "y": 3.5},
+    {"id": "s1", "label": {"en": "Statement", "ko": "구문"}, "color": "gray", "x": -5.2, "y": 2},
+    {"id": "s2", "label": {"en": "Decision", "ko": "결정"}, "color": "blue", "x": -2.4, "y": 2},
+    {"id": "s3", "label": {"en": "C/D", "ko": "조건/결정"}, "color": "orange", "x": 0.4, "y": 2},
+    {"id": "s4", "label": {"en": "MC/DC", "ko": "변경 조건/결정"}, "color": "purple", "x": 3.2, "y": 2},
+    {"id": "s5", "label": {"en": "Multiple", "ko": "다중 조건"}, "color": "green", "x": 6, "y": 2}
+  ],
+  "tokens": [{"id": "t", "label": {"en": "case", "ko": "케이스"}, "color": "orange"}],
+  "steps": [
+    {
+      "short": {"en": "Coverage", "ko": "커버리지"},
+      "kind": "idea",
+      "title": {"en": "Test coverage", "ko": "테스트 커버리지"},
+      "body": [
+        {
+          "en": "Coverage measures how much of the software the given test cases have run. It is a measure of test quality.",
+          "ko": "테스트 커버리지는 주어진 테스트 케이스가 소프트웨어를 얼마나 수행했는지 테스트 범위를 재는 품질 측정 기준이다."
+        },
+        {
+          "en": "Function: tested functions over all functions. Line: executed lines over all lines. Code: how far statements, conditions, and decisions have been tested.",
+          "ko": "기능 기반은 전체 기능 가운데 수행한 기능의 비율, 라인은 전체 소스 라인 가운데 수행한 라인의 비율, 코드는 구문, 조건, 결정이 얼마나 테스트되었는지를 잰다."
+        }
+      ],
+      "key": {"en": "Tested part / whole", "ko": "테스트한 부분 / 전체"},
+      "metrics": {"key": {"en": "3 kinds", "ko": "유형 3가지"}},
+      "show": ["fu", "li", "co"],
+      "frames": [
+        {"notes": {"fu": {"en": "functions, screens", "ko": "기능 수, 화면 수"}}},
+        {"notes": {"li": {"en": "source lines", "ko": "소스 라인 수"}}},
+        {"notes": {"co": {"en": "statement, condition", "ko": "구문, 조건, 결정"}}}
+      ]
+    },
+    {
+      "short": {"en": "Statement", "ko": "구문"},
+      "kind": "solution",
+      "title": {"en": "Statement coverage", "ko": "구문 커버리지"},
+      "body": [
+        {
+          "en": "Every statement is executed at least once, regardless of the result of the condition.",
+          "ko": "조건문의 결과와 관계없이 모든 구문을 한 번 이상 수행한다."
+        },
+        {
+          "en": "In if (a > 0 && b > 0) { discount } one case is enough: when both are true, all statements run.",
+          "ko": "if (a > 0 && b > 0) { 할인 }에서는 케이스 하나면 된다. 둘 다 참이면 모든 구문이 실행된다."
+        }
+      ],
+      "key": {"en": "All statements once: the weakest criterion", "ko": "모든 구문 한 번: 가장 약한 기준"},
+      "metrics": {"n": "1", "key": {"en": "Statement", "ko": "구문"}},
+      "show": ["tt"],
+      "frames": [{"at": {"t": ["tt", 0]}, "notes": {"tt": {"en": "discount runs", "ko": "할인 실행"}}}]
+    },
+    {
+      "short": {"en": "Decision", "ko": "결정"},
+      "kind": "solution",
+      "title": {"en": "Decision coverage", "ko": "결정 커버리지"},
+      "body": [
+        {
+          "en": "The whole condition is true at least once and false at least once. Every branch is taken.",
+          "ko": "전체 조건식의 결과가 참과 거짓을 각각 한 번 이상 갖도록 한다. 모든 분기를 지난다."
+        },
+        {"en": "It is also called branch coverage.", "ko": "분기 커버리지라고도 한다."}
+      ],
+      "key": {"en": "Whole expression: T once, F once", "ko": "전체 조건식: 참 한 번, 거짓 한 번"},
+      "metrics": {"n": "2", "key": {"en": "Whole", "ko": "전체 조건식"}},
+      "show": ["tt", "tf"],
+      "frames": [
+        {"at": {"t": ["tt", 0]}, "notes": {"tt": {"en": "whole: T", "ko": "전체: 참"}}},
+        {"at": {"t": ["tf", 0]}, "notes": {"tt": {"en": "whole: T", "ko": "전체: 참"}, "tf": {"en": "whole: F", "ko": "전체: 거짓"}}}
+      ]
+    },
+    {
+      "short": {"en": "Condition", "ko": "조건"},
+      "kind": "problem",
+      "title": {"en": "Condition coverage", "ko": "조건 커버리지"},
+      "body": [
+        {
+          "en": "Each individual condition is true at least once and false at least once.",
+          "ko": "개별 조건식이 각각 참과 거짓을 한 번 이상 갖도록 한다."
+        },
+        {
+          "en": "With (T, F) and (F, T), both a and b have been true and false, but the whole is false both times. So condition coverage does not guarantee decision coverage.",
+          "ko": "(T, F)와 (F, T)만으로 a와 b는 모두 참과 거짓을 가졌지만 전체 결과는 둘 다 거짓이다. 조건 커버리지를 만족해도 결정 커버리지는 만족하지 않을 수 있다."
+        }
+      ],
+      "key": {"en": "Each condition: T once, F once", "ko": "개별 조건식: 참 한 번, 거짓 한 번"},
+      "metrics": {"n": "2", "key": {"en": "Individual", "ko": "개별 조건식"}},
+      "show": ["tf", "ft"],
+      "frames": [
+        {"at": {"t": ["tf", 0]}, "notes": {"tf": {"en": "whole: F", "ko": "전체: 거짓"}}},
+        {"at": {"t": ["ft", 0]}, "notes": {"tf": {"en": "whole: F", "ko": "전체: 거짓"}, "ft": {"en": "whole: F", "ko": "전체: 거짓"}}},
+        {"notes": {"tf": {"en": "the branch is never taken", "ko": "참 분기를 못 지남"}}}
+      ]
+    },
+    {
+      "short": {"en": "C/D", "ko": "조건/결정"},
+      "kind": "solution",
+      "title": {"en": "Condition/decision coverage", "ko": "조건/결정 커버리지"},
+      "body": [
+        {
+          "en": "Both are satisfied: the whole expression and every individual condition take true and false at least once.",
+          "ko": "전체 조건식과 개별 조건식이 모두 참과 거짓을 한 번 이상 갖도록 한다."
+        },
+        {"en": "(T, T) and (F, F) are enough here.", "ko": "여기서는 (T, T)와 (F, F)면 된다."}
+      ],
+      "key": {"en": "Decision + condition", "ko": "결정 커버리지 + 조건 커버리지"},
+      "metrics": {"n": "2", "key": {"en": "Both", "ko": "둘 다 만족"}},
+      "show": ["tt", "ff"],
+      "frames": [
+        {"at": {"t": ["tt", 0]}, "notes": {"tt": {"en": "whole: T", "ko": "전체: 참"}}},
+        {"at": {"t": ["ff", 0]}, "notes": {"tt": {"en": "whole: T", "ko": "전체: 참"}, "ff": {"en": "whole: F", "ko": "전체: 거짓"}}}
+      ]
+    },
+    {
+      "short": {"en": "MC/DC", "ko": "변경 조건/결정"},
+      "kind": "solution",
+      "title": {"en": "Modified condition/decision coverage", "ko": "변경 조건/결정 커버리지"},
+      "body": [
+        {
+          "en": "Each condition must be shown to affect the whole result independently of the other conditions.",
+          "ko": "개별 조건식이 다른 조건식의 영향을 받지 않고 전체 결과에 독립적으로 영향을 주는 것을 보여야 한다."
+        },
+        {
+          "en": "From (T, T), changing only b gives (T, F) and changing only a gives (F, T). Each change alone turns the result to false.",
+          "ko": "(T, T)에서 b만 바꾸면 (T, F), a만 바꾸면 (F, T)이다. 하나만 바꿔도 전체 결과가 거짓으로 바뀐다."
+        }
+      ],
+      "key": {
+        "en": "Change one condition, the result changes. n + 1 cases for n conditions here.",
+        "ko": "조건 하나만 바꿔 결과가 바뀜을 확인. 이 예는 조건 n개에 n+1개"
+      },
+      "metrics": {"n": "3", "key": {"en": "Independent", "ko": "독립적 영향"}},
+      "show": ["tt", "tf", "ft"],
+      "flows": [{"from": "tt", "to": "tf", "color": "orange"}, {"from": "tt", "to": "ft", "color": "blue"}],
+      "frames": [
+        {"at": {"t": ["tt", 0]}, "notes": {"tt": {"en": "whole: T", "ko": "전체: 참"}}},
+        {"at": {"t": ["tf", 0]}, "notes": {"tf": {"en": "only b changed", "ko": "b만 변경"}}},
+        {"at": {"t": ["ft", 0]}, "notes": {"ft": {"en": "only a changed", "ko": "a만 변경"}}}
+      ]
+    },
+    {
+      "short": {"en": "Multiple", "ko": "다중 조건"},
+      "kind": "solution",
+      "title": {"en": "Multiple condition coverage", "ko": "다중 조건 커버리지"},
+      "body": [
+        {
+          "en": "All possible logical combinations of the individual conditions are tested.",
+          "ko": "모든 개별 조건식의 가능한 논리적 조합을 전부 테스트한다."
+        },
+        {
+          "en": "n conditions need 2 to the power of n cases, so the number grows quickly.",
+          "ko": "조건이 n개이면 2의 n제곱 개가 필요해 케이스가 빠르게 늘어난다."
+        }
+      ],
+      "key": {"en": "All combinations: 2ⁿ", "ko": "모든 조합: 2ⁿ개"},
+      "metrics": {"n": "4", "key": {"en": "All combinations", "ko": "모든 조합"}},
+      "show": ["tt", "tf", "ft", "ff"],
+      "frames": [
+        {"at": {"t": ["tt", 0]}},
+        {"at": {"t": ["tf", 0]}},
+        {"at": {"t": ["ft", 0]}},
+        {"at": {"t": ["ff", 0]}, "notes": {"ff": {"en": "4 of 4", "ko": "4개 모두"}}}
+      ]
+    },
+    {
+      "short": {"en": "Recap", "ko": "정리"},
+      "kind": "recap",
+      "title": {"en": "From weak to strong", "ko": "약한 기준에서 강한 기준으로"},
+      "body": [
+        {
+          "en": "Statement, decision, condition/decision, modified condition/decision, and multiple condition become stronger in this order. Path coverage, which runs every path, is at the outermost.",
+          "ko": "구문, 결정, 조건/결정, 변경 조건/결정, 다중 조건의 순서로 강해진다. 모든 경로를 수행하는 경로 커버리지가 가장 바깥에 있다."
+        },
+        {"en": "100% coverage does not prove that there are no defects.", "ko": "커버리지 100%가 결함이 없음을 증명하지는 않는다."}
+      ],
+      "key": {"en": "Statement < decision < C/D < MC/DC < multiple condition", "ko": "구문 < 결정 < 조건/결정 < 변경 조건/결정 < 다중 조건"},
+      "metrics": {"n": "1, 2, 2, 3, 4", "key": {"en": "Strength", "ko": "강도"}},
+      "show": ["s1", "s2", "s3", "s4", "s5"],
+      "flows": [
+        {"from": "s1", "to": "s2", "color": "gray"},
+        {"from": "s2", "to": "s3", "color": "blue"},
+        {"from": "s3", "to": "s4", "color": "orange"},
+        {"from": "s4", "to": "s5", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t": ["s1", 0]}},
+        {"at": {"t": ["s2", 0]}},
+        {"at": {"t": ["s3", 0]}},
+        {"at": {"t": ["s4", 0]}},
+        {"at": {"t": ["s5", 0]}, "notes": {"s5": {"en": "strongest", "ko": "가장 강함"}}}
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "en": "For if (a && b), the cases are (T, F) and (F, T). Which coverage is satisfied?",
+        "ko": "if (a && b)를 (T, F), (F, T)로 테스트했다. 만족하는 커버리지는?"
+      },
+      "choices": [
+        {"en": "Condition", "ko": "조건"},
+        {"en": "Decision", "ko": "결정"},
+        {"en": "Condition/decision", "ko": "조건/결정"},
+        {"en": "Multiple condition", "ko": "다중 조건"}
+      ],
+      "answer": 0,
+      "why": {
+        "en": "The whole result is false both times, so decision coverage is not satisfied.",
+        "ko": "전체 결과가 둘 다 거짓이라 결정 커버리지는 만족하지 않는다."
+      }
+    },
+    {
+      "q": {
+        "en": "How many cases does multiple condition coverage need for three conditions?",
+        "ko": "조건식이 3개일 때 다중 조건 커버리지에 필요한 케이스 수는?"
+      },
+      "choices": ["3", "4", "6", "8"],
+      "answer": 3,
+      "why": {"en": "2 to the power of 3 is 8.", "ko": "2의 3제곱은 8이다."}
+    }
+  ]
+}
