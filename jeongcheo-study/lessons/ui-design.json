@@ -22,7 +22,7 @@
     {"id": "pr", "label": {"en": "Prototype", "ko": "프로토타입"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "k1", "label": {"en": "Type 1", "ko": "1류"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "k2", "label": {"en": "Type 2", "ko": "2류"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "k3", "label": {"en": "Type 3", "ko": "3류"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "k3", "label": {"en": "Type 3", "ko": "3류"}, "color": "purple", "x": 2.2, "y": 2.3},
     {"id": "n6_src", "shape": "person", "label": {"en": "Person", "ko": "사람"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

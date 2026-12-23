@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "a0", "label": "R", "color": "blue", "x": -5.0, "y": 2},
+    {"id": "a0", "label": "R", "color": "blue", "x": -4.5, "y": 1.5},
     {"id": "a1", "label": "U", "color": "blue", "x": -2.7, "y": 2},
     {"id": "a2", "label": "S", "color": "blue", "x": -0.40000000000000036, "y": 2},
     {"id": "a3", "label": "T", "color": "blue", "x": 1.8999999999999995, "y": 2},

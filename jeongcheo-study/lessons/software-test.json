@@ -16,7 +16,7 @@
     {"id": "d1", "icon": "file", "label": {"en": "Requirements", "ko": "요구사항"}, "color": "green", "x": -3.5, "y": 3.5},
     {"id": "d2", "label": {"en": "Analysis", "ko": "분석"}, "color": "orange", "x": -1, "y": 4},
     {"id": "d3", "icon": "layers", "label": {"en": "Design", "ko": "설계"}, "color": "blue", "x": 1.5, "y": 4.5},
-    {"id": "d4", "icon": "code", "label": {"en": "Code", "ko": "구현"}, "color": "purple", "x": 4, "y": 5},
+    {"id": "d4", "icon": "code", "label": {"en": "Code", "ko": "구현"}, "color": "purple", "x": 2.0, "y": 7.0},
     {"id": "t4", "label": {"en": "Unit", "ko": "단위 테스트"}, "color": "purple", "x": 5, "y": 4},
     {"id": "t3", "label": {"en": "Integration", "ko": "통합 테스트"}, "color": "blue", "x": 4.5, "y": 1.5},
     {"id": "t2", "icon": "gear", "label": {"en": "System", "ko": "시스템 테스트"}, "color": "orange", "x": 4, "y": -1},

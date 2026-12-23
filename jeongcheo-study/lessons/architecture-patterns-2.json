@@ -34,7 +34,7 @@
     {"id": "k1", "label": {"en": "Sound", "ko": "음향 전문가"}, "color": "blue", "x": -2.5, "y": -0.8},
     {"id": "k2", "label": {"en": "Words", "ko": "단어 전문가"}, "color": "purple", "x": 1.4, "y": -1.8},
     {"id": "cn", "label": {"en": "Control", "ko": "컨트롤"}, "color": "orange", "x": 3.8, "y": 3.5},
-    {"id": "cx", "label": {"en": "Context", "ko": "문맥"}, "color": "gray", "x": 3.6, "y": -1.6},
+    {"id": "cx", "label": {"en": "Context", "ko": "문맥"}, "color": "gray", "x": 3.6, "y": 0.4},
     {"id": "ex", "label": {"en": "Expression", "ko": "표현식"}, "color": "blue", "x": -2.6, "y": 1.6},
     {"id": "tm", "icon": "server", "label": {"en": "Terminal", "ko": "터미널"}, "color": "green", "x": 0.4, "y": -0.2},
     {"id": "nt", "label": {"en": "Nonterminal", "ko": "논터미널"}, "color": "orange", "x": 0.8, "y": 4.2}

@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "st", "label": {"en": "Strategy", "ko": "전략"}}, {"id": "frag", "label": {"en": "Fragment", "ko": "단편화"}}],
   "nodes": [
-    {"id": "job", "icon": "memory", "label": {"en": "Job queue", "ko": "작업 큐"}, "color": "gray", "x": -2, "y": 4},
+    {"id": "job", "icon": "memory", "label": {"en": "Job queue", "ko": "작업 큐"}, "color": "gray", "x": 0.0, "y": 4.0},
     {"id": "h1", "label": {"en": "Hole 1: 16K", "ko": "공백 1: 16K"}, "color": "orange", "x": -1.5, "y": 0},
     {"id": "h2", "label": {"en": "Hole 2: 14K", "ko": "공백 2: 14K"}, "color": "orange", "x": 1, "y": 0},
     {"id": "h3", "label": {"en": "Hole 3: 5K", "ko": "공백 3: 5K"}, "color": "orange", "x": 3.5, "y": 0},

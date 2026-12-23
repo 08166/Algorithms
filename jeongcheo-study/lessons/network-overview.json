@@ -14,11 +14,11 @@
     {"id": "fail", "label": {"en": "If one part fails", "ko": "장애 발생 시"}}
   ],
   "nodes": [
-    {"id": "a", "icon": "server", "label": {"en": "Node A", "ko": "노드 A"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "a", "icon": "server", "label": {"en": "Node A", "ko": "노드 A"}, "color": "orange", "x": -3.5, "y": 1.5},
     {"id": "b", "icon": "server", "label": {"en": "Node B", "ko": "노드 B"}, "color": "blue", "x": 1, "y": -2.5},
-    {"id": "c", "icon": "server", "label": {"en": "Node C", "ko": "노드 C"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "c", "icon": "server", "label": {"en": "Node C", "ko": "노드 C"}, "color": "purple", "x": 4.5, "y": 1.5},
     {"id": "d", "icon": "server", "label": {"en": "Node D", "ko": "노드 D"}, "color": "green", "x": 1, "y": 4},
-    {"id": "hub", "icon": "server", "label": {"en": "Central node", "ko": "중앙 노드"}, "color": "gray", "x": 1, "y": 1},
+    {"id": "hub", "icon": "server", "label": {"en": "Central node", "ko": "중앙 노드"}, "color": "gray", "x": 1.5, "y": 2.0},
     {"id": "bus", "label": {"en": "Bus", "ko": "버스"}, "color": "gray", "x": -1, "y": 1, "w": 4},
     {"id": "t", "label": {"en": "Root", "ko": "루트"}, "color": "gray", "x": -0.7, "y": -0.7},
     {"id": "n1_p1", "label": "PAN", "color": "orange", "x": -4.5, "y": 2.0},

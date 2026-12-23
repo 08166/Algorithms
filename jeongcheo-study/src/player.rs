@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use std::time::Duration;
 
 /// 장면 하나를 보여 주는 시간
-const FRAME_TIME: Duration = Duration::from_millis(1000);
+const FRAME_TIME: Duration = Duration::from_millis(1500);
 /// 마지막 장면에서 머무는 시간. 지나면 처음부터 다시 재생한다
 const REST_TIME: Duration = Duration::from_secs(3);
 /// 처음 상태로 바꾸는 시간. 토큰이 흐려져 사라질 만큼이면 된다

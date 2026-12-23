@@ -17,7 +17,7 @@
     {"id": "p2", "icon": "layers", "label": {"en": "Design", "ko": "분석, 설계"}, "color": "purple", "x": -1.2, "y": 2},
     {"id": "p3", "label": {"en": "Execute", "ko": "수행"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "p4", "label": {"en": "Manage", "ko": "관리"}, "color": "green", "x": 4.4, "y": 2},
-    {"id": "k1", "label": {"en": "Static", "ko": "정적 분석"}, "color": "gray", "x": -5.2, "y": 2.0},
+    {"id": "k1", "label": {"en": "Static", "ko": "정적 분석"}, "color": "gray", "x": -4.7, "y": 1.5},
     {"id": "k2", "label": {"en": "Execution", "ko": "테스트 실행"}, "color": "orange", "x": -2.6, "y": 2.0},
     {"id": "k3", "label": {"en": "Performance", "ko": "성능 테스트"}, "color": "red", "x": 0.0, "y": 2.0},
     {"id": "k4", "label": {"en": "Control", "ko": "테스트 통제"}, "color": "blue", "x": 2.6, "y": 2.0},

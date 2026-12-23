@@ -17,9 +17,9 @@
     {"id": "std", "label": {"en": "Standard", "ko": "표준"}}
   ],
   "nodes": [
-    {"id": "a", "icon": "server", "label": {"en": "Node A", "ko": "노드 A"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "a", "icon": "server", "label": {"en": "Node A", "ko": "노드 A"}, "color": "orange", "x": -3.5, "y": 1.5},
     {"id": "b", "icon": "server", "label": {"en": "Node B", "ko": "노드 B"}, "color": "blue", "x": 1, "y": -2.5},
-    {"id": "c", "icon": "server", "label": {"en": "Node C", "ko": "노드 C"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "c", "icon": "server", "label": {"en": "Node C", "ko": "노드 C"}, "color": "purple", "x": 4.5, "y": 1.5},
     {"id": "d", "icon": "server", "label": {"en": "Node D", "ko": "노드 D"}, "color": "green", "x": 1, "y": 4},
     {"id": "bus", "label": {"en": "Shared cable", "ko": "공유 회선"}, "color": "gray", "x": -1, "y": 1, "w": 4},
     {"id": "ap", "label": {"en": "Access point", "ko": "AP"}, "color": "gray", "x": 1, "y": 1}

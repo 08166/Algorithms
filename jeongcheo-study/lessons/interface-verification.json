@@ -14,7 +14,7 @@
     {"id": "s1b", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "New need", "ko": "숨은 요구"}, "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": {"en": "Fast", "ko": "빠르게"}, "color": "red", "x": -2.4, "y": 1.8},
-    {"id": "s2b", "label": {"en": "Within 2 s", "ko": "2초 이내"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s2b", "label": {"en": "Within 2 s", "ko": "2초 이내"}, "color": "green", "x": 1.9, "y": 1.8},
     {"id": "s3a", "icon": "file", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "CASE", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Impact", "ko": "영향 분석"}, "color": "green", "x": 3.2, "y": 1.8},

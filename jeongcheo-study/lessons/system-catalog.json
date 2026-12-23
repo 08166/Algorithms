@@ -19,7 +19,7 @@
     {"id": "s3b", "icon": "disk", "label": "DBMS", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s3c", "icon": "table", "label": {"en": "Catalog", "ko": "카탈로그"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": "SELECT", "color": "green", "x": -2.4, "y": 1.8},
-    {"id": "s4b", "label": "UPDATE", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s4b", "label": "UPDATE", "color": "red", "x": 1.9, "y": 1.8},
     {"id": "n2_src", "icon": "table", "label": {"en": "Catalog", "ko": "카탈로그"}, "color": "gray", "x": 0.0, "y": -1},
     {"id": "n4_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],

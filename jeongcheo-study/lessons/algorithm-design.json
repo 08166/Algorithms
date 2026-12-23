@@ -16,7 +16,7 @@
     {"id": "s1", "label": "2 5", "color": "blue", "x": -2, "y": 3.5},
     {"id": "s2", "label": "1 4", "color": "orange", "x": 1.5, "y": 0},
     {"id": "sm", "label": "1 2 4 5", "color": "green", "x": 1.5, "y": 3.5},
-    {"id": "f1", "label": "F1 = 1", "color": "gray", "x": -5.2, "y": 2},
+    {"id": "f1", "label": "F1 = 1", "color": "gray", "x": -3.2, "y": 4.0},
     {"id": "f2", "label": "F2 = 1", "color": "gray", "x": -2.4, "y": 2},
     {"id": "f3", "label": "F3 = 2", "color": "blue", "x": 0.4, "y": 2},
     {"id": "f4", "label": "F4 = 3", "color": "purple", "x": 3.2, "y": 2},
