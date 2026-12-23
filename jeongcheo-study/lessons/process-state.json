@@ -15,7 +15,7 @@
   ],
   "nodes": [
     {"id": "new", "label": {"en": "New", "ko": "생성"}, "color": "gray", "x": -3.25, "y": 2},
-    {"id": "ready", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
+    {"id": "ready", "icon": "memory", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
     {"id": "run", "label": {"en": "Running", "ko": "실행"}, "color": "blue", "x": 3, "y": 0},
     {"id": "wait", "label": {"en": "Waiting", "ko": "대기"}, "color": "purple", "x": 4, "y": 4},
     {"id": "exit", "label": {"en": "Terminated", "ko": "종료"}, "color": "green", "x": 3, "y": -2.5}

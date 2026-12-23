@@ -20,12 +20,12 @@
     {"id": "e1", "label": {"en": "Part 1", "ko": "요소 1"}, "color": "green", "x": -2.6, "y": 2},
     {"id": "e2", "label": {"en": "Part 2", "ko": "요소 2"}, "color": "orange", "x": 0.4, "y": 2},
     {"id": "e3", "label": {"en": "Part 3", "ko": "요소 3"}, "color": "purple", "x": 3.4, "y": 2},
-    {"id": "in", "label": {"en": "Input", "ko": "입력"}, "color": "gray", "x": 0.4, "y": -1.2},
-    {"id": "sv", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 0.5, "y": -1.5},
-    {"id": "k1", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "green", "x": -2, "y": 3},
-    {"id": "k2", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "green", "x": 0.8, "y": 3},
-    {"id": "k3", "label": {"en": "Client 100", "ko": "클라이언트 100"}, "color": "green", "x": 3.6, "y": 3},
-    {"id": "n8_m", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": 6.0}
+    {"id": "in", "icon": "list", "label": {"en": "Input", "ko": "입력"}, "color": "gray", "x": 0.4, "y": -1.2},
+    {"id": "sv", "icon": "server", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 0.5, "y": -1.5},
+    {"id": "k1", "icon": "user", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "green", "x": -2, "y": 3},
+    {"id": "k2", "icon": "user", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "green", "x": 0.8, "y": 3},
+    {"id": "k3", "icon": "user", "label": {"en": "Client 100", "ko": "클라이언트 100"}, "color": "green", "x": 3.6, "y": 3},
+    {"id": "n8_m", "icon": "code", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": 6.0}
   ],
   "tokens": [
     {"id": "d", "label": {"en": "data", "ko": "자료"}, "color": "orange"},

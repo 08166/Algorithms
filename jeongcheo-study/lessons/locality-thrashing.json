@@ -16,9 +16,9 @@
     {"id": "cpu", "label": {"en": "CPU utilization", "ko": "CPU 이용률"}}
   ],
   "nodes": [
-    {"id": "cpu", "label": "CPU", "color": "blue", "x": -3.2, "y": 1.5},
-    {"id": "mem", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0, "y": 0.8, "w": 4},
-    {"id": "disk", "label": {"en": "Disk", "ko": "디스크"}, "color": "gray", "x": 1.2, "y": 4.2, "w": 3}
+    {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": -3.2, "y": 1.5},
+    {"id": "mem", "icon": "memory", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0, "y": 0.8, "w": 4},
+    {"id": "disk", "icon": "disk", "label": {"en": "Disk", "ko": "디스크"}, "color": "gray", "x": 1.2, "y": 4.2, "w": 3}
   ],
   "tokens": [
     {"id": "p1", "label": "p1", "color": "orange"},

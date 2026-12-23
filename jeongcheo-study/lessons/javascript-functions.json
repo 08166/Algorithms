@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "if, switch", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1a", "icon": "server", "label": "if, switch", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": "for, while", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s1c", "label": "do~while", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "(3, 4)", "color": "blue", "x": -3.2, "y": 1.8},
@@ -29,7 +29,7 @@
     {"id": "s6a", "label": "[1, 2, 3]", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "map(x => x * 2)", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s6c", "label": "[2, 4, 6]", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s7a", "label": "async function", "color": "blue", "x": -4, "y": 2},
+    {"id": "s7a", "icon": "code", "label": "async function", "color": "blue", "x": -4, "y": 2},
     {"id": "s7b", "label": "await fetch", "color": "orange", "x": -1.2, "y": 2},
     {"id": "s7c", "label": "Promise", "color": "purple", "x": 1.6, "y": 2},
     {"id": "s7d", "label": {"en": "Next line", "ko": "다음 줄"}, "color": "green", "x": 4.4, "y": 2},

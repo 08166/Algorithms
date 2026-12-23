@@ -19,7 +19,7 @@
     {"id": "s3a", "label": "while (1)", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "i == 5 ?", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Next", "ko": "다음 문장"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": {"en": "Input", "ko": "입력"}, "color": "blue", "x": 1.5, "y": -2},
+    {"id": "s4a", "icon": "list", "label": {"en": "Input", "ko": "입력"}, "color": "blue", "x": 1.5, "y": -2},
     {"id": "s4b", "label": "num != 0 ?", "color": "orange", "x": 1.5, "y": 1.5},
     {"id": "s4c", "label": {"en": "Print", "ko": "출력"}, "color": "green", "x": -2, "y": 1.5},
     {"id": "s4d", "label": {"en": "End", "ko": "종료"}, "color": "red", "x": 1.5, "y": 4.9},

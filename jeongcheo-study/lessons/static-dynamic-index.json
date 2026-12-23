@@ -5,7 +5,7 @@
   "learn": [{"en": "Static indexing", "ko": "정적 인덱싱"}, {"en": "Dynamic indexing", "ko": "동적 인덱싱"}, {"en": "Comparison", "ko": "비교"}],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 0},
+    {"id": "s1a", "icon": "table", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 0},
     {"id": "s1b", "label": {"en": "Block 1", "ko": "블록 1"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s1c", "label": {"en": "Block 2", "ko": "블록 2"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "s2a", "label": "35, 36, 37", "color": "blue", "x": -3.2, "y": 1.8},

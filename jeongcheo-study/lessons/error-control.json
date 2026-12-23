@@ -13,10 +13,10 @@
     {"id": "f", "label": {"en": "Direction", "ko": "방향"}}
   ],
   "nodes": [
-    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
+    {"id": "s", "icon": "user", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
     {"id": "ch", "label": {"en": "Line", "ko": "전송 회선"}, "color": "gray", "x": 0.9, "y": 1.5},
-    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 4},
-    {"id": "w", "label": {"en": "Data word", "ko": "데이터"}, "color": "green", "x": -2.5, "y": 1.5, "w": 7},
+    {"id": "r", "icon": "user", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 4},
+    {"id": "w", "icon": "list", "label": {"en": "Data word", "ko": "데이터"}, "color": "green", "x": -2.5, "y": 1.5, "w": 7},
     {"id": "n10_a", "label": {"en": "1st string", "ko": "첫 번째 비트열"}, "color": "blue", "x": 0.0, "y": -3.0, "w": 5},
     {"id": "n10_b", "label": {"en": "2nd string", "ko": "두 번째 비트열"}, "color": "green", "x": 0.0, "y": 0.0, "w": 5},
     {"id": "n10_r", "label": {"en": "Differences", "ko": "다른 자리"}, "color": "orange", "x": 0.0, "y": 3.0, "w": 2}

@@ -27,7 +27,7 @@
     {"id": "s6c", "label": "Repeatable", "color": "blue", "x": 1.6, "y": 2},
     {"id": "s6d", "label": "Serializable", "color": "green", "x": 4.4, "y": 2},
     {"id": "n4_src", "label": {"en": "Uncommitted A = 50", "ko": "미완료 A = 50"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
-    {"id": "n5_src", "label": {"en": "Same query twice", "ko": "같은 질의 두 번"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
+    {"id": "n5_src", "icon": "code", "label": {"en": "Same query twice", "ko": "같은 질의 두 번"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": "50", "color": "orange"},

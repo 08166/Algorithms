@@ -11,7 +11,7 @@
     {"id": "b1", "label": "def f(x):", "color": "blue", "x": -1.3, "y": 2},
     {"id": "b2", "label": "lambda x: x * 10", "color": "orange", "x": 1.3, "y": 2},
     {"id": "c1", "label": "print(m)", "color": "red", "x": -2.4, "y": 1.8},
-    {"id": "c2", "label": "list(m)", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "c2", "icon": "list", "label": "list(m)", "color": "green", "x": 2.4, "y": 1.8},
     {"id": "d1", "label": "\"a b c\"", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "d2", "label": "\"2026-12-25\"", "color": "orange", "x": 0, "y": 1.8},
     {"id": "d3", "label": "\"a,b,c\"", "color": "green", "x": 3.2, "y": 1.8},
@@ -21,9 +21,9 @@
     {"id": "e4", "label": "a, b", "color": "green", "x": 4.4, "y": 2},
     {"id": "f1", "label": "\"7\" + \"15\"", "color": "red", "x": -2.4, "y": 1.8},
     {"id": "f2", "label": "7 + 15", "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "n2_r", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": 0.0, "y": 6.4},
+    {"id": "n2_r", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": 0.0, "y": 6.4},
     {"id": "n3_src", "label": "m = map(f, [2, 3, 5])", "color": "gray", "x": -1.5, "y": -1.2, "w": 4},
-    {"id": "n4_front", "label": {"en": "List of strings", "ko": "문자열 리스트"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n4_front", "icon": "list", "label": {"en": "List of strings", "ko": "문자열 리스트"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
     {"id": "n6_src", "label": "'7 15'.split()", "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [

@@ -35,7 +35,7 @@
     {"id": "s5c", "label": "F", "color": "orange", "x": 1.6, "y": 2},
     {"id": "s5d", "label": "I", "color": "red", "x": 4.4, "y": 2},
     {"id": "s6a", "label": "BST", "color": "blue", "x": -3.9, "y": 2},
-    {"id": "s6b", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": -1.3, "y": 2},
+    {"id": "s6b", "icon": "memory", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": -1.3, "y": 2},
     {"id": "s6c", "label": {"en": "Trie", "ko": "트라이"}, "color": "green", "x": 1.3, "y": 2},
     {"id": "s6d", "label": "DOM", "color": "orange", "x": 3.9, "y": 2},
     {"id": "n6_src", "label": {"en": "Tree", "ko": "트리"}, "color": "gray", "x": 0.0, "y": -1}

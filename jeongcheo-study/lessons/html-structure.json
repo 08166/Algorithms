@@ -28,11 +28,11 @@
     {"id": "s5c", "label": "<hr>", "color": "gray", "x": 0.4, "y": 2},
     {"id": "s5d", "label": "<div>", "color": "purple", "x": 3.2, "y": 2},
     {"id": "s5e", "label": "<center>", "color": "red", "x": 6, "y": 2},
-    {"id": "n1_b", "label": {"en": "Browser", "ko": "브라우저"}, "color": "green", "x": 0.0, "y": 6.4},
-    {"id": "n3_src", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n1_b", "icon": "globe", "label": {"en": "Browser", "ko": "브라우저"}, "color": "green", "x": 0.0, "y": 6.4},
+    {"id": "n3_src", "icon": "globe", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n4_back", "label": "<head>", "color": "gray", "x": -5.2, "y": -1, "w": 12.2},
-    {"id": "n4_front", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2},
-    {"id": "n5_front", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2}
+    {"id": "n4_front", "icon": "globe", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2},
+    {"id": "n5_front", "icon": "window", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2}
   ],
   "tokens": [
     {"id": "t1_1", "label": "<p>Hello</p>", "color": "orange"},

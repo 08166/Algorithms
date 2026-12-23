@@ -13,11 +13,11 @@
     {"id": "ex", "label": {"en": "Example", "ko": "예"}}
   ],
   "nodes": [
-    {"id": "cl", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "cl", "icon": "user", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "cr", "label": {"en": "Creator", "ko": "생성자(추상)"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s1", "label": {"en": "Warrior creator", "ko": "전사 생성"}, "color": "blue", "x": 3.2, "y": 0},
     {"id": "s2", "label": {"en": "Wizard creator", "ko": "마법사 생성"}, "color": "green", "x": 3.2, "y": 3.6},
-    {"id": "fa", "label": {"en": "DB factory", "ko": "DB 팩토리(추상)"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "fa", "icon": "disk", "label": {"en": "DB factory", "ko": "DB 팩토리(추상)"}, "color": "purple", "x": 1, "y": -1.5},
     {"id": "fm", "label": {"en": "MySQL factory", "ko": "MySQL 팩토리"}, "color": "blue", "x": -1.8, "y": 2},
     {"id": "fo", "label": {"en": "Oracle factory", "ko": "Oracle 팩토리"}, "color": "orange", "x": 3.8, "y": 2},
     {"id": "pm", "label": "Connection + Command", "color": "blue", "x": -1.8, "y": 5},
@@ -31,9 +31,9 @@
     {"id": "k2", "label": {"en": "Copy 2", "ko": "복제본 2"}, "color": "blue", "x": 1, "y": 3},
     {"id": "k3", "label": {"en": "Copy 3", "ko": "복제본 3"}, "color": "blue", "x": 4, "y": 2.5},
     {"id": "si", "label": {"en": "Only instance", "ko": "유일한 객체"}, "color": "red", "x": 1, "y": -1.5},
-    {"id": "u1", "label": {"en": "Module A", "ko": "모듈 A"}, "color": "blue", "x": -2, "y": 2.5},
-    {"id": "u2", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "green", "x": 1, "y": 3},
-    {"id": "u3", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "orange", "x": 4, "y": 2.5}
+    {"id": "u1", "icon": "code", "label": {"en": "Module A", "ko": "모듈 A"}, "color": "blue", "x": -2, "y": 2.5},
+    {"id": "u2", "icon": "code", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "green", "x": 1, "y": 3},
+    {"id": "u3", "icon": "code", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "orange", "x": 4, "y": 2.5}
   ],
   "tokens": [
     {"id": "m", "label": {"en": "request", "ko": "요청"}, "color": "orange"},

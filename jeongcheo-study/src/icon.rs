@@ -26,6 +26,31 @@ pub const LEFT_ARROW: &str = "M20 12H4 M10 6l-6 6 6 6";
 pub const RIGHT_ARROW: &str = "M4 12h16 M14 6l6 6-6 6";
 pub const BULB: &str = "M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8z M10 21h4";
 
+/// 블록 윗면의 아이콘. 레슨 파일의 icon 값이 이름이다
+pub fn block(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "user" => "M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M4 21c0-9 16-9 16 0",
+        "server" => "M4 4h16v7H4z M4 13h16v7H4z M8 7.5h.01 M8 16.5h.01 M12 7.5h4 M12 16.5h4",
+        "chip" => "M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4",
+        "memory" => "M3 7h18v10H3z M7 10v4 M12 10v4 M17 10v4 M7 17v3 M12 17v3 M17 17v3",
+        "disk" => DISK,
+        "file" => FILE,
+        "folder" => FOLDER,
+        "table" => "M4 5h16v14H4z M4 10h16 M4 14.5h16 M10 10v9",
+        "lock" => "M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+        "key" => "M8 11a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M11 12l8-8 M16 7l3 3",
+        "globe" => GLOBE,
+        "window" => "M3 5h18v14H3z M3 9.5h18 M6 7.3h.01 M9 7.3h.01",
+        "code" => "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
+        "gear" => "M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.2 2.2 M16.2 16.2l2.2 2.2 M18.4 5.6l-2.2 2.2 M7.8 16.2l-2.2 2.2",
+        "check" => CHECK,
+        "bolt" => "M13 3L5 14h6l-1 7 8-11h-6z",
+        "layers" => LAYERS,
+        "list" => LIST,
+        _ => return None,
+    })
+}
+
 #[component]
 pub fn Icon(#[prop(into)] d: Signal<&'static str>) -> impl IntoView {
     view! { <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d=move || d.get() /></svg> }

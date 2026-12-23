@@ -17,7 +17,7 @@
   "nodes": [
     {"id": "u1", "label": "T1", "color": "orange", "x": -2, "y": 2},
     {"id": "u2", "label": "T2", "color": "purple", "x": 1, "y": 5},
-    {"id": "db", "label": "DBMS", "color": "blue", "x": 1.5, "y": 1.5},
+    {"id": "db", "icon": "disk", "label": "DBMS", "color": "blue", "x": 1.5, "y": 1.5},
     {"id": "a", "label": {"en": "Account A", "ko": "계좌 A"}, "color": "green", "x": 3, "y": -2},
     {"id": "b", "label": {"en": "Account B", "ko": "계좌 B"}, "color": "green", "x": 5.5, "y": 1}
   ],

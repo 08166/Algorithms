@@ -21,11 +21,11 @@
     {"id": "v1", "label": "Shape s", "color": "purple", "x": -3.2, "y": 1.8},
     {"id": "v2", "label": "Square(3)", "color": "blue", "x": 0, "y": 1.8},
     {"id": "v3", "label": "s.area()", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "i1", "label": "abstract class", "color": "purple", "x": -2.4, "y": 1.8},
-    {"id": "i2", "label": "interface", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "i1", "icon": "code", "label": "abstract class", "color": "purple", "x": -2.4, "y": 1.8},
+    {"id": "i2", "icon": "code", "label": "interface", "color": "orange", "x": 2.4, "y": 1.8},
     {"id": "n2_src", "label": {"en": "Call", "ko": "호출"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n5_c1", "label": "class A", "color": "blue", "x": -4.0, "y": 6.0},
-    {"id": "n5_c2", "label": "class B", "color": "blue", "x": 4.0, "y": 6.0}
+    {"id": "n5_c1", "icon": "code", "label": "class A", "color": "blue", "x": -4.0, "y": 6.0},
+    {"id": "n5_c2", "icon": "code", "label": "class B", "color": "blue", "x": 4.0, "y": 6.0}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},

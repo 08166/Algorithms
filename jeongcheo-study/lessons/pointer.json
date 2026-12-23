@@ -37,8 +37,8 @@
     {"id": "n4_v0", "label": "v[0]", "color": "blue", "x": -2.0, "y": 5.6},
     {"id": "n4_v1", "label": "v[1]", "color": "blue", "x": 2.0, "y": 5.6},
     {"id": "n5_t", "label": "t", "color": "gray", "x": 0.4, "y": 8.0},
-    {"id": "n7_g", "label": {"en": "No object", "ko": "대상 없음"}, "color": "red", "x": -3.2, "y": 5.4},
-    {"id": "n7_o", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": 0.0, "y": 5.4},
+    {"id": "n7_g", "icon": "code", "label": {"en": "No object", "ko": "대상 없음"}, "color": "red", "x": -3.2, "y": 5.4},
+    {"id": "n7_o", "icon": "code", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": 0.0, "y": 5.4},
     {"id": "n7_z", "label": {"en": "Unknown address", "ko": "모르는 주소"}, "color": "red", "x": 3.2, "y": 5.4}
   ],
   "tokens": [

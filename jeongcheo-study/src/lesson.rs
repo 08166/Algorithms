@@ -58,6 +58,7 @@ pub fn LessonPage(
             None => t(|u| &u.last),
         }
     };
+    let toggle_label = move || if player.paused.get() { t(|u| &u.play) } else { t(|u| &u.pause) };
     let count = |text: String, n: usize| text.replace("{n}", &n.to_string());
 
     view! {
@@ -68,27 +69,30 @@ pub fn LessonPage(
                     <h1 class="text-2xl leading-tight font-extrabold lg:text-[30px]">{head.0}</h1>
                     <div class="flex flex-wrap gap-2">
                         <span class="pill bg-recap"><Icon d=CLOCK />{count(t(|u| &u.minutes), total)}</span>
+                        <span class="pill bg-level"><Icon d=CHECK />{count(t(|u| &u.questions), quiz.with_value(Vec::len))}</span>
                         <span class="pill bg-idea"><Icon d=LIST />{count(t(|u| &u.steps), total)}</span>
                     </div>
                 </div>
                 <p class="mt-1 text-mute">{head.1}</p>
             </div>
 
-            <section class="panel flex min-h-0 flex-1 flex-col overflow-hidden bg-stage! p-2.5">
+            <section class="panel relative flex min-h-0 flex-1 flex-col overflow-hidden bg-stage! p-2.5">
                 <div class="z-10 flex flex-wrap items-start justify-between gap-2 lg:flex-nowrap">
                     <Metrics lesson=l step=step frame=player.frame />
-                    <div class="flex gap-2">
-                        <button class="btn h-[26px] text-xs" on:click=move |_| player.replay()><Icon d=REPLAY />{t(|u| &u.replay)}</button>
-                        <button class="btn h-[26px] text-xs" on:click=move |_| player.toggle()>
-                            <Icon d=Signal::derive(move || if player.paused.get() { PLAY } else { PAUSE }) />
-                            {move || if player.paused.get() { t(|u| &u.play) } else { t(|u| &u.pause) }}
+                    // 좁은 화면에서는 그림 아래 오른쪽에 아이콘만 남긴다
+                    <div class="flex gap-2 max-lg:absolute max-lg:right-2.5 max-lg:bottom-2.5">
+                        <button class="btn h-[33px] text-xs lg:h-[26px]" aria-label=t(|u| &u.replay) on:click=move |_| player.replay()>
+                            <Icon d=REPLAY /><span class="max-lg:hidden">{t(|u| &u.replay)}</span>
+                        </button>
+                        <button class="btn h-[33px] text-xs lg:h-[26px]" aria-label=toggle_label on:click=move |_| player.toggle()>
+                            <Icon d=Signal::derive(move || if player.paused.get() { PLAY } else { PAUSE }) /><span class="max-lg:hidden">{toggle_label}</span>
                         </button>
                     </div>
                 </div>
                 <div class="min-h-0 flex-1 max-xl:aspect-[4/3] md:max-xl:aspect-[7/4]">
                     <Scene lesson=l step=step frame=player.frame paused=player.paused label=t(|u| &u.scene) />
                 </div>
-                <div class="flex min-h-6 items-end">
+                <div class="flex min-h-6 items-end max-lg:min-h-8" class=("max-lg:pr-24", move || current().gantt.is_empty()) class=("max-lg:mb-10", move || !current().gantt.is_empty())>
                     {move || {
                         let bars = current().gantt;
                         if bars.is_empty() { return view! { <Legend lesson=l step=step /> }.into_any(); }
@@ -125,7 +129,7 @@ pub fn LessonPage(
                         on:click=move |_| next()
                     ><span class="truncate">{next_label}</span><Icon d=RIGHT_ARROW /></button>
                 </div>
-                <p class="mt-2.5 text-center text-[10.5px] text-mute max-xl:hidden">{t(|u| &u.hint)}</p>
+                <p class="mt-2.5 text-center text-[10.5px] text-mute max-xl:hidden">{keycaps(&t(|u| &u.hint))}</p>
             </section>
 
             <section class="panel p-3.5">
@@ -170,9 +174,40 @@ fn Metrics(lesson: StoredValue<Lesson>, step: Memo<usize>, frame: Memo<Frame>) -
     }
 }
 
+/// 제목에서 괄호로 덧붙인 원어를 뺀 용어
+pub fn main_term(title: &str) -> String {
+    title.split(" (").next().unwrap_or(title).to_string()
+}
+
+/// 안내 글에서 글쇠 이름만 글쇠 모양으로 보여 준다
+fn keycaps(hint: &str) -> impl IntoView + use<> {
+    const KEYS: [&str; 4] = ["←", "→", "R", "Space"];
+    hint.split(' ').map(str::to_string).map(|word| {
+        if KEYS.contains(&word.as_str()) {
+            view! { <kbd class="mx-0.5 rounded border border-line bg-card px-1 text-[10px]">{word}</kbd> }.into_any()
+        } else {
+            view! { {word}" " }.into_any()
+        }
+    }).collect_view()
+}
+
+/// 글에 처음 나오는 용어의 자리. 단어 중간에 걸린 것은 용어로 보지 않는다
+fn find_term(line: &str, terms: &[String]) -> Option<(usize, usize)> {
+    let lower = line.to_lowercase();
+    // 소문자로 바꾸면 길이가 달라지는 글자가 있으면 자리를 믿을 수 없다
+    if lower.len() != line.len() { return None; }
+    terms.iter().filter(|t| t.chars().count() > 1).find_map(|t| {
+        let at = lower.find(&t.to_lowercase())?;
+        let end = at + t.len();
+        let edge = |c: Option<char>| !c.is_some_and(|c| c.is_ascii_alphanumeric());
+        (line.is_char_boundary(at) && line.is_char_boundary(end) && edge(line[..at].chars().last()) && edge(line[end..].chars().next())).then_some((at, end))
+    })
+}
+
 /// 단계의 글. "용어 :: 뜻" 꼴의 줄은 용어가 눈에 띄게 두 칸으로 나눈다
 #[component]
-pub fn Body(text: Vec<String>) -> impl IntoView {
+pub fn Body(text: Vec<String>, #[prop(optional)] mark: Vec<String>) -> impl IntoView {
+    let mut marked = false;
     text.into_iter().map(|line| match line.split_once(" :: ") {
         Some((term, meaning)) => view! {
             <p class="flex items-baseline gap-2.5 border-b-[0.5px] border-line py-1.5">
@@ -180,7 +215,14 @@ pub fn Body(text: Vec<String>) -> impl IntoView {
                 <span class="min-w-0 text-soft">{meaning.to_string()}</span>
             </p>
         }.into_any(),
-        None => view! { <p class="my-2.5 text-soft">{line}</p> }.into_any(),
+        // 이 단계의 용어가 처음 나오는 곳만 눈에 띄게 한다
+        None => match find_term(&line, &mark).filter(|_| !marked) {
+            Some((a, b)) => {
+                marked = true;
+                view! { <p class="my-2.5 text-soft">{line[..a].to_string()}<b class="mark text-ink">{line[a..b].to_string()}</b>{line[b..].to_string()}</p> }.into_any()
+            }
+            None => view! { <p class="my-2.5 text-soft">{line}</p> }.into_any(),
+        },
     }).collect_view()
 }
 
@@ -213,7 +255,7 @@ fn Timeline(lesson: StoredValue<Lesson>, step: Memo<usize>, ui: StoredValue<Ui>,
         <nav class="panel p-2.5 pb-2" aria-label=flow>
             <div class="mb-1 flex justify-between">
                 <b class="cap">{heading}</b>
-                <span class="text-[11.5px] font-semibold text-mute">{move || format!("{} {} / {total}", ui.with_value(|u| u.step.clone()), step.get() + 1)}</span>
+                <span class="text-[11.5px] font-semibold text-mute">{move || ui.with_value(|u| u.step_at.replace("{a}", &(step.get() + 1).to_string()).replace("{b}", &total.to_string()))}</span>
             </div>
             <ol class="flex">
                 {(0..total).map(|i| view! {
@@ -270,13 +312,14 @@ fn StepText(lesson: StoredValue<Lesson>, index: usize, label: String, ui: Stored
     let (step, diff) = lesson.with_value(|l| (l.steps[index].clone(), changes(l, index)));
     let ui = ui.get_value();
     let kind = ui.kind(step.kind).to_string();
+    let term = main_term(&step.title);
     view! {
         <div class="flex items-center justify-between pb-[3px]">
             <span class="cap">{label}</span>
             <span class=format!("pill text-[10.5px]! font-extrabold! uppercase {}", theme::badge(step.kind))>{kind}</span>
         </div>
-        <h2 class="mt-2 mb-2 text-[19px] leading-[1.25] font-extrabold">{step.title}</h2>
-        <div class="mb-3 text-[14px] leading-[1.7]"><Body text=step.body /></div>
+        <h2 class="mt-2 mb-2 text-[19px] leading-[1.25] font-extrabold">{step.title.clone()}</h2>
+        <div class="mb-3 text-[13px] leading-[1.65]"><Body text=step.body mark=vec![term, step.short] /></div>
         {step.key.map(|k| view! { <KeyPoint label=ui.key text=k /> })}
         {(!diff.is_empty()).then(|| view! {
             <p class="cap text-[11.5px]! text-mute">{ui.changed}</p>

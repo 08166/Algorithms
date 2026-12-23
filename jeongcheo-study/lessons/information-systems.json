@@ -7,7 +7,7 @@
   "nodes": [
     {"id": "s1a", "label": {"en": "Collect", "ko": "수집"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s1b", "label": {"en": "Store", "ko": "저장"}, "color": "orange", "x": -1.2, "y": 2},
-    {"id": "s1c", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 1.6, "y": 2},
+    {"id": "s1c", "icon": "gear", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 1.6, "y": 2},
     {"id": "s1d", "label": {"en": "Deliver", "ko": "전달"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s2a", "label": "TPS", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "MIS", "color": "green", "x": 0, "y": 1.8},
@@ -19,17 +19,17 @@
     {"id": "s4a", "label": {"en": "Supplier", "ko": "공급자"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s4b", "label": {"en": "Maker", "ko": "제조업체"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "s4c", "label": {"en": "Distributor", "ko": "유통업체"}, "color": "purple", "x": 1.6, "y": 2},
-    {"id": "s4d", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": 4.4, "y": 2},
-    {"id": "s5a", "label": {"en": "Daily data", "ko": "매일 자료"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s4d", "icon": "user", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5a", "icon": "list", "label": {"en": "Daily data", "ko": "매일 자료"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Gather", "ko": "모으기"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Payroll", "ko": "급여 계산"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": {"en": "User A", "ko": "사용자 A"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s6a", "icon": "user", "label": {"en": "User A", "ko": "사용자 A"}, "color": "blue", "x": -3.4, "y": 0},
     {"id": "s6b", "label": "OLTP", "color": "purple", "x": 0, "y": 0},
-    {"id": "s6c", "label": {"en": "User B", "ko": "사용자 B"}, "color": "orange", "x": 0, "y": -3.4},
+    {"id": "s6c", "icon": "user", "label": {"en": "User B", "ko": "사용자 B"}, "color": "orange", "x": 0, "y": -3.4},
     {"id": "s6d", "label": {"en": "Seat 12A", "ko": "좌석 12A"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s7a", "label": {"en": "Work", "ko": "작업"}, "color": "blue", "x": 0, "y": 0},
-    {"id": "s7b", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": 3.4, "y": 0},
-    {"id": "s7c", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 0, "y": 3.4}
+    {"id": "s7b", "icon": "server", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s7c", "icon": "server", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 0, "y": 3.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "자료"}, "color": "orange"},

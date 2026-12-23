@@ -1,6 +1,6 @@
 //! 레슨을 글로 읽는 화면. 다이어그램과 같은 JSON을 위에서 아래로 펼친다
 
-use crate::{browser::open_step, icon::*, lesson::{Body, KeyPoint, QuizCard}, model::{Lesson, Step, Ui}, theme};
+use crate::{browser::open_step, icon::*, lesson::{main_term, Body, KeyPoint, QuizCard}, model::{Lesson, Step, Ui}, theme};
 use leptos::prelude::*;
 
 fn section_id(step: usize) -> String {
@@ -63,7 +63,11 @@ pub fn ReadingPage(
                         }).collect_view()}
                     </ul>
                 </div>
-                {lesson.steps.into_iter().enumerate().map(|(i, s)| section(i, s, ui.key.clone(), ui.see_diagram.clone(), show_diagram)).collect_view()}
+                {lesson.steps.into_iter().enumerate().map(|(i, s)| {
+                    // "개념", "정리"처럼 어느 레슨에나 있는 이름은 덧붙이지 않는다
+                    let plain = [&ui.problem, &ui.idea, &ui.solution, &ui.recap].contains(&&s.short);
+                    section(i, s, plain, ui.key.clone(), ui.see_diagram.clone(), show_diagram)
+                }).collect_view()}
                 {table}
                 <h2 class="mt-10 mb-3 text-xl font-extrabold">{ui.check}</h2>
                 {lesson.quiz.into_iter().map(|q| view! { <QuizCard quiz=q verdict=verdict.clone() /> }).collect_view()}
@@ -78,9 +82,10 @@ pub fn ReadingPage(
 }
 
 /// 단계 하나 = 문단 하나
-fn section(i: usize, s: Step, key: String, see: String, show_diagram: Callback<usize>) -> impl IntoView {
+fn section(i: usize, s: Step, plain: bool, key: String, see: String, show_diagram: Callback<usize>) -> impl IntoView {
     // 제목에 용어 이름이 없을 때만 제목 위에 이름을 보여 준다
-    let name = (!s.title.to_lowercase().contains(&s.short.to_lowercase()))
+    let mark = vec![main_term(&s.title), s.short.clone()];
+    let name = (!plain && !s.title.to_lowercase().contains(&s.short.to_lowercase()))
         .then(|| view! { <span class="block text-[12.5px] leading-normal font-semibold text-soft">{s.short.clone()}</span> });
     view! {
         <section id=section_id(i) class="mt-9 scroll-mt-16 xl:scroll-mt-6">
@@ -88,7 +93,7 @@ fn section(i: usize, s: Step, key: String, see: String, show_diagram: Callback<u
                 <h2 class="flex min-w-0 items-baseline gap-2.5 text-xl leading-snug font-extrabold"><span class="text-mute">{i + 1}</span><span>{name}{s.title}</span></h2>
                 <button class="btn h-[26px] text-xs" on:click=move |_| show_diagram.run(i)><Icon d=LAYERS />{see}</button>
             </div>
-            <div class="mb-4 text-[15px] leading-[1.8]"><Body text=s.body /></div>
+            <div class="mb-4 text-[15px] leading-[1.8]"><Body text=s.body mark=mark /></div>
             {(!s.gantt.is_empty()).then(|| view! {
                 <div class="mb-4 flex">
                     {s.gantt.into_iter().map(|b| view! {

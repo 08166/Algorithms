@@ -18,8 +18,8 @@
     {"id": "s3a", "label": {"en": "Vertex 1", "ko": "정점 1"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "2", "color": "green", "x": 0, "y": 1.8},
     {"id": "s3c", "label": "4", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": {"en": "Matrix", "ko": "인접 행렬"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s4b", "label": {"en": "List", "ko": "인접 리스트"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s4a", "icon": "table", "label": {"en": "Matrix", "ko": "인접 행렬"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s4b", "icon": "list", "label": {"en": "List", "ko": "인접 리스트"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "n1_src", "label": "1 → 2 → 3", "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n2_src", "label": "1 – 2", "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n4_src", "label": {"en": "100 vertices", "ko": "정점 100개"}, "color": "gray", "x": 0.0, "y": -1.2}

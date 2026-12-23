@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "INSERT order", "ko": "주문 INSERT"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1a", "icon": "list", "label": {"en": "INSERT order", "ko": "주문 INSERT"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Trigger", "ko": "트리거"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Stock", "ko": "재고"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "DML", "color": "green", "x": -2.4, "y": 1.8},
@@ -20,7 +20,7 @@
     {"id": "s3c", "label": "AFTER", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": {"en": "Row", "ko": "행 단위"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s4b", "label": {"en": "Statement", "ko": "문장 단위"}, "color": "purple", "x": 2.4, "y": 1.8},
-    {"id": "s5a", "label": "COMMIT", "color": "red", "x": -3.2, "y": 1.8},
+    {"id": "s5a", "icon": "check", "label": "COMMIT", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "ROLLBACK", "color": "red", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "UPDATE", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "n2_src", "label": {"en": "Event", "ko": "이벤트"}, "color": "gray", "x": 0.0, "y": -1.2},

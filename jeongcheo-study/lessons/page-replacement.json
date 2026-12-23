@@ -23,7 +23,7 @@
       "y": -1.5,
       "w": 3
     },
-    {"id": "cpu", "label": "CPU", "color": "blue", "x": 3.5, "y": 3}
+    {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": 3.5, "y": 3}
   ],
   "tokens": [
     {"id": "p1", "label": "p1", "color": "green"},

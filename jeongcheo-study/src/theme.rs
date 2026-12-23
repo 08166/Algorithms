@@ -14,6 +14,20 @@ pub fn hex(color: Color) -> &'static str {
     }
 }
 
+/// 블록 면에 쓰는 물감의 이름. 색은 input.css 에 밝을 때와 어두울 때를 따로 둔다
+pub const PAINTS: [&str; 6] = ["blue", "orange", "green", "purple", "red", "gray"];
+
+pub fn paint(color: Color) -> &'static str {
+    match color {
+        Color::Blue => "blue",
+        Color::Orange => "orange",
+        Color::Green => "green",
+        Color::Purple => "purple",
+        Color::Red => "red",
+        Color::Gray => "gray",
+    }
+}
+
 /// 왼쪽 메뉴의 폴더. 작아서 더 진한 색을 쓴다
 pub fn folder(color: Color) -> &'static str {
     match color {

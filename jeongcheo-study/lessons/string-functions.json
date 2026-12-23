@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "s", "label": {"en": "String", "ko": "문자열"}}, {"id": "r", "label": {"en": "Result", "ko": "결과"}}],
   "nodes": [
-    {"id": "a0", "label": "'c'", "color": "blue", "x": -5.2, "y": 2},
+    {"id": "a0", "icon": "code", "label": "'c'", "color": "blue", "x": -5.2, "y": 2},
     {"id": "a1", "label": "'o'", "color": "blue", "x": -2.4, "y": 2},
     {"id": "a2", "label": "'d'", "color": "blue", "x": 0.4, "y": 2},
     {"id": "a3", "label": "'e'", "color": "blue", "x": 3.2, "y": 2},

@@ -29,9 +29,9 @@
     {"id": "f2", "label": "average( )", "color": "orange", "x": 0, "y": 1.8},
     {"id": "f3", "label": "grade( )", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "g1", "label": {"en": "Reuse", "ko": "재사용"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "g2", "label": {"en": "Structure", "ko": "구조화"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "g2", "icon": "layers", "label": {"en": "Structure", "ko": "구조화"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "g3", "label": {"en": "Maintenance", "ko": "유지보수"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n1_c", "label": {"en": "Caller", "ko": "호출한 곳"}, "color": "gray", "x": 0.0, "y": -1.4},
+    {"id": "n1_c", "icon": "user", "label": {"en": "Caller", "ko": "호출한 곳"}, "color": "gray", "x": 0.0, "y": -1.4},
     {"id": "n7_src", "label": "def f( )", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

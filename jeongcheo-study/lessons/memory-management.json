@@ -10,14 +10,14 @@
   ],
   "metrics": [{"id": "st", "label": {"en": "Strategy", "ko": "전략"}}, {"id": "frag", "label": {"en": "Fragment", "ko": "단편화"}}],
   "nodes": [
-    {"id": "job", "label": {"en": "Job queue", "ko": "작업 큐"}, "color": "gray", "x": -2, "y": 4},
+    {"id": "job", "icon": "memory", "label": {"en": "Job queue", "ko": "작업 큐"}, "color": "gray", "x": -2, "y": 4},
     {"id": "h1", "label": {"en": "Hole 1: 16K", "ko": "공백 1: 16K"}, "color": "orange", "x": -1.5, "y": 0},
     {"id": "h2", "label": {"en": "Hole 2: 14K", "ko": "공백 2: 14K"}, "color": "orange", "x": 1, "y": 0},
     {"id": "h3", "label": {"en": "Hole 3: 5K", "ko": "공백 3: 5K"}, "color": "orange", "x": 3.5, "y": 0},
     {"id": "h4", "label": {"en": "Hole 4: 30K", "ko": "공백 4: 30K"}, "color": "orange", "x": 6, "y": 0},
-    {"id": "cpu", "label": "CPU", "color": "blue", "x": 4, "y": -2},
-    {"id": "mem", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0.5, "y": 1, "w": 4},
-    {"id": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": -3, "y": 2.5, "w": 2}
+    {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": 4, "y": -2},
+    {"id": "mem", "icon": "memory", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0.5, "y": 1, "w": 4},
+    {"id": "disk", "icon": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": -3.5, "y": 1, "w": 2}
   ],
   "tokens": [
     {"id": "j", "label": "13K", "color": "red"},

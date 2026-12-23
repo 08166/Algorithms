@@ -10,8 +10,8 @@
 /* 디자인을 바꿀 때는 이 파일의 색과 아래 부품 모양부터 고친다 */
 @theme {
   --font-sans: "JetBrains Mono", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace;
-  --color-paper: #f0e8dc;
-  --color-main: #f6efe5;
+  --color-paper: #f4ebe0;
+  --color-main: #f9f2e8;
   --color-panel: #f7efe4;
   --color-stage: #faf3e9;
   --color-card: #fbf7f1;
@@ -30,6 +30,8 @@
   --color-solution: #cfe3b2;
   --color-recap: #f6e6c9;
   --color-gridline: #d9cdbc;
+  --color-shade: var(--shade);
+  --color-level: #dff0de;
   --shadow-card: var(--card-shadow);
   --shadow-btn: var(--btn-shadow);
   --shadow-on: var(--on-shadow);
@@ -39,6 +41,14 @@
   --card-shadow: inset 0 1px 0 #ffffffa6, 0 1px 0 #503c230f, 0 10px 22px -16px #503c2359;
   --btn-shadow: 0 1.5px 0 #34302b;
   --on-shadow: inset 0 1px 0 #ffffff8c, 1.5px 2.5px 0 #1d1b18;
+  --shade: #6b523642;
+  /* 블록의 윗면과 옆면. 면마다 두 색 사이를 부드럽게 잇는다 */
+  --blue-top-1: #dfebf9; --blue-top-2: #cde0f5; --blue-side-1: #bcd3ef; --blue-side-2: #a9c5e8;
+  --orange-top-1: #fff3d6; --orange-top-2: #fee7b8; --orange-side-1: #fcdb9c; --orange-side-2: #f6cd82;
+  --green-top-1: #e2f2d7; --green-top-2: #d1e9c2; --green-side-1: #c3e1b2; --green-side-2: #b3d79f;
+  --purple-top-1: #f2eaf9; --purple-top-2: #e6dbf4; --purple-side-1: #d9cbef; --purple-side-2: #cbbae6;
+  --red-top-1: #fbe5df; --red-top-2: #f7d3ca; --red-side-1: #f2bfb3; --red-side-2: #e9aa9c;
+  --gray-top-1: #f7f0e7; --gray-top-2: #f0e7dc; --gray-side-1: #ece2d5; --gray-side-2: #ddd0bf;
 }
 
 :root[data-theme="dark"] {
@@ -62,10 +72,18 @@
   --color-idea: #292440;
   --color-solution: #1a3320;
   --color-recap: #3a2d14;
-  --color-gridline: #23262d;
+  --color-gridline: #2a2e37;
+  --color-level: #15281c;
   --card-shadow: inset 0 1px 0 #ffffff07, 0 10px 22px -16px #000000a0;
   --btn-shadow: 0 1.5px 0 #00000066;
   --on-shadow: 1.5px 2.5px 0 #0000008c;
+  --shade: #000000a0;
+  --blue-top-1: #cfe0fa; --blue-top-2: #b4cdf2; --blue-side-1: #a2bfe8; --blue-side-2: #86a6d6;
+  --orange-top-1: #fbe3b0; --orange-top-2: #f3cf8c; --orange-side-1: #ecc373; --orange-side-2: #d7a656;
+  --green-top-1: #c8e7b7; --green-top-2: #aed89a; --green-side-1: #9bcd86; --green-side-2: #82b36c;
+  --purple-top-1: #e2d7f8; --purple-top-2: #cfbff0; --purple-side-1: #bcaae6; --purple-side-2: #a18dd2;
+  --red-top-1: #f9d1c8; --red-top-2: #f0b6aa; --red-side-1: #e69d8f; --red-side-2: #cf8172;
+  --gray-top-1: #d3d6dd; --gray-top-2: #bcc0c9; --gray-side-1: #adb1bb; --gray-side-2: #9296a1;
 }
 
 @layer base {
@@ -92,8 +110,8 @@
   :root[data-theme="dark"] .mark { @apply border-b border-leafy text-leafy; background: none; }
 }
 
-/* 토큰이 블록 사이를 미끄러지듯 움직이게 한다 */
-.move { transition: transform 0.6s ease, opacity 0.3s ease; }
+/* 나타나고 사라질 때 부드럽게 바뀐다 */
+.move { transition: opacity 0.3s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .move { transition: none; }

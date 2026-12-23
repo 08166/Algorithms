@@ -17,13 +17,13 @@
     {"id": "blk", "label": {"en": "On blocking I/O", "ko": "블로킹 입출력 시"}}
   ],
   "nodes": [
-    {"id": "code", "label": {"en": "Code", "ko": "코드"}, "color": "gray", "x": -2.5, "y": 1.5},
-    {"id": "data", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": -0.5, "y": -0.5},
-    {"id": "heap", "label": {"en": "Heap", "ko": "힙"}, "color": "gray", "x": 1.5, "y": -2.5},
+    {"id": "code", "icon": "code", "label": {"en": "Code", "ko": "코드"}, "color": "gray", "x": -2.5, "y": 1.5},
+    {"id": "data", "icon": "list", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": -0.5, "y": -0.5},
+    {"id": "heap", "icon": "memory", "label": {"en": "Heap", "ko": "힙"}, "color": "gray", "x": 1.5, "y": -2.5},
     {"id": "s1", "label": {"en": "Stack of T1", "ko": "T1의 스택"}, "color": "orange", "x": -0.5, "y": 4.5},
     {"id": "s2", "label": {"en": "Stack of T2", "ko": "T2의 스택"}, "color": "blue", "x": 4.5, "y": -0.5},
-    {"id": "lib", "label": {"en": "Thread library", "ko": "스레드 라이브러리"}, "color": "purple", "x": 2, "y": 2},
-    {"id": "k", "label": {"en": "Kernel", "ko": "커널"}, "color": "green", "x": 3.7, "y": 3.7}
+    {"id": "lib", "icon": "code", "label": {"en": "Thread library", "ko": "스레드 라이브러리"}, "color": "purple", "x": 2, "y": 2},
+    {"id": "k", "icon": "gear", "label": {"en": "Kernel", "ko": "커널"}, "color": "green", "x": 3.7, "y": 3.7}
   ],
   "tokens": [
     {"id": "a", "label": "T1", "color": "orange"},

@@ -12,9 +12,9 @@
     {"id": "s4a", "label": {"en": "Compare", "ko": "비교"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": {"en": "Swap", "ko": "교환"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Stable", "ko": "안정성"}, "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "n1_a", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -2.0, "y": 2.0, "w": 5},
+    {"id": "n1_a", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -2.0, "y": 2.0, "w": 5},
     {"id": "n1_m", "label": {"en": "Smallest", "ko": "최솟값"}, "color": "orange", "x": 0.0, "y": -1.0},
-    {"id": "n2_a", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -2.0, "y": 2.0, "w": 5},
+    {"id": "n2_a", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -2.0, "y": 2.0, "w": 5},
     {"id": "n4_src", "label": {"en": "5 items", "ko": "5개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

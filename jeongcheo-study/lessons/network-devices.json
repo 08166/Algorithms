@@ -13,16 +13,16 @@
   ],
   "metrics": [{"id": "layer", "label": {"en": "OSI layer", "ko": "OSI 계층"}}, {"id": "by", "label": {"en": "Forwards by", "ko": "전달 기준"}}],
   "nodes": [
-    {"id": "a", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "orange", "x": -2.5, "y": 0},
-    {"id": "b", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 1, "y": -2.5},
-    {"id": "c", "label": {"en": "Host C", "ko": "호스트 C"}, "color": "purple", "x": 4, "y": 2},
-    {"id": "d", "label": {"en": "Host D", "ko": "호스트 D"}, "color": "green", "x": 1, "y": 4},
+    {"id": "a", "icon": "server", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "orange", "x": -2.5, "y": 0},
+    {"id": "b", "icon": "server", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 1, "y": -2.5},
+    {"id": "c", "icon": "server", "label": {"en": "Host C", "ko": "호스트 C"}, "color": "purple", "x": 4, "y": 2},
+    {"id": "d", "icon": "server", "label": {"en": "Host D", "ko": "호스트 D"}, "color": "green", "x": 1, "y": 4},
     {"id": "rep", "label": {"en": "Repeater", "ko": "리피터"}, "color": "gray", "x": 1, "y": 1},
-    {"id": "hub", "label": {"en": "Hub", "ko": "허브"}, "color": "gray", "x": 1, "y": 1},
-    {"id": "sw", "label": {"en": "Switch", "ko": "스위치"}, "color": "blue", "x": 1, "y": 1},
+    {"id": "hub", "icon": "server", "label": {"en": "Hub", "ko": "허브"}, "color": "gray", "x": 1, "y": 1},
+    {"id": "sw", "icon": "server", "label": {"en": "Switch", "ko": "스위치"}, "color": "blue", "x": 1, "y": 1},
     {"id": "br", "label": {"en": "Bridge", "ko": "브리지"}, "color": "purple", "x": 1, "y": 1},
-    {"id": "rt", "label": {"en": "Router", "ko": "라우터"}, "color": "orange", "x": 1, "y": 1},
-    {"id": "gw", "label": {"en": "Gateway", "ko": "게이트웨이"}, "color": "red", "x": 1, "y": 1}
+    {"id": "rt", "icon": "server", "label": {"en": "Router", "ko": "라우터"}, "color": "orange", "x": 1, "y": 1},
+    {"id": "gw", "icon": "server", "label": {"en": "Gateway", "ko": "게이트웨이"}, "color": "red", "x": 1, "y": 1}
   ],
   "tokens": [
     {"id": "m", "label": {"en": "to C", "ko": "C로"}, "color": "orange"},

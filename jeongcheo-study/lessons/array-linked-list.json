@@ -12,7 +12,7 @@
   "nodes": [
     {"id": "s1a", "label": {"en": "Linear", "ko": "선형"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Nonlinear", "ko": "비선형"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": {"en": "File", "ko": "파일 구조"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s1c", "icon": "file", "label": {"en": "File", "ko": "파일 구조"}, "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "A", "color": "blue", "x": -4, "y": 2},
     {"id": "s2b", "label": "B", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s2c", "label": "C", "color": "blue", "x": 1.6, "y": 2},
@@ -27,10 +27,10 @@
     {"id": "s5a", "label": "A", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "X", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "B", "color": "blue", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s6b", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "n1_src", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n3_src", "label": {"en": "Index", "ko": "인덱스"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "s6a", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s6b", "icon": "list", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "icon": "list", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "icon": "table", "label": {"en": "Index", "ko": "인덱스"}, "color": "gray", "x": 0.0, "y": -1},
     {"id": "n6_src", "label": {"en": "1,000 items", "ko": "자료 1,000개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

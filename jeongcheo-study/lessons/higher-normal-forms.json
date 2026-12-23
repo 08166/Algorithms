@@ -19,7 +19,7 @@
     {"id": "s3b", "label": {"en": "Reading, swim", "ko": "독서, 수영"}, "color": "red", "x": -1.3, "y": 2},
     {"id": "s3c", "label": {"en": "Hiking, piano", "ko": "등산, 피아노"}, "color": "red", "x": 1.3, "y": 2},
     {"id": "s3d", "label": {"en": "Hiking, swim", "ko": "등산, 수영"}, "color": "red", "x": 3.9, "y": 2},
-    {"id": "s4a", "label": {"en": "Student", "ko": "학생"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s4a", "icon": "user", "label": {"en": "Student", "ko": "학생"}, "color": "red", "x": 0, "y": 0},
     {"id": "s4b", "label": {"en": "Hobby", "ko": "취미"}, "color": "blue", "x": 3.4, "y": 0},
     {"id": "s4c", "label": {"en": "Talent", "ko": "특기"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "s5a", "label": {"en": "Project", "ko": "프로젝트"}, "color": "red", "x": 0, "y": 0},
@@ -30,7 +30,7 @@
     {"id": "s6b", "label": {"en": "Join", "ko": "조인"}, "color": "purple", "x": 0, "y": 0},
     {"id": "s6c", "label": {"en": "Table 2", "ko": "테이블 2"}, "color": "green", "x": 0, "y": -3.4},
     {"id": "s6d", "label": {"en": "Original", "ko": "원래 테이블"}, "color": "orange", "x": 3.4, "y": 0},
-    {"id": "n3_src", "label": {"en": "Kim", "ko": "김민수"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n3_src", "icon": "user", "label": {"en": "Kim", "ko": "김민수"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "Lee", "ko": "이교수"}, "color": "orange"},

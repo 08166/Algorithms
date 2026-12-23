@@ -23,9 +23,9 @@
     {"id": "s4a", "label": "400 C101", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "400 C312", "color": "green", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "400 C413", "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": {"en": "One table", "ko": "한 테이블"}, "color": "red", "x": 0, "y": 0},
+    {"id": "s5a", "icon": "table", "label": {"en": "One table", "ko": "한 테이블"}, "color": "red", "x": 0, "y": 0},
     {"id": "s5b", "label": {"en": "Enrollment", "ko": "수강"}, "color": "blue", "x": 3.4, "y": 0},
-    {"id": "s5c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "s5c", "icon": "user", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "n1_src", "label": {"en": "Year of 400", "ko": "400번의 학년"}, "color": "gray", "x": 0.0, "y": -1},
     {"id": "n4_src", "label": "UPDATE 400", "color": "gray", "x": 0.0, "y": -1.2}
   ],

@@ -32,8 +32,8 @@
     {"id": "n3_a", "label": {"en": "Store -5", "ko": "-5 저장"}, "color": "orange", "x": -3.4, "y": -1.0},
     {"id": "n3_b", "label": {"en": "Store 200", "ko": "200 저장"}, "color": "orange", "x": 2.6, "y": 7.0},
     {"id": "n4_back", "label": {"en": "Characters", "ko": "문자"}, "color": "gray", "x": -4, "y": -1, "w": 9.4},
-    {"id": "n4_front", "label": {"en": "char in memory", "ko": "메모리의 char"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
-    {"id": "n5_src", "label": {"en": "Constants in the code", "ko": "코드에 적은 상수"}, "color": "gray", "x": -1.1, "y": -1, "w": 4}
+    {"id": "n4_front", "icon": "memory", "label": {"en": "char in memory", "ko": "메모리의 char"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
+    {"id": "n5_src", "icon": "code", "label": {"en": "Constants in the code", "ko": "코드에 적은 상수"}, "color": "gray", "x": -1.1, "y": -1, "w": 4}
   ],
   "tokens": [
     {"id": "t1_1", "label": "B", "color": "orange"},

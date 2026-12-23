@@ -10,12 +10,12 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1a", "icon": "user", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s1b", "label": {"en": "Grade", "ko": "성적"}, "color": "orange", "x": 2.4, "y": 1.8},
-    {"id": "s2a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s2a", "icon": "user", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.4, "y": 0},
     {"id": "s2b", "label": {"en": "ID = ID", "ko": "학번 = 학번"}, "color": "purple", "x": 0, "y": 0},
     {"id": "s2c", "label": {"en": "Grade", "ko": "성적"}, "color": "orange", "x": 0, "y": -3.4},
-    {"id": "s2d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
+    {"id": "s2d", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s3a", "label": "2701", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "2702", "color": "green", "x": 0, "y": 1.8},
     {"id": "s3c", "label": "2703", "color": "red", "x": 3.2, "y": 1.8},
@@ -30,8 +30,8 @@
     {"id": "s6c", "label": "300", "color": "orange", "x": 0, "y": -3.4},
     {"id": "s6d", "label": "30,000", "color": "red", "x": 3.4, "y": 0},
     {"id": "n1_r", "label": {"en": "Together", "ko": "함께 보기"}, "color": "green", "x": 0.0, "y": 5.0},
-    {"id": "n3_src", "label": {"en": "Score table", "ko": "성적 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n4_src", "label": {"en": "Score table", "ko": "성적 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "icon": "table", "label": {"en": "Score table", "ko": "성적 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "icon": "table", "label": {"en": "Score table", "ko": "성적 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n5_src", "label": {"en": "Rows with no match", "ko": "짝이 없는 행"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [

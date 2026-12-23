@@ -25,10 +25,10 @@
     {"id": "s5a", "label": {"en": "All", "ko": "전체 매출"}, "color": "gray", "x": -4, "y": 2},
     {"id": "s5b", "label": {"en": "Year", "ko": "연도 조건"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "s5c", "label": {"en": "Region", "ko": "지역 조건"}, "color": "orange", "x": 1.6, "y": 2},
-    {"id": "s5d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s5d", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s6a", "label": "OLTP", "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s6b", "label": "OLAP", "color": "purple", "x": 2.4, "y": 1.8},
-    {"id": "n1_src", "label": {"en": "Sales data", "ko": "매출 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n1_src", "icon": "list", "label": {"en": "Sales data", "ko": "매출 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n6_src", "label": {"en": "Shop", "ko": "쇼핑몰"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

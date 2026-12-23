@@ -1,4 +1,4 @@
-use crate::{header::Exams, icon::*, model::{Course, Exam, Lesson, Ui}, theme};
+use crate::{content::Lang, header::{Exams, Languages, Views}, icon::*, model::{Course, Exam, Lesson, Ui}, theme};
 use leptos::prelude::*;
 use std::collections::HashSet;
 
@@ -12,13 +12,15 @@ pub fn Menu(
     current: Memo<String>,
     done: ReadSignal<HashSet<String>>,
     open: RwSignal<bool>,
+    lang: RwSignal<Lang>,
+    diagram: RwSignal<bool>,
     ui: Ui,
 ) -> impl IntoView {
     let ready = lessons.with_value(|l| l.len());
     // 저장된 값에 지금은 없는 레슨이 남아 있어도 세지 않는다
     let finished = move || lessons.with_value(|all| done.with(|d| all.iter().filter(|l| d.contains(&l.id)).count()));
 
-    let folders = courses.get_value().into_iter().map(|c| {
+    let folders = courses.get_value().into_iter().enumerate().map(|(i, c)| {
         let ids: Vec<String> = c.lessons.iter().map(|e| e.id.clone()).collect();
         let total = ids.len();
         let inside = ids.clone();
@@ -26,10 +28,10 @@ pub fn Menu(
         let count = move || done.with(|d| ids.iter().filter(|id| d.contains(*id)).count());
         view! {
             <details class="group" prop:open=move || is_here.get()>
-                <summary class="flex min-h-[29px] list-none items-center gap-2 py-1 text-sm leading-tight font-semibold [&::-webkit-details-marker]:hidden">
+                <summary class="flex min-h-[29px] list-none items-center gap-2 py-1 text-[13.5px] leading-tight font-semibold [&::-webkit-details-marker]:hidden">
                     <span class="transition-transform group-open:rotate-90"><Icon d=RIGHT /></span>
                     <svg viewBox="0 0 24 24" class="size-[19px] shrink-0" stroke="#1d1b18" stroke-opacity="0.35" fill=theme::folder(c.color) aria-hidden="true"><path d=FOLDER /></svg>
-                    <span class="min-w-0">{c.title}</span>
+                    <span class="min-w-0">{format!("{:02}. {}", i + 1, c.title)}</span>
                     <span class="ml-auto shrink-0 text-[11px] whitespace-nowrap text-mute">{move || format!("{}/{total}", count())}</span>
                 </summary>
                 <ul class="mb-2 ml-[17px]">
@@ -39,7 +41,7 @@ pub fn Menu(
         }
     }).collect_view();
 
-    let pages = [("practice", PENCIL, ui.practice.name), ("cheatsheets", GRID, ui.cheatsheets.name)];
+    let pages = [("practice", PENCIL, ui.practice.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
 
     view! {
         <aside
@@ -47,7 +49,10 @@ pub fn Menu(
             class=("hidden", move || !open.get())
             class=("flex", move || open.get())
         >
-            <div class="mb-4 md:hidden"><Exams exams=exams exam=exam current=current label=ui.exam /></div>
+            <div class="mb-4 flex flex-wrap gap-2 md:hidden">
+                <Exams exams=exams exam=exam current=current label=ui.exam.clone() />
+                <div class="flex gap-2 sm:hidden"><Views diagram=diagram ui=ui.clone() /><Languages lang=lang label=ui.language.clone() /></div>
+            </div>
             <p class="flex items-center gap-2 px-2.5 pb-3 text-[15px] font-bold">
                 <svg viewBox="0 0 24 24" class="size-5 fill-ink" aria-hidden="true"><path d=FOLDER /></svg>
                 {ui.course.clone()}
@@ -87,7 +92,7 @@ fn entry(
         <li class=BRANCH>
             <a
                 href=href
-                class="flex gap-2.5 rounded-lg border border-transparent px-2 py-0.5 leading-tight font-medium hover:bg-card"
+                class="flex gap-2 rounded-lg border border-transparent px-2 py-0.5 text-[12.5px] leading-[1.35] font-medium hover:bg-card"
                 class=("on", move || here.get())
                 aria-current=move || here.get().then_some("page")
             >

@@ -22,13 +22,12 @@ pub fn Header(
     let (first, second) = ui.site.split_once(' ').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or_default();
     let tabs = [("practice", PENCIL, ui.practice.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
     let is_learn = Memo::new(move |_| page.get().is_empty());
-    let views = [(false, FILE, ui.text_view.clone()), (true, LAYERS, ui.diagram_view.clone())];
 
     view! {
         <header class="sticky top-0 z-30 flex h-[47px] shrink-0 items-center gap-2 bg-paper px-3 shadow-card lg:px-5">
-            <button class="field px-[7px] xl:hidden" aria-label=ui.menu aria-expanded=move || menu_open.get().to_string() on:click=move |_| menu_open.update(|o| *o = !*o)><Icon d=MENU /></button>
-            <a href="#/" class="flex items-center gap-2 text-base font-extrabold whitespace-nowrap lg:text-[19px]">
-                <Logo /><span class="max-md:hidden">{first}" "<span class="mark">{second}</span></span>
+            <button class="field px-[7px] xl:hidden" aria-label=ui.menu.clone() aria-expanded=move || menu_open.get().to_string() on:click=move |_| menu_open.update(|o| *o = !*o)><Icon d=MENU /></button>
+            <a href="#/" class="flex items-center gap-2 text-[17px] font-extrabold whitespace-nowrap lg:text-[19px]">
+                <Logo /><span>{first}" "<span class="mark">{second}</span></span>
             </a>
             <div class="ml-2 hidden md:block"><Exams exams=exams exam=exam current=current label=ui.exam.clone() /></div>
             <nav class="ml-2 hidden gap-1 xl:flex 2xl:ml-6 2xl:gap-3">
@@ -38,15 +37,13 @@ pub fn Header(
                 }).collect_view()}
             </nav>
             <div class="ml-auto flex items-center gap-2">
-                <div class="switch" role="group" aria-label=ui.view class:hidden=move || !is_learn.get()>
-                    {views.map(|(on, icon, text)| (on, icon, text.clone(), text)).map(|(on, icon, name, text)| view! {
-                        <button class=("on", move || diagram.get() == on) aria-label=name aria-pressed=move || (diagram.get() == on).to_string() on:click=move |_| diagram.set(on)>
-                            <Icon d=icon /><span class="max-sm:hidden">{text}</span>
-                        </button>
-                    }).into_iter().collect_view()}
-                </div>
+                <div class="max-sm:hidden" class:hidden=move || !is_learn.get()><Views diagram=diagram ui=ui.clone() /></div>
+                // 좁은 화면에서는 다른 보기로 바꾸는 단추 하나만 둔다
+                <button class="field px-[7px] sm:hidden" class:hidden=move || !is_learn.get() aria-label=ui.view.clone() on:click=move |_| diagram.update(|d| *d = !*d)>
+                    <Icon d=Signal::derive(move || if diagram.get() { FILE } else { LAYERS }) />
+                </button>
                 <Search lessons=lessons label=ui.search.clone() empty=ui.no_result.clone() />
-                <Languages lang=lang label=ui.language.clone() />
+                <div class="max-sm:hidden"><Languages lang=lang label=ui.language.clone() /></div>
                 <button class="field px-[7px]" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| dark.update(|d| *d = !*d)>
                     <Icon d=Signal::derive(move || if dark.get() { SUN } else { MOON }) />
                 </button>
@@ -78,16 +75,30 @@ pub fn Exams(exams: StoredValue<Vec<Exam>>, exam: RwSignal<String>, current: Mem
     }
 }
 
+/// 글로 볼지 다이어그램으로 볼지 고르기
+#[component]
+pub fn Views(diagram: RwSignal<bool>, ui: Ui) -> impl IntoView {
+    view! {
+        <div class="switch" role="group" aria-label=ui.view>
+            {[(false, FILE, ui.text_view), (true, LAYERS, ui.diagram_view)].map(|(on, icon, text)| view! {
+                <button class=("on", move || diagram.get() == on) aria-pressed=move || (diagram.get() == on).to_string() on:click=move |_| diagram.set(on)>
+                    <Icon d=icon />{text}
+                </button>
+            }).into_iter().collect_view()}
+        </div>
+    }
+}
+
 /// 언어 이름을 눌러 고르는 목록
 #[component]
-fn Languages(lang: RwSignal<Lang>, label: String) -> impl IntoView {
+pub fn Languages(lang: RwSignal<Lang>, label: String) -> impl IntoView {
     let (open, set_open) = signal(false);
     view! {
         <div class="relative" on:focusout=move |e| if e.related_target().is_none() { set_open.set(false) }>
             <button class="field px-2.5 text-[12.5px] font-bold" aria-label=label.clone() aria-expanded=move || open.get().to_string() on:click=move |_| set_open.update(|o| *o = !*o)>
                 <Icon d=GLOBE />{move || lang.get().code().to_uppercase()}<Icon d=DOWN />
             </button>
-            <div class="absolute right-0 mt-2 w-44 rounded-[14px] border border-edge bg-panel p-2 shadow-card" class:hidden=move || !open.get()>
+            <div class="absolute right-0 z-10 mt-2 w-44 rounded-[14px] border border-edge bg-panel p-2 shadow-card" class:hidden=move || !open.get()>
                 <p class="px-2 pb-1 text-[10.5px] font-extrabold text-mute uppercase">{label}</p>
                 {[(Lang::En, "English"), (Lang::Ko, "한국어")].map(|(l, name)| view! {
                     <button
@@ -131,7 +142,7 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
 
     view! {
         <div class="relative">
-            <label class="field w-9 px-2.5 focus-within:w-44 focus-within:border-edge 2xl:w-52 2xl:focus-within:w-52">
+            <label class="field w-[31px] px-2 focus-within:w-44 focus-within:border-edge min-[1400px]:w-60 min-[1400px]:px-2.5 2xl:w-[284px]">
                 <Icon d=SEARCH />
                 <input
                     node_ref=input
@@ -142,7 +153,7 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
                     on:input=move |e| set_query.set(event_target_value(&e))
                     on:keydown=move |e| if e.key() == "Escape" { set_query.set(String::new()) }
                 />
-                <kbd class="hidden rounded border-[0.5px] border-line bg-panel px-1 text-[11px] font-semibold text-mute 2xl:block">"⌘K"</kbd>
+                <kbd class="hidden rounded border-[0.5px] border-line bg-panel px-1 text-[11px] font-semibold text-mute min-[1400px]:block">"⌘K"</kbd>
             </label>
             {move || results().map(|list| view! {
                 <ul class="absolute right-0 mt-2 max-h-[70vh] w-80 overflow-y-auto rounded-[14px] border border-edge bg-panel p-2 shadow-card">

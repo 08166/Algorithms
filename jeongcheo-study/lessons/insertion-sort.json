@@ -20,7 +20,7 @@
     {"id": "s5a", "label": "gap 4", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "gap 2", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "gap 1", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n1_a", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -1.0, "y": 2.0, "w": 3},
+    {"id": "n1_a", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -1.0, "y": 2.0, "w": 3},
     {"id": "n1_h", "label": {"en": "In hand", "ko": "손에 든 값"}, "color": "orange", "x": 0.0, "y": -1.0},
     {"id": "n4_src", "label": {"en": "5 items", "ko": "5개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],

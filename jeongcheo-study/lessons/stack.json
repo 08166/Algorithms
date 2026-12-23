@@ -12,14 +12,14 @@
   "nodes": [
     {"id": "s2a", "label": "D", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "TOP + 1", "color": "purple", "x": 0, "y": 1.8},
-    {"id": "s2c", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "s2c", "icon": "memory", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "icon": "memory", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "TOP − 1", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s3c", "label": "D", "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": "push", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "pop", "color": "red", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "top", "color": "blue", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s5a", "icon": "code", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3.9, "y": 2},
     {"id": "s5b", "label": {"en": "Expression", "ko": "수식 계산"}, "color": "orange", "x": -1.3, "y": 2},
     {"id": "s5c", "label": {"en": "Interrupt", "ko": "인터럽트"}, "color": "red", "x": 1.3, "y": 2},
     {"id": "s5d", "label": {"en": "Back", "ko": "뒤로 가기"}, "color": "green", "x": 3.9, "y": 2},
@@ -27,10 +27,10 @@
     {"id": "s6b", "label": "[1, 2]", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s6c", "label": "[1]", "color": "red", "x": 1.6, "y": 2},
     {"id": "s6d", "label": "[1, 3]", "color": "green", "x": 4.4, "y": 2},
-    {"id": "n1_s", "label": {"en": "Stack", "ko": "스택"}, "color": "blue", "x": -2.0, "y": 2.0, "w": 3},
+    {"id": "n1_s", "icon": "memory", "label": {"en": "Stack", "ko": "스택"}, "color": "blue", "x": -2.0, "y": 2.0, "w": 3},
     {"id": "n1_io", "label": {"en": "TOP side", "ko": "입구(TOP)"}, "color": "gray", "x": 3.0, "y": 2.0},
     {"id": "n4_src", "label": {"en": "3 items", "ko": "3개가 든 스택"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n5_src", "label": {"en": "Stack", "ko": "스택"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n5_src", "icon": "memory", "label": {"en": "Stack", "ko": "스택"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": "D", "color": "orange"},

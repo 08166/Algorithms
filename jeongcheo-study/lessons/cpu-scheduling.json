@@ -17,8 +17,8 @@
     {"id": "att", "label": {"en": "Avg. turnaround", "ko": "평균 반환 시간"}}
   ],
   "nodes": [
-    {"id": "queue", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "gray", "x": -1.5, "y": 3, "w": 3},
-    {"id": "cpu", "label": "CPU", "color": "blue", "x": 3, "y": 2},
+    {"id": "queue", "icon": "memory", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "gray", "x": -1.5, "y": 3, "w": 3},
+    {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": 3, "y": 2},
     {"id": "done", "label": {"en": "Completed", "ko": "완료"}, "color": "green", "x": 1.5, "y": -2, "w": 3}
   ],
   "tokens": [

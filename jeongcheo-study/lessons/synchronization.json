@@ -17,8 +17,8 @@
     {"id": "p2", "label": {"en": "Process P2", "ko": "프로세스 P2"}, "color": "purple", "x": 0, "y": -1.5},
     {"id": "sem", "label": {"en": "Semaphore S", "ko": "세마포어 S"}, "color": "gray", "x": 0, "y": 2},
     {"id": "cs", "label": {"en": "Critical Section", "ko": "임계 구역"}, "color": "green", "x": 4, "y": 2},
-    {"id": "q", "label": {"en": "Wait Queue", "ko": "대기 큐"}, "color": "blue", "x": 0.5, "y": 5},
-    {"id": "n6_m", "label": {"en": "Monitor", "ko": "모니터"}, "color": "blue", "x": 4.0, "y": 2.0}
+    {"id": "q", "icon": "memory", "label": {"en": "Wait Queue", "ko": "대기 큐"}, "color": "blue", "x": 0.5, "y": 5},
+    {"id": "n6_m", "icon": "window", "label": {"en": "Monitor", "ko": "모니터"}, "color": "blue", "x": 4.0, "y": 2.0}
   ],
   "tokens": [
     {"id": "a", "label": "P1", "color": "orange"},

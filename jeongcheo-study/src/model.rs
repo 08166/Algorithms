@@ -11,7 +11,6 @@ pub struct Ui {
     pub course: String,
     pub soon: String,
     pub progress: String,
-    pub lesson: String,
     pub step: String,
     pub flow: String,
     pub replay: String,
@@ -44,6 +43,9 @@ pub struct Ui {
     pub count: String,
     pub minutes: String,
     pub steps: String,
+    pub questions: String,
+    pub lesson_at: String,
+    pub step_at: String,
     pub changed: String,
     pub learn_tab: String,
     pub practice: Page,
@@ -135,6 +137,8 @@ pub struct Node {
     pub y: f64,
     #[serde(default = "one")]
     pub w: f64,
+    /// 윗면에 그릴 아이콘 이름. 이름은 icon.rs 에 있다
+    pub icon: Option<String>,
 }
 
 /// 블록 사이를 옮겨 다니는 동그라미

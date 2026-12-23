@@ -13,8 +13,8 @@
   ],
   "metrics": [{"id": "cmd", "label": {"en": "Command", "ko": "명령어"}}, {"id": "res", "label": {"en": "Result", "ko": "결과"}}],
   "nodes": [
-    {"id": "sh", "label": {"en": "Shell", "ko": "쉘"}, "color": "purple", "x": -3.5, "y": 2},
-    {"id": "k", "label": {"en": "Kernel", "ko": "커널"}, "color": "orange", "x": 0, "y": 2},
+    {"id": "sh", "icon": "window", "label": {"en": "Shell", "ko": "쉘"}, "color": "purple", "x": -3.5, "y": 2},
+    {"id": "k", "icon": "gear", "label": {"en": "Kernel", "ko": "커널"}, "color": "orange", "x": 0, "y": 2},
     {"id": "home", "label": "/home", "color": "green", "x": 2.5, "y": -1.5, "w": 2},
     {"id": "tmp", "label": "/tmp", "color": "blue", "x": 4.5, "y": 2, "w": 2},
     {"id": "ps", "label": {"en": "Processes", "ko": "프로세스"}, "color": "gray", "x": 0.5, "y": 5},

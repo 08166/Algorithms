@@ -10,22 +10,22 @@
   ],
   "metrics": [{"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}, {"id": "n", "label": {"en": "Count", "ko": "가짓수"}}],
   "nodes": [
-    {"id": "us", "label": {"en": "Users", "ko": "사용자 그룹"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "us", "icon": "user", "label": {"en": "Users", "ko": "사용자 그룹"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "iv", "label": {"en": "Interview", "ko": "인터뷰"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "rq", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "rq", "icon": "file", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "f1", "label": {"en": "Operability", "ko": "조작성"}, "color": "blue", "x": -3.9, "y": 2},
     {"id": "f2", "label": {"en": "Prevention", "ko": "오류 방지"}, "color": "red", "x": -1.3, "y": 2},
     {"id": "f3", "label": {"en": "Few steps", "ko": "최소 조작"}, "color": "green", "x": 1.3, "y": 2},
     {"id": "f4", "label": {"en": "Information", "ko": "정보 전달력"}, "color": "purple", "x": 3.9, "y": 2},
-    {"id": "q1", "label": {"en": "Data", "ko": "데이터 요구"}, "color": "blue", "x": -3.9, "y": 2},
-    {"id": "q2", "label": {"en": "Function", "ko": "기능 요구"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "q1", "icon": "list", "label": {"en": "Data", "ko": "데이터 요구"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "q2", "icon": "code", "label": {"en": "Function", "ko": "기능 요구"}, "color": "orange", "x": -1.3, "y": 2},
     {"id": "q3", "label": {"en": "Quality", "ko": "제품, 서비스 품질"}, "color": "green", "x": 1.3, "y": 2},
     {"id": "q4", "label": {"en": "Constraint", "ko": "제약 사항"}, "color": "gray", "x": 3.9, "y": 2},
     {"id": "pe", "label": {"en": "Persona", "ko": "페르소나"}, "color": "purple", "x": -3.2, "y": 1.8},
     {"id": "sc", "label": {"en": "Scenario", "ko": "정황 시나리오"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "ui", "label": {"en": "First image", "ko": "초기 모양"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n2_src", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n3_src", "label": {"en": "Mail app", "ko": "메일 앱"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n2_src", "icon": "window", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n3_src", "icon": "window", "label": {"en": "Mail app", "ko": "메일 앱"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "request", "ko": "요구"}, "color": "orange"},

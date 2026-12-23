@@ -9,14 +9,14 @@
   ],
   "metrics": [{"id": "cov", "label": {"en": "Range", "ko": "검증 범위"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "i", "label": {"en": "Input", "ko": "입력값"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "i", "icon": "list", "label": {"en": "Input", "ko": "입력값"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "e", "label": {"en": "Expected", "ko": "예상 결과"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "w1", "label": {"en": "Plan review", "ko": "계획 검토"}, "color": "gray", "x": -5.2, "y": 2},
+    {"id": "w1", "icon": "file", "label": {"en": "Plan review", "ko": "계획 검토"}, "color": "gray", "x": -5.2, "y": 2},
     {"id": "w2", "label": {"en": "Risk", "ko": "위험 평가"}, "color": "red", "x": -2.4, "y": 2},
-    {"id": "w3", "label": {"en": "Structure", "ko": "구조 설계"}, "color": "blue", "x": 0.4, "y": 2},
+    {"id": "w3", "icon": "layers", "label": {"en": "Structure", "ko": "구조 설계"}, "color": "blue", "x": 0.4, "y": 2},
     {"id": "w4", "label": {"en": "Define", "ko": "케이스 정의"}, "color": "purple", "x": 3.2, "y": 2},
-    {"id": "w5", "label": {"en": "Run", "ko": "수행"}, "color": "green", "x": 6, "y": 2},
+    {"id": "w5", "icon": "gear", "label": {"en": "Run", "ko": "수행"}, "color": "green", "x": 6, "y": 2},
     {"id": "ac", "label": {"en": "Actual", "ko": "실제 결과"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "cp", "label": {"en": "Compare", "ko": "비교"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "or", "label": {"en": "Oracle", "ko": "오라클"}, "color": "green", "x": 3.2, "y": 1.8},
@@ -30,7 +30,7 @@
     {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "sw", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "vm", "label": {"en": "Virtual", "ko": "가상 시스템"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "n5_src", "label": {"en": "Test results", "ko": "테스트 결과"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n5_src", "icon": "check", "label": {"en": "Test results", "ko": "테스트 결과"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "v", "label": {"en": "value", "ko": "값"}, "color": "orange"},

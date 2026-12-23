@@ -24,7 +24,7 @@
     {"id": "s4c", "label": "C", "color": "blue", "x": 1.6, "y": 2},
     {"id": "s4d", "label": "D", "color": "blue", "x": 4.4, "y": 2},
     {"id": "s5a", "label": {"en": "Edges E", "ko": "간선 E"}, "color": "blue", "x": -1.3, "y": 2},
-    {"id": "s5b", "label": {"en": "Nodes N", "ko": "노드 N"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s5b", "icon": "server", "label": {"en": "Nodes N", "ko": "노드 N"}, "color": "orange", "x": 1.3, "y": 2},
     {"id": "s5c", "label": "V(G)", "color": "green", "x": 0.0, "y": 5.0},
     {"id": "s6a", "label": {"en": "Path", "ko": "최단 경로"}, "color": "blue", "x": -3.9, "y": 2},
     {"id": "s6b", "label": {"en": "Flow", "ko": "최대 유량"}, "color": "orange", "x": -1.3, "y": 2},

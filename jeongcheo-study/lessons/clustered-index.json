@@ -25,7 +25,7 @@
     {"id": "s5a", "label": {"en": "Clustered", "ko": "클러스터드"}, "color": "green", "x": -2.4, "y": 1.8},
     {"id": "s5b", "label": {"en": "Non-clust.", "ko": "넌 클러스터드"}, "color": "orange", "x": 2.4, "y": 1.8},
     {"id": "n1_src", "label": "200 ~ 500?", "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n3_src", "label": {"en": "Index: key → page", "ko": "인덱스: 키 → 페이지"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n3_src", "icon": "key", "label": {"en": "Index: key → page", "ko": "인덱스: 키 → 페이지"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
     {"id": "n5_src", "label": {"en": "Find 300", "ko": "300 찾기"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Schema", "ko": "스키마"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "s1a", "icon": "table", "label": {"en": "Schema", "ko": "스키마"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s1b", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "s2a", "label": {"en": "Student ID", "ko": "학생번호"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2a", "icon": "user", "label": {"en": "Student ID", "ko": "학생번호"}, "color": "blue", "x": -3.9, "y": 2},
     {"id": "s2b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -1.3, "y": 2},
     {"id": "s2c", "label": {"en": "Year", "ko": "학년"}, "color": "blue", "x": 1.3, "y": 2},
     {"id": "s2d", "label": {"en": "Dept no.", "ko": "학과번호"}, "color": "red", "x": 3.9, "y": 2},
@@ -29,13 +29,13 @@
     {"id": "s6c", "label": "C", "color": "purple", "x": 1.6, "y": 2},
     {"id": "s6d", "label": {"en": "Maximum", "ko": "최대"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s7a", "label": {"en": "Unique tuple", "ko": "튜플 유일성"}, "color": "blue", "x": -3.9, "y": 2},
-    {"id": "s7b", "label": {"en": "No row order", "ko": "튜플 무순서"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s7b", "icon": "list", "label": {"en": "No row order", "ko": "튜플 무순서"}, "color": "green", "x": -1.3, "y": 2},
     {"id": "s7c", "label": {"en": "Atomic", "ko": "속성 원자성"}, "color": "orange", "x": 1.3, "y": 2},
-    {"id": "s7d", "label": {"en": "No col. order", "ko": "속성 무순서"}, "color": "purple", "x": 3.9, "y": 2},
-    {"id": "n2_src", "label": {"en": "Student( )", "ko": "학생( )"}, "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n3_src", "label": "SQL", "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n5_src", "label": {"en": "Table", "ko": "테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n7_src", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "s7d", "icon": "list", "label": {"en": "No col. order", "ko": "속성 무순서"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n2_src", "icon": "user", "label": {"en": "Student( )", "ko": "학생( )"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n3_src", "icon": "code", "label": "SQL", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "icon": "table", "label": {"en": "Table", "ko": "테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n7_src", "icon": "user", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1_1", "label": {"en": "No., name", "ko": "학번, 이름"}, "color": "orange"},

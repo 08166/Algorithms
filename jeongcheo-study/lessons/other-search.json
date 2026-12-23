@@ -15,7 +15,7 @@
     {"id": "s1c", "label": "12", "color": "blue", "x": 3.5, "y": 0.5},
     {"id": "s1d", "label": "2", "color": "blue", "x": 0.5, "y": 7},
     {"id": "s1e", "label": "6", "color": "green", "x": 4, "y": 3.5},
-    {"id": "s2a", "label": {"en": "Index", "ko": "인덱스"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s2a", "icon": "table", "label": {"en": "Index", "ko": "인덱스"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Block 2", "ko": "블록 2"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s2c", "label": "55", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s3a", "label": "90?", "color": "blue", "x": -3.2, "y": 1.8},

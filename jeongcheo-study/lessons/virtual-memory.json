@@ -14,12 +14,12 @@
     {"id": "tr", "label": {"en": "Unit", "ko": "분할 단위"}}
   ],
   "nodes": [
-    {"id": "cpu", "label": "CPU", "color": "blue", "x": -3.5, "y": 1},
-    {"id": "pt", "label": {"en": "Page table", "ko": "페이지 테이블"}, "color": "purple", "x": -0.7, "y": 1},
-    {"id": "st", "label": {"en": "Segment table", "ko": "세그먼트 테이블"}, "color": "purple", "x": -0.7, "y": 1},
-    {"id": "mem", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 2.3, "y": 0, "w": 3},
-    {"id": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": 0.5, "y": 4, "w": 2},
-    {"id": "os", "label": {"en": "Operating system", "ko": "운영체제"}, "color": "orange", "x": 2.2, "y": 3.6}
+    {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": -3.5, "y": 1},
+    {"id": "pt", "icon": "table", "label": {"en": "Page table", "ko": "페이지 테이블"}, "color": "purple", "x": -0.7, "y": 1},
+    {"id": "st", "icon": "table", "label": {"en": "Segment table", "ko": "세그먼트 테이블"}, "color": "purple", "x": -0.7, "y": 1},
+    {"id": "mem", "icon": "memory", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 2.3, "y": 1, "w": 3},
+    {"id": "disk", "icon": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": 2.3, "y": 3.8, "w": 2},
+    {"id": "os", "icon": "gear", "label": {"en": "Operating system", "ko": "운영체제"}, "color": "orange", "x": -0.7, "y": 3.8}
   ],
   "tokens": [
     {"id": "pg", "label": "2, 4", "color": "orange"},

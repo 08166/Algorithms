@@ -73,6 +73,11 @@ pub fn read_dark() -> bool {
     }
 }
 
+/// 휴대폰처럼 좁은 화면인지
+pub fn is_narrow() -> bool {
+    window().match_media("(max-width: 639px)").ok().flatten().is_some_and(|m| m.matches())
+}
+
 /// 운영체제에서 동작 줄이기를 켰는지
 pub fn prefers_less_motion() -> bool {
     window().match_media("(prefers-reduced-motion: reduce)").ok().flatten().is_some_and(|m| m.matches())

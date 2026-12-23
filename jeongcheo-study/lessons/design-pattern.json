@@ -19,16 +19,16 @@
   "nodes": [
     {"id": "pr", "label": {"en": "Recurring problem", "ko": "반복되는 문제"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "pt", "label": {"en": "Pattern", "ko": "패턴"}, "color": "purple", "x": 0, "y": 1.8},
-    {"id": "so", "label": {"en": "My design", "ko": "내 설계"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "so", "icon": "layers", "label": {"en": "My design", "ko": "내 설계"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "n", "label": {"en": "Name", "ko": "패턴 이름"}, "color": "purple", "x": -4, "y": 2},
     {"id": "p", "label": {"en": "Problem", "ko": "문제"}, "color": "red", "x": -1.2, "y": 2},
     {"id": "s", "label": {"en": "Solution", "ko": "해법"}, "color": "blue", "x": 1.6, "y": 2},
-    {"id": "r", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "r", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "g", "label": "GoF 23", "color": "purple", "x": 1, "y": -1.5},
     {"id": "c", "label": {"en": "Creational", "ko": "생성 패턴"}, "color": "orange", "x": -2, "y": 2.5},
     {"id": "t", "label": {"en": "Structural", "ko": "구조 패턴"}, "color": "blue", "x": 1, "y": 3},
     {"id": "b", "label": {"en": "Behavioral", "ko": "행위 패턴"}, "color": "green", "x": 4, "y": 2.5},
-    {"id": "ar", "label": {"en": "Whole system", "ko": "시스템 전체"}, "color": "blue", "x": -2.4, "y": 1.8},
+    {"id": "ar", "icon": "gear", "label": {"en": "Whole system", "ko": "시스템 전체"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "su", "label": {"en": "Subsystem", "ko": "서브시스템"}, "color": "green", "x": 2.4, "y": 1.8}
   ],
   "tokens": [
