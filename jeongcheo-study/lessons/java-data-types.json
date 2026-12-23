@@ -222,6 +222,10 @@
         {
           "en": "boolean holds only true or false. Unlike C, 0 and 1 cannot be used in its place.",
           "ko": "boolean에는 true와 false만 넣을 수 있다. C와 달리 0이나 1을 대신 쓸 수 없다."
+        },
+        {
+          "en": "The size of boolean is taken as 1 byte in exams. The language does not fix it, so it depends on the JVM.",
+          "ko": "boolean의 크기는 시험에서 1바이트로 본다. 언어 규격에는 정해져 있지 않아 JVM에 따라 다르다."
         }
       ],
       "key": {"en": "'A' is char, \"A\" is String.", "ko": "'A'는 char, \"A\"는 String"},

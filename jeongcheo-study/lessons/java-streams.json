@@ -191,7 +191,10 @@
         {
           "en": "Print :: output only, with print(), println(), and printf()",
           "ko": "Print :: 출력 전용. print(), println(), printf()를 제공한다"
-        }
+        },
+        {"en": "InputStreamReader :: turns a byte stream into characters", "ko": "InputStreamReader :: 바이트 스트림을 문자로 바꾼다"},
+        {"en": "Piped :: passes characters between threads", "ko": "Piped :: 스레드 사이에 문자를 전달한다"},
+        {"en": "Pushback :: input only. Puts a character it has read back", "ko": "Pushback :: 입력 전용. 읽은 문자를 되돌려 놓는다"}
       ],
       "key": {"en": "readLine() returns null at the end.", "ko": "readLine()은 끝에서 null을 반환한다"},
       "metrics": {"key": "Reader, Writer"},

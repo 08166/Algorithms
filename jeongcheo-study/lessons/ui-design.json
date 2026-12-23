@@ -92,6 +92,10 @@
         {
           "en": "Mockup: a static model closer to the real product. It looks real but does not work.",
           "ko": "목업은 실제 제품과 더 비슷하게 만든 정적인 모형이다. 시각적으로만 구현되고 동작하지 않는다."
+        },
+        {
+          "en": "Mockup tools :: Kakao Oven, Balsamiq Mockups, PowerMockup, Adobe XD",
+          "ko": "목업 도구 :: 카카오 오븐, Balsamiq Mockup, 파워 목업, Adobe XD"
         }
       ],
       "key": {"en": "Wireframe: skeleton. Mockup: static model.", "ko": "와이어프레임은 뼈대, 목업은 정적인 모형"},
@@ -163,7 +167,12 @@
         {
           "en": "Type 3 measures the senses physiologically and quantifies them. HCI studies how people and computers can interact easily and usefully.",
           "ko": "3류는 감각을 생리적으로 측정해 정량화한다. HCI는 사람과 컴퓨터가 쉽고 쓸모 있게 상호 작용하도록 연구하는 분야이다."
-        }
+        },
+        {
+          "en": "Kansei engineering got its name in 1988 at an international conference in Sydney.",
+          "ko": "감성 공학이라는 이름은 1988년 시드니에서 열린 국제 학회에서 붙었다."
+        },
+        {"en": "Element technologies :: basic, implementation, and application technology", "ko": "요소 기술 :: 기초 기술, 구현 기술, 응용 기술"}
       ],
       "key": {"en": "1: words. 2: lifestyle. 3: measured senses.", "ko": "1류는 어휘, 2류는 생활양식, 3류는 생리적 측정"},
       "metrics": {"key": {"en": "Type 1, 2, 3", "ko": "1류, 2류, 3류"}},

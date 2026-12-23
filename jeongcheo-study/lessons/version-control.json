@@ -144,7 +144,10 @@
         {
           "en": "Tools :: Git, Bazaar, Mercurial, TeamWare, BitKeeper, Plastic SCM, GNU arch.",
           "ko": "종류 :: Git, Bazaar, Mercurial, TeamWare, Bitkeeper, Plastic SCM, GNU arch."
-        }
+        },
+        {"en": "Mercurial :: easy to learn and stable", "ko": "Mercurial :: 배우기 쉽고 안정적이다"},
+        {"en": "Darcs :: works well offline", "ko": "Darcs :: 오프라인 작업에 알맞다"},
+        {"en": "Fossil :: light, with a built-in web interface", "ko": "Fossil :: 가볍고 웹 화면이 내장되어 있다"}
       ],
       "key": {"en": "Commit locally, then push", "ko": "지역에 커밋한 뒤 원격에 푸시"},
       "metrics": {"repo": {"en": "Remote + local", "ko": "원격 + 지역"}, "tool": "Git, Mercurial"},
@@ -169,6 +172,11 @@
         {
           "en": "SVN was built to overcome the limits of CVS: a commit covers a group of files at once, and files and directories can be moved with their history. It also provides file locking.",
           "ko": "SVN은 CVS의 한계를 넘기 위해 만들어졌다. 변경된 파일 묶음을 한 번에 커밋하고, 파일과 디렉터리를 옮겨도 이력이 이어진다. 파일 잠금도 제공한다."
+        },
+        {"en": "Synchronization is manual in RCS and automatic in CVS.", "ko": "동기화는 RCS가 수동, CVS가 자동이다."},
+        {
+          "en": "Perforce :: a client-server tool that handles large binary files well",
+          "ko": "Perforce :: 큰 바이너리 파일에 강한 클라이언트/서버 방식 도구이다"
         }
       ],
       "key": {"en": "RCS: one editor at a time. CVS → SVN: improved.", "ko": "RCS는 한 사람만 수정, CVS를 개선한 것이 SVN"},
@@ -214,7 +222,17 @@
         {
           "en": "Each local repository holds the full history, so most work needs no network and is fast. A commit is identified by a hash, while SVN uses serial revision numbers. Changes are compared line by line, while each commit records a snapshot of the whole project.",
           "ko": "지역 저장소마다 전체 이력이 있어 대부분의 작업에 네트워크가 필요 없고 빠르다. 커밋은 해시값으로 구별한다. SVN은 일련번호를 쓴다. 변경 내용은 줄 단위로 비교해 추적하고, 커밋은 그 시점의 전체 스냅숏으로 기록한다."
-        }
+        },
+        {"en": "SVN and Git compared", "ko": "SVN과 Git 비교"},
+        {
+          "en": "Repository :: SVN has one central repository, and Git has a local and a remote one",
+          "ko": "저장소 :: SVN은 중앙 저장소 하나, Git은 지역과 원격 저장소"
+        },
+        {
+          "en": "Commit :: SVN commits straight to the server, and Git commits locally and then pushes",
+          "ko": "커밋 :: SVN은 바로 서버에, Git은 지역에 한 뒤 push"
+        },
+        {"en": "Offline work :: limited in SVN, mostly possible in Git", "ko": "오프라인 작업 :: SVN은 제한적, Git은 대부분 가능"}
       ],
       "key": {"en": "SVN: central, serial number. Git: distributed, hash.", "ko": "SVN은 중앙 집중식과 일련번호, Git은 분산형과 해시값"},
       "metrics": {"repo": {"en": "Remote + local", "ko": "원격 + 지역"}, "tool": "Git", "key": {"en": "Hash ID", "ko": "해시값"}},

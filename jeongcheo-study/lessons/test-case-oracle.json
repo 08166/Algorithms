@@ -73,7 +73,11 @@
           "en": "Review the plan and collect material, assess risk and set priorities, define the test requirements, design the structure and method, define the cases, check their validity, and run them.",
           "ko": "테스트 계획 검토와 자료 확보, 위험 평가와 우선순위 결정, 테스트 요구사항 정의, 구조 설계와 방법 결정, 케이스 정의, 타당성 확인과 유지보수, 테스트 수행의 순서이다."
         },
-        {"en": "Exceptional situations such as wrong input or overload need cases too.", "ko": "잘못된 입력, 과부하 같은 예외 상황도 케이스로 만든다."}
+        {"en": "Exceptional situations such as wrong input or overload need cases too.", "ko": "잘못된 입력, 과부하 같은 예외 상황도 케이스로 만든다."},
+        {
+          "en": "Automatic generation :: derive paths from a data flow diagram, extract data by analyzing the input domain, or enter random values",
+          "ko": "케이스 자동 생성 :: 자료 흐름도로 경로를 만들거나, 입력 도메인을 분석해 데이터를 뽑거나, 무작위 값을 넣는다"
+        }
       ],
       "key": {
         "en": "Review → priority → requirements → structure → define → validate → run",

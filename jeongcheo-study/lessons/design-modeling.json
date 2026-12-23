@@ -128,6 +128,10 @@
         {
           "en": "It is concrete enough to code from. Typical outputs are class diagrams, sequence diagrams, and pseudocode.",
           "ko": "바로 코드로 옮길 수 있을 만큼 구체적이다. 대표 산출물은 클래스 다이어그램, 순차 다이어그램, 의사 코드이다."
+        },
+        {
+          "en": "Lower-level design can start from procedures, data, or objects. The procedural way is simple and fast for small programs, but it is hard to reuse and extend.",
+          "ko": "하위 설계는 절차, 자료, 객체를 중심으로 할 수 있다. 절차 기반은 작은 프로그램에서 단순하고 빠르지만 재사용과 확장이 어렵다."
         }
       ],
       "key": {
@@ -242,6 +246,14 @@
         {
           "en": "Abstraction keeps the essentials and leaves out details. It has three kinds: procedural, data, and control. Information hiding keeps the inside of a module invisible to others.",
           "ko": "추상화는 핵심만 남기고 세부를 감춘다. 과정 추상화, 데이터 추상화, 제어 추상화의 세 종류가 있다. 정보은닉은 모듈의 내부를 다른 모듈이 볼 수 없게 한다."
+        },
+        {
+          "en": "Factors in dividing modules :: abstraction, modularization, information hiding, complexity, system structure",
+          "ko": "모듈 분할에 영향을 주는 것 :: 추상화, 모듈화, 정보은닉, 복잡도, 시스템 구조"
+        },
+        {
+          "en": "Guidelines :: one entry and one exit, a size that is easy to understand, and predictable results",
+          "ko": "모듈 설계 지침 :: 입구와 출구는 하나씩, 이해하기 쉬운 크기, 예측할 수 있는 결과"
         }
       ],
       "key": {"en": "Information hiding limits the effect of a change to one module.", "ko": "정보은닉을 하면 변경의 영향이 한 모듈 안에 머문다."},
@@ -334,6 +346,10 @@
         {
           "en": "Fan-out is the number of modules that a module calls. F calls G and H, so its fan-out is 2.",
           "ko": "팬아웃(Fan-out)은 그 모듈이 호출하는 모듈의 수이다. F는 G와 H를 호출하므로 F의 팬아웃은 2이다."
+        },
+        {
+          "en": "If fan-out is high, check for unnecessary calls and simplify the module.",
+          "ko": "팬아웃이 높으면 불필요한 호출이 없는지 살펴 단순하게 고친다."
         }
       ],
       "key": {

@@ -128,6 +128,10 @@
         {
           "en": "Defects of lower modules do not spread upward, but the whole structure cannot be seen early.",
           "ko": "하위 모듈의 결함이 상위로 퍼지는 것을 막지만, 초기에 전체 구조를 파악하기 어렵다."
+        },
+        {
+          "en": "It suits projects whose lower modules finish first or whose upper modules take long to develop. The important upper modules are verified last.",
+          "ko": "하위 모듈이 먼저 끝나거나 상위 모듈의 개발이 오래 걸릴 때 알맞다. 중요한 상위 모듈이 가장 나중에 검증된다."
         }
       ],
       "key": {"en": "Bottom → up, driver, cluster", "ko": "하위 → 상위, 드라이버, 클러스터"},

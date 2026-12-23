@@ -209,7 +209,10 @@
         },
         {"en": "It is the most reliable and also the most expensive form.", "ko": "신뢰성이 가장 높지만 회선 비용도 가장 많이 든다."}
       ],
-      "key": {"en": "Links = n(n − 1) / 2", "ko": "회선 수 = n(n − 1) / 2"},
+      "key": {
+        "en": "Number of lines = n(n − 1) / 2. Five nodes need 5 × 4 / 2 = 10 lines.",
+        "ko": "회선 수 = n(n − 1) / 2. 노드가 5대이면 5 × 4 / 2 = 10개이다."
+      },
       "metrics": {"top": {"en": "Mesh", "ko": "망형"}, "link": "4 × 3 / 2 = 6", "fail": {"en": "Alternate path", "ko": "우회 경로 사용"}},
       "show": ["a", "b", "c", "d"],
       "flows": [

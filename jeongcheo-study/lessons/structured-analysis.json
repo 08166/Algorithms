@@ -126,6 +126,10 @@
         {
           "en": "Six rules :: output must come from the input (conservation), a process takes only the data it needs (minimum input), it knows only its own data (independence), it is always ready to run when data arrives (persistence), data is handled in the order it arrives (sequential processing), and reading a store does not delete it (permanence).",
           "ko": "작성 원칙 여섯 가지 :: 출력은 반드시 입력에서 나와야 하고(자료 보존), 필요한 자료만 입력받으며(최소 자료 입력), 처리는 자기 자료만 알면 되고(독립성), 처리는 자료가 들어오면 언제나 수행되며(지속성), 자료 흐름은 들어온 순서대로 처리되고(순차 처리), 저장소의 자료는 읽어도 없어지지 않는다(영구성)."
+        },
+        {
+          "en": "Forms of flow transformation :: essential, composition, viewpoint, and structural transformation",
+          "ko": "자료 흐름의 변환 형태 :: 본질 변환, 합성 변환, 관점 변환, 구성 변환"
         }
       ],
       "key": {
@@ -149,6 +153,10 @@
         {
           "en": "Example :: pass when the average is at least 60 and every subject is at least 40. A score of average 72 and lowest 45 meets both conditions.",
           "ko": "예 :: 평균이 60점 이상이고 모든 과목이 40점 이상이면 합격이다. 평균 72점, 최저 45점은 두 조건을 모두 만족한다."
+        },
+        {
+          "en": "Parts of a decision table :: condition stub, condition entry, action stub, and rules (action entry)",
+          "ko": "의사결정표의 구성 :: 조건 표기란, 조건 기입란, 행동 표기란, 규칙란"
         }
       ],
       "key": {

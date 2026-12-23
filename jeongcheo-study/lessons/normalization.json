@@ -175,8 +175,8 @@
       "title": {"en": "One value in one cell", "ko": "한 칸에 값 하나"},
       "body": [
         {
-          "en": "1NF: the domain of every attribute has only atomic values. Repeating groups and comma lists are removed.",
-          "ko": "1NF는 모든 속성의 도메인이 원자값으로만 이루어진 것이다. 반복 그룹과 쉼표로 이은 목록을 없앤다."
+          "en": "First normal form (1NF): the domain of every attribute has only atomic values. Repeating groups and comma lists are removed.",
+          "ko": "제1정규형(1NF)은 모든 속성의 도메인이 원자값으로만 이루어진 것이다. 반복 그룹과 쉼표로 이은 목록을 없앤다."
         },
         {
           "en": "'DB, OS' in one cell becomes two rows: C101 DB and C102 OS. A separate table is also possible.",
@@ -202,8 +202,8 @@
       "title": {"en": "Depend on the whole key", "ko": "키 전체에 종속되게"},
       "body": [
         {
-          "en": "2NF: 1NF, and every non-key attribute depends fully on the whole primary key. It matters only when the key is composite.",
-          "ko": "2NF는 1NF이면서 기본키가 아닌 모든 속성이 기본키 전체에 완전 종속된 것이다. 복합키가 있을 때만 의미가 있다."
+          "en": "Second normal form (2NF): 1NF, and every non-key attribute depends fully on the whole primary key. It matters only when the key is composite.",
+          "ko": "제2정규형(2NF)은 1NF이면서 기본키가 아닌 모든 속성이 기본키 전체에 완전 종속된 것이다. 복합키가 있을 때만 의미가 있다."
         },
         {
           "en": "Enrollment(ID, name, course code, course, professor) is split into Student(ID, name), Course(course code, course, professor), and Enrollment(ID, course code).",
@@ -245,8 +245,8 @@
       "title": {"en": "No dependency between non-keys", "ko": "키가 아닌 것끼리 종속되지 않게"},
       "body": [
         {
-          "en": "3NF: 2NF, and no non-key attribute depends on another non-key attribute. The transitive dependency is removed.",
-          "ko": "3NF는 2NF이면서 기본키가 아닌 속성이 다른 일반 속성에 의존하지 않는 것이다. 이행 종속을 제거한다."
+          "en": "Third normal form (3NF): 2NF, and no non-key attribute depends on another non-key attribute. The transitive dependency is removed.",
+          "ko": "제3정규형(3NF)은 2NF이면서 기본키가 아닌 속성이 다른 일반 속성에 의존하지 않는 것이다. 이행 종속을 제거한다."
         },
         {
           "en": "ID → department → office. It is split around the middle attribute: Student(ID, name, department) and Department(department, office).",

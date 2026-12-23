@@ -63,7 +63,12 @@
         {
           "en": "A constructor is a special method called when an object is created. Its name equals the class name and it has no return type.",
           "ko": "생성자는 객체를 만들 때 호출되는 특수한 메서드이다. 이름이 클래스 이름과 같고 반환 타입이 없다."
-        }
+        },
+        {
+          "en": "Several constructors can be defined if their parameters differ (constructor overloading).",
+          "ko": "매개변수가 다르면 생성자도 여러 개 만들 수 있다(생성자 오버로딩)."
+        },
+        {"en": "Example :: Dog() and Dog(String name)", "ko": "예 :: Dog()와 Dog(String name)"}
       ],
       "key": {"en": "class = field + constructor + method", "ko": "클래스 = 필드 + 생성자 + 메서드"},
       "metrics": {"key": "class"},

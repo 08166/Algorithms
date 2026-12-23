@@ -52,7 +52,11 @@
         {
           "en": "who shows the users who are logged in, ping tests a network connection, and uname shows system information.",
           "ko": "who는 로그인한 사용자를 표시하고, ping은 네트워크 연결을 확인하며, uname은 시스템 정보를 표시한다."
-        }
+        },
+        {"en": "fsck :: checks and repairs a file system", "ko": "fsck :: 파일 시스템을 검사하고 복구한다"},
+        {"en": "mount :: attaches a file system to a directory", "ko": "mount :: 파일 시스템을 디렉터리에 연결한다"},
+        {"en": "finger :: displays information about a user", "ko": "finger :: 사용자 정보를 표시한다"},
+        {"en": "login, logout :: start and end a session", "ko": "login, logout :: 접속을 시작하고 끝낸다"}
       ],
       "key": {
         "en": "fsck checks a file system. mount attaches a file system to a directory.",
@@ -118,6 +122,10 @@
         {
           "en": "wait makes the parent wait for the child, exit ends a process, kill sends a signal to end it, and ps lists running processes.",
           "ko": "wait는 자식이 끝날 때까지 부모를 기다리게 하고, exit는 프로세스를 종료한다. kill은 종료 신호를 보내고, ps는 실행 중인 프로세스를 표시한다."
+        },
+        {
+          "en": "getpid :: returns the PID of the process itself, and getppid returns the PID of its parent",
+          "ko": "getpid :: 자신의 PID를 반환한다. getppid는 부모의 PID를 반환한다"
         }
       ],
       "key": {

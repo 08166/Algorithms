@@ -47,6 +47,10 @@
         {
           "en": "The operating system (OS) sits between the user and the hardware. It receives requests from programs and operates the hardware on their behalf.",
           "ko": "운영체제(OS)는 사용자와 하드웨어 사이에 위치한다. 프로그램의 요청을 받아 하드웨어를 대신 제어한다."
+        },
+        {
+          "en": "Examples :: MS-DOS, Windows, Linux, UNIX, OS/2, Android, iOS",
+          "ko": "종류 :: MS-DOS, Windows, Linux, UNIX, OS/2, Android, iOS"
         }
       ],
       "key": {
@@ -79,6 +83,10 @@
         {
           "en": "The hypervisor creates the virtual machines and divides the CPU, memory, and devices among them.",
           "ko": "하이퍼바이저(Hypervisor)는 가상 머신을 생성하고 CPU, 메모리, 장치를 나누어 할당한다."
+        },
+        {
+          "en": "A hypervisor is also called a virtual machine monitor (VMM).",
+          "ko": "하이퍼바이저를 가상 머신 모니터(VMM, Virtual Machine Monitor)라고도 한다."
         }
       ],
       "key": {
@@ -195,7 +203,12 @@
         {
           "en": "Availability :: how quickly the system can be used when it is needed.",
           "ko": "사용 가능도(Availability) :: 시스템이 필요할 때 얼마나 빨리 사용할 수 있는지의 정도"
-        }
+        },
+        {
+          "en": "Throughput improves with better resource management, better scheduling, and parallel processing.",
+          "ko": "처리 능력은 자원 관리, 스케줄링, 병렬 처리를 개선하면 높아진다."
+        },
+        {"en": "Turnaround time depends on throughput, bandwidth, and latency.", "ko": "반환 시간은 처리 능력, 대역폭, 지연 시간의 영향을 받는다."}
       ],
       "key": {
         "en": "Increase throughput, reliability, and availability. Only turnaround time must decrease.",

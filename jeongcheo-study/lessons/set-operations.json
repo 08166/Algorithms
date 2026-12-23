@@ -51,7 +51,11 @@
           "en": "Union R ∪ S gathers the tuples of both relations and removes duplicates.",
           "ko": "합집합 R ∪ S는 두 릴레이션의 튜플을 모두 모으고 중복을 제거한다."
         },
-        {"en": "Student (3) ∪ transfer student (2) with 1 in common gives 4 tuples.", "ko": "학생 3명 ∪ 전학생 2명에서 1명이 겹치면 4개 튜플이 된다."}
+        {"en": "Student (3) ∪ transfer student (2) with 1 in common gives 4 tuples.", "ko": "학생 3명 ∪ 전학생 2명에서 1명이 겹치면 4개 튜플이 된다."},
+        {
+          "en": "Union, intersection, difference, and Cartesian product are called the general set operators. Select, project, join, and division are the pure relational operators.",
+          "ko": "합집합, 교집합, 차집합, 교차곱을 일반 집합 연산자라고 한다. 셀렉트, 프로젝트, 조인, 디비전은 순수 관계 연산자이다."
+        }
       ],
       "key": "3 + 2 − 1 = 4",
       "metrics": {"key": "∪"},

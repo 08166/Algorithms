@@ -153,6 +153,10 @@
         {
           "en": "All are O(log n). Range search: B-tree medium, B* medium, B+ excellent. In a B-tree keys can be found before the leaf; in a B+ tree the search always goes to the leaf.",
           "ko": "모두 O(log n)이다. 범위 검색은 B와 B*가 보통, B+가 우수하다. B 트리는 단말 전에도 키를 찾을 수 있고 B+ 트리는 항상 단말까지 간다."
+        },
+        {
+          "en": "The leaves of a B tree are not linked to one another, unlike those of a B+ tree.",
+          "ko": "B+ 트리와 달리 B 트리의 단말은 서로 이어져 있지 않다."
         }
       ],
       "key": {"en": "B: 1/2, B*: 2/3, B+: leaf list", "ko": "B는 1/2, B*는 2/3, B+는 단말 연결"},

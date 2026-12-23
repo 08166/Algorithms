@@ -56,7 +56,11 @@
           "en": "Reuse means building new software from functions that are already verified. It shortens development, lowers the risk of failure, and raises quality.",
           "ko": "재사용(Reuse)은 이미 검증된 기능으로 새 소프트웨어를 구성하는 것이다. 개발 시간과 실패 위험이 줄고 품질이 높아진다."
         },
-        {"en": "A module that is easy to reuse has high cohesion and low coupling.", "ko": "재사용하기 좋은 모듈은 응집도가 높고 결합도가 낮다."}
+        {"en": "A module that is easy to reuse has high cohesion and low coupling.", "ko": "재사용하기 좋은 모듈은 응집도가 높고 결합도가 낮다."},
+        {
+          "en": "It is not always easy to add a reused part to software that already exists.",
+          "ko": "다만 이미 있는 소프트웨어에 재사용 모듈을 더하는 일은 쉽지 않을 수 있다."
+        }
       ],
       "key": {
         "en": "Functions and objects, components, and whole applications can be reused.",
@@ -240,6 +244,10 @@
         {
           "en": "There are no arrows, so an arbitrary jump such as GOTO cannot be drawn. It converts easily into structured code and shows nested conditions clearly.",
           "ko": "화살표가 없으므로 GOTO 같은 임의의 제어 이동은 그릴 수 없다. 구조적인 코드로 옮기기 쉽고, 겹친 조건을 분명하게 보여 준다."
+        },
+        {
+          "en": "Tools for writing logic :: flowchart, N-S chart, pseudocode, decision table, decision tree, PDL, state transition diagram, action diagram",
+          "ko": "논리를 적는 도구 :: 흐름도, N-S 도표, 의사 코드, 의사결정표, 의사결정도, PDL, 상태 전이도, 행위도"
         }
       ],
       "key": {"en": "An N-S chart has sequence, selection, and iteration, but no GOTO.", "ko": "N-S 도표에는 순차, 선택, 반복만 있고 GOTO는 없다."},

@@ -183,8 +183,8 @@
       "title": {"en": "Start from here", "ko": "여기서부터 다시"},
       "body": [
         {
-          "en": "The state and log are saved regularly during normal operation, by time or by a condition such as the number of transactions or log size.",
-          "ko": "정상 동작 중에 상태와 로그를 주기적으로 저장한다. 일정 시간이나 트랜잭션 수, 로그 크기 같은 조건으로 정한다."
+          "en": "A checkpoint means that the state and log are saved regularly during normal operation, by time or by a condition such as the number of transactions or log size.",
+          "ko": "체크포인트(Checkpoint, 검사점)는 정상 동작 중에 상태와 로그를 주기적으로 저장한다. 일정 시간이나 트랜잭션 수, 로그 크기 같은 조건으로 정한다."
         },
         {
           "en": "After a failure only the log after that point is processed, so recovery is short.",
@@ -216,8 +216,8 @@
       "title": {"en": "Work on a copy", "ko": "사본에서 작업한다"},
       "body": [
         {
-          "en": "A copy of the page (shadow page) is made and work is done on one side. At COMMIT the new page replaces the old one, and at ROLLBACK the old page is kept.",
-          "ko": "페이지의 사본(Shadow Page)을 만들고 복사본 위에서 작업한다. COMMIT되면 새 페이지로 교체하고 ROLLBACK되면 기존 페이지를 유지한다."
+          "en": "In shadow paging, a copy of the page (shadow page) is made and work is done on one side. At COMMIT the new page replaces the old one, and at ROLLBACK the old page is kept.",
+          "ko": "그림자 페이징(Shadow Paging)은 페이지의 사본(Shadow Page)을 만들고 복사본 위에서 작업한다. COMMIT되면 새 페이지로 교체하고 ROLLBACK되면 기존 페이지를 유지한다."
         },
         {"en": "No log is used, so there is no log overhead and recovery is fast.", "ko": "로그를 쓰지 않아 로그 부담이 없고 복구가 빠르다."}
       ],

@@ -67,6 +67,10 @@
         {
           "en": "Advantages: shorter time, less manpower, objective evaluation. Disadvantages: training, effort to apply it to each stage, purchase and maintenance cost.",
           "ko": "장점은 시간 단축, 인력 비용 절감, 객관적인 평가 기준이다. 단점은 도구 교육, 단계별 적용에 드는 노력, 구매와 유지 비용이다."
+        },
+        {
+          "en": "When introducing a tool :: consider whether it fits the project, the schedule, and when test engineers join",
+          "ko": "도입할 때 고려할 점 :: 프로젝트에 맞는 도구인지, 도입 일정, 테스트 엔지니어의 투입 시기"
         }
       ],
       "key": {"en": "Choose a suitable tool for each case, not one tool for everything.", "ko": "모든 과정에 같은 도구가 아니라 상황에 맞는 도구를 고른다."},
@@ -309,7 +313,11 @@
         {
           "en": "Mockito, EasyMock, and PowerMock make mock objects in Java. Selenium tests web applications in several browsers. Protractor was an end-to-end test tool for Angular, and its support ended in 2023.",
           "ko": "Mockito, EasyMock, PowerMock은 Java에서 목 객체를 만든다. Selenium은 여러 브라우저에서 웹 애플리케이션을 테스트한다. Protractor는 Angular용 종단 간 테스트 도구였으며 2023년에 지원이 끝났다."
-        }
+        },
+        {"en": "HttpUnit :: web applications", "ko": "HttpUnit :: 웹 애플리케이션"},
+        {"en": "DbUnit :: databases", "ko": "DbUnit :: 데이터베이스"},
+        {"en": "JMockit :: mock objects", "ko": "JMockit :: 목 객체"},
+        {"en": "EMMA :: code coverage", "ko": "EMMA :: 코드 커버리지"}
       ],
       "key": {"en": "xUnit: the name hints at the language.", "ko": "xUnit 계열은 이름에서 언어를 짐작할 수 있다."},
       "metrics": {"tool": "xUnit"},

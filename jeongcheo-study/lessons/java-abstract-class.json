@@ -90,6 +90,10 @@
         {
           "en": "A class with an abstract method must be declared abstract. It may also have fields, constructors, and ordinary methods.",
           "ko": "추상 메서드가 있는 클래스는 반드시 abstract로 선언한다. 필드, 생성자, 일반 메서드도 함께 가질 수 있다."
+        },
+        {
+          "en": "An abstract class may also have no abstract methods at all. It still cannot be instantiated.",
+          "ko": "추상 메서드가 하나도 없는 추상 클래스도 만들 수 있다. 이때도 객체는 만들 수 없다."
         }
       ],
       "key": {"en": "An abstract class may have no abstract method.", "ko": "추상 메서드가 없는 추상 클래스도 가능하다"},

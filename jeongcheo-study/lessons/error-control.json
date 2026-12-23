@@ -16,7 +16,10 @@
     {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
     {"id": "ch", "label": {"en": "Line", "ko": "전송 회선"}, "color": "gray", "x": 0.9, "y": 1.5},
     {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 4},
-    {"id": "w", "label": {"en": "Data word", "ko": "데이터"}, "color": "green", "x": -2.5, "y": 1.5, "w": 7}
+    {"id": "w", "label": {"en": "Data word", "ko": "데이터"}, "color": "green", "x": -2.5, "y": 1.5, "w": 7},
+    {"id": "n10_a", "label": {"en": "1st string", "ko": "첫 번째 비트열"}, "color": "blue", "x": 0.0, "y": -3.0, "w": 5},
+    {"id": "n10_b", "label": {"en": "2nd string", "ko": "두 번째 비트열"}, "color": "green", "x": 0.0, "y": 0.0, "w": 5},
+    {"id": "n10_r", "label": {"en": "Differences", "ko": "다른 자리"}, "color": "orange", "x": 0.0, "y": 3.0, "w": 2}
   ],
   "tokens": [
     {"id": "d1", "label": "1", "color": "orange"},
@@ -44,7 +47,19 @@
     {"id": "t9_1", "label": "1", "color": "orange"},
     {"id": "t9_2", "label": "2", "color": "orange"},
     {"id": "t9_3", "label": {"en": "ask 2", "ko": "2 재요청"}, "color": "green"},
-    {"id": "t9_4", "label": "2", "color": "blue"}
+    {"id": "t9_4", "label": "2", "color": "blue"},
+    {"id": "t10_1", "label": "1", "color": "blue"},
+    {"id": "t10_2", "label": "0", "color": "blue"},
+    {"id": "t10_3", "label": "1", "color": "blue"},
+    {"id": "t10_4", "label": "1", "color": "blue"},
+    {"id": "t10_5", "label": "0", "color": "blue"},
+    {"id": "t10_6", "label": "1", "color": "green"},
+    {"id": "t10_7", "label": "1", "color": "green"},
+    {"id": "t10_8", "label": "1", "color": "green"},
+    {"id": "t10_9", "label": "0", "color": "green"},
+    {"id": "t10_10", "label": "0", "color": "green"},
+    {"id": "t10_11", "label": "0 ≠ 1", "color": "red"},
+    {"id": "t10_12", "label": "1 ≠ 0", "color": "red"}
   ],
   "steps": [
     {
@@ -59,8 +74,8 @@
         {"en": "ACK means the block arrived correctly, and NAK means it had an error.", "ko": "ACK는 정상 수신, NAK는 오류 발생을 뜻한다."}
       ],
       "key": {
-        "en": "Control characters: ENQ (request), ACK, NAK, EOT (end of transmission), SOH, STX, ETX.",
-        "ko": "전송 제어 문자: ENQ(응답 요구), ACK(긍정 응답), NAK(부정 응답), EOT(전송 종료), SOH, STX, ETX"
+        "en": "Transmission control characters: SOH (start of heading), STX (start of text), ETX (end of text), EOT (end of transmission), ENQ (enquiry), ACK (positive reply), NAK (negative reply)",
+        "ko": "전송 제어 문자: SOH(헤더 시작), STX(본문 시작), ETX(본문 끝), EOT(전송 종료), ENQ(응답 요구), ACK(긍정 응답), NAK(부정 응답)"
       },
       "metrics": {},
       "show": ["s", "ch", "r"],
@@ -207,6 +222,10 @@
         {
           "en": "If one bit changes on the way, the count no longer matches. If two bits change, the count matches again and the error is missed.",
           "ko": "전송 중에 1비트가 바뀌면 개수가 맞지 않아 오류를 알 수 있다. 2비트가 바뀌면 개수가 다시 맞아 검출하지 못한다."
+        },
+        {
+          "en": "A checksum adds up the data and sends the sum with it. The receiver adds again and compares. Parity, checksum, and CRC are the common detection methods.",
+          "ko": "체크섬(Checksum)은 데이터를 모두 더한 값을 함께 보내고, 수신 측이 다시 더해 비교한다. 패리티, 체크섬, CRC가 대표적인 오류 검출 기법이다."
         }
       ],
       "key": {"en": "Parity detects an odd number of bit errors and cannot correct them.", "ko": "패리티 검사는 홀수 개의 비트 오류를 검출하며 정정은 하지 못한다."},
@@ -298,6 +317,221 @@
         {
           "at": {"b3": ["w", 2], "b6": ["w", 5], "b7": ["w", 6], "b1": ["w", 0], "b2": ["w", 1], "b4": ["w", 3], "b5": ["w", 4]},
           "notes": {"w": {"en": "bit 5 corrected", "ko": "5번 비트 정정"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Hamming distance", "ko": "해밍 거리"},
+      "kind": "idea",
+      "title": {"en": "Hamming distance", "ko": "해밍 거리"},
+      "body": [
+        {
+          "en": "The Hamming distance is the number of positions at which two bit strings of the same length differ.",
+          "ko": "해밍 거리는 길이가 같은 두 비트열에서 서로 다른 자리의 개수이다."
+        },
+        {
+          "en": "10110 and 11100 differ at the 2nd and 4th positions, so the distance is 2.",
+          "ko": "10110과 11100은 2번째와 4번째 자리가 다르므로 해밍 거리는 2이다."
+        },
+        {
+          "en": "The larger the minimum distance between codes, the more errors can be found. Detecting d errors needs a distance of d + 1, and correcting t errors needs 2t + 1.",
+          "ko": "부호 사이의 최소 거리가 클수록 많은 오류를 찾는다. d개를 검출하려면 d + 1, t개를 정정하려면 2t + 1의 거리가 필요하다."
+        }
+      ],
+      "key": {"en": "Compare the same positions and count those that differ.", "ko": "같은 자리끼리 비교하여 다른 것을 센다."},
+      "metrics": {"m": {"en": "Hamming distance", "ko": "해밍 거리"}},
+      "show": ["n10_a", "n10_b", "n10_r"],
+      "flows": [{"from": "n10_b", "to": "n10_r", "color": "orange"}],
+      "frames": [
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0]
+          }
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0],
+            "t10_11": ["n10_b", 1.9]
+          },
+          "notes": {"n10_b": {"en": "2nd differs", "ko": "2번째가 다름"}}
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0],
+            "t10_11": ["n10_r", 0],
+            "t10_12": ["n10_b", 3.9]
+          },
+          "notes": {"n10_b": {"en": "4th differs", "ko": "4번째가 다름"}, "n10_r": "1"}
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_a", 1.0],
+            "t10_3": ["n10_a", 2.0],
+            "t10_4": ["n10_a", 3.0],
+            "t10_5": ["n10_a", 4.0],
+            "t10_6": ["n10_b", 0],
+            "t10_7": ["n10_b", 1],
+            "t10_8": ["n10_b", 2.0],
+            "t10_9": ["n10_b", 3],
+            "t10_10": ["n10_b", 4.0],
+            "t10_11": ["n10_r", 0],
+            "t10_12": ["n10_r", 1.0]
+          },
+          "notes": {"n10_b": {"en": "4th differs", "ko": "4번째가 다름"}, "n10_r": {"en": "distance 2", "ko": "해밍 거리 2"}}
         }
       ]
     },

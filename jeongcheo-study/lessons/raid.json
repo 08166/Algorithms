@@ -369,7 +369,11 @@
           "en": "RAID 0: striping only. RAID 1: mirroring. RAID 5: one parity block per stripe. RAID 6: two. RAID 10: mirrors that are striped.",
           "ko": "RAID 0: 스트라이핑만 사용, RAID 1: 미러링, RAID 5: 줄마다 패리티 1개, RAID 6: 줄마다 패리티 2개, RAID 10: 미러링 후 스트라이핑"
         },
-        {"en": "RAID is not a backup: a deleted file is deleted on every disk.", "ko": "RAID는 백업이 아니다. 파일을 삭제하면 모든 디스크에서 삭제된다."}
+        {"en": "RAID is not a backup: a deleted file is deleted on every disk.", "ko": "RAID는 백업이 아니다. 파일을 삭제하면 모든 디스크에서 삭제된다."},
+        {
+          "en": "Minimum disks :: 2 for RAID 0 and RAID 1, 3 for RAID 5, 4 for RAID 6 and RAID 10",
+          "ko": "최소 디스크 수 :: RAID 0과 1은 2개, RAID 5는 3개, RAID 6과 10은 4개"
+        }
       ],
       "metrics": {},
       "show": ["c", "d1", "d2", "d3", "d4"],

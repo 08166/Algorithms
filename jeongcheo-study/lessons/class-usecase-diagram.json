@@ -117,7 +117,9 @@
         {
           "en": "Actor: a person or external system that uses the service. Use case: one function seen by the user. System boundary: the rectangle that shows the range of the system.",
           "ko": "액터(Actor)는 서비스를 이용하는 외부의 사람이나 시스템, 유스케이스(Use Case)는 사용자가 보는 기능 하나, 시스템 경계(System Boundary)는 시스템의 범위를 나타내는 사각형이다."
-        }
+        },
+        {"en": "Primary actor :: uses the system to reach a goal", "ko": "주 액터 :: 시스템을 사용해 목적을 이루는 쪽"},
+        {"en": "Secondary actor :: another system or person that helps with that work", "ko": "부 액터 :: 그 일을 돕는 다른 시스템이나 사람"}
       ],
       "key": {"en": "Person: actor. Oval: use case. Rectangle: boundary.", "ko": "사람 모양은 액터, 타원은 유스케이스, 사각형은 시스템 경계"},
       "metrics": {"what": {"en": "Function for the user", "ko": "사용자가 보는 기능"}, "sym": {"en": "Person, oval, rectangle", "ko": "사람, 타원, 사각형"}},

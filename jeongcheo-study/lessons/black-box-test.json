@@ -64,6 +64,10 @@
         {
           "en": "It is carried out at the interface: only input and output are seen. It finds interface errors, missing functions, performance errors, and start or end errors.",
           "ko": "소프트웨어 인터페이스에서 입력과 출력만 보며 실시한다. 인터페이스 오류, 누락된 기능, 성능 오류, 시작과 종료 오류를 찾는다."
+        },
+        {
+          "en": "It also finds :: data structure errors, boundary value errors, mishandled abnormal data, and functions that fail on normal data",
+          "ko": "그 밖에 찾는 오류 :: 자료구조 오류, 경계값 오류, 비정상 자료 처리 오류, 정상 자료인데 기능이 작동하지 않는 오류"
         }
       ],
       "key": {"en": "Specification-based, functional test", "ko": "명세 기반, 기능 테스트"},

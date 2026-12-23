@@ -52,6 +52,10 @@
         {
           "en": "Do not define the user group too narrowly, and ask clear, specific questions that do not lead the answer.",
           "ko": "사용자 그룹을 너무 좁게 정하지 말고, 답을 유도하지 않는 명확하고 구체적인 질문을 한다."
+        },
+        {
+          "en": "Analysis methods :: 3C (customer, company, competitor), SWOT, scenario planning, usability testing",
+          "ko": "분석 기법 :: 3C(고객, 자사, 경쟁사), SWOT, 시나리오 플래닝, 사용성 테스트"
         }
       ],
       "key": {"en": "Various users, clear questions, feedback, security", "ko": "다양한 사용자, 명확한 질문, 피드백, 보안"},

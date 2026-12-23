@@ -55,6 +55,10 @@
         {
           "en": "Quick sort and merge sort are examples. Here merge sort divides 5 2 4 1.",
           "ko": "퀵 정렬과 병합 정렬이 예이다. 여기서는 병합 정렬이 5 2 4 1을 나눈다."
+        },
+        {
+          "en": "An algorithm can be written as pseudocode or as a flowchart, which is built from sequence, selection, repetition, and input and output.",
+          "ko": "알고리즘은 의사 코드나 순서도로 나타낸다. 순서도는 순차, 선택, 반복, 입출력 구조로 이루어진다."
         }
       ],
       "key": {"en": "Divide → conquer → combine", "ko": "분할 → 정복 → 결합"},

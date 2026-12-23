@@ -122,6 +122,10 @@
         {
           "en": "No path is reserved, so the line can be shared. Because storing takes time, it is not suitable for real-time communication.",
           "ko": "경로를 미리 설정하지 않으므로 회선을 공유할 수 있다. 저장하는 시간이 필요하여 실시간 통신에는 적합하지 않다."
+        },
+        {
+          "en": "Because a node stores the message first, it can convert the speed or the code before forwarding it.",
+          "ko": "저장한 뒤 전달하므로 노드에서 전송 속도나 코드를 바꿀 수 있다."
         }
       ],
       "metrics": {
@@ -191,7 +195,8 @@
         {
           "en": "Unlike circuit switching, the links are not reserved: other connections can use them too.",
           "ko": "회선 교환과 달리 회선을 독점하지 않으므로 다른 연결도 같은 회선을 사용할 수 있다."
-        }
+        },
+        {"en": "Procedure :: call setup → data transfer → call release", "ko": "진행 순서 :: 호 설정 → 데이터 전송 → 호 해제"}
       ],
       "key": {"en": "Phases: connection setup, data transfer, connection release.", "ko": "단계: 호 설정, 데이터 전송, 호 해제"},
       "metrics": {

@@ -71,6 +71,10 @@
         {
           "en": "Bad code is hard for other developers to understand: meaningless names, duplicated logic, high coupling, and few documents.",
           "ko": "나쁜 코드는 다른 개발자가 이해하기 어려운 코드이다. 의미 없는 이름, 중복된 로직, 높은 결합도, 문서 부족이 특징이다."
+        },
+        {
+          "en": "Kinds of bad code :: pollution, lack of documentation, meaningless names, high coupling, architecture erosion",
+          "ko": "나쁜 코드의 유형 :: 오염, 문서 부족, 의미 없는 이름, 높은 결합도, 아키텍처 침식"
         }
       ],
       "key": {"en": "Easy to read, change, and extend", "ko": "읽기 쉽고, 변경과 추가가 쉬운 코드"},

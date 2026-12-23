@@ -194,6 +194,10 @@
         {
           "en": "To reduce it: fewer transactions, a smaller lock range, shorter waiting time, and deadlock prevention.",
           "ko": "줄이려면 트랜잭션 수, 락의 범위, 대기 시간을 줄이고 교착 상태를 예방한다."
+        },
+        {
+          "en": "Acquiring locks in the same order in every transaction also prevents deadlock.",
+          "ko": "모든 트랜잭션이 같은 순서로 락을 얻게 하는 것도 교착 상태를 막는 방법이다."
         }
       ],
       "key": {"en": "Narrow the lock, shorten the wait.", "ko": "락의 범위는 좁게, 대기 시간은 짧게"},

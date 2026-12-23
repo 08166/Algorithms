@@ -129,6 +129,14 @@
         {
           "en": "Every router decreases the TTL by one and discards the packet when it reaches 0. This stops packets from circulating forever.",
           "ko": "라우터를 지날 때마다 TTL을 1씩 줄이고, 0이 되면 패킷을 폐기한다. 이로써 패킷이 통신망을 끝없이 도는 것을 막는다."
+        },
+        {
+          "en": "Header sizes in bits :: version 4, header length 4, total length 16, identification 16, flags 3, fragment offset 13, TTL 8, protocol 8, header checksum 16",
+          "ko": "헤더 필드의 비트 수 :: 버전 4, 헤더 길이 4, 전체 길이 16, 식별자 16, 플래그 3, 단편 위치 13, TTL 8, 프로토콜 8, 헤더 체크섬 16"
+        },
+        {
+          "en": "The checksum covers only the header, not the data. A packet too large for a link is divided into fragments.",
+          "ko": "체크섬은 데이터가 아니라 헤더만 검사한다. 회선이 허용하는 크기보다 큰 패킷은 나누어 보낸다(단편화)."
         }
       ],
       "key": {
@@ -287,6 +295,11 @@
         {
           "en": "UDP :: DHCP 67 and 68, TFTP 69, SNMP 161 and 162, RIP 520. DNS 53 uses both.",
           "ko": "UDP :: DHCP 67과 68, TFTP 69, SNMP 161과 162, RIP 520. DNS 53은 둘 다 사용한다."
+        },
+        {"en": "SNMP :: monitors and manages network devices", "ko": "SNMP :: 네트워크 장비를 감시하고 관리한다"},
+        {
+          "en": "DNS :: a tree of root, top-level domain, and authoritative servers. Answers are kept in a cache",
+          "ko": "DNS :: 루트, 최상위 도메인, 권한 서버로 이어지는 트리 구조이다. 응답은 캐시에 보관한다"
         }
       ],
       "key": {"en": "FTP uses port 21 for control and port 20 for data.", "ko": "FTP는 21번을 제어용으로, 20번을 데이터용으로 사용한다."},

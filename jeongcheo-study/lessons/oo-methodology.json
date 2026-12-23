@@ -107,7 +107,11 @@
         },
         {"en": "Object model :: static structure, object diagram.", "ko": "객체 모델링 :: 정적 구조를 객체도로 표현한다."},
         {"en": "Dynamic model :: control flow over time, state diagram.", "ko": "동적 모델링 :: 제어의 흐름을 상태도로 표현한다."},
-        {"en": "Functional model :: how data values change, data flow diagram.", "ko": "기능 모델링 :: 값이 바뀌는 과정을 자료 흐름도로 표현한다."}
+        {"en": "Functional model :: how data values change, data flow diagram.", "ko": "기능 모델링 :: 값이 바뀌는 과정을 자료 흐름도로 표현한다."},
+        {
+          "en": "Phases of OMT :: object-oriented analysis → system design → object design → implementation",
+          "ko": "OMT의 단계 :: 객체지향 분석 → 시스템 설계 → 객체 설계 → 구현"
+        }
       ],
       "key": {"en": "Object, dynamic, functional: object diagram, state diagram, DFD", "ko": "객체, 동적, 기능 순서: 객체도, 상태도, 자료 흐름도"},
       "metrics": {"key": {"en": "3 models", "ko": "모델 3가지"}, "dg": {"en": "Object, state, DFD", "ko": "객체도, 상태도, 자료 흐름도"}},

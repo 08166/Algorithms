@@ -150,6 +150,10 @@
         {
           "en": "Checkstyle: Java coding style. CCM: complexity. Cobertura: Java code coverage. It is classified as static in the exam, although coverage is measured while tests run.",
           "ko": "Checkstyle은 Java 코딩 스타일, CCM은 코드 복잡도, Cobertura는 Java 코드 커버리지 도구이다. 커버리지는 테스트를 실행하면서 재지만 시험에서는 정적 분석 도구로 분류한다."
+        },
+        {
+          "en": "FindBugs finds likely bugs in Java bytecode. SpotBugs is its successor.",
+          "ko": "FindBugs는 Java 바이트코드에서 버그 가능성을 찾는다. SpotBugs가 뒤를 이었다."
         }
       ],
       "key": "PMD, Cppcheck, SonarQube, Checkstyle, CCM, Cobertura",

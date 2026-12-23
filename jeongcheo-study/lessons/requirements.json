@@ -66,6 +66,10 @@
         {
           "en": "A baseline is the set of requirements that the stakeholders have explicitly agreed on. Later changes are managed against it.",
           "ko": "베이스라인(Baseline, 기준선)은 이해관계자가 명시적으로 합의한 요구사항이다. 이후의 변경은 이 기준에 비추어 관리한다."
+        },
+        {
+          "en": "Purposes :: better communication, fewer omissions and errors, a history of changes, and a sound basis for cost and schedule",
+          "ko": "목적 :: 의사소통 개선, 누락과 오류 방지, 변경 이력 추적, 비용과 일정의 타당한 근거"
         }
       ],
       "key": {"en": "Baseline = agreed requirements", "ko": "베이스라인 = 합의된 요구사항"},
@@ -177,6 +181,10 @@
         {
           "en": "Techniques :: interview, survey, workshop, brainstorming, scenario, storyboard, prototyping, use case, benchmarking, RFP.",
           "ko": "기법 :: 인터뷰, 설문, 워크숍, 브레인스토밍, 시나리오, 스토리보드, 프로토타이핑, 유스케이스, 벤치마킹, 제안요청서(RFP)."
+        },
+        {
+          "en": "More techniques :: observation of the work, and BPR (Business Process Reengineering), which redesigns the work itself",
+          "ko": "그 밖의 기법 :: 업무를 직접 보는 관찰, 업무 자체를 다시 설계하는 BPR(업무 재설계)"
         }
       ],
       "key": {
@@ -216,6 +224,10 @@
         {
           "en": "It goes through problem recognition, elaboration, evaluation and synthesis, review, and documentation. It is difficult because requirements are vague and keep changing.",
           "ko": "문제 인식, 전개, 평가와 종합, 검토, 문서화의 단계로 수행한다. 요구가 모호하고 계속 바뀌므로 어려운 작업이다."
+        },
+        {
+          "en": "Review questions :: is it functional or non-functional, what is its priority, does it come from a higher requirement or directly from a source, is it about the product or the process, may it change during the life cycle",
+          "ko": "분류 기준 :: 기능인지 비기능인지, 우선순위는 무엇인지, 상위 요구나 원천에서 나왔는지, 제품인지 프로세스인지, 수명 주기 동안 바뀔 수 있는지"
         }
       ],
       "key": {"en": "Remove contradiction, duplication, and omission", "ko": "모순, 중복, 누락을 정리"},
@@ -252,6 +264,10 @@
         {
           "en": "Six attributes of a good specification: accuracy, clarity, completeness, consistency, modifiability, traceability.",
           "ko": "좋은 명세의 여섯 가지 속성: 정확성, 명확성, 완전성, 일관성, 수정 용이성, 추적성."
+        },
+        {
+          "en": "Deliverables :: system definition document, system requirements specification, software requirements specification",
+          "ko": "산출물 :: 시스템 정의서, 시스템 요구사항 명세서, 소프트웨어 요구사항 명세서"
         }
       ],
       "key": {"en": "Accuracy, clarity, completeness, consistency, modifiability, traceability", "ko": "정확성, 명확성, 완전성, 일관성, 수정 용이성, 추적성"},
@@ -346,6 +362,10 @@
         {
           "en": "A tool tracks and evaluates changes, but it cannot prevent them. Allocation assigns each requirement to a component of the architecture.",
           "ko": "관리 도구는 변경을 추적하고 평가하도록 도울 뿐, 변경 자체를 막지는 못한다. 할당(Allocation)은 각 요구사항을 맡을 아키텍처 구성 요소를 정하는 일이다."
+        },
+        {
+          "en": "Why a tool is needed :: efficiency, no omissions or duplicates, cost-benefit analysis, change tracking, impact assessment, quality assurance, communication",
+          "ko": "관리 도구가 필요한 까닭 :: 효율성, 누락과 중복 방지, 비용 편익 분석, 변경 추적, 영향 평가, 품질 보증, 의사소통"
         }
       ],
       "key": {"en": "Changes are controlled, not forbidden.", "ko": "변경은 막는 것이 아니라 통제하는 것이다."},

@@ -215,6 +215,10 @@
         {
           "en": "The identifier is used as the file name, so the kind and version of a document can be seen from its name.",
           "ko": "식별자를 파일명으로 쓰므로 이름만 보고 문서의 종류와 버전을 알 수 있다."
+        },
+        {
+          "en": "Identifier :: project ID + document ID + version number + draft number",
+          "ko": "식별자의 구성 :: 프로젝트 ID + 문서 ID + 버전 번호 + 초안 번호"
         }
       ],
       "key": {"en": "Project ID, document ID, version ID, draft ID", "ko": "프로젝트, 문서, 버전, 초안 ID"},
@@ -284,6 +288,14 @@
         {
           "en": "Status accounting records what happened, who did it, when, and what it affected, and reports it regularly.",
           "ko": "형상 기록/보고는 무슨 일이, 누구에 의해, 언제 일어났고 무엇에 영향을 주었는지 기록해 주기적으로 보고한다."
+        },
+        {
+          "en": "Audit questions :: Were only the specified changes made? Was the procedure followed? Are the date and the person recorded?",
+          "ko": "감사에서 보는 것 :: 명시된 변경만 반영했는가, 절차를 지켰는가, 변경한 날과 사람이 남아 있는가"
+        },
+        {
+          "en": "Status report :: baseline status, change control status, CCB activities, change request status",
+          "ko": "상태 보고서의 내용 :: 베이스라인 상태, 변경 제어 상태, CCB 활동 내역, 변경 요청 상태"
         }
       ],
       "key": {"en": "Audit: third party, integrity. Record: what, who, when, effect.", "ko": "감사는 제3자와 무결성, 기록은 무엇을, 누가, 언제, 영향"},

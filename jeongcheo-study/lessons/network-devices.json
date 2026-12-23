@@ -99,6 +99,14 @@
         {
           "en": "Each port has its own bandwidth, so several pairs can communicate at once without collisions.",
           "ko": "포트마다 대역폭을 독립적으로 사용하므로 여러 쌍이 충돌 없이 동시에 통신할 수 있다."
+        },
+        {
+          "en": "An L4 switch distributes requests across several servers according to the port number. This is load balancing.",
+          "ko": "L4 스위치는 포트 번호를 보고 여러 서버로 요청을 나눈다. 이것이 로드 밸런싱이다."
+        },
+        {
+          "en": "STP (Spanning Tree Protocol) prevents loops between switches. It elects a root bridge and blocks the links that are not on the shortest path to it.",
+          "ko": "STP(Spanning Tree Protocol)는 스위치 사이에 고리가 생기는 것을 막는다. 루트 브리지를 정하고, 그곳까지의 최단 경로가 아닌 길을 차단한다."
         }
       ],
       "key": {

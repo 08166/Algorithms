@@ -283,7 +283,11 @@
         {
           "en": "java.lang holds String, System, and Math, and is imported automatically.",
           "ko": "java.lang에는 String, System, Math 등이 있으며 import 없이 쓸 수 있다."
-        }
+        },
+        {"en": "java.util :: Scanner, Random, Date", "ko": "java.util :: Scanner, Random, Date"},
+        {"en": "java.io :: InputStream, Reader", "ko": "java.io :: InputStream, Reader"},
+        {"en": "java.net :: Socket, URL", "ko": "java.net :: Socket, URL"},
+        {"en": "java.awt :: Frame, Button", "ko": "java.awt :: Frame, Button"}
       ],
       "key": {"en": "java.lang needs no import.", "ko": "java.lang은 import가 필요 없다"},
       "metrics": {"key": "import"},

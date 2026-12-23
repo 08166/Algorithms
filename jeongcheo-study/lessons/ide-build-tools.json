@@ -83,6 +83,14 @@
         {
           "en": "Visual Studio (Microsoft): C++, C#, .NET, with IntelliSense. PyCharm (JetBrains): Python. Eclipse: Java-based, open source, many plugins.",
           "ko": "비주얼 스튜디오(마이크로소프트)는 C++, C#, .NET을 지원하고 IntelliSense를 제공한다. PyCharm(JetBrains)은 Python 전용이다. 이클립스는 Java 기반 오픈소스로 플러그인이 다양하다."
+        },
+        {
+          "en": "IntelliJ IDEA :: a JetBrains IDE for Java and Kotlin. Android Studio is based on it",
+          "ko": "IntelliJ IDEA :: Java와 Kotlin을 위한 JetBrains의 IDE. 안드로이드 스튜디오의 바탕이다"
+        },
+        {
+          "en": "Atom :: an open-source text editor by GitHub, not an IDE. Support ended in 2022",
+          "ko": "Atom :: GitHub가 만든 오픈소스 텍스트 편집기로 IDE는 아니다. 2022년에 지원이 끝났다"
         }
       ],
       "key": {"en": "Match the tool with its language and platform.", "ko": "도구를 언어, 플랫폼과 짝지어 외운다."},
@@ -223,6 +231,10 @@
         {
           "en": "It is XML-based and has fixed conventions and a life cycle. It is easy to use, but customized logic is difficult.",
           "ko": "XML 기반이며 정해진 규칙과 생명주기가 있다. 쓰기 쉽지만 맞춤형 로직을 넣기 어렵다."
+        },
+        {
+          "en": "If the standard directory layout and other conventions are followed, little configuration is needed (Convention over Configuration).",
+          "ko": "정해진 디렉터리 구조 같은 관례를 따르면 설정이 줄어든다(Convention over Configuration)."
         }
       ],
       "key": {"en": "XML + dependency list + central repository", "ko": "XML + 종속성 목록 + 중앙 저장소"},
@@ -283,7 +295,9 @@
         {
           "en": "A Makefile holds rules for building several files at once in the right order.",
           "ko": "Makefile은 여러 파일을 순서에 맞게 한 번에 빌드하는 규칙을 적은 파일이다."
-        }
+        },
+        {"en": "TeamCity :: a CI/CD server by JetBrains", "ko": "TeamCity :: JetBrains의 CI/CD 서버"},
+        {"en": "Travis CI :: a CI service that works with GitHub", "ko": "Travis CI :: GitHub와 연동하는 CI 서비스"}
       ],
       "key": {
         "en": "Ant and Maven: XML. Gradle: Groovy. Jenkins: server, web UI.",

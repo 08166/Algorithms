@@ -61,6 +61,10 @@
         {
           "en": "Validation: the user checks the result, whether the product satisfies the requirements.",
           "ko": "확인(Validation)은 사용자의 시각에서 제품이 요구사항을 충족하는지 결과를 테스트한다."
+        },
+        {
+          "en": "Verification examines documents and code during development, and validation examines the finished product in a real environment. Fixing a defect costs less in verification.",
+          "ko": "검증은 개발 중에 문서와 코드를 보고, 확인은 완성된 제품을 실제 환경에서 본다. 결함을 고치는 비용은 검증 때가 더 낮다."
         }
       ],
       "key": {"en": "Verification: developer, process. Validation: user, result.", "ko": "검증은 개발자와 과정, 확인은 사용자와 결과"},

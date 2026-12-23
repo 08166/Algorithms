@@ -73,6 +73,10 @@
         {
           "en": "The standard library comes with the language. An external library must be installed separately.",
           "ko": "표준 라이브러리는 언어에 기본으로 들어 있고, 외부 라이브러리는 따로 설치해야 한다."
+        },
+        {
+          "en": "Advantages :: reuse, hidden internal code, shorter development time, shorter compile time",
+          "ko": "장점 :: 재사용, 내부 코드 숨김, 개발 시간 단축, 컴파일 시간 단축"
         }
       ],
       "key": {"en": "Reuse shortens development time.", "ko": "재사용으로 개발 시간이 줄어든다"},
@@ -261,7 +265,8 @@
           "en": "fgetc() :: reads one character, or returns EOF at the end of the file",
           "ko": "fgetc() :: 문자 하나를 읽고, 파일 끝이면 EOF를 반환한다"
         },
-        {"en": "fclose() :: closes the file", "ko": "fclose() :: 파일을 닫는다"}
+        {"en": "fclose() :: closes the file", "ko": "fclose() :: 파일을 닫는다"},
+        {"en": "fputs() :: writes a string to a file", "ko": "fputs() :: 문자열을 파일에 쓴다"}
       ],
       "key": {"en": "Open → read or write → close", "ko": "열기 → 읽기와 쓰기 → 닫기"},
       "metrics": {"key": "FILE *"},

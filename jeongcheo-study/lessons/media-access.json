@@ -80,6 +80,10 @@
         {
           "en": "Each node waits for a random time and then tries again. After every collision, the range of the random time doubles (exponential backoff).",
           "ko": "임의의 시간 동안 기다린 후 다시 전송한다. 충돌할 때마다 대기 시간의 범위가 2배로 늘어난다(지수 백오프)."
+        },
+        {
+          "en": "Ethernet, which uses this method, was developed by Xerox and then standardized together with DEC and Intel.",
+          "ko": "이 방식을 쓰는 이더넷은 제록스가 개발하고 DEC, 인텔과 함께 규격으로 만들었다."
         }
       ],
       "key": {
@@ -119,6 +123,10 @@
         {
           "en": "A token ring uses a physical ring. A token bus uses a bus cable but passes the token in a logical ring.",
           "ko": "토큰 링은 물리적인 링에서, 토큰 버스는 버스형 회선에서 논리적인 링 순서로 토큰을 전달한다."
+        },
+        {
+          "en": "A free token can be seized by any node, and a busy token is carrying data. If the token is lost, every node must wait until it is regenerated.",
+          "ko": "프리 토큰은 누구나 잡을 수 있는 토큰, 비지 토큰은 데이터를 싣고 있는 토큰이다. 토큰이 사라지면 다시 만들어질 때까지 모든 노드가 기다려야 한다."
         }
       ],
       "key": {"en": "If the token is lost, a new one must be generated.", "ko": "토큰이 유실되면 새로 생성해야 한다."},
@@ -216,7 +224,10 @@
         {
           "en": "Ethernet: 10 Mbps. Fast Ethernet: 100 Mbps. Gigabit Ethernet: 1 Gbps. FDDI: 100 Mbps over a double fiber ring.",
           "ko": "이더넷: 10Mbps, 고속 이더넷: 100Mbps, 기가비트 이더넷: 1Gbps, FDDI: 광섬유 이중 링으로 100Mbps"
-        }
+        },
+        {"en": "802.11g :: 54 Mbps at 2.4 GHz", "ko": "802.11g :: 2.4GHz에서 최대 54Mbps"},
+        {"en": "802.11n :: up to 600 Mbps at 2.4 and 5 GHz with MIMO", "ko": "802.11n :: 2.4GHz와 5GHz에서 MIMO로 최대 600Mbps"},
+        {"en": "802.11e :: adds quality of service (QoS)", "ko": "802.11e :: 서비스 품질(QoS)을 더한 표준"}
       ],
       "key": {"en": "CD detects a collision after it happens. CA avoids it beforehand.", "ko": "CD는 충돌이 발생한 뒤 감지하고, CA는 충돌을 미리 회피한다."},
       "metrics": {},

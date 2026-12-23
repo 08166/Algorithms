@@ -158,6 +158,10 @@
         {
           "en": "Python :: an object-oriented interpreted language used in many fields, including the web",
           "ko": "Python :: 웹을 비롯해 여러 분야에 쓰는 객체지향 인터프리터 언어이다"
+        },
+        {
+          "en": "JSP pages can use EL (Expression Language) to print values simply, and JSTL, a library of standard tags for loops and conditions.",
+          "ko": "JSP에서는 값을 간단히 출력하는 EL(표현 언어)과, 반복과 조건을 태그로 쓰는 표준 태그 라이브러리 JSTL을 쓸 수 있다."
         }
       ],
       "key": {"en": "ASP: Windows. JSP: Java.", "ko": "ASP는 Windows, JSP는 Java"},
@@ -315,7 +319,8 @@
         {
           "en": "VBScript is a Microsoft language with Visual Basic syntax. It worked only in Internet Explorer and is hardly used now.",
           "ko": "VBScript는 Visual Basic 문법을 쓰는 Microsoft 언어이다. Internet Explorer에서만 동작했고 지금은 거의 쓰지 않는다."
-        }
+        },
+        {"en": "let and const were added in ES6 (2015).", "ko": "let과 const는 ES6(2015년)에서 추가되었다."}
       ],
       "key": {"en": "Client side: JavaScript, VBScript", "ko": "클라이언트 측은 JavaScript, VBScript"},
       "metrics": {"key": {"en": "Browser", "ko": "브라우저"}},

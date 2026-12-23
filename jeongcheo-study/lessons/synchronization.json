@@ -41,6 +41,10 @@
         {
           "en": "Both load 5, both add 1, and both store 6. The correct result is 7, so one update is lost.",
           "ko": "둘 다 5를 읽고 1을 더해 6을 저장한다. 올바른 결과는 7이므로 갱신 하나가 사라진다."
+        },
+        {
+          "en": "Concurrent processes are independent if they do not affect one another, and cooperating if they share resources. Cooperating processes need synchronization.",
+          "ko": "병행 프로세스는 서로 영향을 주지 않는 독립적 프로세스와 자원을 함께 쓰는 협동적 프로세스로 나뉜다. 협동적 프로세스에는 동기화가 필요하다."
         }
       ],
       "key": {
@@ -68,6 +72,10 @@
         {
           "en": "Each process requests permission in its entry section and releases it in its exit section.",
           "ko": "각 프로세스는 진입 구역에서 허가를 요청하고, 퇴출 구역에서 이를 반납한다."
+        },
+        {
+          "en": "Work in a critical section must finish quickly, without an infinite loop or a deadlock inside it.",
+          "ko": "임계 구역의 작업은 빨리 끝내야 하며, 그 안에서 무한 반복이나 교착상태가 일어나지 않아야 한다."
         }
       ],
       "key": {

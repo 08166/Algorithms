@@ -106,6 +106,10 @@
         {
           "en": "Implement and execute: set up the environment, run, and analyze. Evaluate and report: manage defects and write the report.",
           "ko": "구현 및 실행에서 환경을 설정하고 테스트를 실행한다. 평가 및 보고에서 결함을 관리하고 보고서를 쓴다."
+        },
+        {
+          "en": "Outputs :: test plan, design document and test cases, execution results report, defect report",
+          "ko": "단계별 산출물 :: 테스트 계획서, 설계 문서와 테스트 케이스, 실행 결과 보고서, 결함 보고서"
         }
       ],
       "key": {"en": "Plan → design → execute → report", "ko": "계획/제어 → 분석/설계 → 구현/실행 → 평가/보고"},
@@ -248,6 +252,10 @@
         {
           "en": "Pesticide paradox: when the same test cases are repeated, they stop finding new defects. Review and improve them regularly.",
           "ko": "살충제 패러독스는 같은 테스트 케이스를 반복하면 더 이상 새 결함을 찾지 못한다는 원리이다. 테스트 케이스를 주기적으로 고쳐야 한다."
+        },
+        {
+          "en": "Exploratory testing and JIT (Just In Time) testing are used against the pesticide paradox.",
+          "ko": "살충제 패러독스의 대책으로 탐색적 테스팅과 JIT(Just In Time) 테스팅을 쓴다."
         }
       ],
       "key": {"en": "Clustering: where. Pesticide paradox: same tests.", "ko": "결함 집중은 위치, 살충제 패러독스는 반복"},

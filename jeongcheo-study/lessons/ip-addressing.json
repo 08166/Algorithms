@@ -25,7 +25,13 @@
     {"id": "v6", "label": {"en": "IPv6 address", "ko": "IPv6 주소"}, "color": "blue", "x": -3, "y": 2, "w": 8},
     {"id": "l", "label": {"en": "IPv6 network", "ko": "IPv6 통신망"}, "color": "green", "x": -3.8, "y": 2},
     {"id": "m", "label": {"en": "IPv4 network", "ko": "IPv4 통신망"}, "color": "gray", "x": 0, "y": 2},
-    {"id": "r", "label": {"en": "IPv6 network", "ko": "IPv6 통신망"}, "color": "green", "x": 3.8, "y": 2}
+    {"id": "r", "label": {"en": "IPv6 network", "ko": "IPv6 통신망"}, "color": "green", "x": 3.8, "y": 2},
+    {"id": "n10_q", "label": "10.0.5.0/24", "color": "gray", "x": 0.0, "y": -3.2, "w": 2},
+    {"id": "n10_a", "label": {"en": "1st", "ko": "첫 번째"}, "color": "blue", "x": -4.5, "y": 0.0},
+    {"id": "n10_b", "label": {"en": "2nd", "ko": "두 번째"}, "color": "blue", "x": -1.5, "y": 0.0},
+    {"id": "n10_c", "label": {"en": "3rd", "ko": "세 번째"}, "color": "orange", "x": 1.5, "y": 0.0},
+    {"id": "n10_d", "label": {"en": "4th", "ko": "네 번째"}, "color": "blue", "x": 4.5, "y": 0.0},
+    {"id": "n10_h", "label": {"en": "Usable addresses", "ko": "쓸 수 있는 주소"}, "color": "green", "x": 1.5, "y": 3.2, "w": 2}
   ],
   "tokens": [
     {"id": "i0", "label": "192", "color": "orange"},
@@ -65,7 +71,13 @@
     {"id": "t9_1", "label": "192", "color": "orange"},
     {"id": "t9_2", "label": "168", "color": "orange"},
     {"id": "t9_3", "label": "10", "color": "orange"},
-    {"id": "t9_4", "label": "70", "color": "red"}
+    {"id": "t9_4", "label": "70", "color": "red"},
+    {"id": "t10_1", "label": ".0/26", "color": "blue"},
+    {"id": "t10_2", "label": ".64/26", "color": "blue"},
+    {"id": "t10_3", "label": ".128/26", "color": "orange"},
+    {"id": "t10_4", "label": ".192/26", "color": "blue"},
+    {"id": "t10_5", "label": ".129", "color": "green"},
+    {"id": "t10_6", "label": ".130", "color": "green"}
   ],
   "steps": [
     {
@@ -116,6 +128,10 @@
         {
           "en": "The default subnet masks are 255.0.0.0 for class A, 255.255.0.0 for class B, and 255.255.255.0 for class C.",
           "ko": "기본 서브넷 마스크는 A 클래스 255.0.0.0, B 클래스 255.255.0.0, C 클래스 255.255.255.0이다."
+        },
+        {
+          "en": "Use :: A for countries and very large networks, B for medium and large networks, C for small networks, D for multicast, E for experiments",
+          "ko": "쓰임 :: A는 국가나 대형 통신망, B는 중대형 통신망, C는 소규모 통신망, D는 멀티캐스트, E는 실험용"
         }
       ],
       "key": {
@@ -317,6 +333,77 @@
       ]
     },
     {
+      "short": {"en": "Nth subnet", "ko": "N번째 서브넷"},
+      "kind": "solution",
+      "title": {"en": "The nth network and the nth address", "ko": "몇 번째 네트워크의 몇 번째 주소"},
+      "body": [
+        {
+          "en": "Divide 10.0.5.0/24 into 4 networks with FLSM. 4 = 2^2, so 2 bits are borrowed and the prefix becomes /26, with 64 addresses in each.",
+          "ko": "10.0.5.0/24를 FLSM으로 네트워크 4개로 나눈다. 4 = 2^2이므로 2비트를 빌려 /26이 되고, 하나에 주소가 64개씩 있다."
+        },
+        {
+          "en": "The networks start at 0, 64, 128, and 192. The third is 10.0.5.128.",
+          "ko": "네트워크는 0, 64, 128, 192에서 시작한다. 세 번째 네트워크는 10.0.5.128이다."
+        },
+        {
+          "en": "The first address is the network address, so usable addresses begin at .129. The second usable address is 10.0.5.130.",
+          "ko": "첫 주소는 네트워크 주소이므로 쓸 수 있는 주소는 .129부터이다. 두 번째로 쓸 수 있는 주소는 10.0.5.130이다."
+        },
+        {
+          "en": "Subnet-Zero :: subnet number 0 is also used, so counting starts from 10.0.5.0",
+          "ko": "Subnet-Zero :: 0번 서브넷도 사용한다는 뜻이다. 그래서 10.0.5.0부터 센다"
+        }
+      ],
+      "key": {
+        "en": "Start of the nth network = (n - 1) × block size. (3 - 1) × 64 = 128",
+        "ko": "n번째 네트워크의 시작 = (n - 1) × 블록 크기. (3 - 1) × 64 = 128"
+      },
+      "metrics": {"net": "10.0.5.128", "bc": "10.0.5.191", "host": "62"},
+      "show": ["n10_q", "n10_a", "n10_b", "n10_c", "n10_d", "n10_h"],
+      "flows": [
+        {"from": "n10_q", "to": "n10_a", "color": "blue"},
+        {"from": "n10_q", "to": "n10_b", "color": "blue"},
+        {"from": "n10_q", "to": "n10_c", "color": "orange"},
+        {"from": "n10_q", "to": "n10_d", "color": "blue"},
+        {"from": "n10_c", "to": "n10_h", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t10_1": ["n10_q", -0.45], "t10_2": ["n10_q", 0.45], "t10_3": ["n10_q", 0.55], "t10_4": ["n10_q", 1.45]}},
+        {"at": {"t10_1": ["n10_a", 0], "t10_2": ["n10_q", 0.45], "t10_3": ["n10_q", 0.55], "t10_4": ["n10_q", 1.45]}},
+        {"at": {"t10_1": ["n10_a", 0], "t10_2": ["n10_b", 0], "t10_3": ["n10_q", 0.55], "t10_4": ["n10_q", 1.45]}},
+        {
+          "at": {"t10_1": ["n10_a", 0], "t10_2": ["n10_b", 0], "t10_3": ["n10_c", 0], "t10_4": ["n10_q", 1.45]},
+          "notes": {"n10_c": "(3 - 1) × 64 = 128"}
+        },
+        {
+          "at": {"t10_1": ["n10_a", 0], "t10_2": ["n10_b", 0], "t10_3": ["n10_c", 0], "t10_4": ["n10_d", 0], "t10_5": ["n10_c", 0.9]},
+          "notes": {"n10_c": "(3 - 1) × 64 = 128"}
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_b", 0],
+            "t10_3": ["n10_c", 0],
+            "t10_4": ["n10_d", 0],
+            "t10_5": ["n10_h", 0],
+            "t10_6": ["n10_c", 0.9]
+          },
+          "notes": {"n10_c": "(3 - 1) × 64 = 128", "n10_h": {"en": "1st usable", "ko": "첫 번째"}}
+        },
+        {
+          "at": {
+            "t10_1": ["n10_a", 0],
+            "t10_2": ["n10_b", 0],
+            "t10_3": ["n10_c", 0],
+            "t10_4": ["n10_d", 0],
+            "t10_5": ["n10_h", 0],
+            "t10_6": ["n10_h", 1.0]
+          },
+          "notes": {"n10_c": "(3 - 1) × 64 = 128", "n10_h": {"en": "2nd usable: 10.0.5.130", "ko": "두 번째: 10.0.5.130"}}
+        }
+      ]
+    },
+    {
       "short": {"en": "Cast types", "ko": "전송 유형"},
       "kind": "idea",
       "title": {"en": "Unicast, multicast, broadcast, anycast", "ko": "유니캐스트, 멀티캐스트, 브로드캐스트, 애니캐스트"},
@@ -360,6 +447,22 @@
         {
           "en": "The basic header has a fixed length of 40 bytes. Optional functions, including security, move to extension headers.",
           "ko": "기본 헤더는 40바이트로 고정되어 있다. 보안을 비롯한 부가 기능은 확장 헤더로 옮겼다."
+        },
+        {
+          "en": "Compared with IPv4, the address grows from 32 to 128 bits and the header changes from variable to fixed length.",
+          "ko": "IPv4와 비교하면 주소가 32비트에서 128비트로 늘고, 헤더가 가변 길이에서 고정 길이로 바뀌었다."
+        },
+        {
+          "en": "Security :: IPsec is an add-on in IPv4 and part of the design in IPv6",
+          "ko": "보안 :: IPsec이 IPv4에서는 별도 기능이고, IPv6에서는 처음부터 설계에 들어 있다"
+        },
+        {
+          "en": "Address setup :: an IPv6 host can configure its own address (plug and play)",
+          "ko": "주소 설정 :: IPv6 호스트는 스스로 주소를 만들 수 있다(플러그 앤 플레이)"
+        },
+        {
+          "en": "Quality of service :: IPv6 adds a flow label to tell traffic flows apart",
+          "ko": "품질 제어 :: IPv6에는 통신 흐름을 구분하는 플로 레이블이 추가되었다"
         }
       ],
       "key": {"en": "IPv6 has no broadcast and no address classes.", "ko": "IPv6에는 브로드캐스트와 주소 클래스가 없다."},

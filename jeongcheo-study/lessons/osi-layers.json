@@ -18,7 +18,12 @@
     {"id": "n1_l4", "label": {"en": "4 Transport", "ko": "4 전송"}, "color": "green", "x": 0.0, "y": 2.0},
     {"id": "n1_l3", "label": {"en": "3 Network", "ko": "3 네트워크"}, "color": "blue", "x": 2.2, "y": 2.0},
     {"id": "n1_l2", "label": {"en": "2 Data Link", "ko": "2 데이터 링크"}, "color": "blue", "x": 4.4, "y": 2.0},
-    {"id": "n1_l1", "label": {"en": "1 Physical", "ko": "1 물리"}, "color": "purple", "x": 6.6, "y": 2.0}
+    {"id": "n1_l1", "label": {"en": "1 Physical", "ko": "1 물리"}, "color": "purple", "x": 6.6, "y": 2.0},
+    {"id": "n9_a", "label": {"en": "Sender", "ko": "송신 측"}, "color": "gray", "x": -4.5, "y": 0.0},
+    {"id": "n9_s", "label": {"en": "Syntax", "ko": "구문"}, "color": "blue", "x": 0.0, "y": -2.6},
+    {"id": "n9_m", "label": {"en": "Semantics", "ko": "의미"}, "color": "green", "x": 0.0, "y": 0.0},
+    {"id": "n9_t", "label": {"en": "Timing", "ko": "타이밍"}, "color": "orange", "x": 0.0, "y": 2.6},
+    {"id": "n9_b", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "gray", "x": 4.5, "y": 0.0}
   ],
   "tokens": [
     {"id": "h2", "label": "H2", "color": "purple"},
@@ -33,7 +38,10 @@
     {"id": "t8_3", "label": "H3", "color": "blue"},
     {"id": "t8_4", "label": "H2", "color": "purple"},
     {"id": "t8_5", "label": "0110...", "color": "gray"},
-    {"id": "t1_1", "label": {"en": "Data", "ko": "데이터"}, "color": "orange"}
+    {"id": "t1_1", "label": {"en": "Data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t9_1", "label": "HELLO", "color": "orange"},
+    {"id": "t9_2", "label": "ACK", "color": "green"},
+    {"id": "t9_3", "label": "1, 2, 3", "color": "purple"}
   ],
   "steps": [
     {
@@ -48,6 +56,10 @@
         {
           "en": "From layer 7 down to 1 :: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
           "ko": "7계층부터 1계층까지 :: 응용, 표현, 세션, 전송, 네트워크, 데이터 링크, 물리"
+        },
+        {
+          "en": "Purposes :: provide a common standard, define the points where systems interconnect, and coordinate conformance between products",
+          "ko": "목적 :: 공통 표준 제공, 시스템 상호 접속점 정의, 제품 사이의 적합성 조정"
         }
       ],
       "key": {
@@ -79,6 +91,68 @@
       ]
     },
     {
+      "short": {"en": "Protocol", "ko": "프로토콜"},
+      "kind": "idea",
+      "title": {"en": "Three elements of a protocol", "ko": "프로토콜의 기본 요소 세 가지"},
+      "body": [
+        {"en": "A protocol is a set of rules agreed on by both sides of a communication.", "ko": "프로토콜은 통신하는 양쪽이 미리 정한 규칙이다."},
+        {"en": "Syntax :: the format, encoding, and signal levels of the data", "ko": "구문(Syntax) :: 데이터의 형식, 부호화, 신호 레벨"},
+        {
+          "en": "Semantics :: control information for cooperation and error handling",
+          "ko": "의미(Semantics) :: 전송 제어와 오류 처리를 위한 제어 정보"
+        },
+        {"en": "Timing :: matching of speed and order of delivery", "ko": "타이밍(Timing) :: 통신 속도를 맞추고 순서를 정하는 것"}
+      ],
+      "key": {"en": "What form, what meaning, and when.", "ko": "어떤 형식으로, 어떤 의미로, 언제 보낼지를 정한다."},
+      "metrics": {},
+      "show": ["n9_a", "n9_s", "n9_m", "n9_t", "n9_b"],
+      "flows": [
+        {"from": "n9_a", "to": "n9_s", "color": "blue"},
+        {"from": "n9_s", "to": "n9_b", "color": "blue"},
+        {"from": "n9_a", "to": "n9_m", "color": "green"},
+        {"from": "n9_m", "to": "n9_b", "color": "green"},
+        {"from": "n9_a", "to": "n9_t", "color": "orange"},
+        {"from": "n9_t", "to": "n9_b", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t9_1": ["n9_a", -0.75], "t9_2": ["n9_a", 0], "t9_3": ["n9_a", 0.75]}},
+        {
+          "at": {"t9_1": ["n9_s", 0], "t9_2": ["n9_a", 0], "t9_3": ["n9_a", 0.75]},
+          "notes": {"n9_s": {"en": "which format?", "ko": "어떤 형식?"}},
+          "labels": {"t9_1": {"en": "[address] [HELLO]", "ko": "[주소] [HELLO]"}}
+        },
+        {
+          "at": {"t9_1": ["n9_b", 0], "t9_2": ["n9_m", 0], "t9_3": ["n9_a", 0.75]},
+          "notes": {
+            "n9_s": {"en": "which format?", "ko": "어떤 형식?"},
+            "n9_b": {"en": "reads the fields", "ko": "칸을 구분해 읽음"},
+            "n9_m": {"en": "what does it mean?", "ko": "무슨 뜻?"}
+          },
+          "labels": {"t9_1": {"en": "[address] [HELLO]", "ko": "[주소] [HELLO]"}, "t9_2": {"en": "ACK: received", "ko": "ACK: 잘 받음"}}
+        },
+        {
+          "at": {"t9_2": ["n9_b", 0], "t9_3": ["n9_t", 0]},
+          "notes": {
+            "n9_s": {"en": "which format?", "ko": "어떤 형식?"},
+            "n9_b": {"en": "acts on it", "ko": "뜻대로 동작"},
+            "n9_m": {"en": "what does it mean?", "ko": "무슨 뜻?"},
+            "n9_t": {"en": "how fast, in what order?", "ko": "속도와 순서는?"}
+          },
+          "labels": {"t9_2": {"en": "ACK: received", "ko": "ACK: 잘 받음"}, "t9_3": "1 → 2 → 3"}
+        },
+        {
+          "at": {"t9_3": ["n9_b", 0]},
+          "notes": {
+            "n9_s": {"en": "which format?", "ko": "어떤 형식?"},
+            "n9_b": {"en": "keeps pace", "ko": "속도를 맞춤"},
+            "n9_m": {"en": "what does it mean?", "ko": "무슨 뜻?"},
+            "n9_t": {"en": "how fast, in what order?", "ko": "속도와 순서는?"}
+          },
+          "labels": {"t9_3": "1 → 2 → 3"}
+        }
+      ]
+    },
+    {
       "short": {"en": "L7 to L5", "ko": "7~5계층"},
       "kind": "idea",
       "title": {"en": "Application, Presentation, Session", "ko": "응용, 표현, 세션 계층"},
@@ -90,7 +164,12 @@
         {
           "en": "The session layer establishes and releases the dialog between applications. It inserts synchronization points so that a transfer can resume from the last point after a failure.",
           "ko": "세션 계층은 응용 간 대화의 설정과 해제를 담당한다. 전송 중에 동기점(Synchronization Point)을 두어, 오류가 나면 마지막 동기점부터 다시 전송할 수 있게 한다."
-        }
+        },
+        {
+          "en": "Presentation layer :: JPEG and MIME. SSL is also placed here, although sources differ",
+          "ko": "표현 계층의 예 :: JPEG, MIME. SSL도 여기에 넣지만 자료마다 다르다"
+        },
+        {"en": "Session layer :: NetBIOS and RTSP", "ko": "세션 계층의 예 :: NetBIOS, RTSP"}
       ],
       "key": {"en": "Application-layer protocols: HTTP, FTP, SMTP, Telnet, DNS.", "ko": "응용 계층 프로토콜: HTTP, FTP, SMTP, Telnet, DNS"},
       "metrics": {"layer": "7, 6, 5", "pdu": {"en": "Data, message", "ko": "데이터, 메시지"}},
@@ -117,7 +196,8 @@
         {
           "en": "TCP also provides segmentation, error control, and flow control at this layer.",
           "ko": "TCP는 이 계층에서 분할, 오류 제어, 흐름 제어도 제공한다."
-        }
+        },
+        {"en": "Protocols :: TCP, UDP, SCTP", "ko": "프로토콜 :: TCP, UDP, SCTP"}
       ],
       "key": {"en": "Protocols: TCP, UDP.", "ko": "프로토콜: TCP, UDP"},
       "metrics": {"layer": {"en": "4 Transport", "ko": "4 전송"}, "pdu": {"en": "Segment", "ko": "세그먼트"}},
@@ -233,6 +313,14 @@
         {
           "en": "The TCP/IP model combines layers 7 to 5 into one application layer and layers 2 and 1 into the link layer (also called network access).",
           "ko": "TCP/IP 모델은 7~5계층을 응용 계층 하나로, 2~1계층을 링크 계층(네트워크 액세스 계층)으로 통합한다."
+        },
+        {
+          "en": "Layers 5 to 7 are called the upper layers, and layers 1 to 4 the lower layers.",
+          "ko": "5~7계층을 상위 계층, 1~4계층을 하위 계층이라고 한다."
+        },
+        {
+          "en": "DPI (Deep Packet Inspection) examines the content of packets as well as their headers in order to block harmful traffic.",
+          "ko": "DPI(Deep Packet Inspection)는 패킷의 헤더뿐 아니라 내용까지 살펴 유해한 통신을 막는 기술이다."
         }
       ],
       "key": {

@@ -190,6 +190,10 @@
         {
           "en": "A semicolon must follow while (condition). In the for or while statement there is none.",
           "ko": "while (조건식) 뒤에는 반드시 세미콜론을 붙인다. 일반 while문에는 붙이지 않는다."
+        },
+        {
+          "en": "It suits work that must be done once before checking, such as showing a menu or asking for a password.",
+          "ko": "메뉴를 보여 주거나 비밀번호를 입력받는 것처럼, 먼저 한 번 해 보고 검사하는 일에 알맞다."
         }
       ],
       "key": {"en": "Minimum: 1 time", "ko": "최소 1번"},

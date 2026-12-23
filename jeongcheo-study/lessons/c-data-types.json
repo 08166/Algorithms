@@ -287,7 +287,8 @@
         {
           "en": "'A' is 65 and 'a' is 97, so the difference is 32. 'A' + 2 is 'C'.",
           "ko": "'A'는 65, 'a'는 97로 차이는 32이다. 'A' + 2는 'C'이다."
-        }
+        },
+        {"en": "The digit '0' is 48 and a space is 32.", "ko": "숫자 문자 '0'은 48, 공백은 32이다."}
       ],
       "key": {"en": "'0' = 48, 'A' = 65, 'a' = 97", "ko": "'0' = 48, 'A' = 65, 'a' = 97"},
       "metrics": {"key": "ASCII"},

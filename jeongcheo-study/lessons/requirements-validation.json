@@ -235,6 +235,14 @@
         {
           "en": "Purposes: quality, productivity, knowledge sharing, compliance with standards, and cost reduction.",
           "ko": "목적은 품질 향상, 생산성 향상, 지식 공유, 표준 준수, 비용 절감이다."
+        },
+        {
+          "en": "Features :: a defined procedure, participation of experts, strength in finding errors, use from an early stage, and documentation",
+          "ko": "특징 :: 정해진 절차, 전문가 참여, 오류 발견 능력, 초기부터 적용, 문서화"
+        },
+        {
+          "en": "Three elements of project management :: People, Problem, Process",
+          "ko": "프로젝트 관리의 3대 요소 :: 사람(People), 문제(Problem), 프로세스(Process)"
         }
       ],
       "key": {"en": "It reviews the product, not the person.", "ko": "사람이 아니라 산출물을 검토한다."},

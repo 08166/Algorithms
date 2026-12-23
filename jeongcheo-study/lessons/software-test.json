@@ -116,7 +116,11 @@
           "en": "The developer tests one unit of source code on its own, without considering the parts connected to it.",
           "ko": "개발자가 원시 코드를 대상으로, 연계되는 다른 부분은 고려하지 않고 단위 자체에만 집중해 테스트한다."
         },
-        {"en": "Class testing in object orientation belongs here.", "ko": "객체지향의 클래스 테스팅이 여기에 해당한다."}
+        {"en": "Class testing in object orientation belongs here.", "ko": "객체지향의 클래스 테스팅이 여기에 해당한다."},
+        {
+          "en": "What it checks :: interface, data structures, independent basis paths, error-handling paths, boundary and exceptional conditions",
+          "ko": "확인하는 것 :: 인터페이스, 자료구조, 독립적인 기초 경로, 오류 처리 경로, 경계와 예외 조건"
+        }
       ],
       "key": {"en": "One module, tested alone by the developer", "ko": "모듈 하나를 개발자가 독립적으로"},
       "metrics": {"who": {"en": "Developer", "ko": "개발자"}, "key": {"en": "Module", "ko": "모듈"}},

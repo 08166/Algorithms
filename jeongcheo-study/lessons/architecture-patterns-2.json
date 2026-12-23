@@ -223,6 +223,10 @@
         {
           "en": "Equal nodes: peer-to-peer. Publish and subscribe: event-bus. Screen apart from logic: MVC. No known solution: blackboard. Interpreting a language: interpreter.",
           "ko": "대등한 노드는 피어 투 피어, 발행과 구독은 이벤트-버스, 화면과 논리의 분리는 MVC, 해법이 없는 문제는 블랙보드, 언어의 해석은 인터프리터이다."
+        },
+        {
+          "en": "Typical examples :: layers: OSI 7 layers. Pipe-filter: compiler. Broker: Kafka, RabbitMQ. Blackboard: speech recognition",
+          "ko": "대표적인 예 :: 레이어는 OSI 7계층, 파이프-필터는 컴파일러, 브로커는 Kafka와 RabbitMQ, 블랙보드는 음성 인식"
         }
       ],
       "key": {

@@ -315,7 +315,11 @@
           "ko": "공동 참조 :: 두 포인터가 같은 객체를 가리킨다. 한쪽에서 바꾼 값이 다른 쪽에도 보인다"
         },
         {"en": "Not initialized :: holds a garbage address", "ko": "초기화 안 됨 :: 쓰레기 주소가 들어 있다"},
-        {"en": "Java does not provide pointer operators.", "ko": "Java는 포인터 연산자를 제공하지 않는다."}
+        {"en": "Java does not provide pointer operators.", "ko": "Java는 포인터 연산자를 제공하지 않는다."},
+        {
+          "en": "Used for :: dynamic allocation, arrays and strings, function arguments, linked lists, hardware registers",
+          "ko": "쓰는 곳 :: 동적 할당, 배열과 문자열, 함수 인자, 연결 리스트, 하드웨어 레지스터 접근"
+        }
       ],
       "key": {"en": "Initialize, and check for NULL.", "ko": "초기화하고 NULL인지 확인한다"},
       "metrics": {},

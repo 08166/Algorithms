@@ -65,7 +65,11 @@
         {
           "en": "Each thread has its own stack, program counter, and registers, because each one executes different functions.",
           "ko": "스레드마다 실행하는 함수가 다르므로 스택, 프로그램 카운터, 레지스터는 각자 따로 가진다."
-        }
+        },
+        {"en": "Code :: the instructions to execute", "ko": "코드 :: 실행할 명령어"},
+        {"en": "Data :: global and static variables", "ko": "데이터 :: 전역 변수와 정적 변수"},
+        {"en": "Heap :: space allocated at run time, for example with malloc()", "ko": "힙 :: malloc()처럼 실행 중에 할당하는 공간"},
+        {"en": "Stack :: local variables, parameters, and return addresses", "ko": "스택 :: 지역 변수, 매개변수, 복귀 주소"}
       ],
       "key": {"en": "Shared: code, data, heap. Private: stack, registers.", "ko": "공유: 코드, 데이터, 힙. 독립: 스택, 레지스터"},
       "metrics": {},

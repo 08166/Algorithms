@@ -196,9 +196,26 @@
         {
           "en": "P2 must now obtain R1 first, so it waits without holding R2. P1 gets both, finishes, and releases them.",
           "ko": "P2도 R1을 먼저 얻어야 하므로 R2를 점유하지 않은 채 기다린다. P1은 두 자원을 모두 얻어 완료하고 해제한다."
+        },
+        {"en": "The diagram negates circular wait. Each condition has its own method.", "ko": "그림은 환형 대기를 부정한 예이다. 조건마다 방법이 다르다."},
+        {
+          "en": "Mutual exclusion :: let several processes share the resource. Many resources cannot be shared",
+          "ko": "상호 배제 부정 :: 여러 프로세스가 자원을 함께 쓰게 한다. 함께 쓸 수 없는 자원이 많다"
+        },
+        {"en": "Hold and wait :: request all the resources needed at once", "ko": "점유와 대기 부정 :: 필요한 자원을 한꺼번에 요청하게 한다"},
+        {
+          "en": "No preemption :: give up the held resources if another request is refused",
+          "ko": "비선점 부정 :: 더 받지 못하면 가진 자원을 내놓게 한다"
+        },
+        {
+          "en": "Circular wait :: number the resources and request them only in order",
+          "ko": "환형 대기 부정 :: 자원에 번호를 매겨 순서대로만 요청하게 한다"
         }
       ],
-      "key": {"en": "Prevention is safe but can lower resource utilization and throughput.", "ko": "예방 기법은 안전하지만 자원 이용률과 처리량이 낮아질 수 있다."},
+      "key": {
+        "en": "Prevention is safe, but of the four ways to handle deadlock it is considered the most wasteful of resources.",
+        "ko": "예방은 안전하지만 네 가지 해결 방법 가운데 자원 낭비가 가장 큰 것으로 본다."
+      },
       "metrics": {"st": {"en": "No deadlock", "ko": "교착상태 없음"}, "cond": {"en": "No circular wait", "ko": "환형 대기 부정"}},
       "show": ["p1", "r1", "p2", "r2"],
       "flows": [{"from": "r1", "to": "p1", "color": "green"}, {"from": "r2", "to": "p1", "color": "green"}],
@@ -306,6 +323,10 @@
         {
           "en": "Detection finds deadlock after it occurs, and recovery removes it. Many general-purpose systems simply ignore the problem because it is rare.",
           "ko": "발견은 발생한 교착상태를 찾아내고, 회복은 이를 제거한다. 많은 범용 시스템은 발생 빈도가 낮다는 이유로 이 문제를 무시한다."
+        },
+        {
+          "en": "Waiting in starvation may end someday. Waiting in a deadlock never ends by itself.",
+          "ko": "기아 상태의 기다림은 언젠가 풀릴 수 있지만, 교착상태의 기다림은 저절로 풀리지 않는다."
         }
       ],
       "key": {

@@ -50,6 +50,14 @@
         {
           "en": "More than 90% of it is written in C, so it is easy to port to other machines.",
           "ko": "90% 이상이 C 언어로 작성되어 이식성이 높다."
+        },
+        {
+          "en": "A command can run in the background, so the user can keep working at the same time.",
+          "ko": "명령을 백그라운드에서 실행할 수 있어 사용자가 동시에 다른 작업을 할 수 있다."
+        },
+        {
+          "en": "Linux, first released by Linus Torvalds in 1991, is a UNIX-like operating system with public source code.",
+          "ko": "리눅스(Linux)는 리누스 토르발스가 1991년에 처음 공개한 UNIX 계열 운영체제로, 소스 코드가 공개되어 있다."
         }
       ],
       "key": {"en": "UNIX is an open system: its source code was made available.", "ko": "UNIX는 소스가 공개된 개방형 시스템이다."},
@@ -81,6 +89,10 @@
         {
           "en": "Multiprocessing uses several CPUs that share one memory, so programs really run in parallel.",
           "ko": "다중 처리는 주기억장치를 공유하는 여러 CPU를 사용하므로 프로그램이 실제로 병렬 실행된다."
+        },
+        {
+          "en": "Multicomputer :: independent computers, each with its own memory, connected by a network. It is a distributed system",
+          "ko": "다중 컴퓨터 :: 각자 기억장치를 가진 독립된 컴퓨터들을 통신망으로 연결한다. 분산 시스템에 해당한다"
         }
       ],
       "metrics": {"term": "1 CPU → 2 CPUs"},
@@ -105,6 +117,10 @@
         {
           "en": "The shell interprets commands and passes them to the kernel. Utilities are programs for the user, such as editors, compilers, and debuggers.",
           "ko": "쉘(Shell)은 명령어를 해석하여 커널에 전달한다. 유틸리티(Utility)는 편집기, 컴파일러, 디버거와 같은 사용자용 프로그램이다."
+        },
+        {
+          "en": "A shell also has programming features for writing scripts, and it sets up the user environment with an initialization file.",
+          "ko": "쉘에는 스크립트를 작성하는 프로그래밍 기능과, 초기화 파일로 사용자 환경을 설정하는 기능도 있다."
         }
       ],
       "metrics": {"term": {"en": "Shell", "ko": "쉘"}, "role": {"en": "Command interpreter", "ko": "명령어 해석기"}},

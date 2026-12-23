@@ -230,7 +230,8 @@
         {
           "en": "Servers are easy to add, and the client does not see how the service is built. If the broker stops, the whole system can stop.",
           "ko": "서버를 더하기 쉽고, 클라이언트에게는 구현이 보이지 않는다. 브로커가 멈추면 시스템 전체가 멈출 수 있다."
-        }
+        },
+        {"en": "Examples :: Apache Kafka, RabbitMQ", "ko": "활용 예 :: Apache Kafka, RabbitMQ"}
       ],
       "key": {"en": "The broker is a single point of failure.", "ko": "브로커는 단일 장애 지점이 된다."},
       "metrics": {

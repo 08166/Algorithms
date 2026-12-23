@@ -232,7 +232,7 @@
       "body": [
         {
           "en": "Development security methodologies put security into the whole SDLC systematically: define security requirements, prevent vulnerabilities, and verify at each stage. Seven touchpoints attach a security activity to each product.",
-          "ko": "개발 보안 방법론은 SDLC 전 과정에 보안을 체계적으로 넣어 단계마다 보안 요구를 정의하고 취약점을 예방하고 검증한다. 7가지 보안 활동은 산출물마다 보안 활동을 붙인 것이다."
+          "ko": "개발 보안 방법론은 SDLC 전 과정에 보안을 체계적으로 넣어 단계마다 보안 요구를 정의하고 취약점을 예방하고 검증한다. 7가지 보안 활동(Touchpoints)은 산출물마다 보안 활동을 붙인 것이다."
         },
         {
           "en": "Abuse cases look at requirements and use cases, security requirements look at requirements, and risk analysis looks at requirements, architecture and design, and test results.",

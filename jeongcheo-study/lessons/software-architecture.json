@@ -358,6 +358,10 @@
         {
           "en": "The process view shows concurrency and performance, and the deployment view shows on which hardware each part runs.",
           "ko": "프로세스 뷰는 병행 처리와 성능을, 배포 뷰는 어떤 장비에서 실행되는지를 보여 준다."
+        },
+        {
+          "en": "Diagrams often used :: use case view: use case, activity. Logical view: class, sequence. Process view: sequence, collaboration. Implementation view: component. Deployment view: deployment",
+          "ko": "자주 쓰는 다이어그램 :: 유스케이스 뷰는 유스케이스와 활동, 논리 뷰는 클래스와 시퀀스, 프로세스 뷰는 시퀀스와 협력, 구현 뷰는 컴포넌트, 배포 뷰는 배치"
         }
       ],
       "key": {"en": "The +1 is the use case view. It drives and verifies the other four.", "ko": "+1은 유스케이스 뷰이다. 나머지 네 뷰를 이끌어 내고 검증한다."},

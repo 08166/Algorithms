@@ -71,6 +71,10 @@
         {
           "en": "Feedback shows the state of the system and the effect of the user's instruction.",
           "ko": "피드백은 시스템의 상태와 사용자의 지시에 대한 효과를 보여 준다."
+        },
+        {
+          "en": "Why it matters :: fewer errors, vague functions made concrete, shorter work time, and a bridge between the two sides that exchange information",
+          "ko": "필요한 까닭 :: 오류를 줄이고, 막연한 기능을 구체화하고, 작업 시간을 줄이고, 정보를 주고받는 둘 사이를 잇는다"
         }
       ],
       "key": {"en": "UI = medium between people and systems", "ko": "UI = 사람과 시스템 사이의 매개체"},
@@ -302,6 +306,10 @@
         {
           "en": "Clarity: users can grasp the concept easily. Error handling: users can recognize an error exactly and correct it.",
           "ko": "명확성은 개념적으로 쉽게 인지하는 것, 오류 발생 해결은 사용자가 오류를 정확히 알고 해결할 수 있게 하는 것이다."
+        },
+        {
+          "en": "Error messages :: easy words, a way to solve the problem, and a noticeable place",
+          "ko": "오류 메시지 :: 이해하기 쉬운 말로 쓰고, 해결 방법을 알려 주고, 눈에 띄게 한다"
         }
       ],
       "key": {"en": "Accessibility, predictability, clarity, error handling", "ko": "접근성, 결과 예측 가능, 명확성, 오류 발생 해결"},
@@ -399,6 +407,10 @@
         {
           "en": "UI means the interaction between people and the system, while UX includes the interaction with the product, the service, and the company.",
           "ko": "UI는 사람과 시스템 사이의 상호 작용이고, UX는 제품과 서비스, 회사와의 상호 작용까지 포함한 전체적인 느낌이다."
+        },
+        {
+          "en": "For mobile UX :: consider the setting and purpose of use, intuitiveness, minimal input with autocomplete, undo, and a design that fits mobile",
+          "ko": "모바일 UX에서 고려할 점 :: 사용 환경과 목적, 직관성, 입력 최소화와 자동 완성, 되돌리기, 모바일에 맞는 디자인"
         }
       ],
       "key": {"en": "UI is a part, UX is the whole experience.", "ko": "UI는 접점, UX는 전체 경험"},

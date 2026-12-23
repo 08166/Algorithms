@@ -155,6 +155,10 @@
         {
           "en": "If the parent has only a constructor with parameters, write super(value) yourself as the first statement.",
           "ko": "부모에 매개변수가 있는 생성자만 있으면 첫 문장에 super(값)을 직접 써야 한다."
+        },
+        {
+          "en": "this(…) calls another constructor of the same class. Both this(…) and super(…) had to be the first statement until Java 24. From Java 25, statements may come before them, but one constructor still cannot call both.",
+          "ko": "this(…)는 같은 클래스의 다른 생성자를 부른다. Java 24까지 this(…)와 super(…)는 반드시 첫 문장이어야 했다. Java 25부터는 앞에 다른 문장을 둘 수 있지만, 한 생성자에서 둘을 함께 부를 수 없는 것은 같다."
         }
       ],
       "key": {"en": "super calls the parent, this() the same class.", "ko": "super()는 부모, this()는 같은 클래스의 생성자"},
@@ -207,6 +211,10 @@
         {
           "en": "The name and parameters must be the same as in the parent, and the access cannot be narrower.",
           "ko": "이름과 매개변수가 부모와 같아야 하고, 접근 범위를 부모보다 좁힐 수 없다."
+        },
+        {
+          "en": "The return type must be the same as the parent method or a subtype of it. Changing int to double is a compile error.",
+          "ko": "반환 타입은 부모 메서드와 같거나 그 하위 타입이어야 한다. int를 double로 바꾸면 컴파일 오류이다."
         }
       ],
       "key": {"en": "Decided at run time", "ko": "실행할 때 정해진다"},

@@ -79,10 +79,13 @@ pub fn ReadingPage(
 
 /// 단계 하나 = 문단 하나
 fn section(i: usize, s: Step, key: String, see: String, show_diagram: Callback<usize>) -> impl IntoView {
+    // 제목에 용어 이름이 없을 때만 제목 위에 이름을 보여 준다
+    let name = (!s.title.to_lowercase().contains(&s.short.to_lowercase()))
+        .then(|| view! { <span class="block text-[12.5px] leading-normal font-semibold text-soft">{s.short.clone()}</span> });
     view! {
         <section id=section_id(i) class="mt-9 scroll-mt-16 xl:scroll-mt-6">
             <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                <h2 class="flex min-w-0 items-baseline gap-2.5 text-xl leading-snug font-extrabold"><span class="text-mute">{i + 1}</span>{s.title}</h2>
+                <h2 class="flex min-w-0 items-baseline gap-2.5 text-xl leading-snug font-extrabold"><span class="text-mute">{i + 1}</span><span>{name}{s.title}</span></h2>
                 <button class="btn h-[26px] text-xs" on:click=move |_| show_diagram.run(i)><Icon d=LAYERS />{see}</button>
             </div>
             <div class="mb-4 text-[15px] leading-[1.8]"><Body text=s.body /></div>

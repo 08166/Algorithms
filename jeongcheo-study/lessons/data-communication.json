@@ -79,7 +79,8 @@
         {
           "en": "A smart (intelligent) terminal can process data by itself. A dummy terminal can only send and receive.",
           "ko": "스마트(지능형) 단말 장치는 스스로 작업을 처리할 수 있고, 더미(비지능형) 단말 장치는 입출력만 할 수 있다."
-        }
+        },
+        {"en": "Functions :: input and output, transmission control, and storage", "ko": "기능 :: 입출력, 전송 제어, 기억"}
       ],
       "metrics": {"part": "DTE", "ex": {"en": "PC, terminal", "ko": "PC, 단말기"}},
       "show": ["dte", "d1", "d2", "ccu", "host"],
@@ -107,7 +108,12 @@
         {
           "en": "A codec does the reverse of a modem: it carries analog data over a digital line.",
           "ko": "코덱은 모뎀과 반대로 아날로그 데이터를 디지털 회선으로 전송한다."
-        }
+        },
+        {
+          "en": "V series :: interface standards for data transmission over the telephone network",
+          "ko": "V 시리즈 :: 전화망을 통한 데이터 전송의 접속 규격"
+        },
+        {"en": "X series :: interface standards for public data networks", "ko": "X 시리즈 :: 공중 데이터망의 접속 규격"}
       ],
       "key": {
         "en": "Modem: digital data, analog line. Codec: analog data, digital line. DSU: digital data, digital line.",
@@ -173,7 +179,12 @@
         {
           "en": "PCM converts analog to digital in three steps: sampling, quantization, and encoding.",
           "ko": "PCM(펄스 코드 변조)은 표본화, 양자화, 부호화의 3단계로 아날로그 신호를 디지털 신호로 변환한다."
-        }
+        },
+        {
+          "en": "Digital transmission is easy to encrypt and to clean of noise, but it needs more bandwidth. An analog signal is strengthened with an amplifier, which amplifies the noise too.",
+          "ko": "디지털 전송은 암호화가 쉽고 잡음을 없애기 쉽지만 대역폭이 더 필요하다. 아날로그 신호는 증폭기(Amplifier)로 키우는데, 잡음까지 함께 커진다."
+        },
+        {"en": "The sampled signal is called PAM (Pulse Amplitude Modulation).", "ko": "표본화한 신호를 PAM(펄스 진폭 변조)이라고 한다."}
       ],
       "key": {
         "en": "Amplifier: strengthens an analog signal together with its noise. Repeater: regenerates a digital signal.",
@@ -253,7 +264,11 @@
           "en": "PSK carries digital data by changing the phase of a carrier wave. With 2 phases (BPSK), one signal change carries 1 bit.",
           "ko": "PSK는 반송파의 위상을 바꾸어 디지털 데이터를 전송한다. 위상이 2개(BPSK)이면 신호 변화 한 번에 1비트를 전송한다."
         },
-        {"en": "With 4 phases (QPSK) it carries 2 bits, and with 8 phases 3 bits.", "ko": "위상이 4개(QPSK)이면 2비트, 8개이면 3비트를 전송한다."}
+        {"en": "With 4 phases (QPSK) it carries 2 bits, and with 8 phases 3 bits.", "ko": "위상이 4개(QPSK)이면 2비트, 8개이면 3비트를 전송한다."},
+        {
+          "en": "Two bits per signal change are called a dibit, and three bits a tribit.",
+          "ko": "신호 변화 한 번에 보내는 2비트를 디비트(Dibit), 3비트를 트리비트(Tribit)라고 한다."
+        }
       ],
       "key": {
         "en": "bps = baud × bits per signal change. 2400 baud with 8 phases = 7200 bps.",
@@ -279,7 +294,8 @@
         {
           "en": "Synchronous transmission sends a whole block (frame) of characters at once. It is efficient and suits high speeds.",
           "ko": "동기식 전송은 여러 문자를 하나의 블록(프레임)으로 묶어 한 번에 보낸다. 효율이 높아 고속 전송에 사용한다."
-        }
+        },
+        {"en": "Synchronization :: bit, character, and frame synchronization", "ko": "동기의 단위 :: 비트 동기, 문자 동기, 프레임 동기"}
       ],
       "metrics": {},
       "show": ["s", "r"],

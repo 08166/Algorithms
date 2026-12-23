@@ -186,7 +186,11 @@
           "en": "s[-2:] is the last two characters \"T!\", and s[:-1] leaves out the last one, giving \"RUST\".",
           "ko": "s[-2:]는 뒤의 두 글자 \"T!\"이고, s[:-1]은 마지막 글자를 뺀 \"RUST\"이다."
         },
-        {"en": "s[-4:-1] starts at U and stops before !, giving \"UST\".", "ko": "s[-4:-1]은 U에서 시작해 ! 앞에서 멈추므로 \"UST\"이다."}
+        {"en": "s[-4:-1] starts at U and stops before !, giving \"UST\".", "ko": "s[-4:-1]은 U에서 시작해 ! 앞에서 멈추므로 \"UST\"이다."},
+        {
+          "en": "If the start is behind the end and no step is given, the result is an empty string. s[-1:-4] is ''.",
+          "ko": "간격을 주지 않았는데 시작이 끝보다 뒤에 있으면 빈 문자열이 된다. s[-1:-4]는 ''이다."
+        }
       ],
       "key": {"en": "The end is excluded here too", "ko": "음수여도 끝은 포함하지 않는다"},
       "metrics": {"key": "[-x:]"},

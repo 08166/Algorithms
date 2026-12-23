@@ -64,6 +64,10 @@
         {
           "en": "It can be compiled independently, called by or inserted into other modules, and combined into a larger function.",
           "ko": "독립적으로 컴파일할 수 있고, 다른 모듈에서 호출하거나 삽입할 수 있으며, 결합해 더 큰 기능을 만든다."
+        },
+        {
+          "en": "Kinds :: screen, DB access, interface, business transaction, data encryption",
+          "ko": "종류 :: 화면, DB 접근, 인터페이스, 비즈니스 트랜잭션, 데이터 암호화"
         }
       ],
       "key": {"en": "One module, one action, compiled on its own", "ko": "한 모듈은 한 가지 동작, 독립적인 컴파일 가능"},
@@ -182,6 +186,10 @@
         {
           "en": "The user of an account only knows deposit and withdraw, not how the balance is stored.",
           "ko": "계좌를 쓰는 쪽은 입금과 출금만 알면 되고, 잔액을 어떻게 저장하는지는 몰라도 된다."
+        },
+        {
+          "en": "Steps :: identify the types → identify the operations → verify the implementation → provide the interface → write the other modules",
+          "ko": "절차 :: 타입 식별 → 연산 식별 → 구현 검증 → 인터페이스 제공 → 다른 모듈 작성"
         }
       ],
       "key": {"en": "Show only the minimum needed to use the data.", "ko": "사용에 필요한 최소한의 정보만 드러낸다."},

@@ -155,7 +155,11 @@
           "en": "MVCC reads the version valid when the transaction started (snapshot). An update makes a new version instead of overwriting.",
           "ko": "MVCC는 트랜잭션이 시작한 시점에 유효한 버전(스냅숏)을 읽는다. 갱신할 때 덮어쓰지 않고 새 버전을 만든다."
         },
-        {"en": "Reading and writing are separated, so concurrency rises.", "ko": "읽기와 쓰기가 분리되어 병행성이 높아진다."}
+        {"en": "Reading and writing are separated, so concurrency rises.", "ko": "읽기와 쓰기가 분리되어 병행성이 높아진다."},
+        {
+          "en": "So the value read may be the version at the start of the transaction, not the latest one.",
+          "ko": "그래서 읽은 값이 최신 값이 아니라 시작 시점의 버전일 수 있다."
+        }
       ],
       "key": {"en": "T1 reads v1 while T2 writes v2", "ko": "T1은 v1을 읽고 T2는 v2를 쓴다"},
       "metrics": {"key": {"en": "Snapshot", "ko": "스냅숏"}},

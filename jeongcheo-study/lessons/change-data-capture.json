@@ -47,7 +47,7 @@
         },
         {
           "en": "CDC tracks and captures inserts, updates, and deletes in real time or nearly real time.",
-          "ko": "CDC는 삽입, 갱신, 삭제를 실시간 또는 거의 실시간으로 추적하고 캡처한다."
+          "ko": "CDC(Change Data Capture)는 삽입, 갱신, 삭제를 실시간 또는 거의 실시간으로 추적하고 캡처한다."
         }
       ],
       "key": {"en": "1,000,000 rows, 3 changes", "ko": "100만 행 중 변경 3건"},

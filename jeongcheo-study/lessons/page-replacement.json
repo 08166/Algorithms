@@ -256,7 +256,11 @@
           "en": "LRU (Least Recently Used) replaces the page that has not been used for the longest time. Page 1 was just referenced, so page 2 is the victim, and the next reference to page 1 hits.",
           "ko": "LRU(Least Recently Used)는 가장 오랫동안 사용되지 않은 페이지를 교체한다. 페이지 1은 방금 참조되었으므로 페이지 2가 희생되고, 다음 페이지 1 참조는 적중한다."
         },
-        {"en": "The last reference replaces page 3. The total is 5 faults.", "ko": "마지막 참조에서는 페이지 3이 교체된다. 총 5회의 페이지 부재가 일어난다."}
+        {"en": "The last reference replaces page 3. The total is 5 faults.", "ko": "마지막 참조에서는 페이지 3이 교체된다. 총 5회의 페이지 부재가 일어난다."},
+        {
+          "en": "The time of every reference must be tracked, which is a burden on the hardware.",
+          "ko": "참조할 때마다 사용 시점을 기록해야 하므로 하드웨어의 부담이 크다."
+        }
       ],
       "key": {
         "en": "LRU is a stack algorithm, so it never exhibits Belady's anomaly. It is implemented with counters or a stack, and often approximated with a reference bit.",
@@ -353,6 +357,10 @@
         {
           "en": "A counter is needed for each page. A page that was just loaded has a low count and may be replaced at once.",
           "ko": "페이지마다 참조 횟수를 기록해야 한다. 방금 적재한 페이지는 횟수가 적어 바로 교체될 수 있다."
+        },
+        {
+          "en": "A page used heavily only at the beginning keeps a high count and stays in memory even when it is no longer needed.",
+          "ko": "초기에만 집중적으로 쓰인 페이지는 횟수가 높아, 더 쓰이지 않아도 계속 남는다."
         }
       ],
       "metrics": {"algo": "LFU", "ref": "1 1 2 3 3 4", "fault": "4"},

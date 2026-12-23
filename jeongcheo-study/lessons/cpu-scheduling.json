@@ -45,6 +45,10 @@
         {
           "en": "The CPU scheduler decides which process in the ready queue is allocated the CPU next. Context-switch time is ignored here.",
           "ko": "CPU 스케줄러는 준비 상태 큐의 프로세스 중 다음에 CPU를 할당할 프로세스를 결정한다. 여기서는 문맥 교환 시간을 무시한다."
+        },
+        {
+          "en": "Goals :: fairness, efficiency, stability, scalability, guaranteed response time, and no indefinite postponement",
+          "ko": "목적 :: 공평성, 효율성, 안정성, 확장성, 반응 시간 보장, 무한 연기 방지"
         }
       ],
       "key": {
@@ -118,6 +122,64 @@
       ]
     },
     {
+      "short": {"en": "Arrival times", "ko": "도착 시간"},
+      "kind": "idea",
+      "title": {"en": "When arrival times differ", "ko": "도착 시간이 다를 때의 계산"},
+      "body": [
+        {
+          "en": "Waiting time = start - arrival, and turnaround time = finish - arrival. Forgetting to subtract the arrival time is the usual mistake.",
+          "ko": "대기 시간 = 시작 - 도착, 반환 시간 = 종료 - 도착이다. 도착 시간을 빼는 것을 잊기 쉽다."
+        },
+        {
+          "en": "Arrivals are 0, 2, and 4, and bursts are 5, 4, and 1. FCFS starts them at 0, 5, and 9.",
+          "ko": "도착은 0, 2, 4, 버스트는 5, 4, 1이다. FCFS로 실행하면 0, 5, 9에 시작한다."
+        },
+        {"en": "P1 :: waiting 0 - 0 = 0, turnaround 5 - 0 = 5", "ko": "P1 :: 대기 0 - 0 = 0, 반환 5 - 0 = 5"},
+        {"en": "P2 :: waiting 5 - 2 = 3, turnaround 9 - 2 = 7", "ko": "P2 :: 대기 5 - 2 = 3, 반환 9 - 2 = 7"},
+        {"en": "P3 :: waiting 9 - 4 = 5, turnaround 10 - 4 = 6", "ko": "P3 :: 대기 9 - 4 = 5, 반환 10 - 4 = 6"}
+      ],
+      "key": {
+        "en": "Average waiting = (0 + 3 + 5) / 3 = 2.67, average turnaround = (5 + 7 + 6) / 3 = 6.",
+        "ko": "평균 대기 시간 = (0 + 3 + 5) / 3 = 2.67, 평균 반환 시간 = (5 + 7 + 6) / 3 = 6"
+      },
+      "metrics": {"algo": {"en": "FCFS (other jobs)", "ko": "FCFS (다른 예)"}, "p1": "0", "p2": "3", "p3": "5", "avg": "2.67", "att": "6"},
+      "show": ["queue", "cpu", "done"],
+      "frames": [
+        {"at": {"p1": ["cpu", 0]}, "bars": 1, "notes": {"cpu": {"en": "time 0: P1 starts", "ko": "시각 0: P1 시작"}}},
+        {
+          "at": {"p1": ["cpu", 0], "p2": ["queue", 2]},
+          "bars": 1,
+          "notes": {"queue": {"en": "time 2: P2 arrives", "ko": "시각 2: P2 도착"}}
+        },
+        {
+          "at": {"p1": ["cpu", 0], "p2": ["queue", 2], "p3": ["queue", 1]},
+          "bars": 1,
+          "notes": {"queue": {"en": "time 4: P3 arrives", "ko": "시각 4: P3 도착"}}
+        },
+        {
+          "at": {"p1": ["done", 2], "p2": ["cpu", 0], "p3": ["queue", 2]},
+          "bars": 2,
+          "notes": {"cpu": {"en": "time 5: P2 waited 5 - 2 = 3", "ko": "시각 5: P2 대기 5 - 2 = 3"}}
+        },
+        {
+          "at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["cpu", 0]},
+          "bars": 3,
+          "notes": {"cpu": {"en": "time 9: P3 waited 9 - 4 = 5", "ko": "시각 9: P3 대기 9 - 4 = 5"}}
+        },
+        {
+          "at": {"p1": ["done", 2], "p2": ["done", 1], "p3": ["done", 0]},
+          "bars": 3,
+          "notes": {"done": {"en": "time 10: all finished", "ko": "시각 10: 모두 완료"}}
+        }
+      ],
+      "flows": [{"from": "queue", "to": "cpu", "color": "orange"}, {"from": "cpu", "to": "done", "color": "green"}],
+      "gantt": [
+        {"label": "P1 (5)", "len": 5, "color": "orange"},
+        {"label": "P2 (4)", "len": 4, "color": "purple"},
+        {"label": "P3 (1)", "len": 1, "color": "red"}
+      ]
+    },
+    {
       "short": "SJF",
       "kind": "solution",
       "title": {"en": "Shortest-Job-First", "ko": "SJF (Shortest-Job-First)"},
@@ -161,8 +223,8 @@
           "ko": "짧은 프로세스가 계속 도착하면 SJF는 P1을 무한정 연기할 수 있다. 이를 기아 상태(Starvation)라고 한다. 에이징(Aging)은 대기 시간에 따라 우선순위를 높여 이를 방지한다."
         },
         {
-          "en": "HRRN (Highest Response Ratio Next) builds aging into the priority. If P1 has waited 20 ms, its ratio is (20 + 10) / 10 = 3.0.",
-          "ko": "HRN(Highest Response-ratio Next)은 우선순위에 에이징을 반영한다. P1이 20ms를 기다렸다면 우선순위는 (20 + 10) / 10 = 3.0이다."
+          "en": "HRN (Highest Response-ratio Next) runs the job with the largest response ratio = (waiting time + service time) / service time. The longer a job waits, the larger the ratio. If P1 has waited 20 ms, it is (20 + 10) / 10 = 3.0.",
+          "ko": "HRN(Highest Response-ratio Next)은 응답 비율 = (대기 시간 + 서비스 시간) / 서비스 시간이 가장 큰 작업부터 실행한다. 오래 기다릴수록 값이 커진다. P1이 20ms를 기다렸다면 (20 + 10) / 10 = 3.0이다."
         }
       ],
       "key": {
@@ -267,6 +329,14 @@
         {
           "en": "Preemptive :: RR, SRT, multilevel queue, multilevel feedback queue. The OS can reclaim the CPU at any time.",
           "ko": "선점형 :: RR, SRT, 다단계 큐, 다단계 피드백 큐. 운영체제가 CPU를 강제로 회수할 수 있다."
+        },
+        {
+          "en": "Preemptive scheduling needs a timer and responds quickly to urgent work.",
+          "ko": "선점형은 타이머가 필요하고 급한 작업에 빠르게 대응한다."
+        },
+        {
+          "en": "Non-preemptive scheduling makes response time easier to predict and suits batch processing.",
+          "ko": "비선점형은 응답 시간을 예측하기 쉽고 일괄 처리에 알맞다."
         }
       ],
       "key": {

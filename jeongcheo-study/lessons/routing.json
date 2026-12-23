@@ -237,6 +237,11 @@
         {
           "en": "BGP is the exterior protocol in use today. Its routes list the ASs they pass through, which prevents loops and allows policies.",
           "ko": "BGP는 현재 쓰이는 외부 라우팅 프로토콜이다. BGP의 경로 정보에는 거쳐 가는 AS 목록이 포함되어 루프를 방지하고 정책을 적용할 수 있다."
+        },
+        {"en": "IS-IS :: a link-state protocol", "ko": "IS-IS :: 링크 상태 방식의 내부 프로토콜"},
+        {
+          "en": "EIGRP :: made by Cisco. It adds features of link state to distance vector",
+          "ko": "EIGRP :: 시스코가 만든 내부 프로토콜. 거리 벡터에 링크 상태의 특징을 더했다"
         }
       ],
       "key": {"en": "IGP: RIP, OSPF, IS-IS, EIGRP. Exterior: EGP, BGP.", "ko": "내부: RIP, OSPF, IS-IS, EIGRP. 외부: EGP, BGP"},

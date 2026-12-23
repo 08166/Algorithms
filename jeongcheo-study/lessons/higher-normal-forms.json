@@ -74,8 +74,8 @@
       "title": {"en": "Every determinant is a candidate key", "ko": "모든 결정자가 후보키"},
       "body": [
         {
-          "en": "BCNF: every determinant is a candidate key. It is split into a table whose key is the determinant.",
-          "ko": "BCNF는 모든 결정자가 후보키인 것이다. 결정자를 키로 갖는 테이블로 분해한다."
+          "en": "Boyce-Codd normal form (BCNF): every determinant is a candidate key. It is split into a table whose key is the determinant.",
+          "ko": "보이스-코드 정규형(BCNF)은 모든 결정자가 후보키인 것이다. 결정자를 키로 갖는 테이블로 분해한다."
         },
         {
           "en": "It becomes (student, professor) and (professor, course). BCNF is stricter than 3NF.",
@@ -162,8 +162,8 @@
       "title": {"en": "Separate independent lists", "ko": "독립된 목록을 나눈다"},
       "body": [
         {
-          "en": "4NF: in a nontrivial multivalued dependency X →→ Y, X must be a super key.",
-          "ko": "4NF는 자명하지 않은 다치 종속 X →→ Y에서 X가 슈퍼키인 것이다."
+          "en": "Fourth normal form (4NF): in a nontrivial multivalued dependency X →→ Y, X must be a super key.",
+          "ko": "제4정규형(4NF)은 자명하지 않은 다치 종속 X →→ Y에서 X가 슈퍼키인 것이다."
         },
         {"en": "Hobby and talent are placed in separate tables with 2 rows each.", "ko": "취미와 특기를 각각 2행짜리 별도 테이블로 나눈다."}
       ],
@@ -186,8 +186,8 @@
       "title": {"en": "Three tables tell the truth", "ko": "셋을 합쳐야 원래가 된다"},
       "body": [
         {
-          "en": "5NF (PJ/NF): every join dependency is implied by the candidate keys. A dependency that is restored only by joining three or more tables is removed.",
-          "ko": "5NF(PJ/NF)는 모든 조인 종속이 후보키에 의해 성립하는 것이다. 세 개 이상의 테이블을 조인해야 원래 데이터가 되는 종속을 제거한다."
+          "en": "Fifth normal form (5NF, PJ/NF): every join dependency is implied by the candidate keys. A dependency that is restored only by joining three or more tables is removed.",
+          "ko": "제5정규형(5NF, PJ/NF)은 모든 조인 종속이 후보키에 의해 성립하는 것이다. 세 개 이상의 테이블을 조인해야 원래 데이터가 되는 종속을 제거한다."
         },
         {
           "en": "Project(employee, project, skill) is split into employee-project, employee-skill, and project-skill.",
