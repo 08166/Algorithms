@@ -188,8 +188,8 @@
       "title": {"en": "SHA is used, MD5 is avoided", "ko": "SHA는 쓰고, MD5는 피한다"},
       "body": [
         {
-          "en": "SHA was announced by NIST in 1993. SHA-1 is 160 bits and weak now. SHA-256, 384, and 512 are used in blockchains and TLS. MD5 is 128 bits, collisions are easy to make, and it is not recommended.",
-          "ko": "SHA는 1993년 NIST가 발표하였다. SHA-1은 160비트로 지금은 취약하며, SHA-256, 384, 512는 블록체인과 TLS에 쓰인다. MD5는 128비트로 충돌을 만들기 쉬워 권장하지 않는다."
+          "en": "SHA was announced by NIST in 1993. SHA-1 is 160 bits, was used in the DSA digital signature, and is weak now. SHA-256, 384, and 512 are used in blockchains and TLS. MD5 is 128 bits, collisions are easy to make, and it is not recommended.",
+          "ko": "SHA는 1993년 NIST가 발표하였다. SHA-1은 160비트로 전자서명 DSA에 쓰였으나 지금은 취약하며, SHA-256, 384, 512는 블록체인과 TLS에 쓰인다. MD5는 128비트로 충돌을 만들기 쉬워 권장하지 않는다."
         },
         {
           "en": "RMD160 is 160 bits, HAS-160 was made in Korea, and HAVAL has a variable output length.",

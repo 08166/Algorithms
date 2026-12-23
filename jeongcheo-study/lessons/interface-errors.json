@@ -112,8 +112,8 @@
           "ko": "연계 서버 오류는 서버의 실행 여부, 송수신 전송 형식 변환 같은 서버 자체 기능의 오류이다."
         },
         {
-          "en": "A linkage data error means that the value of the transferred data is not valid.",
-          "ko": "연계 데이터 오류는 전송한 데이터의 값이 유효하지 않은 것이다."
+          "en": "A linkage data error means that the value of the transferred data is not valid or is missing.",
+          "ko": "연계 데이터 오류는 전송한 데이터의 값이 유효하지 않거나 비어 있는 것이다."
         }
       ],
       "key": {"en": "Date: 2027-13-40 → invalid", "ko": "날짜 2027-13-40 → 무효"},

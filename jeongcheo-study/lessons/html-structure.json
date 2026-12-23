@@ -155,8 +155,8 @@
       "title": {"en": "Information and resources", "ko": "문서 정보와 외부 자원"},
       "body": [
         {
-          "en": "<title> sets the title shown on the browser tab. <meta> holds document information such as the author, search keywords, and character encoding (charset).",
-          "ko": "<title>은 브라우저 탭에 표시할 문서의 제목이다. <meta>에는 작성자, 검색 키워드, 문자 인코딩(charset) 같은 문서 정보를 적는다."
+          "en": "<title> sets the title shown on the browser tab. <meta> holds document information such as the author, search keywords, character encoding (charset), and expiry date.",
+          "ko": "<title>은 브라우저 탭에 표시할 문서의 제목이다. <meta>에는 작성자, 검색 키워드, 문자 인코딩(charset), 만료일 같은 문서 정보를 적는다."
         },
         {
           "en": "<style> defines CSS inside the document, <link> loads an external CSS file and other resources, and <script> writes JavaScript or loads a JS file.",

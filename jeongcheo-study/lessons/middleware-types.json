@@ -203,8 +203,8 @@
           "ko": "메시징 미들웨어는 비동기로 전달하고, 통합 미들웨어는 EAI처럼 업무 시스템을 하나로 잇는다."
         },
         {
-          "en": "Security middleware handles authentication, permissions, and encryption. Web middleware runs web applications and links services.",
-          "ko": "보안 미들웨어는 인증, 권한, 암호화를 맡고, 웹 미들웨어는 웹 애플리케이션 실행과 서비스 연동을 맡는다."
+          "en": "Security middleware handles authentication, permissions, and encryption. Web middleware runs web applications, manages sessions, and links services.",
+          "ko": "보안 미들웨어는 인증, 권한, 암호화를 맡고, 웹 미들웨어는 웹 애플리케이션 실행, 세션 관리, 서비스 연동을 맡는다."
         }
       ],
       "key": {"en": "Named after the job", "ko": "하는 일이 곧 이름"},

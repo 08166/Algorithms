@@ -135,7 +135,7 @@
           "en": "Linear open addressing looks for the next empty slot in order. No pointer or extra space is needed.",
           "ko": "선형 개방 주소법은 다음 빈 슬롯을 차례로 찾아 저장한다. 포인터나 추가 공간이 필요 없다."
         },
-        {"en": "Its problem is primary clustering, where data gathers in one place.", "ko": "데이터가 한곳에 몰리는 1차 군집이 문제이다."}
+        {"en": "Its problem is primary clustering, where data gathers in one place.", "ko": "데이터가 한곳에 몰리는 1차 군집(1차 집중)이 문제이다."}
       ],
       "key": {"en": "70 full → 71", "ko": "70이 참 → 71"},
       "metrics": {"key": {"en": "Open", "ko": "개방"}},

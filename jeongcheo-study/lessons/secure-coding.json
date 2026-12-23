@@ -122,6 +122,10 @@
         {
           "en": "Design decides the system structure and architecture, the database structure, the modules, and the UI. The products are the design document and the data model.",
           "ko": "설계는 시스템 구조와 아키텍처, DB 구조, 모듈, UI를 정하며 산출물은 설계서와 데이터 모델이다."
+        },
+        {
+          "en": "Threat modeling, which finds possible attacks in advance, is done in the design stage.",
+          "ko": "가능한 공격을 미리 찾는 위협 모델링은 설계 단계에서 한다."
         }
       ],
       "key": {"en": "Analysis: SRS. Design: design document.", "ko": "분석은 명세서, 설계는 설계서"},
@@ -283,7 +287,8 @@
           "en": "Risk-based security tests look at the test plan, code review looks at the code, and penetration tests look at test results and field feedback.",
           "ko": "위험 기반 보안 테스트는 테스트 계획, 코드 검토는 코드, 침투 테스트는 테스트 결과와 현장 피드백을 대상으로 한다."
         },
-        {"en": "Security operations look at feedback from the field.", "ko": "보안 운영은 현장 피드백을 대상으로 한다."}
+        {"en": "Security operations look at feedback from the field.", "ko": "보안 운영은 현장 피드백을 대상으로 한다."},
+        {"en": "Penetration tests are done mainly in the test stage.", "ko": "침투 테스트는 주로 테스트 단계에서 한다."}
       ],
       "key": {"en": "Code review ↔ code, penetration ↔ results", "ko": "코드 검토는 코드, 침투는 결과"},
       "metrics": {"k": {"en": "product", "ko": "산출물"}},

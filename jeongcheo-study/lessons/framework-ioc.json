@@ -28,7 +28,12 @@
     {"id": "s5c", "icon": "table", "label": {"en": "View", "ko": "뷰"}, "color": "green", "x": -2, "y": 3.5},
     {"id": "s5d", "icon": "layers", "label": {"en": "Model", "ko": "모델"}, "color": "blue", "x": 1.5, "y": 3.5},
     {"id": "n1_back", "icon": "code", "label": {"en": "Framework", "ko": "프레임워크"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
-    {"id": "n1_front", "icon": "window", "label": {"en": "Application", "ko": "애플리케이션"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
+    {"id": "n1_front", "icon": "window", "label": {"en": "Application", "ko": "애플리케이션"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n6_c", "icon": "chip", "label": {"en": "Controller", "ko": "컨트롤러"}, "color": "purple", "x": -4.5, "y": 0.0},
+    {"id": "n6_m", "icon": "layers", "label": {"en": "Model", "ko": "모델"}, "color": "blue", "x": -1.5, "y": 0.0},
+    {"id": "n6_d", "label": "DAO", "color": "orange", "x": 1.5, "y": 0.0},
+    {"id": "n6_db", "shape": "drum", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "gray", "x": 4.5, "y": 0.0},
+    {"id": "n6_vo", "label": {"en": "Price VO", "ko": "가격 VO"}, "color": "green", "x": -1.5, "y": 3.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
@@ -38,7 +43,10 @@
     {"id": "t1_3", "label": {"en": "port 8080", "ko": "포트 8080"}, "color": "purple"},
     {"id": "t1_4", "label": "MVC", "color": "blue"},
     {"id": "t3_1", "label": "pay( )", "color": "orange"},
-    {"id": "t3_2", "label": "pay( )", "color": "green"}
+    {"id": "t3_2", "label": "pay( )", "color": "green"},
+    {"id": "t6_1", "label": {"en": "find order 7", "ko": "주문 7 찾기"}, "color": "orange"},
+    {"id": "t6_2", "label": "9,000", "color": "green"},
+    {"id": "t6_3", "label": "9,000", "color": "green"}
   ],
   "steps": [
     {
@@ -219,6 +227,72 @@
         {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "process", "ko": "데이터 처리"}}},
         {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "result", "ko": "결과"}}},
         {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "screen", "ko": "화면"}}}
+      ]
+    },
+    {
+      "short": {"en": "DAO, DTO, VO", "ko": "DAO, DTO, VO"},
+      "kind": "solution",
+      "title": {"en": "Objects that fetch, carry, and hold values", "ko": "꺼내고, 나르고, 값을 담는 객체"},
+      "body": [
+        {
+          "en": "DAO (Data Access Object) :: accesses the database and performs CRUD. This is the job of the DAO, not of the controller",
+          "ko": "DAO(Data Access Object) :: DB에 접근해 CRUD를 맡는 객체. 컨트롤러가 아니라 DAO의 일이다"
+        },
+        {
+          "en": "DTO (Data Transfer Object) :: carries data between layers",
+          "ko": "DTO(Data Transfer Object) :: 계층 사이에서 데이터를 옮기는 객체"
+        },
+        {
+          "en": "VO (Value Object) :: represents a value. It is not changed after creation, and two VOs with the same value are equal",
+          "ko": "VO(Value Object) :: 값을 나타내는 객체. 만든 뒤 바꾸지 않으며, 값이 같으면 같은 것으로 본다"
+        }
+      ],
+      "key": {"en": "DAO accesses, DTO carries, VO is a value", "ko": "DAO는 접근, DTO는 운반, VO는 값"},
+      "metrics": {"key": "DAO, DTO, VO"},
+      "show": ["n6_c", "n6_m", "n6_d", "n6_db", "n6_vo"],
+      "flows": [
+        {"from": "n6_c", "to": "n6_m", "color": "blue"},
+        {"from": "n6_m", "to": "n6_d", "color": "orange"},
+        {"from": "n6_d", "to": "n6_db", "color": "orange"},
+        {"from": "n6_db", "to": "n6_d", "color": "orange"},
+        {"from": "n6_d", "to": "n6_m", "color": "blue"},
+        {"from": "n6_m", "to": "n6_c", "color": "purple"},
+        {"from": "n6_m", "to": "n6_vo", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t6_1": ["n6_c", 0], "t6_2": ["n6_vo", 0]}},
+        {"at": {"t6_1": ["n6_m", 0], "t6_2": ["n6_vo", 0]}},
+        {"at": {"t6_1": ["n6_d", 0], "t6_2": ["n6_vo", 0]}, "notes": {"n6_d": "CRUD"}, "labels": {"t6_1": "SELECT"}},
+        {
+          "at": {"t6_1": ["n6_db", 0], "t6_2": ["n6_vo", 0]},
+          "notes": {"n6_d": "CRUD"},
+          "labels": {"t6_1": {"en": "row 7", "ko": "7번 행"}}
+        },
+        {
+          "at": {"t6_1": ["n6_d", 0], "t6_2": ["n6_vo", 0]},
+          "notes": {"n6_d": {"en": "row to object", "ko": "행을 객체로"}},
+          "labels": {"t6_1": "DTO {7, 9,000}"}
+        },
+        {
+          "at": {"t6_1": ["n6_m", 0], "t6_2": ["n6_vo", 0]},
+          "notes": {"n6_d": {"en": "row to object", "ko": "행을 객체로"}, "n6_m": "DTO"},
+          "labels": {"t6_1": "DTO {7, 9,000}"}
+        },
+        {
+          "at": {"t6_1": ["n6_c", 0], "t6_2": ["n6_vo", 0], "t6_3": ["n6_m", 0]},
+          "notes": {"n6_d": {"en": "row to object", "ko": "행을 객체로"}, "n6_m": "DTO", "n6_c": "DTO"},
+          "labels": {"t6_1": "DTO {7, 9,000}"}
+        },
+        {
+          "at": {"t6_1": ["n6_c", 0], "t6_2": ["n6_vo", 0], "t6_3": ["n6_vo", 0.9]},
+          "notes": {
+            "n6_d": {"en": "row to object", "ko": "행을 객체로"},
+            "n6_m": "DTO",
+            "n6_c": "DTO",
+            "n6_vo": {"en": "same value = equal", "ko": "값이 같으면 같다"}
+          },
+          "labels": {"t6_1": "DTO {7, 9,000}"}
+        }
       ]
     }
   ],

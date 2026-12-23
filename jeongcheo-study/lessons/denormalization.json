@@ -24,7 +24,13 @@
     {"id": "s4c", "label": {"en": "Consistency", "ko": "일관성"}, "color": "red", "x": 3.2, "y": 1.8},
     {"id": "n2_src", "icon": "code", "label": {"en": "Slow query", "ko": "느린 조회"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n3_src", "label": {"en": "Still slow", "ko": "그래도 느릴 때"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n4_src", "label": {"en": "Same value twice", "ko": "같은 값 두 곳"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
+    {"id": "n4_src", "label": {"en": "Same value twice", "ko": "같은 값 두 곳"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n5_cu", "label": {"en": "Customer", "ko": "고객"}, "color": "gray", "x": -2.6, "y": -1.2},
+    {"id": "n5_od", "label": {"en": "Orders", "ko": "주문"}, "color": "gray", "x": 2.6, "y": -1.2},
+    {"id": "n5_a", "label": {"en": "Used often", "ko": "자주 쓰는 열"}, "color": "blue", "x": -3.9, "y": 2.0},
+    {"id": "n5_b", "label": {"en": "Used rarely", "ko": "가끔 쓰는 열"}, "color": "blue", "x": -1.3, "y": 2.0},
+    {"id": "n5_e", "label": {"en": "January", "ko": "1월 주문"}, "color": "orange", "x": 1.3, "y": 2.0},
+    {"id": "n5_f", "label": {"en": "February", "ko": "2월 주문"}, "color": "orange", "x": 3.9, "y": 2.0}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
@@ -36,7 +42,11 @@
     {"id": "t3_3", "label": {"en": "total", "ko": "합계"}, "color": "blue"},
     {"id": "t4_1", "label": {"en": "read", "ko": "읽기"}, "color": "green"},
     {"id": "t4_2", "label": {"en": "change", "ko": "바꾸기"}, "color": "red"},
-    {"id": "t4_3", "label": {"en": "miss one", "ko": "하나 누락"}, "color": "red"}
+    {"id": "t4_3", "label": {"en": "miss one", "ko": "하나 누락"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "No., name", "ko": "번호, 이름"}, "color": "blue"},
+    {"id": "t5_2", "label": {"en": "No., photo", "ko": "번호, 사진"}, "color": "blue"},
+    {"id": "t5_3", "label": "01-05, 9,000", "color": "orange"},
+    {"id": "t5_4", "label": "02-02, 4,000", "color": "orange"}
   ],
   "steps": [
     {
@@ -112,6 +122,58 @@
             "t2_1": {"en": "made into 1", "ko": "하나로 합침"},
             "t2_2": {"en": "9,000 stored", "ko": "9,000 저장해 둠"},
             "t2_3": {"en": "1 join", "ko": "조인 1번"}
+          }
+        }
+      ]
+    },
+    {
+      "short": {"en": "Split a table", "ko": "테이블 분할"},
+      "kind": "idea",
+      "title": {"en": "By column or by row", "ko": "열로 나누거나, 행으로 나누거나"},
+      "body": [
+        {
+          "en": "Vertical split :: divides a table by columns. Only the columns used often are separated, and both tables keep the primary key",
+          "ko": "수직 분할 :: 열을 기준으로 나눈다. 자주 쓰는 열만 따로 떼어 내며, 두 테이블 모두 기본키를 가진다"
+        },
+        {
+          "en": "Horizontal split :: divides a table by rows. There is a table for each range, for example each month",
+          "ko": "수평 분할 :: 행을 기준으로 나눈다. 월별처럼 구간마다 테이블을 둔다"
+        }
+      ],
+      "key": {"en": "Vertical: columns. Horizontal: rows.", "ko": "수직은 열, 수평은 행"},
+      "metrics": {"key": {"en": "Split", "ko": "분할"}},
+      "show": ["n5_cu", "n5_od", "n5_a", "n5_b", "n5_e", "n5_f"],
+      "flows": [
+        {"from": "n5_cu", "to": "n5_a", "color": "blue"},
+        {"from": "n5_cu", "to": "n5_b", "color": "blue"},
+        {"from": "n5_od", "to": "n5_e", "color": "orange"},
+        {"from": "n5_od", "to": "n5_f", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t5_1": ["n5_cu", -0.45], "t5_2": ["n5_cu", 0.45], "t5_3": ["n5_od", -0.45], "t5_4": ["n5_od", 0.45]}},
+        {
+          "at": {"t5_1": ["n5_a", 0], "t5_2": ["n5_cu", 0.45], "t5_3": ["n5_od", -0.45], "t5_4": ["n5_od", 0.45]},
+          "notes": {"n5_a": {"en": "by column", "ko": "열 기준"}}
+        },
+        {
+          "at": {"t5_1": ["n5_a", 0], "t5_2": ["n5_b", 0], "t5_3": ["n5_od", -0.45], "t5_4": ["n5_od", 0.45]},
+          "notes": {"n5_a": {"en": "by column", "ko": "열 기준"}, "n5_b": {"en": "same key", "ko": "같은 기본키"}}
+        },
+        {
+          "at": {"t5_1": ["n5_a", 0], "t5_2": ["n5_b", 0], "t5_3": ["n5_e", 0], "t5_4": ["n5_od", 0.45]},
+          "notes": {
+            "n5_a": {"en": "by column", "ko": "열 기준"},
+            "n5_b": {"en": "same key", "ko": "같은 기본키"},
+            "n5_e": {"en": "by row", "ko": "행 기준"}
+          }
+        },
+        {
+          "at": {"t5_1": ["n5_a", 0], "t5_2": ["n5_b", 0], "t5_3": ["n5_e", 0], "t5_4": ["n5_f", 0]},
+          "notes": {
+            "n5_a": {"en": "by column", "ko": "열 기준"},
+            "n5_b": {"en": "same key", "ko": "같은 기본키"},
+            "n5_e": {"en": "by row", "ko": "행 기준"},
+            "n5_f": {"en": "same columns", "ko": "같은 열 구성"}
           }
         }
       ]

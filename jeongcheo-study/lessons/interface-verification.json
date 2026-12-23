@@ -147,6 +147,10 @@
         {
           "en": "Defects are organized after the meeting. It gives various viewpoints, but needs much time and effort.",
           "ko": "결함은 회의가 끝난 뒤 정리한다. 다양한 시각을 얻을 수 있지만 시간과 노력이 많이 든다."
+        },
+        {
+          "en": "It is useful for complex algorithms and for real-time or parallel processing.",
+          "ko": "복잡한 알고리즘이나 실시간, 병렬 처리를 살필 때 유용하다."
         }
       ],
       "key": {"en": "Distribute before the meeting", "ko": "회의 전에 배포"},
@@ -199,7 +203,11 @@
           "en": "Peer review is quick, walkthrough collects various views, and inspection is formal and led by experts.",
           "ko": "동료 검토는 빠르고, 워크스루는 다양한 시각을 모으며, 인스펙션은 전문가가 공식적으로 진행한다."
         },
-        {"en": "Reviews find errors by reading, without running the program.", "ko": "검토는 프로그램을 실행하지 않고 읽어서 오류를 찾는다."}
+        {"en": "Reviews find errors by reading, without running the program.", "ko": "검토는 프로그램을 실행하지 않고 읽어서 오류를 찾는다."},
+        {
+          "en": "Order :: check early with prototyping and test design, then precisely with CASE tools and requirements reviews",
+          "ko": "검증 순서 :: 초기에는 프로토타이핑과 테스트 설계로 확인하고, 이후 CASE와 요구사항 검토로 정밀하게 확인한다"
+        }
       ],
       "key": {"en": "Who finds the defect?", "ko": "누가 결함을 찾는가"},
       "metrics": {"key": {"en": "Formality", "ko": "공식성"}},

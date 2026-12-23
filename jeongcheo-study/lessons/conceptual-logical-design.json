@@ -29,7 +29,13 @@
     {"id": "s5c", "label": "3NF", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s6a", "label": {"en": "Conceptual", "ko": "개념적 설계"}, "color": "green", "x": -2.4, "y": 1.8},
     {"id": "s6b", "label": {"en": "Logical", "ko": "논리적 설계"}, "color": "purple", "x": 2.4, "y": 1.8},
-    {"id": "n4_src", "icon": "layers", "label": {"en": "E-R model", "ko": "E-R 모델"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n4_src", "icon": "layers", "label": {"en": "E-R model", "ko": "E-R 모델"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n7_p", "label": {"en": "Sign up", "ko": "회원 가입"}, "color": "gray", "x": -3.6, "y": -1.2},
+    {"id": "n7_o", "label": {"en": "Place order", "ko": "주문하기"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n7_x", "label": {"en": "Cancel", "ko": "주문 취소"}, "color": "gray", "x": 3.6, "y": -1.2},
+    {"id": "n7_cu", "label": {"en": "Customer", "ko": "고객"}, "color": "blue", "x": -3.6, "y": 2.0},
+    {"id": "n7_pr", "label": {"en": "Product", "ko": "상품"}, "color": "red", "x": 0.0, "y": 2.0},
+    {"id": "n7_od", "label": {"en": "Order", "ko": "주문"}, "color": "green", "x": 3.6, "y": 2.0}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "student", "ko": "학생"}, "color": "orange"},
@@ -38,7 +44,12 @@
     {"id": "t4_2", "label": {"en": "Name", "ko": "이름"}, "color": "green"},
     {"id": "t4_3", "label": {"en": "dept – student", "ko": "학과와 학생"}, "color": "blue"},
     {"id": "t4_4", "label": {"en": "student – course", "ko": "학생과 과목"}, "color": "purple"},
-    {"id": "t6_1", "label": {"en": "Student", "ko": "학생"}, "color": "orange"}
+    {"id": "t6_1", "label": {"en": "Student", "ko": "학생"}, "color": "orange"},
+    {"id": "t7_1", "label": "C", "color": "blue"},
+    {"id": "t7_2", "label": "R", "color": "blue"},
+    {"id": "t7_3", "label": "R", "color": "red"},
+    {"id": "t7_4", "label": "C", "color": "green"},
+    {"id": "t7_5", "label": "U", "color": "green"}
   ],
   "steps": [
     {
@@ -129,7 +140,8 @@
         {
           "en": "1:N is expressed with a foreign key, and N:M becomes a separate table. Data types and constraints of each column are also defined.",
           "ko": "1:N은 외래키로, N:M은 별도 테이블로 표현한다. 열마다 데이터 유형과 제약조건도 정의한다."
-        }
+        },
+        {"en": "These conversion rules are called mapping rules.", "ko": "이렇게 바꾸는 규칙을 맵핑 룰(Mapping Rule)이라고 한다."}
       ],
       "key": {"en": "N:M → new table", "ko": "N:M → 새 테이블"},
       "metrics": {"k": {"en": "becomes", "ko": "바뀌는 것"}},
@@ -215,6 +227,76 @@
           "at": {"t6_1": ["s6b", 0]},
           "notes": {"s6b": {"en": "checked before going on", "ko": "확인한 뒤 다음으로"}, "s6a": {"en": "E-R diagram", "ko": "E-R 다이어그램"}},
           "labels": {"t6_1": {"en": "Student(No., name)", "ko": "학생(학번, 이름)"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "CRUD matrix", "ko": "CRUD 매트릭스"},
+      "kind": "recap",
+      "title": {"en": "Which process uses which entity?", "ko": "어떤 업무가 어떤 엔터티를 쓰는가"},
+      "body": [
+        {
+          "en": "A CRUD matrix is a table with business processes on one axis and entities on the other.",
+          "ko": "CRUD 매트릭스는 업무 프로세스와 엔터티를 두 축에 놓은 표이다."
+        },
+        {
+          "en": "Each cell shows what the process does to the entity: create (C), read (R), update (U), or delete (D).",
+          "ko": "칸마다 그 업무가 엔터티에 하는 일을 생성(C), 조회(R), 수정(U), 삭제(D)로 적는다."
+        },
+        {
+          "en": "It verifies that the data model and the process model agree, by finding a missing entity or process.",
+          "ko": "빠진 엔터티나 프로세스를 찾아 데이터 모델과 프로세스 모델이 맞는지 검증한다."
+        }
+      ],
+      "key": {"en": "Product has only R → the process that adds it is missing", "ko": "상품에 R만 있음 → 상품을 등록하는 업무가 빠졌다"},
+      "metrics": {"key": "CRUD"},
+      "show": ["n7_p", "n7_o", "n7_x", "n7_cu", "n7_pr", "n7_od"],
+      "flows": [
+        {"from": "n7_p", "to": "n7_cu", "color": "blue"},
+        {"from": "n7_o", "to": "n7_cu", "color": "blue"},
+        {"from": "n7_o", "to": "n7_pr", "color": "red"},
+        {"from": "n7_o", "to": "n7_od", "color": "green"},
+        {"from": "n7_x", "to": "n7_od", "color": "green"}
+      ],
+      "frames": [
+        {
+          "at": {"t7_1": ["n7_p", 0], "t7_2": ["n7_o", -0.45], "t7_3": ["n7_o", -0.45], "t7_4": ["n7_o", 0.45], "t7_5": ["n7_x", 0]}
+        },
+        {
+          "at": {
+            "t7_1": ["n7_cu", -0.45],
+            "t7_2": ["n7_o", -0.45],
+            "t7_3": ["n7_o", -0.45],
+            "t7_4": ["n7_o", 0.45],
+            "t7_5": ["n7_x", 0]
+          }
+        },
+        {
+          "at": {
+            "t7_1": ["n7_cu", -0.45],
+            "t7_2": ["n7_cu", 0.45],
+            "t7_3": ["n7_o", -0.45],
+            "t7_4": ["n7_o", 0.45],
+            "t7_5": ["n7_x", 0]
+          }
+        },
+        {
+          "at": {"t7_1": ["n7_cu", -0.45], "t7_2": ["n7_cu", 0.45], "t7_3": ["n7_pr", 0], "t7_4": ["n7_o", 0.45], "t7_5": ["n7_x", 0]},
+          "notes": {"n7_pr": {"en": "only R: no C", "ko": "R뿐, C가 없다"}}
+        },
+        {
+          "at": {"t7_1": ["n7_cu", -0.45], "t7_2": ["n7_cu", 0.45], "t7_3": ["n7_pr", 0], "t7_4": ["n7_od", -0.45], "t7_5": ["n7_x", 0]},
+          "notes": {"n7_pr": {"en": "only R: no C", "ko": "R뿐, C가 없다"}}
+        },
+        {
+          "at": {
+            "t7_1": ["n7_cu", -0.45],
+            "t7_2": ["n7_cu", 0.45],
+            "t7_3": ["n7_pr", 0],
+            "t7_4": ["n7_od", -0.45],
+            "t7_5": ["n7_od", 0.45]
+          },
+          "notes": {"n7_pr": {"en": "only R: no C", "ko": "R뿐, C가 없다"}}
         }
       ]
     }

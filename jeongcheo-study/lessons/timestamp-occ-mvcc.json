@@ -159,6 +159,10 @@
         {
           "en": "So the value read may be the version at the start of the transaction, not the latest one.",
           "ko": "그래서 읽은 값이 최신 값이 아니라 시작 시점의 버전일 수 있다."
+        },
+        {
+          "en": "Depending on the DBMS and isolation level, the snapshot may be taken at the start of each statement instead.",
+          "ko": "DBMS와 격리 수준에 따라 스냅숏의 기준이 트랜잭션이 아니라 문장의 시작일 수도 있다."
         }
       ],
       "key": {"en": "T1 reads v1 while T2 writes v2", "ko": "T1은 v1을 읽고 T2는 v2를 쓴다"},
