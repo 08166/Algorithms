@@ -1,10 +1,7 @@
 {
   "id": "process-state",
   "title": {"en": "Process States and Transitions", "ko": "프로세스 상태와 상태 전이"},
-  "subtitle": {
-    "en": "The five-state process model, its transitions, and the context switch.",
-    "ko": "5-상태 프로세스 모델과 상태 전이, 그리고 문맥 교환"
-  },
+  "subtitle": {"en": "The five-state process model, its transitions, and the context switch.", "ko": "5-상태 프로세스 모델과 상태 전이, 그리고 문맥 교환"},
   "learn": [
     {"en": "Program vs. process, and the PCB", "ko": "프로그램과 프로세스의 차이, PCB"},
     {"en": "The five process states", "ko": "프로세스의 5가지 상태"},
@@ -61,18 +58,11 @@
           "ko": "준비 상태의 프로세스는 CPU를 제외한 모든 자원을 확보한 상태이다. 준비 상태 큐는 일반적으로 PCB의 연결 리스트로 구현한다."
         }
       ],
-      "key": {
-        "en": "Ready: the process is waiting to be assigned to a processor.",
-        "ko": "준비(Ready) 상태: 프로세스가 프로세서에 할당되기를 기다리는 상태"
-      },
+      "key": {"en": "Ready: the process is waiting to be assigned to a processor.", "ko": "준비(Ready) 상태: 프로세스가 프로세서에 할당되기를 기다리는 상태"},
       "metrics": {"music": {"en": "Ready", "ko": "준비"}, "doc": {"en": "Ready", "ko": "준비"}, "event": {"en": "admit", "ko": "승인"}},
       "show": ["new", "ready"],
       "flows": [{"from": "new", "to": "ready", "color": "green"}],
-      "frames": [
-        {"at": {"m": ["new", 0]}},
-        {"at": {"m": ["ready", 2], "t": ["new", 0]}},
-        {"at": {"m": ["ready", 2], "t": ["ready", 1]}}
-      ]
+      "frames": [{"at": {"m": ["new", 0]}}, {"at": {"m": ["ready", 2], "t": ["new", 0]}}, {"at": {"m": ["ready", 2], "t": ["ready", 1]}}]
     },
     {
       "short": {"en": "Dispatch", "ko": "디스패치"},
@@ -92,11 +82,7 @@
         "en": "On each processor core, only one process can be running at any instant.",
         "ko": "각 프로세서 코어에서는 한 순간에 하나의 프로세스만 실행 상태일 수 있다."
       },
-      "metrics": {
-        "music": {"en": "Running", "ko": "실행"},
-        "doc": {"en": "Ready", "ko": "준비"},
-        "event": {"en": "dispatch", "ko": "디스패치"}
-      },
+      "metrics": {"music": {"en": "Running", "ko": "실행"}, "doc": {"en": "Ready", "ko": "준비"}, "event": {"en": "dispatch", "ko": "디스패치"}},
       "show": ["new", "ready", "run"],
       "flows": [{"from": "ready", "to": "run", "color": "green", "label": {"en": "dispatch", "ko": "디스패치"}}],
       "frames": [
@@ -119,11 +105,7 @@
         "en": "Running → Ready is an involuntary transition, caused by a timer interrupt or by the arrival of a higher-priority process.",
         "ko": "실행 → 준비 전이는 타이머 인터럽트나 더 높은 우선순위 프로세스의 도착으로 일어나는 비자발적 전이이다."
       },
-      "metrics": {
-        "music": {"en": "Ready", "ko": "준비"},
-        "doc": {"en": "Running", "ko": "실행"},
-        "event": {"en": "timeout", "ko": "할당 시간 종료"}
-      },
+      "metrics": {"music": {"en": "Ready", "ko": "준비"}, "doc": {"en": "Running", "ko": "실행"}, "event": {"en": "timeout", "ko": "할당 시간 종료"}},
       "show": ["new", "ready", "run"],
       "flows": [{"from": "run", "to": "ready", "color": "orange", "label": {"en": "timeout", "ko": "할당 시간 종료"}}],
       "frames": [
@@ -151,11 +133,7 @@
         "en": "Running → Waiting is a voluntary transition: the process itself gives up the CPU.",
         "ko": "실행 → 대기는 프로세스가 스스로 일으키는 자발적 전이이다. (블록, Block)"
       },
-      "metrics": {
-        "music": {"en": "Running", "ko": "실행"},
-        "doc": {"en": "Waiting", "ko": "대기"},
-        "event": {"en": "block", "ko": "블록"}
-      },
+      "metrics": {"music": {"en": "Running", "ko": "실행"}, "doc": {"en": "Waiting", "ko": "대기"}, "event": {"en": "block", "ko": "블록"}},
       "show": ["new", "ready", "run", "wait"],
       "flows": [{"from": "run", "to": "wait", "color": "red", "label": {"en": "block", "ko": "블록"}}],
       "frames": [
@@ -182,11 +160,7 @@
         "en": "There is no direct transition from Waiting to Running, nor from Ready to Waiting.",
         "ko": "대기 → 실행, 준비 → 대기로의 직접 전이는 존재하지 않는다."
       },
-      "metrics": {
-        "music": {"en": "Running", "ko": "실행"},
-        "doc": {"en": "Ready", "ko": "준비"},
-        "event": {"en": "wakeup", "ko": "웨이크업"}
-      },
+      "metrics": {"music": {"en": "Running", "ko": "실행"}, "doc": {"en": "Ready", "ko": "준비"}, "event": {"en": "wakeup", "ko": "웨이크업"}},
       "show": ["new", "ready", "run", "wait"],
       "flows": [{"from": "wait", "to": "ready", "color": "red", "label": {"en": "wakeup", "ko": "웨이크업"}}],
       "frames": [
@@ -239,11 +213,7 @@
           "ko": "UNIX에서는 부모 프로세스가 wait()를 호출할 때까지 프로세스 테이블 항목이 남으며, 그동안의 프로세스를 좀비 프로세스라고 한다."
         }
       ],
-      "metrics": {
-        "music": {"en": "Terminated", "ko": "종료"},
-        "doc": {"en": "Terminated", "ko": "종료"},
-        "event": {"en": "exit", "ko": "종료"}
-      },
+      "metrics": {"music": {"en": "Terminated", "ko": "종료"}, "doc": {"en": "Terminated", "ko": "종료"}, "event": {"en": "exit", "ko": "종료"}},
       "show": ["new", "ready", "run", "wait", "exit"],
       "flows": [{"from": "run", "to": "exit", "color": "green"}],
       "frames": [
@@ -294,12 +264,7 @@
   "quiz": [
     {
       "q": {"en": "Which state does a process enter when its I/O operation completes?", "ko": "입출력이 완료된 프로세스가 전이하는 상태는?"},
-      "choices": [
-        {"en": "Running", "ko": "실행"},
-        {"en": "Ready", "ko": "준비"},
-        {"en": "Terminated", "ko": "종료"},
-        {"en": "New", "ko": "생성"}
-      ],
+      "choices": [{"en": "Running", "ko": "실행"}, {"en": "Ready", "ko": "준비"}, {"en": "Terminated", "ko": "종료"}, {"en": "New", "ko": "생성"}],
       "answer": 1,
       "why": {
         "en": "Wakeup moves the process from Waiting to Ready. It must be dispatched again before it can run.",
@@ -307,10 +272,7 @@
       }
     },
     {
-      "q": {
-        "en": "Which transition allocates the CPU to a process in the ready queue?",
-        "ko": "준비 상태 큐의 프로세스에 CPU를 할당하는 상태 전이는?"
-      },
+      "q": {"en": "Which transition allocates the CPU to a process in the ready queue?", "ko": "준비 상태 큐의 프로세스에 CPU를 할당하는 상태 전이는?"},
       "choices": [
         {"en": "Block", "ko": "블록(Block)"},
         {"en": "Wakeup", "ko": "웨이크업(Wakeup)"},

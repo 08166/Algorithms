@@ -10,11 +10,11 @@
   ],
   "metrics": [{"id": "m", "label": {"en": "Stage", "ko": "단계"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "mc", "label": {"en": "Machine", "ko": "기계어"}, "color": "gray", "x": -5.2, "y": 2},
-    {"id": "asm", "label": {"en": "Assembly", "ko": "어셈블리어"}, "color": "orange", "x": -2.4, "y": 2},
-    {"id": "cl", "label": {"en": "C", "ko": "C언어"}, "color": "blue", "x": 0.4, "y": 2},
-    {"id": "ja", "label": {"en": "Java", "ko": "자바"}, "color": "green", "x": 3.2, "y": 2},
-    {"id": "py", "label": {"en": "Python", "ko": "파이썬"}, "color": "purple", "x": 6, "y": 2},
+    {"id": "mc", "label": {"en": "Machine", "ko": "기계어"}, "color": "gray", "x": 4.6, "y": 2},
+    {"id": "asm", "label": {"en": "Assembly", "ko": "어셈블리어"}, "color": "orange", "x": 2.3, "y": 2},
+    {"id": "cl", "label": {"en": "C", "ko": "C언어"}, "color": "blue", "x": 0.0, "y": 2},
+    {"id": "ja", "label": {"en": "Java", "ko": "자바"}, "color": "green", "x": -2.3, "y": 2},
+    {"id": "py", "label": {"en": "Python", "ko": "파이썬"}, "color": "purple", "x": -4.6, "y": 2},
     {"id": "src", "label": "hello.c", "color": "blue", "x": -4, "y": 2},
     {"id": "cmp", "label": {"en": "Compiler", "ko": "컴파일러"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "lnk", "label": {"en": "Linker", "ko": "링커"}, "color": "purple", "x": 1.6, "y": 2},
@@ -23,48 +23,72 @@
     {"id": "mn", "label": "main()", "color": "blue", "x": -1.2, "y": 2},
     {"id": "bd", "label": "{ body }", "color": "orange", "x": 1.6, "y": 2},
     {"id": "rt", "label": "return 0;", "color": "green", "x": 4.4, "y": 2},
-    {"id": "v1", "label": "total_1", "color": "green", "x": -3, "y": 1.5},
-    {"id": "v2", "label": "_count", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "v3", "label": "2nd", "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "v4", "label": "int", "color": "red", "x": 3.8, "y": 1.5}
+    {"id": "v1", "label": "total_1", "color": "green", "x": -3.9, "y": 2},
+    {"id": "v2", "label": "_count", "color": "green", "x": -1.3, "y": 2},
+    {"id": "v3", "label": "2nd", "color": "red", "x": 1.3, "y": 2},
+    {"id": "v4", "label": "int", "color": "red", "x": 3.9, "y": 2},
+    {"id": "n4_ok", "label": {"en": "Allowed", "ko": "사용 가능"}, "color": "green", "x": -2.4, "y": 6.4},
+    {"id": "n4_no", "label": {"en": "Error", "ko": "오류"}, "color": "red", "x": 2.4, "y": 6.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "blue"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "blue"},
+    {"id": "t1_1", "label": "a + 1", "color": "orange"},
+    {"id": "t1_2", "label": "a + 1", "color": "green"},
+    {"id": "t1_3", "label": "a + 1", "color": "green"},
+    {"id": "t4_1", "label": "total_1", "color": "orange"},
+    {"id": "t4_2", "label": "_count", "color": "orange"},
+    {"id": "t4_3", "label": "2nd", "color": "red"},
+    {"id": "t4_4", "label": "int", "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Levels", "ko": "언어 수준"},
       "kind": "idea",
       "title": {"en": "Low-level and high-level languages", "ko": "저급 언어와 고급 언어"},
       "body": [
+        {"en": "Low-level languages are close to the hardware.", "ko": "저급 언어는 하드웨어에 가까운 언어이다."},
+        {"en": "Machine code :: written in 0 and 1", "ko": "기계어 :: 0과 1로 나타낸다"},
+        {"en": "Assembly :: machine code written with symbols", "ko": "어셈블리어 :: 기계어를 기호로 바꾸어 나타낸다"},
         {
-          "en": "Low-level languages are close to the hardware: machine language uses 0 and 1, and assembly language uses symbols for them.",
-          "ko": "저급 언어는 하드웨어에 가까운 언어이다. 기계어는 0과 1로, 어셈블리어는 이를 기호로 바꾸어 나타낸다."
+          "en": "High-level languages are close to human language, so they must be translated into machine code.",
+          "ko": "고급 언어는 사람의 언어에 가깝다. 그래서 기계어로 번역해야 실행된다."
         },
         {
-          "en": "High-level languages are close to human language and need translation. C is one, yet it can handle memory addresses directly.",
-          "ko": "고급 언어는 사람의 언어에 가깝고 번역이 필요하다. C언어는 고급 언어이면서도 메모리 주소를 직접 다룰 수 있다."
+          "en": "C is a high-level language, but it can also handle memory addresses directly.",
+          "ko": "C언어는 고급 언어이면서도 메모리 주소를 직접 다룰 수 있다."
         }
       ],
       "key": {"en": "Low-level: machine, assembly", "ko": "저급 언어는 기계어와 어셈블리어"},
       "metrics": {"key": {"en": "Level", "ko": "언어 수준"}},
       "show": ["mc", "asm", "cl", "ja", "py"],
+      "flows": [
+        {"from": "cl", "to": "asm", "color": "orange"},
+        {"from": "asm", "to": "mc", "color": "orange"},
+        {"from": "ja", "to": "mc", "color": "green"},
+        {"from": "py", "to": "mc", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"mc": {"en": "0 and 1", "ko": "0과 1"}}},
-        {"notes": {"mc": {"en": "0 and 1", "ko": "0과 1"}, "asm": {"en": "symbols", "ko": "기호"}}},
+        {"at": {"t1_1": ["cl", 0], "t1_2": ["ja", 0], "t1_3": ["py", 0]}},
         {
-          "notes": {
-            "mc": {"en": "0 and 1", "ko": "0과 1"},
-            "asm": {"en": "symbols", "ko": "기호"},
-            "cl": {"en": "pointers too", "ko": "포인터도 지원"}
-          }
+          "at": {"t1_1": ["asm", 0], "t1_2": ["ja", 0], "t1_3": ["py", 0]},
+          "notes": {"asm": {"en": "symbols", "ko": "기호"}},
+          "labels": {"t1_1": "ADD A, 1"}
         },
         {
+          "at": {"t1_1": ["mc", 0], "t1_2": ["mc", 0], "t1_3": ["py", 0]},
+          "notes": {"asm": {"en": "symbols", "ko": "기호"}, "mc": {"en": "0 and 1", "ko": "0과 1"}},
+          "labels": {"t1_1": "0110 0011", "t1_2": "0110 0011"}
+        },
+        {
+          "at": {"t1_1": ["mc", 0], "t1_2": ["mc", 0], "t1_3": ["mc", 0]},
           "notes": {
-            "mc": {"en": "0 and 1", "ko": "0과 1"},
             "asm": {"en": "symbols", "ko": "기호"},
+            "mc": {"en": "0 and 1", "ko": "0과 1"},
             "cl": {"en": "pointers too", "ko": "포인터도 지원"},
             "ja": {"en": "near human", "ko": "사람에 가까움"},
             "py": {"en": "near human", "ko": "사람에 가까움"}
-          }
+          },
+          "labels": {"t1_1": "0110 0011", "t1_2": "0110 0011", "t1_3": "0110 0011"}
         }
       ]
     },
@@ -131,25 +155,32 @@
       "kind": "recap",
       "title": {"en": "Rules for variable names", "ko": "변수명 작성 규칙"},
       "body": [
+        {"en": "Allowed :: letters, digits, and the underscore (_)", "ko": "쓸 수 있는 것 :: 영문 대소문자, 숫자, 밑줄(_)"},
         {
-          "en": "Letters, digits, and underscores can be mixed, but a name cannot start with a digit.",
-          "ko": "영문 대소문자, 숫자, 밑줄(_)을 섞어 쓸 수 있지만 숫자로 시작할 수 없다."
+          "en": "Not allowed :: starting with a digit, spaces, reserved words such as int, for, and return",
+          "ko": "쓸 수 없는 것 :: 숫자로 시작하는 이름, 공백, int, for, return 같은 예약어"
         },
         {
-          "en": "Spaces and reserved words such as int, for, and return are not allowed. Hungarian notation puts the data type at the front of the name, as in iCount.",
-          "ko": "공백과 int, for, return 같은 예약어는 쓸 수 없다. 헝가리안 표기법은 iCount처럼 이름 앞에 자료형을 붙인다."
+          "en": "Hungarian notation :: puts the data type in front of the name, as in iCount",
+          "ko": "헝가리안 표기법 :: iCount처럼 이름 앞에 자료형을 붙인다"
         }
       ],
       "key": {"en": "No leading digit, no space, no reserved word", "ko": "숫자로 시작, 공백, 예약어는 안 된다"},
       "metrics": {"key": {"en": "Identifier", "ko": "식별자"}},
-      "show": ["v1", "v2", "v3", "v4"],
+      "show": ["v1", "v2", "v3", "v4", "n4_ok", "n4_no"],
+      "flows": [
+        {"from": "v1", "to": "n4_ok", "color": "green"},
+        {"from": "v2", "to": "n4_ok", "color": "green"},
+        {"from": "v3", "to": "n4_no", "color": "red"},
+        {"from": "v4", "to": "n4_no", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"v1": {"en": "valid", "ko": "가능"}}},
-        {"notes": {"v1": {"en": "valid", "ko": "가능"}, "v2": {"en": "valid", "ko": "가능"}}},
+        {"at": {"t4_1": ["v1", 0], "t4_2": ["v2", 0], "t4_3": ["v3", 0], "t4_4": ["v4", 0]}},
+        {"at": {"t4_1": ["n4_ok", -0.45], "t4_2": ["v2", 0], "t4_3": ["v3", 0], "t4_4": ["v4", 0]}},
+        {"at": {"t4_1": ["n4_ok", -0.45], "t4_2": ["n4_ok", 0.45], "t4_3": ["v3", 0], "t4_4": ["v4", 0]}},
+        {"at": {"t4_1": ["n4_ok", -0.45], "t4_2": ["n4_ok", 0.45], "t4_3": ["n4_no", -0.45], "t4_4": ["v4", 0]}},
         {
-          "notes": {"v1": {"en": "valid", "ko": "가능"}, "v2": {"en": "valid", "ko": "가능"}, "v3": {"en": "starts with 2", "ko": "숫자로 시작"}}
-        },
-        {
+          "at": {"t4_1": ["n4_ok", -0.45], "t4_2": ["n4_ok", 0.45], "t4_3": ["n4_no", -0.45], "t4_4": ["n4_no", 0.45]},
           "notes": {
             "v1": {"en": "valid", "ko": "가능"},
             "v2": {"en": "valid", "ko": "가능"},

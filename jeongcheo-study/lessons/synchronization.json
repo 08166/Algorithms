@@ -19,7 +19,12 @@
     {"id": "cs", "label": {"en": "Critical Section", "ko": "임계 구역"}, "color": "green", "x": 4, "y": 2},
     {"id": "q", "label": {"en": "Wait Queue", "ko": "대기 큐"}, "color": "blue", "x": 0.5, "y": 5}
   ],
-  "tokens": [{"id": "a", "label": "P1", "color": "orange"}, {"id": "b", "label": "P2", "color": "purple"}],
+  "tokens": [
+    {"id": "a", "label": "P1", "color": "orange"},
+    {"id": "b", "label": "P2", "color": "purple"},
+    {"id": "t7_1", "label": "P1", "color": "orange"},
+    {"id": "t7_2", "label": "P2", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Race condition", "ko": "경쟁 상태"},
@@ -116,10 +121,7 @@
           "ko": "P2는 블록되어 CPU 시간을 소비하지 않는다. 큐가 없다면 S를 반복 검사해야 하며, 이를 바쁜 대기(Busy Waiting)라고 한다."
         }
       ],
-      "key": {
-        "en": "When S is negative, its magnitude is the number of waiting processes.",
-        "ko": "S가 음수일 때 그 절댓값은 대기 중인 프로세스의 수이다."
-      },
+      "key": {"en": "When S is negative, its magnitude is the number of waiting processes.", "ko": "S가 음수일 때 그 절댓값은 대기 중인 프로세스의 수이다."},
       "metrics": {"s": "0 → −1", "c": "5", "st": {"en": "P2 blocked", "ko": "P2 대기"}},
       "show": ["p1", "p2", "sem", "cs", "q"],
       "flows": [{"from": "p2", "to": "sem", "color": "purple", "label": "P(S)"}, {"from": "sem", "to": "q", "color": "purple"}],
@@ -187,9 +189,10 @@
       "title": {"en": "Mutual-exclusion techniques", "ko": "상호배제 기법"},
       "body": [
         {
-          "en": "Software: Dekker's algorithm, Peterson's algorithm, and Lamport's bakery algorithm. Hardware: test-and-set and swap instructions.",
-          "ko": "소프트웨어 기법: 데커(Dekker) 알고리즘, 피터슨(Peterson) 알고리즘, 램포트(Lamport)의 빵집 알고리즘. 하드웨어 기법: Test-and-Set, Swap 명령어"
+          "en": "Software :: Dekker's algorithm, Peterson's algorithm, and Lamport's bakery algorithm.",
+          "ko": "소프트웨어 기법 :: 데커(Dekker) 알고리즘, 피터슨(Peterson) 알고리즘, 램포트(Lamport)의 빵집 알고리즘."
         },
+        {"en": "Hardware :: test-and-set and swap instructions.", "ko": "하드웨어 기법 :: Test-and-Set, Swap 명령어"},
         {
           "en": "Operating systems and languages build semaphores and monitors on top of these primitives.",
           "ko": "운영체제와 프로그래밍 언어는 이러한 기법을 바탕으로 세마포어와 모니터를 제공한다."
@@ -207,7 +210,19 @@
         {"from": "sem", "to": "cs", "color": "green"},
         {"from": "sem", "to": "q", "color": "blue"}
       ],
-      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}]
+      "frames": [
+        {"at": {"t7_1": ["p1", 0], "t7_2": ["p2", 0]}},
+        {"at": {"t7_1": ["sem", 0], "t7_2": ["p2", 0]}, "labels": {"t7_1": "S: 1 → 0"}},
+        {
+          "at": {"t7_1": ["cs", 0], "t7_2": ["sem", 0]},
+          "notes": {"cs": {"en": "enters", "ko": "진입"}},
+          "labels": {"t7_2": "S = 0"}
+        },
+        {
+          "at": {"t7_1": ["cs", 0], "t7_2": ["q", 0]},
+          "notes": {"cs": {"en": "enters", "ko": "진입"}, "q": {"en": "waits", "ko": "대기"}}
+        }
+      ]
     }
   ],
   "quiz": [
@@ -224,10 +239,7 @@
       }
     },
     {
-      "q": {
-        "en": "Which is NOT a requirement for a solution to the critical-section problem?",
-        "ko": "임계 구역 문제의 해결 조건이 아닌 것은?"
-      },
+      "q": {"en": "Which is NOT a requirement for a solution to the critical-section problem?", "ko": "임계 구역 문제의 해결 조건이 아닌 것은?"},
       "choices": [
         {"en": "Mutual exclusion", "ko": "상호배제"},
         {"en": "Progress", "ko": "진행"},
@@ -235,10 +247,7 @@
         {"en": "Hold and wait", "ko": "점유 및 대기"}
       ],
       "answer": 3,
-      "why": {
-        "en": "Hold and wait is one of the four necessary conditions for deadlock.",
-        "ko": "점유 및 대기는 교착상태의 필요 조건 중 하나이다."
-      }
+      "why": {"en": "Hold and wait is one of the four necessary conditions for deadlock.", "ko": "점유 및 대기는 교착상태의 필요 조건 중 하나이다."}
     }
   ]
 }

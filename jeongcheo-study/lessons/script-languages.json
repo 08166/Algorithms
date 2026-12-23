@@ -18,20 +18,44 @@
     {"id": "c1", "label": {"en": "Browser", "ko": "브라우저"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "c2", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "c3", "label": {"en": "Script", "ko": "스크립트"}, "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "d1", "label": "ASP", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "d2", "label": "JSP", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "d3", "label": "PHP", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "d4", "label": "Python", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "d1", "label": "ASP", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "d2", "label": "JSP", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "d3", "label": "PHP", "color": "purple", "x": 1.3, "y": 2},
+    {"id": "d4", "label": "Python", "color": "green", "x": 3.9, "y": 2},
     {"id": "e1", "label": "==", "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "e2", "label": "===", "color": "orange", "x": 2.4, "y": 1.8},
     {"id": "f1", "label": "<>", "color": "blue", "x": -4, "y": 2},
     {"id": "f2", "label": "!==", "color": "orange", "x": -1.2, "y": 2},
     {"id": "f3", "label": "xor", "color": "purple", "x": 1.6, "y": 2},
     {"id": "f4", "label": "@", "color": "gray", "x": 4.4, "y": 2},
-    {"id": "g1", "label": "JavaScript", "color": "orange", "x": -2.4, "y": 1.8},
-    {"id": "g2", "label": "VBScript", "color": "gray", "x": 2.4, "y": 1.8}
+    {"id": "g1", "label": "JavaScript", "color": "orange", "x": 0.0, "y": -1.0},
+    {"id": "g2", "label": "VBScript", "color": "gray", "x": 0.0, "y": 5.4},
+    {"id": "n2_e", "label": {"en": "Run", "ko": "실행"}, "color": "gray", "x": 0.0, "y": 5.6},
+    {"id": "n4_back", "label": {"en": "Request", "ko": "요청"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n4_front", "label": {"en": "HTML page", "ko": "HTML 화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n5_src", "label": "5 ? \"5\"", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Expression", "ko": "식"}, "color": "gray", "x": 0.2, "y": -1},
+    {"id": "n7_s", "label": {"en": "Server", "ko": "서버"}, "color": "gray", "x": -3.4, "y": -1.0},
+    {"id": "n7_b", "label": "Chrome, Edge", "color": "blue", "x": 3.4, "y": -1.0},
+    {"id": "n7_i", "label": {"en": "Old IE", "ko": "옛 IE"}, "color": "gray", "x": 3.4, "y": 5.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "run", "ko": "실행"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "run", "ko": "실행"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "edit", "ko": "고침"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "edit", "ko": "고침"}, "color": "blue"},
+    {"id": "t4_1", "label": "/a.asp", "color": "orange"},
+    {"id": "t4_2", "label": "/a.jsp", "color": "orange"},
+    {"id": "t4_3", "label": "/a.php", "color": "orange"},
+    {"id": "t4_4", "label": "/a.py", "color": "orange"},
+    {"id": "t5_1", "label": "5, \"5\"", "color": "orange"},
+    {"id": "t5_2", "label": "int, string", "color": "red"},
+    {"id": "t6_1", "label": "5 <> 3", "color": "orange"},
+    {"id": "t6_2", "label": "5 !== \"5\"", "color": "orange"},
+    {"id": "t6_3", "label": "true xor true", "color": "orange"},
+    {"id": "t6_4", "label": "@file(\"x\")", "color": "orange"},
+    {"id": "t7_1", "label": "app.js", "color": "orange"},
+    {"id": "t7_2", "label": "a.vbs", "color": "gray"}
+  ],
   "steps": [
     {
       "short": {"en": "Run", "ko": "실행"},
@@ -73,10 +97,20 @@
       ],
       "key": {"en": "No compile step, lower speed", "ko": "컴파일은 없고 속도는 느리다"},
       "metrics": {"k": {"en": "Speed", "ko": "실행 속도"}},
-      "show": ["b1", "b2"],
+      "show": ["b1", "b2", "n2_e"],
+      "flows": [{"from": "b1", "to": "n2_e", "color": "orange"}, {"from": "b2", "to": "n2_e", "color": "blue"}],
       "frames": [
-        {"notes": {"b1": {"en": "no build", "ko": "빌드 없음"}}},
-        {"notes": {"b1": {"en": "no build", "ko": "빌드 없음"}, "b2": {"en": "faster", "ko": "더 빠름"}}}
+        {"at": {"t2_1": ["b1", 0], "t2_2": ["b2", 0]}},
+        {"at": {"t2_1": ["n2_e", -0.45], "t2_2": ["b2", 0]}, "labels": {"t2_1": {"en": "seen at once", "ko": "바로 확인"}}},
+        {
+          "at": {"t2_1": ["n2_e", -0.45], "t2_2": ["b2", 0]},
+          "labels": {"t2_1": {"en": "seen at once", "ko": "바로 확인"}, "t2_2": {"en": "compile", "ko": "컴파일"}}
+        },
+        {
+          "at": {"t2_1": ["n2_e", -0.45], "t2_2": ["n2_e", 0.45]},
+          "notes": {"b1": {"en": "no build", "ko": "빌드 없음"}, "b2": {"en": "faster", "ko": "더 빠름"}},
+          "labels": {"t2_1": {"en": "seen at once", "ko": "바로 확인"}, "t2_2": {"en": "runs faster", "ko": "더 빠르게 실행"}}
+        }
       ]
     },
     {
@@ -112,29 +146,75 @@
       "kind": "idea",
       "title": "ASP, JSP, PHP, Python",
       "body": [
+        {"en": "ASP :: made by Microsoft. Runs on IIS for Windows", "ko": "ASP :: Microsoft가 만들었다. Windows의 IIS에서 동작한다"},
         {
-          "en": "ASP is from Microsoft and runs on Windows with IIS. JSP is based on Java, runs in a servlet container such as Tomcat, and works on many operating systems.",
-          "ko": "ASP는 Microsoft가 만들었고 Windows의 IIS에서 동작한다. JSP는 Java 기반이며 Tomcat 같은 서블릿 컨테이너에서 실행되고 여러 운영체제에서 쓸 수 있다."
+          "en": "JSP :: based on Java. Runs in a servlet container such as Tomcat, on many operating systems",
+          "ko": "JSP :: Java 기반이다. Tomcat 같은 서블릿 컨테이너에서 실행되고 여러 운영체제에서 쓸 수 있다"
         },
         {
-          "en": "PHP is open source, is written inside HTML, and works well with MySQL. Python is an object-oriented interpreted language used for the web and much more.",
-          "ko": "PHP는 오픈 소스이고 HTML 안에 넣어 쓰며 MySQL과 잘 연동된다. Python은 웹을 비롯해 여러 분야에 쓰는 객체지향 인터프리터 언어이다."
+          "en": "PHP :: open source. Written inside HTML and works well with MySQL",
+          "ko": "PHP :: 오픈 소스이다. HTML 안에 넣어 쓰며 MySQL과 잘 연동된다"
+        },
+        {
+          "en": "Python :: an object-oriented interpreted language used in many fields, including the web",
+          "ko": "Python :: 웹을 비롯해 여러 분야에 쓰는 객체지향 인터프리터 언어이다"
         }
       ],
       "key": {"en": "ASP: Windows. JSP: Java.", "ko": "ASP는 Windows, JSP는 Java"},
       "metrics": {"key": {"en": "Server side", "ko": "서버 측"}},
-      "show": ["d1", "d2", "d3", "d4"],
+      "show": ["d1", "d2", "d3", "d4", "n4_back", "n4_front"],
+      "flows": [
+        {"from": "n4_back", "to": "d1", "color": "blue"},
+        {"from": "d1", "to": "n4_front", "color": "blue"},
+        {"from": "n4_back", "to": "d2", "color": "orange"},
+        {"from": "d2", "to": "n4_front", "color": "orange"},
+        {"from": "n4_back", "to": "d3", "color": "purple"},
+        {"from": "d3", "to": "n4_front", "color": "purple"},
+        {"from": "n4_back", "to": "d4", "color": "green"},
+        {"from": "d4", "to": "n4_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"d1": "Windows, IIS"}},
-        {"notes": {"d1": "Windows, IIS", "d2": "Java, Tomcat"}},
-        {"notes": {"d1": "Windows, IIS", "d2": "Java, Tomcat", "d3": {"en": "in HTML", "ko": "HTML에 삽입"}}},
         {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]},
+          "notes": {"d1": "Windows, IIS"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["d2", 0], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]},
+          "notes": {"d1": "Windows, IIS", "d2": "Java, Tomcat"},
+          "labels": {"t4_1": "HTML"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.5999999999999996], "t4_3": ["d3", 0], "t4_4": ["n4_back", 7.8]},
+          "notes": {"d1": "Windows, IIS", "d2": "Java, Tomcat", "d3": {"en": "in HTML", "ko": "HTML에 삽입"}},
+          "labels": {"t4_1": "HTML", "t4_2": "HTML"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.5999999999999996], "t4_3": ["n4_front", 5.2], "t4_4": ["d4", 0]},
           "notes": {
             "d1": "Windows, IIS",
             "d2": "Java, Tomcat",
             "d3": {"en": "in HTML", "ko": "HTML에 삽입"},
             "d4": {"en": "general", "ko": "범용"}
-          }
+          },
+          "labels": {"t4_1": "HTML", "t4_2": "HTML", "t4_3": "HTML"}
+        },
+        {
+          "at": {
+            "t4_1": ["n4_front", 0],
+            "t4_2": ["n4_front", 2.5999999999999996],
+            "t4_3": ["n4_front", 5.2],
+            "t4_4": ["n4_front", 7.8]
+          },
+          "notes": {
+            "d1": "Windows, IIS",
+            "d2": "Java, Tomcat",
+            "d3": {"en": "in HTML", "ko": "HTML에 삽입"},
+            "d4": {"en": "general", "ko": "범용"}
+          },
+          "labels": {"t4_1": "HTML", "t4_2": "HTML", "t4_3": "HTML", "t4_4": "HTML"}
         }
       ]
     },
@@ -154,11 +234,20 @@
       ],
       "key": {"en": "===: value and type", "ko": "===는 값과 자료형을 모두 비교"},
       "metrics": {"key": "==, ==="},
-      "show": ["e1", "e2"],
+      "show": ["e1", "e2", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "e1", "color": "blue"}, {"from": "n5_src", "to": "e2", "color": "orange"}],
       "frames": [
-        {"notes": {"e1": "5 == \"5\""}},
-        {"notes": {"e1": {"en": "true", "ko": "참"}}},
-        {"notes": {"e1": {"en": "true", "ko": "참"}, "e2": {"en": "false", "ko": "거짓"}}}
+        {"at": {"t5_1": ["n5_src", -0.45], "t5_2": ["n5_src", 0.45]}},
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["n5_src", 0.45]},
+          "notes": {"e1": {"en": "match the type first", "ko": "자료형을 맞춤"}},
+          "labels": {"t5_1": "5, 5"}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0]},
+          "notes": {"e1": {"en": "match the type first", "ko": "자료형을 맞춤"}, "e2": {"en": "false", "ko": "거짓"}},
+          "labels": {"t5_1": "true", "t5_2": "false"}
+        }
       ]
     },
     {
@@ -166,35 +255,51 @@
       "kind": "idea",
       "title": {"en": "Operators that differ from C", "ko": "C와 다른 PHP 연산자"},
       "body": [
-        {
-          "en": "<> means the same as !=, and !== is true when the value or the type differs. ** is the power operator.",
-          "ko": "<>는 !=와 같은 뜻이고, !==는 값이나 자료형이 다르면 참이다. **는 거듭제곱이다."
-        },
-        {
-          "en": "xor is true when exactly one side is true. Putting @ before an expression hides its error message.",
-          "ko": "xor는 한쪽만 참일 때 참이다. 식 앞에 @를 붙이면 그 식의 오류 메시지를 숨긴다."
-        }
+        {"en": "<> :: same as !=", "ko": "<> :: !=와 같은 뜻이다"},
+        {"en": "!== :: true when the value or the type differs", "ko": "!== :: 값이나 자료형이 다르면 참이다"},
+        {"en": "xor :: true when only one side is true", "ko": "xor :: 한쪽만 참일 때 참이다"},
+        {"en": "@ :: hides the error message of the expression", "ko": "@ :: 식 앞에 붙이면 그 식의 오류 메시지를 숨긴다"},
+        {"en": "** :: power", "ko": "** :: 거듭제곱이다"}
       ],
       "key": {"en": "@ hides error messages", "ko": "@는 오류 메시지를 숨긴다"},
       "metrics": {"key": "<>, !==, xor, @"},
-      "show": ["f1", "f2", "f3", "f4"],
+      "show": ["f1", "f2", "f3", "f4", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "f1", "color": "blue"},
+        {"from": "n6_src", "to": "f2", "color": "orange"},
+        {"from": "n6_src", "to": "f3", "color": "purple"},
+        {"from": "n6_src", "to": "f4", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"f1": {"en": "same as !=", "ko": "!=와 같음"}}},
-        {"notes": {"f1": {"en": "same as !=", "ko": "!=와 같음"}, "f2": {"en": "or type", "ko": "자료형도"}}},
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
         {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"f1": {"en": "same as !=", "ko": "!=와 같음"}},
+          "labels": {"t6_1": "true"}
+        },
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"f1": {"en": "same as !=", "ko": "!=와 같음"}, "f2": {"en": "or type", "ko": "자료형도"}},
+          "labels": {"t6_1": "true", "t6_2": "true"}
+        },
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0], "t6_3": ["f3", 0], "t6_4": ["n6_src", 1.12]},
           "notes": {
             "f1": {"en": "same as !=", "ko": "!=와 같음"},
             "f2": {"en": "or type", "ko": "자료형도"},
             "f3": {"en": "only one", "ko": "한쪽만 참"}
-          }
+          },
+          "labels": {"t6_1": "true", "t6_2": "true", "t6_3": "false"}
         },
         {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0], "t6_3": ["f3", 0], "t6_4": ["f4", 0]},
           "notes": {
             "f1": {"en": "same as !=", "ko": "!=와 같음"},
             "f2": {"en": "or type", "ko": "자료형도"},
             "f3": {"en": "only one", "ko": "한쪽만 참"},
             "f4": {"en": "hide error", "ko": "오류 숨김"}
-          }
+          },
+          "labels": {"t6_1": "true", "t6_2": "true", "t6_3": "false", "t6_4": {"en": "no message", "ko": "메시지 없음"}}
         }
       ]
     },
@@ -214,8 +319,27 @@
       ],
       "key": {"en": "Client side: JavaScript, VBScript", "ko": "클라이언트 측은 JavaScript, VBScript"},
       "metrics": {"key": {"en": "Browser", "ko": "브라우저"}},
-      "show": ["g1", "g2"],
-      "frames": [{"notes": {"g1": "let, const"}}, {"notes": {"g1": "let, const", "g2": {"en": "IE only", "ko": "IE 전용"}}}]
+      "show": ["g1", "g2", "n7_s", "n7_b", "n7_i"],
+      "flows": [
+        {"from": "n7_s", "to": "g1", "color": "orange"},
+        {"from": "g1", "to": "n7_b", "color": "blue"},
+        {"from": "n7_s", "to": "g2", "color": "gray"},
+        {"from": "g2", "to": "n7_i", "color": "gray"}
+      ],
+      "frames": [
+        {"at": {"t7_1": ["n7_s", -0.45], "t7_2": ["n7_s", 0.45]}},
+        {"at": {"t7_1": ["g1", 0], "t7_2": ["n7_s", 0.45]}, "notes": {"g1": "let, const"}},
+        {
+          "at": {"t7_1": ["n7_b", 0], "t7_2": ["g2", 0]},
+          "notes": {"g1": "let, const", "g2": {"en": "IE only", "ko": "IE 전용"}},
+          "labels": {"t7_1": {"en": "runs", "ko": "실행됨"}}
+        },
+        {
+          "at": {"t7_1": ["n7_b", 0], "t7_2": ["n7_i", 0]},
+          "notes": {"g1": "let, const", "g2": {"en": "IE only", "ko": "IE 전용"}},
+          "labels": {"t7_1": {"en": "runs", "ko": "실행됨"}, "t7_2": {"en": "runs", "ko": "실행됨"}}
+        }
+      ]
     }
   ],
   "quiz": [

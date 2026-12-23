@@ -15,12 +15,15 @@
     {"id": "s3b", "label": {"en": "New block", "ko": "새 블록"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s3c", "label": {"en": "Block", "ko": "기존 블록"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "s4a", "label": {"en": "Static", "ko": "정적"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s4b", "label": {"en": "Dynamic", "ko": "동적"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "s4b", "label": {"en": "Dynamic", "ko": "동적"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "1,000 inserts", "ko": "1,000건 삽입"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"},
     {"id": "t2", "label": "37", "color": "orange"},
-    {"id": "t3", "label": {"en": "split", "ko": "분할"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "new rows", "ko": "새 레코드"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "new rows", "ko": "새 레코드"}, "color": "green"}
   ],
   "steps": [
     {
@@ -110,8 +113,21 @@
       ],
       "key": {"en": "Static: ISAM. Dynamic: VSAM.", "ko": "정적은 ISAM, 동적은 VSAM"},
       "metrics": {"k": {"en": "example", "ko": "예"}},
-      "show": ["s4a", "s4b"],
-      "frames": [{"notes": {"s4a": "ISAM"}}, {"notes": {"s4a": "ISAM", "s4b": "VSAM"}}]
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "blue"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
+      "frames": [
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 0]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0]},
+          "notes": {"s4a": "ISAM"},
+          "labels": {"t4_1": {"en": "piles up outside", "ko": "바깥에 쌓임"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4a": "ISAM", "s4b": "VSAM"},
+          "labels": {"t4_1": {"en": "piles up outside", "ko": "바깥에 쌓임"}, "t4_2": {"en": "splits by itself", "ko": "스스로 나뉨"}}
+        }
+      ]
     }
   ],
   "quiz": [

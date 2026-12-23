@@ -369,6 +369,12 @@ mod tests {
                     for n in f.notes.keys() {
                         assert!(s.show.contains(n), "{at}: 말풍선 블록 {n} 이 화면에 없음");
                     }
+                    for t in f.labels.keys() {
+                        assert!(f.at.contains_key(t), "{at}: 글자를 바꿀 토큰 {t} 이 장면에 없음");
+                    }
+                    for m in f.metrics.keys() {
+                        assert!(l.metrics.iter().any(|x| &x.id == m), "{at}: 지표 {m} 없음");
+                    }
                     assert!(f.bars <= s.gantt.len(), "{at}: 막대 개수 초과");
                 }
                 for f in &s.flows {

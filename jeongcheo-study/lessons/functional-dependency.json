@@ -28,14 +28,18 @@
     {"id": "s6c", "label": {"en": "Transitive", "ko": "이행"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s7a", "label": "A → BC", "color": "blue", "x": 0, "y": 0},
     {"id": "s7b", "label": "A → B", "color": "orange", "x": 3.4, "y": 0},
-    {"id": "s7c", "label": "A → C", "color": "green", "x": 0, "y": 3.4}
+    {"id": "s7c", "label": "A → C", "color": "green", "x": 0, "y": 3.4},
+    {"id": "n6_src", "label": {"en": "Known", "ko": "아는 것"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": "2701", "color": "orange"},
     {"id": "t2", "label": {"en": "key", "ko": "키"}, "color": "orange"},
     {"id": "t3", "label": "P7", "color": "orange"},
     {"id": "t4", "label": "A", "color": "orange"},
-    {"id": "t5", "label": {"en": "split", "ko": "분해"}, "color": "orange"}
+    {"id": "t5", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
+    {"id": "t6_1", "label": {"en": "(No., name)", "ko": "(학번, 이름)"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "No. → name", "ko": "학번 → 이름"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "No. → dept → office", "ko": "학번 → 학과 → 사무실"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -139,8 +143,8 @@
       "title": {"en": "Obvious and harmless", "ko": "당연해서 해가 없다"},
       "body": [
         {
-          "en": "Trivial (non-functional) dependency: the dependent is included in the determinant.",
-          "ko": "비함수적(자명한, Trivial) 종속은 종속자가 결정자에 포함된 것이다."
+          "en": "A trivial functional dependency is one whose dependent is included in the determinant. Exam material also calls it non-functional.",
+          "ko": "자명한(Trivial) 함수 종속은 종속자가 결정자에 포함된 것이다. 시험에서는 비함수적 종속이라고도 부른다."
         },
         {
           "en": "{customer no., product no.} → customer no. is always true, so it does not affect normalization.",
@@ -172,11 +176,33 @@
       ],
       "key": {"en": "Armstrong's three basic rules", "ko": "암스트롱의 기본 규칙 세 가지"},
       "metrics": {"key": {"en": "Axioms", "ko": "추론 규칙"}},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "orange"},
+        {"from": "n6_src", "to": "s6c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s6a": "A ⊇ B"}},
-        {"notes": {"s6a": "A ⊇ B", "s6b": "AC → BC"}},
-        {"notes": {"s6a": "A ⊇ B", "s6b": "AC → BC", "s6c": "A → C"}}
+        {"at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"s6a": "A ⊇ B"},
+          "labels": {"t6_1": {"en": "→ No.", "ko": "→ 학번"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"s6a": "A ⊇ B", "s6b": "AC → BC"},
+          "labels": {"t6_1": {"en": "→ No.", "ko": "→ 학번"}, "t6_2": {"en": "+ course both sides", "ko": "양쪽에 + 과목"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]},
+          "notes": {"s6a": "A ⊇ B", "s6b": "AC → BC", "s6c": "A → C"},
+          "labels": {
+            "t6_1": {"en": "→ No.", "ko": "→ 학번"},
+            "t6_2": {"en": "+ course both sides", "ko": "양쪽에 + 과목"},
+            "t6_3": {"en": "No. → office", "ko": "학번 → 사무실"}
+          }
+        }
       ]
     },
     {

@@ -23,7 +23,9 @@
   "tokens": [
     {"id": "p", "label": "Packet", "color": "orange"},
     {"id": "h", "label": "LSA", "color": "purple"},
-    {"id": "v", "label": "LSA", "color": "purple"}
+    {"id": "v", "label": "LSA", "color": "purple"},
+    {"id": "t7_1", "label": "RIP", "color": "orange"},
+    {"id": "t7_2", "label": "OSPF", "color": "green"}
   ],
   "steps": [
     {
@@ -66,12 +68,20 @@
       "title": {"en": "Routing strategies", "ko": "경로 제어 전략"},
       "body": [
         {
-          "en": "Fixed routing (static): the paths are decided in advance and do not change with traffic or failures. Adaptive routing (dynamic): the paths follow the current state of the network.",
-          "ko": "고정 경로 제어(Fixed, 정적): 경로를 미리 정해 두며, 트래픽이나 장애에 따라 바꾸지 않는다. 적응 경로 제어(Adaptive, 동적): 통신망의 상태에 맞추어 경로를 바꾼다."
+          "en": "Fixed routing (static) :: the paths are decided in advance and do not change with traffic or failures.",
+          "ko": "고정 경로 제어(Fixed, 정적) :: 경로를 미리 정해 두며, 트래픽이나 장애에 따라 바꾸지 않는다."
         },
         {
-          "en": "Flooding: a node copies the packet to every link except the one it came from. Random routing: a node forwards it to one link chosen at random.",
-          "ko": "플러딩(Flooding): 패킷이 들어온 회선을 뺀 모든 회선으로 복사해 보낸다. 임의 경로 제어(Random): 회선 하나를 무작위로 골라 보낸다."
+          "en": "Adaptive routing (dynamic) :: the paths follow the current state of the network.",
+          "ko": "적응 경로 제어(Adaptive, 동적) :: 통신망의 상태에 맞추어 경로를 바꾼다."
+        },
+        {
+          "en": "Flooding :: a node copies the packet to every link except the one it came from.",
+          "ko": "플러딩(Flooding) :: 패킷이 들어온 회선을 뺀 모든 회선으로 복사해 보낸다."
+        },
+        {
+          "en": "Random routing :: a node forwards it to one link chosen at random.",
+          "ko": "임의 경로 제어(Random) :: 회선 하나를 무작위로 골라 보낸다."
         }
       ],
       "key": {
@@ -141,8 +151,8 @@
         }
       ],
       "key": {
-        "en": "LSAs are sent when a link changes, not as periodic copies of the whole table.",
-        "ko": "테이블 전체를 주기적으로 보내지 않고, 링크에 변화가 있을 때 LSA를 전송한다."
+        "en": "It sends an LSA when a link changes and refreshes each LSA every 30 minutes even without a change, unlike RIP, which sends its whole table every 30 seconds.",
+        "ko": "링크에 변화가 있을 때 LSA를 보내고, 변화가 없어도 30분마다 LSA를 갱신한다. 테이블 전체를 30초마다 보내는 RIP과 다르다."
       },
       "metrics": {"prot": "OSPF"},
       "show": ["a", "b", "c", "e", "d"],
@@ -219,11 +229,9 @@
       "kind": "recap",
       "title": {"en": "Comparison", "ko": "비교"},
       "body": [
-        {
-          "en": "RIP: distance vector, hop count, Bellman–Ford, at most 15 hops. OSPF: link state, cost, Dijkstra, no hop limit.",
-          "ko": "RIP: 거리 벡터, 홉 수, 벨만-포드, 최대 15홉. OSPF: 링크 상태, 비용, 다익스트라, 홉 수 제한 없음"
-        },
-        {"en": "BGP: path vector, used between autonomous systems.", "ko": "BGP: 경로 벡터, 자율 시스템 간에 사용"}
+        {"en": "RIP :: distance vector, hop count, Bellman–Ford, at most 15 hops.", "ko": "RIP :: 거리 벡터, 홉 수, 벨만-포드, 최대 15홉."},
+        {"en": "OSPF :: link state, cost, Dijkstra, no hop limit.", "ko": "OSPF :: 링크 상태, 비용, 다익스트라, 홉 수 제한 없음"},
+        {"en": "BGP :: path vector, used between autonomous systems.", "ko": "BGP :: 경로 벡터, 자율 시스템 간에 사용"}
       ],
       "key": {
         "en": "On this network RIP chooses R2 (2 hops), and OSPF chooses R3 and R4 (cost 6).",
@@ -238,7 +246,13 @@
         {"from": "c", "to": "e", "color": "blue", "label": "2"},
         {"from": "e", "to": "d", "color": "blue", "label": "2"}
       ],
-      "frames": [{"at": {"p": ["d", 0]}}]
+      "frames": [
+        {"at": {"t7_1": ["a", -0.45], "t7_2": ["a", 0.45]}},
+        {"at": {"t7_1": ["b", 0], "t7_2": ["a", 0.45]}},
+        {"at": {"t7_1": ["d", -0.45], "t7_2": ["c", 0]}, "notes": {"d": {"en": "2 hops", "ko": "2홉"}}},
+        {"at": {"t7_1": ["d", -0.45], "t7_2": ["e", 0]}, "notes": {"d": {"en": "2 hops", "ko": "2홉"}}},
+        {"at": {"t7_1": ["d", -0.45], "t7_2": ["d", 0.45]}, "notes": {"d": {"en": "cost 6", "ko": "비용 6"}}}
+      ]
     }
   ],
   "quiz": [

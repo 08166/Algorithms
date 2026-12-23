@@ -13,17 +13,17 @@
     {"id": "s1a", "label": {"en": "Tools, language", "ko": "도구, 언어"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "OS", "ko": "운영체제"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Program", "ko": "프로그램"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": "ASP, ASP.NET", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": "IIS", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": "PHP, JSP", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": "Apache", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": "ASP, ASP.NET", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": "IIS", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": "PHP, JSP", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": "Apache", "color": "purple", "x": 3.9, "y": 2},
     {"id": "s3a", "label": {"en": "Purpose", "ko": "목적"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "HW, SW", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Products", "ko": "제품"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": "Windows", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": "Red Hat", "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "Debian", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "Gentoo, Arch", "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "Windows", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": "Red Hat", "color": "red", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "Debian", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "Gentoo, Arch", "color": "gray", "x": 3.9, "y": 2},
     {"id": "s5a", "label": {"en": "License", "ko": "라이선스"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s5b", "label": {"en": "Compatible", "ko": "호환성"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "s5c", "label": "EOS", "color": "red", "x": 1.6, "y": 2},
@@ -32,12 +32,29 @@
     {"id": "s6b", "label": {"en": "PC", "ko": "개발 PC"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s7a", "label": {"en": "Last backup", "ko": "마지막 백업"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Recovered", "ko": "복구"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Recovered", "ko": "복구"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n3_front", "label": {"en": "Build plan", "ko": "구축 계획"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n4_p", "label": {"en": "Office PC", "ko": "사무용 PC"}, "color": "gray", "x": -2.4, "y": 6.4},
+    {"id": "n4_s", "label": {"en": "Server", "ko": "서버"}, "color": "gray", "x": 2.4, "y": 6.4},
+    {"id": "n6_src", "label": {"en": "Monthly check", "ko": "매월 점검"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
     {"id": "t2", "label": {"en": "check", "ko": "점검"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "time", "ko": "시간"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "time", "ko": "시간"}, "color": "orange"},
+    {"id": "t2_1", "label": "order.aspx", "color": "orange"},
+    {"id": "t2_2", "label": "order.jsp", "color": "green"},
+    {"id": "t3_1", "label": {"en": "online shop", "ko": "온라인 쇼핑몰"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "8 cores, Linux", "ko": "8코어, Linux"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "MySQL, free", "ko": "MySQL, 무료"}, "color": "purple"},
+    {"id": "t4_1", "label": "GUI", "color": "orange"},
+    {"id": "t4_2", "label": "CLI", "color": "green"},
+    {"id": "t4_3", "label": "CLI", "color": "green"},
+    {"id": "t4_4", "label": "CLI", "color": "green"},
+    {"id": "t6_1", "label": {"en": "backup", "ko": "백업"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "security update", "ko": "보안 업데이트"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "backup", "ko": "백업"}, "color": "orange"},
+    {"id": "t6_4", "label": {"en": "security update", "ko": "보안 업데이트"}, "color": "green"}
   ],
   "steps": [
     {
@@ -70,8 +87,8 @@
       "title": {"en": "The two environments compared", "ko": "두 환경의 비교"},
       "body": [
         {
-          "en": "Windows (Windows 10, Windows Server) uses ASP, ASP.NET, and the Windows versions of PHP and JSP. The web server is IIS or Apache for Windows, and the database is MS-SQL.",
-          "ko": "윈도우(Windows 10, Windows Server 등)에서는 ASP, ASP.NET, 윈도우용 PHP와 JSP를 쓴다. 웹 서버는 IIS나 Apache for Windows, 데이터베이스는 MS-SQL이다."
+          "en": "Windows (Windows 11, Windows Server) uses ASP, ASP.NET, and the Windows versions of PHP and JSP. The web server is IIS or Apache for Windows, and the database is MS-SQL.",
+          "ko": "윈도우(Windows 11, Windows Server 등)에서는 ASP, ASP.NET, 윈도우용 PHP와 JSP를 쓴다. 웹 서버는 IIS나 Apache for Windows, 데이터베이스는 MS-SQL이다."
         },
         {
           "en": "UNIX (AIX, HP-UX, Solaris, and Linux such as Red Hat and Fedora) uses PHP and JSP. The web server is Apache, and the database is MySQL or Oracle.",
@@ -81,12 +98,14 @@
       "key": {"en": "ASP, IIS, MS-SQL = Windows", "ko": "ASP, IIS, MS-SQL은 윈도우"},
       "metrics": {"key": "IIS ↔ Apache"},
       "show": ["s2a", "s2b", "s2c", "s2d"],
+      "flows": [{"from": "s2a", "to": "s2b", "color": "orange"}, {"from": "s2c", "to": "s2d", "color": "purple"}],
       "frames": [
-        {"notes": {"s2a": {"en": "Windows", "ko": "윈도우"}}},
-        {"notes": {"s2a": {"en": "Windows", "ko": "윈도우"}, "s2b": "MS-SQL"}},
-        {"notes": {"s2a": {"en": "Windows", "ko": "윈도우"}, "s2b": "MS-SQL", "s2c": {"en": "UNIX", "ko": "유닉스"}}},
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0]}},
+        {"at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0]}, "notes": {"s2b": "MS-SQL"}, "labels": {"t2_1": "HTML"}},
         {
-          "notes": {"s2a": {"en": "Windows", "ko": "윈도우"}, "s2b": "MS-SQL", "s2c": {"en": "UNIX", "ko": "유닉스"}, "s2d": "MySQL, Oracle"}
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2d", 0]},
+          "notes": {"s2b": "MS-SQL", "s2d": "MySQL, Oracle", "s2a": {"en": "Windows", "ko": "윈도우"}, "s2c": {"en": "UNIX", "ko": "유닉스"}},
+          "labels": {"t2_1": "HTML", "t2_2": "HTML"}
         }
       ]
     },
@@ -106,11 +125,18 @@
       ],
       "key": {"en": "Purpose → fitting HW, SW", "ko": "목적 → 알맞은 HW, SW"},
       "metrics": {"key": {"en": "Purpose", "ko": "목적"}},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_front"],
+      "flows": [
+        {"from": "s3a", "to": "n3_front", "color": "blue"},
+        {"from": "s3b", "to": "n3_front", "color": "orange"},
+        {"from": "s3c", "to": "n3_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "design", "ko": "구축 설계"}}},
-        {"notes": {"s3a": {"en": "design", "ko": "구축 설계"}, "s3b": {"en": "selection", "ko": "선정"}}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]}},
+        {"at": {"t3_1": ["n3_front", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]}},
+        {"at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 3.2], "t3_3": ["s3c", 0]}},
         {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 3.2], "t3_3": ["n3_front", 6.4]},
           "notes": {"s3a": {"en": "design", "ko": "구축 설계"}, "s3b": {"en": "selection", "ko": "선정"}, "s3c": {"en": "license", "ko": "라이선스"}}
         }
       ]
@@ -125,18 +151,24 @@
           "ko": "윈도우는 마이크로소프트의 상용 운영체제이다. GUI 중심이라 쓰기 쉽고 개인용 PC와 기업용 서버에 많이 쓴다. Home, Pro, Pro for Workstations 등이 있다."
         },
         {
-          "en": "Linux and UNIX are centered on the CLI and preferred for servers. They support multiple users and tasks and are stable and secure. Red Hat family: Red Hat, Fedora, CentOS. Debian family: Debian, Ubuntu, Kali, Raspbian. Others: Gentoo, Arch, Slackware.",
-          "ko": "리눅스/유닉스는 주로 오픈소스 기반이고 CLI 중심이라 서버에서 선호한다. 다중 사용자와 다중 작업을 지원하며 안정성과 보안성이 높다. Red Hat 계열은 Red Hat, Fedora, CentOS, Debian 계열은 Debian, Ubuntu, Kali, Raspbian이고 Gentoo, Arch, Slackware도 있다."
+          "en": "Linux is open source, while many UNIX systems, such as AIX and HP-UX, are commercial. Both are centered on the CLI and preferred for servers. They support multiple users and tasks and are stable and secure. Red Hat family: Red Hat, Fedora, CentOS. Debian family: Debian, Ubuntu, Kali, Raspbian (now Raspberry Pi OS). Others: Gentoo, Arch, Slackware.",
+          "ko": "리눅스는 오픈소스이고, 유닉스에는 AIX, HP-UX 같은 상용 제품이 많다. 둘 다 CLI 중심이라 서버에서 선호한다. 다중 사용자와 다중 작업을 지원하며 안정성과 보안성이 높다. Red Hat 계열은 Red Hat, Fedora, CentOS, Debian 계열은 Debian, Ubuntu, Kali, Raspbian(현재 이름 Raspberry Pi OS)이고 Gentoo, Arch, Slackware도 있다."
         }
       ],
       "key": {"en": "Windows: GUI. Linux: CLI.", "ko": "윈도우는 GUI, 리눅스는 CLI"},
       "metrics": {"key": "GUI, CLI"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_p", "n4_s"],
+      "flows": [
+        {"from": "s4a", "to": "n4_p", "color": "blue"},
+        {"from": "s4b", "to": "n4_s", "color": "red"},
+        {"from": "s4c", "to": "n4_s", "color": "orange"},
+        {"from": "s4d", "to": "n4_s", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "GUI, paid", "ko": "GUI, 상용"}}},
-        {"notes": {"s4a": {"en": "GUI, paid", "ko": "GUI, 상용"}, "s4b": "Fedora"}},
-        {"notes": {"s4a": {"en": "GUI, paid", "ko": "GUI, 상용"}, "s4b": "Fedora", "s4c": "Ubuntu, Kali"}},
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]}},
+        {"at": {"t4_1": ["n4_p", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]}},
         {
+          "at": {"t4_1": ["n4_p", 0], "t4_2": ["n4_s", 0], "t4_3": ["n4_s", 0], "t4_4": ["n4_s", 0]},
           "notes": {
             "s4a": {"en": "GUI, paid", "ko": "GUI, 상용"},
             "s4b": "Fedora",
@@ -191,10 +223,26 @@
       ],
       "key": {"en": "Both: backup and updates", "ko": "공통: 백업과 업데이트"},
       "metrics": {"key": {"en": "Regular check", "ko": "주기적 점검"}},
-      "show": ["s6a", "s6b"],
+      "show": ["s6a", "s6b", "n6_src"],
+      "flows": [{"from": "n6_src", "to": "s6a", "color": "blue"}, {"from": "n6_src", "to": "s6b", "color": "green"}],
       "frames": [
-        {"notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}}},
-        {"notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}, "s6b": {"en": "backup, contact", "ko": "백업, 문의처"}}}
+        {"at": {"t6_1": ["n6_src", -0.45], "t6_2": ["n6_src", 0.45], "t6_3": ["n6_src", -0.45], "t6_4": ["n6_src", 0.45]}},
+        {
+          "at": {"t6_1": ["s6a", -0.45], "t6_2": ["n6_src", 0.45], "t6_3": ["n6_src", -0.45], "t6_4": ["n6_src", 0.45]},
+          "notes": {"s6a": {"en": "manuals, response plan", "ko": "매뉴얼, 대처 방안"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45], "t6_3": ["n6_src", -0.45], "t6_4": ["n6_src", 0.45]},
+          "notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45], "t6_3": ["s6b", -0.45], "t6_4": ["n6_src", 0.45]},
+          "notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}, "s6b": {"en": "backup, contact", "ko": "백업, 문의처"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45], "t6_3": ["s6b", -0.45], "t6_4": ["s6b", 0.45]},
+          "notes": {"s6a": {"en": "manuals, plan", "ko": "매뉴얼, 대책"}, "s6b": {"en": "backup, contact", "ko": "백업, 문의처"}}
+        }
       ]
     },
     {

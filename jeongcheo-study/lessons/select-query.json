@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "SELECT", "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "s1b", "label": "FROM", "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": "WHERE", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s1a", "label": "SELECT", "color": "green", "x": 2.6, "y": 2},
+    {"id": "s1b", "label": "FROM", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s1c", "label": "WHERE", "color": "orange", "x": 0.0, "y": 2},
     {"id": "s2a", "label": "WHERE", "color": "orange", "x": -5.2, "y": 2},
     {"id": "s2b", "label": "GROUP BY", "color": "purple", "x": -2.4, "y": 2},
     {"id": "s2c", "label": "HAVING", "color": "red", "x": 0.4, "y": 2},
@@ -24,17 +24,31 @@
     {"id": "s4a", "label": {"en": "Park", "ko": "박영수"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": {"en": "Paul", "ko": "박12"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Pa", "ko": "박"}, "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": "79", "color": "red", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": "80", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": "85", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": "86", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "79", "color": "red", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": "80", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": "85", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": "86", "color": "red", "x": 3.9, "y": 2},
     {"id": "s6a", "label": {"en": "4 Kim", "ko": "4 김"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": {"en": "4 Park", "ko": "4 박"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": {"en": "3 Choi", "ko": "3 최"}, "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": {"en": "3 Choi", "ko": "3 최"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n3_src", "label": "WHERE", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": "LIKE", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": "80 ~ 85?", "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "read", "ko": "읽기"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "3 rows", "ko": "3행"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "EE and 4?", "ko": "전자이고 4?"}, "color": "green"},
+    {"id": "t3_2", "label": {"en": "EE and 4?", "ko": "전자이고 4?"}, "color": "red"},
+    {"id": "t3_3", "label": {"en": "EE and 4?", "ko": "전자이고 4?"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "Park%, Park__", "ko": "박%, 박__"}, "color": "green"},
+    {"id": "t4_2", "label": {"en": "Park%, Park__", "ko": "박%, 박__"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "Park%, Park__", "ko": "박%, 박__"}, "color": "red"},
+    {"id": "t5_1", "label": "79 < 80", "color": "red"},
+    {"id": "t5_2", "label": "80 = 80", "color": "green"},
+    {"id": "t5_3", "label": "85 = 85", "color": "green"},
+    {"id": "t5_4", "label": "86 > 85", "color": "red"}
   ],
   "steps": [
     {
@@ -54,11 +68,18 @@
       "key": {"en": "SELECT what FROM where", "ko": "SELECT 무엇을 FROM 어디서"},
       "metrics": {"key": "SELECT"},
       "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1b", "to": "s1c", "color": "orange"}, {"from": "s1c", "to": "s1a", "color": "green"}],
       "frames": [
-        {"notes": {"s1a": {"en": "column", "ko": "열"}}},
-        {"notes": {"s1a": {"en": "column", "ko": "열"}, "s1b": {"en": "table", "ko": "테이블"}}},
+        {"at": {"t1_1": ["s1b", 0]}},
         {
-          "notes": {"s1a": {"en": "column", "ko": "열"}, "s1b": {"en": "table", "ko": "테이블"}, "s1c": {"en": "condition", "ko": "조건"}}
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1c": {"en": "condition", "ko": "조건"}},
+          "labels": {"t1_1": {"en": "4th year: 2 rows", "ko": "4학년: 2행"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0]},
+          "notes": {"s1c": {"en": "condition", "ko": "조건"}, "s1a": {"en": "column", "ko": "열"}, "s1b": {"en": "table", "ko": "테이블"}},
+          "labels": {"t1_1": {"en": "2 names", "ko": "이름 2개"}}
         }
       ]
     },
@@ -106,11 +127,33 @@
       ],
       "key": {"en": "AND: all. OR: one.", "ko": "AND는 모두, OR는 하나"},
       "metrics": {"key": "WHERE"},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "blue"},
+        {"from": "n3_src", "to": "s3b", "color": "red"},
+        {"from": "n3_src", "to": "s3c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "selected", "ko": "선택"}}},
-        {"notes": {"s3a": {"en": "selected", "ko": "선택"}, "s3b": {"en": "no", "ko": "제외"}}},
-        {"notes": {"s3a": {"en": "selected", "ko": "선택"}, "s3b": {"en": "no", "ko": "제외"}, "s3c": {"en": "no", "ko": "제외"}}}
+        {"at": {"t3_1": ["n3_src", 0], "t3_2": ["n3_src", 0], "t3_3": ["n3_src", 0]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0], "t3_3": ["n3_src", 0]},
+          "notes": {"s3a": {"en": "selected", "ko": "선택"}},
+          "labels": {"t3_1": {"en": "both true", "ko": "둘 다 참"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 0]},
+          "notes": {"s3a": {"en": "selected", "ko": "선택"}, "s3b": {"en": "no", "ko": "제외"}},
+          "labels": {"t3_1": {"en": "both true", "ko": "둘 다 참"}, "t3_2": {"en": "year is 2", "ko": "2학년"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
+          "notes": {"s3a": {"en": "selected", "ko": "선택"}, "s3b": {"en": "no", "ko": "제외"}, "s3c": {"en": "no", "ko": "제외"}},
+          "labels": {
+            "t3_1": {"en": "both true", "ko": "둘 다 참"},
+            "t3_2": {"en": "year is 2", "ko": "2학년"},
+            "t3_3": {"en": "other dept", "ko": "다른 학과"}
+          }
+        }
       ]
     },
     {
@@ -129,11 +172,33 @@
       ],
       "key": {"en": "% any length, _ one character", "ko": "%는 길이 자유, _는 한 글자"},
       "metrics": {"key": "LIKE"},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "green"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "both", "ko": "둘 다"}}},
-        {"notes": {"s4a": {"en": "both", "ko": "둘 다"}, "s4b": {"en": "both", "ko": "둘 다"}}},
-        {"notes": {"s4a": {"en": "both", "ko": "둘 다"}, "s4b": {"en": "both", "ko": "둘 다"}, "s4c": {"en": "% only", "ko": "%만"}}}
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0]},
+          "notes": {"s4a": {"en": "both", "ko": "둘 다"}},
+          "labels": {"t4_1": {"en": "both match", "ko": "둘 다 맞음"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0]},
+          "notes": {"s4a": {"en": "both", "ko": "둘 다"}, "s4b": {"en": "both", "ko": "둘 다"}},
+          "labels": {"t4_1": {"en": "both match", "ko": "둘 다 맞음"}, "t4_2": {"en": "both match", "ko": "둘 다 맞음"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": {"en": "both", "ko": "둘 다"}, "s4b": {"en": "both", "ko": "둘 다"}, "s4c": {"en": "% only", "ko": "%만"}},
+          "labels": {
+            "t4_1": {"en": "both match", "ko": "둘 다 맞음"},
+            "t4_2": {"en": "both match", "ko": "둘 다 맞음"},
+            "t4_3": {"en": "not Park__", "ko": "박__는 아님"}
+          }
+        }
       ]
     },
     {
@@ -152,17 +217,43 @@
       ],
       "key": {"en": "80, 85 are included", "ko": "80과 85도 포함"},
       "metrics": {"key": "BETWEEN"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "red"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "green"},
+        {"from": "n5_src", "to": "s5d", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "no", "ko": "제외"}}},
-        {"notes": {"s5a": {"en": "no", "ko": "제외"}, "s5b": {"en": "included", "ko": "포함"}}},
-        {"notes": {"s5a": {"en": "no", "ko": "제외"}, "s5b": {"en": "included", "ko": "포함"}, "s5c": {"en": "included", "ko": "포함"}}},
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "no", "ko": "제외"}},
+          "labels": {"t5_1": {"en": "no", "ko": "아님"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "no", "ko": "제외"}, "s5b": {"en": "included", "ko": "포함"}},
+          "labels": {"t5_1": {"en": "no", "ko": "아님"}, "t5_2": {"en": "yes", "ko": "맞음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "no", "ko": "제외"}, "s5b": {"en": "included", "ko": "포함"}, "s5c": {"en": "included", "ko": "포함"}},
+          "labels": {"t5_1": {"en": "no", "ko": "아님"}, "t5_2": {"en": "yes", "ko": "맞음"}, "t5_3": {"en": "yes", "ko": "맞음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "no", "ko": "제외"},
             "s5b": {"en": "included", "ko": "포함"},
             "s5c": {"en": "included", "ko": "포함"},
             "s5d": {"en": "no", "ko": "제외"}
+          },
+          "labels": {
+            "t5_1": {"en": "no", "ko": "아님"},
+            "t5_2": {"en": "yes", "ko": "맞음"},
+            "t5_3": {"en": "yes", "ko": "맞음"},
+            "t5_4": {"en": "no", "ko": "아님"}
           }
         }
       ]

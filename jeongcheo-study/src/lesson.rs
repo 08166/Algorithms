@@ -1,4 +1,4 @@
-use crate::{browser::{is_typing, open_step}, icon::*, model::{Lesson, Quiz, Step, Ui}, player::Player, scene::Scene, theme};
+use crate::{browser::{is_typing, open_step}, icon::*, model::{Frame, Lesson, Quiz, Step, Ui}, player::Player, scene::Scene, theme};
 use leptos::{ev, prelude::*};
 
 /// 지표 카드에 차례로 쓰는 아이콘
@@ -76,7 +76,7 @@ pub fn LessonPage(
 
             <section class="panel flex min-h-0 flex-1 flex-col overflow-hidden bg-stage! p-2.5">
                 <div class="z-10 flex flex-wrap items-start justify-between gap-2 lg:flex-nowrap">
-                    <Metrics lesson=l step=step />
+                    <Metrics lesson=l step=step frame=player.frame />
                     <div class="flex gap-2">
                         <button class="btn h-[26px] text-xs" on:click=move |_| player.replay()><Icon d=REPLAY />{t(|u| &u.replay)}</button>
                         <button class="btn h-[26px] text-xs" on:click=move |_| player.toggle()>
@@ -150,22 +150,38 @@ pub fn LessonPage(
 
 /// 지표 카드. 이전 단계와 값이 달라지면 왼쪽에 초록 줄이 생긴다
 #[component]
-fn Metrics(lesson: StoredValue<Lesson>, step: Memo<usize>) -> impl IntoView {
+fn Metrics(lesson: StoredValue<Lesson>, step: Memo<usize>, frame: Memo<Frame>) -> impl IntoView {
     let value = move |i: usize, id: &str| lesson.with_value(|l| l.steps[i].metrics.get(id).cloned());
     view! {
         <div class="flex min-w-0 gap-[7px] overflow-x-auto max-lg:w-full lg:flex-1 [scrollbar-width:none]">
             {lesson.with_value(|l| l.metrics.clone()).into_iter().enumerate().map(|(i, m)| {
                 let id = StoredValue::new(m.id);
                 let changed = move || { let s = step.get(); s > 0 && value(s, &id.get_value()) != value(s - 1, &id.get_value()) };
+                // 이 단계에 값이 없는 지표는 자리만 차지하므로 숨긴다
+                let empty = move || value(step.get(), &id.get_value()).is_none();
                 view! {
-                    <div class="min-w-24 shrink-0 rounded-[9px] border-[0.5px] border-line bg-card px-2.5 pt-1 pb-1.5" class=("shadow-[inset_3px_0_0_#5aa955]", changed)>
+                    <div class:hidden=empty class="min-w-24 shrink-0 rounded-[9px] border-[0.5px] border-line bg-card px-2.5 pt-1 pb-1.5" class=("shadow-[inset_3px_0_0_#5aa955]", changed)>
                         <p class="flex items-center gap-1 text-[9.5px] font-bold whitespace-nowrap text-mute uppercase [&_svg]:size-3"><Icon d=METRIC_ICONS[i % METRIC_ICONS.len()] />{m.label}</p>
-                        <p class="text-[15px] font-extrabold">{move || value(step.get(), &id.get_value()).unwrap_or("–".into())}</p>
+                        <p class="text-[15px] font-extrabold">{move || { let id = id.get_value(); frame.with(|f| f.metrics.get(&id).cloned()).or_else(|| value(step.get(), &id)).unwrap_or("–".into()) }}</p>
                     </div>
                 }
             }).collect_view()}
         </div>
     }
+}
+
+/// 단계의 글. "용어 :: 뜻" 꼴의 줄은 용어가 눈에 띄게 두 칸으로 나눈다
+#[component]
+pub fn Body(text: Vec<String>) -> impl IntoView {
+    text.into_iter().map(|line| match line.split_once(" :: ") {
+        Some((term, meaning)) => view! {
+            <p class="flex items-baseline gap-2.5 border-b-[0.5px] border-line py-1.5">
+                <b class="max-w-[45%] min-w-14 shrink-0">{term.to_string()}</b>
+                <span class="min-w-0 text-soft">{meaning.to_string()}</span>
+            </p>
+        }.into_any(),
+        None => view! { <p class="my-2.5 text-soft">{line}</p> }.into_any(),
+    }).collect_view()
 }
 
 /// 움직이는 점의 색이 무엇을 뜻하는지
@@ -236,7 +252,10 @@ fn changes(l: &Lesson, index: usize) -> Vec<(&'static str, String)> {
     let Some(before) = index.checked_sub(1).map(|i| &l.steps[i]) else { return Vec::new() };
     let now = &l.steps[index];
     let only = |a: &Step, b: &Step| {
-        l.nodes.iter().filter(|n| a.show.contains(&n.id) && !b.show.contains(&n.id)).map(|n| n.label.clone()).collect::<Vec<_>>().join(", ")
+        // 같은 이름의 블록이 자리만 옮긴 것은 달라진 것으로 보지 않는다
+        let names = |s: &Step| l.nodes.iter().filter(|n| s.show.contains(&n.id)).map(|n| n.label.clone()).collect::<Vec<_>>();
+        let old = names(b);
+        names(a).into_iter().filter(|n| !old.contains(n)).collect::<Vec<_>>().join(", ")
     };
     let blocks = [("+", only(now, before)), ("-", only(before, now))].into_iter().filter(|(_, names)| !names.is_empty());
     let values = l.metrics.iter().filter_map(|m| {
@@ -257,7 +276,7 @@ fn StepText(lesson: StoredValue<Lesson>, index: usize, label: String, ui: Stored
             <span class=format!("pill text-[10.5px]! font-extrabold! uppercase {}", theme::badge(step.kind))>{kind}</span>
         </div>
         <h2 class="mt-2 mb-2 text-[19px] leading-[1.25] font-extrabold">{step.title}</h2>
-        {step.body.into_iter().map(|p| view! { <p class="mb-2.5 text-[12.8px] leading-[1.65] text-soft">{p}</p> }).collect_view()}
+        <div class="mb-3 text-[14px] leading-[1.7]"><Body text=step.body /></div>
         {step.key.map(|k| view! { <KeyPoint label=ui.key text=k /> })}
         {(!diff.is_empty()).then(|| view! {
             <p class="cap text-[11.5px]! text-mute">{ui.changed}</p>

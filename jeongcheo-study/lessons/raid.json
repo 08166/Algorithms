@@ -1,10 +1,7 @@
 {
   "id": "raid",
   "title": {"en": "RAID", "ko": "RAID"},
-  "subtitle": {
-    "en": "How striping, mirroring, and parity place data on several disks.",
-    "ko": "스트라이핑, 미러링, 패리티가 여러 디스크에 데이터를 배치하는 방식"
-  },
+  "subtitle": {"en": "How striping, mirroring, and parity place data on several disks.", "ko": "스트라이핑, 미러링, 패리티가 여러 디스크에 데이터를 배치하는 방식"},
   "learn": [
     {"en": "Striping, mirroring, parity", "ko": "스트라이핑, 미러링, 패리티"},
     {"en": "RAID 0, 1, 5, 6, and 10", "ko": "RAID 0, 1, 5, 6, 10"},
@@ -21,14 +18,7 @@
     {"id": "d1", "label": {"en": "Disk 1", "ko": "디스크 1"}, "color": "orange", "x": -0.4, "y": 4.4, "w": 3},
     {"id": "d2", "label": {"en": "Disk 2", "ko": "디스크 2"}, "color": "blue", "x": 1.1, "y": 2.9000000000000004, "w": 3},
     {"id": "d3", "label": {"en": "Disk 3", "ko": "디스크 3"}, "color": "green", "x": 2.6, "y": 1.4000000000000004, "w": 3},
-    {
-      "id": "d4",
-      "label": {"en": "Disk 4", "ko": "디스크 4"},
-      "color": "purple",
-      "x": 4.1,
-      "y": -0.09999999999999964,
-      "w": 3
-    }
+    {"id": "d4", "label": {"en": "Disk 4", "ko": "디스크 4"}, "color": "purple", "x": 4.1, "y": -0.09999999999999964, "w": 3}
   ],
   "tokens": [
     {"id": "A", "label": "A", "color": "orange"},
@@ -49,7 +39,11 @@
     {"id": "P3", "label": "P3", "color": "red"},
     {"id": "Q1", "label": "Q1", "color": "purple"},
     {"id": "Q2", "label": "Q2", "color": "purple"},
-    {"id": "Q3", "label": "Q3", "color": "purple"}
+    {"id": "Q3", "label": "Q3", "color": "purple"},
+    {"id": "t8_1", "label": "A", "color": "orange"},
+    {"id": "t8_2", "label": "B", "color": "green"},
+    {"id": "t8_3", "label": "C", "color": "blue"},
+    {"id": "t8_4", "label": {"en": "parity", "ko": "패리티"}, "color": "red"}
   ],
   "steps": [
     {
@@ -375,10 +369,7 @@
           "en": "RAID 0: striping only. RAID 1: mirroring. RAID 5: one parity block per stripe. RAID 6: two. RAID 10: mirrors that are striped.",
           "ko": "RAID 0: 스트라이핑만 사용, RAID 1: 미러링, RAID 5: 줄마다 패리티 1개, RAID 6: 줄마다 패리티 2개, RAID 10: 미러링 후 스트라이핑"
         },
-        {
-          "en": "RAID is not a backup: a deleted file is deleted on every disk.",
-          "ko": "RAID는 백업이 아니다. 파일을 삭제하면 모든 디스크에서 삭제된다."
-        }
+        {"en": "RAID is not a backup: a deleted file is deleted on every disk.", "ko": "RAID는 백업이 아니다. 파일을 삭제하면 모든 디스크에서 삭제된다."}
       ],
       "metrics": {},
       "show": ["c", "d1", "d2", "d3", "d4"],
@@ -388,7 +379,13 @@
         {"from": "c", "to": "d3", "color": "gray"},
         {"from": "c", "to": "d4", "color": "gray"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t8_1": ["c", -1.12], "t8_2": ["c", -0.38], "t8_3": ["c", 0.38], "t8_4": ["c", 1.12]}},
+        {
+          "at": {"t8_1": ["d1", 0], "t8_2": ["d2", 0], "t8_3": ["d3", 0], "t8_4": ["d4", 0]},
+          "notes": {"d4": {"en": "RAID 5: rebuilds a lost disk", "ko": "RAID 5: 잃은 디스크를 복구"}}
+        }
+      ]
     }
   ],
   "quiz": [

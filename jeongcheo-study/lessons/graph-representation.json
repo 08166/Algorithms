@@ -19,9 +19,21 @@
     {"id": "s3b", "label": "2", "color": "green", "x": 0, "y": 1.8},
     {"id": "s3c", "label": "4", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": {"en": "Matrix", "ko": "인접 행렬"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s4b", "label": {"en": "List", "ko": "인접 리스트"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "s4b", "label": {"en": "List", "ko": "인접 리스트"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "label": "1 → 2 → 3", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "label": "1 – 2", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "100 vertices", "ko": "정점 100개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "next", "ko": "다음"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "next", "ko": "다음"}, "color": "orange"},
+    {"id": "t1_1", "label": "1 → 2", "color": "orange"},
+    {"id": "t1_2", "label": "2 → 3", "color": "green"},
+    {"id": "t1_3", "label": {"en": "from 3: none", "ko": "3에서: 없음"}, "color": "gray"},
+    {"id": "t2_1", "label": "1 → 2", "color": "orange"},
+    {"id": "t2_2", "label": "2 → 1", "color": "green"},
+    {"id": "t4_1", "label": {"en": "4,000 edges", "ko": "간선 4,000개"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "200 edges", "ko": "간선 200개"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Matrix", "ko": "인접 행렬"},
@@ -36,11 +48,29 @@
       ],
       "key": "A12 = 1, A13 = 0",
       "metrics": {"key": {"en": "Matrix", "ko": "행렬"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "blue"},
+        {"from": "n1_src", "to": "s1c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s1a": "0 1 0"}},
-        {"notes": {"s1a": "0 1 0", "s1b": "0 0 1"}},
-        {"notes": {"s1a": "0 1 0", "s1b": "0 0 1", "s1c": "0 0 0"}}
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "0 1 0"},
+          "labels": {"t1_1": "A12 = 1"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "0 1 0", "s1b": "0 0 1"},
+          "labels": {"t1_1": "A12 = 1", "t1_2": "A23 = 1"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": "0 1 0", "s1b": "0 0 1", "s1c": "0 0 0"},
+          "labels": {"t1_1": "A12 = 1", "t1_2": "A23 = 1", "t1_3": {"en": "all 0", "ko": "모두 0"}}
+        }
       ]
     },
     {
@@ -56,8 +86,12 @@
       ],
       "key": "A12 = A21",
       "metrics": {"key": {"en": "Symmetry", "ko": "대칭"}},
-      "show": ["s2a", "s2b"],
-      "frames": [{"notes": {"s2a": "1"}}, {"notes": {"s2a": "1", "s2b": "1"}}]
+      "show": ["s2a", "s2b", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "s2a", "color": "green"}, {"from": "n2_src", "to": "s2b", "color": "green"}],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", -0.45], "t2_2": ["n2_src", 0.45]}},
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]}, "labels": {"t2_1": "1", "t2_2": "1"}}
+      ]
     },
     {
       "short": {"en": "List", "ko": "인접 리스트"},
@@ -93,10 +127,20 @@
       ],
       "key": {"en": "Dense: matrix. Sparse: list.", "ko": "빽빽하면 행렬, 성기면 리스트"},
       "metrics": {"k": {"en": "good for", "ko": "유리"}},
-      "show": ["s4a", "s4b"],
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "blue"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
       "frames": [
-        {"notes": {"s4a": {"en": "many edges", "ko": "간선 많음"}}},
-        {"notes": {"s4a": {"en": "many edges", "ko": "간선 많음"}, "s4b": {"en": "few edges", "ko": "간선 적음"}}}
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", 0.45]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0.45]},
+          "notes": {"s4a": {"en": "many edges", "ko": "간선 많음"}},
+          "labels": {"t4_1": {"en": "full table", "ko": "표가 거의 참"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4a": {"en": "many edges", "ko": "간선 많음"}, "s4b": {"en": "few edges", "ko": "간선 적음"}},
+          "labels": {"t4_1": {"en": "full table", "ko": "표가 거의 참"}, "t4_2": {"en": "only 200 kept", "ko": "200개만 저장"}}
+        }
       ]
     }
   ],

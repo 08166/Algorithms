@@ -33,9 +33,20 @@
     {"id": "t1", "label": "2 + 3 * 4", "color": "blue", "x": -4, "y": 2},
     {"id": "t2", "label": "14 << 1", "color": "green", "x": -1.2, "y": 2},
     {"id": "t3", "label": "28 > 20", "color": "purple", "x": 1.6, "y": 2},
-    {"id": "t4", "label": "r = 1", "color": "red", "x": 4.4, "y": 2}
+    {"id": "t4", "label": "r = 1", "color": "red", "x": 4.4, "y": 2},
+    {"id": "n3_front", "label": {"en": "Order of evaluation", "ko": "계산 순서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n4_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "calculate", "ko": "계산"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "calculate", "ko": "계산"}, "color": "orange"},
+    {"id": "t3_1", "label": "8 - 3", "color": "orange"},
+    {"id": "t3_2", "label": "5", "color": "orange"},
+    {"id": "t3_3", "label": "~x", "color": "orange"},
+    {"id": "t4_1", "label": "7 / 2", "color": "orange"},
+    {"id": "t4_2", "label": "7 % 2", "color": "orange"},
+    {"id": "t4_3", "label": "7 / 2.0", "color": "orange"},
+    {"id": "t4_4", "label": "-7 % 2", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "High", "ko": "높은 쪽"},
@@ -112,16 +123,27 @@
       ],
       "key": {"en": "Right to left: unary, ?:, =", "ko": "오른쪽부터: 단항, ?:, ="},
       "metrics": {},
-      "show": ["lr", "rl", "un"],
+      "show": ["lr", "rl", "un", "n3_front"],
+      "flows": [
+        {"from": "lr", "to": "n3_front", "color": "blue"},
+        {"from": "rl", "to": "n3_front", "color": "orange"},
+        {"from": "un", "to": "n3_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"lr": {"en": "left to right", "ko": "왼쪽부터"}}},
-        {"notes": {"lr": {"en": "left to right", "ko": "왼쪽부터"}, "rl": {"en": "right to left", "ko": "오른쪽부터"}}},
+        {"at": {"t3_1": ["lr", 0], "t3_2": ["rl", 0], "t3_3": ["un", 0]}},
+        {"at": {"t3_1": ["n3_front", -0.45], "t3_2": ["rl", 0], "t3_3": ["un", 0]}, "labels": {"t3_1": "5 - 2"}},
         {
+          "at": {"t3_1": ["n3_front", -0.45], "t3_2": ["n3_front", 3.2], "t3_3": ["un", 0]},
+          "labels": {"t3_1": "3", "t3_2": "b = 5"}
+        },
+        {
+          "at": {"t3_1": ["n3_front", -0.45], "t3_2": ["n3_front", 0.45], "t3_3": ["n3_front", 6.4]},
           "notes": {
             "lr": {"en": "left to right", "ko": "왼쪽부터"},
             "rl": {"en": "right to left", "ko": "오른쪽부터"},
             "un": {"en": "~x first", "ko": "~x 먼저"}
-          }
+          },
+          "labels": {"t3_1": "3", "t3_2": "a = 5", "t3_3": "-(~x)"}
         }
       ]
     },
@@ -141,12 +163,29 @@
       ],
       "key": {"en": "Integer ÷ integer = integer", "ko": "정수 ÷ 정수 = 정수"},
       "metrics": {},
-      "show": ["d1", "d2", "d3", "d4"],
+      "show": ["d1", "d2", "d3", "d4", "n4_front"],
+      "flows": [
+        {"from": "d1", "to": "n4_front", "color": "blue"},
+        {"from": "d2", "to": "n4_front", "color": "green"},
+        {"from": "d3", "to": "n4_front", "color": "orange"},
+        {"from": "d4", "to": "n4_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"d1": "3"}},
-        {"notes": {"d1": "3", "d2": "1"}},
-        {"notes": {"d1": "3", "d2": "1", "d3": "3.5"}},
-        {"notes": {"d1": "3", "d2": "1", "d3": "3.5", "d4": "-1"}}
+        {"at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0], "t4_4": ["d4", 0]}},
+        {"at": {"t4_1": ["n4_front", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0], "t4_4": ["d4", 0]}, "labels": {"t4_1": "3"}},
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["d3", 0], "t4_4": ["d4", 0]},
+          "labels": {"t4_1": "3", "t4_2": "1"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["n4_front", 5.6], "t4_4": ["d4", 0]},
+          "labels": {"t4_1": "3", "t4_2": "1", "t4_3": "3.5"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["n4_front", 5.6], "t4_4": ["n4_front", 8.4]},
+          "notes": {"d1": "3", "d2": "1", "d3": "3.5", "d4": "-1"},
+          "labels": {"t4_1": "3", "t4_2": "1", "t4_3": "3.5", "t4_4": "-1"}
+        }
       ]
     },
     {

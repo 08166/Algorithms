@@ -22,21 +22,33 @@
     {"id": "d1", "label": {"en": "Function", "ko": "함수"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "d2", "label": "@decorator", "color": "orange", "x": 0, "y": 1.8},
     {"id": "d3", "label": {"en": "New function", "ko": "새 함수"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "e1", "label": {"en": "Extend", "ko": "기능 확장"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "e2", "label": {"en": "Reuse", "ko": "재사용"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "e3", "label": {"en": "Access check", "ko": "권한 검사"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "e4", "label": {"en": "Clean code", "ko": "간결함"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "e1", "label": {"en": "Extend", "ko": "기능 확장"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "e2", "label": {"en": "Reuse", "ko": "재사용"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "e3", "label": {"en": "Access check", "ko": "권한 검사"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "e4", "label": {"en": "Clean code", "ko": "간결함"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "f1", "label": "Dog.add( )", "color": "blue", "x": 3.2, "y": 0},
     {"id": "f2", "label": "d.add( )", "color": "orange", "x": 0, "y": 3.2},
     {"id": "f3", "label": "count", "color": "green", "x": 3.2, "y": 3.2},
     {"id": "g1", "label": "Calc.area(3, 4)", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "g2", "label": "@staticmethod", "color": "orange", "x": 0, "y": 1.8},
     {"id": "g3", "label": "12", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "h1", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "h2", "label": {"en": "Class", "ko": "클래스"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "h3", "label": {"en": "Static", "ko": "정적"}, "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "h1", "label": {"en": "Instance", "ko": "인스턴스"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "h2", "label": {"en": "Class", "ko": "클래스"}, "color": "green", "x": 0.0, "y": 2},
+    {"id": "h3", "label": {"en": "Static", "ko": "정적"}, "color": "orange", "x": 2.6, "y": 2},
+    {"id": "n5_src", "label": {"en": "Decorator", "ko": "데코레이터"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n8_o", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": -2.6, "y": -1.4},
+    {"id": "n8_c", "label": {"en": "Class", "ko": "클래스"}, "color": "purple", "x": 1.3, "y": -1.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t5_1", "label": "@log", "color": "orange"},
+    {"id": "t5_2", "label": "@log", "color": "green"},
+    {"id": "t5_3", "label": "@login", "color": "red"},
+    {"id": "t5_4", "label": {"en": "10 lines x 3", "ko": "10줄 x 3"}, "color": "purple"},
+    {"id": "t8_1", "label": "self", "color": "orange"},
+    {"id": "t8_2", "label": "cls", "color": "green"},
+    {"id": "t8_3", "label": "3, 4", "color": "gray"}
+  ],
   "steps": [
     {
       "short": {"en": "Method", "ko": "메서드"},
@@ -68,8 +80,8 @@
       "title": {"en": "__init__ runs when an object is created", "ko": "객체를 만들 때 __init__이 실행된다"},
       "body": [
         {
-          "en": "class Dog: with def __init__(self, name): self.name = name defines the constructor.",
-          "ko": "class Dog: 안에 def __init__(self, name): self.name = name을 적으면 생성자가 된다."
+          "en": "class Dog :: with def __init__(self, name): self.name = name defines the constructor.",
+          "ko": "class Dog :: 안에 def __init__(self, name): self.name = name을 적으면 생성자가 된다."
         },
         {
           "en": "d = Dog(\"Coco\") calls it automatically and stores the name in the instance variable self.name.",
@@ -143,19 +155,43 @@
       ],
       "key": {"en": "Logging, authentication, timing", "ko": "로깅, 인증, 시간 측정"},
       "metrics": {"key": {"en": "Reuse", "ko": "재사용"}},
-      "show": ["e1", "e2", "e3", "e4"],
+      "show": ["e1", "e2", "e3", "e4", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "e1", "color": "blue"},
+        {"from": "n5_src", "to": "e2", "color": "green"},
+        {"from": "n5_src", "to": "e3", "color": "red"},
+        {"from": "n5_src", "to": "e4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"e1": {"en": "logging", "ko": "로깅"}}},
-        {"notes": {"e1": {"en": "logging", "ko": "로깅"}, "e2": {"en": "many uses", "ko": "여러 함수"}}},
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", -0.75], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0.75]}},
         {
-          "notes": {"e1": {"en": "logging", "ko": "로깅"}, "e2": {"en": "many uses", "ko": "여러 함수"}, "e3": {"en": "login", "ko": "로그인"}}
+          "at": {"t5_1": ["e1", 0], "t5_2": ["n5_src", -0.75], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0.75]},
+          "notes": {"e1": {"en": "logging", "ko": "로깅"}},
+          "labels": {"t5_1": {"en": "log + f", "ko": "로그 + f"}}
         },
         {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0.75]},
+          "notes": {"e1": {"en": "logging", "ko": "로깅"}, "e2": {"en": "many uses", "ko": "여러 함수"}},
+          "labels": {"t5_1": {"en": "log + f", "ko": "로그 + f"}, "t5_2": "f, g, h"}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["e3", 0], "t5_4": ["n5_src", 0.75]},
+          "notes": {"e1": {"en": "logging", "ko": "로깅"}, "e2": {"en": "many uses", "ko": "여러 함수"}, "e3": {"en": "login", "ko": "로그인"}},
+          "labels": {"t5_1": {"en": "log + f", "ko": "로그 + f"}, "t5_2": "f, g, h", "t5_3": {"en": "login?", "ko": "로그인?"}}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["e3", 0], "t5_4": ["e4", 0]},
           "notes": {
             "e1": {"en": "logging", "ko": "로깅"},
             "e2": {"en": "many uses", "ko": "여러 함수"},
             "e3": {"en": "login", "ko": "로그인"},
             "e4": {"en": "no repeats", "ko": "중복 감소"}
+          },
+          "labels": {
+            "t5_1": {"en": "log + f", "ko": "로그 + f"},
+            "t5_2": "f, g, h",
+            "t5_3": {"en": "login?", "ko": "로그인?"},
+            "t5_4": {"en": "10 lines", "ko": "10줄"}
           }
         }
       ]
@@ -221,11 +257,31 @@
       ],
       "key": {"en": "self / cls / none", "ko": "self / cls / 없음"},
       "metrics": {"key": "self, cls"},
-      "show": ["h1", "h2", "h3"],
+      "show": ["h1", "h2", "h3", "n8_o", "n8_c"],
+      "flows": [{"from": "n8_o", "to": "h1", "color": "blue"}, {"from": "n8_c", "to": "h2", "color": "green"}],
       "frames": [
-        {"notes": {"h1": "self"}},
-        {"notes": {"h1": "self", "h2": "cls"}},
-        {"notes": {"h1": "self", "h2": "cls", "h3": {"en": "none", "ko": "없음"}}}
+        {"at": {"t8_1": ["n8_o", 0], "t8_2": ["n8_c", 0]}},
+        {"at": {"t8_1": ["h1", 0], "t8_2": ["n8_c", 0]}, "notes": {"h1": "self"}, "labels": {"t8_1": "self.name"}},
+        {
+          "at": {"t8_1": ["h1", 0], "t8_2": ["h2", 0]},
+          "notes": {"h1": "self", "h2": "cls"},
+          "labels": {"t8_1": "self.name", "t8_2": "cls.count"}
+        },
+        {
+          "at": {"t8_1": ["h1", 0], "t8_2": ["h2", 0]},
+          "notes": {"h1": "self", "h2": "cls"},
+          "labels": {"t8_1": "self.name", "t8_2": "cls.count"}
+        },
+        {
+          "at": {"t8_1": ["h1", 0], "t8_2": ["h2", 0], "t8_3": ["h3", 0]},
+          "notes": {"h1": "self", "h2": "cls", "h3": {"en": "none", "ko": "없음"}},
+          "labels": {"t8_1": "self.name", "t8_2": "cls.count", "t8_3": "3 + 4"}
+        },
+        {
+          "at": {"t8_1": ["h1", 0], "t8_2": ["h2", 0], "t8_3": ["h3", 0]},
+          "notes": {"h1": "self", "h2": "cls", "h3": {"en": "none", "ko": "없음"}},
+          "labels": {"t8_1": "self.name", "t8_2": "cls.count", "t8_3": "7"}
+        }
       ]
     }
   ],

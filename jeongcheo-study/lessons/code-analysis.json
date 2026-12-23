@@ -20,10 +20,10 @@
     {"id": "a3", "label": "SonarQube", "color": "green", "x": 0.4, "y": 2},
     {"id": "a4", "label": "Checkstyle", "color": "purple", "x": 3.2, "y": 2},
     {"id": "a5", "label": "Cobertura", "color": "gray", "x": 6, "y": 2},
-    {"id": "d1", "label": {"en": "Debugging", "ko": "디버깅"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "d2", "label": {"en": "Stress test", "ko": "스트레스 테스트"}, "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "d3", "label": {"en": "Pen test", "ko": "모의 해킹"}, "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "d4", "label": {"en": "Reverse eng.", "ko": "역공학"}, "color": "gray", "x": 3.8, "y": 1.5},
+    {"id": "d1", "label": {"en": "Debugging", "ko": "디버깅"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "d2", "label": {"en": "Stress test", "ko": "스트레스 테스트"}, "color": "red", "x": -1.3, "y": 2},
+    {"id": "d3", "label": {"en": "Pen test", "ko": "모의 해킹"}, "color": "purple", "x": 1.3, "y": 2},
+    {"id": "d4", "label": {"en": "Reverse eng.", "ko": "역공학"}, "color": "gray", "x": 3.9, "y": 2},
     {"id": "b1", "label": "Valgrind", "color": "orange", "x": -5.2, "y": 2},
     {"id": "b2", "label": "GDB", "color": "gray", "x": -2.4, "y": 2},
     {"id": "b3", "label": "VisualVM", "color": "blue", "x": 0.4, "y": 2},
@@ -32,9 +32,33 @@
     {"id": "t1", "label": {"en": "Test", "ko": "테스트"}, "color": "orange", "x": -4, "y": 2},
     {"id": "t2", "label": {"en": "Failure", "ko": "장애 발견"}, "color": "red", "x": -1.2, "y": 2},
     {"id": "t3", "label": {"en": "Debug", "ko": "디버깅"}, "color": "blue", "x": 1.6, "y": 2},
-    {"id": "t4", "label": {"en": "Retest", "ko": "재확인"}, "color": "green", "x": 4.4, "y": 2}
+    {"id": "t4", "label": {"en": "Retest", "ko": "재확인"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "n2_src", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Source code", "ko": "소스코드"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n4_src", "label": {"en": "Running app", "ko": "실행 중인 앱"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n5_src", "label": {"en": "Running app", "ko": "실행 중인 앱"}, "color": "gray", "x": 0.4, "y": -1}
   ],
-  "tokens": [{"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "source", "ko": "소스코드"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "source", "ko": "소스코드"}, "color": "green"},
+    {"id": "t2_3", "label": "app.exe", "color": "blue"},
+    {"id": "t3_1", "label": "Cart.java", "color": "orange"},
+    {"id": "t3_2", "label": "main.c", "color": "red"},
+    {"id": "t3_3", "label": {"en": "whole project", "ko": "프로젝트 전체"}, "color": "green"},
+    {"id": "t3_4", "label": "Cart.java", "color": "blue"},
+    {"id": "t3_5", "label": {"en": "test run", "ko": "테스트 실행"}, "color": "purple"},
+    {"id": "t4_1", "label": "total = -1", "color": "red"},
+    {"id": "t4_2", "label": {"en": "5,000 users", "ko": "5,000명"}, "color": "orange"},
+    {"id": "t4_3", "label": {"en": "mock attack", "ko": "모의 공격"}, "color": "purple"},
+    {"id": "t4_4", "label": "app.exe", "color": "blue"},
+    {"id": "t5_1", "label": "malloc", "color": "red"},
+    {"id": "t5_2", "label": {"en": "crash", "ko": "비정상 종료"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "heap", "ko": "힙"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "1,000 users", "ko": "1,000명"}, "color": "orange"},
+    {"id": "t5_5", "label": "GET /", "color": "purple"},
+    {"id": "t6_1", "label": {"en": "run", "ko": "실행"}, "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Two ways", "ko": "두 가지"},
@@ -74,11 +98,37 @@
       ],
       "key": {"en": "Finds defects early and lowers the cost of fixing", "ko": "결함을 일찍 찾아 수정 비용을 줄인다"},
       "metrics": {"run": {"en": "No", "ko": "안 함"}},
-      "show": ["m1", "m2", "m3"],
+      "show": ["m1", "m2", "m3", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "m1", "color": "blue"},
+        {"from": "n2_src", "to": "m2", "color": "green"},
+        {"from": "n2_src", "to": "m3", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"m1": {"en": "guideline", "ko": "가이드라인"}}},
-        {"notes": {"m2": {"en": "another developer", "ko": "다른 개발자"}}},
-        {"notes": {"m3": {"en": "structure", "ko": "구조 분석"}}}
+        {"at": {"t2_1": ["n2_src", -0.45], "t2_2": ["n2_src", -0.45], "t2_3": ["n2_src", 0.45]}},
+        {
+          "at": {"t2_1": ["m1", 0], "t2_2": ["n2_src", -0.45], "t2_3": ["n2_src", 0.45]},
+          "notes": {"m1": {"en": "guideline", "ko": "가이드라인"}},
+          "labels": {"t2_1": {"en": "breaks rule 3", "ko": "규칙 3 위반"}}
+        },
+        {
+          "at": {"t2_1": ["m1", 0], "t2_2": ["m2", 0], "t2_3": ["n2_src", 0.45]},
+          "notes": {"m1": {"en": "guideline", "ko": "가이드라인"}, "m2": {"en": "another developer", "ko": "다른 개발자"}},
+          "labels": {"t2_1": {"en": "breaks rule 3", "ko": "규칙 3 위반"}, "t2_2": {"en": "2 comments", "ko": "의견 2개"}}
+        },
+        {
+          "at": {"t2_1": ["m1", 0], "t2_2": ["m2", 0], "t2_3": ["m3", 0]},
+          "notes": {
+            "m1": {"en": "guideline", "ko": "가이드라인"},
+            "m2": {"en": "another developer", "ko": "다른 개발자"},
+            "m3": {"en": "structure", "ko": "구조 분석"}
+          },
+          "labels": {
+            "t2_1": {"en": "breaks rule 3", "ko": "규칙 3 위반"},
+            "t2_2": {"en": "2 comments", "ko": "의견 2개"},
+            "t2_3": {"en": "structure drawn", "ko": "구조를 그려 냄"}
+          }
+        }
       ]
     },
     {
@@ -97,13 +147,76 @@
       ],
       "key": "PMD, Cppcheck, SonarQube, Checkstyle, CCM, Cobertura",
       "metrics": {"run": {"en": "No", "ko": "안 함"}, "key": {"en": "Tools", "ko": "도구"}},
-      "show": ["a1", "a2", "a3", "a4", "a5"],
+      "show": ["a1", "a2", "a3", "a4", "a5", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "a1", "color": "blue"},
+        {"from": "n3_src", "to": "a2", "color": "orange"},
+        {"from": "n3_src", "to": "a3", "color": "green"},
+        {"from": "n3_src", "to": "a4", "color": "purple"},
+        {"from": "n3_src", "to": "a5", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"a1": "Java"}},
-        {"notes": {"a2": "C, C++"}},
-        {"notes": {"a3": {"en": "dashboard", "ko": "대시보드"}}},
-        {"notes": {"a4": {"en": "Java style", "ko": "Java 스타일"}}},
-        {"notes": {"a5": {"en": "coverage", "ko": "커버리지"}}}
+        {
+          "at": {
+            "t3_1": ["n3_src", -1.12],
+            "t3_2": ["n3_src", -0.38],
+            "t3_3": ["n3_src", 0.38],
+            "t3_4": ["n3_src", -1.12],
+            "t3_5": ["n3_src", 1.12]
+          }
+        },
+        {
+          "at": {
+            "t3_1": ["a1", 0],
+            "t3_2": ["n3_src", -0.38],
+            "t3_3": ["n3_src", 0.38],
+            "t3_4": ["n3_src", -1.12],
+            "t3_5": ["n3_src", 1.12]
+          },
+          "notes": {"a1": "Java"},
+          "labels": {"t3_1": {"en": "too complex", "ko": "복잡도 높음"}}
+        },
+        {
+          "at": {"t3_1": ["a1", 0], "t3_2": ["a2", 0], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", -1.12], "t3_5": ["n3_src", 1.12]},
+          "notes": {"a1": "Java", "a2": "C, C++"},
+          "labels": {"t3_1": {"en": "too complex", "ko": "복잡도 높음"}, "t3_2": {"en": "memory leak", "ko": "메모리 누수"}}
+        },
+        {
+          "at": {"t3_1": ["a1", 0], "t3_2": ["a2", 0], "t3_3": ["a3", 0], "t3_4": ["n3_src", -1.12], "t3_5": ["n3_src", 1.12]},
+          "notes": {"a1": "Java", "a2": "C, C++", "a3": {"en": "dashboard", "ko": "대시보드"}},
+          "labels": {
+            "t3_1": {"en": "too complex", "ko": "복잡도 높음"},
+            "t3_2": {"en": "memory leak", "ko": "메모리 누수"},
+            "t3_3": {"en": "grade B", "ko": "B 등급"}
+          }
+        },
+        {
+          "at": {"t3_1": ["a1", 0], "t3_2": ["a2", 0], "t3_3": ["a3", 0], "t3_4": ["a4", 0], "t3_5": ["n3_src", 1.12]},
+          "notes": {"a1": "Java", "a2": "C, C++", "a3": {"en": "dashboard", "ko": "대시보드"}, "a4": {"en": "Java style", "ko": "Java 스타일"}},
+          "labels": {
+            "t3_1": {"en": "too complex", "ko": "복잡도 높음"},
+            "t3_2": {"en": "memory leak", "ko": "메모리 누수"},
+            "t3_3": {"en": "grade B", "ko": "B 등급"},
+            "t3_4": {"en": "bad indent", "ko": "들여쓰기 위반"}
+          }
+        },
+        {
+          "at": {"t3_1": ["a1", 0], "t3_2": ["a2", 0], "t3_3": ["a3", 0], "t3_4": ["a4", 0], "t3_5": ["a5", 0]},
+          "notes": {
+            "a1": "Java",
+            "a2": "C, C++",
+            "a3": {"en": "dashboard", "ko": "대시보드"},
+            "a4": {"en": "Java style", "ko": "Java 스타일"},
+            "a5": {"en": "coverage", "ko": "커버리지"}
+          },
+          "labels": {
+            "t3_1": {"en": "too complex", "ko": "복잡도 높음"},
+            "t3_2": {"en": "memory leak", "ko": "메모리 누수"},
+            "t3_3": {"en": "grade B", "ko": "B 등급"},
+            "t3_4": {"en": "bad indent", "ko": "들여쓰기 위반"},
+            "t3_5": "82%"
+          }
+        }
       ]
     },
     {
@@ -122,12 +235,53 @@
       ],
       "key": {"en": "Reverse engineering belongs to both.", "ko": "리버스 엔지니어링은 양쪽에 모두 있다"},
       "metrics": {"run": {"en": "Yes", "ko": "실행함"}},
-      "show": ["d1", "d2", "d3", "d4"],
+      "show": ["d1", "d2", "d3", "d4", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "d1", "color": "blue"},
+        {"from": "n4_src", "to": "d2", "color": "red"},
+        {"from": "n4_src", "to": "d3", "color": "purple"},
+        {"from": "n4_src", "to": "d4", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"d1": {"en": "logic error", "ko": "논리 오류"}}},
-        {"notes": {"d2": {"en": "limit", "ko": "한계점"}}},
-        {"notes": {"d3": {"en": "good intent", "ko": "선의의 해킹"}}},
-        {"notes": {"d4": {"en": "while running", "ko": "실행하며 분석"}}}
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"d1": {"en": "logic error", "ko": "논리 오류"}},
+          "labels": {"t4_1": {"en": "line 42", "ko": "42행"}}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"d1": {"en": "logic error", "ko": "논리 오류"}, "d2": {"en": "limit", "ko": "한계점"}},
+          "labels": {"t4_1": {"en": "line 42", "ko": "42행"}, "t4_2": {"en": "stops at 3,000", "ko": "3,000명에서 멈춤"}}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {
+            "d1": {"en": "logic error", "ko": "논리 오류"},
+            "d2": {"en": "limit", "ko": "한계점"},
+            "d3": {"en": "good intent", "ko": "선의의 해킹"}
+          },
+          "labels": {
+            "t4_1": {"en": "line 42", "ko": "42행"},
+            "t4_2": {"en": "stops at 3,000", "ko": "3,000명에서 멈춤"},
+            "t4_3": {"en": "way in found", "ko": "침투 가능"}
+          }
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0], "t4_4": ["d4", 0]},
+          "notes": {
+            "d1": {"en": "logic error", "ko": "논리 오류"},
+            "d2": {"en": "limit", "ko": "한계점"},
+            "d3": {"en": "good intent", "ko": "선의의 해킹"},
+            "d4": {"en": "while running", "ko": "실행하며 분석"}
+          },
+          "labels": {
+            "t4_1": {"en": "line 42", "ko": "42행"},
+            "t4_2": {"en": "stops at 3,000", "ko": "3,000명에서 멈춤"},
+            "t4_3": {"en": "way in found", "ko": "침투 가능"},
+            "t4_4": {"en": "how it works", "ko": "동작 원리"}
+          }
+        }
       ]
     },
     {
@@ -146,13 +300,75 @@
       ],
       "key": {"en": "Valgrind = memory, a dynamic tool", "ko": "Valgrind는 메모리, 동적 분석 도구"},
       "metrics": {"run": {"en": "Yes", "ko": "실행함"}, "key": {"en": "Tools", "ko": "도구"}},
-      "show": ["b1", "b2", "b3", "b4", "b5"],
+      "show": ["b1", "b2", "b3", "b4", "b5", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "b1", "color": "orange"},
+        {"from": "n5_src", "to": "b2", "color": "gray"},
+        {"from": "n5_src", "to": "b3", "color": "blue"},
+        {"from": "n5_src", "to": "b4", "color": "red"},
+        {"from": "n5_src", "to": "b5", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"b1": {"en": "memory", "ko": "메모리"}}},
-        {"notes": {"b2": {"en": "debugging", "ko": "디버깅"}}},
-        {"notes": {"b3": "JVM"}},
-        {"notes": {"b4": {"en": "load", "ko": "부하"}}},
-        {"notes": {"b5": {"en": "traffic", "ko": "트래픽"}}}
+        {
+          "at": {
+            "t5_1": ["n5_src", -1.5],
+            "t5_2": ["n5_src", -0.75],
+            "t5_3": ["n5_src", 0],
+            "t5_4": ["n5_src", 0.75],
+            "t5_5": ["n5_src", 1.5]
+          }
+        },
+        {
+          "at": {"t5_1": ["b1", 0], "t5_2": ["n5_src", -0.75], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0.75], "t5_5": ["n5_src", 1.5]},
+          "notes": {"b1": {"en": "memory", "ko": "메모리"}},
+          "labels": {"t5_1": {"en": "never freed", "ko": "해제 안 됨"}}
+        },
+        {
+          "at": {"t5_1": ["b1", 0], "t5_2": ["b2", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0.75], "t5_5": ["n5_src", 1.5]},
+          "notes": {"b1": {"en": "memory", "ko": "메모리"}, "b2": {"en": "debugging", "ko": "디버깅"}},
+          "labels": {"t5_1": {"en": "never freed", "ko": "해제 안 됨"}, "t5_2": {"en": "line 42", "ko": "42행"}}
+        },
+        {
+          "at": {"t5_1": ["b1", 0], "t5_2": ["b2", 0], "t5_3": ["b3", 0], "t5_4": ["n5_src", 0.75], "t5_5": ["n5_src", 1.5]},
+          "notes": {"b1": {"en": "memory", "ko": "메모리"}, "b2": {"en": "debugging", "ko": "디버깅"}, "b3": "JVM"},
+          "labels": {
+            "t5_1": {"en": "never freed", "ko": "해제 안 됨"},
+            "t5_2": {"en": "line 42", "ko": "42행"},
+            "t5_3": {"en": "5,000 objects", "ko": "객체 5,000개"}
+          }
+        },
+        {
+          "at": {"t5_1": ["b1", 0], "t5_2": ["b2", 0], "t5_3": ["b3", 0], "t5_4": ["b4", 0], "t5_5": ["n5_src", 1.5]},
+          "notes": {
+            "b1": {"en": "memory", "ko": "메모리"},
+            "b2": {"en": "debugging", "ko": "디버깅"},
+            "b3": "JVM",
+            "b4": {"en": "load", "ko": "부하"}
+          },
+          "labels": {
+            "t5_1": {"en": "never freed", "ko": "해제 안 됨"},
+            "t5_2": {"en": "line 42", "ko": "42행"},
+            "t5_3": {"en": "5,000 objects", "ko": "객체 5,000개"},
+            "t5_4": "0.8 s"
+          }
+        },
+        {
+          "at": {"t5_1": ["b1", 0], "t5_2": ["b2", 0], "t5_3": ["b3", 0], "t5_4": ["b4", 0], "t5_5": ["b5", 0]},
+          "notes": {
+            "b1": {"en": "memory", "ko": "메모리"},
+            "b2": {"en": "debugging", "ko": "디버깅"},
+            "b3": "JVM",
+            "b4": {"en": "load", "ko": "부하"},
+            "b5": {"en": "traffic", "ko": "트래픽"}
+          },
+          "labels": {
+            "t5_1": {"en": "never freed", "ko": "해제 안 됨"},
+            "t5_2": {"en": "line 42", "ko": "42행"},
+            "t5_3": {"en": "5,000 objects", "ko": "객체 5,000개"},
+            "t5_4": "0.8 s",
+            "t5_5": "200 OK"
+          }
+        }
       ]
     },
     {
@@ -178,10 +394,27 @@
         {"from": "t3", "to": "t4", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"t1": {"en": "tester, developer", "ko": "테스터, 개발자"}}},
-        {"notes": {"t2": {"en": "found", "ko": "발견"}}},
-        {"notes": {"t3": {"en": "developer", "ko": "개발자"}}},
-        {"notes": {"t4": {"en": "confirm", "ko": "수정 확인"}}}
+        {"at": {"t6_1": ["t1", 0]}},
+        {
+          "at": {"t6_1": ["t2", 0]},
+          "notes": {"t2": {"en": "found", "ko": "발견"}},
+          "labels": {"t6_1": {"en": "wrong total", "ko": "틀린 합계"}}
+        },
+        {
+          "at": {"t6_1": ["t3", 0]},
+          "notes": {"t2": {"en": "found", "ko": "발견"}, "t3": {"en": "developer", "ko": "개발자"}},
+          "labels": {"t6_1": {"en": "line 42 fixed", "ko": "42행 고침"}}
+        },
+        {
+          "at": {"t6_1": ["t4", 0]},
+          "notes": {
+            "t2": {"en": "found", "ko": "발견"},
+            "t3": {"en": "developer", "ko": "개발자"},
+            "t4": {"en": "confirm", "ko": "수정 확인"},
+            "t1": {"en": "tester, developer", "ko": "테스터, 개발자"}
+          },
+          "labels": {"t6_1": {"en": "right total", "ko": "맞는 합계"}}
+        }
       ]
     }
   ],

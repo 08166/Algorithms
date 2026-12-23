@@ -25,11 +25,14 @@
     {"id": "s4e", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 6, "y": 2},
     {"id": "s5a", "label": "WHERE", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "GROUP BY", "color": "purple", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": "HAVING", "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": "HAVING", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n3_src", "label": "AVG ≥ 80?", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "score", "ko": "점수"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t3_1", "label": "90, 80", "color": "green"},
+    {"id": "t3_2", "label": "60, 80", "color": "red"}
   ],
   "steps": [
     {
@@ -91,10 +94,16 @@
       ],
       "key": {"en": "70 < 80 → C200 is removed", "ko": "70 < 80 → C200 제외"},
       "metrics": {"key": "HAVING"},
-      "show": ["s3a", "s3b"],
+      "show": ["s3a", "s3b", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "s3a", "color": "green"}, {"from": "n3_src", "to": "s3b", "color": "red"}],
       "frames": [
-        {"notes": {"s3a": {"en": "85, kept", "ko": "85, 남음"}}},
-        {"notes": {"s3a": {"en": "85, kept", "ko": "85, 남음"}, "s3b": {"en": "70, removed", "ko": "70, 제외"}}}
+        {"at": {"t3_1": ["n3_src", -0.45], "t3_2": ["n3_src", 0.45]}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0.45]}, "labels": {"t3_1": {"en": "85, kept", "ko": "85, 남음"}}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]},
+          "notes": {"s3b": {"en": "70, removed", "ko": "70, 제외"}},
+          "labels": {"t3_1": {"en": "85, kept", "ko": "85, 남음"}, "t3_2": {"en": "70, dropped", "ko": "70, 제외"}}
+        }
       ]
     },
     {

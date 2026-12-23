@@ -16,20 +16,39 @@
     {"id": "b1", "label": {"en": "Call", "ko": "호출"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "b2", "label": "y = 5", "color": "orange", "x": 0, "y": 1.8},
     {"id": "b3", "label": {"en": "End", "ko": "종료"}, "color": "gray", "x": 3.2, "y": 1.8},
-    {"id": "c1", "label": {"en": "x = 1 (global)", "ko": "x = 1 (전역)"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "c2", "label": {"en": "x = 9 (local)", "ko": "x = 9 (지역)"}, "color": "orange", "x": 2.4, "y": 1.8},
-    {"id": "d1", "label": {"en": "No global", "ko": "global 없음"}, "color": "red", "x": -2.4, "y": 1.8},
-    {"id": "d2", "label": "global x", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "c1", "label": {"en": "x = 1 (global)", "ko": "x = 1 (전역)"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "c2", "label": {"en": "x = 9 (local)", "ko": "x = 9 (지역)"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "d1", "label": {"en": "No global", "ko": "global 없음"}, "color": "red", "x": -1.3, "y": 2},
+    {"id": "d2", "label": "global x", "color": "green", "x": 1.3, "y": 2},
     {"id": "e1", "label": "n = 10", "color": "blue", "x": -4, "y": 2},
     {"id": "e2", "label": "f( )", "color": "orange", "x": -1.2, "y": 2},
     {"id": "e3", "label": "g( )", "color": "green", "x": 1.6, "y": 2},
     {"id": "e4", "label": "n", "color": "purple", "x": 4.4, "y": 2},
-    {"id": "f1", "label": "globals( )", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "f2", "label": "locals( )", "color": "orange", "x": 2.4, "y": 1.8},
-    {"id": "g1", "label": {"en": "Global", "ko": "전역"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "g2", "label": {"en": "Local", "ko": "지역"}, "color": "orange", "x": 2.4, "y": 1.8}
+    {"id": "f1", "label": "globals( )", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "f2", "label": "locals( )", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "g1", "label": {"en": "Global", "ko": "전역"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "g2", "label": {"en": "Local", "ko": "지역"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "n3_p", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": 0.0, "y": 6.4},
+    {"id": "n4_n", "label": "n = 5", "color": "blue", "x": 0.0, "y": -1.4},
+    {"id": "n6_g", "label": {"en": "Global x = 1", "ko": "전역 x = 1"}, "color": "blue", "x": -1.3, "y": -1.4},
+    {"id": "n6_l", "label": {"en": "Local x = 9", "ko": "지역 x = 9"}, "color": "green", "x": 1.3, "y": -1.4},
+    {"id": "n7_src", "label": {"en": "Program starts, ends", "ko": "프로그램 시작 ~ 끝"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
-  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t1_1", "label": "1", "color": "orange"},
+    {"id": "t1_2", "label": "1", "color": "green"},
+    {"id": "t3_1", "label": "1", "color": "orange"},
+    {"id": "t3_2", "label": "9", "color": "green"},
+    {"id": "t3_3", "label": "1", "color": "orange"},
+    {"id": "t4_1", "label": "n += 1", "color": "red"},
+    {"id": "t4_2", "label": "5", "color": "green"},
+    {"id": "t6_1", "label": "1", "color": "orange"},
+    {"id": "t6_2", "label": "9", "color": "green"},
+    {"id": "t7_1", "label": "1", "color": "orange"},
+    {"id": "t7_2", "label": "9", "color": "green"},
+    {"id": "t7_3", "label": "9", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Global", "ko": "전역 변수"},
@@ -50,9 +69,11 @@
       "show": ["a0", "a1", "a2"],
       "flows": [{"from": "a0", "to": "a1", "color": "blue"}, {"from": "a0", "to": "a2", "color": "blue"}],
       "frames": [
-        {"notes": {"a0": {"en": "shared", "ko": "공유"}}},
-        {"notes": {"a1": {"en": "reads 1", "ko": "1을 읽음"}}},
-        {"notes": {"a2": {"en": "reads 1", "ko": "1을 읽음"}}}
+        {"at": {"t1_1": ["a0", 0], "t1_2": ["a0", 0]}},
+        {
+          "at": {"t1_1": ["a1", 0], "t1_2": ["a2", 0]},
+          "notes": {"a1": {"en": "reads 1", "ko": "1을 읽음"}, "a2": {"en": "reads 1", "ko": "1을 읽음"}, "a0": {"en": "shared", "ko": "공유"}}
+        }
       ]
     },
     {
@@ -92,10 +113,31 @@
       ],
       "key": {"en": "Assignment inside = local", "ko": "함수 안에서 대입하면 지역 변수"},
       "metrics": {"k": "x"},
-      "show": ["c1", "c2"],
+      "show": ["c1", "c2", "n3_p"],
+      "flows": [{"from": "c2", "to": "n3_p", "color": "orange"}, {"from": "c1", "to": "n3_p", "color": "blue"}],
       "frames": [
-        {"notes": {"c1": {"en": "still 1", "ko": "그대로 1"}}},
-        {"notes": {"c1": {"en": "still 1", "ko": "그대로 1"}, "c2": {"en": "used inside", "ko": "안에서 사용"}}}
+        {"at": {"t3_1": ["c1", 0], "t3_3": ["c1", 0]}, "notes": {"c1": {"en": "still 1", "ko": "그대로 1"}}},
+        {"at": {"t3_1": ["c1", 0], "t3_3": ["c1", 0]}, "notes": {"c1": {"en": "still 1", "ko": "그대로 1"}}},
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["c2", 0], "t3_3": ["c1", 0]},
+          "notes": {"c1": {"en": "still 1", "ko": "그대로 1"}, "c2": {"en": "used inside", "ko": "안에서 사용"}}
+        },
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["n3_p", 0], "t3_3": ["c1", 0]},
+          "notes": {
+            "c1": {"en": "still 1", "ko": "그대로 1"},
+            "c2": {"en": "used inside", "ko": "안에서 사용"},
+            "n3_p": {"en": "inside: 9", "ko": "안에서 출력: 9"}
+          }
+        },
+        {
+          "at": {"t3_1": ["c1", 0], "t3_3": ["n3_p", 0]},
+          "notes": {
+            "c1": {"en": "still 1", "ko": "그대로 1"},
+            "c2": {"en": "used inside", "ko": "안에서 사용"},
+            "n3_p": {"en": "after the call: 1", "ko": "호출 뒤 출력: 1"}
+          }
+        }
       ]
     },
     {
@@ -114,10 +156,25 @@
       ],
       "key": {"en": "global name → then assign", "ko": "global 변수명 → 그다음 대입"},
       "metrics": {"key": "global"},
-      "show": ["d1", "d2"],
+      "show": ["d1", "d2", "n4_n"],
+      "flows": [{"from": "n4_n", "to": "d2", "color": "green"}, {"from": "d2", "to": "n4_n", "color": "blue"}],
       "frames": [
-        {"notes": {"d1": {"en": "error", "ko": "오류"}}},
-        {"notes": {"d1": {"en": "error", "ko": "오류"}, "d2": {"en": "changed", "ko": "변경됨"}}}
+        {"at": {"t4_2": ["n4_n", 0]}},
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["n4_n", 0]},
+          "notes": {"d1": {"en": "error", "ko": "오류"}},
+          "labels": {"t4_1": "UnboundLocalError"}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0]},
+          "notes": {"d1": {"en": "error", "ko": "오류"}, "d2": {"en": "changed", "ko": "변경됨"}},
+          "labels": {"t4_1": "UnboundLocalError", "t4_2": "5 + 1"}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["n4_n", 0]},
+          "notes": {"d1": {"en": "error", "ko": "오류"}, "d2": {"en": "changed", "ko": "변경됨"}},
+          "labels": {"t4_1": "UnboundLocalError", "t4_2": "6"}
+        }
       ]
     },
     {
@@ -165,10 +222,20 @@
       ],
       "key": {"en": "Both return a dict", "ko": "둘 다 딕셔너리를 반환한다"},
       "metrics": {"key": "globals()['x']"},
-      "show": ["f1", "f2"],
+      "show": ["f1", "f2", "n6_g", "n6_l"],
+      "flows": [{"from": "n6_g", "to": "f1", "color": "blue"}, {"from": "n6_l", "to": "f2", "color": "orange"}],
       "frames": [
-        {"notes": {"f1": {"en": "global x", "ko": "전역 x"}}},
-        {"notes": {"f1": {"en": "global x", "ko": "전역 x"}, "f2": {"en": "local x", "ko": "지역 x"}}}
+        {"at": {"t6_1": ["n6_g", 0], "t6_2": ["n6_l", 0]}},
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["n6_l", 0]},
+          "notes": {"f1": {"en": "global x", "ko": "전역 x"}},
+          "labels": {"t6_1": "{'x': 1}"}
+        },
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0]},
+          "notes": {"f1": {"en": "global x", "ko": "전역 x"}, "f2": {"en": "local x", "ko": "지역 x"}},
+          "labels": {"t6_1": "{'x': 1}", "t6_2": "{'x': 9}"}
+        }
       ]
     },
     {
@@ -187,10 +254,23 @@
       ],
       "key": {"en": "Prefer local variables", "ko": "되도록 지역 변수를 쓴다"},
       "metrics": {"key": {"en": "Scope", "ko": "범위"}},
-      "show": ["g1", "g2"],
+      "show": ["g1", "g2", "n7_src"],
+      "flows": [{"from": "n7_src", "to": "g1", "color": "blue"}],
       "frames": [
-        {"notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}}},
-        {"notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}, "g2": {"en": "during a call", "ko": "호출 동안"}}}
+        {"at": {"t7_1": ["n7_src", 0]}},
+        {"at": {"t7_1": ["g1", 0]}, "notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}}},
+        {
+          "at": {"t7_1": ["g1", 0], "t7_2": ["g2", 0]},
+          "notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}, "g2": {"en": "call 1", "ko": "1번째 호출"}}
+        },
+        {
+          "at": {"t7_1": ["g1", 0], "t7_3": ["g2", 0]},
+          "notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}, "g2": {"en": "call 2", "ko": "2번째 호출"}}
+        },
+        {
+          "at": {"t7_1": ["g1", 0]},
+          "notes": {"g1": {"en": "until the end", "ko": "끝까지 유지"}, "g2": {"en": "call 2", "ko": "2번째 호출"}}
+        }
       ]
     }
   ],

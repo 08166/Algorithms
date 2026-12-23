@@ -10,30 +10,63 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "red", "color": "red", "x": -3, "y": 1.5},
-    {"id": "s1b", "label": "#FF0000", "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "s1c", "label": "rgb( )", "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s1d", "label": "rgba( )", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s1a", "label": "red", "color": "red", "x": -3.9, "y": 2},
+    {"id": "s1b", "label": "#FF0000", "color": "red", "x": -1.3, "y": 2},
+    {"id": "s1c", "label": "rgb( )", "color": "red", "x": 1.3, "y": 2},
+    {"id": "s1d", "label": "rgba( )", "color": "orange", "x": 3.9, "y": 2},
     {"id": "s2a", "label": "font-family", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "font-size", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s2c", "label": "font-weight", "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": "px", "color": "gray", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": "2em", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": "2rem", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": "200%", "color": "purple", "x": 3.8, "y": 1.5},
-    {"id": "s4a", "label": "left", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": "center", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "right", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "justify", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "px", "color": "gray", "x": -3.9, "y": 2},
+    {"id": "s3b", "label": "2em", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s3c", "label": "2rem", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s3d", "label": "200%", "color": "purple", "x": 3.9, "y": 2},
+    {"id": "s4a", "label": "left", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": "center", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "right", "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "justify", "color": "green", "x": 3.9, "y": 2},
     {"id": "s5a", "label": {"en": "Color", "ko": "배경색"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Image", "ko": "이미지"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Text", "ko": "글자"}, "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": "auto", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": "cover", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": "contain", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": "fixed", "color": "purple", "x": 3.8, "y": 1.5}
+    {"id": "s6a", "label": "auto", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": "cover", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": "contain", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": "fixed", "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n1_front", "label": {"en": "Text", "ko": "글자"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n2_front", "label": {"en": "Text", "ko": "글자"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {
+      "id": "n3_src",
+      "label": {"en": "html 16px, parent 20px", "ko": "html 16px, 부모 20px"},
+      "color": "gray",
+      "x": -1.5,
+      "y": -1,
+      "w": 4
+    },
+    {"id": "n4_src", "label": "Hi", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n6_src", "label": {"en": "Picture 400 x 100", "ko": "그림 400 x 100"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "layer", "ko": "층"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "layer", "ko": "층"}, "color": "orange"},
+    {"id": "t1_1", "label": "red", "color": "red"},
+    {"id": "t1_2", "label": "#FF0000", "color": "red"},
+    {"id": "t1_3", "label": "255, 0, 0", "color": "red"},
+    {"id": "t1_4", "label": "0.5", "color": "red"},
+    {"id": "t2_1", "label": {"en": "A", "ko": "가"}, "color": "orange"},
+    {"id": "t2_2", "label": "16px → 32px", "color": "green"},
+    {"id": "t2_3", "label": "400 → 700", "color": "purple"},
+    {"id": "t3_1", "label": {"en": "fixed", "ko": "고정"}, "color": "orange"},
+    {"id": "t3_2", "label": "20px", "color": "green"},
+    {"id": "t3_3", "label": "16px", "color": "blue"},
+    {"id": "t3_4", "label": "20px", "color": "purple"},
+    {"id": "t4_1", "label": "Hi", "color": "orange"},
+    {"id": "t4_2", "label": "Hi", "color": "green"},
+    {"id": "t4_3", "label": "Hi", "color": "blue"},
+    {"id": "t4_4", "label": "Hi you", "color": "purple"},
+    {"id": "t6_1", "label": "400 x 100", "color": "orange"},
+    {"id": "t6_2", "label": "400 x 100", "color": "green"},
+    {"id": "t6_3", "label": "400 x 100", "color": "blue"},
+    {"id": "t6_4", "label": {"en": "scroll", "ko": "스크롤"}, "color": "purple"}
+  ],
   "steps": [
     {
       "short": "color",
@@ -51,12 +84,34 @@
       ],
       "key": {"en": "a in rgba = opacity", "ko": "rgba의 a는 불투명도"},
       "metrics": {"key": "color"},
-      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "show": ["s1a", "s1b", "s1c", "s1d", "n1_front"],
+      "flows": [
+        {"from": "s1a", "to": "n1_front", "color": "red"},
+        {"from": "s1b", "to": "n1_front", "color": "red"},
+        {"from": "s1c", "to": "n1_front", "color": "red"},
+        {"from": "s1d", "to": "n1_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "name", "ko": "이름"}}},
-        {"notes": {"s1a": {"en": "name", "ko": "이름"}, "s1b": {"en": "hex", "ko": "16진수"}}},
-        {"notes": {"s1a": {"en": "name", "ko": "이름"}, "s1b": {"en": "hex", "ko": "16진수"}, "s1c": "255, 0, 0"}},
-        {"notes": {"s1a": {"en": "name", "ko": "이름"}, "s1b": {"en": "hex", "ko": "16진수"}, "s1c": "255, 0, 0", "s1d": "0.5"}}
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0]}},
+        {"at": {"t1_1": ["n1_front", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0]}, "labels": {"t1_1": "A"}},
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.5999999999999996], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0]},
+          "labels": {"t1_1": "A", "t1_2": "A"}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.5999999999999996], "t1_3": ["n1_front", 5.2], "t1_4": ["s1d", 0]},
+          "labels": {"t1_1": "A", "t1_2": "A", "t1_3": "A"}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_front", 0],
+            "t1_2": ["n1_front", 2.5999999999999996],
+            "t1_3": ["n1_front", 5.2],
+            "t1_4": ["n1_front", 7.8]
+          },
+          "notes": {"s1a": {"en": "name", "ko": "이름"}, "s1b": {"en": "hex", "ko": "16진수"}, "s1c": "255, 0, 0", "s1d": "0.5"},
+          "labels": {"t1_1": "A", "t1_2": "A", "t1_3": "A", "t1_4": "A (50%)"}
+        }
       ]
     },
     {
@@ -75,11 +130,31 @@
       ],
       "key": "400 = normal, 700 = bold",
       "metrics": {"key": "font-family"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_front"],
+      "flows": [
+        {"from": "s2a", "to": "n2_front", "color": "blue"},
+        {"from": "s2b", "to": "n2_front", "color": "orange"},
+        {"from": "s2c", "to": "n2_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "typeface", "ko": "글꼴"}}},
-        {"notes": {"s2a": {"en": "typeface", "ko": "글꼴"}, "s2b": {"en": "size", "ko": "크기"}}},
-        {"notes": {"s2a": {"en": "typeface", "ko": "글꼴"}, "s2b": {"en": "size", "ko": "크기"}, "s2c": "100 ~ 900"}}
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]}},
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
+          "labels": {"t2_1": {"en": "A (sans-serif)", "ko": "가 (고딕)"}}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 3.2], "t2_3": ["s2c", 0]},
+          "labels": {"t2_1": {"en": "A (sans-serif)", "ko": "가 (고딕)"}, "t2_2": {"en": "big A", "ko": "큰 가"}}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 3.2], "t2_3": ["n2_front", 6.4]},
+          "notes": {"s2a": {"en": "typeface", "ko": "글꼴"}, "s2b": {"en": "size", "ko": "크기"}, "s2c": "100 ~ 900"},
+          "labels": {
+            "t2_1": {"en": "A (sans-serif)", "ko": "가 (고딕)"},
+            "t2_2": {"en": "big A", "ko": "큰 가"},
+            "t2_3": {"en": "bold A", "ko": "굵은 가"}
+          }
+        }
       ]
     },
     {
@@ -88,22 +163,48 @@
       "title": "px, em, rem, %",
       "body": [
         {
-          "en": "px is a fixed size. em is relative to the font size of the parent element, and % is a ratio to the parent.",
-          "ko": "px는 고정된 크기이다. em은 부모 요소의 글자 크기를 기준으로 한 상대 크기이고, %는 부모 요소에 대한 비율이다."
+          "en": "px is a fixed size. em is relative to a font size: on font-size it uses the parent, and on other properties such as width it uses the element itself. On font-size, % is a ratio to the parent font size.",
+          "ko": "px는 고정된 크기이다. em은 글자 크기를 기준으로 한 상대 크기이다. font-size에 쓰면 부모 요소의 글자 크기가, width 같은 다른 속성에 쓰면 자기 글자 크기가 기준이다. font-size의 %는 부모 글자 크기에 대한 비율이다."
         },
         {
           "en": "rem is relative to the root element html. If html is 16px and the parent is 20px, 2em is 40px and 2rem is 32px.",
           "ko": "rem은 최상위 요소인 html의 글자 크기가 기준이다. html이 16px, 부모가 20px이면 2em은 40px, 2rem은 32px이다."
         }
       ],
-      "key": {"en": "em: parent. rem: root.", "ko": "em은 부모, rem은 루트 기준"},
+      "key": {"en": "em on font-size: parent. rem: root.", "ko": "font-size의 em은 부모, rem은 루트 기준"},
       "metrics": {"key": "em, rem"},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["s3a", "s3b", "s3c", "s3d", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3b", "color": "orange"},
+        {"from": "n3_src", "to": "s3c", "color": "green"},
+        {"from": "n3_src", "to": "s3d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "fixed", "ko": "고정"}}},
-        {"notes": {"s3a": {"en": "fixed", "ko": "고정"}, "s3b": "20 x 2 = 40"}},
-        {"notes": {"s3a": {"en": "fixed", "ko": "고정"}, "s3b": "20 x 2 = 40", "s3c": "16 x 2 = 32"}},
-        {"notes": {"s3a": {"en": "fixed", "ko": "고정"}, "s3b": "20 x 2 = 40", "s3c": "16 x 2 = 32", "s3d": "20 x 2 = 40"}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0.19999999999999996], "t3_3": ["n3_src", 2.8], "t3_4": ["n3_src", 3]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0.19999999999999996], "t3_3": ["n3_src", 2.8], "t3_4": ["n3_src", 3]},
+          "labels": {"t3_1": "20px"}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 2.8], "t3_4": ["n3_src", 3]},
+          "notes": {"s3b": "20 x 2 = 40"},
+          "labels": {"t3_1": "20px", "t3_2": "20 x 2"}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["n3_src", 3]},
+          "notes": {"s3b": "20 x 2 = 40", "s3c": "16 x 2 = 32"},
+          "labels": {"t3_1": "20px", "t3_2": "40px", "t3_3": "16 x 2"}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
+          "notes": {"s3b": "20 x 2 = 40", "s3c": "16 x 2 = 32", "s3d": "20 x 2 = 40"},
+          "labels": {"t3_1": "20px", "t3_2": "40px", "t3_3": "32px", "t3_4": "20 x 200%"}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
+          "notes": {"s3b": "20 x 2 = 40", "s3c": "16 x 2 = 32", "s3d": "20 x 2 = 40", "s3a": {"en": "fixed", "ko": "고정"}},
+          "labels": {"t3_1": "20px", "t3_2": "40px", "t3_3": "32px", "t3_4": "40px"}
+        }
       ]
     },
     {
@@ -112,8 +213,8 @@
       "title": {"en": "text-align and text-indent", "ko": "text-align과 text-indent"},
       "body": [
         {
-          "en": "text-align sets the horizontal alignment of text: left (default), right, center, and justify, which fits both ends.",
-          "ko": "text-align은 텍스트의 가로 정렬 방식이다. left(기본값), right, center, 양쪽 끝을 맞추는 justify가 있다."
+          "en": "text-align sets the horizontal alignment of text: left, right, center, and justify, which fits both ends. The default is start, which equals left in left-to-right text such as English.",
+          "ko": "text-align은 텍스트의 가로 정렬 방식이다. left, right, center, 양쪽 끝을 맞추는 justify가 있다. 기본값은 start이며, 한국어처럼 왼쪽에서 오른쪽으로 쓰는 글에서는 left와 같다."
         },
         {
           "en": "text-indent indents the first line of a block element. A positive value moves it inward and a negative value outward. It works on block elements such as p, div, and h1, but not on inline elements such as span and b.",
@@ -122,20 +223,39 @@
       ],
       "key": {"en": "justify: both ends", "ko": "justify는 양쪽 맞춤"},
       "metrics": {"key": "text-align"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "blue"},
+        {"from": "n4_src", "to": "s4b", "color": "orange"},
+        {"from": "n4_src", "to": "s4c", "color": "purple"},
+        {"from": "n4_src", "to": "s4d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "default", "ko": "기본값"}}},
-        {"notes": {"s4a": {"en": "default", "ko": "기본값"}, "s4b": {"en": "middle", "ko": "가운데"}}},
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", -0.45], "t4_3": ["n4_src", -0.45], "t4_4": ["n4_src", 0.45]}},
         {
-          "notes": {"s4a": {"en": "default", "ko": "기본값"}, "s4b": {"en": "middle", "ko": "가운데"}, "s4c": {"en": "right", "ko": "오른쪽"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.45], "t4_3": ["n4_src", -0.45], "t4_4": ["n4_src", 0.45]},
+          "notes": {"s4a": {"en": "default", "ko": "기본값"}},
+          "labels": {"t4_1": "Hi____"}
         },
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", -0.45], "t4_4": ["n4_src", 0.45]},
+          "notes": {"s4a": {"en": "default", "ko": "기본값"}, "s4b": {"en": "middle", "ko": "가운데"}},
+          "labels": {"t4_1": "Hi____", "t4_2": "__Hi__"}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 0.45]},
+          "notes": {"s4a": {"en": "default", "ko": "기본값"}, "s4b": {"en": "middle", "ko": "가운데"}, "s4c": {"en": "right", "ko": "오른쪽"}},
+          "labels": {"t4_1": "Hi____", "t4_2": "__Hi__", "t4_3": "____Hi"}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": {"en": "default", "ko": "기본값"},
             "s4b": {"en": "middle", "ko": "가운데"},
             "s4c": {"en": "right", "ko": "오른쪽"},
             "s4d": {"en": "both ends", "ko": "양쪽"}
-          }
+          },
+          "labels": {"t4_1": "Hi____", "t4_2": "__Hi__", "t4_3": "____Hi", "t4_4": "Hi  you"}
         }
       ]
     },
@@ -179,20 +299,42 @@
       ],
       "key": {"en": "cover: fill. contain: fit inside.", "ko": "cover는 채우기, contain은 안에 맞추기"},
       "metrics": {"key": "cover, contain"},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "green"},
+        {"from": "n6_src", "to": "s6c", "color": "orange"},
+        {"from": "n6_src", "to": "s6d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "original", "ko": "원본"}}},
-        {"notes": {"s6a": {"en": "original", "ko": "원본"}, "s6b": {"en": "fill", "ko": "가득"}}},
+        {"at": {"t6_1": ["n6_src", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 1.55], "t6_4": ["n6_src", 2.45]}},
         {
-          "notes": {"s6a": {"en": "original", "ko": "원본"}, "s6b": {"en": "fill", "ko": "가득"}, "s6c": {"en": "whole", "ko": "전체 보임"}}
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 1.55], "t6_4": ["n6_src", 2.45]},
+          "notes": {"s6a": {"en": "box: 200 x 200", "ko": "상자: 200 x 200"}}
         },
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 1.55], "t6_4": ["n6_src", 2.45]},
+          "notes": {"s6a": {"en": "box: 200 x 200", "ko": "상자: 200 x 200"}, "s6b": {"en": "fill", "ko": "가득"}},
+          "labels": {"t6_2": "800 x 200"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 2.45]},
           "notes": {
-            "s6a": {"en": "original", "ko": "원본"},
-            "s6b": {"en": "fill", "ko": "가득"},
-            "s6c": {"en": "whole", "ko": "전체 보임"},
+            "s6a": {"en": "box: 200 x 200", "ko": "상자: 200 x 200"},
+            "s6b": {"en": "sides are cut", "ko": "양옆이 잘림"},
+            "s6c": {"en": "space is left", "ko": "빈 곳이 남음"}
+          },
+          "labels": {"t6_2": "200 x 200", "t6_3": "200 x 50"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
+          "notes": {
+            "s6a": {"en": "box: 200 x 200", "ko": "상자: 200 x 200"},
+            "s6b": {"en": "sides are cut", "ko": "양옆이 잘림"},
+            "s6c": {"en": "space is left", "ko": "빈 곳이 남음"},
             "s6d": {"en": "stays", "ko": "고정"}
-          }
+          },
+          "labels": {"t6_2": "200 x 200", "t6_3": "200 x 50", "t6_4": {"en": "stays", "ko": "제자리"}}
         }
       ]
     }

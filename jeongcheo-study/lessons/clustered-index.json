@@ -23,9 +23,22 @@
     {"id": "s4b", "label": {"en": "Index 02", "ko": "인덱스 02"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Data page 3", "ko": "데이터 3페이지"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": {"en": "Clustered", "ko": "클러스터드"}, "color": "green", "x": -2.4, "y": 1.8},
-    {"id": "s5b", "label": {"en": "Non-clust.", "ko": "넌 클러스터드"}, "color": "orange", "x": 2.4, "y": 1.8}
+    {"id": "s5b", "label": {"en": "Non-clust.", "ko": "넌 클러스터드"}, "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "label": "200 ~ 500?", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Index: key → page", "ko": "인덱스: 키 → 페이지"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n5_src", "label": {"en": "Find 300", "ko": "300 찾기"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": "900", "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "900", "color": "orange"},
+    {"id": "t1_1", "label": {"en": "start", "ko": "시작"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "go on", "ko": "이어서"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "not needed", "ko": "안 읽음"}, "color": "gray"},
+    {"id": "t3_1", "label": "300", "color": "orange"},
+    {"id": "t3_2", "label": "100", "color": "green"},
+    {"id": "t3_3", "label": "900", "color": "blue"},
+    {"id": "t5_1", "label": {"en": "index", "ko": "인덱스"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "index", "ko": "인덱스"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Clustered", "ko": "클러스터드"},
@@ -43,11 +56,16 @@
       ],
       "key": {"en": "One per table", "ko": "테이블당 하나"},
       "metrics": {"key": {"en": "Clustered", "ko": "클러스터드"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [{"from": "n1_src", "to": "s1a", "color": "green"}, {"from": "n1_src", "to": "s1b", "color": "green"}],
       "frames": [
-        {"notes": {"s1a": "100 ~ 300"}},
-        {"notes": {"s1a": "100 ~ 300", "s1b": "400 ~ 600"}},
-        {"notes": {"s1a": "100 ~ 300", "s1b": "400 ~ 600", "s1c": "700 ~ 900"}}
+        {"at": {"t1_1": ["n1_src", -0.45], "t1_2": ["n1_src", 0.45]}},
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0.45]}, "notes": {"s1a": "100 ~ 300"}, "labels": {"t1_1": "200, 300"}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": "100 ~ 300", "s1b": "400 ~ 600", "s1c": "700 ~ 900"},
+          "labels": {"t1_1": "200, 300", "t1_2": "400, 500"}
+        }
       ]
     },
     {
@@ -87,12 +105,28 @@
       ],
       "key": {"en": "Row ID = page-row", "ko": "ROW ID = 페이지-행"},
       "metrics": {"key": "Row Locator"},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "orange"},
+        {"from": "n3_src", "to": "s3b", "color": "orange"},
+        {"from": "n3_src", "to": "s3c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "page 1", "ko": "1페이지"}}},
-        {"notes": {"s3a": {"en": "page 1", "ko": "1페이지"}, "s3b": {"en": "page 2", "ko": "2페이지"}}},
+        {"at": {"t3_1": ["n3_src", 0], "t3_2": ["n3_src", 1.0], "t3_3": ["n3_src", 2]}},
         {
-          "notes": {"s3a": {"en": "page 1", "ko": "1페이지"}, "s3b": {"en": "page 2", "ko": "2페이지"}, "s3c": {"en": "page 3", "ko": "3페이지"}}
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 1.0], "t3_3": ["n3_src", 2]},
+          "notes": {"s3a": {"en": "page 1", "ko": "1페이지"}},
+          "labels": {"t3_1": {"en": "found", "ko": "찾음"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 2]},
+          "notes": {"s3a": {"en": "page 1", "ko": "1페이지"}, "s3b": {"en": "page 2", "ko": "2페이지"}},
+          "labels": {"t3_1": {"en": "found", "ko": "찾음"}, "t3_2": {"en": "found", "ko": "찾음"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
+          "notes": {"s3a": {"en": "page 1", "ko": "1페이지"}, "s3b": {"en": "page 2", "ko": "2페이지"}, "s3c": {"en": "page 3", "ko": "3페이지"}},
+          "labels": {"t3_1": {"en": "found", "ko": "찾음"}, "t3_2": {"en": "found", "ko": "찾음"}, "t3_3": {"en": "found", "ko": "찾음"}}
         }
       ]
     },
@@ -136,10 +170,20 @@
       ],
       "key": {"en": "Range: clustered. Single: non-clustered.", "ko": "범위는 클러스터드, 단일 값은 넌 클러스터드"},
       "metrics": {"k": {"en": "count", "ko": "개수"}},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "green"}, {"from": "n5_src", "to": "s5b", "color": "orange"}],
       "frames": [
-        {"notes": {"s5a": {"en": "one", "ko": "1개"}}},
-        {"notes": {"s5a": {"en": "one", "ko": "1개"}, "s5b": {"en": "several", "ko": "여러 개"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 0]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0]},
+          "notes": {"s5a": {"en": "one", "ko": "1개"}},
+          "labels": {"t5_1": {"en": "data at once", "ko": "바로 데이터"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "one", "ko": "1개"}, "s5b": {"en": "several", "ko": "여러 개"}},
+          "labels": {"t5_1": {"en": "data at once", "ko": "바로 데이터"}, "t5_2": {"en": "address, then data", "ko": "주소, 그다음 데이터"}}
+        }
       ]
     }
   ],

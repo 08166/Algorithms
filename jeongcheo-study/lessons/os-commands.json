@@ -29,7 +29,10 @@
     {"id": "p1", "label": "101", "color": "red"},
     {"id": "p2", "label": "102", "color": "red"},
     {"id": "lg", "label": "kim", "color": "green"},
-    {"id": "bad", "label": "???", "color": "red"}
+    {"id": "bad", "label": "???", "color": "red"},
+    {"id": "t7_1", "label": "cp a.txt /tmp", "color": "orange"},
+    {"id": "t7_2", "label": "a.txt", "color": "green"},
+    {"id": "t7_3", "label": "ps", "color": "blue"}
   ],
   "steps": [
     {
@@ -113,10 +116,7 @@
       },
       "metrics": {"cmd": "fork → ps → kill 102"},
       "show": ["sh", "k", "home", "tmp", "ps"],
-      "flows": [
-        {"from": "sh", "to": "k", "color": "purple"},
-        {"from": "k", "to": "ps", "color": "orange", "label": "fork, kill"}
-      ],
+      "flows": [{"from": "sh", "to": "k", "color": "purple"}, {"from": "k", "to": "ps", "color": "orange", "label": "fork, kill"}],
       "frames": [
         {"at": {"p1": ["ps", -0.2]}},
         {"at": {"p1": ["ps", -0.2], "p2": ["ps", 0.6]}, "notes": {"ps": "fork()"}},
@@ -153,12 +153,12 @@
       "title": {"en": "Default permissions of a new file", "ko": "새 파일의 기본 권한"},
       "body": [
         {
-          "en": "A new file starts from 666 and a new directory from 777. The umask value is removed from it.",
-          "ko": "새 파일은 666, 새 디렉터리는 777을 기준으로 하고 여기서 umask 값을 뺀다."
+          "en": "A new file starts from 666 and a new directory from 777. The permission bits set in umask are removed from it.",
+          "ko": "새 파일은 666, 새 디렉터리는 777을 기준으로 하고 여기서 umask에 켜진 권한 비트를 제거한다."
         },
         {
-          "en": "With umask 022, a file gets 666 − 022 = 644 (rw-r--r--), and a directory gets 777 − 022 = 755 (rwxr-xr-x).",
-          "ko": "umask가 022이면 파일은 666 − 022 = 644(rw-r--r--), 디렉터리는 777 − 022 = 755(rwxr-xr-x)가 된다."
+          "en": "With umask 022, write (w) is removed for group and others, so a file gets 644 (rw-r--r--) and a directory gets 755 (rwxr-xr-x).",
+          "ko": "umask가 022이면 그룹과 기타 사용자의 쓰기(w)가 제거되어 파일은 644(rw-r--r--), 디렉터리는 755(rwxr-xr-x)가 된다."
         }
       ],
       "key": {"en": "umask lists the permissions to be taken away.", "ko": "umask는 제거할 권한을 나타낸다."},
@@ -213,19 +213,48 @@
           "en": "Linux is an open-source system developed by Linus Torvalds and is compatible with UNIX, so the same commands work on both.",
           "ko": "Linux는 리누스 토발즈가 개발한 오픈 소스 운영체제로 UNIX와 호환되므로 같은 명령어를 사용한다."
         },
-        {
-          "en": "Directories: pwd, ls, cd, mkdir, rmdir. Files: cp, mv, rm, cat, chmod, chown. Processes: fork, exec, wait, exit, kill, ps.",
-          "ko": "디렉터리: pwd, ls, cd, mkdir, rmdir. 파일: cp, mv, rm, cat, chmod, chown. 프로세스: fork, exec, wait, exit, kill, ps"
-        }
+        {"en": "Directories :: pwd, ls, cd, mkdir, rmdir.", "ko": "디렉터리 :: pwd, ls, cd, mkdir, rmdir."},
+        {"en": "Files :: cp, mv, rm, cat, chmod, chown.", "ko": "파일 :: cp, mv, rm, cat, chmod, chown."},
+        {"en": "Processes :: fork, exec, wait, exit, kill, ps.", "ko": "프로세스 :: fork, exec, wait, exit, kill, ps"}
       ],
       "metrics": {},
       "show": ["sh", "k", "home", "tmp", "ps"],
       "flows": [
         {"from": "sh", "to": "k", "color": "purple"},
         {"from": "k", "to": "home", "color": "orange"},
-        {"from": "k", "to": "tmp", "color": "orange"}
+        {"from": "k", "to": "tmp", "color": "orange"},
+        {"from": "home", "to": "k", "color": "orange"},
+        {"from": "k", "to": "ps", "color": "orange"}
       ],
-      "frames": [{"at": {"a": ["home", 0], "p1": ["ps", 0]}}]
+      "frames": [
+        {"at": {"t7_1": ["sh", -0.45], "t7_2": ["home", 0], "t7_3": ["sh", 0.45]}},
+        {"at": {"t7_1": ["k", 0], "t7_2": ["home", 0], "t7_3": ["sh", 0.45]}},
+        {"at": {"t7_1": ["home", 0], "t7_2": ["home", 0], "t7_3": ["sh", 0.45]}, "labels": {"t7_1": "a.txt"}},
+        {
+          "at": {"t7_1": ["k", 0], "t7_2": ["home", 0], "t7_3": ["sh", 0.45]},
+          "notes": {"home": {"en": "the original stays", "ko": "원본은 그대로"}},
+          "labels": {"t7_1": "a.txt"}
+        },
+        {
+          "at": {"t7_1": ["tmp", 0], "t7_2": ["home", 0], "t7_3": ["sh", 0.45]},
+          "notes": {"home": {"en": "the original stays", "ko": "원본은 그대로"}, "tmp": {"en": "a copy", "ko": "복사본"}},
+          "labels": {"t7_1": "a.txt"}
+        },
+        {
+          "at": {"t7_1": ["tmp", 0], "t7_2": ["home", 0], "t7_3": ["k", 0]},
+          "notes": {"home": {"en": "the original stays", "ko": "원본은 그대로"}, "tmp": {"en": "a copy", "ko": "복사본"}},
+          "labels": {"t7_1": "a.txt"}
+        },
+        {
+          "at": {"t7_1": ["tmp", 0], "t7_2": ["home", 0], "t7_3": ["ps", 0]},
+          "notes": {
+            "home": {"en": "the original stays", "ko": "원본은 그대로"},
+            "tmp": {"en": "a copy", "ko": "복사본"},
+            "ps": {"en": "running", "ko": "실행 중"}
+          },
+          "labels": {"t7_1": "a.txt", "t7_3": "PID 101"}
+        }
+      ]
     }
   ],
   "quiz": [

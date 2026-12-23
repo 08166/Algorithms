@@ -21,19 +21,34 @@
     {"id": "i0", "label": "obj", "color": "blue", "x": 0, "y": 0},
     {"id": "i1", "label": "String", "color": "green", "x": 0.5, "y": 3.5},
     {"id": "i2", "label": "Integer", "color": "red", "x": 3.5, "y": 0.5},
-    {"id": "s1", "label": "&", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s2", "label": "&&", "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "c1", "label": ">>>", "color": "orange", "x": -3, "y": 1.5},
-    {"id": "c2", "label": "instanceof", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "c3", "label": "sizeof", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "c4", "label": "* &", "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s1", "label": "&", "color": "blue", "x": -2.6, "y": 5.0},
+    {"id": "s2", "label": "&&", "color": "green", "x": 2.6, "y": 5.0},
+    {"id": "c1", "label": ">>>", "color": "orange", "x": -3.9, "y": 2},
+    {"id": "c2", "label": "instanceof", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "c3", "label": "sizeof", "color": "blue", "x": 1.3, "y": 2},
+    {"id": "c4", "label": "* &", "color": "blue", "x": 3.9, "y": 2},
     {"id": "e1", "label": "b * 2", "color": "blue", "x": -5.2, "y": 2},
     {"id": "e2", "label": "a + 4", "color": "blue", "x": -2.4, "y": 2},
     {"id": "e3", "label": "9 > 8", "color": "orange", "x": 0.4, "y": 2},
     {"id": "e4", "label": "b != 0", "color": "orange", "x": 3.2, "y": 2},
-    {"id": "e5", "label": "&&", "color": "green", "x": 6, "y": 2}
+    {"id": "e5", "label": "&&", "color": "green", "x": 6, "y": 2},
+    {"id": "n4_l", "label": {"en": "Left: false", "ko": "왼쪽: false"}, "color": "blue", "x": -2.6, "y": -1.0},
+    {"id": "n4_r", "label": {"en": "Right", "ko": "오른쪽"}, "color": "gray", "x": 2.6, "y": -1.0},
+    {"id": "n5_j", "label": "Java", "color": "orange", "x": -2.4, "y": 6.4},
+    {"id": "n5_c", "label": "C", "color": "blue", "x": 2.4, "y": 6.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "result", "ko": "결과"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "result", "ko": "결과"}, "color": "orange"},
+    {"id": "t1_1", "label": "x = -a * 2 > 5", "color": "orange"},
+    {"id": "t3_1", "label": "\"Rust\"", "color": "orange"},
+    {"id": "t3_2", "label": "\"Rust\"", "color": "red"},
+    {"id": "t4_1", "label": "&", "color": "orange"},
+    {"id": "t4_2", "label": "&&", "color": "green"},
+    {"id": "t5_1", "label": ">>>", "color": "orange"},
+    {"id": "t5_2", "label": "instanceof", "color": "orange"},
+    {"id": "t5_3", "label": "sizeof", "color": "blue"},
+    {"id": "t5_4", "label": "*p, &x", "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Precedence", "ko": "우선순위"},
@@ -59,11 +74,39 @@
         {"from": "o4", "to": "o5", "color": "green"}
       ],
       "frames": [
-        {"notes": {"o1": {"en": "unary", "ko": "단항"}}},
-        {"notes": {"o2": {"en": "arithmetic", "ko": "산술"}}},
-        {"notes": {"o3": {"en": "comparison", "ko": "비교"}}},
-        {"notes": {"o4": {"en": "logical", "ko": "논리"}}},
-        {"notes": {"o5": {"en": "assignment", "ko": "할당"}}}
+        {},
+        {"at": {"t1_1": ["o1", 0]}, "notes": {"o1": {"en": "unary", "ko": "단항"}}, "labels": {"t1_1": "x = (-a) * 2 > 5"}},
+        {
+          "at": {"t1_1": ["o2", 0]},
+          "notes": {"o1": {"en": "unary", "ko": "단항"}, "o2": {"en": "arithmetic", "ko": "산술"}},
+          "labels": {"t1_1": "x = ((-a) * 2) > 5"}
+        },
+        {
+          "at": {"t1_1": ["o3", 0]},
+          "notes": {"o1": {"en": "unary", "ko": "단항"}, "o2": {"en": "arithmetic", "ko": "산술"}, "o3": {"en": "comparison", "ko": "비교"}},
+          "labels": {"t1_1": "x = (true)"}
+        },
+        {
+          "at": {"t1_1": ["o4", 0]},
+          "notes": {
+            "o1": {"en": "unary", "ko": "단항"},
+            "o2": {"en": "arithmetic", "ko": "산술"},
+            "o3": {"en": "comparison", "ko": "비교"},
+            "o4": {"en": "logical", "ko": "논리"}
+          },
+          "labels": {"t1_1": "x = true"}
+        },
+        {
+          "at": {"t1_1": ["o5", 0]},
+          "notes": {
+            "o1": {"en": "unary", "ko": "단항"},
+            "o2": {"en": "arithmetic", "ko": "산술"},
+            "o3": {"en": "comparison", "ko": "비교"},
+            "o4": {"en": "logical", "ko": "논리"},
+            "o5": {"en": "assignment", "ko": "할당"}
+          },
+          "labels": {"t1_1": "x ← true"}
+        }
       ]
     },
     {
@@ -108,7 +151,11 @@
       "metrics": {"key": "instanceof"},
       "show": ["i0", "i1", "i2"],
       "flows": [{"from": "i0", "to": "i1", "color": "green"}, {"from": "i0", "to": "i2", "color": "red"}],
-      "frames": [{"notes": {"i0": "\"Rust\""}}, {"notes": {"i1": "true"}}, {"notes": {"i2": "false"}}]
+      "frames": [
+        {"at": {"t3_1": ["i0", 0], "t3_2": ["i0", 0]}},
+        {"at": {"t3_1": ["i1", 0], "t3_2": ["i0", 0]}, "labels": {"t3_1": "true"}},
+        {"at": {"t3_1": ["i1", 0], "t3_2": ["i2", 0]}, "notes": {"i0": "\"Rust\""}, "labels": {"t3_1": "true", "t3_2": "false"}}
+      ]
     },
     {
       "short": {"en": "& and &&", "ko": "&와 &&"},
@@ -126,10 +173,24 @@
       ],
       "key": {"en": "false && x → x is skipped", "ko": "false && x → x는 계산하지 않는다"},
       "metrics": {"key": {"en": "Short circuit", "ko": "단락 평가"}},
-      "show": ["s1", "s2"],
+      "show": ["s1", "s2", "n4_l", "n4_r"],
+      "flows": [
+        {"from": "s1", "to": "n4_l", "color": "blue"},
+        {"from": "n4_l", "to": "n4_r", "color": "blue"},
+        {"from": "n4_r", "to": "s1", "color": "blue"},
+        {"from": "s2", "to": "n4_l", "color": "blue"},
+        {"from": "n4_l", "to": "s2", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s1": {"en": "both sides", "ko": "양쪽 모두"}}},
-        {"notes": {"s1": {"en": "both sides", "ko": "양쪽 모두"}, "s2": {"en": "may stop", "ko": "왼쪽에서 멈춤"}}}
+        {"at": {"t4_1": ["s1", 0], "t4_2": ["s2", 0]}},
+        {"at": {"t4_1": ["n4_l", 0], "t4_2": ["s2", 0]}, "labels": {"t4_1": "false"}},
+        {"at": {"t4_1": ["n4_r", 0], "t4_2": ["s2", 0]}, "labels": {"t4_1": {"en": "checked", "ko": "계산함"}}},
+        {"at": {"t4_1": ["s1", 0], "t4_2": ["n4_l", 0]}, "notes": {"n4_l": "false"}, "labels": {"t4_1": "false", "t4_2": "false"}},
+        {
+          "at": {"t4_1": ["s1", 0], "t4_2": ["s2", 0]},
+          "notes": {"n4_l": "false", "s1": {"en": "both sides", "ko": "양쪽 모두"}, "s2": {"en": "may stop", "ko": "왼쪽에서 멈춤"}},
+          "labels": {"t4_1": "false", "t4_2": "false"}
+        }
       ]
     },
     {
@@ -145,14 +206,20 @@
       ],
       "key": {"en": "Java has no pointer operators.", "ko": "Java에는 포인터 연산자가 없다"},
       "metrics": {"k": {"en": "Java or C", "ko": "Java와 C"}},
-      "show": ["c1", "c2", "c3", "c4"],
+      "show": ["c1", "c2", "c3", "c4", "n5_j", "n5_c"],
+      "flows": [
+        {"from": "c1", "to": "n5_j", "color": "orange"},
+        {"from": "c2", "to": "n5_j", "color": "orange"},
+        {"from": "c3", "to": "n5_c", "color": "blue"},
+        {"from": "c4", "to": "n5_c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"c1": {"en": "Java only", "ko": "Java만"}}},
-        {"notes": {"c1": {"en": "Java only", "ko": "Java만"}, "c2": {"en": "Java only", "ko": "Java만"}}},
+        {"at": {"t5_1": ["c1", 0], "t5_2": ["c2", 0], "t5_3": ["c3", 0], "t5_4": ["c4", 0]}},
+        {"at": {"t5_1": ["n5_j", -0.45], "t5_2": ["c2", 0], "t5_3": ["c3", 0], "t5_4": ["c4", 0]}},
+        {"at": {"t5_1": ["n5_j", -0.45], "t5_2": ["n5_j", 0.45], "t5_3": ["c3", 0], "t5_4": ["c4", 0]}},
+        {"at": {"t5_1": ["n5_j", -0.45], "t5_2": ["n5_j", 0.45], "t5_3": ["n5_c", -0.45], "t5_4": ["c4", 0]}},
         {
-          "notes": {"c1": {"en": "Java only", "ko": "Java만"}, "c2": {"en": "Java only", "ko": "Java만"}, "c3": {"en": "C only", "ko": "C만"}}
-        },
-        {
+          "at": {"t5_1": ["n5_j", -0.45], "t5_2": ["n5_j", 0.45], "t5_3": ["n5_c", -0.45], "t5_4": ["n5_c", 0.45]},
           "notes": {
             "c1": {"en": "Java only", "ko": "Java만"},
             "c2": {"en": "Java only", "ko": "Java만"},

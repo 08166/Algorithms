@@ -27,11 +27,27 @@
     {"id": "s5c", "label": {"en": "Server 2", "ko": "서버 2"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "s6a", "label": "HDFS", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "HBase", "color": "green", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "MapReduce", "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": "MapReduce", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n1_src", "label": {"en": "One day", "ko": "하루 동안"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "label": {"en": "Collected", "ko": "모은 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Collected", "ko": "모은 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "block", "ko": "블록"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "block", "ko": "블록"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "logs", "ko": "로그"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "posts", "ko": "게시물"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "payments", "ko": "결제"}, "color": "red"},
+    {"id": "t2_1", "label": "3 PB", "color": "orange"},
+    {"id": "t2_2", "label": {"en": "fake reviews", "ko": "가짜 후기"}, "color": "red"},
+    {"id": "t2_3", "label": {"en": "trend", "ko": "유행"}, "color": "green"},
+    {"id": "t3_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t3_2", "label": "{\"id\": 1}", "color": "green"},
+    {"id": "t3_3", "label": "CCTV", "color": "red"},
+    {"id": "t6_1", "label": {"en": "log file", "ko": "로그 파일"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "user 7?", "ko": "7번 사용자?"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "count all", "ko": "전체 집계"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -47,11 +63,29 @@
       ],
       "key": "Volume, Variety, Velocity",
       "metrics": {"key": "3V"},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": "TB, PB"}},
-        {"notes": {"s1a": "TB, PB", "s1b": {"en": "text, video", "ko": "글, 영상"}}},
-        {"notes": {"s1a": "TB, PB", "s1b": {"en": "text, video", "ko": "글, 영상"}, "s1c": {"en": "real time", "ko": "실시간"}}}
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "TB, PB"},
+          "labels": {"t1_1": "1 PB"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "TB, PB", "s1b": {"en": "text, video", "ko": "글, 영상"}},
+          "labels": {"t1_1": "1 PB", "t1_2": {"en": "many forms", "ko": "여러 형태"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": "TB, PB", "s1b": {"en": "text, video", "ko": "글, 영상"}, "s1c": {"en": "real time", "ko": "실시간"}},
+          "labels": {"t1_1": "1 PB", "t1_2": {"en": "many forms", "ko": "여러 형태"}, "t1_3": {"en": "1,000 per sec", "ko": "초당 1,000건"}}
+        }
       ]
     },
     {
@@ -64,16 +98,31 @@
       ],
       "key": {"en": "3V + veracity + value", "ko": "3V + 정확성 + 가치"},
       "metrics": {"key": "5V"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "blue"},
+        {"from": "n2_src", "to": "s2b", "color": "purple"},
+        {"from": "n2_src", "to": "s2c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"}}},
-        {"notes": {"s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"}, "s2b": {"en": "trusted", "ko": "믿을 수 있나"}}},
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
         {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"}, "s2b": {"en": "trusted", "ko": "믿을 수 있나"}},
+          "labels": {"t2_2": {"en": "filtered", "ko": "걸러 냄"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
           "notes": {
             "s2a": {"en": "size, form, speed", "ko": "크기, 형태, 속도"},
             "s2b": {"en": "trusted", "ko": "믿을 수 있나"},
             "s2c": {"en": "useful", "ko": "쓸모 있나"}
-          }
+          },
+          "labels": {"t2_2": {"en": "filtered", "ko": "걸러 냄"}, "t2_3": {"en": "stock it", "ko": "발주에 활용"}}
         }
       ]
     },
@@ -93,11 +142,33 @@
       ],
       "key": {"en": "Table, JSON, video", "ko": "표, JSON, 영상"},
       "metrics": {"key": {"en": "Form", "ko": "형태"}},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "blue"},
+        {"from": "n3_src", "to": "s3b", "color": "orange"},
+        {"from": "n3_src", "to": "s3c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "table", "ko": "표"}}},
-        {"notes": {"s3a": {"en": "table", "ko": "표"}, "s3b": "JSON"}},
-        {"notes": {"s3a": {"en": "table", "ko": "표"}, "s3b": "JSON", "s3c": {"en": "video", "ko": "영상"}}}
+        {"at": {"t3_1": ["n3_src", -0.75], "t3_2": ["n3_src", 0], "t3_3": ["n3_src", 0.75]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0], "t3_3": ["n3_src", 0.75]},
+          "notes": {"s3a": {"en": "table", "ko": "표"}},
+          "labels": {"t3_1": {"en": "fits columns", "ko": "칸에 맞음"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 0.75]},
+          "notes": {"s3a": {"en": "table", "ko": "표"}, "s3b": "JSON"},
+          "labels": {"t3_1": {"en": "fits columns", "ko": "칸에 맞음"}, "t3_2": {"en": "has keys", "ko": "키가 있음"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
+          "notes": {"s3a": {"en": "table", "ko": "표"}, "s3b": "JSON", "s3c": {"en": "video", "ko": "영상"}},
+          "labels": {
+            "t3_1": {"en": "fits columns", "ko": "칸에 맞음"},
+            "t3_2": {"en": "has keys", "ko": "키가 있음"},
+            "t3_3": {"en": "no fixed form", "ko": "정해진 형태 없음"}
+          }
+        }
       ]
     },
     {
@@ -156,25 +227,45 @@
       "title": {"en": "Read and update in real time", "ko": "실시간으로 조회하고 갱신"},
       "body": [
         {
-          "en": "A distributed database is a column-based NoSQL database linked with HDFS. It supports real-time reads and updates.",
-          "ko": "분산 데이터베이스는 HDFS와 연계된 컬럼 기반 NoSQL 데이터베이스로, 실시간 조회와 업데이트를 지원한다."
+          "en": "A distributed database keeps data across several servers. Big data often uses column-based NoSQL, which supports real-time reads and updates. HBase runs on HDFS.",
+          "ko": "분산 데이터베이스는 데이터를 여러 서버에 나누어 저장하는 데이터베이스이다. 빅데이터에서는 컬럼 기반 NoSQL을 많이 쓰며, 실시간 조회와 업데이트를 지원한다. HBase는 HDFS 위에서 동작한다."
         },
         {
-          "en": "Cassandra and HBase are examples. Distributed systems, the cloud, NoSQL, and Hadoop together collect, store, process, and analyze big data.",
-          "ko": "Cassandra, HBase가 있다. 분산 시스템, 클라우드, NoSQL, 하둡으로 빅데이터를 수집, 저장, 처리, 분석한다."
+          "en": "Cassandra and HBase are examples. Cassandra does not use HDFS and keeps its own storage. Distributed systems, the cloud, NoSQL, and Hadoop together collect, store, process, and analyze big data.",
+          "ko": "Cassandra와 HBase가 있다. Cassandra는 HDFS를 쓰지 않고 자체 저장소에 저장한다. 분산 시스템, 클라우드, NoSQL, 하둡으로 빅데이터를 수집, 저장, 처리, 분석한다."
         }
       ],
       "key": {"en": "File: HDFS. Table: HBase.", "ko": "파일은 HDFS, 표는 HBase"},
       "metrics": {"key": "NoSQL"},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "green"},
+        {"from": "n6_src", "to": "s6c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "file", "ko": "파일 저장"}}},
-        {"notes": {"s6a": {"en": "file", "ko": "파일 저장"}, "s6b": {"en": "real time", "ko": "실시간 조회"}}},
+        {"at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]}},
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"s6a": {"en": "file", "ko": "파일 저장"}},
+          "labels": {"t6_1": {"en": "split and kept", "ko": "나눠 저장"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"s6a": {"en": "file", "ko": "파일 저장"}, "s6b": {"en": "real time", "ko": "실시간 조회"}},
+          "labels": {"t6_1": {"en": "split and kept", "ko": "나눠 저장"}, "t6_2": {"en": "answered now", "ko": "바로 응답"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]},
           "notes": {
             "s6a": {"en": "file", "ko": "파일 저장"},
             "s6b": {"en": "real time", "ko": "실시간 조회"},
             "s6c": {"en": "parallel", "ko": "병렬 처리"}
+          },
+          "labels": {
+            "t6_1": {"en": "split and kept", "ko": "나눠 저장"},
+            "t6_2": {"en": "answered now", "ko": "바로 응답"},
+            "t6_3": {"en": "3 at once", "ko": "셋이 동시에"}
           }
         }
       ]

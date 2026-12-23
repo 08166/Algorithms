@@ -23,9 +23,25 @@
     {"id": "s4b", "label": "UPDATE B", "color": "red", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "DELETE C", "color": "red", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": "READ ONLY", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s5b", "label": "SERIALIZABLE", "color": "purple", "x": 2.4, "y": 1.8}
+    {"id": "s5b", "label": "SERIALIZABLE", "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "label": {"en": "Transaction", "ko": "트랜잭션"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_x", "label": {"en": "Commands", "ko": "명령"}, "color": "gray", "x": 0.0, "y": -1.0, "w": 2},
+    {"id": "n5_src", "label": "SET TRANSACTION", "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "change", "ko": "변경"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "all done", "ko": "모두 성공"}, "color": "green"},
+    {"id": "t1_2", "label": {"en": "one failed", "ko": "하나 실패"}, "color": "red"},
+    {"id": "t1_3", "label": {"en": "half way", "ko": "중간"}, "color": "blue"},
+    {"id": "t3_1", "label": "A: 100 → 70", "color": "orange"},
+    {"id": "t3_2", "label": "ROLLBACK TO s1", "color": "red"},
+    {"id": "t3_3", "label": "A = 70", "color": "green"},
+    {"id": "t4_1", "label": "ROLLBACK TO s2", "color": "red"},
+    {"id": "t4_2", "label": "ROLLBACK TO s1", "color": "red"},
+    {"id": "t4_3", "label": "COMMIT", "color": "green"},
+    {"id": "t5_1", "label": "UPDATE", "color": "red"},
+    {"id": "t5_2", "label": {"en": "2 at once", "ko": "동시에 2개"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -40,11 +56,33 @@
       ],
       "key": "COMMIT, ROLLBACK, SAVEPOINT",
       "metrics": {"key": "TCL"},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "green"},
+        {"from": "n1_src", "to": "s1b", "color": "red"},
+        {"from": "n1_src", "to": "s1c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "confirm", "ko": "확정"}}},
-        {"notes": {"s1a": {"en": "confirm", "ko": "확정"}, "s1b": {"en": "cancel", "ko": "취소"}}},
-        {"notes": {"s1a": {"en": "confirm", "ko": "확정"}, "s1b": {"en": "cancel", "ko": "취소"}, "s1c": {"en": "mark", "ko": "저장점"}}}
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "confirm", "ko": "확정"}},
+          "labels": {"t1_1": {"en": "kept", "ko": "저장됨"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "confirm", "ko": "확정"}, "s1b": {"en": "cancel", "ko": "취소"}},
+          "labels": {"t1_1": {"en": "kept", "ko": "저장됨"}, "t1_2": {"en": "all undone", "ko": "모두 되돌림"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": {"en": "confirm", "ko": "확정"}, "s1b": {"en": "cancel", "ko": "취소"}, "s1c": {"en": "mark", "ko": "저장점"}},
+          "labels": {
+            "t1_1": {"en": "kept", "ko": "저장됨"},
+            "t1_2": {"en": "all undone", "ko": "모두 되돌림"},
+            "t1_3": {"en": "marked", "ko": "표시해 둠"}
+          }
+        }
       ]
     },
     {
@@ -82,11 +120,28 @@
       "key": "ROLLBACK TO s1",
       "metrics": {"key": "SAVEPOINT"},
       "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "red"}],
       "frames": [
-        {"notes": {"s3a": {"en": "kept", "ko": "유지"}}},
-        {"notes": {"s3a": {"en": "kept", "ko": "유지"}, "s3b": {"en": "point", "ko": "저장점"}}},
+        {"at": {"t3_1": ["s3a", 0]}, "notes": {"s3a": {"en": "done", "ko": "실행"}}},
         {
-          "notes": {"s3a": {"en": "kept", "ko": "유지"}, "s3b": {"en": "point", "ko": "저장점"}, "s3c": {"en": "cancelled", "ko": "취소"}}
+          "at": {"t3_1": ["s3b", 0]},
+          "notes": {"s3a": {"en": "done", "ko": "실행"}, "s3b": {"en": "point", "ko": "저장점"}},
+          "labels": {"t3_1": {"en": "mark", "ko": "표시"}}
+        },
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3a": {"en": "done", "ko": "실행"}, "s3b": {"en": "point", "ko": "저장점"}, "s3c": {"en": "cancelled", "ko": "취소"}},
+          "labels": {"t3_1": "B: 50 → 80"}
+        },
+        {
+          "at": {"t3_2": ["s3c", 0]},
+          "notes": {"s3a": {"en": "done", "ko": "실행"}, "s3b": {"en": "point", "ko": "저장점"}, "s3c": {"en": "cancelled", "ko": "취소"}},
+          "labels": {"t3_2": {"en": "undone", "ko": "취소됨"}}
+        },
+        {
+          "at": {"t3_2": ["s3c", 0], "t3_3": ["s3a", 0]},
+          "notes": {"s3a": {"en": "kept", "ko": "유지"}, "s3b": {"en": "point", "ko": "저장점"}, "s3c": {"en": "cancelled", "ko": "취소"}},
+          "labels": {"t3_2": {"en": "undone", "ko": "취소됨"}}
         }
       ]
     },
@@ -106,12 +161,28 @@
       ],
       "key": {"en": "Only A remains", "ko": "A만 남는다"},
       "metrics": {"key": {"en": "Trace", "ko": "추적"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_x"],
+      "flows": [
+        {"from": "n4_x", "to": "s4c", "color": "red"},
+        {"from": "n4_x", "to": "s4b", "color": "red"},
+        {"from": "n4_x", "to": "s4a", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "stored", "ko": "저장"}}},
-        {"notes": {"s4a": {"en": "stored", "ko": "저장"}, "s4b": {"en": "by s1", "ko": "s1로 취소"}}},
+        {"at": {"t4_1": ["n4_x", 1], "t4_2": ["n4_x", -0.45], "t4_3": ["n4_x", 0.45]}},
         {
-          "notes": {"s4a": {"en": "stored", "ko": "저장"}, "s4b": {"en": "by s1", "ko": "s1로 취소"}, "s4c": {"en": "by s2", "ko": "s2로 취소"}}
+          "at": {"t4_1": ["s4c", 0], "t4_2": ["n4_x", -0.45], "t4_3": ["n4_x", 0.45]},
+          "notes": {"s4c": {"en": "by s2", "ko": "s2로 취소"}},
+          "labels": {"t4_1": {"en": "undone", "ko": "취소됨"}}
+        },
+        {
+          "at": {"t4_1": ["s4c", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_x", 0.45]},
+          "notes": {"s4c": {"en": "by s2", "ko": "s2로 취소"}, "s4b": {"en": "by s1", "ko": "s1로 취소"}},
+          "labels": {"t4_1": {"en": "undone", "ko": "취소됨"}, "t4_2": {"en": "undone", "ko": "취소됨"}}
+        },
+        {
+          "at": {"t4_1": ["s4c", 0], "t4_2": ["s4b", 0], "t4_3": ["s4a", 0]},
+          "notes": {"s4c": {"en": "by s2", "ko": "s2로 취소"}, "s4b": {"en": "by s1", "ko": "s1로 취소"}, "s4a": {"en": "last", "ko": "마지막"}},
+          "labels": {"t4_1": {"en": "undone", "ko": "취소됨"}, "t4_2": {"en": "undone", "ko": "취소됨"}, "t4_3": {"en": "saved", "ko": "저장됨"}}
         }
       ]
     },
@@ -128,10 +199,20 @@
       ],
       "key": "READ ONLY, ISOLATION LEVEL",
       "metrics": {"key": "SET TRANSACTION"},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "blue"}, {"from": "n5_src", "to": "s5b", "color": "purple"}],
       "frames": [
-        {"notes": {"s5a": {"en": "read only", "ko": "읽기 전용"}}},
-        {"notes": {"s5a": {"en": "read only", "ko": "읽기 전용"}, "s5b": {"en": "highest", "ko": "가장 엄격"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "read only", "ko": "읽기 전용"}},
+          "labels": {"t5_1": {"en": "not allowed", "ko": "허용 안 됨"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "read only", "ko": "읽기 전용"}, "s5b": {"en": "highest", "ko": "가장 엄격"}},
+          "labels": {"t5_1": {"en": "not allowed", "ko": "허용 안 됨"}, "t5_2": {"en": "one after another", "ko": "차례로 실행"}}
+        }
       ]
     }
   ],

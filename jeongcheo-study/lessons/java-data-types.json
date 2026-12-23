@@ -13,28 +13,60 @@
     {"id": "m1", "label": "int n", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "m2", "label": "String s", "color": "orange", "x": 0, "y": 1.8},
     {"id": "m3", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "i1", "label": "byte", "color": "blue", "x": -4, "y": 2},
-    {"id": "i2", "label": "short", "color": "blue", "x": -1.2, "y": 2},
-    {"id": "i3", "label": "int", "color": "green", "x": 1.6, "y": 2},
-    {"id": "i4", "label": "long", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "i1", "label": "byte", "color": "blue", "x": 0.0, "y": 0.0},
+    {"id": "i2", "label": "short", "color": "blue", "x": 0.0, "y": 2.6, "w": 2.0},
+    {"id": "i3", "label": "int", "color": "green", "x": 0.0, "y": 5.2, "w": 4.0},
+    {"id": "i4", "label": "long", "color": "purple", "x": 0.0, "y": 7.8, "w": 8.0},
     {"id": "v1", "label": "127", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "v2", "label": "+ 1", "color": "orange", "x": 0, "y": 1.8},
     {"id": "v3", "label": "-128", "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "f1", "label": "float", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "f2", "label": "double", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "f1", "label": "float", "color": "blue", "x": 0.0, "y": 0.0, "w": 4.0},
+    {"id": "f2", "label": "double", "color": "green", "x": 0.0, "y": 3.4, "w": 8.0},
     {"id": "c1", "label": "char", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "c2", "label": "String", "color": "orange", "x": 0, "y": 1.8},
     {"id": "c3", "label": "boolean", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "r1", "label": "class", "color": "blue", "x": -5.2, "y": 2},
-    {"id": "r2", "label": "interface", "color": "purple", "x": -2.4, "y": 2},
-    {"id": "r3", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": 0.4, "y": 2},
-    {"id": "r4", "label": "String", "color": "orange", "x": 3.2, "y": 2},
-    {"id": "r5", "label": "enum", "color": "gray", "x": 6, "y": 2},
+    {"id": "r1", "label": "class", "color": "blue", "x": -4.6, "y": 2},
+    {"id": "r2", "label": "interface", "color": "purple", "x": -2.3, "y": 2},
+    {"id": "r3", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": 0.0, "y": 2},
+    {"id": "r4", "label": "String", "color": "orange", "x": 2.3, "y": 2},
+    {"id": "r5", "label": "enum", "color": "gray", "x": 4.6, "y": 2},
     {"id": "e1", "label": "LOW", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "e2", "label": "MID", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "e3", "label": "HIGH", "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "e3", "label": "HIGH", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n5_src", "label": {"en": "Value", "ko": "값"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_front", "label": {"en": "Objects in the heap", "ko": "힙의 객체"}, "color": "gray", "x": -4.6, "y": 5, "w": 10.2},
+    {"id": "n7_v", "label": "Level v", "color": "gray", "x": 0.0, "y": 5.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t2_1", "label": "B", "color": "orange"},
+    {"id": "t2_2", "label": "B", "color": "green"},
+    {"id": "t2_3", "label": "B", "color": "green"},
+    {"id": "t2_4", "label": "B", "color": "purple"},
+    {"id": "t2_5", "label": "B", "color": "purple"},
+    {"id": "t2_6", "label": "B", "color": "purple"},
+    {"id": "t2_7", "label": "B", "color": "purple"},
+    {"id": "t2_8", "label": "B", "color": "red"},
+    {"id": "t2_9", "label": "B", "color": "red"},
+    {"id": "t2_10", "label": "B", "color": "red"},
+    {"id": "t2_11", "label": "B", "color": "red"},
+    {"id": "t2_12", "label": "B", "color": "red"},
+    {"id": "t2_13", "label": "B", "color": "red"},
+    {"id": "t2_14", "label": "B", "color": "red"},
+    {"id": "t2_15", "label": "B", "color": "red"},
+    {"id": "t4_1", "label": "0.123456789", "color": "orange"},
+    {"id": "t4_2", "label": "0.123456789012345", "color": "green"},
+    {"id": "t5_1", "label": "'A'", "color": "orange"},
+    {"id": "t5_2", "label": "\"A\"", "color": "orange"},
+    {"id": "t5_3", "label": "true", "color": "orange"},
+    {"id": "t5_4", "label": "1", "color": "red"},
+    {"id": "t6_1", "label": "new Dog()", "color": "orange"},
+    {"id": "t6_2", "label": "eat()", "color": "orange"},
+    {"id": "t6_3", "label": "new int[3]", "color": "orange"},
+    {"id": "t6_4", "label": "\"hi\"", "color": "orange"},
+    {"id": "t6_5", "label": "MID", "color": "orange"},
+    {"id": "t7_1", "label": "v = MID", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Two groups", "ko": "두 종류"},
@@ -62,25 +94,56 @@
       "kind": "idea",
       "title": {"en": "Four integer types", "ko": "네 가지 정수형"},
       "body": [
+        {"en": "byte :: 1 byte, from -128 to 127", "ko": "byte :: 1바이트, -128~127"},
+        {"en": "short :: 2 bytes", "ko": "short :: 2바이트"},
         {
-          "en": "byte is 1 byte (-128 to 127), short 2, int 4 (about ±2.1 billion), and long 8.",
-          "ko": "byte는 1바이트(-128~127), short는 2, int는 4(약 ±21억), long은 8바이트이다."
+          "en": "int :: 4 bytes, about ±2.1 billion. Integer literals are int by default",
+          "ko": "int :: 4바이트, 약 ±21억. 정수 리터럴은 기본이 int이다"
         },
         {
-          "en": "An integer literal is int by default. For long, add L: long d = 3000000000L;",
-          "ko": "정수 리터럴은 기본이 int이다. long 값에는 L을 붙인다. 예: long d = 3000000000L;"
+          "en": "long :: 8 bytes. Add L to the value: long d = 3000000000L;",
+          "ko": "long :: 8바이트. 값에 L을 붙인다. 예: long d = 3000000000L;"
         }
       ],
       "key": {"en": "Default integer type: int", "ko": "정수의 기본형은 int"},
       "metrics": {"key": "int"},
       "show": ["i1", "i2", "i3", "i4"],
       "frames": [
-        {"notes": {"i1": {"en": "1 byte", "ko": "1바이트"}}},
-        {"notes": {"i1": {"en": "1 byte", "ko": "1바이트"}, "i2": {"en": "2 bytes", "ko": "2바이트"}}},
+        {"at": {"t2_1": ["i1", 0]}, "notes": {"i1": {"en": "1 byte", "ko": "1바이트"}}},
         {
+          "at": {"t2_1": ["i1", 0], "t2_2": ["i2", 0], "t2_3": ["i2", 1.0]},
+          "notes": {"i1": {"en": "1 byte", "ko": "1바이트"}, "i2": {"en": "2 bytes", "ko": "2바이트"}}
+        },
+        {
+          "at": {
+            "t2_1": ["i1", 0],
+            "t2_2": ["i2", 0],
+            "t2_3": ["i2", 1.0],
+            "t2_4": ["i3", 0],
+            "t2_5": ["i3", 1.0],
+            "t2_6": ["i3", 2.0],
+            "t2_7": ["i3", 3.0]
+          },
           "notes": {"i1": {"en": "1 byte", "ko": "1바이트"}, "i2": {"en": "2 bytes", "ko": "2바이트"}, "i3": {"en": "4 bytes", "ko": "4바이트"}}
         },
         {
+          "at": {
+            "t2_1": ["i1", 0],
+            "t2_2": ["i2", 0],
+            "t2_3": ["i2", 1.0],
+            "t2_4": ["i3", 0],
+            "t2_5": ["i3", 1.0],
+            "t2_6": ["i3", 2.0],
+            "t2_7": ["i3", 3.0],
+            "t2_8": ["i4", 0],
+            "t2_9": ["i4", 1.0],
+            "t2_10": ["i4", 2.0],
+            "t2_11": ["i4", 3.0],
+            "t2_12": ["i4", 4.0],
+            "t2_13": ["i4", 5.0],
+            "t2_14": ["i4", 6.0],
+            "t2_15": ["i4", 7.0]
+          },
           "notes": {
             "i1": {"en": "1 byte", "ko": "1바이트"},
             "i2": {"en": "2 bytes", "ko": "2바이트"},
@@ -129,8 +192,17 @@
       "metrics": {"key": "f"},
       "show": ["f1", "f2"],
       "frames": [
-        {"notes": {"f1": {"en": "4 bytes, 1.5f", "ko": "4바이트, 1.5f"}}},
-        {"notes": {"f1": {"en": "4 bytes, 1.5f", "ko": "4바이트, 1.5f"}, "f2": {"en": "8 bytes, 1.5", "ko": "8바이트, 1.5"}}}
+        {},
+        {
+          "at": {"t4_1": ["f1", 1.0]},
+          "notes": {"f1": {"en": "4 bytes, 1.5f", "ko": "4바이트, 1.5f"}},
+          "labels": {"t4_1": "0.1234568"}
+        },
+        {
+          "at": {"t4_1": ["f1", 1.0], "t4_2": ["f2", 3.0]},
+          "notes": {"f1": {"en": "4 bytes, 1.5f", "ko": "4바이트, 1.5f"}, "f2": {"en": "8 bytes, 1.5", "ko": "8바이트, 1.5"}},
+          "labels": {"t4_1": "0.1234568"}
+        }
       ]
     },
     {
@@ -149,11 +221,25 @@
       ],
       "key": {"en": "'A' is char, \"A\" is String.", "ko": "'A'는 char, \"A\"는 String"},
       "metrics": {"key": {"en": "Unicode", "ko": "유니코드"}},
-      "show": ["c1", "c2", "c3"],
+      "show": ["c1", "c2", "c3", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "c1", "color": "blue"},
+        {"from": "n5_src", "to": "c2", "color": "orange"},
+        {"from": "n5_src", "to": "c3", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"c1": "'A'"}},
-        {"notes": {"c1": "'A'", "c2": "\"A\""}},
-        {"notes": {"c1": "'A'", "c2": "\"A\"", "c3": "true, false"}}
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
+        {"at": {"t5_1": ["c1", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
+        {"at": {"t5_1": ["c1", 0], "t5_2": ["c2", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
+        {
+          "at": {"t5_1": ["c1", 0], "t5_2": ["c2", 0], "t5_3": ["c3", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {"c3": "true, false"}
+        },
+        {
+          "at": {"t5_1": ["c1", 0], "t5_2": ["c2", 0], "t5_4": ["c3", 0]},
+          "notes": {"c3": {"en": "only true, false", "ko": "true, false만"}},
+          "labels": {"t5_4": {"en": "error", "ko": "오류"}}
+        }
       ]
     },
     {
@@ -161,35 +247,66 @@
       "kind": "idea",
       "title": {"en": "Kinds of reference types", "ko": "참조형의 종류"},
       "body": [
-        {"en": "Classes, interfaces, arrays, strings, and enums are reference types.", "ko": "클래스, 인터페이스, 배열, 문자열, 열거형이 참조형이다."},
         {
-          "en": "A class is the blueprint of objects, and an interface is a set of methods that a class promises to implement. null means that no object is referred to.",
-          "ko": "클래스는 객체의 설계도이고, 인터페이스는 클래스가 구현하기로 약속한 메서드의 모음이다. null은 가리키는 객체가 없다는 뜻이다."
-        }
+          "en": "A variable of a reference type holds the address of an object. null means that it refers to no object.",
+          "ko": "참조형 변수에는 객체의 주소가 들어 있다. null은 가리키는 객체가 없다는 뜻이다."
+        },
+        {"en": "class :: the blueprint of objects", "ko": "class :: 객체의 설계도"},
+        {"en": "interface :: a set of methods that a class promises to implement", "ko": "interface :: 클래스가 구현하기로 약속한 메서드의 모음"},
+        {"en": "Array :: values of the same type", "ko": "배열 :: 같은 자료형의 값을 모은 것"},
+        {"en": "String :: text", "ko": "String :: 문자열"},
+        {"en": "enum :: a fixed set of constants", "ko": "enum :: 정해진 상수의 모음"}
       ],
       "key": {"en": "String is not a primitive type.", "ko": "String은 기본형이 아니다"},
       "metrics": {"key": "null"},
-      "show": ["r1", "r2", "r3", "r4", "r5"],
+      "show": ["r1", "r2", "r3", "r4", "r5", "n6_front"],
+      "flows": [
+        {"from": "r1", "to": "n6_front", "color": "blue"},
+        {"from": "r2", "to": "n6_front", "color": "purple"},
+        {"from": "r3", "to": "n6_front", "color": "green"},
+        {"from": "r4", "to": "n6_front", "color": "orange"},
+        {"from": "r5", "to": "n6_front", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"r1": {"en": "blueprint", "ko": "설계도"}}},
-        {"notes": {"r1": {"en": "blueprint", "ko": "설계도"}, "r2": "implements"}},
-        {"notes": {"r1": {"en": "blueprint", "ko": "설계도"}, "r2": "implements", "r3": {"en": "same type", "ko": "같은 자료형"}}},
+        {"at": {"t6_1": ["r1", 0], "t6_2": ["r2", 0], "t6_3": ["r3", 0], "t6_4": ["r4", 0], "t6_5": ["r5", 0]}},
         {
-          "notes": {
-            "r1": {"en": "blueprint", "ko": "설계도"},
-            "r2": "implements",
-            "r3": {"en": "same type", "ko": "같은 자료형"},
-            "r4": {"en": "text", "ko": "문자열"}
-          }
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["r2", 0], "t6_3": ["r3", 0], "t6_4": ["r4", 0], "t6_5": ["r5", 0]},
+          "labels": {"t6_1": "Dog"}
         },
         {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.3], "t6_3": ["r3", 0], "t6_4": ["r4", 0], "t6_5": ["r5", 0]},
+          "labels": {"t6_1": "Dog", "t6_2": {"en": "promise kept", "ko": "약속한 메서드"}}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.3], "t6_3": ["n6_front", 4.6], "t6_4": ["r4", 0], "t6_5": ["r5", 0]},
+          "labels": {"t6_1": "Dog", "t6_2": {"en": "promise kept", "ko": "약속한 메서드"}, "t6_3": "0 0 0"}
+        },
+        {
+          "at": {
+            "t6_1": ["n6_front", 0],
+            "t6_2": ["n6_front", 2.3],
+            "t6_3": ["n6_front", 4.6],
+            "t6_4": ["n6_front", 6.8999999999999995],
+            "t6_5": ["r5", 0]
+          },
+          "labels": {"t6_1": "Dog", "t6_2": {"en": "promise kept", "ko": "약속한 메서드"}, "t6_3": "0 0 0"}
+        },
+        {
+          "at": {
+            "t6_1": ["n6_front", 0],
+            "t6_2": ["n6_front", 2.3],
+            "t6_3": ["n6_front", 4.6],
+            "t6_4": ["n6_front", 6.8999999999999995],
+            "t6_5": ["n6_front", 9.2]
+          },
           "notes": {
             "r1": {"en": "blueprint", "ko": "설계도"},
             "r2": "implements",
             "r3": {"en": "same type", "ko": "같은 자료형"},
             "r4": {"en": "text", "ko": "문자열"},
             "r5": {"en": "constants", "ko": "상수 모음"}
-          }
+          },
+          "labels": {"t6_1": "Dog", "t6_2": {"en": "promise kept", "ko": "약속한 메서드"}, "t6_3": "0 0 0"}
         }
       ]
     },
@@ -209,16 +326,19 @@
       ],
       "key": {"en": "Positions start from 0.", "ko": "순서는 0부터 센다"},
       "metrics": {"key": "enum"},
-      "show": ["e1", "e2", "e3"],
+      "show": ["e1", "e2", "e3", "n7_v"],
+      "flows": [{"from": "n7_v", "to": "e2", "color": "orange"}, {"from": "e2", "to": "n7_v", "color": "orange"}],
       "frames": [
-        {"notes": {"e1": {"en": "ordinal 0", "ko": "순서 0"}}},
-        {"notes": {"e1": {"en": "ordinal 0", "ko": "순서 0"}, "e2": {"en": "ordinal 1", "ko": "순서 1"}}},
+        {"at": {"t7_1": ["n7_v", 0]}},
+        {"at": {"t7_1": ["e2", 0]}, "notes": {"e2": {"en": "ordinal 1", "ko": "순서 1"}}, "labels": {"t7_1": "ordinal()"}},
         {
+          "at": {"t7_1": ["n7_v", 0]},
           "notes": {
-            "e1": {"en": "ordinal 0", "ko": "순서 0"},
             "e2": {"en": "ordinal 1", "ko": "순서 1"},
+            "e1": {"en": "ordinal 0", "ko": "순서 0"},
             "e3": {"en": "ordinal 2", "ko": "순서 2"}
-          }
+          },
+          "labels": {"t7_1": "1"}
         }
       ]
     }

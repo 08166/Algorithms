@@ -22,19 +22,39 @@
     {"id": "s4a", "label": "var", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "let", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "const", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": "$price", "color": "green", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": "_total", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": "2nd", "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": "let", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "$price", "color": "green", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": "_total", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": "2nd", "color": "red", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": "let", "color": "red", "x": 3.9, "y": 2},
     {"id": "s6a", "label": "( )", "color": "blue", "x": -5.2, "y": 2},
     {"id": "s6b", "label": "* / %", "color": "orange", "x": -2.4, "y": 2},
     {"id": "s6c", "label": "< >", "color": "purple", "x": 0.4, "y": 2},
     {"id": "s6d", "label": "&& ||", "color": "green", "x": 3.2, "y": 2},
-    {"id": "s6e", "label": "=", "color": "gray", "x": 6, "y": 2}
+    {"id": "s6e", "label": "=", "color": "gray", "x": 6, "y": 2},
+    {"id": "n2_src", "label": "<script>", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_back", "label": {"en": "Again: = 2", "ko": "다시 대입: = 2"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n4_front", "label": {"en": "Again: declare", "ko": "다시 선언"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n5_ok", "label": {"en": "Allowed", "ko": "사용 가능"}, "color": "green", "x": -2.4, "y": 6.4},
+    {"id": "n5_no", "label": "SyntaxError", "color": "red", "x": 2.4, "y": 6.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "priority", "ko": "순위"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "priority", "ko": "순위"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "click()", "ko": "클릭"}, "color": "orange"},
+    {"id": "t1_2", "label": "getOrder()", "color": "green"},
+    {"id": "t2_1", "label": "Hi", "color": "orange"},
+    {"id": "t2_2", "label": "Hi", "color": "green"},
+    {"id": "t2_3", "label": "Hi", "color": "red"},
+    {"id": "t4_1", "label": "2", "color": "orange"},
+    {"id": "t4_2", "label": "2", "color": "green"},
+    {"id": "t4_3", "label": "2", "color": "red"},
+    {"id": "t4_4", "label": "x", "color": "blue"},
+    {"id": "t4_5", "label": "x", "color": "red"},
+    {"id": "t4_6", "label": "x", "color": "red"},
+    {"id": "t5_1", "label": "$price", "color": "orange"},
+    {"id": "t5_2", "label": "_total", "color": "orange"},
+    {"id": "t5_3", "label": "2nd", "color": "red"},
+    {"id": "t5_4", "label": "let", "color": "red"}
   ],
   "steps": [
     {
@@ -54,9 +74,19 @@
       "key": "Java ≠ JavaScript",
       "metrics": {"key": "Node.js"},
       "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1a", "to": "s1c", "color": "green"}],
       "frames": [
-        {"notes": {"s1b": {"en": "front end", "ko": "프론트엔드"}}},
-        {"notes": {"s1b": {"en": "front end", "ko": "프론트엔드"}, "s1c": {"en": "back end", "ko": "백엔드"}}}
+        {"at": {"t1_1": ["s1a", -0.45], "t1_2": ["s1a", 0.45]}},
+        {
+          "at": {"t1_1": ["s1b", 0], "t1_2": ["s1a", 0.45]},
+          "notes": {"s1b": {"en": "front end", "ko": "프론트엔드"}},
+          "labels": {"t1_1": {"en": "menu opens", "ko": "메뉴 열림"}}
+        },
+        {
+          "at": {"t1_1": ["s1b", 0], "t1_2": ["s1c", 0]},
+          "notes": {"s1b": {"en": "front end", "ko": "프론트엔드"}, "s1c": {"en": "back end", "ko": "백엔드"}},
+          "labels": {"t1_1": {"en": "menu opens", "ko": "메뉴 열림"}, "t1_2": {"en": "order data", "ko": "주문 데이터"}}
+        }
       ]
     },
     {
@@ -75,12 +105,29 @@
       ],
       "key": {"en": "Debugging: console.log()", "ko": "디버깅에는 console.log()"},
       "metrics": {"key": "<script>"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "blue"},
+        {"from": "n2_src", "to": "s2b", "color": "green"},
+        {"from": "n2_src", "to": "s2c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "console", "ko": "콘솔"}}},
-        {"notes": {"s2a": {"en": "console", "ko": "콘솔"}, "s2b": {"en": "document", "ko": "문서"}}},
+        {"at": {"t2_1": ["n2_src", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0]}},
         {
-          "notes": {"s2a": {"en": "console", "ko": "콘솔"}, "s2b": {"en": "document", "ko": "문서"}, "s2c": {"en": "pop-up", "ko": "경고 창"}}
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0]},
+          "notes": {"s2a": {"en": "for debugging", "ko": "디버깅용"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0]},
+          "notes": {"s2a": {"en": "for debugging", "ko": "디버깅용"}, "s2b": {"en": "in the page", "ko": "페이지 안에"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
+          "notes": {
+            "s2a": {"en": "for debugging", "ko": "디버깅용"},
+            "s2b": {"en": "in the page", "ko": "페이지 안에"},
+            "s2c": {"en": "in a small window", "ko": "작은 창에"}
+          }
         }
       ]
     },
@@ -125,15 +172,119 @@
       ],
       "key": {"en": "Changes → let. Fixed → const.", "ko": "바뀌는 값은 let, 고정된 값은 const"},
       "metrics": {"key": "let, const"},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_back", "n4_front"],
+      "flows": [
+        {"from": "n4_back", "to": "s4a", "color": "red"},
+        {"from": "n4_back", "to": "s4b", "color": "orange"},
+        {"from": "n4_back", "to": "s4c", "color": "green"},
+        {"from": "n4_front", "to": "s4a", "color": "red"},
+        {"from": "n4_front", "to": "s4b", "color": "orange"},
+        {"from": "n4_front", "to": "s4c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "both OK", "ko": "둘 다 가능"}}},
-        {"notes": {"s4a": {"en": "both OK", "ko": "둘 다 가능"}, "s4b": {"en": "reassign", "ko": "재할당만"}}},
         {
+          "at": {
+            "t4_1": ["n4_back", 0],
+            "t4_2": ["n4_back", 3.2],
+            "t4_3": ["n4_back", 6.4],
+            "t4_4": ["n4_front", 0],
+            "t4_5": ["n4_front", 3.2],
+            "t4_6": ["n4_front", 6.4]
+          }
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", -0.45],
+            "t4_2": ["n4_back", 3.2],
+            "t4_3": ["n4_back", 6.4],
+            "t4_4": ["n4_front", 0],
+            "t4_5": ["n4_front", 3.2],
+            "t4_6": ["n4_front", 6.4]
+          },
+          "notes": {"s4a": {"en": "both OK", "ko": "둘 다 가능"}},
+          "labels": {"t4_1": "x = 2"}
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", -0.45],
+            "t4_2": ["s4b", -0.45],
+            "t4_3": ["n4_back", 6.4],
+            "t4_4": ["n4_front", 0],
+            "t4_5": ["n4_front", 3.2],
+            "t4_6": ["n4_front", 6.4]
+          },
+          "notes": {"s4a": {"en": "both OK", "ko": "둘 다 가능"}, "s4b": {"en": "reassign", "ko": "재할당만"}},
+          "labels": {"t4_1": "x = 2", "t4_2": "x = 2"}
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", -0.45],
+            "t4_2": ["s4b", -0.45],
+            "t4_3": ["s4c", -0.45],
+            "t4_4": ["n4_front", 0],
+            "t4_5": ["n4_front", 3.2],
+            "t4_6": ["n4_front", 6.4]
+          },
           "notes": {
             "s4a": {"en": "both OK", "ko": "둘 다 가능"},
             "s4b": {"en": "reassign", "ko": "재할당만"},
             "s4c": {"en": "neither", "ko": "둘 다 불가"}
+          },
+          "labels": {"t4_1": "x = 2", "t4_2": "x = 2", "t4_3": "TypeError"}
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", -0.45],
+            "t4_2": ["s4b", -0.45],
+            "t4_3": ["s4c", -0.45],
+            "t4_4": ["s4a", 0.45],
+            "t4_5": ["n4_front", 3.2],
+            "t4_6": ["n4_front", 6.4]
+          },
+          "notes": {
+            "s4a": {"en": "both OK", "ko": "둘 다 가능"},
+            "s4b": {"en": "reassign", "ko": "재할당만"},
+            "s4c": {"en": "neither", "ko": "둘 다 불가"}
+          },
+          "labels": {"t4_1": "x = 2", "t4_2": "x = 2", "t4_3": "TypeError", "t4_4": {"en": "allowed", "ko": "됨"}}
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", -0.45],
+            "t4_2": ["s4b", -0.45],
+            "t4_3": ["s4c", -0.45],
+            "t4_4": ["s4a", 0.45],
+            "t4_5": ["s4b", 0.45],
+            "t4_6": ["n4_front", 6.4]
+          },
+          "notes": {
+            "s4a": {"en": "both OK", "ko": "둘 다 가능"},
+            "s4b": {"en": "reassign", "ko": "재할당만"},
+            "s4c": {"en": "neither", "ko": "둘 다 불가"}
+          },
+          "labels": {"t4_1": "x = 2", "t4_2": "x = 2", "t4_3": "TypeError", "t4_4": {"en": "allowed", "ko": "됨"}, "t4_5": "SyntaxError"}
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", -0.45],
+            "t4_2": ["s4b", -0.45],
+            "t4_3": ["s4c", -0.45],
+            "t4_4": ["s4a", 0.45],
+            "t4_5": ["s4b", 0.45],
+            "t4_6": ["s4c", 0.45]
+          },
+          "notes": {
+            "s4a": {"en": "both OK", "ko": "둘 다 가능"},
+            "s4b": {"en": "reassign", "ko": "재할당만"},
+            "s4c": {"en": "neither", "ko": "둘 다 불가"}
+          },
+          "labels": {
+            "t4_1": "x = 2",
+            "t4_2": "x = 2",
+            "t4_3": "TypeError",
+            "t4_4": {"en": "allowed", "ko": "됨"},
+            "t4_5": "SyntaxError",
+            "t4_6": "SyntaxError"
           }
         }
       ]
@@ -154,14 +305,20 @@
       ],
       "key": {"en": "_ and $ may come first", "ko": "_와 $는 첫 글자로 쓸 수 있다"},
       "metrics": {"key": {"en": "Identifier", "ko": "식별자"}},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_ok", "n5_no"],
+      "flows": [
+        {"from": "s5a", "to": "n5_ok", "color": "green"},
+        {"from": "s5b", "to": "n5_ok", "color": "green"},
+        {"from": "s5c", "to": "n5_no", "color": "red"},
+        {"from": "s5d", "to": "n5_no", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "OK", "ko": "가능"}}},
-        {"notes": {"s5a": {"en": "OK", "ko": "가능"}, "s5b": {"en": "OK", "ko": "가능"}}},
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]}},
+        {"at": {"t5_1": ["n5_ok", -0.45], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]}},
+        {"at": {"t5_1": ["n5_ok", -0.45], "t5_2": ["n5_ok", 0.45], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]}},
+        {"at": {"t5_1": ["n5_ok", -0.45], "t5_2": ["n5_ok", 0.45], "t5_3": ["n5_no", -0.45], "t5_4": ["s5d", 0]}},
         {
-          "notes": {"s5a": {"en": "OK", "ko": "가능"}, "s5b": {"en": "OK", "ko": "가능"}, "s5c": {"en": "digit first", "ko": "숫자로 시작"}}
-        },
-        {
+          "at": {"t5_1": ["n5_ok", -0.45], "t5_2": ["n5_ok", 0.45], "t5_3": ["n5_no", -0.45], "t5_4": ["n5_no", 0.45]},
           "notes": {
             "s5a": {"en": "OK", "ko": "가능"},
             "s5b": {"en": "OK", "ko": "가능"},

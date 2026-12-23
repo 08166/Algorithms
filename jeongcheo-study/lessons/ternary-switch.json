@@ -13,11 +13,11 @@
     {"id": "s1a", "label": "7 > 4 ?", "color": "orange", "x": 0, "y": 0},
     {"id": "s1b", "label": "7", "color": "green", "x": 3.4, "y": 0},
     {"id": "s1c", "label": "4", "color": "gray", "x": 0, "y": 3.4},
-    {"id": "s2a", "label": "a", "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "s2b", "label": "if a > b", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s2c", "label": "else b", "color": "gray", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "One choice", "ko": "분기 하나"}, "color": "green", "x": -2.4, "y": 1.8},
-    {"id": "s3b", "label": {"en": "Nested", "ko": "중첩"}, "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "s2a", "label": "a", "color": "green", "x": -2.6, "y": 2},
+    {"id": "s2b", "label": "if a > b", "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s2c", "label": "else b", "color": "gray", "x": 2.6, "y": 2},
+    {"id": "s3a", "label": {"en": "One choice", "ko": "분기 하나"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s3b", "label": {"en": "Nested", "ko": "중첩"}, "color": "red", "x": 1.3, "y": 2},
     {"id": "s4a", "label": "switch(rank)", "color": "blue", "x": -2, "y": 0},
     {"id": "s4b", "label": "case 1", "color": "gray", "x": 1.5, "y": 0},
     {"id": "s4c", "label": "case 2", "color": "green", "x": -2, "y": 3.5},
@@ -26,14 +26,23 @@
     {"id": "s5b", "label": "case 2", "color": "orange", "x": -1.2, "y": 2},
     {"id": "s5c", "label": "case 3", "color": "orange", "x": 1.6, "y": 2},
     {"id": "s5d", "label": "default", "color": "orange", "x": 4.4, "y": 2},
-    {"id": "s6a", "label": "if", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s6b", "label": "switch", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "Python", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s6a", "label": "if", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s6b", "label": "switch", "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s6c", "label": "Python", "color": "green", "x": 2.6, "y": 2},
+    {"id": "n2_g", "label": "big", "color": "green", "x": 0.0, "y": 6.4},
+    {"id": "n3_r", "label": {"en": "Reader", "ko": "읽는 사람"}, "color": "green", "x": 0.0, "y": 6.4},
+    {"id": "n6_q", "label": {"en": "Condition", "ko": "조건"}, "color": "gray", "x": 0.0, "y": -1.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t2", "label": "rank", "color": "orange"},
-    {"id": "t3", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
+    {"id": "t2_1", "label": "7, 4", "color": "orange"},
+    {"id": "t3_1", "label": "a > b ? a : b", "color": "orange"},
+    {"id": "t3_2", "label": "a > b ? a : b > c ? b : c", "color": "red"},
+    {"id": "t6_1", "label": "90 <= n", "color": "orange"},
+    {"id": "t6_2", "label": "n == 3", "color": "green"},
+    {"id": "t6_3", "label": "n == 3", "color": "purple"}
   ],
   "steps": [
     {
@@ -41,13 +50,15 @@
       "kind": "idea",
       "title": {"en": "Pick one of two values", "ko": "두 값 중 하나를 고른다"},
       "body": [
+        {"en": "The conditional operator condition ?", "ko": "삼항 연산자 조건식 ?"},
         {
-          "en": "The conditional operator condition ? a : b yields a when the condition is true and b when it is false.",
-          "ko": "삼항 연산자 조건식 ? 참값 : 거짓값은 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 선택한다."
+          "en": "a  :: b yields a when the condition is true and b when it is false.",
+          "ko": "참값  :: 거짓값은 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 선택한다."
         },
+        {"en": "big = a > b ?", "ko": "big = a > b ?"},
         {
-          "en": "big = a > b ? a : b; stores the larger of a and b. It can be used in C and Java.",
-          "ko": "big = a > b ? a : b;는 a와 b 중 큰 값을 big에 저장한다. C와 Java에서 쓸 수 있다."
+          "en": "a  :: b; stores the larger of a and b. It can be used in C and Java.",
+          "ko": "a  :: b;는 a와 b 중 큰 값을 big에 저장한다. C와 Java에서 쓸 수 있다."
         }
       ],
       "key": {"en": "condition ? true : false", "ko": "조건식 ? 참값 : 거짓값"},
@@ -72,16 +83,20 @@
       ],
       "key": {"en": "true if condition else false", "ko": "참값 if 조건식 else 거짓값"},
       "metrics": {"key": "if … else"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_g"],
+      "flows": [{"from": "s2b", "to": "s2a", "color": "green"}, {"from": "s2a", "to": "n2_g", "color": "green"}],
       "frames": [
-        {"notes": {"s2a": {"en": "true value", "ko": "참값"}}},
-        {"notes": {"s2a": {"en": "true value", "ko": "참값"}, "s2b": {"en": "condition", "ko": "조건식"}}},
+        {"at": {"t2_1": ["s2b", 0]}, "labels": {"t2_1": "a = 7, b = 4"}},
+        {"at": {"t2_1": ["s2b", 0]}, "labels": {"t2_1": {"en": "true", "ko": "참"}}},
+        {"at": {"t2_1": ["s2a", 0]}, "notes": {"s2a": {"en": "true value", "ko": "참값"}}, "labels": {"t2_1": "7"}},
         {
+          "at": {"t2_1": ["n2_g", 0]},
           "notes": {
             "s2a": {"en": "true value", "ko": "참값"},
             "s2b": {"en": "condition", "ko": "조건식"},
             "s2c": {"en": "false value", "ko": "거짓값"}
-          }
+          },
+          "labels": {"t2_1": "7"}
         }
       ]
     },
@@ -94,17 +109,34 @@
           "en": "The operator is shorter than an if statement and is convenient when assigning a value.",
           "ko": "삼항 연산자는 if문보다 짧아서 값을 대입할 때 편리하다."
         },
+        {"en": "Nested operators such as a > b ?", "ko": "a > b ?"},
+        {"en": "a  :: b > c ?", "ko": "a  :: b > c ?"},
         {
-          "en": "Nested operators such as a > b ? a : b > c ? b : c are hard to read. In such cases, an if statement is recommended.",
-          "ko": "a > b ? a : b > c ? b : c처럼 중첩하면 읽기 어려워진다. 이럴 때는 if문을 쓰는 것이 좋다."
+          "en": "b  :: c are hard to read. In such cases, an if statement is recommended.",
+          "ko": "b  :: c처럼 중첩하면 읽기 어려워진다. 이럴 때는 if문을 쓰는 것이 좋다."
         }
       ],
       "key": {"en": "Complex branch → if", "ko": "복잡한 분기는 if문"},
       "metrics": {"key": {"en": "Readability", "ko": "가독성"}},
-      "show": ["s3a", "s3b"],
+      "show": ["s3a", "s3b", "n3_r"],
+      "flows": [
+        {"from": "s3a", "to": "n3_r", "color": "green"},
+        {"from": "n3_r", "to": "s3a", "color": "green"},
+        {"from": "s3b", "to": "n3_r", "color": "green"},
+        {"from": "n3_r", "to": "s3b", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "? : is fine", "ko": "? : 적합"}}},
-        {"notes": {"s3a": {"en": "? : is fine", "ko": "? : 적합"}, "s3b": {"en": "use if", "ko": "if문 권장"}}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]}},
+        {"at": {"t3_1": ["n3_r", 0], "t3_2": ["s3b", 0]}, "labels": {"t3_1": {"en": "clear", "ko": "바로 이해"}}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_r", 0]},
+          "labels": {"t3_1": {"en": "clear", "ko": "바로 이해"}, "t3_2": {"en": "confusing", "ko": "헷갈림"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]},
+          "notes": {"s3a": {"en": "? : is fine", "ko": "? : 적합"}, "s3b": {"en": "use if", "ko": "if문 권장"}},
+          "labels": {"t3_1": {"en": "clear", "ko": "바로 이해"}, "t3_2": "if ~ else"}
+        }
       ]
     },
     {
@@ -172,11 +204,28 @@
       ],
       "key": {"en": "Range → if. Fixed value → switch.", "ko": "범위는 if, 정해진 값은 switch"},
       "metrics": {"key": "switch~case"},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_q"],
+      "flows": [
+        {"from": "n6_q", "to": "s6a", "color": "blue"},
+        {"from": "n6_q", "to": "s6b", "color": "orange"},
+        {"from": "n6_q", "to": "s6c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "ranges", "ko": "범위 조건"}}},
-        {"notes": {"s6a": {"en": "ranges", "ko": "범위 조건"}, "s6b": {"en": "exact value", "ko": "값 일치"}}},
-        {"notes": {"s6a": {"en": "ranges", "ko": "범위 조건"}, "s6b": {"en": "exact value", "ko": "값 일치"}, "s6c": "if~elif"}}
+        {"at": {"t6_1": ["n6_q", -0.45], "t6_2": ["n6_q", 0.45], "t6_3": ["n6_q", 0.45]}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_q", 0.45], "t6_3": ["n6_q", 0.45]},
+          "notes": {"s6a": {"en": "ranges", "ko": "범위 조건"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_q", 0.45]},
+          "notes": {"s6a": {"en": "ranges", "ko": "범위 조건"}, "s6b": {"en": "exact value", "ko": "값 일치"}},
+          "labels": {"t6_2": "case 3:"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]},
+          "notes": {"s6a": {"en": "ranges", "ko": "범위 조건"}, "s6b": {"en": "exact value", "ko": "값 일치"}, "s6c": "if~elif"},
+          "labels": {"t6_2": "case 3:", "t6_3": "elif n == 3:"}
+        }
       ]
     }
   ],

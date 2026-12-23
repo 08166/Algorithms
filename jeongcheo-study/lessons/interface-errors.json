@@ -26,14 +26,23 @@
     {"id": "s5b", "label": {"en": "Cause", "ko": "원인 분석"}, "color": "purple", "x": -1.2, "y": 2},
     {"id": "s5c", "label": {"en": "Correct", "ko": "데이터 보정"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "s5d", "label": {"en": "Resend", "ko": "재전송"}, "color": "green", "x": 4.4, "y": 2},
-    {"id": "s6a", "label": "S", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s6b", "label": "NET", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "003", "color": "gray", "x": 3.2, "y": 1.8}
+    {"id": "s6a", "label": "S", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s6b", "label": "NET", "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s6c", "label": "003", "color": "gray", "x": 2.6, "y": 2},
+    {"id": "n1_front", "label": {"en": "Error list", "ko": "오류 목록"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n3_src", "label": {"en": "Sender", "ko": "송신"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_e", "label": {"en": "Error code", "ko": "오류 코드"}, "color": "red", "x": 5.2, "y": 2.0}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t2", "label": {"en": "record", "ko": "데이터"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "error", "ko": "오류"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "error", "ko": "오류"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "timeout", "ko": "시간 초과"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "empty file", "ko": "빈 파일"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "wrong mapping", "ko": "변환 실패"}, "color": "red"},
+    {"id": "t3_1", "label": {"en": "order", "ko": "주문"}, "color": "red"},
+    {"id": "t3_2", "label": "2027-13-40", "color": "green"},
+    {"id": "t6_1", "label": "S", "color": "orange"}
   ],
   "steps": [
     {
@@ -52,11 +61,18 @@
       ],
       "key": {"en": "Error + handling plan", "ko": "오류 + 처리 방안"},
       "metrics": {"key": {"en": "Target", "ko": "대상"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_front"],
+      "flows": [
+        {"from": "s1a", "to": "n1_front", "color": "red"},
+        {"from": "s1b", "to": "n1_front", "color": "orange"},
+        {"from": "s1c", "to": "n1_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "system", "ko": "시스템"}}},
-        {"notes": {"s1a": {"en": "system", "ko": "시스템"}, "s1b": {"en": "in program", "ko": "프로그램 정의"}}},
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]}},
+        {"at": {"t1_1": ["n1_front", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]}},
+        {"at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 3.2], "t1_3": ["s1c", 0]}},
         {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 3.2], "t1_3": ["n1_front", 6.4]},
           "notes": {
             "s1a": {"en": "system", "ko": "시스템"},
             "s1b": {"en": "in program", "ko": "프로그램 정의"},
@@ -102,10 +118,20 @@
       ],
       "key": {"en": "Date: 2027-13-40 → invalid", "ko": "날짜 2027-13-40 → 무효"},
       "metrics": {"key": {"en": "Error", "ko": "오류"}},
-      "show": ["s3a", "s3b"],
+      "show": ["s3a", "s3b", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "s3a", "color": "red"}, {"from": "n3_src", "to": "s3b", "color": "orange"}],
       "frames": [
-        {"notes": {"s3a": {"en": "not running", "ko": "실행 중단"}}},
-        {"notes": {"s3a": {"en": "not running", "ko": "실행 중단"}, "s3b": "2027-13-40"}}
+        {"at": {"t3_1": ["n3_src", -0.45], "t3_2": ["n3_src", 0.45]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0.45]},
+          "notes": {"s3a": {"en": "not running", "ko": "실행 중단"}},
+          "labels": {"t3_1": {"en": "stopped", "ko": "멈춤"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]},
+          "notes": {"s3a": {"en": "not running", "ko": "실행 중단"}, "s3b": "2027-13-40"},
+          "labels": {"t3_1": {"en": "stopped", "ko": "멈춤"}, "t3_2": {"en": "no month 13", "ko": "13월은 없음"}}
+        }
       ]
     },
     {
@@ -182,11 +208,25 @@
       ],
       "key": {"en": "S-NET-003 = sending, network, no. 3", "ko": "S-NET-003 = 송신, 네트워크, 3번"},
       "metrics": {"key": {"en": "Code", "ko": "코드"}},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_e"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "orange"},
+        {"from": "s6b", "to": "s6c", "color": "orange"},
+        {"from": "s6c", "to": "n6_e", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "place", "ko": "발생처"}}},
-        {"notes": {"s6a": {"en": "place", "ko": "발생처"}, "s6b": {"en": "type", "ko": "유형"}}},
-        {"notes": {"s6a": {"en": "place", "ko": "발생처"}, "s6b": {"en": "type", "ko": "유형"}, "s6c": {"en": "serial", "ko": "일련번호"}}}
+        {"at": {"t6_1": ["s6a", 0]}},
+        {"at": {"t6_1": ["s6b", 0]}, "notes": {"s6b": {"en": "type", "ko": "유형"}}, "labels": {"t6_1": "S-NET"}},
+        {
+          "at": {"t6_1": ["s6c", 0]},
+          "notes": {"s6b": {"en": "type", "ko": "유형"}, "s6c": {"en": "serial", "ko": "일련번호"}},
+          "labels": {"t6_1": "S-NET-003"}
+        },
+        {
+          "at": {"t6_1": ["n6_e", 0]},
+          "notes": {"s6b": {"en": "type", "ko": "유형"}, "s6c": {"en": "serial", "ko": "일련번호"}, "s6a": {"en": "place", "ko": "발생처"}},
+          "labels": {"t6_1": "S-NET-003"}
+        }
       ]
     }
   ],

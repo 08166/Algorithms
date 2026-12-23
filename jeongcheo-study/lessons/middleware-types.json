@@ -21,19 +21,34 @@
     {"id": "s5a", "label": "RESTful", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "Kafka", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "ZeroMQ", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": {"en": "Messaging", "ko": "메시징"}, "color": "orange", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": {"en": "Integration", "ko": "통합"}, "color": "purple", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": {"en": "Web", "ko": "웹"}, "color": "blue", "x": 3.8, "y": 1.5},
-    {"id": "s7a", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "s7b", "label": {"en": "Network", "ko": "네트워크"}, "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s7c", "label": {"en": "Monitoring", "ko": "모니터링"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s7d", "label": {"en": "Logging", "ko": "로깅"}, "color": "gray", "x": 3.8, "y": 1.5}
+    {"id": "s6a", "label": {"en": "Messaging", "ko": "메시징"}, "color": "orange", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": {"en": "Integration", "ko": "통합"}, "color": "purple", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": {"en": "Web", "ko": "웹"}, "color": "blue", "x": 3.9, "y": 2},
+    {"id": "s7a", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "s7b", "label": {"en": "Network", "ko": "네트워크"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s7c", "label": {"en": "Monitoring", "ko": "모니터링"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s7d", "label": {"en": "Logging", "ko": "로깅"}, "color": "gray", "x": 3.9, "y": 2},
+    {"id": "n5_back", "label": {"en": "Sender", "ko": "보내는 쪽"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n5_front", "label": {"en": "Receiver", "ko": "받는 쪽"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n6_src", "label": {"en": "App", "ko": "앱"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n7_src", "label": {"en": "App", "ko": "앱"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t2", "label": {"en": "transfer", "ko": "이체"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "function", "ko": "기능"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "function", "ko": "기능"}, "color": "orange"},
+    {"id": "t5_1", "label": "GET /orders/7", "color": "orange"},
+    {"id": "t5_2", "label": {"en": "click, click, ...", "ko": "클릭, 클릭, …"}, "color": "green"},
+    {"id": "t5_3", "label": "C++", "color": "purple"},
+    {"id": "t6_1", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "sales", "ko": "영업"}, "color": "green"},
+    {"id": "t6_3", "label": "ID, PW", "color": "red"},
+    {"id": "t6_4", "label": "GET /", "color": "blue"},
+    {"id": "t7_1", "label": "SELECT", "color": "orange"},
+    {"id": "t7_2", "label": {"en": "data", "ko": "데이터"}, "color": "green"},
+    {"id": "t7_3", "label": "CPU 95%", "color": "red"},
+    {"id": "t7_4", "label": {"en": "login", "ko": "로그인"}, "color": "gray"}
   ],
   "steps": [
     {
@@ -149,11 +164,33 @@
       ],
       "key": {"en": "Kafka: real-time streaming", "ko": "Kafka는 실시간 스트리밍"},
       "metrics": {"k": {"en": "strength", "ko": "강점"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_back", "n5_front"],
+      "flows": [
+        {"from": "n5_back", "to": "s5a", "color": "blue"},
+        {"from": "s5a", "to": "n5_front", "color": "blue"},
+        {"from": "n5_back", "to": "s5b", "color": "orange"},
+        {"from": "s5b", "to": "n5_front", "color": "orange"},
+        {"from": "n5_back", "to": "s5c", "color": "green"},
+        {"from": "s5c", "to": "n5_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": "HTTP"}},
-        {"notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}}},
-        {"notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}, "s5c": {"en": "many languages", "ko": "여러 언어"}}}
+        {"at": {"t5_1": ["n5_back", 0], "t5_2": ["n5_back", 3.2], "t5_3": ["n5_back", 6.4]}},
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["n5_back", 3.2], "t5_3": ["n5_back", 6.4]}, "notes": {"s5a": "HTTP"}},
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_back", 6.4]},
+          "notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}},
+          "labels": {"t5_2": {"en": "1 million/s", "ko": "초당 100만 건"}}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 3.2], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}, "s5c": {"en": "many languages", "ko": "여러 언어"}},
+          "labels": {"t5_2": {"en": "1 million/s", "ko": "초당 100만 건"}}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 3.2], "t5_3": ["n5_front", 6.4]},
+          "notes": {"s5a": "HTTP", "s5b": {"en": "streaming", "ko": "스트리밍"}, "s5c": {"en": "many languages", "ko": "여러 언어"}},
+          "labels": {"t5_2": {"en": "1 million/s", "ko": "초당 100만 건"}, "t5_3": "Python"}
+        }
       ]
     },
     {
@@ -172,17 +209,47 @@
       ],
       "key": {"en": "Named after the job", "ko": "하는 일이 곧 이름"},
       "metrics": {"k": {"en": "job", "ko": "하는 일"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "orange"},
+        {"from": "n6_src", "to": "s6b", "color": "purple"},
+        {"from": "n6_src", "to": "s6c", "color": "red"},
+        {"from": "n6_src", "to": "s6d", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "async", "ko": "비동기"}}},
-        {"notes": {"s6a": {"en": "async", "ko": "비동기"}, "s6b": "EAI"}},
-        {"notes": {"s6a": {"en": "async", "ko": "비동기"}, "s6b": "EAI", "s6c": {"en": "authentication", "ko": "인증, 권한"}}},
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "async", "ko": "비동기"}},
+          "labels": {"t6_1": {"en": "queued", "ko": "큐에 보관"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "async", "ko": "비동기"}, "s6b": "EAI"},
+          "labels": {"t6_1": {"en": "queued", "ko": "큐에 보관"}, "t6_2": {"en": "accounting", "ko": "회계로"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "async", "ko": "비동기"}, "s6b": "EAI", "s6c": {"en": "authentication", "ko": "인증, 권한"}},
+          "labels": {
+            "t6_1": {"en": "queued", "ko": "큐에 보관"},
+            "t6_2": {"en": "accounting", "ko": "회계로"},
+            "t6_3": {"en": "allowed", "ko": "허가"}
+          }
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
           "notes": {
             "s6a": {"en": "async", "ko": "비동기"},
             "s6b": "EAI",
             "s6c": {"en": "authentication", "ko": "인증, 권한"},
             "s6d": {"en": "run app", "ko": "앱 실행"}
+          },
+          "labels": {
+            "t6_1": {"en": "queued", "ko": "큐에 보관"},
+            "t6_2": {"en": "accounting", "ko": "회계로"},
+            "t6_3": {"en": "allowed", "ko": "허가"},
+            "t6_4": {"en": "page", "ko": "페이지"}
           }
         }
       ]
@@ -203,19 +270,43 @@
       ],
       "key": {"en": "Monitoring: now. Logging: record.", "ko": "모니터링은 상태, 로깅은 기록"},
       "metrics": {"k": {"en": "job", "ko": "하는 일"}},
-      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "show": ["s7a", "s7b", "s7c", "s7d", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "s7a", "color": "green"},
+        {"from": "n7_src", "to": "s7b", "color": "blue"},
+        {"from": "n7_src", "to": "s7c", "color": "orange"},
+        {"from": "n7_src", "to": "s7d", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "access", "ko": "접근"}}},
-        {"notes": {"s7a": {"en": "access", "ko": "접근"}, "s7b": {"en": "protocol", "ko": "프로토콜"}}},
+        {"at": {"t7_1": ["n7_src", -1.12], "t7_2": ["n7_src", -0.38], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", 1.12]}},
         {
-          "notes": {"s7a": {"en": "access", "ko": "접근"}, "s7b": {"en": "protocol", "ko": "프로토콜"}, "s7c": {"en": "state", "ko": "상태, 성능"}}
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["n7_src", -0.38], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", 1.12]},
+          "notes": {"s7a": {"en": "access", "ko": "접근"}},
+          "labels": {"t7_1": {"en": "rows", "ko": "결과"}}
         },
         {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", 1.12]},
+          "notes": {"s7a": {"en": "access", "ko": "접근"}, "s7b": {"en": "protocol", "ko": "프로토콜"}},
+          "labels": {"t7_1": {"en": "rows", "ko": "결과"}, "t7_2": "TCP"}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["n7_src", 1.12]},
+          "notes": {"s7a": {"en": "access", "ko": "접근"}, "s7b": {"en": "protocol", "ko": "프로토콜"}, "s7c": {"en": "state", "ko": "상태, 성능"}},
+          "labels": {"t7_1": {"en": "rows", "ko": "결과"}, "t7_2": "TCP", "t7_3": {"en": "alert", "ko": "경고"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["s7d", 0]},
           "notes": {
             "s7a": {"en": "access", "ko": "접근"},
             "s7b": {"en": "protocol", "ko": "프로토콜"},
             "s7c": {"en": "state", "ko": "상태, 성능"},
             "s7d": {"en": "events", "ko": "이벤트"}
+          },
+          "labels": {
+            "t7_1": {"en": "rows", "ko": "결과"},
+            "t7_2": "TCP",
+            "t7_3": {"en": "alert", "ko": "경고"},
+            "t7_4": {"en": "saved", "ko": "기록됨"}
           }
         }
       ]

@@ -31,13 +31,21 @@
     {"id": "s6c", "label": {"en": "Baseline", "ko": "베이스라인"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s7a", "label": {"en": "Completeness", "ko": "완전성"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Accuracy", "ko": "정확성"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Consistency", "ko": "일관성"}, "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Consistency", "ko": "일관성"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n3_src", "label": {"en": "Wrong requirement", "ko": "잘못된 요구사항"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n7_front", "label": {"en": "Ratio", "ko": "비율"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "requirement", "ko": "요구사항"}, "color": "orange"},
     {"id": "t2", "label": {"en": "specification", "ko": "명세서"}, "color": "orange"},
     {"id": "t3", "label": {"en": "plan", "ko": "계획"}, "color": "orange"},
-    {"id": "t4", "label": "v1.0", "color": "orange"}
+    {"id": "t4", "label": "v1.0", "color": "orange"},
+    {"id": "t3_1", "label": {"en": "found now", "ko": "지금 발견"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "found later", "ko": "나중에 발견"}, "color": "blue"},
+    {"id": "t3_3", "label": {"en": "found last", "ko": "끝나고 발견"}, "color": "red"},
+    {"id": "t7_1", "label": "45 / 50", "color": "orange"},
+    {"id": "t7_2", "label": "36 / 45", "color": "green"},
+    {"id": "t7_3", "label": "9 / 45", "color": "red"}
   ],
   "steps": [
     {
@@ -98,15 +106,35 @@
       ],
       "key": {"en": "Verify before design", "ko": "설계 전에 검증한다"},
       "metrics": {"key": {"en": "Cost", "ko": "비용"}},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "green"},
+        {"from": "n3_src", "to": "s3b", "color": "orange"},
+        {"from": "n3_src", "to": "s3c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "1 line", "ko": "문장 수정"}}},
-        {"notes": {"s3a": {"en": "1 line", "ko": "문장 수정"}, "s3b": {"en": "redraw", "ko": "다시 설계"}}},
+        {"at": {"t3_1": ["n3_src", 0], "t3_2": ["n3_src", 1.0], "t3_3": ["n3_src", 2]}},
         {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 1.0], "t3_3": ["n3_src", 2]},
+          "notes": {"s3a": {"en": "1 line", "ko": "문장 수정"}},
+          "labels": {"t3_1": {"en": "1 line", "ko": "한 줄"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 2]},
+          "notes": {"s3a": {"en": "1 line", "ko": "문장 수정"}, "s3b": {"en": "redraw", "ko": "다시 설계"}},
+          "labels": {"t3_1": {"en": "1 line", "ko": "한 줄"}, "t3_2": {"en": "20 pages", "ko": "설계 20쪽"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
           "notes": {
             "s3a": {"en": "1 line", "ko": "문장 수정"},
             "s3b": {"en": "redraw", "ko": "다시 설계"},
             "s3c": {"en": "rebuild", "ko": "다시 개발"}
+          },
+          "labels": {
+            "t3_1": {"en": "1 line", "ko": "한 줄"},
+            "t3_2": {"en": "20 pages", "ko": "설계 20쪽"},
+            "t3_3": {"en": "3 months", "ko": "3개월"}
           }
         }
       ]
@@ -192,22 +220,31 @@
           "ko": "기능 완전성은 전체 사용자 기능 중 도출된 비율이고, 품질 완전성은 비기능 요구사항의 같은 비율이다. 기능 정확성은 도출된 기능 중 명확하게 기술된 비율이다."
         },
         {
-          "en": "Quality accuracy is whether non-functional requirements are specific enough to verify. Consistency is how free requirements are from conflict: conflicting requirements divided by elicited ones.",
-          "ko": "품질 정확성은 비기능 요구사항이 검증할 수 있을 만큼 구체적인 정도이다. 일관성은 충돌이 없는 정도로, 도출된 요구사항 중 충돌하는 수로 평가한다."
+          "en": "Quality accuracy is whether non-functional requirements are specific enough to verify. Consistency is how free requirements are from conflict: conflicting requirements divided by elicited ones. A lower ratio is better.",
+          "ko": "품질 정확성은 비기능 요구사항이 검증할 수 있을 만큼 구체적인 정도이다. 일관성은 도출된 요구사항 중 충돌하는 수의 비율로 평가하며, 이 값은 낮을수록 좋다."
         }
       ],
       "key": {"en": "Complete: nothing missing. Accurate: clear.", "ko": "완전성은 빠짐없이, 정확성은 분명하게"},
       "metrics": {"k": {"en": "measure", "ko": "측정"}},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_front"],
+      "flows": [
+        {"from": "s7a", "to": "n7_front", "color": "blue"},
+        {"from": "s7b", "to": "n7_front", "color": "green"},
+        {"from": "s7c", "to": "n7_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "elicited / all", "ko": "도출 / 전체"}}},
-        {"notes": {"s7a": {"en": "elicited / all", "ko": "도출 / 전체"}, "s7b": {"en": "clear / elicited", "ko": "명확 / 도출"}}},
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
+        {"at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}, "labels": {"t7_1": "90%"}},
+        {"at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["s7c", 0]}, "labels": {"t7_1": "90%", "t7_2": "80%"}},
         {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["n7_front", 6.4]},
           "notes": {
+            "n7_front": {"en": "lower is better", "ko": "낮을수록 좋음"},
             "s7a": {"en": "elicited / all", "ko": "도출 / 전체"},
             "s7b": {"en": "clear / elicited", "ko": "명확 / 도출"},
             "s7c": {"en": "conflicts / elicited", "ko": "충돌 / 도출"}
-          }
+          },
+          "labels": {"t7_1": "90%", "t7_2": "80%", "t7_3": "20%"}
         }
       ]
     }

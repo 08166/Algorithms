@@ -37,16 +37,28 @@
     {"id": "t1", "label": {"en": "Position 1", "ko": "위치 1"}, "color": "gray", "x": -2, "y": 2.5},
     {"id": "t2", "label": {"en": "Position 2", "ko": "위치 2"}, "color": "gray", "x": 1, "y": 3},
     {"id": "t3", "label": {"en": "Position 3", "ko": "위치 3"}, "color": "gray", "x": 4, "y": 2.5},
-    {"id": "q1", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": -3, "y": 1.5},
-    {"id": "q2", "label": {"en": "Decorator", "ko": "데코레이터"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "q3", "label": {"en": "Proxy", "ko": "프록시"}, "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "q4", "label": {"en": "Facade", "ko": "퍼사드"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "q1", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": -3.9, "y": 2},
+    {"id": "q2", "label": {"en": "Decorator", "ko": "데코레이터"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "q3", "label": {"en": "Proxy", "ko": "프록시"}, "color": "blue", "x": 1.3, "y": 2},
+    {"id": "q4", "label": {"en": "Facade", "ko": "퍼사드"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "px", "label": {"en": "Proxy", "ko": "프록시"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "rl", "label": {"en": "Real object", "ko": "실제 객체"}, "color": "blue", "x": 3.2, "y": 1.8}
+    {"id": "rl", "label": {"en": "Real object", "ko": "실제 객체"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "n8_src", "label": {"en": "Object", "ko": "객체"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "m", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
-    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "on", "ko": "켜기"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "new", "ko": "새 리모컨"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "new", "ko": "새 기기"}, "color": "blue"},
+    {"id": "t4_1", "label": "3,000", "color": "orange"},
+    {"id": "t6_1", "label": "(0, 0)", "color": "orange"},
+    {"id": "t6_2", "label": "(5, 0)", "color": "green"},
+    {"id": "t6_3", "label": "(2, 7)", "color": "blue"},
+    {"id": "t8_1", "label": "110V", "color": "orange"},
+    {"id": "t8_2", "label": {"en": "coffee", "ko": "커피"}, "color": "green"},
+    {"id": "t8_3", "label": {"en": "request", "ko": "요청"}, "color": "red"},
+    {"id": "t8_4", "label": {"en": "5 calls", "ko": "호출 5번"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -106,9 +118,27 @@
         {"from": "im", "to": "im2", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"ab": {"en": "function", "ko": "기능"}, "im": {"en": "implementation", "ko": "구현"}}},
-        {"notes": {"ab2": {"en": "added", "ko": "추가"}}},
-        {"notes": {"im2": {"en": "added", "ko": "추가"}}}
+        {"at": {"t2_1": ["ab", 0]}},
+        {
+          "at": {"t2_1": ["im", 0]},
+          "notes": {"im": {"en": "implementation", "ko": "구현"}},
+          "labels": {"t2_1": {"en": "TV on", "ko": "TV 켜짐"}}
+        },
+        {
+          "at": {"t2_1": ["im", 0], "t2_2": ["ab2", 0]},
+          "notes": {"im": {"en": "implementation", "ko": "구현"}, "ab2": {"en": "devices unchanged", "ko": "기기는 그대로"}},
+          "labels": {"t2_1": {"en": "TV on", "ko": "TV 켜짐"}}
+        },
+        {
+          "at": {"t2_1": ["im", 0], "t2_2": ["ab2", 0], "t2_3": ["im2", 0]},
+          "notes": {
+            "im": {"en": "implementation", "ko": "구현"},
+            "ab2": {"en": "devices unchanged", "ko": "기기는 그대로"},
+            "im2": {"en": "remotes unchanged", "ko": "리모컨은 그대로"},
+            "ab": {"en": "function", "ko": "기능"}
+          },
+          "labels": {"t2_1": {"en": "TV on", "ko": "TV 켜짐"}}
+        }
       ]
     },
     {
@@ -169,9 +199,17 @@
       "show": ["co", "mi", "sy"],
       "flows": [{"from": "mi", "to": "co", "color": "green"}, {"from": "sy", "to": "mi", "color": "orange"}],
       "frames": [
-        {"notes": {"co": "3,000", "mi": {"en": "wraps coffee", "ko": "커피를 감쌈"}}},
-        {"notes": {"co": "3,000", "mi": "3,500"}},
-        {"notes": {"co": "3,000", "mi": "3,500", "sy": "4,000"}}
+        {"at": {"t4_1": ["co", 0]}},
+        {"at": {"t4_1": ["mi", 0]}, "notes": {"mi": {"en": "+ 500, wrapped", "ko": "+ 500, 감쌈"}}, "labels": {"t4_1": "3,500"}},
+        {
+          "at": {"t4_1": ["sy", 0]},
+          "notes": {
+            "mi": {"en": "+ 500, wrapped", "ko": "+ 500, 감쌈"},
+            "sy": {"en": "+ 500, wrapped again", "ko": "+ 500, 또 감쌈"},
+            "co": "3,000"
+          },
+          "labels": {"t4_1": "4,000"}
+        }
       ]
     },
     {
@@ -237,10 +275,22 @@
         {"from": "t3", "to": "sh", "color": "gray"}
       ],
       "frames": [
-        {"notes": {"sh": {"en": "stored once", "ko": "한 번만 저장"}}},
-        {"notes": {"t1": "(0, 0)"}},
-        {"notes": {"t2": "(5, 0)"}},
-        {"notes": {"t3": "(2, 7)"}}
+        {"at": {"t6_1": ["t1", 0], "t6_2": ["t2", 0], "t6_3": ["t3", 0]}},
+        {
+          "at": {"t6_1": ["sh", 0], "t6_2": ["t2", 0], "t6_3": ["t3", 0]},
+          "notes": {"sh": {"en": "stored once", "ko": "한 번만 저장"}},
+          "labels": {"t6_1": "A"}
+        },
+        {
+          "at": {"t6_1": ["sh", 0], "t6_2": ["sh", 0], "t6_3": ["t3", 0]},
+          "notes": {"sh": {"en": "stored once", "ko": "한 번만 저장"}},
+          "labels": {"t6_1": "A", "t6_2": "A"}
+        },
+        {
+          "at": {"t6_1": ["sh", 0], "t6_2": ["sh", 0], "t6_3": ["sh", 0]},
+          "notes": {"sh": {"en": "one shape, three places", "ko": "모양 하나, 위치 셋"}, "t1": "(0, 0)", "t2": "(5, 0)", "t3": "(2, 7)"},
+          "labels": {"t6_1": "A", "t6_2": "A", "t6_3": "A"}
+        }
       ]
     },
     {
@@ -289,12 +339,49 @@
       ],
       "key": {"en": "Convert: Adapter. Add: Decorator. Control: Proxy. Simplify: Facade.", "ko": "변환은 어댑터, 추가는 데코레이터, 통제는 프록시, 단순화는 퍼사드"},
       "metrics": {"key": {"en": "Look at the purpose", "ko": "목적을 볼 것"}},
-      "show": ["q1", "q2", "q3", "q4"],
+      "show": ["q1", "q2", "q3", "q4", "n8_src"],
+      "flows": [
+        {"from": "n8_src", "to": "q1", "color": "orange"},
+        {"from": "n8_src", "to": "q2", "color": "green"},
+        {"from": "n8_src", "to": "q3", "color": "blue"},
+        {"from": "n8_src", "to": "q4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"q1": {"en": "converts", "ko": "변환"}}},
-        {"notes": {"q2": {"en": "adds", "ko": "추가"}}},
-        {"notes": {"q3": {"en": "controls", "ko": "통제"}}},
-        {"notes": {"q4": {"en": "simplifies", "ko": "단순화"}}}
+        {"at": {"t8_1": ["n8_src", -1.12], "t8_2": ["n8_src", -0.38], "t8_3": ["n8_src", 0.38], "t8_4": ["n8_src", 1.12]}},
+        {
+          "at": {"t8_1": ["q1", 0], "t8_2": ["n8_src", -0.38], "t8_3": ["n8_src", 0.38], "t8_4": ["n8_src", 1.12]},
+          "notes": {"q1": {"en": "another interface", "ko": "다른 인터페이스"}},
+          "labels": {"t8_1": "220V"}
+        },
+        {
+          "at": {"t8_1": ["q1", 0], "t8_2": ["q2", 0], "t8_3": ["n8_src", 0.38], "t8_4": ["n8_src", 1.12]},
+          "notes": {"q1": {"en": "another interface", "ko": "다른 인터페이스"}, "q2": {"en": "adds", "ko": "추가"}},
+          "labels": {"t8_1": "220V", "t8_2": {"en": "+ milk", "ko": "+ 우유"}}
+        },
+        {
+          "at": {"t8_1": ["q1", 0], "t8_2": ["q2", 0], "t8_3": ["q3", 0], "t8_4": ["n8_src", 1.12]},
+          "notes": {
+            "q1": {"en": "another interface", "ko": "다른 인터페이스"},
+            "q2": {"en": "adds", "ko": "추가"},
+            "q3": {"en": "controls", "ko": "통제"}
+          },
+          "labels": {"t8_1": "220V", "t8_2": {"en": "+ milk", "ko": "+ 우유"}, "t8_3": {"en": "allowed?", "ko": "허가?"}}
+        },
+        {
+          "at": {"t8_1": ["q1", 0], "t8_2": ["q2", 0], "t8_3": ["q3", 0], "t8_4": ["q4", 0]},
+          "notes": {
+            "q1": {"en": "another interface", "ko": "다른 인터페이스"},
+            "q2": {"en": "adds", "ko": "추가"},
+            "q3": {"en": "controls", "ko": "통제"},
+            "q4": {"en": "simplifies", "ko": "단순화"}
+          },
+          "labels": {
+            "t8_1": "220V",
+            "t8_2": {"en": "+ milk", "ko": "+ 우유"},
+            "t8_3": {"en": "allowed?", "ko": "허가?"},
+            "t8_4": {"en": "1 call", "ko": "호출 1번"}
+          }
+        }
       ]
     }
   ],

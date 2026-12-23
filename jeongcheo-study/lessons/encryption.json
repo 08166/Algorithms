@@ -30,13 +30,20 @@
     {"id": "s5d", "label": {"en": "Repository", "ko": "저장소"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s6a", "label": {"en": "Repository", "ko": "저장소"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "CRL", "color": "red", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "CP / CPS", "color": "blue", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": "CP / CPS", "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "n2_front", "label": {"en": "Receiver", "ko": "받는 쪽"}, "color": "gray", "x": -2.4, "y": 4.8, "w": 5.8},
+    {"id": "n6_src", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
     {"id": "t2", "label": {"en": "contract", "ko": "계약서"}, "color": "orange"},
     {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "certificate", "ko": "인증서"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "certificate", "ko": "인증서"}, "color": "orange"},
+    {"id": "t2_1", "label": "Hello", "color": "orange"},
+    {"id": "t2_2", "label": "Hello", "color": "green"},
+    {"id": "t6_1", "label": {"en": "certificate?", "ko": "인증서?"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "revoked?", "ko": "폐기됨?"}, "color": "red"},
+    {"id": "t6_3", "label": {"en": "rules?", "ko": "규칙?"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -80,10 +87,24 @@
       ],
       "key": {"en": "Hide: encryption. Check: hash.", "ko": "숨길 때는 암호, 확인할 때는 해시"},
       "metrics": {"key": {"en": "Goal", "ko": "목표"}},
-      "show": ["s2a", "s2b"],
+      "show": ["s2a", "s2b", "n2_front"],
+      "flows": [{"from": "s2a", "to": "n2_front", "color": "blue"}, {"from": "s2b", "to": "n2_front", "color": "green"}],
       "frames": [
-        {"notes": {"s2a": {"en": "symmetric, asymmetric", "ko": "대칭키, 비대칭키"}}},
-        {"notes": {"s2a": {"en": "symmetric, asymmetric", "ko": "대칭키, 비대칭키"}, "s2b": {"en": "hash, signature", "ko": "해시, 전자서명"}}}
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": {"en": "encrypted", "ko": "암호화"}},
+          "labels": {"t2_1": "x7$kq", "t2_2": "Hello + 9f2c"}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": {"en": "encrypted", "ko": "암호화"}, "s2b": {"en": "with a hash", "ko": "해시를 붙임"}},
+          "labels": {"t2_1": "x7$kq → Hello", "t2_2": "Hello + 9f2c"}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 4.8]},
+          "notes": {"s2a": {"en": "encrypted", "ko": "암호화"}, "s2b": {"en": "with a hash", "ko": "해시를 붙임"}},
+          "labels": {"t2_1": "x7$kq → Hello", "t2_2": "9f2c = 9f2c"}
+        }
       ]
     },
     {
@@ -184,12 +205,30 @@
       ],
       "key": {"en": "CRL = revoked certificates", "ko": "CRL = 폐기된 인증서 목록"},
       "metrics": {"key": "CRL"},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "green"},
+        {"from": "s6a", "to": "n6_src", "color": "green"},
+        {"from": "n6_src", "to": "s6b", "color": "red"},
+        {"from": "s6b", "to": "n6_src", "color": "red"},
+        {"from": "n6_src", "to": "s6c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "look up", "ko": "조회"}}},
-        {"notes": {"s6a": {"en": "look up", "ko": "조회"}, "s6b": {"en": "revoked", "ko": "폐기 목록"}}},
+        {"at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]}},
         {
-          "notes": {"s6a": {"en": "look up", "ko": "조회"}, "s6b": {"en": "revoked", "ko": "폐기 목록"}, "s6c": {"en": "rules", "ko": "정책, 준칙"}}
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"s6a": {"en": "look up", "ko": "조회"}},
+          "labels": {"t6_1": {"en": "found", "ko": "찾음"}}
+        },
+        {
+          "at": {"t6_1": ["n6_src", -0.75], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"s6a": {"en": "look up", "ko": "조회"}, "s6b": {"en": "revoked", "ko": "폐기 목록"}},
+          "labels": {"t6_1": {"en": "found", "ko": "찾음"}, "t6_2": {"en": "not in list", "ko": "목록에 없음"}}
+        },
+        {
+          "at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["s6c", 0]},
+          "notes": {"s6a": {"en": "look up", "ko": "조회"}, "s6b": {"en": "revoked", "ko": "폐기 목록"}, "s6c": {"en": "rules", "ko": "정책, 준칙"}},
+          "labels": {"t6_1": {"en": "found", "ko": "찾음"}, "t6_2": {"en": "not in list", "ko": "목록에 없음"}}
         }
       ]
     }

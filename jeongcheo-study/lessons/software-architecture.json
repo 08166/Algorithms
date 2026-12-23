@@ -36,9 +36,47 @@
     {"id": "lo", "label": {"en": "Logical", "ko": "논리 뷰"}, "color": "blue", "x": -2.4, "y": 0.2},
     {"id": "im", "label": {"en": "Implement.", "ko": "구현 뷰"}, "color": "purple", "x": 1.8, "y": -2.6},
     {"id": "pr", "label": {"en": "Process", "ko": "프로세스 뷰"}, "color": "green", "x": 0.2, "y": 4.6},
-    {"id": "de", "label": {"en": "Deployment", "ko": "배포 뷰"}, "color": "gray", "x": 4.4, "y": 1.8}
+    {"id": "de", "label": {"en": "Deployment", "ko": "배포 뷰"}, "color": "gray", "x": 4.4, "y": 1.8},
+    {"id": "s1_ar", "label": {"en": "Architecture", "ko": "아키텍처"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s1_u", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s1_mt", "label": {"en": "Maintainer", "ko": "유지보수자"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s1_dv", "label": {"en": "Developer", "ko": "개발자"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n1_dst", "label": "ar", "color": "gray", "x": 0.0, "y": 5},
+    {"id": "s2_ar", "label": {"en": "Architecture", "ko": "아키텍처"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2_u", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s2_mt", "label": {"en": "Maintainer", "ko": "유지보수자"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s2_dv", "label": {"en": "Developer", "ko": "개발자"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n2_dst", "label": "ar", "color": "gray", "x": 0.0, "y": 5},
+    {"id": "n8_q", "label": {"en": "1,000 users?", "ko": "1,000명?"}, "color": "gray", "x": -0.5, "y": -1.0, "w": 2},
+    {"id": "n8_a", "label": {"en": "Scenario", "ko": "시나리오"}, "color": "blue", "x": -3.9, "y": 2.0},
+    {"id": "n8_b", "label": {"en": "Simulation", "ko": "시뮬레이션"}, "color": "orange", "x": -1.3, "y": 2.0},
+    {"id": "n8_c", "label": {"en": "Experience", "ko": "경험"}, "color": "green", "x": 1.3, "y": 2.0},
+    {"id": "n8_d", "label": {"en": "Math", "ko": "수학적 모델"}, "color": "purple", "x": 3.9, "y": 2.0}
   ],
-  "tokens": [{"id": "q", "label": {"en": "request", "ko": "요구"}, "color": "orange"}],
+  "tokens": [
+    {"id": "q", "label": {"en": "request", "ko": "요구"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "safe", "ko": "안전하게"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "easy to fix", "ko": "고치기 쉽게"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "low cost", "ko": "적은 비용"}, "color": "blue"},
+    {"id": "t2_1", "label": {"en": "easy login", "ko": "간편 로그인"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "small modules", "ko": "작은 모듈"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "encrypt all", "ko": "모두 암호화"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "scenario", "ko": "시나리오"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "scenario", "ko": "시나리오"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "part of a design", "ko": "설계 일부"}, "color": "blue"},
+    {"id": "t6_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "order", "ko": "주문"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "order", "ko": "주문"}, "color": "blue"},
+    {"id": "t6_4", "label": {"en": "order", "ko": "주문"}, "color": "purple"},
+    {"id": "t7_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "order", "ko": "주문"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "order", "ko": "주문"}, "color": "blue"},
+    {"id": "t7_4", "label": {"en": "order", "ko": "주문"}, "color": "purple"},
+    {"id": "t8_1", "label": {"en": "if they all log in", "ko": "모두 로그인하면?"}, "color": "orange"},
+    {"id": "t8_2", "label": {"en": "run a model", "ko": "모델 실행"}, "color": "green"},
+    {"id": "t8_3", "label": {"en": "last project", "ko": "지난 프로젝트"}, "color": "blue"},
+    {"id": "t8_4", "label": {"en": "500 per server", "ko": "서버당 500명"}, "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Architecture", "ko": "아키텍처"},
@@ -56,17 +94,31 @@
       ],
       "key": {"en": "It should be simple, abstract, and visible.", "ko": "간략성, 추상화, 가시성을 갖추어야 한다."},
       "metrics": {"who": {"en": "All stakeholders", "ko": "모든 이해관계자"}, "what": {"en": "Overall structure", "ko": "전체 구조"}},
-      "show": ["ar", "u", "mt", "dv"],
+      "show": ["s1_ar", "s1_u", "s1_mt", "s1_dv", "n1_dst"],
       "flows": [
-        {"from": "u", "to": "ar", "color": "green"},
-        {"from": "mt", "to": "ar", "color": "orange"},
-        {"from": "dv", "to": "ar", "color": "purple"}
+        {"from": "s1_u", "to": "s1_ar", "color": "green"},
+        {"from": "s1_mt", "to": "s1_ar", "color": "orange"},
+        {"from": "s1_dv", "to": "s1_ar", "color": "purple"}
       ],
       "frames": [
-        {"notes": {"u": {"en": "reliable, secure", "ko": "신뢰성, 보안성"}}},
-        {"notes": {"mt": {"en": "easy to change", "ko": "유지보수 용이성"}}},
-        {"notes": {"dv": {"en": "low cost", "ko": "적은 비용"}}},
-        {"notes": {"ar": {"en": "agreement", "ko": "합의"}}}
+        {"at": {"t1_1": ["s1_u", 0], "t1_2": ["s1_mt", 0], "t1_3": ["s1_dv", 0]}},
+        {
+          "at": {"t1_1": ["s1_ar", -0.75], "t1_2": ["s1_mt", 0], "t1_3": ["s1_dv", 0]},
+          "notes": {"s1_ar": {"en": "agreement", "ko": "합의"}}
+        },
+        {
+          "at": {"t1_1": ["s1_ar", -0.75], "t1_2": ["s1_ar", 0], "t1_3": ["s1_dv", 0]},
+          "notes": {"s1_ar": {"en": "agreement", "ko": "합의"}}
+        },
+        {
+          "at": {"t1_1": ["s1_ar", -0.75], "t1_2": ["s1_ar", 0], "t1_3": ["s1_ar", 0.75]},
+          "notes": {
+            "s1_ar": {"en": "agreed on one picture", "ko": "한 그림으로 합의"},
+            "s1_u": {"en": "reliable, secure", "ko": "신뢰성, 보안성"},
+            "s1_mt": {"en": "easy to change", "ko": "유지보수 용이성"},
+            "s1_dv": {"en": "low cost", "ko": "적은 비용"}
+          }
+        }
       ]
     },
     {
@@ -74,13 +126,14 @@
       "kind": "idea",
       "title": {"en": "System quality attributes", "ko": "시스템 품질 속성"},
       "body": [
+        {"en": "Availability :: usable whenever needed.", "ko": "가용성 :: 필요할 때 언제든 쓸 수 있다."},
+        {"en": "Modifiability :: easy to add and change.", "ko": "변경 용이성 :: 기능을 쉽게 더하고 바꿀 수 있다."},
+        {"en": "Performance :: response time and throughput.", "ko": "성능 :: 응답 시간과 처리량이다."},
+        {"en": "Security :: blocks unauthorized use.", "ko": "보안성 :: 권한 없는 사용을 막는다."},
+        {"en": "Usability :: easy to use.", "ko": "사용 편의성 :: 쓰기 쉽다."},
         {
-          "en": "Availability: usable whenever needed. Modifiability: easy to add and change. Performance: response time and throughput.",
-          "ko": "가용성: 필요할 때 언제든 쓸 수 있다. 변경 용이성: 기능을 쉽게 더하고 바꿀 수 있다. 성능: 응답 시간과 처리량이다."
-        },
-        {
-          "en": "Security: blocks unauthorized use. Usability: easy to use. Testability: easy to test. Raising one attribute often lowers another.",
-          "ko": "보안성: 권한 없는 사용을 막는다. 사용 편의성: 쓰기 쉽다. 시험 용이성: 검사하기 쉽다. 하나를 높이면 다른 것이 낮아지는 일이 많다."
+          "en": "Testability :: easy to test. Raising one attribute often lowers another.",
+          "ko": "시험 용이성 :: 검사하기 쉽다. 하나를 높이면 다른 것이 낮아지는 일이 많다."
         }
       ],
       "key": {
@@ -88,13 +141,34 @@
         "ko": "가용성, 변경 용이성, 성능, 보안성, 사용 편의성, 시험 용이성"
       },
       "metrics": {"what": {"en": "6 attributes", "ko": "속성 6가지"}},
-      "show": ["ar", "u", "mt", "dv"],
+      "show": ["s2_ar", "s2_u", "s2_mt", "s2_dv", "n2_dst"],
       "flows": [
-        {"from": "u", "to": "ar", "color": "green", "label": {"en": "usability", "ko": "사용 편의성"}},
-        {"from": "mt", "to": "ar", "color": "orange", "label": {"en": "modifiability", "ko": "변경 용이성"}},
-        {"from": "dv", "to": "ar", "color": "purple", "label": {"en": "testability", "ko": "시험 용이성"}}
+        {"from": "s2_u", "to": "s2_ar", "color": "green", "label": {"en": "usability", "ko": "사용 편의성"}},
+        {"from": "s2_mt", "to": "s2_ar", "color": "orange", "label": {"en": "modifiability", "ko": "변경 용이성"}},
+        {"from": "s2_dv", "to": "s2_ar", "color": "purple", "label": {"en": "testability", "ko": "시험 용이성"}}
       ],
-      "frames": [{"notes": {"ar": {"en": "trade-off", "ko": "절충"}}}]
+      "frames": [
+        {"at": {"t2_1": ["s2_u", 0], "t2_2": ["s2_mt", 0], "t2_3": ["s2_dv", 0]}},
+        {
+          "at": {"t2_1": ["s2_ar", -0.75], "t2_2": ["s2_mt", 0], "t2_3": ["s2_dv", 0]},
+          "notes": {"s2_ar": {"en": "trade-off", "ko": "절충"}},
+          "labels": {"t2_1": {"en": "usability +", "ko": "편의성 +"}}
+        },
+        {
+          "at": {"t2_1": ["s2_ar", -0.75], "t2_2": ["s2_ar", 0], "t2_3": ["s2_dv", 0]},
+          "notes": {"s2_ar": {"en": "trade-off", "ko": "절충"}},
+          "labels": {"t2_1": {"en": "usability +", "ko": "편의성 +"}, "t2_2": {"en": "change +", "ko": "변경 용이성 +"}}
+        },
+        {
+          "at": {"t2_1": ["s2_ar", -0.75], "t2_2": ["s2_ar", 0], "t2_3": ["s2_ar", 0.75]},
+          "notes": {"s2_ar": {"en": "a trade-off", "ko": "절충"}},
+          "labels": {
+            "t2_1": {"en": "usability +", "ko": "편의성 +"},
+            "t2_2": {"en": "change +", "ko": "변경 용이성 +"},
+            "t2_3": {"en": "speed -", "ko": "성능 -"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Framework", "ko": "프레임워크"},
@@ -156,6 +230,72 @@
       ]
     },
     {
+      "short": {"en": "Evaluation types", "ko": "평가 유형"},
+      "kind": "idea",
+      "title": {"en": "Four types of evaluation", "ko": "아키텍처 평가 유형 네 가지"},
+      "body": [
+        {
+          "en": "Scenario :: predicts how the architecture responds to an expected situation",
+          "ko": "시나리오 기반 :: 일어날 상황을 정해 두고 아키텍처가 어떻게 반응할지 예측한다"
+        },
+        {
+          "en": "Simulation :: builds an executable model and measures it, including benchmark tests",
+          "ko": "시뮬레이션 기반 :: 실행할 수 있는 모델을 만들어 측정한다. 벤치마크 테스트(BMT)도 여기에 든다"
+        },
+        {"en": "Experience :: judges by the experience of similar systems", "ko": "경험 기반 :: 비슷한 시스템을 만들어 본 경험으로 판단한다"},
+        {
+          "en": "Mathematical model :: calculates performance or reliability with formulas",
+          "ko": "수학적 모델 기반 :: 성능이나 신뢰성을 수식으로 계산한다"
+        }
+      ],
+      "key": {"en": "Predict, measure, recall, or calculate.", "ko": "예측하거나, 측정하거나, 경험에 비추거나, 계산한다."},
+      "metrics": {"what": {"en": "Will it work?", "ko": "요구를 만족할까"}},
+      "show": ["n8_q", "n8_a", "n8_b", "n8_c", "n8_d"],
+      "flows": [
+        {"from": "n8_q", "to": "n8_a", "color": "blue"},
+        {"from": "n8_q", "to": "n8_b", "color": "orange"},
+        {"from": "n8_q", "to": "n8_c", "color": "green"},
+        {"from": "n8_q", "to": "n8_d", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["n8_q", -0.45], "t8_2": ["n8_q", 0.45], "t8_3": ["n8_q", 0.55], "t8_4": ["n8_q", 1.45]}},
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_q", 0.45], "t8_3": ["n8_q", 0.55], "t8_4": ["n8_q", 1.45]},
+          "notes": {"n8_a": {"en": "predict", "ko": "예측"}},
+          "labels": {"t8_1": {"en": "server is busy", "ko": "서버가 바쁨"}}
+        },
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_b", 0], "t8_3": ["n8_q", 0.55], "t8_4": ["n8_q", 1.45]},
+          "notes": {"n8_a": {"en": "predict", "ko": "예측"}, "n8_b": {"en": "measure", "ko": "측정"}},
+          "labels": {"t8_1": {"en": "server is busy", "ko": "서버가 바쁨"}, "t8_2": {"en": "2 s", "ko": "2초"}}
+        },
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_b", 0], "t8_3": ["n8_c", 0], "t8_4": ["n8_q", 1.45]},
+          "notes": {"n8_a": {"en": "predict", "ko": "예측"}, "n8_b": {"en": "measure", "ko": "측정"}, "n8_c": {"en": "recall", "ko": "경험"}},
+          "labels": {
+            "t8_1": {"en": "server is busy", "ko": "서버가 바쁨"},
+            "t8_2": {"en": "2 s", "ko": "2초"},
+            "t8_3": {"en": "2 servers were enough", "ko": "서버 2대면 됐음"}
+          }
+        },
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_b", 0], "t8_3": ["n8_c", 0], "t8_4": ["n8_d", 0]},
+          "notes": {
+            "n8_a": {"en": "predict", "ko": "예측"},
+            "n8_b": {"en": "measure", "ko": "측정"},
+            "n8_c": {"en": "recall", "ko": "경험"},
+            "n8_d": {"en": "calculate", "ko": "계산"}
+          },
+          "labels": {
+            "t8_1": {"en": "server is busy", "ko": "서버가 바쁨"},
+            "t8_2": {"en": "2 s", "ko": "2초"},
+            "t8_3": {"en": "2 servers were enough", "ko": "서버 2대면 됐음"},
+            "t8_4": "1,000 / 500 = 2"
+          }
+        }
+      ]
+    },
+    {
       "short": {"en": "Evaluation", "ko": "평가"},
       "kind": "solution",
       "title": {"en": "Evaluation methods", "ko": "아키텍처 평가 방법"},
@@ -179,10 +319,31 @@
         {"from": "adr", "to": "ari", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"sa": {"en": "modifiability", "ko": "변경 용이성"}}},
-        {"notes": {"am": {"en": "trade-off", "ko": "절충점"}}},
-        {"notes": {"cb": {"en": "cost, benefit", "ko": "비용, 이익"}}},
-        {"notes": {"ari": {"en": "one part", "ko": "일부분"}}}
+        {"at": {"t5_1": ["sa", 0], "t5_2": ["am", -0.45], "t5_3": ["adr", 0]}},
+        {
+          "at": {"t5_1": ["am", 0.45], "t5_2": ["am", -0.45], "t5_3": ["adr", 0]},
+          "notes": {"am": {"en": "trade-off", "ko": "절충점"}},
+          "labels": {"t5_1": {"en": "trade-offs", "ko": "절충점"}}
+        },
+        {
+          "at": {"t5_1": ["cb", 0], "t5_2": ["ari", -0.45], "t5_3": ["adr", 0]},
+          "notes": {
+            "am": {"en": "trade-off", "ko": "절충점"},
+            "cb": {"en": "cost, benefit", "ko": "비용, 이익"},
+            "ari": {"en": "one part", "ko": "일부분"}
+          },
+          "labels": {"t5_1": {"en": "+ cost", "ko": "+ 비용"}}
+        },
+        {
+          "at": {"t5_1": ["cb", 0], "t5_2": ["ari", -0.45], "t5_3": ["ari", 0.45]},
+          "notes": {
+            "am": {"en": "trade-off", "ko": "절충점"},
+            "cb": {"en": "cost, benefit", "ko": "비용, 이익"},
+            "ari": {"en": "a part only", "ko": "일부분만"},
+            "sa": {"en": "modifiability", "ko": "변경 용이성"}
+          },
+          "labels": {"t5_1": {"en": "+ cost", "ko": "+ 비용"}}
+        }
       ]
     },
     {
@@ -209,11 +370,42 @@
         {"from": "uc", "to": "de", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"uc": {"en": "user", "ko": "사용자"}}},
-        {"notes": {"lo": {"en": "analyst", "ko": "분석가, 설계자"}}},
-        {"notes": {"im": {"en": "programmer", "ko": "프로그래머"}}},
-        {"notes": {"pr": {"en": "integrator", "ko": "시스템 통합자"}}},
-        {"notes": {"de": {"en": "engineer", "ko": "시스템 엔지니어"}}}
+        {"at": {"t6_1": ["uc", 0], "t6_2": ["uc", 0], "t6_3": ["uc", 0], "t6_4": ["uc", 0]}},
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["uc", 0], "t6_3": ["uc", 0], "t6_4": ["uc", 0]},
+          "notes": {"lo": {"en": "analyst", "ko": "분석가, 설계자"}},
+          "labels": {"t6_1": {"en": "classes", "ko": "클래스"}}
+        },
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["im", 0], "t6_3": ["uc", 0], "t6_4": ["uc", 0]},
+          "notes": {"lo": {"en": "analyst", "ko": "분석가, 설계자"}, "im": {"en": "programmer", "ko": "프로그래머"}},
+          "labels": {"t6_1": {"en": "classes", "ko": "클래스"}, "t6_2": {"en": "modules", "ko": "모듈"}}
+        },
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["im", 0], "t6_3": ["pr", 0], "t6_4": ["uc", 0]},
+          "notes": {
+            "lo": {"en": "analyst", "ko": "분석가, 설계자"},
+            "im": {"en": "programmer", "ko": "프로그래머"},
+            "pr": {"en": "integrator", "ko": "시스템 통합자"}
+          },
+          "labels": {"t6_1": {"en": "classes", "ko": "클래스"}, "t6_2": {"en": "modules", "ko": "모듈"}, "t6_3": {"en": "threads", "ko": "스레드"}}
+        },
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["im", 0], "t6_3": ["pr", 0], "t6_4": ["de", 0]},
+          "notes": {
+            "lo": {"en": "analyst", "ko": "분석가, 설계자"},
+            "im": {"en": "programmer", "ko": "프로그래머"},
+            "pr": {"en": "integrator", "ko": "시스템 통합자"},
+            "de": {"en": "engineer", "ko": "시스템 엔지니어"},
+            "uc": {"en": "user", "ko": "사용자"}
+          },
+          "labels": {
+            "t6_1": {"en": "classes", "ko": "클래스"},
+            "t6_2": {"en": "modules", "ko": "모듈"},
+            "t6_3": {"en": "threads", "ko": "스레드"},
+            "t6_4": {"en": "servers", "ko": "서버"}
+          }
+        }
       ]
     },
     {
@@ -221,13 +413,13 @@
       "kind": "recap",
       "title": {"en": "One online shop, five views", "ko": "쇼핑몰 하나를 다섯 뷰로 보기"},
       "body": [
+        {"en": "Use case :: a customer searches and orders.", "ko": "유스케이스 :: 고객이 검색하고 주문한다."},
+        {"en": "Logical :: product, cart, and order are classes.", "ko": "논리 :: 상품, 장바구니, 주문이 클래스이다."},
+        {"en": "Process :: many orders are handled at the same time.", "ko": "프로세스 :: 여러 주문을 동시에 처리한다."},
+        {"en": "Implementation :: the web application is divided into modules.", "ko": "구현 :: 웹 애플리케이션을 모듈로 나눈다."},
         {
-          "en": "Use case: a customer searches and orders. Logical: product, cart, and order are classes. Process: many orders are handled at the same time.",
-          "ko": "유스케이스: 고객이 검색하고 주문한다. 논리: 상품, 장바구니, 주문이 클래스이다. 프로세스: 여러 주문을 동시에 처리한다."
-        },
-        {
-          "en": "Implementation: the web application is divided into modules. Deployment: the web server and the database run on separate machines.",
-          "ko": "구현: 웹 애플리케이션을 모듈로 나눈다. 배포: 웹 서버와 데이터베이스를 서로 다른 장비에 둔다."
+          "en": "Deployment :: the web server and the database run on separate machines.",
+          "ko": "배포 :: 웹 서버와 데이터베이스를 서로 다른 장비에 둔다."
         }
       ],
       "metrics": {"who": {"en": "5 viewpoints", "ko": "관점 5가지"}, "dg": {"en": "Class, component, deployment", "ko": "클래스, 컴포넌트, 배치"}},
@@ -239,11 +431,42 @@
         {"from": "uc", "to": "de", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"uc": {"en": "order", "ko": "주문하기"}}},
-        {"notes": {"lo": {"en": "class diagram", "ko": "클래스"}}},
-        {"notes": {"im": {"en": "component diagram", "ko": "컴포넌트"}}},
-        {"notes": {"pr": {"en": "sequence diagram", "ko": "시퀀스"}}},
-        {"notes": {"de": {"en": "deployment diagram", "ko": "배치"}}}
+        {"at": {"t7_1": ["uc", 0], "t7_2": ["uc", 0], "t7_3": ["uc", 0], "t7_4": ["uc", 0]}},
+        {
+          "at": {"t7_1": ["lo", 0], "t7_2": ["uc", 0], "t7_3": ["uc", 0], "t7_4": ["uc", 0]},
+          "notes": {"lo": {"en": "class diagram", "ko": "클래스"}},
+          "labels": {"t7_1": {"en": "Item, Cart", "ko": "상품, 장바구니"}}
+        },
+        {
+          "at": {"t7_1": ["lo", 0], "t7_2": ["im", 0], "t7_3": ["uc", 0], "t7_4": ["uc", 0]},
+          "notes": {"lo": {"en": "class diagram", "ko": "클래스"}, "im": {"en": "component diagram", "ko": "컴포넌트"}},
+          "labels": {"t7_1": {"en": "Item, Cart", "ko": "상품, 장바구니"}, "t7_2": "web, api"}
+        },
+        {
+          "at": {"t7_1": ["lo", 0], "t7_2": ["im", 0], "t7_3": ["pr", 0], "t7_4": ["uc", 0]},
+          "notes": {
+            "lo": {"en": "class diagram", "ko": "클래스"},
+            "im": {"en": "component diagram", "ko": "컴포넌트"},
+            "pr": {"en": "sequence diagram", "ko": "시퀀스"}
+          },
+          "labels": {"t7_1": {"en": "Item, Cart", "ko": "상품, 장바구니"}, "t7_2": "web, api", "t7_3": {"en": "100 at once", "ko": "동시 100건"}}
+        },
+        {
+          "at": {"t7_1": ["lo", 0], "t7_2": ["im", 0], "t7_3": ["pr", 0], "t7_4": ["de", 0]},
+          "notes": {
+            "lo": {"en": "class diagram", "ko": "클래스"},
+            "im": {"en": "component diagram", "ko": "컴포넌트"},
+            "pr": {"en": "sequence diagram", "ko": "시퀀스"},
+            "de": {"en": "deployment diagram", "ko": "배치"},
+            "uc": {"en": "order", "ko": "주문하기"}
+          },
+          "labels": {
+            "t7_1": {"en": "Item, Cart", "ko": "상품, 장바구니"},
+            "t7_2": "web, api",
+            "t7_3": {"en": "100 at once", "ko": "동시 100건"},
+            "t7_4": {"en": "web + DB", "ko": "웹 + DB 서버"}
+          }
+        }
       ]
     }
   ],

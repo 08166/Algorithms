@@ -16,14 +16,14 @@
     {"id": "s2a", "label": "CREATE", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "ALTER", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s2c", "label": "DROP", "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": "SELECT", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": "INSERT", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": "UPDATE", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": "DELETE", "color": "red", "x": 3.8, "y": 1.5},
-    {"id": "s4a", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": {"en": "Recovery", "ko": "회복"}, "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": {"en": "Concurrency", "ko": "병행 제어"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "SELECT", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s3b", "label": "INSERT", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s3c", "label": "UPDATE", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s3d", "label": "DELETE", "color": "red", "x": 3.9, "y": 2},
+    {"id": "s4a", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Recovery", "ko": "회복"}, "color": "blue", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": {"en": "Concurrency", "ko": "병행 제어"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "s5a", "label": "UPDATE", "color": "blue", "x": 0, "y": 0},
     {"id": "s5b", "label": "COMMIT", "color": "green", "x": 3.4, "y": 0},
     {"id": "s5c", "label": "ROLLBACK", "color": "red", "x": 0, "y": 3.4},
@@ -33,13 +33,27 @@
     {"id": "s7a", "label": "CREATE USER", "color": "blue", "x": -4, "y": 2},
     {"id": "s7b", "label": "GRANT", "color": "green", "x": -1.2, "y": 2},
     {"id": "s7c", "label": {"en": "Use", "ko": "사용"}, "color": "orange", "x": 1.6, "y": 2},
-    {"id": "s7d", "label": "DROP USER", "color": "red", "x": 4.4, "y": 2}
+    {"id": "s7d", "label": "DROP USER", "color": "red", "x": 4.4, "y": 2},
+    {"id": "n2_front", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n3_front", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n4_src", "label": "DBMS", "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "structure", "ko": "구조"}, "color": "orange"},
     {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
     {"id": "t3", "label": {"en": "permission", "ko": "권한"}, "color": "orange"},
-    {"id": "t4", "label": "kim", "color": "orange"}
+    {"id": "t4", "label": "kim", "color": "orange"},
+    {"id": "t2_1", "label": "CREATE", "color": "orange"},
+    {"id": "t2_2", "label": "ALTER", "color": "green"},
+    {"id": "t2_3", "label": "DROP", "color": "red"},
+    {"id": "t3_1", "label": "2701?", "color": "green"},
+    {"id": "t3_2", "label": "2704", "color": "orange"},
+    {"id": "t3_3", "label": {"en": "grade 3", "ko": "3학년"}, "color": "blue"},
+    {"id": "t3_4", "label": "2703", "color": "red"},
+    {"id": "t4_1", "label": {"en": "stranger", "ko": "권한 없음"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "age: −5", "ko": "나이: −5"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "power cut", "ko": "정전"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "2 at once", "ko": "동시에 2명"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -79,12 +93,23 @@
       ],
       "key": {"en": "Make, change, remove", "ko": "만들고, 바꾸고, 지운다"},
       "metrics": {"key": "DDL"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_front"],
+      "flows": [
+        {"from": "s2a", "to": "n2_front", "color": "green"},
+        {"from": "s2b", "to": "n2_front", "color": "orange"},
+        {"from": "s2c", "to": "n2_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "make", "ko": "생성"}}},
-        {"notes": {"s2a": {"en": "make", "ko": "생성"}, "s2b": {"en": "modify", "ko": "구조 수정"}}},
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]}},
         {
-          "notes": {"s2a": {"en": "make", "ko": "생성"}, "s2b": {"en": "modify", "ko": "구조 수정"}, "s2c": {"en": "delete", "ko": "객체 삭제"}}
+          "at": {"t2_1": ["n2_front", 2.0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
+          "labels": {"t2_1": {"en": "No., name", "ko": "학번, 이름"}}
+        },
+        {"at": {"t2_2": ["n2_front", 2.0], "t2_3": ["s2c", 0]}, "labels": {"t2_2": {"en": "+ e-mail", "ko": "+ 이메일"}}},
+        {
+          "at": {"t2_3": ["n2_front", 2.0]},
+          "notes": {"s2a": {"en": "make", "ko": "생성"}, "s2b": {"en": "modify", "ko": "구조 수정"}, "s2c": {"en": "delete", "ko": "객체 삭제"}},
+          "labels": {"t2_3": {"en": "gone", "ko": "사라짐"}}
         }
       ]
     },
@@ -101,18 +126,37 @@
       ],
       "key": "SELECT, INSERT, UPDATE, DELETE",
       "metrics": {"key": "DML"},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["s3a", "s3b", "s3c", "s3d", "n3_front"],
+      "flows": [
+        {"from": "s3a", "to": "n3_front", "color": "blue"},
+        {"from": "n3_front", "to": "s3a", "color": "blue"},
+        {"from": "s3b", "to": "n3_front", "color": "green"},
+        {"from": "s3c", "to": "n3_front", "color": "orange"},
+        {"from": "s3d", "to": "n3_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "read", "ko": "조회"}}},
-        {"notes": {"s3a": {"en": "read", "ko": "조회"}, "s3b": {"en": "add", "ko": "삽입"}}},
-        {"notes": {"s3a": {"en": "read", "ko": "조회"}, "s3b": {"en": "add", "ko": "삽입"}, "s3c": {"en": "modify", "ko": "수정"}}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]}},
         {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
+          "labels": {"t3_1": {"en": "Kim", "ko": "김민수"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
+          "labels": {"t3_1": {"en": "Kim", "ko": "김민수"}, "t3_2": "+ 2704"}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["n3_front", 5.2], "t3_4": ["s3d", 0]},
+          "labels": {"t3_1": {"en": "Kim", "ko": "김민수"}, "t3_2": "+ 2704", "t3_3": "2 → 3"}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["n3_front", 5.2], "t3_4": ["n3_front", 7.8]},
           "notes": {
             "s3a": {"en": "read", "ko": "조회"},
             "s3b": {"en": "add", "ko": "삽입"},
             "s3c": {"en": "modify", "ko": "수정"},
             "s3d": {"en": "delete", "ko": "삭제"}
-          }
+          },
+          "labels": {"t3_1": {"en": "Kim", "ko": "김민수"}, "t3_2": "+ 2704", "t3_3": "2 → 3", "t3_4": "− 2703"}
         }
       ]
     },
@@ -122,8 +166,8 @@
       "title": {"en": "Language for control", "ko": "통제하는 언어"},
       "body": [
         {
-          "en": "DCL (Data Control Language) blocks illegal access. Transaction control and permission management are its core.",
-          "ko": "DCL(데이터 제어어)은 불법 접근을 막는다. 트랜잭션 제어와 권한 관리가 핵심이다."
+          "en": "DCL (Data Control Language) blocks illegal access. Transaction control and permission management are its core. COMMIT and ROLLBACK are sometimes grouped separately as TCL.",
+          "ko": "DCL(데이터 제어어)은 불법 접근을 막는다. 트랜잭션 제어와 권한 관리가 핵심이다. COMMIT과 ROLLBACK은 TCL로 따로 나누기도 한다."
         },
         {
           "en": "Its purposes are security, integrity (accuracy and consistency), recovery from failure, and concurrency control.",
@@ -132,19 +176,47 @@
       ],
       "key": {"en": "Security, integrity, recovery, concurrency", "ko": "보안, 무결성, 회복, 병행 제어"},
       "metrics": {"key": "DCL"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "red"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "blue"},
+        {"from": "n4_src", "to": "s4d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "block", "ko": "차단"}}},
-        {"notes": {"s4a": {"en": "block", "ko": "차단"}, "s4b": {"en": "correct", "ko": "정확"}}},
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
         {
-          "notes": {"s4a": {"en": "block", "ko": "차단"}, "s4b": {"en": "correct", "ko": "정확"}, "s4c": {"en": "restore", "ko": "복구"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "block", "ko": "차단"}},
+          "labels": {"t4_1": {"en": "no access", "ko": "접근 못 함"}}
         },
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "block", "ko": "차단"}, "s4b": {"en": "correct", "ko": "정확"}},
+          "labels": {"t4_1": {"en": "no access", "ko": "접근 못 함"}, "t4_2": {"en": "rejected", "ko": "거부"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "block", "ko": "차단"}, "s4b": {"en": "correct", "ko": "정확"}, "s4c": {"en": "restore", "ko": "복구"}},
+          "labels": {
+            "t4_1": {"en": "no access", "ko": "접근 못 함"},
+            "t4_2": {"en": "rejected", "ko": "거부"},
+            "t4_3": {"en": "restored", "ko": "되살림"}
+          }
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": {"en": "block", "ko": "차단"},
             "s4b": {"en": "correct", "ko": "정확"},
             "s4c": {"en": "restore", "ko": "복구"},
             "s4d": {"en": "together", "ko": "동시 사용"}
+          },
+          "labels": {
+            "t4_1": {"en": "no access", "ko": "접근 못 함"},
+            "t4_2": {"en": "rejected", "ko": "거부"},
+            "t4_3": {"en": "restored", "ko": "되살림"},
+            "t4_4": {"en": "in order", "ko": "차례로 처리"}
           }
         }
       ]
@@ -195,8 +267,8 @@
       "title": {"en": "Create and drop a user", "ko": "만들고 지운다"},
       "body": [
         {
-          "en": "CREATE USER kim IDENTIFIED BY 'password'; makes an account, and DROP USER kim; deletes it.",
-          "ko": "CREATE USER kim IDENTIFIED BY '비밀번호'; 로 계정을 만들고, DROP USER kim; 으로 삭제한다."
+          "en": "CREATE USER kim IDENTIFIED BY password; makes an account, and DROP USER kim; deletes it. This is Oracle syntax. MySQL puts the password in single quotes.",
+          "ko": "CREATE USER kim IDENTIFIED BY 비밀번호; 로 계정을 만들고, DROP USER kim; 으로 삭제한다. 이것은 Oracle 문법이고, MySQL은 비밀번호를 작은따옴표로 감싼다."
         },
         {"en": "A new account has no permissions, so GRANT follows.", "ko": "새 계정에는 권한이 없으므로 이어서 GRANT로 부여한다."}
       ],

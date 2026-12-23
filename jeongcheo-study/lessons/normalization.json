@@ -13,10 +13,10 @@
     {"id": "s1a", "label": {"en": "Big table", "ko": "큰 테이블"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Analyze", "ko": "종속 분석"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Small tables", "ko": "작은 테이블"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": {"en": "Flexible", "ko": "유연한 구조"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": {"en": "Joins", "ko": "조인 연산"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": {"en": "Reading", "ko": "조회 성능"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": {"en": "Flexible", "ko": "유연한 구조"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": {"en": "Joins", "ko": "조인 연산"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": {"en": "Reading", "ko": "조회 성능"}, "color": "red", "x": 3.9, "y": 2},
     {"id": "s3a", "label": "1NF", "color": "blue", "x": -5.2, "y": 2},
     {"id": "s3b", "label": "2NF", "color": "blue", "x": -2.4, "y": 2},
     {"id": "s3c", "label": "3NF", "color": "green", "x": 0.4, "y": 2},
@@ -34,12 +34,17 @@
     {"id": "s6c", "label": {"en": "Department", "ko": "학과"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "s7a", "label": "1NF", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": "2NF", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": "3NF", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": "3NF", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n2_src", "label": {"en": "Split tables", "ko": "테이블을 나눔"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
     {"id": "t2", "label": {"en": "table", "ko": "테이블"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "split", "ko": "분리"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "split", "ko": "분리"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "one copy", "ko": "한 번만 저장"}, "color": "green"},
+    {"id": "t2_2", "label": {"en": "new item", "ko": "새 항목"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "name + score", "ko": "이름 + 점수"}, "color": "red"},
+    {"id": "t2_4", "label": {"en": "look up", "ko": "조회"}, "color": "red"}
   ],
   "steps": [
     {
@@ -82,17 +87,47 @@
       ],
       "key": {"en": "Update is easy, reading needs joins", "ko": "갱신은 쉽고 조회에는 조인이 필요"},
       "metrics": {"k": {"en": "result", "ko": "결과"}},
-      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "show": ["s2a", "s2b", "s2c", "s2d", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "green"},
+        {"from": "n2_src", "to": "s2b", "color": "green"},
+        {"from": "n2_src", "to": "s2c", "color": "red"},
+        {"from": "n2_src", "to": "s2d", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "up", "ko": "향상"}}},
-        {"notes": {"s2a": {"en": "up", "ko": "향상"}, "s2b": {"en": "stable", "ko": "안정"}}},
-        {"notes": {"s2a": {"en": "up", "ko": "향상"}, "s2b": {"en": "stable", "ko": "안정"}, "s2c": {"en": "more", "ko": "증가"}}},
+        {"at": {"t2_1": ["n2_src", -1.12], "t2_2": ["n2_src", -0.38], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]}},
         {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", -0.38], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]},
+          "notes": {"s2a": {"en": "up", "ko": "향상"}},
+          "labels": {"t2_1": {"en": "no mismatch", "ko": "불일치 없음"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]},
+          "notes": {"s2a": {"en": "up", "ko": "향상"}, "s2b": {"en": "stable", "ko": "안정"}},
+          "labels": {"t2_1": {"en": "no mismatch", "ko": "불일치 없음"}, "t2_2": {"en": "1 table changed", "ko": "테이블 하나만 변경"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0], "t2_4": ["n2_src", 1.12]},
+          "notes": {"s2a": {"en": "up", "ko": "향상"}, "s2b": {"en": "stable", "ko": "안정"}, "s2c": {"en": "more", "ko": "증가"}},
+          "labels": {
+            "t2_1": {"en": "no mismatch", "ko": "불일치 없음"},
+            "t2_2": {"en": "1 table changed", "ko": "테이블 하나만 변경"},
+            "t2_3": {"en": "2 tables joined", "ko": "테이블 2개 연결"}
+          }
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0], "t2_4": ["s2d", 0]},
           "notes": {
             "s2a": {"en": "up", "ko": "향상"},
             "s2b": {"en": "stable", "ko": "안정"},
             "s2c": {"en": "more", "ko": "증가"},
             "s2d": {"en": "may drop", "ko": "저하 가능"}
+          },
+          "labels": {
+            "t2_1": {"en": "no mismatch", "ko": "불일치 없음"},
+            "t2_2": {"en": "1 table changed", "ko": "테이블 하나만 변경"},
+            "t2_3": {"en": "2 tables joined", "ko": "테이블 2개 연결"},
+            "t2_4": {"en": "may be slower", "ko": "느려질 수 있음"}
           }
         }
       ]

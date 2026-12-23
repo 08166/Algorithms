@@ -10,9 +10,6 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "A", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s1b", "label": "B", "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": "C", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "D", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "TOP + 1", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Stack", "ko": "스택"}, "color": "green", "x": 3.2, "y": 1.8},
@@ -22,16 +19,33 @@
     {"id": "s4a", "label": "push", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "pop", "color": "red", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "top", "color": "blue", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "Expression", "ko": "수식 계산"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Interrupt", "ko": "인터럽트"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Back", "ko": "뒤로 가기"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": {"en": "Expression", "ko": "수식 계산"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Interrupt", "ko": "인터럽트"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Back", "ko": "뒤로 가기"}, "color": "green", "x": 3.9, "y": 2},
     {"id": "s6a", "label": "[1]", "color": "blue", "x": -4, "y": 2},
     {"id": "s6b", "label": "[1, 2]", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s6c", "label": "[1]", "color": "red", "x": 1.6, "y": 2},
-    {"id": "s6d", "label": "[1, 3]", "color": "green", "x": 4.4, "y": 2}
+    {"id": "s6d", "label": "[1, 3]", "color": "green", "x": 4.4, "y": 2},
+    {"id": "n1_s", "label": {"en": "Stack", "ko": "스택"}, "color": "blue", "x": -2.0, "y": 2.0, "w": 3},
+    {"id": "n1_io", "label": {"en": "TOP side", "ko": "입구(TOP)"}, "color": "gray", "x": 3.0, "y": 2.0},
+    {"id": "n4_src", "label": {"en": "3 items", "ko": "3개가 든 스택"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "Stack", "ko": "스택"}, "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "t1", "label": "D", "color": "orange"}, {"id": "t2", "label": {"en": "stack", "ko": "스택"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "D", "color": "orange"},
+    {"id": "t2", "label": {"en": "stack", "ko": "스택"}, "color": "orange"},
+    {"id": "t1_1", "label": "A", "color": "orange"},
+    {"id": "t1_2", "label": "B", "color": "green"},
+    {"id": "t1_3", "label": "C", "color": "red"},
+    {"id": "t4_1", "label": "D", "color": "green"},
+    {"id": "t4_2", "label": "C", "color": "red"},
+    {"id": "t4_3", "label": {"en": "look at C", "ko": "C 보기"}, "color": "blue"},
+    {"id": "t5_1", "label": "main → f", "color": "orange"},
+    {"id": "t5_2", "label": "3 4 +", "color": "green"},
+    {"id": "t5_3", "label": {"en": "running job", "ko": "하던 작업"}, "color": "red"},
+    {"id": "t5_4", "label": {"en": "page B", "ko": "B 페이지"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": "LIFO",
@@ -46,8 +60,18 @@
       ],
       "key": {"en": "In: A, B, C. Out: C, B, A", "ko": "입력 A, B, C → 출력 C, B, A"},
       "metrics": {"key": "LIFO"},
-      "show": ["s1a", "s1b", "s1c"],
-      "frames": [{"notes": {"s1a": "Bottom"}}, {"notes": {"s1a": "Bottom", "s1c": "TOP"}}]
+      "show": ["n1_s", "n1_io"],
+      "flows": [{"from": "n1_io", "to": "n1_s", "color": "blue"}, {"from": "n1_s", "to": "n1_io", "color": "blue"}],
+      "frames": [
+        {"at": {"t1_1": ["n1_io", 0], "t1_2": ["n1_io", 0.75], "t1_3": ["n1_io", 1.5]}},
+        {"at": {"t1_1": ["n1_s", 0], "t1_2": ["n1_io", 0.75], "t1_3": ["n1_io", 1.5]}, "notes": {"n1_s": "Bottom"}},
+        {"at": {"t1_1": ["n1_s", 0], "t1_2": ["n1_s", 1.0], "t1_3": ["n1_io", 1.5]}, "notes": {"n1_s": "Bottom"}},
+        {"at": {"t1_1": ["n1_s", 0], "t1_2": ["n1_s", 1.0], "t1_3": ["n1_s", 2.0]}, "notes": {"n1_s": "TOP"}},
+        {
+          "at": {"t1_1": ["n1_s", 0], "t1_2": ["n1_s", 1.0], "t1_3": ["n1_io", 0]},
+          "notes": {"n1_s": "TOP", "n1_io": {"en": "last in, first out", "ko": "나중에 들어가 먼저 나옴"}}
+        }
+      ]
     },
     {
       "short": "Push",
@@ -101,11 +125,33 @@
       ],
       "key": {"en": "top does not delete", "ko": "top은 삭제하지 않는다"},
       "metrics": {"k": {"en": "change", "ko": "변화"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "green"},
+        {"from": "n4_src", "to": "s4b", "color": "red"},
+        {"from": "n4_src", "to": "s4c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s4a": "+ 1"}},
-        {"notes": {"s4a": "+ 1", "s4b": "− 1"}},
-        {"notes": {"s4a": "+ 1", "s4b": "− 1", "s4c": {"en": "none", "ko": "없음"}}}
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": "+ 1"},
+          "labels": {"t4_1": {"en": "4 items", "ko": "4개"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": "+ 1", "s4b": "− 1"},
+          "labels": {"t4_1": {"en": "4 items", "ko": "4개"}, "t4_2": {"en": "2 items", "ko": "2개"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": "+ 1", "s4b": "− 1", "s4c": {"en": "none", "ko": "없음"}},
+          "labels": {
+            "t4_1": {"en": "4 items", "ko": "4개"},
+            "t4_2": {"en": "2 items", "ko": "2개"},
+            "t4_3": {"en": "still 3", "ko": "그대로 3개"}
+          }
+        }
       ]
     },
     {
@@ -124,23 +170,47 @@
       ],
       "key": {"en": "main → f → g, return g → f → main", "ko": "호출 main → f → g, 복귀 g → f → main"},
       "metrics": {"k": {"en": "example", "ko": "예"}},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "red"},
+        {"from": "n5_src", "to": "s5d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "return address", "ko": "복귀 주소"}}},
-        {"notes": {"s5a": {"en": "return address", "ko": "복귀 주소"}, "s5b": {"en": "postfix", "ko": "후위"}}},
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "return address", "ko": "복귀 주소"}},
+          "labels": {"t5_1": {"en": "back to main", "ko": "main으로 복귀"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "return address", "ko": "복귀 주소"}, "s5b": {"en": "postfix", "ko": "후위"}},
+          "labels": {"t5_1": {"en": "back to main", "ko": "main으로 복귀"}, "t5_2": "7"}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 1.12]},
           "notes": {
             "s5a": {"en": "return address", "ko": "복귀 주소"},
             "s5b": {"en": "postfix", "ko": "후위"},
             "s5c": {"en": "state", "ko": "상태 저장"}
-          }
+          },
+          "labels": {"t5_1": {"en": "back to main", "ko": "main으로 복귀"}, "t5_2": "7", "t5_3": {"en": "resumed", "ko": "이어서 실행"}}
         },
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "return address", "ko": "복귀 주소"},
             "s5b": {"en": "postfix", "ko": "후위"},
             "s5c": {"en": "state", "ko": "상태 저장"},
             "s5d": {"en": "history", "ko": "방문 기록"}
+          },
+          "labels": {
+            "t5_1": {"en": "back to main", "ko": "main으로 복귀"},
+            "t5_2": "7",
+            "t5_3": {"en": "resumed", "ko": "이어서 실행"},
+            "t5_4": {"en": "page A", "ko": "A 페이지"}
           }
         }
       ]

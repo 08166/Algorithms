@@ -21,11 +21,19 @@
     {"id": "co", "label": {"en": "Test code", "ko": "테스트 코드"}, "color": "blue", "x": -4, "y": 2},
     {"id": "bt", "label": {"en": "Build tool", "ko": "빌드 도구"}, "color": "gray", "x": -1.2, "y": 2},
     {"id": "rn", "label": {"en": "Run", "ko": "자동 실행"}, "color": "orange", "x": 1.6, "y": 2},
-    {"id": "st", "label": {"en": "Test storage", "ko": "테스트 저장소"}, "color": "green", "x": 4.4, "y": 2}
+    {"id": "st", "label": {"en": "Test storage", "ko": "테스트 저장소"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "n2_src", "label": {"en": "Source code", "ko": "소스코드"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Running app", "ko": "실행 중인 앱"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "check", "ko": "점검"}, "color": "red"},
-    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
+    {"id": "t2_1", "label": "int d;", "color": "orange"},
+    {"id": "t2_2", "label": "10 / n", "color": "red"},
+    {"id": "t2_3", "label": {"en": "id= + input", "ko": "id= + 입력값"}, "color": "purple"},
+    {"id": "t3_1", "label": {"en": "order screen", "ko": "주문 화면"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "40 of 50 lines", "ko": "50줄 중 40줄"}, "color": "green"},
+    {"id": "t4_1", "label": {"en": "order code", "ko": "주문 코드"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -73,11 +81,37 @@
       ],
       "key": {"en": "Found early, before the program runs", "ko": "실행하기 전에 일찍 발견"},
       "metrics": {"wh": {"en": "Development", "ko": "개발 시점"}},
-      "show": ["c1", "c2", "c3"],
+      "show": ["c1", "c2", "c3", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "c1", "color": "blue"},
+        {"from": "n2_src", "to": "c2", "color": "orange"},
+        {"from": "n2_src", "to": "c3", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"c1": {"en": "coding rules", "ko": "코딩 규칙"}}},
-        {"notes": {"c2": {"en": "divide by zero", "ko": "0으로 나누기"}}},
-        {"notes": {"c3": {"en": "SQL injection", "ko": "SQL 삽입"}}}
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
+        {
+          "at": {"t2_1": ["c1", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"c1": {"en": "coding rules", "ko": "코딩 규칙"}},
+          "labels": {"t2_1": {"en": "breaks a rule", "ko": "규칙 위반"}}
+        },
+        {
+          "at": {"t2_1": ["c1", 0], "t2_2": ["c2", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"c1": {"en": "coding rules", "ko": "코딩 규칙"}, "c2": {"en": "divide by zero", "ko": "0으로 나누기"}},
+          "labels": {"t2_1": {"en": "breaks a rule", "ko": "규칙 위반"}, "t2_2": {"en": "n can be 0", "ko": "n이 0일 수 있음"}}
+        },
+        {
+          "at": {"t2_1": ["c1", 0], "t2_2": ["c2", 0], "t2_3": ["c3", 0]},
+          "notes": {
+            "c1": {"en": "coding rules", "ko": "코딩 규칙"},
+            "c2": {"en": "divide by zero", "ko": "0으로 나누기"},
+            "c3": {"en": "SQL injection", "ko": "SQL 삽입"}
+          },
+          "labels": {
+            "t2_1": {"en": "breaks a rule", "ko": "규칙 위반"},
+            "t2_2": {"en": "n can be 0", "ko": "n이 0일 수 있음"},
+            "t2_3": {"en": "can be attacked", "ko": "공격 가능"}
+          }
+        }
       ]
     },
     {
@@ -96,10 +130,20 @@
       ],
       "key": {"en": "Checks what was not tested", "ko": "테스트하지 않은 부분까지 확인"},
       "metrics": {"wh": {"en": "Operation", "ko": "운영 시점"}},
-      "show": ["d1", "d2"],
+      "show": ["d1", "d2", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "d1", "color": "orange"}, {"from": "n3_src", "to": "d2", "color": "purple"}],
       "frames": [
-        {"notes": {"d1": {"en": "function, screen", "ko": "기능, 화면"}}},
-        {"notes": {"d2": {"en": "unit, coverage", "ko": "단위, 커버리지"}}}
+        {"at": {"t3_1": ["n3_src", -0.45], "t3_2": ["n3_src", 0.45]}},
+        {
+          "at": {"t3_1": ["d1", 0], "t3_2": ["n3_src", 0.45]},
+          "notes": {"d1": {"en": "function, screen", "ko": "기능, 화면"}},
+          "labels": {"t3_1": {"en": "works", "ko": "정상 동작"}}
+        },
+        {
+          "at": {"t3_1": ["d1", 0], "t3_2": ["d2", 0]},
+          "notes": {"d1": {"en": "function, screen", "ko": "기능, 화면"}, "d2": {"en": "unit, coverage", "ko": "단위, 커버리지"}},
+          "labels": {"t3_1": {"en": "works", "ko": "정상 동작"}, "t3_2": {"en": "80%, test more", "ko": "80%, 추가 테스트"}}
+        }
       ]
     },
     {
@@ -125,9 +169,14 @@
         {"from": "ap", "to": "de", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"sr": {"en": "line 42: warning", "ko": "42행: 경고"}}},
-        {"notes": {"ap": {"en": "HTTP request", "ko": "HTTP 요청"}}},
-        {"notes": {"ap": {"en": "HTTP response", "ko": "HTTP 응답"}}}
+        {"at": {"t4_1": ["sr", 0]}},
+        {"at": {"t4_1": ["bu", 0]}, "labels": {"t4_1": "app.jar"}},
+        {"at": {"t4_1": ["ap", 0]}, "notes": {"ap": {"en": "HTTP request", "ko": "HTTP 요청"}}, "labels": {"t4_1": "200 OK"}},
+        {
+          "at": {"t4_1": ["de", 0]},
+          "notes": {"ap": {"en": "HTTP request", "ko": "HTTP 요청"}, "sr": {"en": "line 42: warning", "ko": "42행: 경고"}},
+          "labels": {"t4_1": {"en": "released", "ko": "배포됨"}}
+        }
       ]
     },
     {

@@ -32,12 +32,28 @@
     {"id": "e", "label": "E", "color": "green", "x": 0.3, "y": 8.3},
     {"id": "f", "label": "F", "color": "purple", "x": 4.3, "y": 4.3},
     {"id": "g", "label": "G", "color": "green", "x": 5.3, "y": 8.3},
-    {"id": "h", "label": "H", "color": "green", "x": 8.3, "y": 5.3}
+    {"id": "h", "label": "H", "color": "green", "x": 8.3, "y": 5.3},
+    {"id": "n8_q", "label": {"en": "Order", "ko": "주문 업무"}, "color": "gray", "x": 0.0, "y": -1.0},
+    {"id": "n8_a", "label": {"en": "Structured", "ko": "구조적"}, "color": "blue", "x": -3.4, "y": 2.0},
+    {"id": "n8_b", "label": {"en": "Data", "ko": "자료 중심"}, "color": "orange", "x": 0.0, "y": 2.0},
+    {"id": "n8_c", "label": {"en": "Objects", "ko": "객체지향"}, "color": "green", "x": 3.4, "y": 2.0}
   ],
   "tokens": [
     {"id": "m", "label": {"en": "What", "ko": "무엇을"}, "color": "orange"},
     {"id": "h", "label": {"en": "How", "ko": "어떻게"}, "color": "blue"},
-    {"id": "k", "label": {"en": "call", "ko": "호출"}, "color": "red"}
+    {"id": "k", "label": {"en": "call", "ko": "호출"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "shop", "ko": "쇼핑몰"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "shop", "ko": "쇼핑몰"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "shop", "ko": "쇼핑몰"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "shop", "ko": "쇼핑몰"}, "color": "green"},
+    {"id": "t7_1", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t7_3", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t7_4", "label": {"en": "call", "ko": "호출"}, "color": "green"},
+    {"id": "t7_5", "label": {"en": "call", "ko": "호출"}, "color": "green"},
+    {"id": "t8_1", "label": {"en": "functions", "ko": "기능"}, "color": "orange"},
+    {"id": "t8_2", "label": {"en": "input, output", "ko": "입력, 출력 자료"}, "color": "green"},
+    {"id": "t8_3", "label": {"en": "things", "ko": "대상"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -52,6 +68,10 @@
         {
           "en": "The life cycle runs through analysis, design, coding, testing, and maintenance. A mistake left in design becomes more expensive at every later stage.",
           "ko": "소프트웨어 생명주기는 요구 분석, 설계, 구현, 테스트, 유지보수로 이어진다. 설계에 남은 잘못은 뒤로 갈수록 고치는 비용이 커진다."
+        },
+        {
+          "en": "A good design is structured, uses only the data it needs, is divided into modules, and is arranged in layers.",
+          "ko": "좋은 설계는 구조화되어 있고, 필요한 자료만 사용하며, 모듈 단위로 나뉘고, 계층을 이룬다."
         }
       ],
       "key": {"en": "Analysis answers what. Design answers how.", "ko": "분석은 무엇(What)을, 설계는 어떻게(How)를 다룬다."},
@@ -145,8 +165,69 @@
         {"from": "sys", "to": "bh", "color": "orange", "label": {"en": "order", "ko": "순서"}}
       ],
       "frames": [
-        {"notes": {"st": {"en": "components, data", "ko": "구성 요소, 자료"}}},
-        {"notes": {"bh": {"en": "states, events", "ko": "상태, 사건"}}}
+        {"at": {"t4_1": ["sys", 0], "t4_2": ["sys", 0]}},
+        {
+          "at": {"t4_1": ["st", 0], "t4_2": ["sys", 0]},
+          "notes": {"st": {"en": "what it is made of", "ko": "무엇으로 이루어지나"}},
+          "labels": {"t4_1": {"en": "Order, Item", "ko": "주문, 상품"}}
+        },
+        {
+          "at": {"t4_1": ["st", 0], "t4_2": ["bh", 0]},
+          "notes": {"st": {"en": "what it is made of", "ko": "무엇으로 이루어지나"}, "bh": {"en": "what happens in time", "ko": "시간에 따라 무슨 일이"}},
+          "labels": {"t4_1": {"en": "Order, Item", "ko": "주문, 상품"}, "t4_2": {"en": "order → pay", "ko": "주문 → 결제"}}
+        }
+      ]
+    },
+    {
+      "short": {"en": "Methods", "ko": "설계 방법"},
+      "kind": "idea",
+      "title": {"en": "Three design methods", "ko": "설계 방법 세 가지"},
+      "body": [
+        {
+          "en": "Structured design :: splits functions from the top down and expresses them with sequence, selection, and repetition. Coad and Yourdon",
+          "ko": "구조적 설계 :: 기능을 위에서 아래로 나누고 순차, 선택, 반복으로 표현한다. Coad와 Yourdon"
+        },
+        {
+          "en": "Data-oriented design :: derives the program structure from the structure of the input and output data. Jackson, Warnier-Orr",
+          "ko": "자료 중심 설계 :: 입력과 출력 자료의 구조에서 프로그램 구조를 이끌어 낸다. Jackson, Warnier-Orr"
+        },
+        {
+          "en": "Object-oriented design :: groups data and functions into objects. Yourdon, Shlaer-Mellor, Rumbaugh, Booch",
+          "ko": "객체지향 설계 :: 자료와 기능을 객체로 묶는다. Yourdon, Shlaer-Mellor, Rumbaugh, Booch"
+        }
+      ],
+      "key": {"en": "Start from functions, from data, or from objects.", "ko": "기능에서 시작하면 구조적, 자료에서 시작하면 자료 중심, 객체에서 시작하면 객체지향이다."},
+      "metrics": {"lv": {"en": "All levels", "ko": "모든 수준"}, "out": {"en": "Design model", "ko": "설계 모델"}},
+      "show": ["n8_q", "n8_a", "n8_b", "n8_c"],
+      "flows": [
+        {"from": "n8_q", "to": "n8_a", "color": "blue"},
+        {"from": "n8_q", "to": "n8_b", "color": "orange"},
+        {"from": "n8_q", "to": "n8_c", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["n8_q", -0.75], "t8_2": ["n8_q", 0], "t8_3": ["n8_q", 0.75]}},
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_q", 0], "t8_3": ["n8_q", 0.75]},
+          "notes": {"n8_a": "Coad, Yourdon"},
+          "labels": {"t8_1": {"en": "receive → pay → ship", "ko": "접수 → 결제 → 배송"}}
+        },
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_b", 0], "t8_3": ["n8_q", 0.75]},
+          "notes": {"n8_a": "Coad, Yourdon", "n8_b": "Jackson, Warnier-Orr"},
+          "labels": {
+            "t8_1": {"en": "receive → pay → ship", "ko": "접수 → 결제 → 배송"},
+            "t8_2": {"en": "order form → receipt", "ko": "주문서 → 영수증"}
+          }
+        },
+        {
+          "at": {"t8_1": ["n8_a", 0], "t8_2": ["n8_b", 0], "t8_3": ["n8_c", 0]},
+          "notes": {"n8_a": "Coad, Yourdon", "n8_b": "Jackson, Warnier-Orr", "n8_c": "Rumbaugh, Booch"},
+          "labels": {
+            "t8_1": {"en": "receive → pay → ship", "ko": "접수 → 결제 → 배송"},
+            "t8_2": {"en": "order form → receipt", "ko": "주문서 → 영수증"},
+            "t8_3": {"en": "Order {items, pay()}", "ko": "주문 {상품, 결제()}"}
+          }
+        }
       ]
     },
     {
@@ -178,9 +259,33 @@
         {"from": "f", "to": "h", "color": "gray"}
       ],
       "frames": [
-        {"notes": {"a": {"en": "whole problem", "ko": "전체 문제"}}},
-        {"notes": {"b": {"en": "divide", "ko": "분할"}, "d": {"en": "divide", "ko": "분할"}}},
-        {"notes": {"e": {"en": "refine", "ko": "세분화"}, "h": {"en": "refine", "ko": "세분화"}}}
+        {"at": {"t5_1": ["a", 0], "t5_2": ["a", 0]}},
+        {
+          "at": {"t5_1": ["b", 0], "t5_2": ["a", 0]},
+          "notes": {"b": {"en": "divided", "ko": "분할"}},
+          "labels": {"t5_1": {"en": "order", "ko": "주문"}}
+        },
+        {
+          "at": {"t5_1": ["e", 0], "t5_2": ["d", 0]},
+          "notes": {"b": {"en": "divided", "ko": "분할"}, "e": {"en": "in more detail", "ko": "더 자세히"}, "d": {"en": "divided", "ko": "분할"}},
+          "labels": {"t5_1": {"en": "pay", "ko": "결제"}, "t5_2": {"en": "delivery", "ko": "배송"}}
+        },
+        {
+          "at": {"t5_1": ["e", 0], "t5_2": ["f", 0]},
+          "notes": {"b": {"en": "divided", "ko": "분할"}, "e": {"en": "in more detail", "ko": "더 자세히"}, "d": {"en": "divided", "ko": "분할"}},
+          "labels": {"t5_1": {"en": "pay", "ko": "결제"}, "t5_2": {"en": "label", "ko": "송장"}}
+        },
+        {
+          "at": {"t5_1": ["e", 0], "t5_2": ["h", 0]},
+          "notes": {
+            "b": {"en": "divided", "ko": "분할"},
+            "e": {"en": "in more detail", "ko": "더 자세히"},
+            "d": {"en": "divided", "ko": "분할"},
+            "h": {"en": "in more detail", "ko": "더 자세히"},
+            "a": {"en": "whole problem", "ko": "전체 문제"}
+          },
+          "labels": {"t5_1": {"en": "pay", "ko": "결제"}, "t5_2": {"en": "print", "ko": "인쇄"}}
+        }
       ]
     },
     {
@@ -248,7 +353,34 @@
         {"from": "f", "to": "g", "color": "orange"},
         {"from": "f", "to": "h", "color": "orange"}
       ],
-      "frames": [{"notes": {"f": {"en": "fan-in 3", "ko": "팬인 3"}}}, {"notes": {"f": {"en": "fan-out 2", "ko": "팬아웃 2"}}}]
+      "frames": [
+        {"at": {"t7_1": ["b", 0], "t7_2": ["c", 0], "t7_3": ["d", 0], "t7_4": ["f", -0.9], "t7_5": ["f", -0.9]}},
+        {
+          "at": {"t7_1": ["f", 0], "t7_2": ["c", 0], "t7_3": ["d", 0], "t7_4": ["f", -0.9], "t7_5": ["f", -0.9]},
+          "notes": {"f": {"en": "fan-in 3", "ko": "팬인 3"}},
+          "labels": {"t7_1": {"en": "fan-in 1", "ko": "팬인 1"}}
+        },
+        {
+          "at": {"t7_2": ["f", 0], "t7_3": ["d", 0], "t7_4": ["f", -0.9], "t7_5": ["f", -0.9]},
+          "notes": {"f": {"en": "fan-out 2", "ko": "팬아웃 2"}},
+          "labels": {"t7_2": {"en": "fan-in 2", "ko": "팬인 2"}}
+        },
+        {
+          "at": {"t7_3": ["f", 0], "t7_4": ["f", -0.9], "t7_5": ["f", -0.9]},
+          "notes": {"f": {"en": "called by 3", "ko": "3곳이 호출"}},
+          "labels": {"t7_3": {"en": "fan-in 3", "ko": "팬인 3"}}
+        },
+        {
+          "at": {"t7_3": ["f", 0], "t7_4": ["g", 0], "t7_5": ["f", -0.9]},
+          "notes": {"f": {"en": "called by 3", "ko": "3곳이 호출"}},
+          "labels": {"t7_3": {"en": "fan-in 3", "ko": "팬인 3"}}
+        },
+        {
+          "at": {"t7_3": ["f", 0], "t7_4": ["g", 0], "t7_5": ["h", 0]},
+          "notes": {"f": {"en": "called by 3", "ko": "3곳이 호출"}, "h": {"en": "F calls 2: fan-out 2", "ko": "F가 2곳 호출: 팬아웃 2"}},
+          "labels": {"t7_3": {"en": "fan-in 3", "ko": "팬인 3"}}
+        }
+      ]
     }
   ],
   "quiz": [

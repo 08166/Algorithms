@@ -22,11 +22,23 @@
     {"id": "s4b", "label": {"en": "Statement", "ko": "문장 단위"}, "color": "purple", "x": 2.4, "y": 1.8},
     {"id": "s5a", "label": "COMMIT", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "ROLLBACK", "color": "red", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": "UPDATE", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": "UPDATE", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n2_src", "label": {"en": "Event", "ko": "이벤트"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "UPDATE 3 rows", "ko": "UPDATE 3행"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "Trigger", "ko": "트리거"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "pay", "ko": "급여"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "pay", "ko": "급여"}, "color": "orange"},
+    {"id": "t2_1", "label": "INSERT", "color": "orange"},
+    {"id": "t2_2", "label": "CREATE", "color": "green"},
+    {"id": "t4_1", "label": {"en": "row 1", "ko": "1행"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "row 2", "ko": "2행"}, "color": "orange"},
+    {"id": "t4_3", "label": {"en": "row 3", "ko": "3행"}, "color": "orange"},
+    {"id": "t4_4", "label": {"en": "statement", "ko": "문장"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "end it?", "ko": "끝내기?"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "undo it?", "ko": "되돌리기?"}, "color": "red"},
+    {"id": "t5_3", "label": {"en": "change a row", "ko": "행 바꾸기"}, "color": "green"}
   ],
   "steps": [
     {
@@ -63,8 +75,21 @@
       ],
       "key": {"en": "Contents or structure", "ko": "내용인가, 구조인가"},
       "metrics": {"k": {"en": "event", "ko": "이벤트"}},
-      "show": ["s2a", "s2b"],
-      "frames": [{"notes": {"s2a": "INSERT"}}, {"notes": {"s2a": "INSERT", "s2b": "CREATE"}}]
+      "show": ["s2a", "s2b", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "s2a", "color": "green"}, {"from": "n2_src", "to": "s2b", "color": "blue"}],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", -0.45], "t2_2": ["n2_src", 0.45]}},
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0.45]},
+          "notes": {"s2a": "INSERT"},
+          "labels": {"t2_1": {"en": "runs", "ko": "실행됨"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": "INSERT", "s2b": "CREATE"},
+          "labels": {"t2_1": {"en": "runs", "ko": "실행됨"}, "t2_2": {"en": "runs", "ko": "실행됨"}}
+        }
+      ]
     },
     {
       "short": {"en": "Timing", "ko": "시점"},
@@ -106,10 +131,30 @@
       ],
       "key": {"en": "3 rows changed → row 3 times, statement once", "ko": "3행 변경 → 행 단위 3번, 문장 단위 1번"},
       "metrics": {"key": "FOR EACH ROW"},
-      "show": ["s4a", "s4b"],
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "blue"}, {"from": "n4_src", "to": "s4b", "color": "purple"}],
       "frames": [
-        {"notes": {"s4a": {"en": "3 times", "ko": "3번"}}},
-        {"notes": {"s4a": {"en": "3 times", "ko": "3번"}, "s4b": {"en": "once", "ko": "1번"}}}
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "3 times", "ko": "3번"}},
+          "labels": {"t4_1": "1"}
+        },
+        {
+          "at": {"t4_2": ["s4a", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "3 times", "ko": "3번"}},
+          "labels": {"t4_2": "2"}
+        },
+        {
+          "at": {"t4_3": ["s4a", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "3 times", "ko": "3번"}},
+          "labels": {"t4_3": "3"}
+        },
+        {
+          "at": {"t4_3": ["s4a", 0], "t4_4": ["s4b", 0]},
+          "notes": {"s4a": {"en": "3 times", "ko": "3번"}, "s4b": {"en": "once", "ko": "1번"}},
+          "labels": {"t4_3": "3", "t4_4": "1"}
+        }
       ]
     },
     {
@@ -125,11 +170,29 @@
       ],
       "key": {"en": "COMMIT, ROLLBACK are not allowed", "ko": "COMMIT, ROLLBACK 불가"},
       "metrics": {"key": {"en": "Restriction", "ko": "제한"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "red"},
+        {"from": "n5_src", "to": "s5b", "color": "red"},
+        {"from": "n5_src", "to": "s5c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "no", "ko": "불가"}}},
-        {"notes": {"s5a": {"en": "no", "ko": "불가"}, "s5b": {"en": "no", "ko": "불가"}}},
-        {"notes": {"s5a": {"en": "no", "ko": "불가"}, "s5b": {"en": "no", "ko": "불가"}, "s5c": {"en": "ok", "ko": "가능"}}}
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "no", "ko": "불가"}},
+          "labels": {"t5_1": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "no", "ko": "불가"}, "s5b": {"en": "no", "ko": "불가"}},
+          "labels": {"t5_1": {"en": "error", "ko": "오류"}, "t5_2": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": {"en": "no", "ko": "불가"}, "s5b": {"en": "no", "ko": "불가"}, "s5c": {"en": "ok", "ko": "가능"}},
+          "labels": {"t5_1": {"en": "error", "ko": "오류"}, "t5_2": {"en": "error", "ko": "오류"}, "t5_3": {"en": "done", "ko": "실행됨"}}
+        }
       ]
     }
   ],

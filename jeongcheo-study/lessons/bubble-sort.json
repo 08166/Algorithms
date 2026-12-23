@@ -18,9 +18,16 @@
     {"id": "s3c", "label": "12345", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": {"en": "Time", "ko": "시간"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": {"en": "Space", "ko": "공간"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s4c", "label": {"en": "Stable", "ko": "안정성"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s4c", "label": {"en": "Stable", "ko": "안정성"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "5 items", "ko": "5개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": "5", "color": "orange"}, {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "5", "color": "orange"},
+    {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "compare", "ko": "비교"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "swap", "ko": "교환"}, "color": "green"},
+    {"id": "t4_3", "label": "A1, A2", "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Method", "ko": "방식"},
@@ -102,11 +109,33 @@
       ],
       "key": {"en": "5 items → 4 + 3 + 2 + 1 = 10", "ko": "5개 → 4 + 3 + 2 + 1 = 10번"},
       "metrics": {"k": {"en": "result", "ko": "결과"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "red"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": "O(n²)"}},
-        {"notes": {"s4a": "O(n²)", "s4b": "O(1)"}},
-        {"notes": {"s4a": "O(n²)", "s4b": "O(1)", "s4c": {"en": "stable", "ko": "안정"}}}
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": "O(n²)"},
+          "labels": {"t4_1": {"en": "always 10", "ko": "항상 10번"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": "O(n²)", "s4b": "O(1)"},
+          "labels": {"t4_1": {"en": "always 10", "ko": "항상 10번"}, "t4_2": {"en": "1 spare slot", "ko": "임시 칸 1개"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": "O(n²)", "s4b": "O(1)", "s4c": {"en": "stable", "ko": "안정"}},
+          "labels": {
+            "t4_1": {"en": "always 10", "ko": "항상 10번"},
+            "t4_2": {"en": "1 spare slot", "ko": "임시 칸 1개"},
+            "t4_3": {"en": "still A1, A2", "ko": "그대로 A1, A2"}
+          }
+        }
       ]
     }
   ],

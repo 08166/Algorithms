@@ -27,9 +27,18 @@
     {"id": "s5c", "label": {"en": "Region", "ko": "지역 조건"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "s5d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s6a", "label": "OLTP", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s6b", "label": "OLAP", "color": "purple", "x": 2.4, "y": 1.8}
+    {"id": "s6b", "label": "OLAP", "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "label": {"en": "Sales data", "ko": "매출 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Shop", "ko": "쇼핑몰"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "sales", "ko": "매출"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "sales", "ko": "매출"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "by year", "ko": "연도로"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "by city", "ko": "도시로"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "by item", "ko": "상품으로"}, "color": "blue"},
+    {"id": "t6_1", "label": {"en": "pay 9,000", "ko": "9,000원 결제"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "5-year sales?", "ko": "5년 매출?"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": "OLAP",
@@ -47,11 +56,23 @@
       ],
       "key": {"en": "Time × region × product", "ko": "시간 × 지역 × 제품"},
       "metrics": {"key": {"en": "Dimension", "ko": "차원"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": "2025"}},
-        {"notes": {"s1a": "2025", "s1b": {"en": "Seoul", "ko": "서울"}}},
-        {"notes": {"s1a": "2025", "s1b": {"en": "Seoul", "ko": "서울"}, "s1c": {"en": "phone", "ko": "휴대폰"}}}
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}, "notes": {"s1a": "2025"}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "2025", "s1b": {"en": "Seoul", "ko": "서울"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": "2025", "s1b": {"en": "Seoul", "ko": "서울"}, "s1c": {"en": "phone", "ko": "휴대폰"}}
+        }
       ]
     },
     {
@@ -153,10 +174,20 @@
       ],
       "key": {"en": "OLTP: transactions. OLAP: analysis.", "ko": "OLTP는 거래, OLAP은 분석"},
       "metrics": {"k": {"en": "purpose", "ko": "목적"}},
-      "show": ["s6a", "s6b"],
+      "show": ["s6a", "s6b", "n6_src"],
+      "flows": [{"from": "n6_src", "to": "s6a", "color": "blue"}, {"from": "n6_src", "to": "s6b", "color": "purple"}],
       "frames": [
-        {"notes": {"s6a": {"en": "card payment", "ko": "카드 결제"}}},
-        {"notes": {"s6a": {"en": "card payment", "ko": "카드 결제"}, "s6b": {"en": "sales analysis", "ko": "매출 분석"}}}
+        {"at": {"t6_1": ["n6_src", -0.45], "t6_2": ["n6_src", 0.45]}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0.45]},
+          "notes": {"s6a": {"en": "card payment", "ko": "카드 결제"}},
+          "labels": {"t6_1": {"en": "0.1 s, 1 row", "ko": "0.1초, 1행"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0]},
+          "notes": {"s6a": {"en": "card payment", "ko": "카드 결제"}, "s6b": {"en": "sales analysis", "ko": "매출 분석"}},
+          "labels": {"t6_1": {"en": "0.1 s, 1 row", "ko": "0.1초, 1행"}, "t6_2": {"en": "30 s, all rows", "ko": "30초, 전체 행"}}
+        }
       ]
     }
   ],

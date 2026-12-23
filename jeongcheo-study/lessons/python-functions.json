@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "a1", "label": "def add(a, b):", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "a2", "label": {"en": "Body", "ko": "본문"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "a3", "label": "return a + b", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "a1", "label": "def add(a, b):", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "a2", "label": {"en": "Body", "ko": "본문"}, "color": "orange", "x": 0.0, "y": 2},
+    {"id": "a3", "label": "return a + b", "color": "green", "x": 2.6, "y": 2},
     {"id": "b1", "label": "add(3, 4)", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "b2", "label": "a = 3, b = 4", "color": "orange", "x": 0, "y": 1.8},
     {"id": "b3", "label": "7", "color": "green", "x": 3.2, "y": 1.8},
@@ -30,9 +30,17 @@
     {"id": "f3", "label": "grade( )", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "g1", "label": {"en": "Reuse", "ko": "재사용"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "g2", "label": {"en": "Structure", "ko": "구조화"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "g3", "label": {"en": "Maintenance", "ko": "유지보수"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "g3", "label": {"en": "Maintenance", "ko": "유지보수"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1_c", "label": {"en": "Caller", "ko": "호출한 곳"}, "color": "gray", "x": 0.0, "y": -1.4},
+    {"id": "n7_src", "label": "def f( )", "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t1_1", "label": "add(2, 3)", "color": "orange"},
+    {"id": "t7_1", "label": "f() x 3", "color": "orange"},
+    {"id": "t7_2", "label": {"en": "load, check, save", "ko": "읽기, 검사, 저장"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "fix f", "ko": "f 수정"}, "color": "purple"}
+  ],
   "steps": [
     {
       "short": {"en": "def", "ko": "정의"},
@@ -47,12 +55,30 @@
       ],
       "key": {"en": "def → body → return", "ko": "def → 본문 → return"},
       "metrics": {"key": "def, return"},
-      "show": ["a1", "a2", "a3"],
+      "show": ["a1", "a2", "a3", "n1_c"],
+      "flows": [
+        {"from": "n1_c", "to": "a1", "color": "blue"},
+        {"from": "a1", "to": "a2", "color": "orange"},
+        {"from": "a2", "to": "a3", "color": "green"},
+        {"from": "a3", "to": "n1_c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"a1": {"en": "definition", "ko": "정의"}}},
-        {"notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}}},
+        {"at": {"t1_1": ["n1_c", 0]}},
+        {"at": {"t1_1": ["a1", 0]}, "notes": {"a1": {"en": "definition", "ko": "정의"}}, "labels": {"t1_1": "a = 2, b = 3"}},
         {
-          "notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}, "a3": {"en": "result", "ko": "결과값"}}
+          "at": {"t1_1": ["a2", 0]},
+          "notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}},
+          "labels": {"t1_1": "2 + 3"}
+        },
+        {
+          "at": {"t1_1": ["a3", 0]},
+          "notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}, "a3": {"en": "result", "ko": "결과값"}},
+          "labels": {"t1_1": "5"}
+        },
+        {
+          "at": {"t1_1": ["n1_c", 0]},
+          "notes": {"a1": {"en": "definition", "ko": "정의"}, "a2": {"en": "statements", "ko": "수행 문장"}, "a3": {"en": "result", "ko": "결과값"}},
+          "labels": {"t1_1": "5"}
         }
       ]
     },
@@ -190,16 +216,30 @@
       ],
       "key": {"en": "Reuse, readability, maintenance", "ko": "재사용, 가독성, 유지보수"},
       "metrics": {"key": {"en": "Modularity", "ko": "모듈화"}},
-      "show": ["g1", "g2", "g3"],
+      "show": ["g1", "g2", "g3", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "g1", "color": "blue"},
+        {"from": "n7_src", "to": "g2", "color": "orange"},
+        {"from": "n7_src", "to": "g3", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"g1": {"en": "many calls", "ko": "여러 번 호출"}}},
-        {"notes": {"g1": {"en": "many calls", "ko": "여러 번 호출"}, "g2": {"en": "readable", "ko": "읽기 쉬움"}}},
+        {"at": {"t7_1": ["n7_src", -0.75], "t7_2": ["n7_src", 0], "t7_3": ["n7_src", 0.75]}},
         {
+          "at": {"t7_1": ["g1", 0], "t7_2": ["n7_src", 0], "t7_3": ["n7_src", 0.75]},
+          "notes": {"g1": {"en": "many calls", "ko": "여러 번 호출"}}
+        },
+        {
+          "at": {"t7_1": ["g1", 0], "t7_2": ["g2", 0], "t7_3": ["n7_src", 0.75]},
+          "notes": {"g1": {"en": "many calls", "ko": "여러 번 호출"}, "g2": {"en": "readable", "ko": "읽기 쉬움"}}
+        },
+        {
+          "at": {"t7_1": ["g1", 0], "t7_2": ["g2", 0], "t7_3": ["g3", 0]},
           "notes": {
             "g1": {"en": "many calls", "ko": "여러 번 호출"},
             "g2": {"en": "readable", "ko": "읽기 쉬움"},
             "g3": {"en": "one place", "ko": "한 곳만 수정"}
-          }
+          },
+          "labels": {"t7_3": {"en": "all calls fixed", "ko": "모든 호출에 반영"}}
         }
       ]
     }

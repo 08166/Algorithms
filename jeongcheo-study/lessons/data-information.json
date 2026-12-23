@@ -28,13 +28,17 @@
     {"id": "s6a", "label": {"en": "Data", "ko": "자료"}, "color": "blue", "x": 1.5, "y": -2},
     {"id": "s6b", "label": {"en": "Process", "ko": "처리"}, "color": "purple", "x": 1.5, "y": 1.5},
     {"id": "s6c", "label": {"en": "Feedback", "ko": "피드백"}, "color": "orange", "x": -2, "y": 1.5},
-    {"id": "s6d", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 1.5, "y": 4.9}
+    {"id": "s6d", "label": {"en": "Information", "ko": "정보"}, "color": "green", "x": 1.5, "y": 4.9},
+    {"id": "n1_src", "label": {"en": "Real world", "ko": "현실 세계"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": "85", "color": "orange"},
     {"id": "t2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "t3", "label": {"en": "rule", "ko": "규칙"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "value", "ko": "값"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "exam score", "ko": "시험 점수"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "subject", "ko": "과목"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "person", "ko": "사람"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -50,11 +54,29 @@
       ],
       "key": {"en": "85 → 85 what?", "ko": "85 → 무엇이 85인가?"},
       "metrics": {"key": {"en": "Data", "ko": "자료"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "blue"},
+        {"from": "n1_src", "to": "s1c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "number", "ko": "숫자"}}},
-        {"notes": {"s1a": {"en": "number", "ko": "숫자"}, "s1b": {"en": "word", "ko": "단어"}}},
-        {"notes": {"s1a": {"en": "number", "ko": "숫자"}, "s1b": {"en": "word", "ko": "단어"}, "s1c": {"en": "name", "ko": "이름"}}}
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "number", "ko": "숫자"}},
+          "labels": {"t1_1": "85"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "number", "ko": "숫자"}, "s1b": {"en": "word", "ko": "단어"}},
+          "labels": {"t1_1": "85", "t1_2": {"en": "exam", "ko": "시험"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": {"en": "number", "ko": "숫자"}, "s1b": {"en": "word", "ko": "단어"}, "s1c": {"en": "name", "ko": "이름"}},
+          "labels": {"t1_1": "85", "t1_2": {"en": "exam", "ko": "시험"}, "t1_3": {"en": "Kim Minsu", "ko": "김민수"}}
+        }
       ]
     },
     {

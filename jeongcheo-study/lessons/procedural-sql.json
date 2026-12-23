@@ -27,13 +27,20 @@
     {"id": "s5b", "label": {"en": "Function", "ko": "함수"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "P", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s6a", "label": {"en": "Procedure", "ko": "프로시저"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s6b", "label": {"en": "Function", "ko": "함수"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "s6b", "label": {"en": "Function", "ko": "함수"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "label": {"en": "App", "ko": "앱"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "App", "ko": "앱"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "block", "ko": "블록"}, "color": "orange"},
     {"id": "t2", "label": {"en": "run", "ko": "실행"}, "color": "orange"},
     {"id": "t3", "label": "7", "color": "orange"},
-    {"id": "t4", "label": "85", "color": "orange"}
+    {"id": "t4", "label": "85", "color": "orange"},
+    {"id": "t1_1", "label": "CALL", "color": "orange"},
+    {"id": "t1_2", "label": "SELECT f(3)", "color": "green"},
+    {"id": "t1_3", "label": "INSERT", "color": "blue"},
+    {"id": "t6_1", "label": "CALL raise(10)", "color": "orange"},
+    {"id": "t6_2", "label": "SELECT tax(100)", "color": "green"}
   ],
   "steps": [
     {
@@ -52,12 +59,28 @@
       ],
       "key": "SQL + IF, LOOP",
       "metrics": {"key": {"en": "Procedural SQL", "ko": "절차형 SQL"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "work", "ko": "작업"}}},
-        {"notes": {"s1a": {"en": "work", "ko": "작업"}, "s1b": {"en": "value", "ko": "값 반환"}}},
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
         {
-          "notes": {"s1a": {"en": "work", "ko": "작업"}, "s1b": {"en": "value", "ko": "값 반환"}, "s1c": {"en": "automatic", "ko": "자동 실행"}}
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "work", "ko": "작업"}},
+          "labels": {"t1_1": {"en": "3 updates done", "ko": "갱신 3건 실행"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "work", "ko": "작업"}, "s1b": {"en": "value", "ko": "값 반환"}},
+          "labels": {"t1_1": {"en": "3 updates done", "ko": "갱신 3건 실행"}, "t1_2": "9"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": {"en": "work", "ko": "작업"}, "s1b": {"en": "value", "ko": "값 반환"}, "s1c": {"en": "automatic", "ko": "자동 실행"}},
+          "labels": {"t1_1": {"en": "3 updates done", "ko": "갱신 3건 실행"}, "t1_2": "9", "t1_3": {"en": "log written", "ko": "로그 기록"}}
         }
       ]
     },
@@ -124,8 +147,8 @@
           "ko": "CREATE OR REPLACE PROCEDURE 인상 (p_id IN NUMBER) IS BEGIN UPDATE 직원 SET 급여 = 급여 * 1.1 WHERE id = p_id; END; /"
         },
         {
-          "en": "It is compiled in advance, so it is fast and reusable. A procedure has no RETURN value. Parameters are IN (input, default), OUT (returns a result), and INOUT.",
-          "ko": "미리 컴파일되어 빠르고 재사용할 수 있다. 프로시저는 RETURN으로 값을 돌려주지 않는다. 매개변수는 IN(입력, 기본값), OUT(결과 전달), INOUT이 있다."
+          "en": "It is compiled in advance, so it is fast and reusable. A procedure does not return a value with RETURN. Parameters are IN (input, default), OUT (passes a result), and INOUT (both). Oracle writes it as IN OUT.",
+          "ko": "미리 컴파일되어 빠르고 재사용할 수 있다. 프로시저는 RETURN으로 값을 돌려주지 않는다. 매개변수는 IN(입력, 기본값), OUT(결과 전달), INOUT(둘 다)이 있다. Oracle에서는 IN OUT으로 띄어 쓴다."
         }
       ],
       "key": "IN, OUT, INOUT",
@@ -175,10 +198,29 @@
       ],
       "key": {"en": "Function = RETURN required", "ko": "함수 = RETURN 필수"},
       "metrics": {"k": "RETURN"},
-      "show": ["s6a", "s6b"],
+      "show": ["s6a", "s6b", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "green"},
+        {"from": "s6b", "to": "n6_src", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "none", "ko": "없음"}}},
-        {"notes": {"s6a": {"en": "none", "ko": "없음"}, "s6b": {"en": "required", "ko": "필수"}}}
+        {"at": {"t6_1": ["n6_src", 0], "t6_2": ["n6_src", 0.9]}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0.9]},
+          "notes": {"s6a": {"en": "none", "ko": "없음"}},
+          "labels": {"t6_1": {"en": "pay + 10 done", "ko": "급여 + 10 완료"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0]},
+          "notes": {"s6a": {"en": "none", "ko": "없음"}, "s6b": {"en": "required", "ko": "필수"}},
+          "labels": {"t6_1": {"en": "pay + 10 done", "ko": "급여 + 10 완료"}, "t6_2": {"en": "10 returned", "ko": "10 반환"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0]},
+          "notes": {"s6a": {"en": "none", "ko": "없음"}, "s6b": {"en": "required", "ko": "필수"}},
+          "labels": {"t6_1": {"en": "pay + 10 done", "ko": "급여 + 10 완료"}, "t6_2": "10"}
+        }
       ]
     }
   ],

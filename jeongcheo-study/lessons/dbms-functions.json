@@ -18,21 +18,39 @@
     {"id": "s3a", "label": "CREATE", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "ALTER", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3c", "label": "DROP", "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": "INSERT", "color": "green", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": "SELECT", "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "UPDATE", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "DELETE", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "INSERT", "color": "green", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": "SELECT", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "UPDATE", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "DELETE", "color": "red", "x": 3.9, "y": 2},
     {"id": "s5a", "label": {"en": "Security", "ko": "보안, 권한"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Concurrency", "ko": "병행 제어"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": "GRANT", "color": "green", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": "REVOKE", "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": "COMMIT", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": "ROLLBACK", "color": "orange", "x": 3.8, "y": 1.5}
+    {"id": "s6a", "label": "GRANT", "color": "green", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": "REVOKE", "color": "red", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": "COMMIT", "color": "blue", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": "ROLLBACK", "color": "orange", "x": 3.9, "y": 2},
+    {"id": "n1_src", "label": "DBMS", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_front", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n5_src", "label": {"en": "Requests", "ko": "들어온 요청"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": "DBA", "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "structure", "ko": "구조"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "student", "ko": "학생"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "student", "ko": "학생"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "create a table", "ko": "테이블 만들기"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "find a row", "ko": "행 찾기"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "who may?", "ko": "누가 쓰나?"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "new row", "ko": "새 행"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "grade 4?", "ko": "4학년?"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "grade 2 → 3", "ko": "2 → 3학년"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "No. 2703", "ko": "2703번"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "stranger", "ko": "권한 없는 사용자"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "age: −5", "ko": "나이: −5"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "2 at once", "ko": "동시에 2건"}, "color": "blue"},
+    {"id": "t6_1", "label": "SELECT", "color": "orange"},
+    {"id": "t6_2", "label": "UPDATE", "color": "red"},
+    {"id": "t6_3", "label": {"en": "changes", "ko": "변경 내용"}, "color": "green"},
+    {"id": "t6_4", "label": {"en": "changes", "ko": "변경 내용"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -45,8 +63,34 @@
       ],
       "key": {"en": "Definition, manipulation, control", "ko": "정의, 조작, 제어"},
       "metrics": {"key": {"en": "Functions", "ko": "기능"}},
-      "show": ["s1a", "s1b", "s1c"],
-      "frames": [{"notes": {"s1a": "DDL"}}, {"notes": {"s1a": "DDL", "s1b": "DML"}}, {"notes": {"s1a": "DDL", "s1b": "DML", "s1c": "DCL"}}]
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "DDL"},
+          "labels": {"t1_1": {"en": "structure", "ko": "구조"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": "DDL", "s1b": "DML"},
+          "labels": {"t1_1": {"en": "structure", "ko": "구조"}, "t1_2": {"en": "contents", "ko": "내용"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": "DDL", "s1b": "DML", "s1c": "DCL"},
+          "labels": {
+            "t1_1": {"en": "structure", "ko": "구조"},
+            "t1_2": {"en": "contents", "ko": "내용"},
+            "t1_3": {"en": "permission", "ko": "권한"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Definition", "ko": "정의"},
@@ -109,17 +153,41 @@
       ],
       "key": {"en": "The frame stays, contents change", "ko": "틀은 그대로, 내용이 바뀐다"},
       "metrics": {"key": "DML"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_front"],
+      "flows": [
+        {"from": "s4a", "to": "n4_front", "color": "green"},
+        {"from": "s4b", "to": "n4_front", "color": "blue"},
+        {"from": "n4_front", "to": "s4b", "color": "blue"},
+        {"from": "s4c", "to": "n4_front", "color": "orange"},
+        {"from": "s4d", "to": "n4_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "add", "ko": "추가"}}},
-        {"notes": {"s4a": {"en": "add", "ko": "추가"}, "s4b": {"en": "find", "ko": "검색"}}},
-        {"notes": {"s4a": {"en": "add", "ko": "추가"}, "s4b": {"en": "find", "ko": "검색"}, "s4c": {"en": "change", "ko": "수정"}}},
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]}},
         {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
+          "labels": {"t4_1": {"en": "+ 1 row", "ko": "+ 1행"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.5999999999999996], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
+          "labels": {"t4_1": {"en": "+ 1 row", "ko": "+ 1행"}, "t4_2": {"en": "2 rows", "ko": "2행"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_front", 5.2], "t4_4": ["s4d", 0]},
+          "labels": {"t4_1": {"en": "+ 1 row", "ko": "+ 1행"}, "t4_2": {"en": "2 rows", "ko": "2행"}, "t4_3": {"en": "grade 3", "ko": "3학년"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_front", 5.2], "t4_4": ["n4_front", 7.8]},
           "notes": {
             "s4a": {"en": "add", "ko": "추가"},
             "s4b": {"en": "find", "ko": "검색"},
             "s4c": {"en": "change", "ko": "수정"},
             "s4d": {"en": "remove", "ko": "삭제"}
+          },
+          "labels": {
+            "t4_1": {"en": "+ 1 row", "ko": "+ 1행"},
+            "t4_2": {"en": "2 rows", "ko": "2행"},
+            "t4_3": {"en": "grade 3", "ko": "3학년"},
+            "t4_4": {"en": "− 1 row", "ko": "− 1행"}
           }
         }
       ]
@@ -134,12 +202,32 @@
       ],
       "key": {"en": "Security, integrity, concurrency", "ko": "보안, 무결성, 병행 제어"},
       "metrics": {"key": {"en": "Control", "ko": "제어"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "red"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "who", "ko": "누가"}}},
-        {"notes": {"s5a": {"en": "who", "ko": "누가"}, "s5b": {"en": "correct", "ko": "정확한 값"}}},
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
         {
-          "notes": {"s5a": {"en": "who", "ko": "누가"}, "s5b": {"en": "correct", "ko": "정확한 값"}, "s5c": {"en": "together", "ko": "동시에"}}
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "who", "ko": "누가"}},
+          "labels": {"t5_1": {"en": "blocked", "ko": "거부"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "who", "ko": "누가"}, "s5b": {"en": "correct", "ko": "정확한 값"}},
+          "labels": {"t5_1": {"en": "blocked", "ko": "거부"}, "t5_2": {"en": "rejected", "ko": "거부"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": {"en": "who", "ko": "누가"}, "s5b": {"en": "correct", "ko": "정확한 값"}, "s5c": {"en": "together", "ko": "동시에"}},
+          "labels": {
+            "t5_1": {"en": "blocked", "ko": "거부"},
+            "t5_2": {"en": "rejected", "ko": "거부"},
+            "t5_3": {"en": "one by one", "ko": "차례대로"}
+          }
         }
       ]
     },
@@ -152,16 +240,51 @@
           "en": "GRANT SELECT ON student TO user1; gives a permission, and REVOKE UPDATE ON student FROM user1; takes one back.",
           "ko": "GRANT SELECT ON 학생 TO user1; 은 권한을 주고, REVOKE UPDATE ON 학생 FROM user1; 은 권한을 거둔다."
         },
-        {"en": "COMMIT confirms the work, and ROLLBACK cancels it.", "ko": "COMMIT은 작업을 확정하고, ROLLBACK은 취소한다."}
+        {
+          "en": "COMMIT confirms the work, and ROLLBACK cancels it. COMMIT and ROLLBACK are sometimes grouped separately as TCL.",
+          "ko": "COMMIT은 작업을 확정하고, ROLLBACK은 취소한다. COMMIT과 ROLLBACK은 TCL로 따로 나누기도 한다."
+        }
       ],
       "key": "GRANT … TO, REVOKE … FROM",
       "metrics": {"key": "DCL"},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "green"},
+        {"from": "n6_src", "to": "s6b", "color": "red"},
+        {"from": "n6_src", "to": "s6c", "color": "blue"},
+        {"from": "n6_src", "to": "s6d", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s6a": "TO"}},
-        {"notes": {"s6a": "TO", "s6b": "FROM"}},
-        {"notes": {"s6a": "TO", "s6b": "FROM", "s6c": {"en": "confirm", "ko": "확정"}}},
-        {"notes": {"s6a": "TO", "s6b": "FROM", "s6c": {"en": "confirm", "ko": "확정"}, "s6d": {"en": "cancel", "ko": "취소"}}}
+        {"at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75], "t6_4": ["n6_src", 0.75]}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75], "t6_4": ["n6_src", 0.75]},
+          "notes": {"s6a": "TO"},
+          "labels": {"t6_1": {"en": "user1 can read", "ko": "user1 조회 가능"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.75], "t6_4": ["n6_src", 0.75]},
+          "notes": {"s6a": "TO", "s6b": "FROM"},
+          "labels": {"t6_1": {"en": "user1 can read", "ko": "user1 조회 가능"}, "t6_2": {"en": "user1 cannot edit", "ko": "user1 수정 불가"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 0.75]},
+          "notes": {"s6a": "TO", "s6b": "FROM", "s6c": {"en": "confirm", "ko": "확정"}},
+          "labels": {
+            "t6_1": {"en": "user1 can read", "ko": "user1 조회 가능"},
+            "t6_2": {"en": "user1 cannot edit", "ko": "user1 수정 불가"},
+            "t6_3": {"en": "kept", "ko": "저장됨"}
+          }
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
+          "notes": {"s6a": "TO", "s6b": "FROM", "s6c": {"en": "confirm", "ko": "확정"}, "s6d": {"en": "cancel", "ko": "취소"}},
+          "labels": {
+            "t6_1": {"en": "user1 can read", "ko": "user1 조회 가능"},
+            "t6_2": {"en": "user1 cannot edit", "ko": "user1 수정 불가"},
+            "t6_3": {"en": "kept", "ko": "저장됨"},
+            "t6_4": {"en": "back as before", "ko": "원래대로"}
+          }
+        }
       ]
     }
   ],

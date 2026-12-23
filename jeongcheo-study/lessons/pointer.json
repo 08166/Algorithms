@@ -18,9 +18,9 @@
     {"id": "a2", "label": "v[2] = 30", "color": "blue", "x": 0.4, "y": 2},
     {"id": "a3", "label": "v[3] = 40", "color": "blue", "x": 3.2, "y": 2},
     {"id": "a4", "label": "v[4] = 50", "color": "blue", "x": 6, "y": 2},
-    {"id": "x1", "label": "*p + 1", "color": "orange", "x": -3.2, "y": 1.8},
-    {"id": "x2", "label": "*(p + 1)", "color": "green", "x": 0, "y": 1.8},
-    {"id": "x3", "label": "(*p)++", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "x1", "label": "*p + 1", "color": "orange", "x": -2.6, "y": 2},
+    {"id": "x2", "label": "*(p + 1)", "color": "green", "x": 0.0, "y": 2},
+    {"id": "x3", "label": "(*p)++", "color": "red", "x": 2.6, "y": 2},
     {"id": "mx", "label": "main: x", "color": "blue", "x": -2.4, "y": 0},
     {"id": "my", "label": "main: y", "color": "blue", "x": 1.6, "y": 0},
     {"id": "sa", "label": "swap: a", "color": "orange", "x": -2.4, "y": 3.6},
@@ -33,9 +33,33 @@
     {"id": "m12", "label": "6", "color": "green", "x": 2.9999999999999996, "y": 3.6},
     {"id": "w1", "label": "NULL", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "w2", "label": {"en": "Shared", "ko": "공동 참조"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "w3", "label": {"en": "Uninitialized", "ko": "초기화 안 됨"}, "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "w3", "label": {"en": "Uninitialized", "ko": "초기화 안 됨"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n4_v0", "label": "v[0]", "color": "blue", "x": -2.0, "y": 5.6},
+    {"id": "n4_v1", "label": "v[1]", "color": "blue", "x": 2.0, "y": 5.6},
+    {"id": "n5_t", "label": "t", "color": "gray", "x": 0.4, "y": 8.0},
+    {"id": "n7_g", "label": {"en": "No object", "ko": "대상 없음"}, "color": "red", "x": -3.2, "y": 5.4},
+    {"id": "n7_o", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": 0.0, "y": 5.4},
+    {"id": "n7_z", "label": {"en": "Unknown address", "ko": "모르는 주소"}, "color": "red", "x": 3.2, "y": 5.4}
   ],
-  "tokens": [{"id": "t", "label": "p", "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": "p", "color": "orange"},
+    {"id": "t4_1", "label": "10", "color": "blue"},
+    {"id": "t4_2", "label": "20", "color": "blue"},
+    {"id": "t4_3", "label": "10", "color": "orange"},
+    {"id": "t4_4", "label": "20", "color": "green"},
+    {"id": "t4_5", "label": "+1", "color": "red"},
+    {"id": "t5_1", "label": "1", "color": "orange"},
+    {"id": "t5_2", "label": "2", "color": "orange"},
+    {"id": "t5_3", "label": "&x", "color": "blue"},
+    {"id": "t5_4", "label": "&y", "color": "blue"},
+    {"id": "t5_5", "label": "1", "color": "red"},
+    {"id": "t5_6", "label": "2", "color": "green"},
+    {"id": "t5_7", "label": "1", "color": "red"},
+    {"id": "t7_1", "label": "*p", "color": "orange"},
+    {"id": "t7_2", "label": "p", "color": "orange"},
+    {"id": "t7_3", "label": "q", "color": "green"},
+    {"id": "t7_4", "label": "*p", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Address", "ko": "주소"},
@@ -117,21 +141,41 @@
       "title": {"en": "*p + 1 and *(p + 1) are different", "ko": "*p + 1과 *(p + 1)은 다르다"},
       "body": [
         {
-          "en": "* is calculated before +. *p + 1 adds 1 to the value: 10 + 1 = 11. *(p + 1) is the next element, 20.",
-          "ko": "*는 +보다 먼저 계산한다. *p + 1은 값에 1을 더해 11이고, *(p + 1)은 다음 원소인 20이다."
+          "en": "Here p points to v[0], which holds 10, and v[1] holds 20. * is evaluated before +.",
+          "ko": "p는 10이 든 v[0]을 가리키고, v[1]에는 20이 있다. *는 +보다 먼저 계산한다."
         },
-        {
-          "en": "(*p)++ increases the value, and *p++ uses the value and then moves the pointer.",
-          "ko": "(*p)++는 값을 1 늘리고, *p++는 값을 쓴 뒤 포인터를 옮긴다."
-        }
+        {"en": "*p + 1 :: adds 1 to the value: 10 + 1 = 11", "ko": "*p + 1 :: 값에 1을 더한다. 10 + 1 = 11"},
+        {"en": "*(p + 1) :: the next element: v[1] = 20", "ko": "*(p + 1) :: 다음 원소이다. v[1] = 20"},
+        {"en": "(*p)++ :: increases the value by 1: v[0] = 11", "ko": "(*p)++ :: 값을 1 늘린다. v[0] = 11"},
+        {"en": "*p++ :: uses the value, then moves the pointer", "ko": "*p++ :: 값을 쓴 뒤 포인터를 옮긴다"}
       ],
       "key": {"en": "Where are the parentheses?", "ko": "괄호의 위치를 본다"},
       "metrics": {"p": "v"},
-      "show": ["x1", "x2", "x3"],
+      "show": ["x1", "x2", "x3", "n4_v0", "n4_v1"],
+      "flows": [
+        {"from": "n4_v0", "to": "x1", "color": "orange"},
+        {"from": "n4_v1", "to": "x2", "color": "green"},
+        {"from": "x3", "to": "n4_v0", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"x1": "10 + 1 = 11"}},
-        {"notes": {"x1": "10 + 1 = 11", "x2": "v[1] = 20"}},
-        {"notes": {"x1": "10 + 1 = 11", "x2": "v[1] = 20", "x3": "v[0] = 11"}}
+        {"at": {"t4_1": ["n4_v0", 0], "t4_2": ["n4_v1", 0], "t4_3": ["n4_v0", 0], "t4_4": ["n4_v1", 0], "t4_5": ["x3", 0]}},
+        {"at": {"t4_1": ["n4_v0", 0], "t4_2": ["n4_v1", 0], "t4_3": ["n4_v0", 0], "t4_4": ["n4_v1", 0], "t4_5": ["x3", 0]}},
+        {"at": {"t4_1": ["n4_v0", 0], "t4_2": ["n4_v1", 0], "t4_3": ["n4_v0", 0], "t4_4": ["n4_v1", 0], "t4_5": ["x3", 0]}},
+        {
+          "at": {"t4_1": ["n4_v0", 0], "t4_2": ["n4_v1", 0], "t4_3": ["x1", 0], "t4_4": ["n4_v1", 0], "t4_5": ["x3", 0]},
+          "notes": {"x1": "10 + 1 = 11"},
+          "labels": {"t4_3": "11"}
+        },
+        {
+          "at": {"t4_1": ["n4_v0", 0], "t4_2": ["n4_v1", 0], "t4_3": ["x1", 0], "t4_4": ["x2", 0], "t4_5": ["x3", 0]},
+          "notes": {"x1": "10 + 1 = 11", "x2": "v[1] = 20"},
+          "labels": {"t4_3": "11"}
+        },
+        {
+          "at": {"t4_2": ["n4_v1", 0], "t4_3": ["x1", 0], "t4_4": ["x2", 0], "t4_5": ["n4_v0", 0]},
+          "notes": {"x1": "10 + 1 = 11", "x2": "v[1] = 20", "n4_v0": "10 → 11", "x3": "v[0] = 11"},
+          "labels": {"t4_3": "11", "t4_5": "11"}
+        }
       ]
     },
     {
@@ -150,13 +194,85 @@
       ],
       "key": {"en": "Pass & to change the original.", "ko": "원본을 바꾸려면 &로 넘긴다"},
       "metrics": {},
-      "show": ["mx", "my", "sa", "sb"],
-      "flows": [{"from": "sa", "to": "mx", "color": "orange"}, {"from": "sb", "to": "my", "color": "orange"}],
+      "show": ["mx", "my", "sa", "sb", "n5_t"],
+      "flows": [
+        {"from": "sa", "to": "mx", "color": "orange"},
+        {"from": "sb", "to": "my", "color": "orange"},
+        {"from": "mx", "to": "sa", "color": "orange"},
+        {"from": "my", "to": "sb", "color": "orange"},
+        {"from": "sa", "to": "n5_t", "color": "orange"},
+        {"from": "my", "to": "sa", "color": "orange"},
+        {"from": "n5_t", "to": "sb", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"mx": "1", "my": "2", "sa": "&x", "sb": "&y"}},
-        {"notes": {"mx": "1", "my": "2", "sa": "t = *a"}},
-        {"notes": {"mx": "x = 2", "my": "2", "sa": "*a = *b"}},
-        {"notes": {"mx": "x = 2", "my": "y = 1", "sb": "*b = t"}}
+        {
+          "at": {
+            "t5_1": ["mx", 0],
+            "t5_2": ["my", 0],
+            "t5_3": ["mx", 0.9],
+            "t5_4": ["my", 0.9],
+            "t5_5": ["mx", 0],
+            "t5_6": ["my", 0],
+            "t5_7": ["n5_t", 0]
+          },
+          "notes": {"mx": "1", "my": "2"}
+        },
+        {
+          "at": {
+            "t5_1": ["mx", 0],
+            "t5_2": ["my", 0],
+            "t5_3": ["mx", 0.9],
+            "t5_4": ["my", 0.9],
+            "t5_5": ["mx", 0],
+            "t5_6": ["my", 0],
+            "t5_7": ["n5_t", 0]
+          },
+          "notes": {"mx": "1", "my": "2"}
+        },
+        {
+          "at": {
+            "t5_1": ["mx", 0],
+            "t5_2": ["my", 0],
+            "t5_3": ["sa", 0],
+            "t5_4": ["sb", 0],
+            "t5_5": ["mx", 0],
+            "t5_6": ["my", 0],
+            "t5_7": ["n5_t", 0]
+          },
+          "notes": {"mx": "1", "my": "2"}
+        },
+        {
+          "at": {
+            "t5_1": ["mx", 0],
+            "t5_2": ["my", 0],
+            "t5_3": ["sa", 0],
+            "t5_4": ["sb", 0],
+            "t5_5": ["sa", 0.9],
+            "t5_6": ["my", 0],
+            "t5_7": ["n5_t", 0]
+          },
+          "notes": {"mx": "1", "my": "2", "sa": "t = *a"}
+        },
+        {
+          "at": {
+            "t5_1": ["mx", 0],
+            "t5_2": ["my", 0],
+            "t5_3": ["sa", 0],
+            "t5_4": ["sb", 0],
+            "t5_5": ["n5_t", 0],
+            "t5_6": ["sa", 0.9],
+            "t5_7": ["n5_t", 0]
+          },
+          "notes": {"mx": "1", "my": "2", "sa": "*a = *b", "n5_t": "1"}
+        },
+        {
+          "at": {"t5_2": ["my", 0], "t5_3": ["sa", 0], "t5_4": ["sb", 0], "t5_5": ["n5_t", 0], "t5_6": ["mx", 0], "t5_7": ["sb", 0.9]},
+          "notes": {"mx": "x = 2", "my": "2", "sa": "*a = *b", "n5_t": "1", "sb": "*b = t"}
+        },
+        {
+          "at": {"t5_3": ["sa", 0], "t5_4": ["sb", 0], "t5_5": ["n5_t", 0], "t5_6": ["mx", 0], "t5_7": ["my", 0]},
+          "notes": {"mx": "x = 2", "my": "y = 1", "sa": "*a = *b", "n5_t": "1", "sb": "*b = t"}
+        }
       ]
     },
     {
@@ -193,26 +309,46 @@
       "kind": "recap",
       "title": {"en": "What to be careful about", "ko": "포인터를 쓸 때 주의할 점"},
       "body": [
+        {"en": "NULL :: points to nothing. Do not dereference it with *", "ko": "NULL :: 아무것도 가리키지 않는다. *로 참조하면 안 된다"},
         {
-          "en": "NULL means the pointer points to nothing, and *NULL must not be used. An uninitialized pointer holds a garbage address.",
-          "ko": "NULL은 아무것도 가리키지 않는다는 뜻이며 *로 참조하면 안 된다. 초기화하지 않은 포인터에는 쓰레기 주소가 들어 있다."
+          "en": "Shared target :: two pointers to one object. A change through one is seen through the other",
+          "ko": "공동 참조 :: 두 포인터가 같은 객체를 가리킨다. 한쪽에서 바꾼 값이 다른 쪽에도 보인다"
         },
-        {
-          "en": "If two pointers point to the same object, a change through one is seen by the other. Java does not provide pointer operators.",
-          "ko": "두 포인터가 같은 객체를 가리키면 한쪽에서 바꾼 값이 다른 쪽에도 보인다. Java는 포인터 연산자를 제공하지 않는다."
-        }
+        {"en": "Not initialized :: holds a garbage address", "ko": "초기화 안 됨 :: 쓰레기 주소가 들어 있다"},
+        {"en": "Java does not provide pointer operators.", "ko": "Java는 포인터 연산자를 제공하지 않는다."}
       ],
       "key": {"en": "Initialize, and check for NULL.", "ko": "초기화하고 NULL인지 확인한다"},
       "metrics": {},
-      "show": ["w1", "w2", "w3"],
+      "show": ["w1", "w2", "w3", "n7_g", "n7_o", "n7_z"],
+      "flows": [
+        {"from": "w1", "to": "n7_g", "color": "red"},
+        {"from": "w2", "to": "n7_o", "color": "blue"},
+        {"from": "w3", "to": "n7_z", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"w1": {"en": "nothing", "ko": "대상 없음"}}},
-        {"notes": {"w1": {"en": "nothing", "ko": "대상 없음"}, "w2": {"en": "side effects", "ko": "부작용"}}},
+        {"at": {"t7_1": ["w1", 0], "t7_2": ["w2", -0.45], "t7_3": ["w2", 0.45], "t7_4": ["w3", 0]}},
         {
+          "at": {"t7_1": ["n7_g", 0], "t7_2": ["w2", -0.45], "t7_3": ["w2", 0.45], "t7_4": ["w3", 0]},
+          "labels": {"t7_1": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t7_1": ["n7_g", 0], "t7_2": ["n7_o", 0], "t7_3": ["n7_o", 0], "t7_4": ["w3", 0]},
+          "notes": {"n7_o": {"en": "seen by both", "ko": "양쪽에 보임"}},
+          "labels": {"t7_1": {"en": "error", "ko": "오류"}, "t7_2": {"en": "changed", "ko": "값 변경"}, "t7_3": {"en": "changed", "ko": "값 변경"}}
+        },
+        {
+          "at": {"t7_1": ["n7_g", 0], "t7_2": ["n7_o", 0], "t7_3": ["n7_o", 0], "t7_4": ["n7_z", 0]},
           "notes": {
+            "n7_o": {"en": "seen by both", "ko": "양쪽에 보임"},
             "w1": {"en": "nothing", "ko": "대상 없음"},
             "w2": {"en": "side effects", "ko": "부작용"},
             "w3": {"en": "garbage address", "ko": "쓰레기 주소"}
+          },
+          "labels": {
+            "t7_1": {"en": "error", "ko": "오류"},
+            "t7_2": {"en": "changed", "ko": "값 변경"},
+            "t7_3": {"en": "changed", "ko": "값 변경"},
+            "t7_4": {"en": "error", "ko": "오류"}
           }
         }
       ]

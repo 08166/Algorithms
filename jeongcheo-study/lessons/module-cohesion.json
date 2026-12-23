@@ -24,7 +24,8 @@
     {"id": "sv", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 0.5, "y": -1.5},
     {"id": "k1", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "green", "x": -2, "y": 3},
     {"id": "k2", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "green", "x": 0.8, "y": 3},
-    {"id": "k3", "label": {"en": "Client 100", "ko": "클라이언트 100"}, "color": "green", "x": 3.6, "y": 3}
+    {"id": "k3", "label": {"en": "Client 100", "ko": "클라이언트 100"}, "color": "green", "x": 3.6, "y": 3},
+    {"id": "n8_m", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": 6.0}
   ],
   "tokens": [
     {"id": "d", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
@@ -33,7 +34,17 @@
     {"id": "d2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "d3", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "n2", "label": "09:00", "color": "red"},
-    {"id": "n3", "label": "09:00", "color": "red"}
+    {"id": "n3", "label": "09:00", "color": "red"},
+    {"id": "t1_1", "label": {"en": "price", "ko": "가격"}, "color": "orange"},
+    {"id": "t2_1", "label": "9", "color": "orange"},
+    {"id": "t2_2", "label": {"en": "guess", "ko": "추측값"}, "color": "green"},
+    {"id": "t5_1", "label": "1", "color": "orange"},
+    {"id": "t8_1", "label": {"en": "print", "ko": "인쇄"}, "color": "orange"},
+    {"id": "t8_2", "label": {"en": "add", "ko": "덧셈"}, "color": "green"},
+    {"id": "t8_3", "label": {"en": "send mail", "ko": "메일"}, "color": "blue"},
+    {"id": "t9_1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t9_2", "label": {"en": "request", "ko": "요청"}, "color": "green"},
+    {"id": "t9_3", "label": {"en": "request", "ko": "요청"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -57,7 +68,19 @@
       "metrics": {},
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "gray"}, {"from": "e2", "to": "e3", "color": "gray"}],
-      "frames": [{"notes": {"e2": {"en": "related?", "ko": "관련이 있는가?"}}}]
+      "frames": [
+        {"at": {"t1_1": ["e1", 0]}},
+        {
+          "at": {"t1_1": ["e2", 0]},
+          "notes": {"e2": {"en": "related?", "ko": "관련이 있는가?"}},
+          "labels": {"t1_1": {"en": "+ tax", "ko": "+ 세금"}}
+        },
+        {
+          "at": {"t1_1": ["e3", 0]},
+          "notes": {"e2": {"en": "related?", "ko": "관련이 있는가?"}, "e3": {"en": "all for one result: high", "ko": "모두 한 결과를 위해: 높음"}},
+          "labels": {"t1_1": {"en": "total", "ko": "합계"}}
+        }
+      ]
     },
     {
       "short": {"en": "Functional", "ko": "기능적"},
@@ -78,7 +101,15 @@
       },
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "green"}, {"from": "e3", "to": "e2", "color": "green"}],
-      "frames": [{"notes": {"e2": {"en": "one purpose", "ko": "하나의 목적"}}}]
+      "frames": [
+        {"at": {"t2_1": ["e1", 0], "t2_2": ["e3", 0]}},
+        {"at": {"t2_1": ["e2", -0.45], "t2_2": ["e3", 0]}, "notes": {"e2": {"en": "one purpose", "ko": "하나의 목적"}}},
+        {
+          "at": {"t2_1": ["e2", -0.45], "t2_2": ["e2", 0.45]},
+          "notes": {"e2": {"en": "one goal: the square root", "ko": "하나의 목적: 제곱근"}},
+          "labels": {"t2_2": "√9 = 3"}
+        }
+      ]
     },
     {
       "short": {"en": "Sequential", "ko": "순차적"},
@@ -154,7 +185,15 @@
       "metrics": {"rank": {"en": "4 Procedural", "ko": "4 절차적"}, "why": {"en": "Order", "ko": "실행 순서"}, "q": {"en": "Fair", "ko": "보통"}},
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "gray"}, {"from": "e2", "to": "e3", "color": "gray"}],
-      "frames": [{"notes": {"e1": "1"}}, {"notes": {"e1": "1", "e2": "2"}}, {"notes": {"e1": "1", "e2": "2", "e3": "3"}}]
+      "frames": [
+        {"at": {"t5_1": ["e1", 0]}, "labels": {"t5_1": {"en": "right?", "ko": "권한 확인"}}},
+        {"at": {"t5_1": ["e2", 0]}, "notes": {"e2": "2"}, "labels": {"t5_1": {"en": "open", "ko": "파일 열기"}}},
+        {
+          "at": {"t5_1": ["e3", 0]},
+          "notes": {"e2": "2", "e3": {"en": "only the order is shared", "ko": "순서만 이어짐"}, "e1": "1"},
+          "labels": {"t5_1": {"en": "close", "ko": "파일 닫기"}}
+        }
+      ]
     },
     {
       "short": {"en": "Temporal", "ko": "시간적"},
@@ -233,8 +272,21 @@
         "why": {"en": "No reason", "ko": "이유 없음"},
         "q": {"en": "Worst", "ko": "가장 나쁨"}
       },
-      "show": ["e1", "e2", "e3"],
-      "frames": [{"notes": {"e1": "?", "e2": "?", "e3": "?"}}]
+      "show": ["e1", "e2", "e3", "n8_m"],
+      "flows": [
+        {"from": "e1", "to": "n8_m", "color": "green"},
+        {"from": "e2", "to": "n8_m", "color": "orange"},
+        {"from": "e3", "to": "n8_m", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["e1", 0], "t8_2": ["e2", 0], "t8_3": ["e3", 0]}},
+        {"at": {"t8_1": ["n8_m", -0.75], "t8_2": ["e2", 0], "t8_3": ["e3", 0]}},
+        {"at": {"t8_1": ["n8_m", -0.75], "t8_2": ["n8_m", 0], "t8_3": ["e3", 0]}},
+        {
+          "at": {"t8_1": ["n8_m", -0.75], "t8_2": ["n8_m", 0], "t8_3": ["n8_m", 0.75]},
+          "notes": {"n8_m": {"en": "no reason to be together", "ko": "모일 이유가 없음"}, "e1": "?", "e2": "?", "e3": "?"}
+        }
+      ]
     },
     {
       "short": {"en": "Component", "ko": "컴포넌트"},
@@ -259,8 +311,16 @@
         {"from": "k3", "to": "sv", "color": "green"}
       ],
       "frames": [
-        {"notes": {"sv": {"en": "module 1", "ko": "모듈 1"}, "k2": {"en": "module 2", "ko": "모듈 2"}}},
-        {"notes": {"sv": {"en": "1 + 100 = 101 components", "ko": "컴포넌트 1 + 100 = 101개"}}}
+        {"at": {"t9_1": ["k1", 0], "t9_2": ["k2", 0], "t9_3": ["k3", 0]}},
+        {"at": {"t9_1": ["sv", 0], "t9_2": ["k2", 0], "t9_3": ["k3", 0]}, "notes": {"sv": {"en": "module 1", "ko": "모듈 1"}}},
+        {
+          "at": {"t9_1": ["sv", 0], "t9_2": ["sv", 0], "t9_3": ["k3", 0]},
+          "notes": {"sv": {"en": "1 + 100 = 101 components", "ko": "컴포넌트 1 + 100 = 101개"}}
+        },
+        {
+          "at": {"t9_1": ["sv", 0], "t9_2": ["sv", 0], "t9_3": ["sv", 0]},
+          "notes": {"sv": {"en": "1 + 100 = 101 components", "ko": "컴포넌트 1 + 100 = 101개"}, "k2": {"en": "module 2", "ko": "모듈 2"}}
+        }
       ]
     }
   ],

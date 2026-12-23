@@ -13,27 +13,42 @@
     {"id": "s1a", "label": {"en": "Seoul", "ko": "서울"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Daejeon", "ko": "대전"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Busan", "ko": "부산"}, "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": {"en": "Directed", "ko": "방향"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": {"en": "Undirected", "ko": "무방향"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": {"en": "Weighted", "ko": "가중치"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": {"en": "Complete", "ko": "완전"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Directed", "ko": "방향"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": {"en": "Undirected", "ko": "무방향"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": {"en": "Weighted", "ko": "가중치"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": {"en": "Complete", "ko": "완전"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "s3a", "label": {"en": "Directed", "ko": "방향"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s3b", "label": {"en": "Undirected", "ko": "무방향"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s4a", "label": "A", "color": "blue", "x": -4, "y": 2},
     {"id": "s4b", "label": "B", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s4c", "label": "C", "color": "blue", "x": 1.6, "y": 2},
     {"id": "s4d", "label": "D", "color": "blue", "x": 4.4, "y": 2},
-    {"id": "s5a", "label": {"en": "Edges E", "ko": "간선 E"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s5b", "label": {"en": "Nodes N", "ko": "노드 N"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": "V(G)", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": {"en": "Path", "ko": "최단 경로"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": {"en": "Flow", "ko": "최대 유량"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": "DFS", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": "BFS", "color": "purple", "x": 3.8, "y": 1.5}
+    {"id": "s5a", "label": {"en": "Edges E", "ko": "간선 E"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s5b", "label": {"en": "Nodes N", "ko": "노드 N"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s5c", "label": "V(G)", "color": "green", "x": 0.0, "y": 5.0},
+    {"id": "s6a", "label": {"en": "Path", "ko": "최단 경로"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": {"en": "Flow", "ko": "최대 유량"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": "DFS", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": "BFS", "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n2_src", "label": {"en": "Roads", "ko": "도로"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n3_src", "label": {"en": "6 vertices", "ko": "정점 6개"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Graph", "ko": "그래프"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "train", "ko": "열차"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "road", "ko": "도로"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "road", "ko": "도로"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "one-way", "ko": "일방통행"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "two-way", "ko": "양방향"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "toll", "ko": "통행료"}, "color": "red"},
+    {"id": "t2_4", "label": {"en": "every pair", "ko": "모든 쌍"}, "color": "blue"},
+    {"id": "t3_1", "label": {"en": "each to 5 others", "ko": "각각 나머지 5개로"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "one per pair", "ko": "한 쌍에 하나"}, "color": "green"},
+    {"id": "t5_1", "label": "18", "color": "orange"},
+    {"id": "t5_2", "label": "− 12", "color": "green"},
+    {"id": "t6_1", "label": "A → E?", "color": "orange"},
+    {"id": "t6_2", "label": {"en": "water pipes", "ko": "수도관"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "go deep", "ko": "끝까지 먼저"}, "color": "blue"},
+    {"id": "t6_4", "label": {"en": "go wide", "ko": "가까운 곳 먼저"}, "color": "red"}
   ],
   "steps": [
     {
@@ -73,20 +88,39 @@
       ],
       "key": {"en": "One-way street = directed", "ko": "일방통행 = 방향 그래프"},
       "metrics": {"k": {"en": "edge", "ko": "간선"}},
-      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "show": ["s2a", "s2b", "s2c", "s2d", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "blue"},
+        {"from": "n2_src", "to": "s2b", "color": "green"},
+        {"from": "n2_src", "to": "s2c", "color": "orange"},
+        {"from": "n2_src", "to": "s2d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "one way", "ko": "한쪽"}}},
-        {"notes": {"s2a": {"en": "one way", "ko": "한쪽"}, "s2b": {"en": "both ways", "ko": "양쪽"}}},
+        {"at": {"t2_1": ["n2_src", -1.12], "t2_2": ["n2_src", -0.38], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]}},
         {
-          "notes": {"s2a": {"en": "one way", "ko": "한쪽"}, "s2b": {"en": "both ways", "ko": "양쪽"}, "s2c": {"en": "cost", "ko": "비용"}}
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", -0.38], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]},
+          "notes": {"s2a": {"en": "one way", "ko": "한쪽"}},
+          "labels": {"t2_1": {"en": "A → B only", "ko": "A → B만"}}
         },
         {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]},
+          "notes": {"s2a": {"en": "one way", "ko": "한쪽"}, "s2b": {"en": "both ways", "ko": "양쪽"}},
+          "labels": {"t2_1": {"en": "A → B only", "ko": "A → B만"}, "t2_2": "A → B, B → A"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0], "t2_4": ["n2_src", 1.12]},
+          "notes": {"s2a": {"en": "one way", "ko": "한쪽"}, "s2b": {"en": "both ways", "ko": "양쪽"}, "s2c": {"en": "cost", "ko": "비용"}},
+          "labels": {"t2_1": {"en": "A → B only", "ko": "A → B만"}, "t2_2": "A → B, B → A", "t2_3": "A → B: 5"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0], "t2_4": ["s2d", 0]},
           "notes": {
             "s2a": {"en": "one way", "ko": "한쪽"},
             "s2b": {"en": "both ways", "ko": "양쪽"},
             "s2c": {"en": "cost", "ko": "비용"},
             "s2d": {"en": "all", "ko": "모두 연결"}
-          }
+          },
+          "labels": {"t2_1": {"en": "A → B only", "ko": "A → B만"}, "t2_2": "A → B, B → A", "t2_3": "A → B: 5", "t2_4": "AB, BC, CA"}
         }
       ]
     },
@@ -103,8 +137,17 @@
       ],
       "key": "n = 6: 30, 15",
       "metrics": {"key": {"en": "Maximum", "ko": "최대"}},
-      "show": ["s3a", "s3b"],
-      "frames": [{"notes": {"s3a": "6 × 5 = 30"}}, {"notes": {"s3a": "6 × 5 = 30", "s3b": "30 ÷ 2 = 15"}}]
+      "show": ["s3a", "s3b", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "s3a", "color": "blue"}, {"from": "n3_src", "to": "s3b", "color": "green"}],
+      "frames": [
+        {"at": {"t3_1": ["n3_src", -0.45], "t3_2": ["n3_src", 0.45]}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0.45]}, "notes": {"s3a": "6 × 5 = 30"}, "labels": {"t3_1": "30"}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]},
+          "notes": {"s3a": "6 × 5 = 30", "s3b": "30 ÷ 2 = 15"},
+          "labels": {"t3_1": "30", "t3_2": "15"}
+        }
+      ]
     },
     {
       "short": {"en": "Spanning tree", "ko": "신장 트리"},
@@ -149,7 +192,12 @@
       "key": "18 − 12 + 2 = 8",
       "metrics": {"key": "V(G)"},
       "show": ["s5a", "s5b", "s5c"],
-      "frames": [{"notes": {"s5a": "18"}}, {"notes": {"s5a": "18", "s5b": "12"}}, {"notes": {"s5a": "18", "s5b": "12", "s5c": "8"}}]
+      "flows": [{"from": "s5a", "to": "s5c", "color": "green"}, {"from": "s5b", "to": "s5c", "color": "green"}],
+      "frames": [
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]}},
+        {"at": {"t5_1": ["s5c", 0], "t5_2": ["s5b", 0]}, "notes": {"s5c": "8"}},
+        {"at": {"t5_2": ["s5c", 0]}, "notes": {"s5c": "8", "s5a": "18", "s5b": "12"}, "labels": {"t5_2": "18 − 12 + 2 = 8"}}
+      ]
     },
     {
       "short": {"en": "Uses", "ko": "응용"},
@@ -164,19 +212,47 @@
       ],
       "key": {"en": "DFS: stack, BFS: queue", "ko": "DFS는 스택, BFS는 큐"},
       "metrics": {"k": {"en": "algorithm", "ko": "알고리즘"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "orange"},
+        {"from": "n6_src", "to": "s6c", "color": "green"},
+        {"from": "n6_src", "to": "s6d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}}},
-        {"notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}, "s6b": {"en": "min cut", "ko": "최소 컷"}}},
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
         {
-          "notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}, "s6b": {"en": "min cut", "ko": "최소 컷"}, "s6c": {"en": "stack", "ko": "스택"}}
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}},
+          "labels": {"t6_1": {"en": "shortest: 7", "ko": "가장 짧은 길: 7"}}
         },
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}, "s6b": {"en": "min cut", "ko": "최소 컷"}},
+          "labels": {"t6_1": {"en": "shortest: 7", "ko": "가장 짧은 길: 7"}, "t6_2": {"en": "most per second", "ko": "초당 최대량"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "Dijkstra", "ko": "다익스트라"}, "s6b": {"en": "min cut", "ko": "최소 컷"}, "s6c": {"en": "stack", "ko": "스택"}},
+          "labels": {
+            "t6_1": {"en": "shortest: 7", "ko": "가장 짧은 길: 7"},
+            "t6_2": {"en": "most per second", "ko": "초당 최대량"},
+            "t6_3": "A, B, D, C"
+          }
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
           "notes": {
             "s6a": {"en": "Dijkstra", "ko": "다익스트라"},
             "s6b": {"en": "min cut", "ko": "최소 컷"},
             "s6c": {"en": "stack", "ko": "스택"},
             "s6d": {"en": "queue", "ko": "큐"}
+          },
+          "labels": {
+            "t6_1": {"en": "shortest: 7", "ko": "가장 짧은 길: 7"},
+            "t6_2": {"en": "most per second", "ko": "초당 최대량"},
+            "t6_3": "A, B, D, C",
+            "t6_4": "A, B, C, D"
           }
         }
       ]

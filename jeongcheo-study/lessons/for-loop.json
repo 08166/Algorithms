@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "int i = 1", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s1b", "label": "i <= 5", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": "i++", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s1a", "label": "int i = 1", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s1b", "label": "i <= 5", "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s1c", "label": "i++", "color": "purple", "x": 2.6, "y": 2},
     {"id": "s2a", "label": {"en": "Init", "ko": "초기식"}, "color": "blue", "x": 1.5, "y": -3.2},
     {"id": "s2b", "label": {"en": "Condition", "ko": "조건식"}, "color": "orange", "x": 1.5, "y": 0},
     {"id": "s2c", "label": {"en": "Step", "ko": "증감식"}, "color": "purple", "x": -2, "y": 3.5},
@@ -27,11 +27,22 @@
     {"id": "s5a", "label": "\"red\"", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "\"green\"", "color": "green", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "\"blue\"", "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": {"en": "Outer 3", "ko": "바깥 3번"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s6b", "label": {"en": "Inner 3", "ko": "안쪽 3번"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": {"en": "Body", "ko": "본문"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s6a", "label": {"en": "Outer 3", "ko": "바깥 3번"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s6b", "label": {"en": "Inner 3", "ko": "안쪽 3번"}, "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s6c", "label": {"en": "Body", "ko": "본문"}, "color": "green", "x": 2.6, "y": 2},
+    {"id": "n1_b", "label": {"en": "Body", "ko": "본문"}, "color": "blue", "x": 2.6, "y": 5.4}
   ],
-  "tokens": [{"id": "t1", "label": "i", "color": "orange"}, {"id": "t2", "label": "c", "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "i", "color": "orange"},
+    {"id": "t2", "label": "c", "color": "orange"},
+    {"id": "t1_1", "label": "i = 1", "color": "orange"},
+    {"id": "t6_1", "label": "i = 1", "color": "orange"},
+    {"id": "t6_2", "label": "j = 1, 2, 3", "color": "green"},
+    {"id": "t6_3", "label": "i = 2", "color": "orange"},
+    {"id": "t6_4", "label": "j = 1, 2, 3", "color": "green"},
+    {"id": "t6_5", "label": "i = 3", "color": "orange"},
+    {"id": "t6_6", "label": "j = 1, 2, 3", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Structure", "ko": "구조"},
@@ -49,16 +60,40 @@
       ],
       "key": "for (int i = 1; i <= 5; i++)",
       "metrics": {"key": "for"},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_b"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "orange"},
+        {"from": "s1b", "to": "n1_b", "color": "blue"},
+        {"from": "n1_b", "to": "s1c", "color": "purple"},
+        {"from": "s1c", "to": "s1b", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "once", "ko": "한 번"}}},
-        {"notes": {"s1a": {"en": "once", "ko": "한 번"}, "s1b": {"en": "before body", "ko": "본문 전"}}},
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "before body", "ko": "본문 전"}}, "labels": {"t1_1": "1 <= 5"}},
+        {"at": {"t1_1": ["n1_b", 0]}, "notes": {"s1b": {"en": "before body", "ko": "본문 전"}}},
         {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "before body", "ko": "본문 전"}, "s1c": {"en": "after body", "ko": "본문 후"}},
+          "labels": {"t1_1": "i = 2"}
+        },
+        {
+          "at": {"t1_1": ["s1b", 0]},
+          "notes": {"s1b": {"en": "before body", "ko": "본문 전"}, "s1c": {"en": "after body", "ko": "본문 후"}},
+          "labels": {"t1_1": "2 <= 5"}
+        },
+        {
+          "at": {"t1_1": ["n1_b", 0]},
+          "notes": {"s1b": {"en": "before body", "ko": "본문 전"}, "s1c": {"en": "after body", "ko": "본문 후"}},
+          "labels": {"t1_1": "i = 2"}
+        },
+        {
+          "at": {"t1_1": ["s1c", 0]},
           "notes": {
-            "s1a": {"en": "once", "ko": "한 번"},
             "s1b": {"en": "before body", "ko": "본문 전"},
-            "s1c": {"en": "after body", "ko": "본문 후"}
-          }
+            "s1c": {"en": "after body", "ko": "본문 후"},
+            "s1a": {"en": "once", "ko": "한 번"}
+          },
+          "labels": {"t1_1": "i = 3"}
         }
       ]
     },
@@ -188,10 +223,38 @@
       "key": {"en": "break: the innermost loop only", "ko": "break는 가장 안쪽 반복문만"},
       "metrics": {"k": "i, j"},
       "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6b", "to": "s6c", "color": "green"}],
       "frames": [
-        {"notes": {"s6a": "i = 1, 2, 3"}},
-        {"notes": {"s6a": "i = 1, 2, 3", "s6b": "j = 1, 2, 3"}},
-        {"notes": {"s6a": "i = 1, 2, 3", "s6b": "j = 1, 2, 3", "s6c": "3 x 3 = 9"}}
+        {"at": {"t6_1": ["s6a", -1.5], "t6_3": ["s6a", -0.75], "t6_5": ["s6a", 0]}, "notes": {"s6a": "i = 1, 2, 3"}},
+        {
+          "at": {"t6_1": ["s6a", -1.5], "t6_2": ["s6b", 0], "t6_3": ["s6a", -0.75], "t6_5": ["s6a", 0]},
+          "notes": {"s6a": "i = 1, 2, 3"}
+        },
+        {
+          "at": {"t6_1": ["s6a", -1.5], "t6_2": ["s6c", 0], "t6_3": ["s6a", -0.75], "t6_5": ["s6a", 0]},
+          "notes": {"s6a": "i = 1, 2, 3", "s6c": "3 x 3 = 9"},
+          "labels": {"t6_2": "3"}
+        },
+        {
+          "at": {"t6_2": ["s6c", 0], "t6_3": ["s6a", -0.75], "t6_4": ["s6b", 0], "t6_5": ["s6a", 0]},
+          "notes": {"s6a": "i = 1, 2, 3", "s6c": "3 x 3 = 9"},
+          "labels": {"t6_2": "3"}
+        },
+        {
+          "at": {"t6_3": ["s6a", -0.75], "t6_4": ["s6c", 0], "t6_5": ["s6a", 0]},
+          "notes": {"s6a": "i = 1, 2, 3", "s6c": "3 x 3 = 9"},
+          "labels": {"t6_4": "6"}
+        },
+        {
+          "at": {"t6_4": ["s6c", 0], "t6_5": ["s6a", 0], "t6_6": ["s6b", 0]},
+          "notes": {"s6a": "i = 1, 2, 3", "s6c": "3 x 3 = 9"},
+          "labels": {"t6_4": "6"}
+        },
+        {
+          "at": {"t6_5": ["s6a", 0], "t6_6": ["s6c", 0]},
+          "notes": {"s6a": "i = 1, 2, 3", "s6c": "3 x 3 = 9", "s6b": "j = 1, 2, 3"},
+          "labels": {"t6_6": "9"}
+        }
       ]
     }
   ],

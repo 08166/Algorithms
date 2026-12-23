@@ -26,21 +26,34 @@
     {"id": "s4b", "label": {"en": "Blocks", "ko": "블록 분할"}, "color": "purple", "x": -1.2, "y": 2},
     {"id": "s4c", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "s4d", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "green", "x": 4.4, "y": 2},
-    {"id": "s5a", "label": {"en": "64-bit block", "ko": "64비트 블록"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "56-bit key", "ko": "56비트 키"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "16 rounds", "ko": "16라운드"}, "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Brute force", "ko": "전사 공격"}, "color": "red", "x": 3.8, "y": 1.5},
-    {"id": "s6a", "label": {"en": "128-bit block", "ko": "128비트 블록"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s6b", "label": {"en": "Key", "ko": "키"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "SPN", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "s5a", "label": {"en": "64-bit block", "ko": "64비트 블록"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s5b", "label": {"en": "56-bit key", "ko": "56비트 키"}, "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s5c", "label": {"en": "16 rounds", "ko": "16라운드"}, "color": "purple", "x": 2.6, "y": 2},
+    {"id": "s5d", "label": {"en": "Brute force", "ko": "전사 공격"}, "color": "red", "x": 1.3, "y": 5.4},
+    {"id": "s6a", "label": {"en": "128-bit block", "ko": "128비트 블록"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s6b", "label": {"en": "Key", "ko": "키"}, "color": "green", "x": 0.0, "y": 2},
+    {"id": "s6c", "label": "SPN", "color": "purple", "x": 2.6, "y": 2},
     {"id": "s7a", "label": "ARIA", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": "SEED", "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": "IDEA", "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": "IDEA", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n2_front", "label": {"en": "Keys needed", "ko": "필요한 키"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n5_c", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "green", "x": 5.2, "y": 2.0},
+    {"id": "n6_c", "label": {"en": "Ciphertext", "ko": "암호문"}, "color": "green", "x": 5.2, "y": 2.0},
+    {"id": "n7_front", "label": {"en": "Used in", "ko": "쓰이는 곳"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
     {"id": "t2", "label": {"en": "bits", "ko": "비트"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2_1", "label": "5 x 4 / 2", "color": "orange"},
+    {"id": "t2_2", "label": "10 x 9 / 2", "color": "green"},
+    {"id": "t2_3", "label": "100 x 99 / 2", "color": "red"},
+    {"id": "t5_1", "label": "Hello", "color": "orange"},
+    {"id": "t5_2", "label": {"en": "2⁵⁶ keys", "ko": "키 2⁵⁶개"}, "color": "red"},
+    {"id": "t6_1", "label": "Hello", "color": "orange"},
+    {"id": "t7_1", "label": "Hello", "color": "orange"},
+    {"id": "t7_2", "label": {"en": "password", "ko": "비밀번호"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "mail", "ko": "메일"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -87,16 +100,24 @@
       ],
       "key": "5 × 4 / 2 = 10",
       "metrics": {"key": "N(N-1)/2"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_front"],
+      "flows": [
+        {"from": "s2a", "to": "n2_front", "color": "blue"},
+        {"from": "s2b", "to": "n2_front", "color": "orange"},
+        {"from": "s2c", "to": "n2_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "10 keys", "ko": "키 10개"}}},
-        {"notes": {"s2a": {"en": "10 keys", "ko": "키 10개"}, "s2b": {"en": "45 keys", "ko": "키 45개"}}},
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]}},
+        {"at": {"t2_1": ["n2_front", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]}, "labels": {"t2_1": "10"}},
+        {"at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 3.2], "t2_3": ["s2c", 0]}, "labels": {"t2_1": "10", "t2_2": "45"}},
         {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 3.2], "t2_3": ["n2_front", 6.4]},
           "notes": {
             "s2a": {"en": "10 keys", "ko": "키 10개"},
             "s2b": {"en": "45 keys", "ko": "키 45개"},
             "s2c": {"en": "4,950 keys", "ko": "키 4,950개"}
-          }
+          },
+          "labels": {"t2_1": "10", "t2_2": "45", "t2_3": "4,950"}
         }
       ]
     },
@@ -167,18 +188,30 @@
       ],
       "key": "64 / 56 / 16 / Feistel",
       "metrics": {"key": "DES"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_c"],
+      "flows": [
+        {"from": "s5a", "to": "s5b", "color": "orange"},
+        {"from": "s5b", "to": "s5c", "color": "purple"},
+        {"from": "s5c", "to": "n5_c", "color": "green"},
+        {"from": "s5d", "to": "s5b", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "input", "ko": "입력"}}},
-        {"notes": {"s5a": {"en": "input", "ko": "입력"}, "s5b": {"en": "short", "ko": "짧음"}}},
-        {"notes": {"s5a": {"en": "input", "ko": "입력"}, "s5b": {"en": "short", "ko": "짧음"}, "s5c": "Feistel"}},
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5d", 0]}},
+        {"at": {"t5_1": ["s5b", 0], "t5_2": ["s5d", 0]}, "notes": {"s5b": {"en": "short", "ko": "짧음"}}},
         {
+          "at": {"t5_1": ["s5c", 0], "t5_2": ["s5d", 0]},
+          "notes": {"s5b": {"en": "short", "ko": "짧음"}, "s5c": "Feistel"},
+          "labels": {"t5_1": {"en": "round 16", "ko": "16번째"}}
+        },
+        {
+          "at": {"t5_1": ["n5_c", 0], "t5_2": ["s5b", 0]},
           "notes": {
-            "s5a": {"en": "input", "ko": "입력"},
-            "s5b": {"en": "short", "ko": "짧음"},
+            "s5b": {"en": "too short", "ko": "너무 짧음"},
             "s5c": "Feistel",
+            "s5a": {"en": "input", "ko": "입력"},
             "s5d": {"en": "broken", "ko": "취약"}
-          }
+          },
+          "labels": {"t5_1": "x7$kq", "t5_2": {"en": "key found", "ko": "키를 찾음"}}
         }
       ]
     },
@@ -198,11 +231,30 @@
       ],
       "key": {"en": "DES: Feistel. AES: SPN.", "ko": "DES는 Feistel, AES는 SPN"},
       "metrics": {"key": "AES"},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_c"],
+      "flows": [
+        {"from": "s6a", "to": "s6b", "color": "green"},
+        {"from": "s6b", "to": "s6c", "color": "purple"},
+        {"from": "s6c", "to": "n6_c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "input", "ko": "입력"}}},
-        {"notes": {"s6a": {"en": "input", "ko": "입력"}, "s6b": "128, 192, 256"}},
-        {"notes": {"s6a": {"en": "input", "ko": "입력"}, "s6b": "128, 192, 256", "s6c": {"en": "structure", "ko": "구조"}}}
+        {"at": {"t6_1": ["s6a", 0]}},
+        {"at": {"t6_1": ["s6b", 0]}, "notes": {"s6b": "128, 192, 256"}},
+        {
+          "at": {"t6_1": ["s6c", 0]},
+          "notes": {"s6b": "128, 192, 256", "s6c": {"en": "structure", "ko": "구조"}},
+          "labels": {"t6_1": {"en": "substitute", "ko": "치환"}}
+        },
+        {
+          "at": {"t6_1": ["s6c", 0]},
+          "notes": {"s6b": "128, 192, 256", "s6c": {"en": "structure", "ko": "구조"}},
+          "labels": {"t6_1": {"en": "permute", "ko": "순열"}}
+        },
+        {
+          "at": {"t6_1": ["n6_c", 0]},
+          "notes": {"s6b": "128, 192, 256", "s6c": {"en": "structure", "ko": "구조"}, "s6a": {"en": "input", "ko": "입력"}},
+          "labels": {"t6_1": "x7$kq"}
+        }
       ]
     },
     {
@@ -221,16 +273,30 @@
       ],
       "key": {"en": "All are symmetric block ciphers", "ko": "모두 대칭키 블록 암호"},
       "metrics": {"key": {"en": "Block cipher", "ko": "블록 암호"}},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_front"],
+      "flows": [
+        {"from": "s7a", "to": "n7_front", "color": "green"},
+        {"from": "s7b", "to": "n7_front", "color": "blue"},
+        {"from": "s7c", "to": "n7_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "Korea", "ko": "국내 표준"}}},
-        {"notes": {"s7a": {"en": "Korea", "ko": "국내 표준"}, "s7b": {"en": "Korea, 2005", "ko": "국내, 2005"}}},
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
         {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "small devices", "ko": "경량 환경"}}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "small devices", "ko": "경량 환경"}, "t7_2": {"en": "net banking", "ko": "인터넷 뱅킹"}}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["n7_front", 6.4]},
           "notes": {
             "s7a": {"en": "Korea", "ko": "국내 표준"},
             "s7b": {"en": "Korea, 2005", "ko": "국내, 2005"},
             "s7c": {"en": "Switzerland", "ko": "스위스, PGP"}
-          }
+          },
+          "labels": {"t7_1": {"en": "small devices", "ko": "경량 환경"}, "t7_2": {"en": "net banking", "ko": "인터넷 뱅킹"}, "t7_3": "PGP"}
         }
       ]
     }

@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "c1", "label": "C: int a[3]", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "c1", "label": "C: int a[3]", "color": "gray", "x": -3.2, "y": -2.0, "w": 3.0},
     {"id": "c2", "label": "Java: a", "color": "orange", "x": 0, "y": 1.8},
     {"id": "c3", "label": {"en": "Object", "ko": "배열 객체"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "d1", "label": "int[] a;", "color": "blue", "x": -3.2, "y": 1.8},
@@ -34,7 +34,18 @@
   ],
   "tokens": [
     {"id": "t", "label": {"en": "sum", "ko": "합계"}, "color": "orange"},
-    {"id": "r", "label": {"en": "index", "ko": "인덱스"}, "color": "blue"}
+    {"id": "r", "label": {"en": "index", "ko": "인덱스"}, "color": "blue"},
+    {"id": "t1_1", "label": "6", "color": "green"},
+    {"id": "t1_2", "label": "2", "color": "green"},
+    {"id": "t1_3", "label": "9", "color": "green"},
+    {"id": "t1_4", "label": {"en": "address", "ko": "주소"}, "color": "orange"},
+    {"id": "t2_1", "label": "int[] a", "color": "orange"},
+    {"id": "t5_1", "label": {"en": "address", "ko": "주소"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "address", "ko": "주소"}, "color": "blue"},
+    {"id": "t5_3", "label": "50", "color": "blue"},
+    {"id": "t5_4", "label": "a[0]?", "color": "red"},
+    {"id": "t6_1", "label": "m[0]", "color": "orange"},
+    {"id": "t6_2", "label": "m[1]", "color": "green"}
   ],
   "steps": [
     {
@@ -56,9 +67,19 @@
       "show": ["c1", "c2", "c3"],
       "flows": [{"from": "c2", "to": "c3", "color": "orange"}],
       "frames": [
-        {"notes": {"c1": {"en": "values", "ko": "값의 묶음"}}},
-        {"notes": {"c2": {"en": "address", "ko": "주소"}}},
-        {"notes": {"c3": {"en": "in the heap", "ko": "힙"}}}
+        {
+          "at": {"t1_1": ["c1", 0], "t1_2": ["c1", 1.0], "t1_3": ["c1", 2.0], "t1_4": ["c2", 0]},
+          "notes": {"c1": {"en": "values", "ko": "값의 묶음"}}
+        },
+        {
+          "at": {"t1_1": ["c1", 0], "t1_2": ["c1", 1.0], "t1_3": ["c1", 2.0], "t1_4": ["c2", 0]},
+          "notes": {"c1": {"en": "values", "ko": "값의 묶음"}}
+        },
+        {
+          "at": {"t1_1": ["c1", 0], "t1_2": ["c1", 1.0], "t1_3": ["c1", 2.0], "t1_4": ["c3", 0]},
+          "notes": {"c1": {"en": "values", "ko": "값의 묶음"}, "c3": {"en": "in the heap", "ko": "힙"}, "c2": {"en": "address", "ko": "주소"}},
+          "labels": {"t1_4": "6 2 9"}
+        }
       ]
     },
     {
@@ -79,7 +100,11 @@
       "metrics": {"key": "new"},
       "show": ["d1", "d2", "d3"],
       "flows": [{"from": "d1", "to": "d2", "color": "blue"}, {"from": "d2", "to": "d3", "color": "orange"}],
-      "frames": [{"notes": {"d1": {"en": "no size", "ko": "크기 없음"}}}, {"notes": {"d2": "0 0 0"}}, {"notes": {"d3": "6 0 0"}}]
+      "frames": [
+        {"at": {"t2_1": ["d1", 0]}},
+        {"at": {"t2_1": ["d2", 0]}, "labels": {"t2_1": "0 0 0"}},
+        {"at": {"t2_1": ["d3", 0]}, "notes": {"d1": {"en": "no size", "ko": "크기 없음"}}, "labels": {"t2_1": "6 0 0"}}
+      ]
     },
     {
       "short": {"en": "length", "ko": "길이"},
@@ -149,11 +174,31 @@
       "key": {"en": "One array, two names", "ko": "배열 하나에 이름 둘"},
       "metrics": {"k": {"en": "Address", "ko": "주소"}},
       "show": ["p", "q", "o"],
-      "flows": [{"from": "p", "to": "o", "color": "blue"}, {"from": "q", "to": "o", "color": "orange"}],
+      "flows": [
+        {"from": "p", "to": "o", "color": "blue"},
+        {"from": "q", "to": "o", "color": "orange"},
+        {"from": "p", "to": "q", "color": "orange"},
+        {"from": "o", "to": "p", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"o": "6 2 9"}},
-        {"notes": {"q": "b[0] = 50"}},
-        {"notes": {"o": "50 2 9", "p": {"en": "a[0] is 50", "ko": "a[0]은 50"}}}
+        {"at": {"t5_1": ["p", 0], "t5_2": ["p", 0], "t5_3": ["q", -0.9]}},
+        {"at": {"t5_1": ["o", 0], "t5_2": ["p", 0], "t5_3": ["q", -0.9]}, "notes": {"o": "6 2 9"}, "labels": {"t5_1": "6 2 9"}},
+        {
+          "at": {"t5_1": ["o", 0], "t5_2": ["q", 0], "t5_3": ["q", -0.9]},
+          "notes": {"o": "6 2 9", "q": "b[0] = 50"},
+          "labels": {"t5_1": "6 2 9"}
+        },
+        {"at": {"t5_2": ["q", 0], "t5_3": ["o", 0]}, "notes": {"o": "50 2 9", "q": "b[0] = 50"}, "labels": {"t5_3": "50 2 9"}},
+        {
+          "at": {"t5_2": ["q", 0], "t5_3": ["o", 0], "t5_4": ["o", 0.9]},
+          "notes": {"o": "50 2 9", "q": "b[0] = 50"},
+          "labels": {"t5_3": "50 2 9"}
+        },
+        {
+          "at": {"t5_2": ["q", 0], "t5_3": ["o", 0], "t5_4": ["p", 0]},
+          "notes": {"o": "50 2 9", "q": "b[0] = 50", "p": {"en": "a[0] is 50", "ko": "a[0]은 50"}},
+          "labels": {"t5_3": "50 2 9", "t5_4": "50"}
+        }
       ]
     },
     {
@@ -174,7 +219,11 @@
       "metrics": {"key": "[2][3]"},
       "show": ["t0", "t1", "t2"],
       "flows": [{"from": "t0", "to": "t1", "color": "orange"}, {"from": "t0", "to": "t2", "color": "orange"}],
-      "frames": [{"notes": {"t0": "length 2"}}, {"notes": {"t1": "0 0 0"}}, {"notes": {"t2": "0 0 0"}}]
+      "frames": [
+        {"at": {"t6_1": ["t0", -0.45], "t6_2": ["t0", 0.45]}},
+        {"at": {"t6_1": ["t1", 0], "t6_2": ["t0", 0.45]}, "labels": {"t6_1": "0 0 0"}},
+        {"at": {"t6_1": ["t1", 0], "t6_2": ["t2", 0]}, "notes": {"t0": "length 2"}, "labels": {"t6_1": "0 0 0", "t6_2": "0 0 0"}}
+      ]
     }
   ],
   "quiz": [

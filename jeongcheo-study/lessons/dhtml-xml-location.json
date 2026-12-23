@@ -10,31 +10,42 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "HTML", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s1b", "label": "CSS", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s1c", "label": "JavaScript", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s1d", "label": "DOM", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s1a", "label": "HTML", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s1b", "label": "CSS", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s1c", "label": "JavaScript", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s1d", "label": "DOM", "color": "purple", "x": 3.9, "y": 2},
     {"id": "s2a", "label": {"en": "Request", "ko": "요청"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "CGI program", "ko": "CGI 프로그램"}, "color": "red", "x": 3.2, "y": 1.8},
     {"id": "s3a", "label": "<student>", "color": "purple", "x": 0, "y": 0},
     {"id": "s3b", "label": "<name>", "color": "blue", "x": 3.4, "y": 0},
     {"id": "s3c", "label": "<age>", "color": "orange", "x": 0, "y": 3.4},
-    {"id": "s4a", "label": "HTML", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": "<P> = <p>", "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "XML", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "<P> ≠ <p>", "color": "green", "x": 3.8, "y": 1.5},
-    {"id": "s5a", "label": "href", "color": "purple", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": "hostname", "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": "pathname", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": "search", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "HTML", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": "<P> = <p>", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "XML", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "<P> ≠ <p>", "color": "green", "x": 3.9, "y": 2},
+    {"id": "s5a", "label": "href", "color": "purple", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": "hostname", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": "pathname", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": "search", "color": "green", "x": 3.9, "y": 2},
     {"id": "s6a", "label": {"en": "Current page", "ko": "현재 페이지"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "href = URL", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": {"en": "New page", "ko": "새 페이지"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": {"en": "New page", "ko": "새 페이지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1_front", "label": {"en": "Page, no reload", "ko": "새로고침 없는 페이지"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n5_src", "label": "https://shop.com/cart/view?id=7", "color": "gray", "x": -2.0, "y": -1, "w": 5}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "browser", "ko": "브라우저"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "browser", "ko": "브라우저"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "menu", "ko": "메뉴"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "hidden", "ko": "숨김"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "click()", "ko": "클릭"}, "color": "blue"},
+    {"id": "t4_1", "label": "<P>, <p>", "color": "orange"},
+    {"id": "t4_2", "label": "<order>, <Order>", "color": "green"},
+    {"id": "t5_1", "label": "https://...", "color": "orange"},
+    {"id": "t5_2", "label": "shop.com", "color": "green"},
+    {"id": "t5_3", "label": "/cart/view", "color": "blue"},
+    {"id": "t5_4", "label": "?id=7", "color": "purple"}
   ],
   "steps": [
     {
@@ -50,20 +61,31 @@
       ],
       "key": {"en": "It is a combination, not a new language", "ko": "새로운 언어가 아니라 기술의 조합"},
       "metrics": {"key": "DHTML"},
-      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "show": ["s1a", "s1b", "s1c", "s1d", "n1_front"],
+      "flows": [
+        {"from": "s1a", "to": "n1_front", "color": "blue"},
+        {"from": "s1b", "to": "n1_front", "color": "green"},
+        {"from": "s1c", "to": "s1d", "color": "purple"},
+        {"from": "s1d", "to": "n1_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "structure", "ko": "구조"}}},
-        {"notes": {"s1a": {"en": "structure", "ko": "구조"}, "s1b": {"en": "style", "ko": "표현"}}},
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]}},
+        {"at": {"t1_1": ["n1_front", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]}},
+        {"at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.5999999999999996], "t1_3": ["s1c", 0]}},
         {
-          "notes": {"s1a": {"en": "structure", "ko": "구조"}, "s1b": {"en": "style", "ko": "표현"}, "s1c": {"en": "behavior", "ko": "동작"}}
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.5999999999999996], "t1_3": ["s1d", 0]},
+          "notes": {"s1d": {"en": "access", "ko": "접근"}},
+          "labels": {"t1_3": {"en": "find menu", "ko": "메뉴 찾기"}}
         },
         {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.5999999999999996], "t1_3": ["n1_front", 7.8]},
           "notes": {
+            "s1d": {"en": "access", "ko": "접근"},
             "s1a": {"en": "structure", "ko": "구조"},
             "s1b": {"en": "style", "ko": "표현"},
-            "s1c": {"en": "behavior", "ko": "동작"},
-            "s1d": {"en": "access", "ko": "접근"}
-          }
+            "s1c": {"en": "behavior", "ko": "동작"}
+          },
+          "labels": {"t1_3": {"en": "menu opens", "ko": "메뉴 열림"}}
         }
       ]
     },
@@ -140,23 +162,23 @@
       "key": {"en": "HTML: display. XML: data.", "ko": "HTML은 표현, XML은 데이터"},
       "metrics": {"key": {"en": "Purpose", "ko": "목적"}},
       "show": ["s4a", "s4b", "s4c", "s4d"],
+      "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4c", "to": "s4d", "color": "green"}],
       "frames": [
-        {"notes": {"s4a": {"en": "fixed tags", "ko": "정해진 태그"}}},
-        {"notes": {"s4a": {"en": "fixed tags", "ko": "정해진 태그"}, "s4b": {"en": "same", "ko": "같음"}}},
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4c", 0]}},
         {
-          "notes": {
-            "s4a": {"en": "fixed tags", "ko": "정해진 태그"},
-            "s4b": {"en": "same", "ko": "같음"},
-            "s4c": {"en": "own tags", "ko": "사용자 정의"}
-          }
+          "at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0]},
+          "notes": {"s4b": {"en": "same", "ko": "같음"}},
+          "labels": {"t4_1": {"en": "1 tag", "ko": "같은 태그"}}
         },
         {
+          "at": {"t4_1": ["s4b", 0], "t4_2": ["s4d", 0]},
           "notes": {
-            "s4a": {"en": "fixed tags", "ko": "정해진 태그"},
             "s4b": {"en": "same", "ko": "같음"},
-            "s4c": {"en": "own tags", "ko": "사용자 정의"},
-            "s4d": {"en": "different", "ko": "다름"}
-          }
+            "s4d": {"en": "different", "ko": "다름"},
+            "s4a": {"en": "fixed tags", "ko": "정해진 태그"},
+            "s4c": {"en": "own tags", "ko": "사용자 정의"}
+          },
+          "labels": {"t4_1": {"en": "1 tag", "ko": "같은 태그"}, "t4_2": {"en": "2 tags", "ko": "다른 태그"}}
         }
       ]
     },
@@ -176,12 +198,35 @@
       ],
       "key": {"en": "search includes the ?", "ko": "search에는 ?가 포함된다"},
       "metrics": {"k": "location"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "purple"},
+        {"from": "n5_src", "to": "s5b", "color": "blue"},
+        {"from": "n5_src", "to": "s5c", "color": "orange"},
+        {"from": "n5_src", "to": "s5d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}}},
-        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}, "s5b": "shop.com"}},
-        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}, "s5b": "shop.com", "s5c": "/cart/view"}},
-        {"notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}, "s5b": "shop.com", "s5c": "/cart/view", "s5d": "?id=7"}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 0.7], "t5_3": ["n5_src", 3.3], "t5_4": ["n5_src", 4]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0.7], "t5_3": ["n5_src", 3.3], "t5_4": ["n5_src", 4]},
+          "notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}},
+          "labels": {"t5_1": {"en": "all", "ko": "전체"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 3.3], "t5_4": ["n5_src", 4]},
+          "notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}},
+          "labels": {"t5_1": {"en": "all", "ko": "전체"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 4]},
+          "notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}},
+          "labels": {"t5_1": {"en": "all", "ko": "전체"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
+          "notes": {"s5a": {"en": "whole URL", "ko": "전체 URL"}},
+          "labels": {"t5_1": {"en": "all", "ko": "전체"}}
+        }
       ]
     },
     {

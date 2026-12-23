@@ -22,7 +22,12 @@
     {"id": "bus", "label": {"en": "Bus", "ko": "버스"}, "color": "gray", "x": -1, "y": 1, "w": 4},
     {"id": "t", "label": {"en": "Root", "ko": "루트"}, "color": "gray", "x": -0.7, "y": -0.7}
   ],
-  "tokens": [{"id": "m", "label": "Data", "color": "orange"}, {"id": "k", "label": "Data", "color": "purple"}],
+  "tokens": [
+    {"id": "m", "label": "Data", "color": "orange"},
+    {"id": "k", "label": "Data", "color": "purple"},
+    {"id": "t8_1", "label": "A → C", "color": "orange"},
+    {"id": "t8_2", "label": "B → D", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Network", "ko": "네트워크"},
@@ -71,11 +76,7 @@
         {"from": "c", "to": "hub", "color": "gray"},
         {"from": "d", "to": "hub", "color": "gray"}
       ],
-      "frames": [
-        {"at": {"m": ["a", 0]}},
-        {"at": {"m": ["hub", 0]}, "notes": {"hub": {"en": "relay", "ko": "중계"}}},
-        {"at": {"m": ["d", 0]}}
-      ]
+      "frames": [{"at": {"m": ["a", 0]}}, {"at": {"m": ["hub", 0]}, "notes": {"hub": {"en": "relay", "ko": "중계"}}}, {"at": {"m": ["d", 0]}}]
     },
     {
       "short": {"en": "Ring", "ko": "링형"},
@@ -91,11 +92,7 @@
           "ko": "각 노드가 신호를 재생하여 전달한다. 한 노드가 고장 나면 전체가 멈출 수 있어 이중 링을 사용하기도 한다."
         }
       ],
-      "metrics": {
-        "top": {"en": "Ring", "ko": "링형"},
-        "link": "4",
-        "fail": {"en": "Any node: all may stop", "ko": "노드 하나: 전체 정지 가능"}
-      },
+      "metrics": {"top": {"en": "Ring", "ko": "링형"}, "link": "4", "fail": {"en": "Any node: all may stop", "ko": "노드 하나: 전체 정지 가능"}},
       "show": ["a", "b", "c", "d"],
       "flows": [
         {"from": "a", "to": "b", "color": "gray"},
@@ -152,11 +149,7 @@
           "ko": "분산 처리 시스템에 적합하다. 상위 노드가 고장 나면 그 아래 노드들은 통신할 수 없다."
         }
       ],
-      "metrics": {
-        "top": {"en": "Tree", "ko": "계층형"},
-        "link": "n − 1",
-        "fail": {"en": "Upper node: branch cut", "ko": "상위 노드: 하위 단절"}
-      },
+      "metrics": {"top": {"en": "Tree", "ko": "계층형"}, "link": "n − 1", "fail": {"en": "Upper node: branch cut", "ko": "상위 노드: 하위 단절"}},
       "show": ["t", "hub", "c", "d"],
       "flows": [
         {"from": "t", "to": "hub", "color": "gray"},
@@ -218,10 +211,7 @@
         {"from": "d", "to": "bus", "color": "gray"}
       ],
       "frames": [
-        {
-          "at": {"m": ["a", 0], "k": ["d", 0]},
-          "notes": {"bus": {"en": "baseband: one at a time", "ko": "베이스밴드: 한 번에 하나"}}
-        },
+        {"at": {"m": ["a", 0], "k": ["d", 0]}, "notes": {"bus": {"en": "baseband: one at a time", "ko": "베이스밴드: 한 번에 하나"}}},
         {"at": {"m": ["bus", 1], "k": ["d", 0]}},
         {"at": {"m": ["c", 0], "k": ["bus", 1]}},
         {"at": {"m": ["a", 0], "k": ["d", 0]}, "notes": {"bus": {"en": "broadband: together", "ko": "브로드밴드: 동시에"}}},
@@ -249,9 +239,22 @@
         {"from": "a", "to": "hub", "color": "gray"},
         {"from": "b", "to": "hub", "color": "gray"},
         {"from": "c", "to": "hub", "color": "gray"},
-        {"from": "d", "to": "hub", "color": "gray"}
+        {"from": "d", "to": "hub", "color": "gray"},
+        {"from": "hub", "to": "c", "color": "purple"},
+        {"from": "hub", "to": "d", "color": "green"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t8_1": ["a", 0], "t8_2": ["b", 0]}},
+        {"at": {"t8_1": ["hub", 0], "t8_2": ["b", 0]}},
+        {
+          "at": {"t8_1": ["c", 0], "t8_2": ["hub", 0]},
+          "notes": {"c": {"en": "star: always through the center", "ko": "스타형: 늘 중앙을 거침"}}
+        },
+        {
+          "at": {"t8_1": ["c", 0], "t8_2": ["d", 0]},
+          "notes": {"c": {"en": "star: always through the center", "ko": "스타형: 늘 중앙을 거침"}}
+        }
+      ]
     }
   ],
   "quiz": [

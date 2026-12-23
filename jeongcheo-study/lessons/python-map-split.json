@@ -8,8 +8,8 @@
     {"id": "a1", "label": "[2, 3, 5]", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "a2", "label": "map(f, …)", "color": "orange", "x": 0, "y": 1.8},
     {"id": "a3", "label": "[20, 30, 50]", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "b1", "label": "def f(x):", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "b2", "label": "lambda x: x * 10", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "b1", "label": "def f(x):", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "b2", "label": "lambda x: x * 10", "color": "orange", "x": 1.3, "y": 2},
     {"id": "c1", "label": "print(m)", "color": "red", "x": -2.4, "y": 1.8},
     {"id": "c2", "label": "list(m)", "color": "green", "x": 2.4, "y": 1.8},
     {"id": "d1", "label": "\"a b c\"", "color": "blue", "x": -3.2, "y": 1.8},
@@ -20,9 +20,24 @@
     {"id": "e3", "label": "map(int, …)", "color": "purple", "x": 1.6, "y": 2},
     {"id": "e4", "label": "a, b", "color": "green", "x": 4.4, "y": 2},
     {"id": "f1", "label": "\"7\" + \"15\"", "color": "red", "x": -2.4, "y": 1.8},
-    {"id": "f2", "label": "7 + 15", "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "f2", "label": "7 + 15", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n2_r", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": 0.0, "y": 6.4},
+    {"id": "n3_src", "label": "m = map(f, [2, 3, 5])", "color": "gray", "x": -1.5, "y": -1.2, "w": 4},
+    {"id": "n4_front", "label": {"en": "List of strings", "ko": "문자열 리스트"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n6_src", "label": "'7 15'.split()", "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t2_1", "label": "3", "color": "orange"},
+    {"id": "t2_2", "label": "3", "color": "green"},
+    {"id": "t3_1", "label": "m", "color": "red"},
+    {"id": "t3_2", "label": "m", "color": "green"},
+    {"id": "t4_1", "label": "\"a b c\"", "color": "orange"},
+    {"id": "t4_2", "label": "\"2026-12-25\"", "color": "green"},
+    {"id": "t4_3", "label": "\"a,b,c\"", "color": "purple"},
+    {"id": "t6_1", "label": "\"7\", \"15\"", "color": "orange"},
+    {"id": "t6_2", "label": "\"7\", \"15\"", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "map", "ko": "map"},
@@ -50,18 +65,27 @@
       "title": {"en": "A small function without a name", "ko": "이름 없는 작은 함수"},
       "body": [
         {
-          "en": "lambda x: x * 10 is a function in one line. The part before the colon is the parameter, and the part after it is the returned value.",
-          "ko": "lambda x: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수, 뒤가 반환값이다."
+          "en": "lambda x :: x * 10 is a function in one line. The part before the colon is the parameter, and the part after it is the returned value.",
+          "ko": "lambda x :: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수, 뒤가 반환값이다."
         },
         {
-          "en": "map(lambda x: x * 10, [2, 3, 5]) works without a separate def.",
-          "ko": "map(lambda x: x * 10, [2, 3, 5])처럼 쓰면 def로 따로 정의하지 않아도 된다."
+          "en": "map(lambda x :: x * 10, [2, 3, 5]) works without a separate def.",
+          "ko": "map(lambda x :: x * 10, [2, 3, 5])처럼 쓰면 def로 따로 정의하지 않아도 된다."
         }
       ],
       "key": {"en": "lambda parameter: value", "ko": "lambda 매개변수: 반환값"},
       "metrics": {"key": "lambda"},
-      "show": ["b1", "b2"],
-      "frames": [{"notes": {"b1": "return x * 10"}}, {"notes": {"b1": "return x * 10", "b2": {"en": "one line", "ko": "한 줄"}}}]
+      "show": ["b1", "b2", "n2_r"],
+      "flows": [{"from": "b1", "to": "n2_r", "color": "blue"}, {"from": "b2", "to": "n2_r", "color": "orange"}],
+      "frames": [
+        {"at": {"t2_1": ["b1", 0], "t2_2": ["b2", 0]}},
+        {"at": {"t2_1": ["n2_r", 0], "t2_2": ["b2", 0]}, "labels": {"t2_1": "30"}},
+        {
+          "at": {"t2_1": ["n2_r", 0], "t2_2": ["n2_r", 0]},
+          "notes": {"n2_r": {"en": "the same", "ko": "같은 결과"}, "b1": "return x * 10", "b2": {"en": "one line", "ko": "한 줄"}},
+          "labels": {"t2_1": "30", "t2_2": "30"}
+        }
+      ]
     },
     {
       "short": {"en": "map object", "ko": "map 객체"},
@@ -79,8 +103,17 @@
       ],
       "key": "list(map(…))",
       "metrics": {"key": "<map object>"},
-      "show": ["c1", "c2"],
-      "frames": [{"notes": {"c1": "<map object …>"}}, {"notes": {"c1": "<map object …>", "c2": "[20, 30, 50]"}}]
+      "show": ["c1", "c2", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "c1", "color": "red"}, {"from": "n3_src", "to": "c2", "color": "green"}],
+      "frames": [
+        {"at": {"t3_1": ["n3_src", 0], "t3_2": ["n3_src", 3]}},
+        {"at": {"t3_1": ["c1", 0], "t3_2": ["n3_src", 3]}, "notes": {"c1": "<map object …>"}, "labels": {"t3_1": "<map object>"}},
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["c2", 0]},
+          "notes": {"c1": "<map object …>"},
+          "labels": {"t3_1": "<map object>", "t3_2": "[20, 30, 50]"}
+        }
+      ]
     },
     {
       "short": {"en": "split", "ko": "split"},
@@ -98,11 +131,24 @@
       ],
       "key": {"en": "Default separator: space", "ko": "기본 구분자는 공백"},
       "metrics": {"key": "split()"},
-      "show": ["d1", "d2", "d3"],
+      "show": ["d1", "d2", "d3", "n4_front"],
+      "flows": [
+        {"from": "d1", "to": "n4_front", "color": "blue"},
+        {"from": "d2", "to": "n4_front", "color": "orange"},
+        {"from": "d3", "to": "n4_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"d1": "['a','b','c']"}},
-        {"notes": {"d1": "['a','b','c']", "d2": {"en": "split(\"-\"): 3", "ko": "split(\"-\"): 3개"}}},
-        {"notes": {"d1": "['a','b','c']", "d2": {"en": "split(\"-\"): 3", "ko": "split(\"-\"): 3개"}, "d3": "['a', 'b,c']"}}
+        {"at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0]}},
+        {"at": {"t4_1": ["n4_front", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0]}, "labels": {"t4_1": "['a', 'b', 'c']"}},
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 3.2], "t4_3": ["d3", 0]},
+          "labels": {"t4_1": "['a', 'b', 'c']", "t4_2": "['2026', '12', '25']"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 3.2], "t4_3": ["n4_front", 6.4]},
+          "notes": {"d1": "['a','b','c']", "d2": {"en": "split(\"-\"): 3", "ko": "split(\"-\"): 3개"}, "d3": "['a', 'b,c']"},
+          "labels": {"t4_1": "['a', 'b', 'c']", "t4_2": "['2026', '12', '25']", "t4_3": "['a', 'b,c']"}
+        }
       ]
     },
     {
@@ -147,8 +193,14 @@
       ],
       "key": {"en": "Convert before calculating", "ko": "계산 전에 정수로 바꾼다"},
       "metrics": {"key": "int()"},
-      "show": ["f1", "f2"],
-      "frames": [{"notes": {"f1": "\"715\""}}, {"notes": {"f1": "\"715\"", "f2": "22"}}]
+      "show": ["f1", "f2", "n6_src"],
+      "flows": [{"from": "n6_src", "to": "f1", "color": "red"}, {"from": "n6_src", "to": "f2", "color": "green"}],
+      "frames": [
+        {"at": {"t6_1": ["n6_src", 0], "t6_2": ["n6_src", 2]}},
+        {"at": {"t6_1": ["f1", 0], "t6_2": ["n6_src", 2]}, "labels": {"t6_1": "\"715\""}},
+        {"at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0]}, "notes": {"f2": "int()"}, "labels": {"t6_1": "\"715\"", "t6_2": "7, 15"}},
+        {"at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0]}, "notes": {"f2": "int()"}, "labels": {"t6_1": "\"715\"", "t6_2": "22"}}
+      ]
     }
   ],
   "quiz": [

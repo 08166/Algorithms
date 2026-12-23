@@ -26,7 +26,10 @@
     {"id": "jj", "label": "J2", "color": "blue"},
     {"id": "k", "label": "J1", "color": "blue"},
     {"id": "x", "label": {"en": "free 20K", "ko": "빈 20K"}, "color": "gray"},
-    {"id": "w", "label": "J 80K", "color": "orange"}
+    {"id": "w", "label": "J 80K", "color": "orange"},
+    {"id": "t8_1", "label": "13K", "color": "orange"},
+    {"id": "t8_2", "label": "13K", "color": "green"},
+    {"id": "t8_3", "label": "13K", "color": "red"}
   ],
   "steps": [
     {
@@ -43,10 +46,7 @@
           "ko": "요구 반입은 페이지가 실제로 참조될 때 적재한다. 기억장치를 낭비하지 않지만 처음 참조할 때마다 페이지 부재가 발생한다."
         }
       ],
-      "key": {
-        "en": "Fetch: when to load. Placement: where to load. Replacement: what to remove.",
-        "ko": "반입: 언제, 배치: 어디에, 교체: 무엇을"
-      },
+      "key": {"en": "Fetch: when to load. Placement: where to load. Replacement: what to remove.", "ko": "반입: 언제, 배치: 어디에, 교체: 무엇을"},
       "metrics": {"st": {"en": "Demand paging", "ko": "요구 반입"}},
       "show": ["disk", "mem", "cpu"],
       "flows": [{"from": "disk", "to": "mem", "color": "orange"}, {"from": "mem", "to": "cpu", "color": "blue"}],
@@ -125,19 +125,10 @@
       "kind": "solution",
       "title": {"en": "Worst fit", "ko": "최악 적합 (Worst Fit)"},
       "body": [
-        {
-          "en": "Worst fit allocates the largest hole: hole 4, with 30K.",
-          "ko": "최악 적합은 가장 큰 공백에 배치한다. 30K인 공백 4가 선택된다."
-        },
-        {
-          "en": "The leftover hole of 17K is large enough to hold another job.",
-          "ko": "남은 17K의 공백은 다른 작업을 배치할 수 있을 만큼 크다."
-        }
+        {"en": "Worst fit allocates the largest hole: hole 4, with 30K.", "ko": "최악 적합은 가장 큰 공백에 배치한다. 30K인 공백 4가 선택된다."},
+        {"en": "The leftover hole of 17K is large enough to hold another job.", "ko": "남은 17K의 공백은 다른 작업을 배치할 수 있을 만큼 크다."}
       ],
-      "key": {
-        "en": "For the same request, the three strategies leave 3K, 1K, and 17K.",
-        "ko": "같은 요청에 대해 세 전략은 각각 3K, 1K, 17K를 남긴다."
-      },
+      "key": {"en": "For the same request, the three strategies leave 3K, 1K, and 17K.", "ko": "같은 요청에 대해 세 전략은 각각 3K, 1K, 17K를 남긴다."},
       "metrics": {"st": {"en": "Worst fit", "ko": "최악 적합"}, "frag": "30 − 13 = 17K"},
       "show": ["job", "h1", "h2", "h3", "h4"],
       "flows": [{"from": "job", "to": "h4", "color": "red"}],
@@ -195,9 +186,10 @@
       "kind": "recap",
       "title": {"en": "Summary", "ko": "정리"},
       "body": [
+        {"en": "Fetch :: demand or anticipatory.", "ko": "반입 :: 요구 반입, 예상 반입."},
         {
-          "en": "Fetch: demand or anticipatory. Placement: first fit (fast), best fit (smallest hole left), worst fit (largest hole left).",
-          "ko": "반입: 요구 반입, 예상 반입. 배치: 최초 적합(빠름), 최적 적합(가장 작은 공간이 남음), 최악 적합(가장 큰 공간이 남음)"
+          "en": "Placement :: first fit (fast), best fit (smallest hole left), worst fit (largest hole left).",
+          "ko": "배치 :: 최초 적합(빠름), 최적 적합(가장 작은 공간이 남음), 최악 적합(가장 큰 공간이 남음)"
         },
         {
           "en": "Internal fragmentation comes from fixed partitions, external fragmentation from variable partitions.",
@@ -206,7 +198,30 @@
       ],
       "metrics": {},
       "show": ["job", "h1", "h2", "h3", "h4"],
-      "frames": [{"at": {}}]
+      "flows": [
+        {"from": "job", "to": "h2", "color": "orange"},
+        {"from": "job", "to": "h1", "color": "orange"},
+        {"from": "job", "to": "h4", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["job", 0], "t8_2": ["job", 0], "t8_3": ["job", 0]}},
+        {
+          "at": {"t8_1": ["h2", 0], "t8_2": ["job", 0], "t8_3": ["job", 0]},
+          "notes": {"h2": {"en": "best fit: 1K left", "ko": "최적: 1K 남음"}}
+        },
+        {
+          "at": {"t8_1": ["h2", 0], "t8_2": ["h1", 0], "t8_3": ["job", 0]},
+          "notes": {"h2": {"en": "best fit: 1K left", "ko": "최적: 1K 남음"}, "h1": {"en": "first fit: 3K left", "ko": "최초: 3K 남음"}}
+        },
+        {
+          "at": {"t8_1": ["h2", 0], "t8_2": ["h1", 0], "t8_3": ["h4", 0]},
+          "notes": {
+            "h2": {"en": "best fit: 1K left", "ko": "최적: 1K 남음"},
+            "h1": {"en": "first fit: 3K left", "ko": "최초: 3K 남음"},
+            "h4": {"en": "worst fit: 17K left", "ko": "최악: 17K 남음"}
+          }
+        }
+      ]
     }
   ],
   "quiz": [

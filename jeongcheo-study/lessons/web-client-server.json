@@ -12,10 +12,10 @@
     {"id": "s1a", "label": {"en": "Browser", "ko": "브라우저"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Internet", "ko": "인터넷"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": "Apache", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": "IIS", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": "nginx", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": "GWS", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": "Apache", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": "IIS", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": "nginx", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": "GWS", "color": "purple", "x": 3.9, "y": 2},
     {"id": "s3a", "label": "Chrome", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": "Firefox", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3c", "label": "Edge", "color": "blue", "x": 3.2, "y": 1.8},
@@ -24,9 +24,25 @@
     {"id": "s4c", "label": {"en": "Page 2", "ko": "페이지 2"}, "color": "blue", "x": 0, "y": 3.4},
     {"id": "s5a", "label": "HTML", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "CSS", "color": "green", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": "JavaScript", "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": "JavaScript", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n2_back", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n3_back", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n5_front", "label": {"en": "Web page", "ko": "웹 페이지"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
-  "tokens": [{"id": "t1", "label": "HTML", "color": "orange"}, {"id": "t2", "label": {"en": "link", "ko": "링크"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "HTML", "color": "orange"},
+    {"id": "t2", "label": {"en": "link", "ko": "링크"}, "color": "orange"},
+    {"id": "t2_1", "label": "GET /", "color": "orange"},
+    {"id": "t2_2", "label": "GET /", "color": "green"},
+    {"id": "t2_3", "label": {"en": "photo.jpg", "ko": "사진.jpg"}, "color": "purple"},
+    {"id": "t2_4", "label": "GET /", "color": "blue"},
+    {"id": "t3_1", "label": "URL", "color": "orange"},
+    {"id": "t3_2", "label": "URL", "color": "green"},
+    {"id": "t3_3", "label": "URL", "color": "purple"},
+    {"id": "t5_1", "label": "<button>", "color": "orange"},
+    {"id": "t5_2", "label": {"en": "red", "ko": "빨강"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "click()", "ko": "클릭 동작"}, "color": "purple"}
+  ],
   "steps": [
     {
       "short": {"en": "Request", "ko": "요청"},
@@ -72,18 +88,54 @@
       ],
       "key": {"en": "Servers receive data too", "ko": "서버는 데이터를 받기도 한다"},
       "metrics": {"key": {"en": "Web server", "ko": "웹 서버"}},
-      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "show": ["s2a", "s2b", "s2c", "s2d", "n2_back"],
+      "flows": [
+        {"from": "n2_back", "to": "s2a", "color": "blue"},
+        {"from": "s2a", "to": "n2_back", "color": "blue"},
+        {"from": "n2_back", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "n2_back", "color": "orange"},
+        {"from": "n2_back", "to": "s2c", "color": "green"},
+        {"from": "n2_back", "to": "s2d", "color": "purple"},
+        {"from": "s2d", "to": "n2_back", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "open source", "ko": "오픈소스"}}},
-        {"notes": {"s2a": {"en": "open source", "ko": "오픈소스"}, "s2b": "Microsoft"}},
-        {"notes": {"s2a": {"en": "open source", "ko": "오픈소스"}, "s2b": "Microsoft", "s2c": {"en": "open source", "ko": "오픈소스"}}},
         {
+          "at": {"t2_1": ["n2_back", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["n2_back", 5.2], "t2_4": ["n2_back", 7.8]}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["n2_back", 5.2], "t2_4": ["n2_back", 7.8]},
+          "notes": {"s2a": {"en": "open source", "ko": "오픈소스"}},
+          "labels": {"t2_1": "HTML"}
+        },
+        {
+          "at": {"t2_1": ["n2_back", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_back", 5.2], "t2_4": ["n2_back", 7.8]},
+          "notes": {"s2a": {"en": "open source", "ko": "오픈소스"}, "s2b": "Microsoft"},
+          "labels": {"t2_1": "HTML", "t2_2": "HTML"}
+        },
+        {
+          "at": {"t2_1": ["n2_back", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["s2c", 0], "t2_4": ["n2_back", 7.8]},
+          "notes": {"s2a": {"en": "open source", "ko": "오픈소스"}, "s2b": "Microsoft", "s2c": {"en": "open source", "ko": "오픈소스"}},
+          "labels": {"t2_1": "HTML", "t2_2": "HTML"}
+        },
+        {
+          "at": {"t2_1": ["n2_back", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["s2c", 0], "t2_4": ["s2d", 0]},
           "notes": {
             "s2a": {"en": "open source", "ko": "오픈소스"},
             "s2b": "Microsoft",
             "s2c": {"en": "open source", "ko": "오픈소스"},
             "s2d": "Google"
-          }
+          },
+          "labels": {"t2_1": "HTML", "t2_2": "HTML", "t2_4": "HTML"}
+        },
+        {
+          "at": {"t2_1": ["n2_back", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["s2c", 0], "t2_4": ["n2_back", 7.8]},
+          "notes": {
+            "s2a": {"en": "open source", "ko": "오픈소스"},
+            "s2b": "Microsoft",
+            "s2c": {"en": "open source", "ko": "오픈소스"},
+            "s2d": "Google"
+          },
+          "labels": {"t2_1": "HTML", "t2_2": "HTML", "t2_4": "HTML"}
         }
       ]
     },
@@ -103,11 +155,31 @@
       ],
       "key": {"en": "Browser = web client", "ko": "브라우저 = 웹 클라이언트"},
       "metrics": {"key": {"en": "Browser", "ko": "브라우저"}},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_back"],
+      "flows": [
+        {"from": "s3a", "to": "n3_back", "color": "green"},
+        {"from": "n3_back", "to": "s3a", "color": "green"},
+        {"from": "s3b", "to": "n3_back", "color": "orange"},
+        {"from": "n3_back", "to": "s3b", "color": "orange"},
+        {"from": "s3c", "to": "n3_back", "color": "blue"},
+        {"from": "n3_back", "to": "s3c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s3a": "Google"}},
-        {"notes": {"s3a": "Google", "s3b": "Mozilla"}},
-        {"notes": {"s3a": "Google", "s3b": "Mozilla", "s3c": "Microsoft"}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]}},
+        {"at": {"t3_1": ["n3_back", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]}, "labels": {"t3_1": {"en": "page", "ko": "페이지"}}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_back", 3.2], "t3_3": ["s3c", 0]},
+          "labels": {"t3_1": {"en": "page", "ko": "페이지"}, "t3_2": {"en": "page", "ko": "페이지"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_back", 6.4]},
+          "labels": {"t3_1": {"en": "page", "ko": "페이지"}, "t3_2": {"en": "page", "ko": "페이지"}, "t3_3": {"en": "page", "ko": "페이지"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
+          "notes": {"s3a": "Google", "s3b": "Mozilla", "s3c": "Microsoft"},
+          "labels": {"t3_1": {"en": "page", "ko": "페이지"}, "t3_2": {"en": "page", "ko": "페이지"}, "t3_3": {"en": "page", "ko": "페이지"}}
+        }
       ]
     },
     {
@@ -148,11 +220,18 @@
       ],
       "key": {"en": "HTML: bones. CSS: clothes. JS: movement.", "ko": "HTML은 뼈대, CSS는 옷, JS는 움직임"},
       "metrics": {"key": "HTML, CSS, JS"},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_front"],
+      "flows": [
+        {"from": "s5a", "to": "n5_front", "color": "blue"},
+        {"from": "s5b", "to": "n5_front", "color": "green"},
+        {"from": "s5c", "to": "n5_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "Structure", "ko": "구조"}}},
-        {"notes": {"s5a": {"en": "Structure", "ko": "구조"}, "s5b": {"en": "Style", "ko": "표현"}}},
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]}},
+        {"at": {"t5_1": ["n5_front", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]}},
+        {"at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 3.2], "t5_3": ["s5c", 0]}},
         {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 3.2], "t5_3": ["n5_front", 6.4]},
           "notes": {"s5a": {"en": "Structure", "ko": "구조"}, "s5b": {"en": "Style", "ko": "표현"}, "s5c": {"en": "Behavior", "ko": "동작"}}
         }
       ]

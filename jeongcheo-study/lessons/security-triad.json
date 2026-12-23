@@ -33,14 +33,22 @@
     {"id": "s6c", "label": {"en": "Server B", "ko": "서버 B"}, "color": "green", "x": 0, "y": 3.4},
     {"id": "s7a", "label": {"en": "Confidential", "ko": "기밀성"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Availability", "ko": "가용성"}, "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Availability", "ko": "가용성"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n1_src", "label": {"en": "Salary file", "ko": "급여 파일"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n7_src", "label": {"en": "Attacker", "ko": "공격자"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
     {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t3", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
     {"id": "t4", "label": {"en": "transfer", "ko": "송금"}, "color": "orange"},
-    {"id": "t5", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+    {"id": "t5", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "outsider", "ko": "외부인"}, "color": "red"},
+    {"id": "t1_2", "label": {"en": "edit", "ko": "수정 시도"}, "color": "red"},
+    {"id": "t1_3", "label": {"en": "staff", "ko": "담당자"}, "color": "green"},
+    {"id": "t7_1", "label": {"en": "sniffing", "ko": "스니핑"}, "color": "red"},
+    {"id": "t7_2", "label": {"en": "tampering", "ko": "변조"}, "color": "red"},
+    {"id": "t7_3", "label": "DDoS", "color": "red"}
   ],
   "steps": [
     {
@@ -56,15 +64,35 @@
       ],
       "key": {"en": "Who sees, who changes, when usable", "ko": "누가 보나, 누가 고치나, 쓸 수 있나"},
       "metrics": {"key": "CIA"},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "who sees", "ko": "볼 사람만"}}},
-        {"notes": {"s1a": {"en": "who sees", "ko": "볼 사람만"}, "s1b": {"en": "who changes", "ko": "고칠 사람만"}}},
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
         {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "who sees", "ko": "볼 사람만"}},
+          "labels": {"t1_1": {"en": "cannot read", "ko": "못 읽음"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "who sees", "ko": "볼 사람만"}, "s1b": {"en": "who changes", "ko": "고칠 사람만"}},
+          "labels": {"t1_1": {"en": "cannot read", "ko": "못 읽음"}, "t1_2": {"en": "rejected", "ko": "거부됨"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
           "notes": {
             "s1a": {"en": "who sees", "ko": "볼 사람만"},
             "s1b": {"en": "who changes", "ko": "고칠 사람만"},
             "s1c": {"en": "when needed", "ko": "필요할 때"}
+          },
+          "labels": {
+            "t1_1": {"en": "cannot read", "ko": "못 읽음"},
+            "t1_2": {"en": "rejected", "ko": "거부됨"},
+            "t1_3": {"en": "opens at once", "ko": "바로 열림"}
           }
         }
       ]
@@ -213,11 +241,29 @@
       ],
       "key": {"en": "Match the threat to the element", "ko": "위협과 요소를 짝지어 기억"},
       "metrics": {"key": {"en": "Threat", "ko": "위협"}},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "s7a", "color": "blue"},
+        {"from": "n7_src", "to": "s7b", "color": "green"},
+        {"from": "n7_src", "to": "s7c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}}},
-        {"notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}, "s7b": {"en": "tampering", "ko": "변조, 재전송"}}},
-        {"notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}, "s7b": {"en": "tampering", "ko": "변조, 재전송"}, "s7c": "DDoS"}}
+        {"at": {"t7_1": ["n7_src", -0.75], "t7_2": ["n7_src", 0], "t7_3": ["n7_src", 0.75]}},
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["n7_src", 0], "t7_3": ["n7_src", 0.75]},
+          "notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}},
+          "labels": {"t7_1": {"en": "read", "ko": "엿봄"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["n7_src", 0.75]},
+          "notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}, "s7b": {"en": "tampering", "ko": "변조, 재전송"}},
+          "labels": {"t7_1": {"en": "read", "ko": "엿봄"}, "t7_2": {"en": "changed", "ko": "바뀜"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
+          "notes": {"s7a": {"en": "sniffing", "ko": "스니핑"}, "s7b": {"en": "tampering", "ko": "변조, 재전송"}, "s7c": "DDoS"},
+          "labels": {"t7_1": {"en": "read", "ko": "엿봄"}, "t7_2": {"en": "changed", "ko": "바뀜"}, "t7_3": {"en": "stopped", "ko": "멈춤"}}
+        }
       ]
     }
   ],

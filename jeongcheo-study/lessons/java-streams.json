@@ -31,9 +31,26 @@
     {"id": "g3", "label": "Buffered", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "x1", "label": {"en": "Open", "ko": "열기"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "x2", "label": "read()", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "x3", "label": "close()", "color": "gray", "x": 3.2, "y": 1.8}
+    {"id": "x3", "label": "close()", "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "n3_src", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n4_src", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.4, "y": -1}
   ],
-  "tokens": [{"id": "t", "label": {"en": "data", "ko": "데이터"}, "color": "blue"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "data", "ko": "데이터"}, "color": "blue"},
+    {"id": "t2_1", "label": {"en": "photo.jpg", "ko": "사진.jpg"}, "color": "orange"},
+    {"id": "t2_2", "label": "hello.txt", "color": "green"},
+    {"id": "t3_1", "label": {"en": "file a.jpg", "ko": "a.jpg"}, "color": "orange"},
+    {"id": "t3_2", "label": "byte[]", "color": "orange"},
+    {"id": "t3_3", "label": {"en": "object", "ko": "객체"}, "color": "orange"},
+    {"id": "t3_4", "label": "1B 1B 1B", "color": "orange"},
+    {"id": "t3_5", "label": {"en": "to thread B", "ko": "스레드 B로"}, "color": "orange"},
+    {"id": "t4_1", "label": "a.txt", "color": "orange"},
+    {"id": "t4_2", "label": "\"abc\"", "color": "orange"},
+    {"id": "t4_3", "label": "{'a','b'}", "color": "orange"},
+    {"id": "t4_4", "label": {"en": "one line", "ko": "한 줄"}, "color": "orange"},
+    {"id": "t4_5", "label": "7 → \"7\"", "color": "orange"},
+    {"id": "t6_1", "label": "a.txt", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -77,7 +94,15 @@
       "metrics": {"k": {"en": "Unit", "ko": "처리 단위"}},
       "show": ["d0", "d1", "d2"],
       "flows": [{"from": "d0", "to": "d1", "color": "blue"}, {"from": "d0", "to": "d2", "color": "orange"}],
-      "frames": [{"notes": {"d1": "InputStream"}}, {"notes": {"d2": "Reader"}}]
+      "frames": [
+        {"at": {"t2_1": ["d0", -0.45], "t2_2": ["d0", 0.45]}},
+        {"at": {"t2_1": ["d1", 0], "t2_2": ["d0", 0.45]}, "notes": {"d1": "InputStream"}, "labels": {"t2_1": "01101001"}},
+        {
+          "at": {"t2_1": ["d1", 0], "t2_2": ["d2", 0]},
+          "notes": {"d1": "InputStream", "d2": "Reader"},
+          "labels": {"t2_1": "01101001", "t2_2": "h"}
+        }
+      ]
     },
     {
       "short": {"en": "Byte", "ko": "바이트"},
@@ -85,39 +110,68 @@
       "title": {"en": "Byte stream classes", "ko": "바이트 스트림 클래스"},
       "body": [
         {
-          "en": "Each name is followed by InputStream or OutputStream, as in FileInputStream and ObjectOutputStream.",
-          "ko": "이름 뒤에 InputStream이나 OutputStream이 붙는다. 예: FileInputStream, ObjectOutputStream."
+          "en": "The names end in InputStream or OutputStream, as in FileInputStream and ObjectOutputStream.",
+          "ko": "이름 뒤에 InputStream이나 OutputStream이 붙는다. 예: FileInputStream, ObjectOutputStream"
         },
-        {
-          "en": "Object streams store whole objects (serialization), Buffered streams reduce the number of reads and writes, and Piped streams connect threads.",
-          "ko": "Object는 객체를 통째로 저장하고(직렬화), Buffered는 입출력 횟수를 줄이며, Piped는 스레드 사이를 연결한다."
-        }
+        {"en": "File :: reads and writes files", "ko": "File :: 파일을 읽고 쓴다"},
+        {"en": "ByteArray :: uses a byte array in memory", "ko": "ByteArray :: 메모리의 바이트 배열을 쓴다"},
+        {"en": "Object :: stores a whole object (serialization)", "ko": "Object :: 객체를 통째로 저장한다 (직렬화)"},
+        {"en": "Buffered :: collects data to reduce the number of I/O operations", "ko": "Buffered :: 데이터를 모아 입출력 횟수를 줄인다"},
+        {"en": "Piped :: connects threads", "ko": "Piped :: 스레드 사이를 연결한다"}
       ],
       "key": {"en": "InputStream and OutputStream are abstract classes.", "ko": "InputStream과 OutputStream은 추상 클래스이다"},
       "metrics": {"key": "InputStream"},
-      "show": ["b1", "b2", "b3", "b4", "b5"],
+      "show": ["b1", "b2", "b3", "b4", "b5", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "b1", "color": "blue"},
+        {"from": "n3_src", "to": "b2", "color": "purple"},
+        {"from": "n3_src", "to": "b3", "color": "orange"},
+        {"from": "n3_src", "to": "b4", "color": "green"},
+        {"from": "n3_src", "to": "b5", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"b1": {"en": "files", "ko": "파일"}}},
-        {"notes": {"b1": {"en": "files", "ko": "파일"}, "b2": {"en": "memory", "ko": "메모리"}}},
         {
-          "notes": {"b1": {"en": "files", "ko": "파일"}, "b2": {"en": "memory", "ko": "메모리"}, "b3": {"en": "objects", "ko": "객체 직렬화"}}
+          "at": {
+            "t3_1": ["n3_src", -1.5],
+            "t3_2": ["n3_src", -0.75],
+            "t3_3": ["n3_src", 0],
+            "t3_4": ["n3_src", 0.75],
+            "t3_5": ["n3_src", 1.5]
+          }
         },
         {
+          "at": {"t3_1": ["b1", 0], "t3_2": ["n3_src", -0.75], "t3_3": ["n3_src", 0], "t3_4": ["n3_src", 0.75], "t3_5": ["n3_src", 1.5]},
+          "notes": {"b1": {"en": "files", "ko": "파일"}}
+        },
+        {
+          "at": {"t3_1": ["b1", 0], "t3_2": ["b2", 0], "t3_3": ["n3_src", 0], "t3_4": ["n3_src", 0.75], "t3_5": ["n3_src", 1.5]},
+          "notes": {"b1": {"en": "files", "ko": "파일"}, "b2": {"en": "memory", "ko": "메모리"}}
+        },
+        {
+          "at": {"t3_1": ["b1", 0], "t3_2": ["b2", 0], "t3_3": ["b3", 0], "t3_4": ["n3_src", 0.75], "t3_5": ["n3_src", 1.5]},
+          "notes": {"b1": {"en": "files", "ko": "파일"}, "b2": {"en": "memory", "ko": "메모리"}, "b3": {"en": "objects", "ko": "객체 직렬화"}},
+          "labels": {"t3_3": "01101…"}
+        },
+        {
+          "at": {"t3_1": ["b1", 0], "t3_2": ["b2", 0], "t3_3": ["b3", 0], "t3_4": ["b4", 0], "t3_5": ["n3_src", 1.5]},
           "notes": {
             "b1": {"en": "files", "ko": "파일"},
             "b2": {"en": "memory", "ko": "메모리"},
             "b3": {"en": "objects", "ko": "객체 직렬화"},
             "b4": {"en": "buffer", "ko": "버퍼"}
-          }
+          },
+          "labels": {"t3_3": "01101…", "t3_4": "8192B"}
         },
         {
+          "at": {"t3_1": ["b1", 0], "t3_2": ["b2", 0], "t3_3": ["b3", 0], "t3_4": ["b4", 0], "t3_5": ["b5", 0]},
           "notes": {
             "b1": {"en": "files", "ko": "파일"},
             "b2": {"en": "memory", "ko": "메모리"},
             "b3": {"en": "objects", "ko": "객체 직렬화"},
             "b4": {"en": "buffer", "ko": "버퍼"},
             "b5": {"en": "threads", "ko": "스레드 연결"}
-          }
+          },
+          "labels": {"t3_3": "01101…", "t3_4": "8192B"}
         }
       ]
     },
@@ -127,25 +181,56 @@
       "title": {"en": "Character stream classes", "ko": "문자 스트림 클래스"},
       "body": [
         {
-          "en": "Each name is followed by Reader or Writer, as in FileReader and StringWriter.",
-          "ko": "이름 뒤에 Reader나 Writer가 붙는다. 예: FileReader, StringWriter."
+          "en": "The names end in Reader or Writer, as in FileReader and StringWriter.",
+          "ko": "이름 뒤에 Reader나 Writer가 붙는다. 예: FileReader, StringWriter"
         },
+        {"en": "File :: text files", "ko": "File :: 텍스트 파일"},
+        {"en": "String :: strings in memory", "ko": "String :: 메모리의 문자열"},
+        {"en": "CharArray :: char arrays", "ko": "CharArray :: char 배열"},
+        {"en": "Buffered :: readLine() reads one line at a time", "ko": "Buffered :: readLine()으로 한 줄씩 읽는다"},
         {
-          "en": "BufferedReader reads a whole line with readLine(). PrintWriter offers print(), println(), and printf().",
-          "ko": "BufferedReader는 readLine()으로 한 줄씩 읽는다. PrintWriter는 print(), println(), printf()를 제공한다."
+          "en": "Print :: output only, with print(), println(), and printf()",
+          "ko": "Print :: 출력 전용. print(), println(), printf()를 제공한다"
         }
       ],
       "key": {"en": "readLine() returns null at the end.", "ko": "readLine()은 끝에서 null을 반환한다"},
       "metrics": {"key": "Reader, Writer"},
-      "show": ["r1", "r2", "r3", "r4", "r5"],
+      "show": ["r1", "r2", "r3", "r4", "r5", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "r1", "color": "blue"},
+        {"from": "n4_src", "to": "r2", "color": "purple"},
+        {"from": "n4_src", "to": "r3", "color": "purple"},
+        {"from": "n4_src", "to": "r4", "color": "green"},
+        {"from": "n4_src", "to": "r5", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}}},
-        {"notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}}},
-        {"notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}, "r3": "char[]"}},
         {
+          "at": {
+            "t4_1": ["n4_src", -1.5],
+            "t4_2": ["n4_src", -0.75],
+            "t4_3": ["n4_src", 0],
+            "t4_4": ["n4_src", 0.75],
+            "t4_5": ["n4_src", 1.5]
+          }
+        },
+        {
+          "at": {"t4_1": ["r1", 0], "t4_2": ["n4_src", -0.75], "t4_3": ["n4_src", 0], "t4_4": ["n4_src", 0.75], "t4_5": ["n4_src", 1.5]},
+          "notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}}
+        },
+        {
+          "at": {"t4_1": ["r1", 0], "t4_2": ["r2", 0], "t4_3": ["n4_src", 0], "t4_4": ["n4_src", 0.75], "t4_5": ["n4_src", 1.5]},
+          "notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}}
+        },
+        {
+          "at": {"t4_1": ["r1", 0], "t4_2": ["r2", 0], "t4_3": ["r3", 0], "t4_4": ["n4_src", 0.75], "t4_5": ["n4_src", 1.5]},
+          "notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}, "r3": "char[]"}
+        },
+        {
+          "at": {"t4_1": ["r1", 0], "t4_2": ["r2", 0], "t4_3": ["r3", 0], "t4_4": ["r4", 0], "t4_5": ["n4_src", 1.5]},
           "notes": {"r1": {"en": "text files", "ko": "텍스트 파일"}, "r2": {"en": "string", "ko": "문자열"}, "r3": "char[]", "r4": "readLine()"}
         },
         {
+          "at": {"t4_1": ["r1", 0], "t4_2": ["r2", 0], "t4_3": ["r3", 0], "t4_4": ["r4", 0], "t4_5": ["r5", 0]},
           "notes": {
             "r1": {"en": "text files", "ko": "텍스트 파일"},
             "r2": {"en": "string", "ko": "문자열"},
@@ -199,9 +284,16 @@
       "show": ["x1", "x2", "x3"],
       "flows": [{"from": "x1", "to": "x2", "color": "blue"}, {"from": "x2", "to": "x3", "color": "orange"}],
       "frames": [
-        {"notes": {"x1": "new …"}},
-        {"notes": {"x2": {"en": "-1 at the end", "ko": "끝이면 -1"}}},
-        {"notes": {"x3": {"en": "release", "ko": "자원 반환"}}}
+        {"at": {"t6_1": ["x1", 0]}},
+        {"at": {"t6_1": ["x2", 0]}, "notes": {"x2": "a"}},
+        {"at": {"t6_1": ["x2", 0]}, "notes": {"x2": "a"}, "labels": {"t6_1": "a"}},
+        {"at": {"t6_1": ["x2", 0]}, "notes": {"x2": "a"}, "labels": {"t6_1": "b"}},
+        {"at": {"t6_1": ["x2", 0]}, "notes": {"x2": {"en": "at the end: -1", "ko": "끝이면 -1"}}, "labels": {"t6_1": "-1"}},
+        {
+          "at": {"t6_1": ["x3", 0]},
+          "notes": {"x2": {"en": "at the end: -1", "ko": "끝이면 -1"}, "x3": {"en": "release", "ko": "자원 반환"}, "x1": "new …"},
+          "labels": {"t6_1": {"en": "closed", "ko": "닫힘"}}
+        }
       ]
     }
   ],

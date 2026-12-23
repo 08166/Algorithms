@@ -24,13 +24,18 @@
     {"id": "s4b", "label": {"en": "System", "ko": "시스템"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s5a", "label": {"en": "Account ledger", "ko": "계정 관리대장"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": {"en": "Keep safely", "ko": "안전 보관"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": {"en": "Keep safely", "ko": "안전 보관"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n3_back", "label": {"en": "Server work", "ko": "서버 작업"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n3_front", "label": {"en": "Report", "ko": "보고서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "result", "ko": "결과"}, "color": "orange"},
     {"id": "t2", "label": {"en": "report", "ko": "보고"}, "color": "orange"},
     {"id": "t3", "label": {"en": "test", "ko": "테스트"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "ledger", "ko": "대장"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "ledger", "ko": "대장"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "purpose", "ko": "목적"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "10.0.0.5, OK", "ko": "10.0.0.5, 성공"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "MySQL 8", "ko": "MySQL 8"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -102,11 +107,35 @@
       ],
       "key": {"en": "Details include accounts", "ko": "상세 내역에는 계정 정보도 적는다"},
       "metrics": {"key": {"en": "Server address", "ko": "서버 주소"}},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_back", "n3_front"],
+      "flows": [
+        {"from": "n3_back", "to": "s3a", "color": "blue"},
+        {"from": "s3a", "to": "n3_front", "color": "blue"},
+        {"from": "n3_back", "to": "s3b", "color": "orange"},
+        {"from": "s3b", "to": "n3_front", "color": "orange"},
+        {"from": "n3_back", "to": "s3c", "color": "green"},
+        {"from": "s3c", "to": "n3_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "features", "ko": "특징, 환경"}}},
-        {"notes": {"s3a": {"en": "features", "ko": "특징, 환경"}, "s3b": {"en": "address, result", "ko": "주소, 결과"}}},
+        {"at": {"t3_1": ["n3_back", 0], "t3_2": ["n3_back", 3.2], "t3_3": ["n3_back", 6.4]}},
         {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_back", 3.2], "t3_3": ["n3_back", 6.4]},
+          "notes": {"s3a": {"en": "features", "ko": "특징, 환경"}}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_back", 6.4]},
+          "notes": {"s3a": {"en": "features", "ko": "특징, 환경"}, "s3b": {"en": "address, result", "ko": "주소, 결과"}}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 3.2], "t3_3": ["s3c", 0]},
+          "notes": {
+            "s3a": {"en": "features", "ko": "특징, 환경"},
+            "s3b": {"en": "address, result", "ko": "주소, 결과"},
+            "s3c": {"en": "status, account", "ko": "현황, 계정"}
+          }
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 3.2], "t3_3": ["n3_front", 6.4]},
           "notes": {
             "s3a": {"en": "features", "ko": "특징, 환경"},
             "s3b": {"en": "address, result", "ko": "주소, 결과"},

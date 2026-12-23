@@ -31,9 +31,34 @@
     {"id": "k4", "label": "isspace()", "color": "gray", "x": 3.2, "y": 2},
     {"id": "k5", "label": "isupper()", "color": "purple", "x": 6, "y": 2},
     {"id": "up", "label": "toupper()", "color": "orange", "x": -2.4, "y": 1.8},
-    {"id": "lo", "label": "tolower()", "color": "blue", "x": 2.4, "y": 1.8}
+    {"id": "lo", "label": "tolower()", "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "n4_back", "label": "s = \"a/b/c\"", "color": "gray", "x": -4, "y": -1, "w": 9.4},
+    {"id": "n4_front", "label": {"en": "Returned", "ko": "반환 값"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
+    {"id": "n5_src", "label": "c = '7'", "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n6_back", "label": "c", "color": "gray", "x": -2.4, "y": -1.2, "w": 5.8},
+    {"id": "n6_front", "label": {"en": "Returned", "ko": "반환 값"}, "color": "gray", "x": -2.4, "y": 4.8, "w": 5.8}
   ],
-  "tokens": [{"id": "t", "label": {"en": "string", "ko": "문자열"}, "color": "green"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "string", "ko": "문자열"}, "color": "green"},
+    {"id": "t1_1", "label": {"en": "count: 0", "ko": "개수: 0"}, "color": "orange"},
+    {"id": "t3_1", "label": "a", "color": "orange"},
+    {"id": "t3_2", "label": "a", "color": "orange"},
+    {"id": "t3_3", "label": "b", "color": "orange"},
+    {"id": "t3_4", "label": "b", "color": "orange"},
+    {"id": "t3_5", "label": "c", "color": "orange"},
+    {"id": "t3_6", "label": "d", "color": "blue"},
+    {"id": "t4_1", "label": "'/'", "color": "orange"},
+    {"id": "t4_2", "label": "'/'", "color": "orange"},
+    {"id": "t4_3", "label": "\"b/\"", "color": "orange"},
+    {"id": "t4_4", "label": "'/'", "color": "orange"},
+    {"id": "t5_1", "label": "7", "color": "orange"},
+    {"id": "t5_2", "label": "7", "color": "orange"},
+    {"id": "t5_3", "label": "7", "color": "orange"},
+    {"id": "t5_4", "label": "7", "color": "orange"},
+    {"id": "t5_5", "label": "7", "color": "orange"},
+    {"id": "t6_1", "label": "q", "color": "orange"},
+    {"id": "t6_2", "label": "Q", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "strlen", "ko": "길이"},
@@ -52,12 +77,19 @@
       "key": {"en": "strlen excludes \\0, sizeof includes it.", "ko": "strlen은 \\0을 빼고, sizeof는 포함한다"},
       "metrics": {"s": "\"code\"", "r": "4"},
       "show": ["a0", "a1", "a2", "a3", "a4"],
+      "flows": [
+        {"from": "a0", "to": "a1", "color": "blue"},
+        {"from": "a1", "to": "a2", "color": "blue"},
+        {"from": "a2", "to": "a3", "color": "blue"},
+        {"from": "a3", "to": "a4", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"a0": "1"}},
-        {"notes": {"a0": "1", "a1": "2"}},
-        {"notes": {"a0": "1", "a1": "2", "a2": "3"}},
-        {"notes": {"a0": "1", "a1": "2", "a2": "3", "a3": "4"}},
-        {"notes": {"a0": "1", "a1": "2", "a2": "3", "a3": "4", "a4": {"en": "stop", "ko": "멈춤"}}}
+        {},
+        {"at": {"t1_1": ["a0", 0]}, "labels": {"t1_1": "1"}},
+        {"at": {"t1_1": ["a1", 0]}, "labels": {"t1_1": "2"}},
+        {"at": {"t1_1": ["a2", 0]}, "labels": {"t1_1": "3"}},
+        {"at": {"t1_1": ["a3", 0]}, "labels": {"t1_1": "4"}},
+        {"at": {"t1_1": ["a4", 0]}, "notes": {"a4": {"en": "stop", "ko": "멈춤"}}, "labels": {"t1_1": "4"}}
       ]
     },
     {
@@ -104,10 +136,30 @@
       "show": ["x", "cm", "y"],
       "flows": [{"from": "x", "to": "cm", "color": "blue"}, {"from": "y", "to": "cm", "color": "purple"}],
       "frames": [
-        {"notes": {"cm": "a = a"}},
-        {"notes": {"cm": "b = b"}},
-        {"notes": {"cm": "c < d"}},
-        {"notes": {"cm": {"en": "negative", "ko": "음수"}}}
+        {
+          "at": {
+            "t3_1": ["x", 0],
+            "t3_2": ["y", 0],
+            "t3_3": ["x", -0.45],
+            "t3_4": ["y", -0.45],
+            "t3_5": ["x", 0.45],
+            "t3_6": ["y", 0.45]
+          }
+        },
+        {
+          "at": {
+            "t3_1": ["cm", -0.9],
+            "t3_2": ["cm", -0.9],
+            "t3_3": ["x", -0.45],
+            "t3_4": ["y", -0.45],
+            "t3_5": ["x", 0.45],
+            "t3_6": ["y", 0.45]
+          },
+          "notes": {"cm": "b = b"}
+        },
+        {"at": {"t3_3": ["cm", -0.9], "t3_4": ["cm", -0.9], "t3_5": ["x", 0.45], "t3_6": ["y", 0.45]}, "notes": {"cm": "c < d"}},
+        {"at": {"t3_5": ["cm", -0.9], "t3_6": ["cm", 0]}, "notes": {"cm": {"en": "negative", "ko": "음수"}}},
+        {"at": {"t3_6": ["cm", 0]}, "notes": {"cm": {"en": "negative", "ko": "음수"}}, "labels": {"t3_6": "< 0"}}
       ]
     },
     {
@@ -116,22 +168,56 @@
       "title": {"en": "Finding and splitting", "ko": "찾기와 자르기"},
       "body": [
         {
-          "en": "strchr() finds a character from the front, strrchr() from the back, and strstr() finds a string. They return a pointer to it, or NULL.",
-          "ko": "strchr()은 문자를 앞에서부터, strrchr()은 뒤에서부터, strstr()은 문자열을 찾는다. 찾은 위치의 포인터를, 없으면 NULL을 반환한다."
+          "en": "Each function returns a pointer to the place that it found, or NULL if there is none.",
+          "ko": "찾은 위치의 포인터를 반환한다. 없으면 NULL을 반환한다."
         },
+        {"en": "strchr() :: finds a character from the front", "ko": "strchr() :: 문자를 앞에서부터 찾는다"},
+        {"en": "strrchr() :: finds a character from the back", "ko": "strrchr() :: 문자를 뒤에서부터 찾는다"},
+        {"en": "strstr() :: finds a string", "ko": "strstr() :: 문자열을 찾는다"},
         {
-          "en": "strtok() cuts a string by a delimiter, one token per call. From the second call, pass NULL.",
-          "ko": "strtok()은 구분자로 문자열을 자르며 한 번에 한 조각을 돌려준다. 두 번째 호출부터는 NULL을 넘긴다."
+          "en": "strtok() :: cuts a string at a separator and returns one piece at a time. Pass NULL from the second call",
+          "ko": "strtok() :: 구분자로 문자열을 자르며 한 번에 한 조각을 돌려준다. 두 번째 호출부터는 NULL을 넘긴다"
         }
       ],
       "key": {"en": "r in strrchr means reverse.", "ko": "strrchr의 r은 reverse"},
       "metrics": {"s": "\"a/b/c\""},
-      "show": ["s1", "s2", "s3", "s4"],
+      "show": ["s1", "s2", "s3", "s4", "n4_back", "n4_front"],
+      "flows": [
+        {"from": "n4_back", "to": "s1", "color": "blue"},
+        {"from": "s1", "to": "n4_front", "color": "blue"},
+        {"from": "n4_back", "to": "s2", "color": "purple"},
+        {"from": "s2", "to": "n4_front", "color": "purple"},
+        {"from": "n4_back", "to": "s3", "color": "green"},
+        {"from": "s3", "to": "n4_front", "color": "green"},
+        {"from": "n4_back", "to": "s4", "color": "orange"},
+        {"from": "s4", "to": "n4_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1": "'/' → \"/b/c\""}},
-        {"notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\""}},
-        {"notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\""}},
-        {"notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\"", "s4": "a, b, c"}}
+        {"at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.8], "t4_3": ["n4_back", 5.6], "t4_4": ["n4_back", 8.4]}},
+        {
+          "at": {"t4_1": ["s1", 0], "t4_2": ["n4_back", 2.8], "t4_3": ["n4_back", 5.6], "t4_4": ["n4_back", 8.4]},
+          "notes": {"s1": "'/' → \"/b/c\""}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["s2", 0], "t4_3": ["n4_back", 5.6], "t4_4": ["n4_back", 8.4]},
+          "notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\""},
+          "labels": {"t4_1": "/b/c"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["s3", 0], "t4_4": ["n4_back", 8.4]},
+          "notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\""},
+          "labels": {"t4_1": "/b/c", "t4_2": "/c"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["n4_front", 5.6], "t4_4": ["s4", 0]},
+          "notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\"", "s4": "a, b, c"},
+          "labels": {"t4_1": "/b/c", "t4_2": "/c", "t4_3": "b/c"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["n4_front", 5.6], "t4_4": ["n4_front", 8.4]},
+          "notes": {"s1": "'/' → \"/b/c\"", "s2": "'/' → \"/c\"", "s3": "\"b/\" → \"b/c\"", "s4": "a, b, c"},
+          "labels": {"t4_1": "/b/c", "t4_2": "/c", "t4_3": "b/c", "t4_4": "a, b, c"}
+        }
       ]
     },
     {
@@ -140,37 +226,64 @@
       "title": {"en": "Checking a character", "ko": "문자 판별 함수"},
       "body": [
         {
-          "en": "The functions of ctype.h return a nonzero value if true and 0 if false. The result is not always 1.",
+          "en": "These functions in ctype.h return a nonzero value for true and 0 for false. True is not always 1.",
           "ko": "ctype.h의 판별 함수는 참이면 0이 아닌 값, 거짓이면 0을 반환한다. 참이 항상 1인 것은 아니다."
         },
-        {
-          "en": "isalpha() checks letters, isdigit() digits, isalnum() both, and isspace() blanks.",
-          "ko": "isalpha()는 영문자, isdigit()은 숫자, isalnum()은 둘 중 하나, isspace()는 공백 문자인지 확인한다."
-        }
+        {"en": "isalpha() :: is it a letter?", "ko": "isalpha() :: 영문자인가"},
+        {"en": "isdigit() :: is it a digit?", "ko": "isdigit() :: 숫자인가"},
+        {"en": "isalnum() :: is it a letter or a digit?", "ko": "isalnum() :: 영문자이거나 숫자인가"},
+        {"en": "isspace() :: is it a whitespace character?", "ko": "isspace() :: 공백 문자인가"},
+        {"en": "isupper() :: is it a capital letter?", "ko": "isupper() :: 대문자인가"}
       ],
       "key": {"en": "True is nonzero.", "ko": "참은 0이 아닌 값"},
       "metrics": {"s": "'7'"},
-      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "show": ["k1", "k2", "k3", "k4", "k5", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "k1", "color": "blue"},
+        {"from": "n5_src", "to": "k2", "color": "green"},
+        {"from": "n5_src", "to": "k3", "color": "orange"},
+        {"from": "n5_src", "to": "k4", "color": "gray"},
+        {"from": "n5_src", "to": "k5", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"k1": {"en": "false", "ko": "거짓"}}},
-        {"notes": {"k1": {"en": "false", "ko": "거짓"}, "k2": {"en": "true", "ko": "참"}}},
-        {"notes": {"k1": {"en": "false", "ko": "거짓"}, "k2": {"en": "true", "ko": "참"}, "k3": {"en": "true", "ko": "참"}}},
         {
+          "at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0], "t5_5": ["n5_src", 0]}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0], "t5_5": ["n5_src", 0]},
+          "notes": {"k1": {"en": "false", "ko": "거짓"}},
+          "labels": {"t5_1": "0"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0], "t5_5": ["n5_src", 0]},
+          "notes": {"k1": {"en": "false", "ko": "거짓"}, "k2": {"en": "true", "ko": "참"}},
+          "labels": {"t5_1": "0", "t5_2": "≠ 0"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["k3", 0], "t5_4": ["n5_src", 0], "t5_5": ["n5_src", 0]},
+          "notes": {"k1": {"en": "false", "ko": "거짓"}, "k2": {"en": "true", "ko": "참"}, "k3": {"en": "true", "ko": "참"}},
+          "labels": {"t5_1": "0", "t5_2": "≠ 0", "t5_3": "≠ 0"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["k3", 0], "t5_4": ["k4", 0], "t5_5": ["n5_src", 0]},
           "notes": {
             "k1": {"en": "false", "ko": "거짓"},
             "k2": {"en": "true", "ko": "참"},
             "k3": {"en": "true", "ko": "참"},
             "k4": {"en": "false", "ko": "거짓"}
-          }
+          },
+          "labels": {"t5_1": "0", "t5_2": "≠ 0", "t5_3": "≠ 0", "t5_4": "0"}
         },
         {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["k3", 0], "t5_4": ["k4", 0], "t5_5": ["k5", 0]},
           "notes": {
             "k1": {"en": "false", "ko": "거짓"},
             "k2": {"en": "true", "ko": "참"},
             "k3": {"en": "true", "ko": "참"},
             "k4": {"en": "false", "ko": "거짓"},
             "k5": {"en": "false", "ko": "거짓"}
-          }
+          },
+          "labels": {"t5_1": "0", "t5_2": "≠ 0", "t5_3": "≠ 0", "t5_4": "0", "t5_5": "0"}
         }
       ]
     },
@@ -187,8 +300,27 @@
       ],
       "key": {"en": "One character at a time", "ko": "한 번에 문자 하나"},
       "metrics": {"s": "'q'"},
-      "show": ["up", "lo"],
-      "frames": [{"notes": {"up": "'q' → 'Q'"}}, {"notes": {"up": "'q' → 'Q'", "lo": "'Q' → 'q'"}}]
+      "show": ["up", "lo", "n6_back", "n6_front"],
+      "flows": [
+        {"from": "n6_back", "to": "up", "color": "orange"},
+        {"from": "up", "to": "n6_front", "color": "orange"},
+        {"from": "n6_back", "to": "lo", "color": "blue"},
+        {"from": "lo", "to": "n6_front", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t6_1": ["n6_back", 0], "t6_2": ["n6_back", 4.8]}},
+        {"at": {"t6_1": ["up", 0], "t6_2": ["n6_back", 4.8]}, "notes": {"up": "'q' → 'Q'"}},
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["lo", 0]},
+          "notes": {"up": "'q' → 'Q'", "lo": "'Q' → 'q'"},
+          "labels": {"t6_1": "Q"}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 4.8]},
+          "notes": {"up": "'q' → 'Q'", "lo": "'Q' → 'q'"},
+          "labels": {"t6_1": "Q", "t6_2": "q"}
+        }
+      ]
     }
   ],
   "quiz": [

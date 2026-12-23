@@ -14,21 +14,32 @@
     {"id": "s3a", "label": {"en": "Hash value", "ko": "해시값"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": {"en": "Attacker", "ko": "공격자"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Input?", "ko": "입력?"}, "color": "gray", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": {"en": "Given x", "ko": "주어진 x"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s4b", "label": {"en": "Other y", "ko": "다른 y"}, "color": "red", "x": 2.4, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Any x", "ko": "임의의 x"}, "color": "red", "x": -3.2, "y": 1.8},
-    {"id": "s5b", "label": {"en": "Any y", "ko": "임의의 y"}, "color": "red", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": {"en": "Hash", "ko": "해시값"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": {"en": "Given x", "ko": "주어진 x"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s4b", "label": {"en": "Other y", "ko": "다른 y"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s5a", "label": {"en": "Any x", "ko": "임의의 x"}, "color": "red", "x": -2.4, "y": 2.0},
+    {"id": "s5b", "label": {"en": "Any y", "ko": "임의의 y"}, "color": "red", "x": 2.4, "y": 2.0},
+    {"id": "s5c", "label": {"en": "Hash", "ko": "해시값"}, "color": "green", "x": 0.0, "y": 6.0},
     {"id": "s6a", "label": "SHA-256", "color": "green", "x": -5.2, "y": 2},
     {"id": "s6b", "label": "MD5", "color": "red", "x": -2.4, "y": 2},
     {"id": "s6c", "label": "RMD160", "color": "blue", "x": 0.4, "y": 2},
     {"id": "s6d", "label": "HAS-160", "color": "orange", "x": 3.2, "y": 2},
-    {"id": "s6e", "label": "HAVAL", "color": "purple", "x": 6, "y": 2}
+    {"id": "s6e", "label": "HAVAL", "color": "purple", "x": 6, "y": 2},
+    {"id": "n4_h", "label": "H( )", "color": "purple", "x": 0.0, "y": 6.0},
+    {"id": "n6_src", "label": "Hello", "color": "gray", "x": 0.4, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t2", "label": {"en": "value", "ko": "값"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "search", "ko": "탐색"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "search", "ko": "탐색"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "report", "ko": "보고서"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "fake", "ko": "위조본"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "any file", "ko": "아무 파일"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "another file", "ko": "다른 파일"}, "color": "red"},
+    {"id": "t6_1", "label": "Hello", "color": "orange"},
+    {"id": "t6_2", "label": "Hello", "color": "red"},
+    {"id": "t6_3", "label": "Hello", "color": "blue"},
+    {"id": "t6_4", "label": "Hello", "color": "purple"},
+    {"id": "t6_5", "label": "Hello", "color": "green"}
   ],
   "steps": [
     {
@@ -59,7 +70,7 @@
       "body": [
         {
           "en": "Hashing is one-way. It has no key and no decryption, so the original cannot be restored from the hash value.",
-          "ko": "해시는 단방향이다. 복호화가 없으므로 해시값에서 원래 값을 되돌릴 수 없다."
+          "ko": "해시는 단방향이다. 키도 복호화도 없으므로 해시값에서 원래 값을 되돌릴 수 없다."
         },
         {"en": "It is used for integrity checks, digital signatures, and blockchains.", "ko": "무결성 검사, 전자서명, 블록체인에 사용한다."}
       ],
@@ -113,8 +124,23 @@
       ],
       "key": {"en": "One input is fixed", "ko": "입력 하나가 정해져 있다"},
       "metrics": {"key": {"en": "2nd preimage", "ko": "제2역상"}},
-      "show": ["s4a", "s4b"],
-      "frames": [{"notes": {"s4a": "H(x) = 9f2c"}}, {"notes": {"s4a": "H(x) = 9f2c", "s4b": "H(y) ≠ 9f2c"}}]
+      "show": ["s4a", "s4b", "n4_h"],
+      "flows": [
+        {"from": "s4a", "to": "n4_h", "color": "purple"},
+        {"from": "n4_h", "to": "s4a", "color": "blue"},
+        {"from": "s4b", "to": "n4_h", "color": "purple"},
+        {"from": "n4_h", "to": "s4b", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]}},
+        {"at": {"t4_1": ["n4_h", 0], "t4_2": ["s4b", 0]}, "labels": {"t4_1": "9f2c"}},
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["n4_h", 0]}, "labels": {"t4_1": "9f2c", "t4_2": "17e0"}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4b": {"en": "not 9f2c, so caught", "ko": "9f2c가 아니라서 들킴"}, "s4a": "H(x) = 9f2c"},
+          "labels": {"t4_1": "9f2c", "t4_2": "17e0"}
+        }
+      ]
     },
     {
       "short": {"en": "Collision", "ko": "충돌"},
@@ -133,11 +159,18 @@
       "key": {"en": "Both inputs are free", "ko": "두 입력을 모두 고를 수 있다"},
       "metrics": {"key": {"en": "Collision", "ko": "충돌"}},
       "show": ["s5a", "s5b", "s5c"],
+      "flows": [{"from": "s5a", "to": "s5c", "color": "green"}, {"from": "s5b", "to": "s5c", "color": "green"}],
       "frames": [
-        {"notes": {"s5a": {"en": "free", "ko": "자유"}}},
-        {"notes": {"s5a": {"en": "free", "ko": "자유"}, "s5b": {"en": "free", "ko": "자유"}}},
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]}},
         {
-          "notes": {"s5a": {"en": "free", "ko": "자유"}, "s5b": {"en": "free", "ko": "자유"}, "s5c": {"en": "must differ", "ko": "서로 달라야 함"}}
+          "at": {"t5_1": ["s5c", -0.45], "t5_2": ["s5b", 0]},
+          "notes": {"s5c": {"en": "must differ", "ko": "서로 달라야 함"}},
+          "labels": {"t5_1": "9f2c"}
+        },
+        {
+          "at": {"t5_1": ["s5c", -0.45], "t5_2": ["s5c", 0.45]},
+          "notes": {"s5c": {"en": "must differ", "ko": "서로 달라야 함"}, "s5a": {"en": "free", "ko": "자유"}, "s5b": {"en": "free", "ko": "자유"}},
+          "labels": {"t5_1": "9f2c", "t5_2": "17e0"}
         }
       ]
     },
@@ -157,14 +190,57 @@
       ],
       "key": "MD5 128, SHA-1 160, SHA-256 256",
       "metrics": {"key": {"en": "Bits", "ko": "비트 수"}},
-      "show": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "s6e", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "green"},
+        {"from": "n6_src", "to": "s6b", "color": "red"},
+        {"from": "n6_src", "to": "s6c", "color": "blue"},
+        {"from": "n6_src", "to": "s6d", "color": "orange"},
+        {"from": "n6_src", "to": "s6e", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s6a": "256"}},
-        {"notes": {"s6a": "256", "s6b": "128"}},
-        {"notes": {"s6a": "256", "s6b": "128", "s6c": "160"}},
-        {"notes": {"s6a": "256", "s6b": "128", "s6c": "160", "s6d": {"en": "Korea", "ko": "국내"}}},
         {
-          "notes": {"s6a": "256", "s6b": "128", "s6c": "160", "s6d": {"en": "Korea", "ko": "국내"}, "s6e": {"en": "variable", "ko": "가변"}}
+          "at": {"t6_1": ["n6_src", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0], "t6_4": ["n6_src", 0], "t6_5": ["n6_src", 0]}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0], "t6_4": ["n6_src", 0], "t6_5": ["n6_src", 0]},
+          "notes": {"s6a": "256"},
+          "labels": {"t6_1": {"en": "256 bits", "ko": "256비트"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0], "t6_4": ["n6_src", 0], "t6_5": ["n6_src", 0]},
+          "notes": {"s6a": "256", "s6b": "128"},
+          "labels": {"t6_1": {"en": "256 bits", "ko": "256비트"}, "t6_2": {"en": "128 bits", "ko": "128비트"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 0], "t6_5": ["n6_src", 0]},
+          "notes": {"s6a": "256", "s6b": "128", "s6c": "160"},
+          "labels": {
+            "t6_1": {"en": "256 bits", "ko": "256비트"},
+            "t6_2": {"en": "128 bits", "ko": "128비트"},
+            "t6_3": {"en": "160 bits", "ko": "160비트"}
+          }
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0], "t6_5": ["n6_src", 0]},
+          "notes": {"s6a": "256", "s6b": "128", "s6c": "160", "s6d": {"en": "Korea", "ko": "국내"}},
+          "labels": {
+            "t6_1": {"en": "256 bits", "ko": "256비트"},
+            "t6_2": {"en": "128 bits", "ko": "128비트"},
+            "t6_3": {"en": "160 bits", "ko": "160비트"},
+            "t6_4": {"en": "160 bits", "ko": "160비트"}
+          }
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0], "t6_5": ["s6e", 0]},
+          "notes": {"s6a": "256", "s6b": "128", "s6c": "160", "s6d": {"en": "Korea", "ko": "국내"}, "s6e": {"en": "variable", "ko": "가변"}},
+          "labels": {
+            "t6_1": {"en": "256 bits", "ko": "256비트"},
+            "t6_2": {"en": "128 bits", "ko": "128비트"},
+            "t6_3": {"en": "160 bits", "ko": "160비트"},
+            "t6_4": {"en": "160 bits", "ko": "160비트"},
+            "t6_5": "128 ~ 256"
+          }
         }
       ]
     }

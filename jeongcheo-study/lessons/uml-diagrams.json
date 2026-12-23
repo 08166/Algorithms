@@ -21,10 +21,10 @@
     {"id": "b", "label": {"en": "Behavioral", "ko": "행위(동적)"}, "color": "orange", "x": 4, "y": 2.5},
     {"id": "cl", "label": {"en": "Class", "ko": "클래스"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "ob", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "cs", "label": {"en": "Composite", "ko": "복합체 구조"}, "color": "purple", "x": -3, "y": 1.5},
-    {"id": "de", "label": {"en": "Deployment", "ko": "배치"}, "color": "gray", "x": 0.4, "y": -1.2},
-    {"id": "co", "label": {"en": "Component", "ko": "컴포넌트"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "pk", "label": {"en": "Package", "ko": "패키지"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "cs", "label": {"en": "Composite", "ko": "복합체 구조"}, "color": "purple", "x": -3.9, "y": 2},
+    {"id": "de", "label": {"en": "Deployment", "ko": "배치"}, "color": "gray", "x": -1.3, "y": 2},
+    {"id": "co", "label": {"en": "Component", "ko": "컴포넌트"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "pk", "label": {"en": "Package", "ko": "패키지"}, "color": "green", "x": 3.9, "y": 2},
     {"id": "a1", "label": {"en": "Start", "ko": "시작"}, "color": "gray", "x": -4, "y": 2},
     {"id": "a2", "label": {"en": "Pay", "ko": "결제"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "a3", "label": {"en": "Success?", "ko": "승인?"}, "color": "orange", "x": 1.6, "y": 2},
@@ -34,11 +34,21 @@
     {"id": "e", "label": {"en": "Ended", "ko": "종료"}, "color": "red", "x": 3.2, "y": 1.8},
     {"id": "o1", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "o2", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "o3", "label": {"en": "Stock", "ko": "재고"}, "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "o3", "label": {"en": "Stock", "ko": "재고"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n3_src", "label": {"en": "Shop app", "ko": "쇼핑몰 앱"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
-    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"}
+    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "shop", "ko": "쇼핑몰"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "shop", "ko": "쇼핑몰"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "name, age", "ko": "이름, 나이"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "engine", "ko": "내부"}, "color": "orange"},
+    {"id": "t3_2", "label": "app.jar", "color": "green"},
+    {"id": "t3_3", "label": {"en": "pay", "ko": "결제"}, "color": "blue"},
+    {"id": "t3_4", "label": {"en": "classes", "ko": "클래스들"}, "color": "purple"},
+    {"id": "t7_1", "label": {"en": "1: order()", "ko": "1: 주문()"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "1.1: check()", "ko": "1.1: 확인()"}, "color": "green"}
   ],
   "steps": [
     {
@@ -60,8 +70,17 @@
       "show": ["u", "s", "b"],
       "flows": [{"from": "u", "to": "s", "color": "blue"}, {"from": "u", "to": "b", "color": "orange"}],
       "frames": [
-        {"notes": {"s": {"en": "class, deployment", "ko": "클래스, 배치"}}},
-        {"notes": {"b": {"en": "sequence, state", "ko": "시퀀스, 상태"}}}
+        {"at": {"t1_1": ["u", 0], "t1_2": ["u", 0]}},
+        {
+          "at": {"t1_1": ["s", 0], "t1_2": ["u", 0]},
+          "notes": {"s": {"en": "class, deployment", "ko": "클래스, 배치"}},
+          "labels": {"t1_1": {"en": "Order ─ Item", "ko": "주문 ─ 상품"}}
+        },
+        {
+          "at": {"t1_1": ["s", 0], "t1_2": ["b", 0]},
+          "notes": {"s": {"en": "class, deployment", "ko": "클래스, 배치"}, "b": {"en": "sequence, state", "ko": "시퀀스, 상태"}},
+          "labels": {"t1_1": {"en": "Order ─ Item", "ko": "주문 ─ 상품"}, "t1_2": {"en": "order → pay", "ko": "주문 → 결제"}}
+        }
       ]
     },
     {
@@ -83,8 +102,12 @@
       "show": ["cl", "ob"],
       "flows": [{"from": "cl", "to": "ob", "color": "blue", "label": {"en": "instance", "ko": "인스턴스"}}],
       "frames": [
-        {"notes": {"cl": {"en": "name, age", "ko": "이름, 나이"}}},
-        {"notes": {"cl": {"en": "name, age", "ko": "이름, 나이"}, "ob": {"en": "'Kim', 25", "ko": "'김', 25"}}}
+        {"at": {"t2_1": ["cl", 0]}},
+        {
+          "at": {"t2_1": ["ob", 0]},
+          "notes": {"ob": {"en": "'Kim', 25", "ko": "'김', 25"}, "cl": {"en": "name, age", "ko": "이름, 나이"}},
+          "labels": {"t2_1": {"en": "Kim, 25", "ko": "김, 25"}}
+        }
       ]
     },
     {
@@ -103,12 +126,49 @@
       ],
       "key": {"en": "Physical location: deployment. Grouping: package.", "ko": "물리적 위치는 배치, 그룹화는 패키지"},
       "metrics": {"kind": {"en": "Structural", "ko": "구조"}, "key": {"en": "Inside, hardware, module, group", "ko": "내부, 장비, 모듈, 그룹"}},
-      "show": ["cs", "de", "co", "pk"],
+      "show": ["cs", "de", "co", "pk", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "cs", "color": "purple"},
+        {"from": "n3_src", "to": "de", "color": "gray"},
+        {"from": "n3_src", "to": "co", "color": "orange"},
+        {"from": "n3_src", "to": "pk", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"cs": {"en": "internal parts", "ko": "내부 구조"}}},
-        {"notes": {"de": {"en": "server, network", "ko": "서버, 네트워크"}}},
-        {"notes": {"co": {"en": "reusable module", "ko": "재사용 모듈"}}},
-        {"notes": {"pk": {"en": "group", "ko": "그룹화"}}}
+        {"at": {"t3_1": ["n3_src", -1.12], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]}},
+        {
+          "at": {"t3_1": ["cs", 0], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"cs": {"en": "internal parts", "ko": "내부 구조"}},
+          "labels": {"t3_1": {"en": "parts inside", "ko": "안쪽 부품"}}
+        },
+        {
+          "at": {"t3_1": ["cs", 0], "t3_2": ["de", 0], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"cs": {"en": "internal parts", "ko": "내부 구조"}, "de": {"en": "server, network", "ko": "서버, 네트워크"}},
+          "labels": {"t3_1": {"en": "parts inside", "ko": "안쪽 부품"}, "t3_2": {"en": "server 1", "ko": "서버 1"}}
+        },
+        {
+          "at": {"t3_1": ["cs", 0], "t3_2": ["de", 0], "t3_3": ["co", 0], "t3_4": ["n3_src", 1.12]},
+          "notes": {
+            "cs": {"en": "internal parts", "ko": "내부 구조"},
+            "de": {"en": "server, network", "ko": "서버, 네트워크"},
+            "co": {"en": "reusable module", "ko": "재사용 모듈"}
+          },
+          "labels": {"t3_1": {"en": "parts inside", "ko": "안쪽 부품"}, "t3_2": {"en": "server 1", "ko": "서버 1"}, "t3_3": "pay.jar"}
+        },
+        {
+          "at": {"t3_1": ["cs", 0], "t3_2": ["de", 0], "t3_3": ["co", 0], "t3_4": ["pk", 0]},
+          "notes": {
+            "cs": {"en": "internal parts", "ko": "내부 구조"},
+            "de": {"en": "server, network", "ko": "서버, 네트워크"},
+            "co": {"en": "reusable module", "ko": "재사용 모듈"},
+            "pk": {"en": "group", "ko": "그룹화"}
+          },
+          "labels": {
+            "t3_1": {"en": "parts inside", "ko": "안쪽 부품"},
+            "t3_2": {"en": "server 1", "ko": "서버 1"},
+            "t3_3": "pay.jar",
+            "t3_4": "com.shop"
+          }
+        }
       ]
     },
     {
@@ -218,9 +278,16 @@
       "show": ["o1", "o2", "o3"],
       "flows": [{"from": "o1", "to": "o2", "color": "orange"}, {"from": "o2", "to": "o3", "color": "orange"}],
       "frames": [
-        {"notes": {"o1": {"en": "1: order()", "ko": "1: 주문()"}}},
-        {"notes": {"o2": {"en": "1.1: check()", "ko": "1.1: 확인()"}}},
-        {"notes": {"o3": {"en": "link", "ko": "링크"}}}
+        {"at": {"t7_1": ["o1", 0], "t7_2": ["o2", -0.9]}},
+        {"at": {"t7_1": ["o2", 0], "t7_2": ["o2", -0.9]}, "notes": {"o2": {"en": "1.1: check()", "ko": "1.1: 확인()"}}},
+        {
+          "at": {"t7_1": ["o2", 0], "t7_2": ["o3", 0]},
+          "notes": {
+            "o2": {"en": "1.1: check()", "ko": "1.1: 확인()"},
+            "o3": {"en": "link", "ko": "링크"},
+            "o1": {"en": "1: order()", "ko": "1: 주문()"}
+          }
+        }
       ]
     }
   ],

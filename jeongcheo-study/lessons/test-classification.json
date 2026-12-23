@@ -20,12 +20,34 @@
     {"id": "w1", "label": {"en": "Material", "ko": "검토 자료"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "w2", "label": {"en": "Walkthrough", "ko": "워크스루"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "w3", "label": {"en": "Inspection", "ko": "인스펙션"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "lo", "label": {"en": "Load", "ko": "부하"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "ss", "label": {"en": "Stress", "ko": "강도"}, "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "sk", "label": {"en": "Spike", "ko": "스파이크"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "en", "label": {"en": "Endurance", "ko": "내구성"}, "color": "green", "x": 3.8, "y": 1.5}
+    {"id": "lo", "label": {"en": "Load", "ko": "부하"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "ss", "label": {"en": "Stress", "ko": "강도"}, "color": "red", "x": -1.3, "y": 2},
+    {"id": "sk", "label": {"en": "Spike", "ko": "스파이크"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "en", "label": {"en": "Endurance", "ko": "내구성"}, "color": "green", "x": 3.9, "y": 2},
+    {"id": "n2_src", "label": {"en": "Test target", "ko": "테스트 대상"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_t", "label": {"en": "Tester", "ko": "테스터"}, "color": "gray", "x": 0.0, "y": -1.0},
+    {"id": "n3_a", "label": {"en": "Error guessing", "ko": "오류 추정"}, "color": "orange", "x": -2.6, "y": 2.0},
+    {"id": "n3_b", "label": {"en": "Checklist", "ko": "체크리스트"}, "color": "green", "x": 0.0, "y": 2.0},
+    {"id": "n3_c", "label": {"en": "Exploratory", "ko": "탐색적 테스팅"}, "color": "blue", "x": 2.6, "y": 2.0},
+    {"id": "n4_src", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Virtual users", "ko": "가상 사용자"}, "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "login", "ko": "로그인 기능"}, "color": "orange"},
+    {"id": "t2_1", "label": "if / else", "color": "orange"},
+    {"id": "t2_2", "label": "1 ~ 100", "color": "green"},
+    {"id": "t2_3", "label": {"en": "last bug", "ko": "지난 오류"}, "color": "red"},
+    {"id": "t3_1", "label": {"en": "past error", "ko": "과거의 오류"}, "color": "red"},
+    {"id": "t3_2", "label": {"en": "items", "ko": "평가할 내용"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "test charter", "ko": "테스트 차터"}, "color": "blue"},
+    {"id": "t4_1", "label": {"en": "source code", "ko": "소스코드"}, "color": "orange"},
+    {"id": "t4_2", "label": "3, 4", "color": "green"},
+    {"id": "t6_1", "label": "100 → 800", "color": "orange"},
+    {"id": "t6_2", "label": "1,200", "color": "red"},
+    {"id": "t6_3", "label": "10 → 5,000", "color": "blue"},
+    {"id": "t6_4", "label": "700", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Viewpoint", "ko": "시각"},
@@ -46,8 +68,12 @@
       "show": ["ve", "va"],
       "flows": [{"from": "ve", "to": "va", "color": "blue"}],
       "frames": [
-        {"notes": {"ve": {"en": "document, code", "ko": "문서, 코드"}}},
-        {"notes": {"va": {"en": "the product itself", "ko": "제품 자체"}}}
+        {"at": {"t1_1": ["ve", 0]}, "labels": {"t1_1": {"en": "as specified", "ko": "명세서대로"}}},
+        {
+          "at": {"t1_1": ["va", 0]},
+          "notes": {"va": {"en": "the product itself", "ko": "제품 자체"}, "ve": {"en": "document, code", "ko": "문서, 코드"}},
+          "labels": {"t1_1": {"en": "what users need", "ko": "요구 충족"}}
+        }
       ]
     },
     {
@@ -66,11 +92,37 @@
       ],
       "key": {"en": "Structure = white box, specification = black box", "ko": "구조 기반 = 화이트박스, 명세 기반 = 블랙박스"},
       "metrics": {"by": {"en": "Test basis", "ko": "테스트 기반"}},
-      "show": ["st", "sp", "ex"],
+      "show": ["st", "sp", "ex", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "st", "color": "blue"},
+        {"from": "n2_src", "to": "sp", "color": "orange"},
+        {"from": "n2_src", "to": "ex", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"st": {"en": "source code", "ko": "소스코드"}}},
-        {"notes": {"sp": {"en": "requirements", "ko": "요구사항 명세"}}},
-        {"notes": {"ex": {"en": "the tester", "ko": "테스터의 경험"}}}
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
+        {
+          "at": {"t2_1": ["st", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"st": {"en": "source code", "ko": "소스코드"}},
+          "labels": {"t2_1": {"en": "both paths run", "ko": "두 길 모두 실행"}}
+        },
+        {
+          "at": {"t2_1": ["st", 0], "t2_2": ["sp", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"st": {"en": "source code", "ko": "소스코드"}, "sp": {"en": "requirements", "ko": "요구사항 명세"}},
+          "labels": {"t2_1": {"en": "both paths run", "ko": "두 길 모두 실행"}, "t2_2": "0, 1, 100, 101"}
+        },
+        {
+          "at": {"t2_1": ["st", 0], "t2_2": ["sp", 0], "t2_3": ["ex", 0]},
+          "notes": {
+            "st": {"en": "source code", "ko": "소스코드"},
+            "sp": {"en": "requirements", "ko": "요구사항 명세"},
+            "ex": {"en": "the tester", "ko": "테스터의 경험"}
+          },
+          "labels": {
+            "t2_1": {"en": "both paths run", "ko": "두 길 모두 실행"},
+            "t2_2": "0, 1, 100, 101",
+            "t2_3": {"en": "tried again", "ko": "다시 시도"}
+          }
+        }
       ]
     },
     {
@@ -86,11 +138,37 @@
       ],
       "key": {"en": "Error guessing, checklist, exploratory testing", "ko": "오류 추정, 체크리스트, 탐색적 테스팅"},
       "metrics": {"by": {"en": "Test basis", "ko": "테스트 기반"}, "key": {"en": "Little time", "ko": "시간 제약"}},
-      "show": ["st", "sp", "ex"],
+      "show": ["n3_t", "n3_a", "n3_b", "n3_c"],
+      "flows": [
+        {"from": "n3_t", "to": "n3_a", "color": "orange"},
+        {"from": "n3_t", "to": "n3_b", "color": "green"},
+        {"from": "n3_t", "to": "n3_c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"ex": {"en": "past errors", "ko": "과거의 오류"}}},
-        {"notes": {"ex": {"en": "checklist", "ko": "체크리스트"}}},
-        {"notes": {"ex": {"en": "test charter", "ko": "테스트 차터"}}}
+        {"at": {"t3_1": ["n3_t", -0.75], "t3_2": ["n3_t", 0], "t3_3": ["n3_t", 0.75]}},
+        {
+          "at": {"t3_1": ["n3_a", 0], "t3_2": ["n3_t", 0], "t3_3": ["n3_t", 0.75]},
+          "notes": {"n3_a": {"en": "guess from experience", "ko": "경험으로 추정"}},
+          "labels": {"t3_1": {"en": "empty input?", "ko": "빈 입력?"}}
+        },
+        {
+          "at": {"t3_1": ["n3_a", 0], "t3_2": ["n3_b", 0], "t3_3": ["n3_t", 0.75]},
+          "notes": {"n3_a": {"en": "guess from experience", "ko": "경험으로 추정"}, "n3_b": {"en": "listed in advance", "ko": "미리 나열"}},
+          "labels": {"t3_1": {"en": "empty input?", "ko": "빈 입력?"}, "t3_2": {"en": "5 of 5 checked", "ko": "5개 모두 확인"}}
+        },
+        {
+          "at": {"t3_1": ["n3_a", 0], "t3_2": ["n3_b", 0], "t3_3": ["n3_c", 0]},
+          "notes": {
+            "n3_a": {"en": "guess from experience", "ko": "경험으로 추정"},
+            "n3_b": {"en": "listed in advance", "ko": "미리 나열"},
+            "n3_c": {"en": "in 60 minutes", "ko": "정해진 60분 안에"}
+          },
+          "labels": {
+            "t3_1": {"en": "empty input?", "ko": "빈 입력?"},
+            "t3_2": {"en": "5 of 5 checked", "ko": "5개 모두 확인"},
+            "t3_3": {"en": "design + run + learn", "ko": "설계 + 수행 + 학습"}
+          }
+        }
       ]
     },
     {
@@ -109,8 +187,21 @@
       ],
       "key": {"en": "White box and black box are both dynamic.", "ko": "화이트박스와 블랙박스는 모두 동적 테스트"},
       "metrics": {"by": {"en": "Execution", "ko": "실행 여부"}},
-      "show": ["sa", "dy"],
-      "frames": [{"notes": {"sa": {"en": "not executed", "ko": "실행하지 않음"}}}, {"notes": {"dy": {"en": "executed", "ko": "직접 실행"}}}]
+      "show": ["sa", "dy", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "sa", "color": "gray"}, {"from": "n4_src", "to": "dy", "color": "orange"}],
+      "frames": [
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", 0.45]}},
+        {
+          "at": {"t4_1": ["sa", 0], "t4_2": ["n4_src", 0.45]},
+          "notes": {"sa": {"en": "not executed", "ko": "실행하지 않음"}},
+          "labels": {"t4_1": {"en": "read, not run", "ko": "읽고 분석"}}
+        },
+        {
+          "at": {"t4_1": ["sa", 0], "t4_2": ["dy", 0]},
+          "notes": {"sa": {"en": "not executed", "ko": "실행하지 않음"}, "dy": {"en": "executed", "ko": "직접 실행"}},
+          "labels": {"t4_1": {"en": "read, not run", "ko": "읽고 분석"}, "t4_2": {"en": "output 7", "ko": "출력 7"}}
+        }
+      ]
     },
     {
       "short": {"en": "Reviews", "ko": "검토"},
@@ -152,12 +243,53 @@
       ],
       "key": {"en": "Load: up to the limit. Stress: beyond it.", "ko": "부하는 임계점까지, 강도는 임계점 너머"},
       "metrics": {"by": {"en": "Purpose", "ko": "목적"}},
-      "show": ["lo", "ss", "sk", "en"],
+      "show": ["lo", "ss", "sk", "en", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "lo", "color": "blue"},
+        {"from": "n6_src", "to": "ss", "color": "red"},
+        {"from": "n6_src", "to": "sk", "color": "orange"},
+        {"from": "n6_src", "to": "en", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"lo": {"en": "find the limit", "ko": "임계점 찾기"}}},
-        {"notes": {"ss": {"en": "beyond the limit", "ko": "임계점 이상"}}},
-        {"notes": {"sk": {"en": "sudden rush", "ko": "갑자기 몰림"}}},
-        {"notes": {"en": {"en": "for a long time", "ko": "오랜 시간"}}}
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"lo": {"en": "find the limit", "ko": "임계점 찾기"}},
+          "labels": {"t6_1": {"en": "limit: 800", "ko": "임계점 800"}}
+        },
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["ss", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"lo": {"en": "find the limit", "ko": "임계점 찾기"}, "ss": {"en": "beyond the limit", "ko": "임계점 이상"}},
+          "labels": {"t6_1": {"en": "limit: 800", "ko": "임계점 800"}, "t6_2": {"en": "how it fails", "ko": "비정상 처리 확인"}}
+        },
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["ss", 0], "t6_3": ["sk", 0], "t6_4": ["n6_src", 1.12]},
+          "notes": {
+            "lo": {"en": "find the limit", "ko": "임계점 찾기"},
+            "ss": {"en": "beyond the limit", "ko": "임계점 이상"},
+            "sk": {"en": "sudden rush", "ko": "갑자기 몰림"}
+          },
+          "labels": {
+            "t6_1": {"en": "limit: 800", "ko": "임계점 800"},
+            "t6_2": {"en": "how it fails", "ko": "비정상 처리 확인"},
+            "t6_3": {"en": "in 1 minute", "ko": "1분 만에"}
+          }
+        },
+        {
+          "at": {"t6_1": ["lo", 0], "t6_2": ["ss", 0], "t6_3": ["sk", 0], "t6_4": ["en", 0]},
+          "notes": {
+            "lo": {"en": "find the limit", "ko": "임계점 찾기"},
+            "ss": {"en": "beyond the limit", "ko": "임계점 이상"},
+            "sk": {"en": "sudden rush", "ko": "갑자기 몰림"},
+            "en": {"en": "for a long time", "ko": "오랜 시간"}
+          },
+          "labels": {
+            "t6_1": {"en": "limit: 800", "ko": "임계점 800"},
+            "t6_2": {"en": "how it fails", "ko": "비정상 처리 확인"},
+            "t6_3": {"en": "in 1 minute", "ko": "1분 만에"},
+            "t6_4": {"en": "for 24 hours", "ko": "24시간 동안"}
+          }
+        }
       ]
     }
   ],

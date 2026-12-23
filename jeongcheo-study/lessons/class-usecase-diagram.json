@@ -16,9 +16,9 @@
     {"id": "key", "label": {"en": "Point", "ko": "요점"}}
   ],
   "nodes": [
-    {"id": "nm", "label": {"en": "Name", "ko": "클래스 이름"}, "color": "purple", "x": -3.2, "y": 1.8},
-    {"id": "at1", "label": {"en": "Attribute", "ko": "속성"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "op", "label": {"en": "Operation", "ko": "오퍼레이션"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "nm", "label": {"en": "Name", "ko": "클래스 이름"}, "color": "purple", "x": -2.6, "y": 2},
+    {"id": "at1", "label": {"en": "Attribute", "ko": "속성"}, "color": "blue", "x": 0.0, "y": 2},
+    {"id": "op", "label": {"en": "Operation", "ko": "오퍼레이션"}, "color": "green", "x": 2.6, "y": 2},
     {"id": "cu", "label": {"en": "Customer", "ko": "고객(액터)"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "or", "label": {"en": "Order", "ko": "주문하기"}, "color": "blue", "x": 0.2, "y": 1.8},
     {"id": "st", "label": {"en": "Staff", "ko": "점원(액터)"}, "color": "gray", "x": 3.6, "y": 1.8},
@@ -31,9 +31,23 @@
     {"id": "s1", "label": {"en": "Actors", "ko": "액터 식별"}, "color": "gray", "x": -4, "y": 2},
     {"id": "s2", "label": {"en": "Use cases", "ko": "유스케이스 식별"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "s3", "label": {"en": "Relations", "ko": "관계 정의"}, "color": "orange", "x": 1.6, "y": 2},
-    {"id": "s4", "label": {"en": "Structure", "ko": "구조화"}, "color": "green", "x": 4.4, "y": 2}
+    {"id": "s4", "label": {"en": "Structure", "ko": "구조화"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s1_nm", "label": {"en": "Name", "ko": "클래스 이름"}, "color": "purple", "x": -2.6, "y": 2},
+    {"id": "s1_at1", "label": {"en": "Attribute", "ko": "속성"}, "color": "blue", "x": 0.0, "y": 2},
+    {"id": "s1_op", "label": {"en": "Operation", "ko": "오퍼레이션"}, "color": "green", "x": 2.6, "y": 2},
+    {"id": "n2_a", "label": {"en": "In code", "ko": "코드로"}, "color": "gray", "x": 5.2, "y": 2.0}
   ],
-  "tokens": [{"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "tokens": [
+    {"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t1_1", "label": "Coffee", "color": "orange"},
+    {"id": "t1_2", "label": "size : int", "color": "green"},
+    {"id": "t1_3", "label": "+ getPrice()", "color": "blue"},
+    {"id": "t2_1", "label": "resize(int) : void", "color": "orange"},
+    {"id": "t2_2", "label": "- price : int", "color": "green"},
+    {"id": "t5_1", "label": {"en": "sign in", "ko": "로그인"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "sign in", "ko": "로그인"}, "color": "orange"},
+    {"id": "t5_3", "label": {"en": "+ tax bill", "ko": "+ 세금 계산서"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Class box", "ko": "클래스 상자"},
@@ -51,9 +65,14 @@
       ],
       "key": {"en": "Name / attributes / operations", "ko": "이름 / 속성 / 오퍼레이션"},
       "metrics": {"what": {"en": "Class", "ko": "클래스"}, "sym": {"en": "Box with 3 parts", "ko": "세 칸 상자"}},
-      "show": ["nm", "at1", "op"],
-      "flows": [{"from": "nm", "to": "at1", "color": "purple"}, {"from": "at1", "to": "op", "color": "blue"}],
-      "frames": [{"notes": {"nm": "Coffee"}}, {"notes": {"at1": "size : int"}}, {"notes": {"op": "+ getPrice() : int"}}]
+      "show": ["s1_nm", "s1_at1", "s1_op"],
+      "flows": [{"from": "s1_nm", "to": "s1_at1", "color": "purple"}, {"from": "s1_at1", "to": "s1_op", "color": "blue"}],
+      "frames": [
+        {"at": {"t1_1": ["s1_nm", 0]}},
+        {"at": {"t1_1": ["s1_nm", 0]}},
+        {"at": {"t1_1": ["s1_nm", 0], "t1_2": ["s1_at1", 0]}},
+        {"at": {"t1_1": ["s1_nm", 0], "t1_2": ["s1_at1", 0], "t1_3": ["s1_op", 0]}, "notes": {"s1_op": "+ getPrice() : int"}}
+      ]
     },
     {
       "short": {"en": "One line", "ko": "한 줄 읽기"},
@@ -61,23 +80,29 @@
       "title": {"en": "Reading one operation", "ko": "오퍼레이션 한 줄 읽기"},
       "body": [
         {
-          "en": "In '+ resize(int, int) : void', + is the access modifier, resize is the name, (int, int) is the parameter list, and void is the return type.",
-          "ko": "'+ resize(int, int) : void'에서 +는 접근 제어자, resize는 이름, (int, int)는 매개변수, void는 반환 타입이다."
+          "en": "In '+ resize(int, int)  :: void', + is the access modifier, resize is the name, (int, int) is the parameter list, and void is the return type.",
+          "ko": "'+ resize(int, int)  :: void'에서 +는 접근 제어자, resize는 이름, (int, int)는 매개변수, void는 반환 타입이다."
         },
         {
-          "en": "An attribute is written as 'name : type', such as '- price : int'.",
-          "ko": "속성은 '- price : int'처럼 '이름 : 타입'으로 적는다."
+          "en": "An attribute is written as 'name  :: type', such as '- price : int'.",
+          "ko": "속성은 '- price  :: int'처럼 '이름 : 타입'으로 적는다."
         }
       ],
       "key": {"en": "Access, name, (parameters) : return type", "ko": "접근 제어자, 이름, (매개변수) : 반환 타입"},
       "metrics": {"what": {"en": "Operation", "ko": "오퍼레이션"}, "sym": "+ name(type) : type"},
-      "show": ["nm", "at1", "op"],
-      "flows": [{"from": "nm", "to": "at1", "color": "purple"}, {"from": "at1", "to": "op", "color": "blue"}],
+      "show": ["nm", "at1", "op", "n2_a"],
+      "flows": [
+        {"from": "nm", "to": "at1", "color": "purple"},
+        {"from": "at1", "to": "op", "color": "blue"},
+        {"from": "op", "to": "n2_a", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"op": "+ : public"}},
-        {"notes": {"op": {"en": "(int, int): parameters", "ko": "(int, int): 매개변수"}}},
-        {"notes": {"op": {"en": ": void, return type", "ko": ": void, 반환 타입"}}},
-        {"notes": {"at1": "- price : int"}}
+        {"at": {"t2_1": ["op", 0], "t2_2": ["at1", 0]}},
+        {
+          "at": {"t2_1": ["n2_a", 0], "t2_2": ["at1", 0]},
+          "notes": {"op": {"en": ": void, return type", "ko": ": void, 반환 타입"}},
+          "labels": {"t2_1": "public void resize(int)"}
+        }
       ]
     },
     {
@@ -160,9 +185,19 @@
         {"from": "g2", "to": "me", "color": "green", "uml": "generalization"}
       ],
       "frames": [
-        {"notes": {"g1": {"en": "is a member", "ko": "회원의 한 종류"}}},
-        {"notes": {"g2": {"en": "is a member", "ko": "회원의 한 종류"}}},
-        {"notes": {"me": {"en": "common functions", "ko": "공통 기능"}}}
+        {"at": {"t5_1": ["me", 0], "t5_2": ["me", 0]}, "notes": {"me": {"en": "common", "ko": "공통 기능"}}},
+        {
+          "at": {"t5_1": ["g1", 0], "t5_2": ["g2", -0.45]},
+          "notes": {"me": {"en": "common", "ko": "공통 기능"}, "g1": {"en": "inherits", "ko": "물려받음"}, "g2": {"en": "inherits", "ko": "물려받음"}}
+        },
+        {
+          "at": {"t5_1": ["g1", 0], "t5_2": ["g2", -0.45], "t5_3": ["g2", 0.45]},
+          "notes": {
+            "me": {"en": "common", "ko": "공통 기능"},
+            "g1": {"en": "inherits", "ko": "물려받음"},
+            "g2": {"en": "is a member", "ko": "회원의 한 종류"}
+          }
+        }
       ]
     },
     {

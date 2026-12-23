@@ -15,7 +15,6 @@
     {"id": "ia", "label": "IaaS", "color": "gray", "x": -4, "y": 2},
     {"id": "pa", "label": "PaaS", "color": "blue", "x": -1.2, "y": 2},
     {"id": "sa", "label": "SaaS", "color": "green", "x": 1.6, "y": 2},
-    {"id": "fa", "label": "FaaS", "color": "orange", "x": 4.4, "y": 2},
     {"id": "ev", "label": {"en": "Event", "ko": "이벤트"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "fn", "label": {"en": "Function", "ko": "함수"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "re", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
@@ -25,7 +24,14 @@
     {"id": "a2", "label": {"en": "Container", "ko": "컨테이너"}, "color": "green", "x": -3, "y": 4.4},
     {"id": "ho", "label": {"en": "Host OS", "ko": "호스트 OS"}, "color": "gray", "x": 1, "y": 4.4}
   ],
-  "tokens": [{"id": "x", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "tokens": [
+    {"id": "x", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "customer data", "ko": "고객 정보"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "web server", "ko": "웹 서버"}, "color": "blue"},
+    {"id": "t2_1", "label": {"en": "servers", "ko": "서버"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "start", "ko": "시작"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "start", "ko": "시작"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Infrastructure", "ko": "인프라"},
@@ -43,9 +49,17 @@
       "show": ["op", "hy", "cl"],
       "flows": [{"from": "op", "to": "hy", "color": "gray"}, {"from": "cl", "to": "hy", "color": "blue"}],
       "frames": [
-        {"notes": {"op": {"en": "intranet only", "ko": "인트라넷만"}}},
-        {"notes": {"cl": {"en": "rented", "ko": "임대"}}},
-        {"notes": {"hy": {"en": "both", "ko": "혼용"}}}
+        {"at": {"t1_1": ["op", 0], "t1_2": ["cl", 0]}},
+        {
+          "at": {"t1_1": ["hy", -0.45], "t1_2": ["cl", 0]},
+          "notes": {"hy": {"en": "both", "ko": "혼용"}},
+          "labels": {"t1_1": {"en": "kept inside", "ko": "안에 보관"}}
+        },
+        {
+          "at": {"t1_1": ["hy", -0.45], "t1_2": ["hy", 0.45]},
+          "notes": {"hy": {"en": "both", "ko": "혼용"}, "op": {"en": "intranet only", "ko": "인트라넷만"}, "cl": {"en": "rented", "ko": "임대"}},
+          "labels": {"t1_1": {"en": "kept inside", "ko": "안에 보관"}, "t1_2": {"en": "rented", "ko": "빌려 씀"}}
+        }
       ]
     },
     {
@@ -66,7 +80,19 @@
       "metrics": {"who": {"en": "Provider runs more to the right", "ko": "오른쪽일수록 제공사가 더 맡음"}, "ex": "EC2 / App Engine / Gmail"},
       "show": ["ia", "pa", "sa"],
       "flows": [{"from": "ia", "to": "pa", "color": "gray"}, {"from": "pa", "to": "sa", "color": "blue"}],
-      "frames": [{"notes": {"ia": "AWS EC2"}}, {"notes": {"pa": "Heroku, App Engine"}}, {"notes": {"sa": "Gmail, Office 365"}}]
+      "frames": [
+        {"at": {"t2_1": ["ia", 0]}},
+        {
+          "at": {"t2_1": ["pa", 0]},
+          "notes": {"pa": "Heroku, App Engine"},
+          "labels": {"t2_1": {"en": "+ runtime", "ko": "+ 실행 환경"}}
+        },
+        {
+          "at": {"t2_1": ["sa", 0]},
+          "notes": {"pa": "Heroku, App Engine", "sa": "Gmail, Office 365", "ia": "AWS EC2"},
+          "labels": {"t2_1": {"en": "+ app", "ko": "+ 앱"}}
+        }
+      ]
     },
     {
       "short": "FaaS",
@@ -115,9 +141,21 @@
         {"from": "a2", "to": "ho", "color": "green"}
       ],
       "frames": [
-        {"notes": {"go": {"en": "heavy", "ko": "무거움"}}},
-        {"notes": {"a2": {"en": "light, fast", "ko": "가볍고 빠름"}}},
-        {"notes": {"ho": {"en": "shared kernel", "ko": "커널 공유"}}}
+        {"at": {"t4_1": ["a1", 0], "t4_2": ["a2", 0]}},
+        {
+          "at": {"t4_1": ["go", 0], "t4_2": ["ho", 0]},
+          "notes": {"go": {"en": "heavy", "ko": "무거움"}, "ho": {"en": "shared kernel", "ko": "커널 공유"}},
+          "labels": {"t4_1": {"en": "boots an OS", "ko": "OS 부팅"}, "t4_2": {"en": "runs at once", "ko": "바로 실행"}}
+        },
+        {
+          "at": {"t4_1": ["hv", 0], "t4_2": ["ho", 0]},
+          "notes": {
+            "go": {"en": "heavy", "ko": "무거움"},
+            "ho": {"en": "shared kernel", "ko": "커널 공유"},
+            "a2": {"en": "light, fast", "ko": "가볍고 빠름"}
+          },
+          "labels": {"t4_1": {"en": "slow start", "ko": "늦게 시작"}, "t4_2": {"en": "runs at once", "ko": "바로 실행"}}
+        }
       ]
     }
   ],

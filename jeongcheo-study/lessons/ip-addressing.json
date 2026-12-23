@@ -11,7 +11,8 @@
   "metrics": [
     {"id": "net", "label": {"en": "Network", "ko": "네트워크 주소"}},
     {"id": "bc", "label": {"en": "Broadcast", "ko": "브로드캐스트 주소"}},
-    {"id": "host", "label": {"en": "Usable hosts", "ko": "사용 가능 호스트"}}
+    {"id": "host", "label": {"en": "Usable hosts", "ko": "사용 가능 호스트"}},
+    {"id": "all", "label": {"en": "Total addresses", "ko": "전체 주소 수"}}
   ],
   "nodes": [
     {"id": "ip", "label": {"en": "IP address", "ko": "IP 주소"}, "color": "orange", "x": -1, "y": -0.5, "w": 5},
@@ -49,14 +50,22 @@
     {"id": "u3", "label": "3", "color": "orange"},
     {"id": "k6", "label": "IPv6", "color": "blue"},
     {"id": "k4", "label": "IPv4", "color": "gray"},
-    {"id": "x0", "label": "2001", "color": "orange"},
-    {"id": "x1", "label": "db8", "color": "orange"},
-    {"id": "x2", "label": "0", "color": "orange"},
-    {"id": "x3", "label": "0", "color": "orange"},
-    {"id": "x4", "label": "0", "color": "orange"},
-    {"id": "x5", "label": "0", "color": "orange"},
-    {"id": "x6", "label": "0", "color": "orange"},
-    {"id": "x7", "label": "1", "color": "orange"}
+    {"id": "t1_1", "label": {"en": "network ID", "ko": "네트워크 ID"}, "color": "orange"},
+    {"id": "t1_2", "label": "168", "color": "orange"},
+    {"id": "t1_3", "label": "10", "color": "orange"},
+    {"id": "t1_4", "label": "70", "color": "green"},
+    {"id": "t7_1", "label": "2001", "color": "orange"},
+    {"id": "t7_2", "label": "0db8", "color": "orange"},
+    {"id": "t7_3", "label": "0", "color": "gray"},
+    {"id": "t7_4", "label": "0", "color": "gray"},
+    {"id": "t7_5", "label": "0", "color": "gray"},
+    {"id": "t7_6", "label": "0", "color": "gray"},
+    {"id": "t7_7", "label": "0", "color": "gray"},
+    {"id": "t7_8", "label": "1", "color": "orange"},
+    {"id": "t9_1", "label": "192", "color": "orange"},
+    {"id": "t9_2", "label": "168", "color": "orange"},
+    {"id": "t9_3", "label": "10", "color": "orange"},
+    {"id": "t9_4", "label": "70", "color": "red"}
   ],
   "steps": [
     {
@@ -80,9 +89,16 @@
       "metrics": {},
       "show": ["ip"],
       "frames": [
+        {},
         {
-          "at": {"i0": ["ip", 0], "i1": ["ip", 1], "i2": ["ip", 2], "i3": ["ip", 3]},
-          "notes": {"ip": {"en": "8 bits × 4 = 32 bits", "ko": "8비트 × 4 = 32비트"}}
+          "at": {"t1_1": ["ip", 0], "t1_2": ["ip", 1.0], "t1_3": ["ip", 2.0]},
+          "notes": {"ip": {"en": "8 bits × 4 = 32 bits", "ko": "8비트 × 4 = 32비트"}},
+          "labels": {"t1_1": "192"}
+        },
+        {
+          "at": {"t1_1": ["ip", 0], "t1_2": ["ip", 1.0], "t1_3": ["ip", 2.0], "t1_4": ["ip", 3.0]},
+          "notes": {"ip": {"en": "+ the host part", "ko": "+ 호스트 부분"}},
+          "labels": {"t1_1": "192"}
         }
       ]
     },
@@ -91,9 +107,10 @@
       "kind": "idea",
       "title": {"en": "Address classes", "ko": "주소 클래스"},
       "body": [
+        {"en": "The first octet determines the class.", "ko": "첫 번째 옥텟으로 클래스를 구분한다."},
         {
-          "en": "The first octet determines the class. A: 0 to 127, B: 128 to 191, C: 192 to 223, D: 224 to 239 (multicast), E: 240 to 255 (reserved).",
-          "ko": "첫 번째 옥텟으로 클래스를 구분한다. A: 0~127, B: 128~191, C: 192~223, D: 224~239(멀티캐스트), E: 240~255(예약)"
+          "en": "A :: 0 to 127, B: 128 to 191, C: 192 to 223, D: 224 to 239 (multicast), E: 240 to 255 (reserved).",
+          "ko": "A :: 0~127, B: 128~191, C: 192~223, D: 224~239(멀티캐스트), E: 240~255(예약)"
         },
         {
           "en": "The default masks are 255.0.0.0 for class A, 255.255.0.0 for B, and 255.255.255.0 for C.",
@@ -303,14 +320,10 @@
       "kind": "idea",
       "title": {"en": "Unicast, multicast, broadcast, anycast", "ko": "유니캐스트, 멀티캐스트, 브로드캐스트, 애니캐스트"},
       "body": [
-        {
-          "en": "Unicast: one sender to one receiver. Multicast: to every member of a group.",
-          "ko": "유니캐스트: 송신자 하나가 수신자 하나에게 전송. 멀티캐스트: 그룹에 속한 모든 수신자에게 전송"
-        },
-        {
-          "en": "Broadcast: to every host on the network (IPv4 only). Anycast: to the nearest member of a group (IPv6).",
-          "ko": "브로드캐스트: 같은 통신망의 모든 호스트에게 전송(IPv4에만 있음). 애니캐스트: 그룹에서 가장 가까운 수신자 하나에게 전송(IPv6)"
-        }
+        {"en": "Unicast :: one sender to one receiver.", "ko": "유니캐스트 :: 송신자 하나가 수신자 하나에게 전송."},
+        {"en": "Multicast :: to every member of a group.", "ko": "멀티캐스트 :: 그룹에 속한 모든 수신자에게 전송"},
+        {"en": "Broadcast :: to every host on the network (IPv4 only).", "ko": "브로드캐스트 :: 같은 통신망의 모든 호스트에게 전송(IPv4에만 있음)."},
+        {"en": "Anycast :: to the nearest member of a group (IPv6).", "ko": "애니캐스트 :: 그룹에서 가장 가까운 수신자 하나에게 전송(IPv6)"}
       ],
       "key": {
         "en": "IPv4: unicast, multicast, broadcast. IPv6: unicast, multicast, anycast.",
@@ -349,21 +362,40 @@
         }
       ],
       "key": {"en": "IPv6 has no broadcast and no address classes.", "ko": "IPv6에는 브로드캐스트와 주소 클래스가 없다."},
-      "metrics": {"host": "2^128"},
+      "metrics": {"all": "2^128"},
       "show": ["v6"],
       "frames": [
         {
           "at": {
-            "x0": ["v6", 0],
-            "x1": ["v6", 1],
-            "x2": ["v6", 2],
-            "x3": ["v6", 3],
-            "x4": ["v6", 4],
-            "x5": ["v6", 5],
-            "x6": ["v6", 6],
-            "x7": ["v6", 7]
+            "t7_1": ["v6", 0],
+            "t7_2": ["v6", 1.0],
+            "t7_3": ["v6", 2.0],
+            "t7_4": ["v6", 3.0],
+            "t7_5": ["v6", 4.0],
+            "t7_6": ["v6", 5.0],
+            "t7_7": ["v6", 6.0],
+            "t7_8": ["v6", 7.0]
           },
           "notes": {"v6": {"en": "16 bits × 8 = 128 bits", "ko": "16비트 × 8 = 128비트"}}
+        },
+        {
+          "at": {
+            "t7_1": ["v6", 0],
+            "t7_2": ["v6", 1.0],
+            "t7_3": ["v6", 2.0],
+            "t7_4": ["v6", 3.0],
+            "t7_5": ["v6", 4.0],
+            "t7_6": ["v6", 5.0],
+            "t7_7": ["v6", 6.0],
+            "t7_8": ["v6", 7.0]
+          },
+          "notes": {"v6": {"en": "leading 0 dropped", "ko": "앞쪽 0 생략"}},
+          "labels": {"t7_2": "db8"}
+        },
+        {
+          "at": {"t7_1": ["v6", 0], "t7_2": ["v6", 1.0], "t7_3": ["v6", 2.0], "t7_8": ["v6", 7.0]},
+          "notes": {"v6": {"en": "zeros become ::", "ko": "연속된 0은 ::"}},
+          "labels": {"t7_2": "db8", "t7_3": "::"}
         }
       ]
     },
@@ -372,13 +404,14 @@
       "kind": "solution",
       "title": {"en": "From IPv4 to IPv6", "ko": "IPv4에서 IPv6로 전환"},
       "body": [
+        {"en": "Dual stack :: a device runs IPv4 and IPv6 together.", "ko": "듀얼 스택 :: 한 장치에서 IPv4와 IPv6를 함께 사용한다."},
         {
-          "en": "Dual stack: a device runs IPv4 and IPv6 together. Tunneling: an IPv6 packet is carried inside an IPv4 packet across an IPv4 network.",
-          "ko": "듀얼 스택: 한 장치에서 IPv4와 IPv6를 함께 사용한다. 터널링: IPv6 패킷을 IPv4 패킷 안에 넣어 IPv4 통신망을 통과시킨다."
+          "en": "Tunneling :: an IPv6 packet is carried inside an IPv4 packet across an IPv4 network.",
+          "ko": "터널링 :: IPv6 패킷을 IPv4 패킷 안에 넣어 IPv4 통신망을 통과시킨다."
         },
         {
-          "en": "Header translation: a converter changes the header between the two versions.",
-          "ko": "헤더 변환: 변환 장치가 두 버전 사이에서 헤더를 바꾼다."
+          "en": "Header translation :: a converter changes the header between the two versions.",
+          "ko": "헤더 변환 :: 변환 장치가 두 버전 사이에서 헤더를 바꾼다."
         }
       ],
       "metrics": {},
@@ -410,24 +443,19 @@
       },
       "metrics": {"net": "192.168.10.64", "bc": "192.168.10.127", "host": "62"},
       "show": ["ip", "mask", "net"],
+      "flows": [
+        {"from": "ip", "to": "net", "color": "green"},
+        {"from": "ip", "to": "mask", "color": "orange"},
+        {"from": "mask", "to": "net", "color": "green"}
+      ],
       "frames": [
+        {"at": {"t9_1": ["ip", 0], "t9_2": ["ip", 1.0], "t9_3": ["ip", 2.0], "t9_4": ["ip", 3.0]}},
+        {"at": {"t9_1": ["net", 0], "t9_2": ["net", 1.0], "t9_3": ["net", 2.0], "t9_4": ["ip", 3.0]}},
         {
-          "at": {
-            "i0": ["ip", 0],
-            "i1": ["ip", 1],
-            "i2": ["ip", 2],
-            "i3": ["ip", 3],
-            "m0": ["mask", 0],
-            "m1": ["mask", 1],
-            "m2": ["mask", 2],
-            "m4": ["mask", 3],
-            "c26": ["mask", 4],
-            "n0": ["net", 0],
-            "n1": ["net", 1],
-            "n2": ["net", 2],
-            "n4": ["net", 3]
-          }
-        }
+          "at": {"t9_1": ["net", 0], "t9_2": ["net", 1.0], "t9_3": ["net", 2.0], "t9_4": ["mask", 3.0]},
+          "labels": {"t9_4": "70 AND 192"}
+        },
+        {"at": {"t9_1": ["net", 0], "t9_2": ["net", 1.0], "t9_3": ["net", 2.0], "t9_4": ["net", 3.0]}, "labels": {"t9_4": "64"}}
       ]
     }
   ],

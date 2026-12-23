@@ -40,12 +40,22 @@
     {"id": "p4", "label": {"en": "Plane D", "ko": "비행기 D"}, "color": "blue", "x": 1.2, "y": 5},
     {"id": "c", "label": {"en": "Creational", "ko": "생성 5"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s", "label": {"en": "Structural", "ko": "구조 7"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "b", "label": {"en": "Behavioral", "ko": "행위 11"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "b", "label": {"en": "Behavioral", "ko": "행위 11"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n6_src", "label": {"en": "Problem", "ko": "문제"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "e", "label": {"en": "event", "ko": "알림"}, "color": "red"},
     {"id": "v", "label": {"en": "visit", "ko": "방문"}, "color": "orange"},
-    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"}
+    {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "ready, move, stop", "ko": "준비, 이동, 정지"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "ready, move, stop", "ko": "준비, 이동, 정지"}, "color": "green"},
+    {"id": "t2_1", "label": "4", "color": "orange"},
+    {"id": "t2_2", "label": "2", "color": "green"},
+    {"id": "t2_3", "label": "3", "color": "blue"},
+    {"id": "t2_4", "label": "8", "color": "green"},
+    {"id": "t6_1", "label": {"en": "new", "ko": "만들기"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "combine", "ko": "묶기"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "talk", "ko": "주고받기"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -68,9 +78,21 @@
       "show": ["te", "w", "d"],
       "flows": [{"from": "te", "to": "w", "color": "blue"}, {"from": "te", "to": "d", "color": "orange"}],
       "frames": [
-        {"notes": {"te": {"en": "prepare → step → stop", "ko": "준비 → 이동 → 정지"}}},
-        {"notes": {"w": {"en": "step: walk", "ko": "이동: 걷기"}}},
-        {"notes": {"d": {"en": "step: fly", "ko": "이동: 날기"}}}
+        {"at": {"t1_1": ["te", 0], "t1_2": ["te", 0]}},
+        {
+          "at": {"t1_1": ["w", 0], "t1_2": ["te", 0]},
+          "notes": {"w": {"en": "step: walk", "ko": "이동: 걷기"}},
+          "labels": {"t1_1": {"en": "walk", "ko": "걷기"}}
+        },
+        {
+          "at": {"t1_1": ["w", 0], "t1_2": ["d", 0]},
+          "notes": {
+            "w": {"en": "step: walk", "ko": "이동: 걷기"},
+            "d": {"en": "only one step differs", "ko": "한 단계만 다름"},
+            "te": {"en": "prepare → step → stop", "ko": "준비 → 이동 → 정지"}
+          },
+          "labels": {"t1_1": {"en": "walk", "ko": "걷기"}, "t1_2": {"en": "fly", "ko": "날기"}}
+        }
       ]
     },
     {
@@ -100,7 +122,26 @@
         {"from": "mu", "to": "n2", "color": "blue"},
         {"from": "mu", "to": "n3", "color": "blue"}
       ],
-      "frames": [{"notes": {"pl": "3 + 4 × 2"}}, {"notes": {"mu": "4 × 2 = 8"}}, {"notes": {"mu": "8", "pl": "3 + 8 = 11"}}]
+      "frames": [
+        {"at": {"t2_1": ["n2", 0], "t2_2": ["n3", 0], "t2_3": ["n1", 0]}},
+        {"at": {"t2_1": ["mu", 0], "t2_2": ["n3", 0], "t2_3": ["n1", 0]}, "notes": {"mu": "4 × 2 = 8"}},
+        {"at": {"t2_2": ["mu", 0], "t2_3": ["n1", 0]}, "notes": {"mu": {"en": "4 x 2", "ko": "4 x 2"}}, "labels": {"t2_2": "8"}},
+        {
+          "at": {"t2_2": ["mu", 0], "t2_3": ["pl", 0]},
+          "notes": {"mu": {"en": "4 x 2", "ko": "4 x 2"}, "pl": "3 + 4 × 2"},
+          "labels": {"t2_2": "8"}
+        },
+        {
+          "at": {"t2_2": ["mu", 0], "t2_3": ["pl", 0], "t2_4": ["mu", 0]},
+          "notes": {"mu": {"en": "4 x 2", "ko": "4 x 2"}, "pl": "3 + 4 × 2"},
+          "labels": {"t2_2": "8"}
+        },
+        {
+          "at": {"t2_2": ["mu", 0], "t2_4": ["pl", 0]},
+          "notes": {"mu": {"en": "4 x 2", "ko": "4 x 2"}, "pl": "3 + 8"},
+          "labels": {"t2_2": "8", "t2_4": "11"}
+        }
+      ]
     },
     {
       "short": {"en": "Observer", "ko": "감시자"},
@@ -213,21 +254,47 @@
       "title": {"en": "Choosing by keyword", "ko": "핵심어로 고르기"},
       "body": [
         {
-          "en": "Creational: Factory Method, Abstract Factory, Builder, Prototype, Singleton. Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.",
-          "ko": "생성: 팩토리 메서드, 추상 팩토리, 빌더, 프로토타입, 싱글턴. 구조: 어댑터, 브리지, 컴포지트, 데코레이터, 퍼사드, 플라이웨이트, 프록시."
+          "en": "Creational :: Factory Method, Abstract Factory, Builder, Prototype, Singleton.",
+          "ko": "생성 :: 팩토리 메서드, 추상 팩토리, 빌더, 프로토타입, 싱글턴."
         },
         {
-          "en": "Behavioral: Chain of Responsibility, Command, Iterator, Memento, State, Strategy, Template Method, Interpreter, Observer, Visitor, Mediator.",
-          "ko": "행위: 책임 연쇄, 명령, 반복자, 기록, 상태, 전략, 템플릿 메서드, 해석자, 감시자, 방문자, 중재자."
+          "en": "Structural :: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.",
+          "ko": "구조 :: 어댑터, 브리지, 컴포지트, 데코레이터, 퍼사드, 플라이웨이트, 프록시."
+        },
+        {
+          "en": "Behavioral :: Chain of Responsibility, Command, Iterator, Memento, State, Strategy, Template Method, Interpreter, Observer, Visitor, Mediator.",
+          "ko": "행위 :: 책임 연쇄, 명령, 반복자, 기록, 상태, 전략, 템플릿 메서드, 해석자, 감시자, 방문자, 중재자."
         }
       ],
       "key": {"en": "Learn the 5 and the 7. Everything else is behavioral.", "ko": "생성 5개와 구조 7개를 외우면 나머지는 모두 행위 패턴이다."},
       "metrics": {"key": "5 + 7 + 11"},
-      "show": ["c", "s", "b"],
+      "show": ["c", "s", "b", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "c", "color": "orange"},
+        {"from": "n6_src", "to": "s", "color": "blue"},
+        {"from": "n6_src", "to": "b", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"c": {"en": "make", "ko": "생성"}}},
-        {"notes": {"s": {"en": "combine", "ko": "조합"}}},
-        {"notes": {"b": {"en": "interact", "ko": "상호작용"}}}
+        {"at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]}},
+        {
+          "at": {"t6_1": ["c", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"c": {"en": "make", "ko": "생성"}},
+          "labels": {"t6_1": {"en": "Singleton", "ko": "싱글턴"}}
+        },
+        {
+          "at": {"t6_1": ["c", 0], "t6_2": ["s", 0], "t6_3": ["n6_src", 0.75]},
+          "notes": {"c": {"en": "make", "ko": "생성"}, "s": {"en": "combine", "ko": "조합"}},
+          "labels": {"t6_1": {"en": "Singleton", "ko": "싱글턴"}, "t6_2": {"en": "Adapter", "ko": "어댑터"}}
+        },
+        {
+          "at": {"t6_1": ["c", 0], "t6_2": ["s", 0], "t6_3": ["b", 0]},
+          "notes": {"c": {"en": "make", "ko": "생성"}, "s": {"en": "combine", "ko": "조합"}, "b": {"en": "interact", "ko": "상호작용"}},
+          "labels": {
+            "t6_1": {"en": "Singleton", "ko": "싱글턴"},
+            "t6_2": {"en": "Adapter", "ko": "어댑터"},
+            "t6_3": {"en": "Observer", "ko": "감시자"}
+          }
+        }
       ]
     }
   ],

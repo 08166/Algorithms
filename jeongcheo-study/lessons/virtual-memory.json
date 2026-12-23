@@ -29,7 +29,9 @@
     {"id": "p", "label": "p3", "color": "orange"},
     {"id": "t", "label": {"en": "trap", "ko": "트랩"}, "color": "red"},
     {"id": "a", "label": "p1", "color": "blue"},
-    {"id": "b", "label": "p2", "color": "blue"}
+    {"id": "b", "label": "p2", "color": "blue"},
+    {"id": "t7_1", "label": {"en": "page 2, 100", "ko": "2쪽, 100"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "code, 40", "ko": "코드, 40"}, "color": "green"}
   ],
   "steps": [
     {
@@ -51,10 +53,7 @@
       "show": ["cpu", "mem", "disk"],
       "flows": [{"from": "disk", "to": "mem", "color": "gray"}, {"from": "mem", "to": "cpu", "color": "blue"}],
       "frames": [
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0]},
-          "notes": {"disk": {"en": "not in use", "ko": "미사용 부분"}}
-        },
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0]}, "notes": {"disk": {"en": "not in use", "ko": "미사용 부분"}}},
         {"at": {"a": ["mem", 0], "b": ["disk", 1], "p": ["mem", 1]}, "notes": {"mem": {"en": "swapped", "ko": "교체"}}}
       ]
     },
@@ -72,10 +71,7 @@
           "ko": "주소 (1, 53)에서 세그먼트 1의 시작 주소는 4300, 길이는 400이다. 53 < 400이므로 물리 주소는 4300 + 53 = 4353이다."
         }
       ],
-      "key": {
-        "en": "Units have different sizes, so external fragmentation can occur.",
-        "ko": "크기가 일정하지 않으므로 외부 단편화가 발생할 수 있다."
-      },
+      "key": {"en": "Units have different sizes, so external fragmentation can occur.", "ko": "크기가 일정하지 않으므로 외부 단편화가 발생할 수 있다."},
       "metrics": {"la": "(1, 53)", "pa": "4353", "tr": {"en": "Logical, variable size", "ko": "논리적 단위, 가변 크기"}},
       "show": ["cpu", "st", "mem"],
       "flows": [{"from": "cpu", "to": "st", "color": "orange", "label": "(s, d)"}, {"from": "st", "to": "mem", "color": "green"}],
@@ -123,22 +119,19 @@
       "title": {"en": "The effect of page size", "ko": "페이지 크기의 영향"},
       "body": [
         {
-          "en": "Small pages: less internal fragmentation, but a larger page table and more disk transfers.",
-          "ko": "페이지가 작을 때: 내부 단편화는 줄지만 페이지 테이블이 커지고 디스크 접근 횟수가 늘어난다."
+          "en": "Small pages :: less internal fragmentation, but a larger page table and more disk transfers.",
+          "ko": "페이지가 작을 때 :: 내부 단편화는 줄지만 페이지 테이블이 커지고 디스크 접근 횟수가 늘어난다."
         },
         {
-          "en": "Large pages: a smaller page table and more efficient I/O, but more internal fragmentation and unused data in memory.",
-          "ko": "페이지가 클 때: 페이지 테이블이 작아지고 입출력 효율이 좋아지지만, 내부 단편화가 커지고 불필요한 데이터까지 적재된다."
+          "en": "Large pages :: a smaller page table and more efficient I/O, but more internal fragmentation and unused data in memory.",
+          "ko": "페이지가 클 때 :: 페이지 테이블이 작아지고 입출력 효율이 좋아지지만, 내부 단편화가 커지고 불필요한 데이터까지 적재된다."
         }
       ],
       "metrics": {"tr": "4KB → 1MB"},
       "show": ["pt", "mem"],
       "flows": [{"from": "pt", "to": "mem", "color": "green"}],
       "frames": [
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
-          "notes": {"pt": {"en": "many entries", "ko": "항목이 많음"}}
-        },
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]}, "notes": {"pt": {"en": "many entries", "ko": "항목이 많음"}}},
         {
           "at": {"a": ["mem", 1]},
           "notes": {"pt": {"en": "few entries", "ko": "항목이 적음"}, "mem": {"en": "1 large page", "ko": "큰 페이지 1개"}}
@@ -167,10 +160,7 @@
       "show": ["cpu", "pt", "mem", "disk"],
       "flows": [{"from": "cpu", "to": "pt", "color": "orange"}, {"from": "pt", "to": "mem", "color": "green"}],
       "frames": [
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0]},
-          "notes": {"cpu": {"en": "references p3", "ko": "p3 참조"}}
-        },
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0]}, "notes": {"cpu": {"en": "references p3", "ko": "p3 참조"}}},
         {
           "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["pt", 0]},
           "notes": {"pt": {"en": "p3: invalid", "ko": "p3: 무효"}}
@@ -208,22 +198,10 @@
           "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["pt", 0]},
           "notes": {"pt": {"en": "1. detect", "ko": "1. 감지"}}
         },
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["os", 0]},
-          "notes": {"os": {"en": "trap", "ko": "트랩"}}
-        },
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
-          "notes": {"mem": {"en": "2. page-in", "ko": "2. 페이지 적재"}}
-        },
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
-          "notes": {"pt": {"en": "3. update", "ko": "3. 테이블 갱신"}}
-        },
-        {
-          "at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]},
-          "notes": {"cpu": {"en": "4. restart", "ko": "4. 명령 재시작"}}
-        }
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["disk", 0], "t": ["os", 0]}, "notes": {"os": {"en": "trap", "ko": "트랩"}}},
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]}, "notes": {"mem": {"en": "2. page-in", "ko": "2. 페이지 적재"}}},
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]}, "notes": {"pt": {"en": "3. update", "ko": "3. 테이블 갱신"}}},
+        {"at": {"a": ["mem", 0], "b": ["mem", 1], "p": ["mem", 2]}, "notes": {"cpu": {"en": "4. restart", "ko": "4. 명령 재시작"}}}
       ]
     },
     {
@@ -231,13 +209,10 @@
       "kind": "recap",
       "title": {"en": "Paging vs. segmentation", "ko": "페이징과 세그먼테이션 비교"},
       "body": [
+        {"en": "Paging :: fixed size, page number + offset, internal fragmentation.", "ko": "페이징 :: 고정 크기, 페이지 번호 + 변위, 내부 단편화"},
         {
-          "en": "Paging: fixed size, page number + offset, internal fragmentation.",
-          "ko": "페이징: 고정 크기, 페이지 번호 + 변위, 내부 단편화"
-        },
-        {
-          "en": "Segmentation: variable size, segment number + offset, external fragmentation. Sharing and protection are easier, because a segment has a logical meaning.",
-          "ko": "세그먼테이션: 가변 크기, 세그먼트 번호 + 변위, 외부 단편화. 논리적 의미를 가진 단위이므로 공유와 보호가 쉽다."
+          "en": "Segmentation :: variable size, segment number + offset, external fragmentation. Sharing and protection are easier, because a segment has a logical meaning.",
+          "ko": "세그먼테이션 :: 가변 크기, 세그먼트 번호 + 변위, 외부 단편화. 논리적 의미를 가진 단위이므로 공유와 보호가 쉽다."
         }
       ],
       "metrics": {},
@@ -247,7 +222,24 @@
         {"from": "pt", "to": "mem", "color": "green"},
         {"from": "disk", "to": "mem", "color": "gray"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t7_1": ["cpu", -0.45], "t7_2": ["cpu", 0.45]}},
+        {
+          "at": {"t7_1": ["pt", 0], "t7_2": ["cpu", 0.45]},
+          "notes": {"pt": {"en": "fixed size", "ko": "고정 크기"}},
+          "labels": {"t7_1": {"en": "frame 5, 100", "ko": "프레임 5, 100"}}
+        },
+        {
+          "at": {"t7_1": ["mem", -0.45], "t7_2": ["pt", 0]},
+          "notes": {"pt": {"en": "a table of segments", "ko": "세그먼트 표"}},
+          "labels": {"t7_1": {"en": "frame 5, 100", "ko": "프레임 5, 100"}, "t7_2": {"en": "base 900 + 40", "ko": "시작 900 + 40"}}
+        },
+        {
+          "at": {"t7_1": ["mem", -0.45], "t7_2": ["mem", 0.45]},
+          "notes": {"pt": {"en": "a table of segments", "ko": "세그먼트 표"}},
+          "labels": {"t7_1": {"en": "frame 5, 100", "ko": "프레임 5, 100"}, "t7_2": "940"}
+        }
+      ]
     }
   ],
   "quiz": [

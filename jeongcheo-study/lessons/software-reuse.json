@@ -27,15 +27,17 @@
     {"id": "old", "label": {"en": "Old code", "ko": "기존 코드"}, "color": "gray", "x": -3, "y": 2},
     {"id": "md", "label": {"en": "Design", "ko": "설계 정보"}, "color": "purple", "x": 0.5, "y": 2},
     {"id": "new", "label": {"en": "New code", "ko": "새 코드"}, "color": "green", "x": 4, "y": 2},
-    {"id": "n1", "label": {"en": "Sequence", "ko": "순차"}, "color": "blue", "x": -2.5, "y": 1.5},
-    {"id": "n2", "label": {"en": "Selection", "ko": "선택"}, "color": "orange", "x": 0.7, "y": 1.5},
-    {"id": "n3", "label": {"en": "Iteration", "ko": "반복"}, "color": "green", "x": 3.9, "y": 1.5}
+    {"id": "n1", "label": {"en": "Sequence", "ko": "순차"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "n2", "label": {"en": "Selection", "ko": "선택"}, "color": "orange", "x": 0.0, "y": 2},
+    {"id": "n3", "label": {"en": "Iteration", "ko": "반복"}, "color": "green", "x": 2.6, "y": 2}
   ],
   "tokens": [
     {"id": "d", "label": {"en": "date", "ko": "날짜"}, "color": "green"},
     {"id": "x", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
     {"id": "d2", "label": {"en": "date", "ko": "날짜"}, "color": "green"},
-    {"id": "d3", "label": {"en": "date", "ko": "날짜"}, "color": "orange"}
+    {"id": "d3", "label": {"en": "date", "ko": "날짜"}, "color": "orange"},
+    {"id": "t3_1", "label": "if a: b()", "color": "orange"},
+    {"id": "t6_1", "label": "3", "color": "orange"}
   ],
   "steps": [
     {
@@ -123,9 +125,21 @@
         {"from": "md", "to": "new", "color": "green", "label": {"en": "rebuild", "ko": "재구성"}}
       ],
       "frames": [
-        {"notes": {"old": {"en": "analyze", "ko": "분석"}}},
-        {"notes": {"md": {"en": "design found", "ko": "설계 복원"}}},
-        {"notes": {"new": {"en": "better structure", "ko": "구조 개선"}}}
+        {"at": {"t3_1": ["old", 0]}},
+        {
+          "at": {"t3_1": ["md", 0]},
+          "notes": {"md": {"en": "design found", "ko": "설계 복원"}},
+          "labels": {"t3_1": {"en": "diagram", "ko": "설계도"}}
+        },
+        {
+          "at": {"t3_1": ["new", 0]},
+          "notes": {
+            "md": {"en": "design found", "ko": "설계 복원"},
+            "new": {"en": "same behavior", "ko": "동작은 그대로"},
+            "old": {"en": "analyze", "ko": "분석"}
+          },
+          "labels": {"t3_1": {"en": "clean code", "ko": "깔끔한 코드"}}
+        }
       ]
     },
     {
@@ -137,10 +151,11 @@
           "en": "Functions used by several subsystems, such as date handling, are separated into a common module at design time. A fix in one place then reaches all of them.",
           "ko": "날짜 처리처럼 여러 서브시스템이 쓰는 기능은 설계 단계에서 공통 모듈로 분리한다. 그러면 한 곳만 고쳐도 모두에 반영된다."
         },
-        {
-          "en": "Correctness: state exactly what is needed. Clarity: only one interpretation. Completeness: everything required is written. Consistency: no conflict between functions. Traceability: the source requirement can be found.",
-          "ko": "정확성: 꼭 필요한 기능을 정확히 적는다. 명확성: 한 가지로만 해석된다. 완전성: 필요한 것을 모두 적는다. 일관성: 기능끼리 충돌하지 않는다. 추적성: 요구사항의 출처를 찾을 수 있다."
-        }
+        {"en": "Correctness :: state exactly what is needed.", "ko": "정확성 :: 꼭 필요한 기능을 정확히 적는다."},
+        {"en": "Clarity :: only one interpretation.", "ko": "명확성 :: 한 가지로만 해석된다."},
+        {"en": "Completeness :: everything required is written.", "ko": "완전성 :: 필요한 것을 모두 적는다."},
+        {"en": "Consistency :: no conflict between functions.", "ko": "일관성 :: 기능끼리 충돌하지 않는다."},
+        {"en": "Traceability :: the source requirement can be found.", "ko": "추적성 :: 요구사항의 출처를 찾을 수 있다."}
       ],
       "key": {"en": "Correctness, clarity, completeness, consistency, traceability", "ko": "정확성, 명확성, 완전성, 일관성, 추적성"},
       "metrics": {"rule": {"en": "5 rules", "ko": "원칙 5가지"}},
@@ -167,13 +182,11 @@
       "kind": "idea",
       "title": {"en": "Testing a common module", "ko": "공통 모듈 테스트"},
       "body": [
+        {"en": "White-box test :: design cases while reading the source code.", "ko": "화이트박스 테스트 :: 소스 코드를 보면서 테스트 케이스를 만든다."},
+        {"en": "Method-based test :: call the public methods from outside.", "ko": "메서드 기반 테스트 :: 외부에 공개된 메서드를 호출해 확인한다."},
         {
-          "en": "White-box test: design cases while reading the source code. Method-based test: call the public methods from outside.",
-          "ko": "화이트박스 테스트: 소스 코드를 보면서 테스트 케이스를 만든다. 메서드 기반 테스트: 외부에 공개된 메서드를 호출해 확인한다."
-        },
-        {
-          "en": "Screen-based test: enter data directly on the screen that uses the module.",
-          "ko": "화면 기반 테스트: 모듈을 쓰는 화면에 직접 자료를 입력해 확인한다."
+          "en": "Screen-based test :: enter data directly on the screen that uses the module.",
+          "ko": "화면 기반 테스트 :: 모듈을 쓰는 화면에 직접 자료를 입력해 확인한다."
         }
       ],
       "metrics": {"rule": {"en": "3 kinds of tests", "ko": "테스트 3종류"}},
@@ -202,10 +215,19 @@
       "key": {"en": "An N-S chart has sequence, selection, and iteration, but no GOTO.", "ko": "N-S 도표에는 순차, 선택, 반복만 있고 GOTO는 없다."},
       "metrics": {"rule": {"en": "No GOTO", "ko": "GOTO 없음"}},
       "show": ["n1", "n2", "n3"],
+      "flows": [{"from": "n1", "to": "n2", "color": "orange"}, {"from": "n2", "to": "n3", "color": "green"}],
       "frames": [
-        {"notes": {"n1": {"en": "step 1, step 2", "ko": "처리 1, 처리 2"}}},
-        {"notes": {"n2": "if / else"}},
-        {"notes": {"n3": "while"}}
+        {"at": {"t6_1": ["n1", 0]}, "labels": {"t6_1": {"en": "read 3", "ko": "3 읽기"}}},
+        {"at": {"t6_1": ["n2", 0]}, "notes": {"n2": "if / else"}, "labels": {"t6_1": {"en": "3 > 0? yes", "ko": "3 > 0? 참"}}},
+        {
+          "at": {"t6_1": ["n3", 0]},
+          "notes": {
+            "n2": "if / else",
+            "n3": {"en": "top to bottom, no arrow back", "ko": "위에서 아래로만"},
+            "n1": {"en": "step 1, step 2", "ko": "처리 1, 처리 2"}
+          },
+          "labels": {"t6_1": "3, 2, 1"}
+        }
       ]
     }
   ],

@@ -41,7 +41,25 @@
     {"id": "e2", "label": {"en": "Music", "ko": "음악"}, "color": "green", "x": 1, "y": 3},
     {"id": "e3", "label": {"en": "Game", "ko": "게임"}, "color": "orange", "x": 4, "y": 2.5}
   ],
-  "tokens": [{"id": "x", "label": {"en": "uses", "ko": "사용"}, "color": "orange"}],
+  "tokens": [
+    {"id": "x", "label": {"en": "uses", "ko": "사용"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "Dr. Kim", "ko": "김 의사"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "Lee", "ko": "이 환자"}, "color": "green"},
+    {"id": "t3_1", "label": "pay()", "color": "orange"},
+    {"id": "t3_2", "label": "pay()", "color": "orange"},
+    {"id": "t3_3", "label": "pay()", "color": "orange"},
+    {"id": "t4_1", "label": "play()", "color": "orange"},
+    {"id": "t4_2", "label": "play()", "color": "green"},
+    {"id": "t4_3", "label": "play()", "color": "blue"},
+    {"id": "t5_1", "label": {"en": "disband", "ko": "해체"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "disband", "ko": "해체"}, "color": "red"},
+    {"id": "t6_1", "label": {"en": "demolish", "ko": "철거"}, "color": "red"},
+    {"id": "t6_2", "label": {"en": "demolish", "ko": "철거"}, "color": "red"},
+    {"id": "t7_1", "label": {"en": "is a", "ko": "한 종류"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "can do", "ko": "할 수 있음"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "belongs to", "ko": "소속"}, "color": "blue"},
+    {"id": "t7_4", "label": {"en": "part of", "ko": "일부"}, "color": "purple"}
+  ],
   "steps": [
     {
       "short": {"en": "Association", "ko": "연관"},
@@ -61,10 +79,25 @@
         "ex": {"en": "Doctor, patient", "ko": "의사와 환자"}
       },
       "show": ["a", "b"],
-      "flows": [{"from": "a", "to": "b", "color": "blue", "label": {"en": "treats", "ko": "진료"}, "uml": "association"}],
+      "flows": [
+        {"from": "a", "to": "b", "color": "blue", "label": {"en": "treats", "ko": "진료"}, "uml": "association"},
+        {"from": "b", "to": "a", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"a": "1..*", "b": "1..*"}},
-        {"notes": {"a": {"en": "role: doctor in charge", "ko": "역할: 담당의"}, "b": {"en": "role: patient", "ko": "역할: 피진료자"}}}
+        {"at": {"t1_1": ["a", 0], "t1_2": ["b", -0.9]}, "notes": {"a": {"en": "1..*  role: in charge", "ko": "1..*  역할: 담당의"}}},
+        {
+          "at": {"t1_1": ["b", 0], "t1_2": ["b", -0.9]},
+          "notes": {
+            "a": {"en": "1..*  role: in charge", "ko": "1..*  역할: 담당의"},
+            "b": {"en": "1..*  role: patient", "ko": "1..*  역할: 피진료자"}
+          },
+          "labels": {"t1_1": {"en": "treats Lee", "ko": "이 환자 진료"}}
+        },
+        {
+          "at": {"t1_1": ["b", 0], "t1_2": ["a", 0]},
+          "notes": {"a": "1..*", "b": {"en": "1..*  role: patient", "ko": "1..*  역할: 피진료자"}},
+          "labels": {"t1_1": {"en": "treats Lee", "ko": "이 환자 진료"}, "t1_2": {"en": "knows the doctor", "ko": "담당의를 앎"}}
+        }
       ]
     },
     {
@@ -122,8 +155,16 @@
         {"from": "d3", "to": "up", "color": "orange", "uml": "generalization"}
       ],
       "frames": [
-        {"notes": {"up": "pay()"}},
-        {"notes": {"d1": {"en": "is a", "ko": "한 종류"}, "d2": {"en": "is a", "ko": "한 종류"}, "d3": {"en": "is a", "ko": "한 종류"}}}
+        {"at": {"t3_1": ["up", 0], "t3_2": ["up", 0], "t3_3": ["up", 0]}},
+        {
+          "at": {"t3_1": ["d1", 0], "t3_2": ["d2", 0], "t3_3": ["d3", 0]},
+          "notes": {
+            "d1": {"en": "a kind of payment", "ko": "결제 수단의 한 종류"},
+            "d2": {"en": "is a", "ko": "한 종류"},
+            "d3": {"en": "is a", "ko": "한 종류"},
+            "up": "pay()"
+          }
+        }
       ]
     },
     {
@@ -153,10 +194,21 @@
         {"from": "e3", "to": "fl", "color": "orange", "uml": "realization"}
       ],
       "frames": [
-        {"notes": {"fl": "«interface» play()"}},
-        {"notes": {"e1": {"en": "play() implemented", "ko": "play() 구현"}}},
-        {"notes": {"e2": {"en": "play() implemented", "ko": "play() 구현"}}},
-        {"notes": {"e3": {"en": "play() implemented", "ko": "play() 구현"}}}
+        {"at": {"t4_1": ["fl", 0], "t4_2": ["fl", 0], "t4_3": ["fl", 0]}},
+        {
+          "at": {"t4_1": ["e1", 0], "t4_2": ["e2", 0], "t4_3": ["e3", 0]},
+          "notes": {
+            "e1": {"en": "play() implemented", "ko": "play() 구현"},
+            "e2": {"en": "play() implemented", "ko": "play() 구현"},
+            "e3": {"en": "play() implemented", "ko": "play() 구현"},
+            "fl": "«interface» play()"
+          },
+          "labels": {
+            "t4_1": {"en": "shows the video", "ko": "영상이 나옴"},
+            "t4_2": {"en": "plays the sound", "ko": "소리가 남"},
+            "t4_3": {"en": "starts the game", "ko": "게임이 시작됨"}
+          }
+        }
       ]
     },
     {
@@ -182,9 +234,12 @@
         {"from": "m2", "to": "te", "color": "blue", "uml": "aggregation"}
       ],
       "frames": [
-        {"notes": {"te": {"en": "whole", "ko": "전체"}, "m1": {"en": "part", "ko": "부분"}, "m2": {"en": "part", "ko": "부분"}}},
-        {"notes": {"te": {"en": "disbanded", "ko": "해체"}}},
-        {"notes": {"m1": {"en": "still exists", "ko": "존재"}, "m2": {"en": "still exists", "ko": "존재"}}}
+        {"at": {"t5_1": ["te", 0], "t5_2": ["te", 0]}},
+        {
+          "at": {"t5_1": ["m1", 0], "t5_2": ["m2", 0]},
+          "notes": {"m1": {"en": "part", "ko": "부분"}, "m2": {"en": "part", "ko": "부분"}, "te": {"en": "disbanded", "ko": "해체"}},
+          "labels": {"t5_1": {"en": "still a player", "ko": "선수로 남음"}, "t5_2": {"en": "still a player", "ko": "선수로 남음"}}
+        }
       ]
     },
     {
@@ -210,9 +265,12 @@
         {"from": "r2", "to": "bu", "color": "blue", "uml": "composition"}
       ],
       "frames": [
-        {"notes": {"bu": {"en": "whole", "ko": "전체"}, "r1": {"en": "part", "ko": "부분"}, "r2": {"en": "part", "ko": "부분"}}},
-        {"notes": {"bu": {"en": "demolished", "ko": "철거"}}},
-        {"notes": {"bu": {"en": "gone", "ko": "소멸"}, "r1": {"en": "gone", "ko": "소멸"}, "r2": {"en": "gone", "ko": "소멸"}}}
+        {"at": {"t6_1": ["bu", 0], "t6_2": ["bu", 0]}},
+        {
+          "at": {"t6_1": ["r1", 0], "t6_2": ["r2", 0]},
+          "notes": {"r1": {"en": "part", "ko": "부분"}, "r2": {"en": "part", "ko": "부분"}, "bu": {"en": "gone", "ko": "소멸"}},
+          "labels": {"t6_1": {"en": "gone too", "ko": "함께 사라짐"}, "t6_2": {"en": "gone too", "ko": "함께 사라짐"}}
+        }
       ]
     },
     {
@@ -220,14 +278,10 @@
       "kind": "recap",
       "title": {"en": "Telling them apart", "ko": "표기로 구별하기"},
       "body": [
-        {
-          "en": "Solid line: association, generalization, aggregation, composition. Dashed line: dependency, realization.",
-          "ko": "실선: 연관, 일반화, 집합, 포함. 점선: 의존, 실체화."
-        },
-        {
-          "en": "Triangle: generalization (solid), realization (dashed). Diamond: aggregation (hollow), composition (filled).",
-          "ko": "삼각형: 일반화(실선), 실체화(점선). 마름모: 집합(빈 것), 포함(채운 것)."
-        }
+        {"en": "Solid line :: association, generalization, aggregation, composition.", "ko": "실선 :: 연관, 일반화, 집합, 포함."},
+        {"en": "Dashed line :: dependency, realization.", "ko": "점선 :: 의존, 실체화."},
+        {"en": "Triangle :: generalization (solid), realization (dashed).", "ko": "삼각형 :: 일반화(실선), 실체화(점선)."},
+        {"en": "Diamond :: aggregation (hollow), composition (filled).", "ko": "마름모 :: 집합(빈 것), 포함(채운 것)."}
       ],
       "key": {"en": "Line first, then the head.", "ko": "선의 종류를 먼저 보고, 끝 모양을 본다."},
       "metrics": {"sym": {"en": "Line + head", "ko": "선 + 끝 모양"}},
@@ -239,10 +293,35 @@
         {"from": "k7", "to": "k8", "color": "red", "uml": "composition"}
       ],
       "frames": [
-        {"notes": {"k2": {"en": "solid + triangle: generalization", "ko": "실선 + 삼각형: 일반화"}}},
-        {"notes": {"k4": {"en": "dashed + triangle: realization", "ko": "점선 + 삼각형: 실체화"}}},
-        {"notes": {"k6": {"en": "hollow diamond: aggregation", "ko": "빈 마름모: 집합"}}},
-        {"notes": {"k8": {"en": "filled diamond: composition", "ko": "채운 마름모: 포함"}}}
+        {"at": {"t7_1": ["k1", 0], "t7_2": ["k3", 0], "t7_3": ["k5", 0], "t7_4": ["k7", 0]}},
+        {
+          "at": {"t7_1": ["k2", 0], "t7_2": ["k3", 0], "t7_3": ["k5", 0], "t7_4": ["k7", 0]},
+          "notes": {"k2": {"en": "solid + triangle: generalization", "ko": "실선 + 삼각형: 일반화"}}
+        },
+        {
+          "at": {"t7_1": ["k2", 0], "t7_2": ["k4", 0], "t7_3": ["k5", 0], "t7_4": ["k7", 0]},
+          "notes": {
+            "k2": {"en": "solid + triangle: generalization", "ko": "실선 + 삼각형: 일반화"},
+            "k4": {"en": "dashed + triangle: realization", "ko": "점선 + 삼각형: 실체화"}
+          }
+        },
+        {
+          "at": {"t7_1": ["k2", 0], "t7_2": ["k4", 0], "t7_3": ["k6", 0], "t7_4": ["k7", 0]},
+          "notes": {
+            "k2": {"en": "solid + triangle: generalization", "ko": "실선 + 삼각형: 일반화"},
+            "k4": {"en": "dashed + triangle: realization", "ko": "점선 + 삼각형: 실체화"},
+            "k6": {"en": "hollow diamond: aggregation", "ko": "빈 마름모: 집합"}
+          }
+        },
+        {
+          "at": {"t7_1": ["k2", 0], "t7_2": ["k4", 0], "t7_3": ["k6", 0], "t7_4": ["k8", 0]},
+          "notes": {
+            "k2": {"en": "solid + triangle: generalization", "ko": "실선 + 삼각형: 일반화"},
+            "k4": {"en": "dashed + triangle: realization", "ko": "점선 + 삼각형: 실체화"},
+            "k6": {"en": "hollow diamond: aggregation", "ko": "빈 마름모: 집합"},
+            "k8": {"en": "filled diamond: composition", "ko": "채운 마름모: 포함"}
+          }
+        }
       ]
     }
   ],

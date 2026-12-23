@@ -26,14 +26,21 @@
     {"id": "mb", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "blue", "x": 2.4, "y": 1.8},
     {"id": "al", "label": {"en": "All modules", "ko": "전체 시스템"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "en", "label": {"en": "Real-like env.", "ko": "유사 환경"}, "color": "orange", "x": 2.4, "y": 1.8},
-    {"id": "a1", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "a2", "label": {"en": "Operation", "ko": "운영상"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "a3", "label": {"en": "Contract", "ko": "계약"}, "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "a4", "label": {"en": "Regulation", "ko": "규정"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "a1", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "a2", "label": {"en": "Operation", "ko": "운영상"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "a3", "label": {"en": "Contract", "ko": "계약"}, "color": "blue", "x": 1.3, "y": 2},
+    {"id": "a4", "label": {"en": "Regulation", "ko": "규정"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "dv", "label": {"en": "Alpha", "ko": "알파"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "us", "label": {"en": "Beta", "ko": "베타"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "us", "label": {"en": "Beta", "ko": "베타"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n5_src", "label": {"en": "Finished system", "ko": "완성된 시스템"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
-  "tokens": [{"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "orange"},
+    {"id": "t5_1", "label": {"en": "daily work", "ko": "실제 업무"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "backup", "ko": "백업"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "contract", "ko": "계약서"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "privacy law", "ko": "개인정보 법규"}, "color": "purple"}
+  ],
   "steps": [
     {
       "short": {"en": "V-model", "ko": "V-모델"},
@@ -150,12 +157,53 @@
       ],
       "key": {"en": "The tester is the user.", "ko": "수행하는 주체는 사용자이다."},
       "metrics": {"who": {"en": "User", "ko": "사용자"}, "where": {"en": "Real environment", "ko": "실사용 환경"}},
-      "show": ["a1", "a2", "a3", "a4"],
+      "show": ["a1", "a2", "a3", "a4", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "a1", "color": "green"},
+        {"from": "n5_src", "to": "a2", "color": "orange"},
+        {"from": "n5_src", "to": "a3", "color": "blue"},
+        {"from": "n5_src", "to": "a4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"a1": {"en": "suitable to use", "ko": "사용의 적절성"}}},
-        {"notes": {"a2": {"en": "administrator", "ko": "시스템 관리자"}}},
-        {"notes": {"a3": {"en": "contract terms", "ko": "인수 조건"}}},
-        {"notes": {"a4": {"en": "law, guideline", "ko": "법규, 지침"}}}
+        {"at": {"t5_1": ["n5_src", -0.45], "t5_2": ["n5_src", 0.45], "t5_3": ["n5_src", 1.55], "t5_4": ["n5_src", 2.45]}},
+        {
+          "at": {"t5_1": ["a1", 0], "t5_2": ["n5_src", 0.45], "t5_3": ["n5_src", 1.55], "t5_4": ["n5_src", 2.45]},
+          "notes": {"a1": {"en": "suitable to use", "ko": "사용의 적절성"}},
+          "labels": {"t5_1": {"en": "fits", "ko": "쓰기에 적절"}}
+        },
+        {
+          "at": {"t5_1": ["a1", 0], "t5_2": ["a2", 0], "t5_3": ["n5_src", 1.55], "t5_4": ["n5_src", 2.45]},
+          "notes": {"a1": {"en": "suitable to use", "ko": "사용의 적절성"}, "a2": {"en": "administrator", "ko": "시스템 관리자"}},
+          "labels": {"t5_1": {"en": "fits", "ko": "쓰기에 적절"}, "t5_2": {"en": "works", "ko": "정상 동작"}}
+        },
+        {
+          "at": {"t5_1": ["a1", 0], "t5_2": ["a2", 0], "t5_3": ["a3", 0], "t5_4": ["n5_src", 2.45]},
+          "notes": {
+            "a1": {"en": "suitable to use", "ko": "사용의 적절성"},
+            "a2": {"en": "administrator", "ko": "시스템 관리자"},
+            "a3": {"en": "contract terms", "ko": "인수 조건"}
+          },
+          "labels": {
+            "t5_1": {"en": "fits", "ko": "쓰기에 적절"},
+            "t5_2": {"en": "works", "ko": "정상 동작"},
+            "t5_3": {"en": "terms met", "ko": "조건 충족"}
+          }
+        },
+        {
+          "at": {"t5_1": ["a1", 0], "t5_2": ["a2", 0], "t5_3": ["a3", 0], "t5_4": ["a4", 0]},
+          "notes": {
+            "a1": {"en": "suitable to use", "ko": "사용의 적절성"},
+            "a2": {"en": "administrator", "ko": "시스템 관리자"},
+            "a3": {"en": "contract terms", "ko": "인수 조건"},
+            "a4": {"en": "law, guideline", "ko": "법규, 지침"}
+          },
+          "labels": {
+            "t5_1": {"en": "fits", "ko": "쓰기에 적절"},
+            "t5_2": {"en": "works", "ko": "정상 동작"},
+            "t5_3": {"en": "terms met", "ko": "조건 충족"},
+            "t5_4": {"en": "followed", "ko": "지킴"}
+          }
+        }
       ]
     },
     {

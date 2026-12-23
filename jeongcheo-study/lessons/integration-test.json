@@ -30,7 +30,12 @@
     {"id": "dr", "label": {"en": "Driver", "ko": "드라이버"}, "color": "gray", "x": 0.5, "y": 3.5},
     {"id": "d2", "label": {"en": "Driver", "ko": "드라이버"}, "color": "gray", "x": 0, "y": 0}
   ],
-  "tokens": [{"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "red"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "test", "ko": "테스트"}, "color": "red"},
+    {"id": "t6_1", "label": {"en": "top-down", "ko": "하향식"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "bottom-up", "ko": "상향식"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "all at once", "ko": "한꺼번에"}, "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -182,12 +187,24 @@
         {"from": "m", "to": "a", "color": "purple"},
         {"from": "m", "to": "b", "color": "purple"},
         {"from": "a", "to": "a1", "color": "blue"},
-        {"from": "a", "to": "a2", "color": "blue"}
+        {"from": "a", "to": "a2", "color": "blue"},
+        {"from": "a1", "to": "a", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"m": {"en": "top-down", "ko": "하향식"}, "a1": {"en": "bottom-up", "ko": "상향식"}}},
-        {"notes": {"a": {"en": "meet here", "ko": "가운데에서 만남"}}},
-        {"notes": {"m": {"en": "big bang: all at once", "ko": "빅뱅: 한꺼번에"}}}
+        {"at": {"t6_1": ["m", -0.45], "t6_2": ["a1", 0], "t6_3": ["m", 0.45]}},
+        {
+          "at": {"t6_1": ["a", -0.45], "t6_2": ["a", 0.45], "t6_3": ["m", 0.45]},
+          "notes": {"a": {"en": "meet here", "ko": "가운데에서 만남"}}
+        },
+        {
+          "at": {"t6_1": ["a", -0.45], "t6_2": ["a", 0.45], "t6_3": ["b", 0]},
+          "notes": {
+            "a": {"en": "meet here", "ko": "가운데에서 만남"},
+            "m": {"en": "big bang: all at once", "ko": "빅뱅: 한꺼번에"},
+            "a1": {"en": "bottom-up", "ko": "상향식"}
+          },
+          "labels": {"t6_3": {"en": "bug, but where?", "ko": "결함 위치는?"}}
+        }
       ]
     },
     {

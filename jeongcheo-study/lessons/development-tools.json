@@ -15,18 +15,18 @@
     {"id": "s1c", "label": {"en": "Build", "ko": "빌드/배포"}, "color": "orange", "x": 0.4, "y": 2},
     {"id": "s1d", "label": {"en": "Framework", "ko": "프레임워크"}, "color": "purple", "x": 3.2, "y": 2},
     {"id": "s1e", "label": {"en": "DB modeling", "ko": "DB 모델링"}, "color": "red", "x": 6, "y": 2},
-    {"id": "s2a", "label": {"en": "OS match", "ko": "OS 호환"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": {"en": "Version", "ko": "버전"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": {"en": "License", "ko": "라이선스"}, "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": {"en": "Patch", "ko": "최신 패치"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "OS match", "ko": "OS 호환"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": {"en": "Version", "ko": "버전"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": {"en": "License", "ko": "라이선스"}, "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": {"en": "Patch", "ko": "최신 패치"}, "color": "green", "x": 3.9, "y": 2},
     {"id": "s3a", "label": {"en": "Edit", "ko": "편집"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s3b", "label": {"en": "Compile", "ko": "컴파일"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "s3c", "label": {"en": "Debug", "ko": "디버깅"}, "color": "red", "x": 1.6, "y": 2},
     {"id": "s3d", "label": {"en": "Commit", "ko": "버전 관리"}, "color": "green", "x": 4.4, "y": 2},
-    {"id": "s4a", "label": {"en": "Editing", "ko": "편집 지원"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Quality", "ko": "테스트/품질"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": {"en": "Profiling", "ko": "프로파일링"}, "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": {"en": "Extension", "ko": "확장성"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Editing", "ko": "편집 지원"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Quality", "ko": "테스트/품질"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Profiling", "ko": "프로파일링"}, "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": {"en": "Extension", "ko": "확장성"}, "color": "orange", "x": 3.9, "y": 2},
     {"id": "s5a", "label": {"en": "Run", "ko": "실행"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s5b", "label": {"en": "Breakpoint", "ko": "중단점"}, "color": "red", "x": -1.2, "y": 2},
     {"id": "s5c", "label": {"en": "Step", "ko": "단계 실행"}, "color": "orange", "x": 1.6, "y": 2},
@@ -40,14 +40,34 @@
     {"id": "s7c", "label": "Xcode", "color": "gray", "x": 0.4, "y": 2},
     {"id": "s7d", "label": "IntelliJ", "color": "orange", "x": 3.2, "y": 2},
     {"id": "s7e", "label": "Android", "color": "green", "x": 6, "y": 2},
-    {"id": "s8a", "label": "JVM", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s8b", "label": "JRE", "color": "green", "x": 0, "y": 1.8},
-    {"id": "s8c", "label": "JDK", "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s8a", "label": "JVM", "color": "blue", "x": 2.6, "y": 2},
+    {"id": "s8b", "label": "JRE", "color": "green", "x": 0.0, "y": 2},
+    {"id": "s8c", "label": "JDK", "color": "orange", "x": -2.6, "y": 2},
+    {"id": "n1_src", "label": {"en": "My work", "ko": "내 작업"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n2_i", "label": {"en": "Install", "ko": "설치"}, "color": "green", "x": 5.4, "y": 6.4},
+    {"id": "n4_src", "label": "IDE", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n7_src", "label": {"en": "App to build", "ko": "만들 앱"}, "color": "gray", "x": 0.4, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
     {"id": "t2", "label": {"en": "line", "ko": "실행 줄"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "library", "ko": "라이브러리"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "library", "ko": "라이브러리"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "version 2", "ko": "버전 2"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "code", "ko": "코드"}, "color": "blue"},
+    {"id": "t1_4", "label": {"en": "web app", "ko": "웹 앱"}, "color": "purple"},
+    {"id": "t1_5", "label": {"en": "table", "ko": "테이블"}, "color": "red"},
+    {"id": "t2_1", "label": {"en": "tool", "ko": "도구"}, "color": "orange"},
+    {"id": "t4_1", "label": "pri", "color": "orange"},
+    {"id": "t4_2", "label": "add(2, 3) = 5 ?", "color": "green"},
+    {"id": "t4_3", "label": {"en": "run", "ko": "실행"}, "color": "purple"},
+    {"id": "t4_4", "label": "Python", "color": "blue"},
+    {"id": "t7_1", "label": {"en": "Java web", "ko": "Java 웹"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "C# app", "ko": "C# 앱"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "iPhone app", "ko": "iPhone 앱"}, "color": "blue"},
+    {"id": "t7_4", "label": {"en": "Java web", "ko": "Java 웹"}, "color": "orange"},
+    {"id": "t7_5", "label": {"en": "Android app", "ko": "안드로이드 앱"}, "color": "purple"},
+    {"id": "t8_1", "label": "Hi.java", "color": "orange"}
   ],
   "steps": [
     {
@@ -66,13 +86,53 @@
       ],
       "key": {"en": "ERwin, DA# = DB modeling", "ko": "ERwin, DA#은 DB 모델링"},
       "metrics": {"key": {"en": "5 types", "ko": "5가지 종류"}},
-      "show": ["s1a", "s1b", "s1c", "s1d", "s1e"],
+      "show": ["s1a", "s1b", "s1c", "s1d", "s1e", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"},
+        {"from": "n1_src", "to": "s1d", "color": "purple"},
+        {"from": "n1_src", "to": "s1e", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s1a": "Eclipse"}},
-        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN"}},
-        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins"}},
-        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins", "s1d": "Spring, Django"}},
-        {"notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins", "s1d": "Spring, Django", "s1e": "ERwin, DA#"}}
+        {
+          "at": {
+            "t1_1": ["n1_src", -1.12],
+            "t1_2": ["n1_src", -0.38],
+            "t1_3": ["n1_src", -1.12],
+            "t1_4": ["n1_src", 0.38],
+            "t1_5": ["n1_src", 1.12]
+          }
+        },
+        {
+          "at": {
+            "t1_1": ["s1a", 0],
+            "t1_2": ["n1_src", -0.38],
+            "t1_3": ["n1_src", -1.12],
+            "t1_4": ["n1_src", 0.38],
+            "t1_5": ["n1_src", 1.12]
+          },
+          "notes": {"s1a": "Eclipse"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", -1.12], "t1_4": ["n1_src", 0.38], "t1_5": ["n1_src", 1.12]},
+          "notes": {"s1a": "Eclipse", "s1b": "Git, SVN"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["n1_src", 0.38], "t1_5": ["n1_src", 1.12]},
+          "notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins"},
+          "labels": {"t1_3": "app.jar"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0], "t1_5": ["n1_src", 1.12]},
+          "notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins", "s1d": "Spring, Django"},
+          "labels": {"t1_3": "app.jar"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0], "t1_5": ["s1e", 0]},
+          "notes": {"s1a": "Eclipse", "s1b": "Git, SVN", "s1c": "Ant, Jenkins", "s1d": "Spring, Django", "s1e": "ERwin, DA#"},
+          "labels": {"t1_3": "app.jar", "t1_5": "ERD"}
+        }
       ]
     },
     {
@@ -91,20 +151,30 @@
       ],
       "key": {"en": "Compatibility, version, license, patch", "ko": "호환성, 버전, 라이선스, 패치"},
       "metrics": {"key": {"en": "Compatibility", "ko": "호환성"}},
-      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "show": ["s2a", "s2b", "s2c", "s2d", "n2_i"],
+      "flows": [
+        {"from": "s2a", "to": "s2b", "color": "orange"},
+        {"from": "s2b", "to": "s2c", "color": "purple"},
+        {"from": "s2c", "to": "s2d", "color": "green"},
+        {"from": "s2d", "to": "n2_i", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "conflict?", "ko": "충돌 여부"}}},
-        {"notes": {"s2a": {"en": "conflict?", "ko": "충돌 여부"}, "s2b": {"en": "check", "ko": "확인"}}},
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": {"en": "check", "ko": "확인"}}},
+        {"at": {"t2_1": ["s2c", 0]}, "notes": {"s2b": {"en": "check", "ko": "확인"}, "s2c": {"en": "quantity", "ko": "수량"}}},
         {
-          "notes": {"s2a": {"en": "conflict?", "ko": "충돌 여부"}, "s2b": {"en": "check", "ko": "확인"}, "s2c": {"en": "quantity", "ko": "수량"}}
+          "at": {"t2_1": ["s2d", 0]},
+          "notes": {"s2b": {"en": "check", "ko": "확인"}, "s2c": {"en": "quantity", "ko": "수량"}, "s2d": {"en": "security", "ko": "보안성"}}
         },
         {
+          "at": {"t2_1": ["n2_i", 0]},
           "notes": {
-            "s2a": {"en": "conflict?", "ko": "충돌 여부"},
             "s2b": {"en": "check", "ko": "확인"},
             "s2c": {"en": "quantity", "ko": "수량"},
-            "s2d": {"en": "security", "ko": "보안성"}
-          }
+            "s2d": {"en": "security", "ko": "보안성"},
+            "s2a": {"en": "conflict?", "ko": "충돌 여부"}
+          },
+          "labels": {"t2_1": {"en": "installed", "ko": "설치됨"}}
         }
       ]
     },
@@ -153,17 +223,43 @@
       ],
       "key": {"en": "Data center redundancy is not an IDE function", "ko": "데이터 센터 이중화는 IDE 기능이 아니다"},
       "metrics": {"key": "IntelliSense"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "blue"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "purple"},
+        {"from": "n4_src", "to": "s4d", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s4a": "IntelliSense"}},
-        {"notes": {"s4a": "IntelliSense", "s4b": "JUnit, lint"}},
-        {"notes": {"s4a": "IntelliSense", "s4b": "JUnit, lint", "s4c": {"en": "CPU, memory", "ko": "CPU, 메모리"}}},
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": "IntelliSense"},
+          "labels": {"t4_1": "print()"}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": "IntelliSense", "s4b": "JUnit, lint"},
+          "labels": {"t4_1": "print()", "t4_2": {"en": "pass", "ko": "통과"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": "IntelliSense", "s4b": "JUnit, lint", "s4c": {"en": "CPU, memory", "ko": "CPU, 메모리"}},
+          "labels": {"t4_1": "print()", "t4_2": {"en": "pass", "ko": "통과"}, "t4_3": "CPU 80%"}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": "IntelliSense",
             "s4b": "JUnit, lint",
             "s4c": {"en": "CPU, memory", "ko": "CPU, 메모리"},
             "s4d": {"en": "plugin, LSP", "ko": "플러그인, LSP"}
+          },
+          "labels": {
+            "t4_1": "print()",
+            "t4_2": {"en": "pass", "ko": "통과"},
+            "t4_3": "CPU 80%",
+            "t4_4": {"en": "plug-in added", "ko": "플러그인 추가"}
           }
         }
       ]
@@ -244,13 +340,50 @@
       ],
       "key": {"en": "Xcode: iOS. Android Studio: Android.", "ko": "Xcode는 iOS, Android Studio는 안드로이드"},
       "metrics": {"key": "Eclipse"},
-      "show": ["s7a", "s7b", "s7c", "s7d", "s7e"],
+      "show": ["s7a", "s7b", "s7c", "s7d", "s7e", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "s7a", "color": "blue"},
+        {"from": "n7_src", "to": "s7b", "color": "purple"},
+        {"from": "n7_src", "to": "s7c", "color": "gray"},
+        {"from": "n7_src", "to": "s7d", "color": "orange"},
+        {"from": "n7_src", "to": "s7e", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s7a": "Java"}},
-        {"notes": {"s7a": "Java", "s7b": "C#, .NET"}},
-        {"notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS"}},
-        {"notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS", "s7d": "JetBrains"}},
-        {"notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS", "s7d": "JetBrains", "s7e": "Google"}}
+        {
+          "at": {
+            "t7_1": ["n7_src", -1.12],
+            "t7_2": ["n7_src", -0.38],
+            "t7_3": ["n7_src", 0.38],
+            "t7_4": ["n7_src", -1.12],
+            "t7_5": ["n7_src", 1.12]
+          }
+        },
+        {
+          "at": {
+            "t7_1": ["s7a", 0],
+            "t7_2": ["n7_src", -0.38],
+            "t7_3": ["n7_src", 0.38],
+            "t7_4": ["n7_src", -1.12],
+            "t7_5": ["n7_src", 1.12]
+          },
+          "notes": {"s7a": "Java"}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", -1.12], "t7_5": ["n7_src", 1.12]},
+          "notes": {"s7a": "Java", "s7b": "C#, .NET"}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["n7_src", -1.12], "t7_5": ["n7_src", 1.12]},
+          "notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS"}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["s7d", 0], "t7_5": ["n7_src", 1.12]},
+          "notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS", "s7d": "JetBrains"}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["s7d", 0], "t7_5": ["s7e", 0]},
+          "notes": {"s7a": "Java", "s7b": "C#, .NET", "s7c": "iOS, macOS", "s7d": "JetBrains", "s7e": "Google"}
+        }
       ]
     },
     {
@@ -263,22 +396,26 @@
           "ko": "JRE(Java Runtime Environment)는 Java 프로그램을 실행하기 위한 런타임 환경으로 JVM(Java Virtual Machine)과 라이브러리로 구성된다."
         },
         {
-          "en": "It is for running programs rather than developing them. To develop, use the JDK, which adds tools such as the compiler.",
-          "ko": "개발보다는 Java 프로그램을 실행하기 위한 것이다. 개발하려면 컴파일러 같은 도구가 더해진 JDK를 쓴다."
+          "en": "It is for running Java programs rather than developing them. To develop, use the JDK, which adds tools such as the compiler. Since Java 11, Oracle offers only the JDK and no separate JRE.",
+          "ko": "개발보다는 Java 프로그램을 실행하기 위한 것이다. 개발하려면 컴파일러 같은 도구가 더해진 JDK를 쓴다. Oracle은 Java 11부터 JRE를 따로 배포하지 않고 JDK만 제공한다."
         }
       ],
       "key": {"en": "JRE = JVM + libraries", "ko": "JRE = JVM + 라이브러리"},
       "metrics": {"key": "JRE"},
       "show": ["s8a", "s8b", "s8c"],
+      "flows": [{"from": "s8c", "to": "s8b", "color": "green"}, {"from": "s8b", "to": "s8a", "color": "blue"}],
       "frames": [
-        {"notes": {"s8a": {"en": "virtual machine", "ko": "가상 머신"}}},
-        {"notes": {"s8a": {"en": "virtual machine", "ko": "가상 머신"}, "s8b": {"en": "+ libraries", "ko": "+ 라이브러리"}}},
+        {"at": {"t8_1": ["s8c", 0]}},
+        {"at": {"t8_1": ["s8c", 0]}, "labels": {"t8_1": "Hi.class"}},
+        {"at": {"t8_1": ["s8b", 0]}, "notes": {"s8b": {"en": "+ libraries", "ko": "+ 라이브러리"}}, "labels": {"t8_1": "+ String"}},
         {
+          "at": {"t8_1": ["s8a", 0]},
           "notes": {
-            "s8a": {"en": "virtual machine", "ko": "가상 머신"},
             "s8b": {"en": "+ libraries", "ko": "+ 라이브러리"},
+            "s8a": {"en": "virtual machine", "ko": "가상 머신"},
             "s8c": {"en": "+ compiler", "ko": "+ 컴파일러"}
-          }
+          },
+          "labels": {"t8_1": "Hello!"}
         }
       ]
     }

@@ -20,9 +20,31 @@
     {"id": "p1", "label": {"en": "Process P1", "ko": "프로세스 P1"}, "color": "orange", "x": -2.5, "y": 0},
     {"id": "r1", "label": {"en": "Resource R1", "ko": "자원 R1"}, "color": "green", "x": 1, "y": -2.5},
     {"id": "p2", "label": {"en": "Process P2", "ko": "프로세스 P2"}, "color": "purple", "x": 4, "y": 2},
-    {"id": "r2", "label": {"en": "Resource R2", "ko": "자원 R2"}, "color": "green", "x": 1, "y": 4}
+    {"id": "r2", "label": {"en": "Resource R2", "ko": "자원 R2"}, "color": "green", "x": 1, "y": 4},
+    {"id": "n5_f", "label": {"en": "Free: 3", "ko": "남은 자원 3"}, "color": "gray", "x": 0.0, "y": -1.4},
+    {"id": "n5_r", "label": {"en": "If P1 got 2", "ko": "P1에 2를 주면"}, "color": "red", "x": 0.0, "y": 6.4}
   ],
-  "tokens": [{"id": "a", "label": "R1", "color": "green"}, {"id": "b", "label": "R2", "color": "green"}],
+  "tokens": [
+    {"id": "a", "label": "R1", "color": "green"},
+    {"id": "b", "label": "R2", "color": "green"},
+    {"id": "t2_1", "label": "R1", "color": "orange"},
+    {"id": "t2_2", "label": "R2", "color": "green"},
+    {"id": "t2_3", "label": {"en": "need R2", "ko": "R2 필요"}, "color": "red"},
+    {"id": "t2_4", "label": {"en": "need R1", "ko": "R1 필요"}, "color": "red"},
+    {"id": "t3_1", "label": "R1", "color": "orange"},
+    {"id": "t3_2", "label": "R2", "color": "green"},
+    {"id": "t3_3", "label": {"en": "need R2", "ko": "R2 필요"}, "color": "red"},
+    {"id": "t3_4", "label": {"en": "need R1", "ko": "R1 필요"}, "color": "red"},
+    {"id": "t5_1", "label": "2", "color": "orange"},
+    {"id": "t5_2", "label": "5", "color": "green"},
+    {"id": "t5_3", "label": "4", "color": "green"},
+    {"id": "t5_4", "label": {"en": "free: 1", "ko": "남음: 1"}, "color": "red"},
+    {"id": "t7_1", "label": "R1", "color": "orange"},
+    {"id": "t7_2", "label": "R2", "color": "green"},
+    {"id": "t7_3", "label": {"en": "need R2", "ko": "R2 필요"}, "color": "red"},
+    {"id": "t7_4", "label": {"en": "need R1", "ko": "R1 필요"}, "color": "red"},
+    {"id": "t7_5", "label": {"en": "recovery", "ko": "회복"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Allocation", "ko": "할당"},
@@ -73,10 +95,20 @@
         {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
       ],
       "frames": [
-        {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
+        {"at": {"t2_1": ["r1", 0], "t2_2": ["r2", 0], "t2_3": ["p1", -0.9], "t2_4": ["p2", -0.9]}},
         {
-          "at": {"a": ["p1", 0], "b": ["p2", 0]},
-          "notes": {"p1": {"en": "waits for R2", "ko": "R2 대기"}, "p2": {"en": "waits for R1", "ko": "R1 대기"}}
+          "at": {"t2_1": ["p1", 0], "t2_2": ["p2", 0], "t2_3": ["p1", -0.9], "t2_4": ["p2", -0.9]},
+          "notes": {"p1": {"en": "holds R1", "ko": "R1 점유"}, "p2": {"en": "holds R2", "ko": "R2 점유"}}
+        },
+        {
+          "at": {"t2_1": ["p1", 0], "t2_2": ["p2", 0], "t2_3": ["r2", 0], "t2_4": ["r1", 0]},
+          "notes": {
+            "p1": {"en": "holds R1", "ko": "R1 점유"},
+            "p2": {"en": "holds R2", "ko": "R2 점유"},
+            "r2": {"en": "no one lets go", "ko": "아무도 놓지 않음"},
+            "r1": {"en": "no one lets go", "ko": "아무도 놓지 않음"}
+          },
+          "labels": {"t2_3": {"en": "waits", "ko": "대기"}, "t2_4": {"en": "waits", "ko": "대기"}}
         }
       ]
     },
@@ -86,13 +118,15 @@
       "title": {"en": "The four necessary conditions", "ko": "4가지 필요 조건"},
       "body": [
         {
-          "en": "Mutual exclusion: only one process can use a resource at a time. Hold and wait: a process holds a resource while waiting for another.",
-          "ko": "상호배제(Mutual Exclusion): 한 번에 하나의 프로세스만 자원을 사용한다. 점유 및 대기(Hold and Wait): 자원을 점유한 채 다른 자원을 기다린다."
+          "en": "Mutual exclusion :: only one process can use a resource at a time.",
+          "ko": "상호배제(Mutual Exclusion) :: 한 번에 하나의 프로세스만 자원을 사용한다."
         },
         {
-          "en": "No preemption: a resource cannot be taken away by force. Circular wait: the waiting processes form a cycle.",
-          "ko": "비선점(No Preemption): 자원을 강제로 빼앗을 수 없다. 환형 대기(Circular Wait): 대기하는 프로세스들이 원형을 이룬다."
-        }
+          "en": "Hold and wait :: a process holds a resource while waiting for another.",
+          "ko": "점유 및 대기(Hold and Wait) :: 자원을 점유한 채 다른 자원을 기다린다."
+        },
+        {"en": "No preemption :: a resource cannot be taken away by force.", "ko": "비선점(No Preemption) :: 자원을 강제로 빼앗을 수 없다."},
+        {"en": "Circular wait :: the waiting processes form a cycle.", "ko": "환형 대기(Circular Wait) :: 대기하는 프로세스들이 원형을 이룬다."}
       ],
       "key": {
         "en": "Deadlock can occur only if all four conditions hold at the same time. (Coffman et al.)",
@@ -107,10 +141,47 @@
         {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
       ],
       "frames": [
-        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"r1": {"en": "mutual exclusion", "ko": "상호배제"}}},
-        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p1": {"en": "hold and wait", "ko": "점유 및 대기"}}},
-        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"r2": {"en": "no preemption", "ko": "비선점"}}},
-        {"at": {"a": ["p1", 0], "b": ["p2", 0]}, "notes": {"p2": {"en": "circular wait", "ko": "환형 대기"}}}
+        {
+          "at": {"t3_1": ["r1", 0], "t3_2": ["r2", 0], "t3_3": ["p1", -0.9], "t3_4": ["p2", -0.9]},
+          "notes": {"r1": {"en": "mutual exclusion", "ko": "상호배제"}}
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["r2", 0], "t3_3": ["p1", -0.9], "t3_4": ["p2", -0.9]},
+          "notes": {
+            "r1": {"en": "mutual exclusion", "ko": "상호배제"},
+            "p1": {"en": "hold and wait", "ko": "점유 및 대기"},
+            "r2": {"en": "no preemption", "ko": "비선점"}
+          }
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["p2", 0], "t3_3": ["p1", -0.9], "t3_4": ["p2", -0.9]},
+          "notes": {
+            "r1": {"en": "mutual exclusion", "ko": "상호배제"},
+            "p1": {"en": "hold and wait", "ko": "점유 및 대기"},
+            "r2": {"en": "no preemption", "ko": "비선점"},
+            "p2": {"en": "circular wait", "ko": "환형 대기"}
+          }
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["p2", 0], "t3_3": ["r2", 0], "t3_4": ["p2", -0.9]},
+          "notes": {
+            "r1": {"en": "mutual exclusion", "ko": "상호배제"},
+            "p1": {"en": "hold and wait", "ko": "점유 및 대기"},
+            "r2": {"en": "no preemption", "ko": "비선점"},
+            "p2": {"en": "circular wait", "ko": "환형 대기"}
+          },
+          "labels": {"t3_3": {"en": "waits", "ko": "대기"}}
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["p2", 0], "t3_3": ["r2", 0], "t3_4": ["r1", 0]},
+          "notes": {
+            "r1": {"en": "circular wait", "ko": "환형 대기"},
+            "p1": {"en": "hold and wait", "ko": "점유 및 대기"},
+            "r2": {"en": "no preemption", "ko": "비선점"},
+            "p2": {"en": "circular wait", "ko": "환형 대기"}
+          },
+          "labels": {"t3_3": {"en": "waits", "ko": "대기"}, "t3_4": {"en": "waits", "ko": "대기"}}
+        }
       ]
     },
     {
@@ -157,11 +228,43 @@
         "ko": "불안전 상태는 교착상태로 이어질 수 있으나 그 자체가 교착상태는 아니다. (Dijkstra)"
       },
       "metrics": {"st": {"en": "Safe <P2, P1>", "ko": "안전 <P2, P1>"}, "av": "3"},
-      "show": ["p1", "p2"],
+      "show": ["p1", "p2", "n5_f", "n5_r"],
+      "flows": [
+        {"from": "n5_f", "to": "p2", "color": "purple"},
+        {"from": "p2", "to": "n5_f", "color": "purple"},
+        {"from": "n5_f", "to": "p1", "color": "orange"}
+      ],
       "frames": [
-        {"at": {}, "notes": {"p1": {"en": "4 / max 8", "ko": "4 / 최대 8"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}},
-        {"at": {}, "notes": {"p1": {"en": "requests 2", "ko": "2개 요청"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}},
-        {"at": {}, "notes": {"p1": {"en": "delayed: unsafe", "ko": "지연: 불안전"}, "p2": {"en": "3 / max 5", "ko": "3 / 최대 5"}}}
+        {"at": {"t5_1": ["n5_f", 0], "t5_2": ["p2", -0.9], "t5_3": ["n5_f", 0.9]}},
+        {
+          "at": {"t5_1": ["p2", 0], "t5_2": ["p2", -0.9], "t5_3": ["n5_f", 0.9]},
+          "notes": {"p2": {"en": "max 5 reached, finishes", "ko": "최대 5를 채워 완료"}},
+          "labels": {"t5_1": "3 + 2 = 5"}
+        },
+        {
+          "at": {"t5_1": ["p2", 0], "t5_2": ["n5_f", 0], "t5_3": ["n5_f", 0.9]},
+          "notes": {"p2": {"en": "max 5 reached, finishes", "ko": "최대 5를 채워 완료"}, "n5_f": {"en": "returned", "ko": "반납"}},
+          "labels": {"t5_1": "3 + 2 = 5", "t5_2": "1 + 5 = 6"}
+        },
+        {
+          "at": {"t5_1": ["p2", 0], "t5_2": ["n5_f", 0], "t5_3": ["p1", 0]},
+          "notes": {
+            "p2": {"en": "max 5 reached, finishes", "ko": "최대 5를 채워 완료"},
+            "n5_f": {"en": "returned", "ko": "반납"},
+            "p1": {"en": "max 8 reached: safe", "ko": "최대 8도 채움: 안전"}
+          },
+          "labels": {"t5_1": "3 + 2 = 5", "t5_2": "1 + 5 = 6", "t5_3": "4 + 4 = 8"}
+        },
+        {
+          "at": {"t5_1": ["p2", 0], "t5_2": ["n5_f", 0], "t5_3": ["p1", 0], "t5_4": ["n5_r", 0]},
+          "notes": {
+            "p2": {"en": "max 5 reached, finishes", "ko": "최대 5를 채워 완료"},
+            "n5_f": {"en": "returned", "ko": "반납"},
+            "p1": {"en": "max 8 reached: safe", "ko": "최대 8도 채움: 안전"},
+            "n5_r": {"en": "unsafe, so delay", "ko": "불안전, 그래서 지연"}
+          },
+          "labels": {"t5_1": "3 + 2 = 5", "t5_2": "1 + 5 = 6", "t5_3": "4 + 4 = 8", "t5_4": {"en": "both need 2+", "ko": "둘 다 2개 필요"}}
+        }
       ]
     },
     {
@@ -217,7 +320,19 @@
         {"from": "p2", "to": "r1", "color": "red", "label": {"en": "request", "ko": "요청"}},
         {"from": "r1", "to": "p1", "color": "green", "label": {"en": "held", "ko": "점유"}}
       ],
-      "frames": [{"at": {"a": ["p1", 0], "b": ["p2", 0]}}]
+      "frames": [
+        {"at": {"t7_1": ["r1", 0], "t7_2": ["r2", 0], "t7_3": ["p1", -0.9], "t7_4": ["p2", -0.45]}},
+        {"at": {"t7_1": ["p1", 0], "t7_2": ["p2", 0.45], "t7_3": ["p1", -0.9], "t7_4": ["p2", -0.45]}},
+        {
+          "at": {"t7_1": ["p1", 0], "t7_2": ["p2", 0.45], "t7_3": ["r2", 0], "t7_4": ["r1", 0]},
+          "notes": {"r2": {"en": "a cycle is found", "ko": "순환 발견"}}
+        },
+        {
+          "at": {"t7_1": ["p1", 0], "t7_2": ["p2", 0.45], "t7_3": ["r2", 0], "t7_4": ["r1", 0], "t7_5": ["p2", -0.45]},
+          "notes": {"r2": {"en": "a cycle is found", "ko": "순환 발견"}, "p2": {"en": "gives back R2", "ko": "R2 반납"}},
+          "labels": {"t7_5": {"en": "P2 ends", "ko": "P2 종료"}}
+        }
+      ]
     }
   ],
   "quiz": [

@@ -25,7 +25,12 @@
     {"id": "lib", "label": {"en": "Thread library", "ko": "스레드 라이브러리"}, "color": "purple", "x": 2, "y": 2},
     {"id": "k", "label": {"en": "Kernel", "ko": "커널"}, "color": "green", "x": 3.7, "y": 3.7}
   ],
-  "tokens": [{"id": "a", "label": "T1", "color": "orange"}, {"id": "b", "label": "T2", "color": "blue"}],
+  "tokens": [
+    {"id": "a", "label": "T1", "color": "orange"},
+    {"id": "b", "label": "T2", "color": "blue"},
+    {"id": "t6_1", "label": "T1", "color": "orange"},
+    {"id": "t6_2", "label": "T2", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Thread", "ko": "스레드"},
@@ -186,9 +191,20 @@
         {"from": "s1", "to": "heap", "color": "orange"},
         {"from": "s2", "to": "code", "color": "blue"},
         {"from": "s2", "to": "data", "color": "blue"},
-        {"from": "s2", "to": "heap", "color": "blue"}
+        {"from": "s2", "to": "heap", "color": "blue"},
+        {"from": "data", "to": "s1", "color": "orange"},
+        {"from": "data", "to": "s2", "color": "blue"}
       ],
-      "frames": [{"at": {"a": ["s1", 0], "b": ["s2", 0]}}]
+      "frames": [
+        {"at": {"t6_1": ["s1", 0], "t6_2": ["s2", 0]}},
+        {"at": {"t6_1": ["data", 0], "t6_2": ["s2", 0]}, "labels": {"t6_1": {"en": "reads x", "ko": "x 읽기"}}},
+        {"at": {"t6_1": ["s1", 0], "t6_2": ["data", 0]}, "labels": {"t6_1": "x = 5", "t6_2": {"en": "reads x", "ko": "x 읽기"}}},
+        {
+          "at": {"t6_1": ["s1", 0], "t6_2": ["s2", 0]},
+          "notes": {"s2": {"en": "same data, own stack", "ko": "데이터는 같이, 스택은 따로"}},
+          "labels": {"t6_1": "x = 5", "t6_2": "x = 5"}
+        }
+      ]
     }
   ],
   "quiz": [

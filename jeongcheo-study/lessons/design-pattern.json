@@ -31,7 +31,14 @@
     {"id": "ar", "label": {"en": "Whole system", "ko": "시스템 전체"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "su", "label": {"en": "Subsystem", "ko": "서브시스템"}, "color": "green", "x": 2.4, "y": 1.8}
   ],
-  "tokens": [{"id": "x", "label": {"en": "apply", "ko": "적용"}, "color": "orange"}],
+  "tokens": [
+    {"id": "x", "label": {"en": "apply", "ko": "적용"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "repeated", "ko": "반복"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "simple", "ko": "단순"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "problem", "ko": "문제"}, "color": "orange"},
+    {"id": "t6_1", "label": {"en": "MVC, layered", "ko": "MVC, 레이어"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "Factory, Observer", "ko": "팩토리, 옵저버"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Pattern", "ko": "패턴"},
@@ -63,12 +70,12 @@
       "title": {"en": "Strengths and limits", "ko": "장점과 단점"},
       "body": [
         {
-          "en": "Strengths: developers share a vocabulary, the structure is easier to grasp, design changes are handled flexibly, and time and cost are saved.",
-          "ko": "장점: 개발자끼리 의사소통이 쉽고, 구조를 파악하기 쉬우며, 설계 변경에 유연하게 대처하고, 시간과 비용을 줄인다."
+          "en": "Strengths :: developers share a vocabulary, the structure is easier to grasp, design changes are handled flexibly, and time and cost are saved.",
+          "ko": "장점 :: 개발자끼리 의사소통이 쉽고, 구조를 파악하기 쉬우며, 설계 변경에 유연하게 대처하고, 시간과 비용을 줄인다."
         },
         {
-          "en": "Limits: there is an initial cost to learn them, they focus on object-oriented design, and overuse makes the code more complex.",
-          "ko": "단점: 배우는 데 초기 비용이 들고, 객체지향 설계와 구현 위주로 쓰이며, 남용하면 코드가 오히려 복잡해진다."
+          "en": "Limits :: there is an initial cost to learn them, they focus on object-oriented design, and overuse makes the code more complex.",
+          "ko": "단점 :: 배우는 데 초기 비용이 들고, 객체지향 설계와 구현 위주로 쓰이며, 남용하면 코드가 오히려 복잡해진다."
         }
       ],
       "key": {"en": "A pattern is not always the right answer.", "ko": "패턴이 언제나 정답은 아니다."},
@@ -76,9 +83,22 @@
       "show": ["pr", "pt", "so"],
       "flows": [{"from": "pr", "to": "pt", "color": "red"}, {"from": "pt", "to": "so", "color": "green"}],
       "frames": [
-        {"notes": {"so": {"en": "clear structure", "ko": "명확한 구조"}}},
-        {"notes": {"pt": {"en": "cost of learning", "ko": "학습 비용"}}},
-        {"notes": {"pr": {"en": "simple problem", "ko": "단순한 문제"}, "so": {"en": "needlessly complex", "ko": "불필요하게 복잡"}}}
+        {"at": {"t2_1": ["pr", -0.45], "t2_2": ["pr", 0.45]}},
+        {"at": {"t2_1": ["pt", 0], "t2_2": ["pr", 0.45]}, "notes": {"pt": {"en": "time to learn", "ko": "배우는 시간"}}},
+        {
+          "at": {"t2_1": ["so", -0.45], "t2_2": ["pt", 0]},
+          "notes": {"pt": {"en": "cost of learning", "ko": "학습 비용"}, "so": {"en": "clear structure", "ko": "명확한 구조"}},
+          "labels": {"t2_1": {"en": "clear", "ko": "분명함"}}
+        },
+        {
+          "at": {"t2_1": ["so", -0.45], "t2_2": ["so", 0.45]},
+          "notes": {
+            "pt": {"en": "cost of learning", "ko": "학습 비용"},
+            "so": {"en": "needlessly complex", "ko": "불필요하게 복잡"},
+            "pr": {"en": "simple problem", "ko": "단순한 문제"}
+          },
+          "labels": {"t2_1": {"en": "clear", "ko": "분명함"}, "t2_2": {"en": "too complex", "ko": "불필요하게 복잡"}}
+        }
       ]
     },
     {
@@ -87,12 +107,12 @@
       "title": {"en": "Elements of a pattern", "ko": "디자인 패턴의 구성 요소"},
       "body": [
         {
-          "en": "Required: name (what to call it), problem (when to use it), solution (the parts, their relations, and collaboration), result (benefits and effects).",
-          "ko": "필수 요소: 이름(부르는 말과 유형), 문제(쓰이는 배경과 해결할 문제), 해법(요소들의 관계와 협동 과정), 결과(얻는 이점과 영향)."
+          "en": "Required :: name (what to call it), problem (when to use it), solution (the parts, their relations, and collaboration), result (benefits and effects).",
+          "ko": "필수 요소 :: 이름(부르는 말과 유형), 문제(쓰이는 배경과 해결할 문제), 해법(요소들의 관계와 협동 과정), 결과(얻는 이점과 영향)."
         },
         {
-          "en": "Additional: known uses, sample code, and the principle or rationale behind it.",
-          "ko": "추가 요소: 알려진 사례, 샘플 코드, 원리와 정당성, 근거."
+          "en": "Additional :: known uses, sample code, and the principle or rationale behind it.",
+          "ko": "추가 요소 :: 알려진 사례, 샘플 코드, 원리와 정당성, 근거."
         }
       ],
       "key": {"en": "Name, problem, solution, result", "ko": "이름, 문제, 해법, 결과"},
@@ -128,9 +148,20 @@
       "show": ["pr", "pt", "so"],
       "flows": [{"from": "pr", "to": "pt", "color": "red"}, {"from": "pt", "to": "so", "color": "green"}],
       "frames": [
-        {"notes": {"pr": {"en": "fits?", "ko": "상황에 맞는가"}}},
-        {"notes": {"pt": {"en": "readable?", "ko": "읽기 쉬운가"}}},
-        {"notes": {"so": {"en": "fast enough?", "ko": "성능은 괜찮은가"}}}
+        {"at": {"t4_1": ["pr", 0]}, "notes": {"pr": {"en": "does it fit?", "ko": "상황에 맞나?"}}},
+        {
+          "at": {"t4_1": ["pt", 0]},
+          "notes": {"pr": {"en": "does it fit?", "ko": "상황에 맞나?"}, "pt": {"en": "easy to read?", "ko": "읽기 쉬운가?"}}
+        },
+        {
+          "at": {"t4_1": ["so", 0]},
+          "notes": {
+            "pr": {"en": "does it fit?", "ko": "상황에 맞나?"},
+            "pt": {"en": "easy to read?", "ko": "읽기 쉬운가?"},
+            "so": {"en": "fast enough?", "ko": "성능은 괜찮나?"}
+          },
+          "labels": {"t4_1": {"en": "used", "ko": "적용"}}
+        }
       ]
     },
     {
@@ -181,8 +212,12 @@
       "show": ["ar", "su"],
       "flows": [{"from": "ar", "to": "su", "color": "blue"}],
       "frames": [
-        {"notes": {"ar": {"en": "MVC, layered", "ko": "MVC, 레이어"}}},
-        {"notes": {"su": {"en": "Factory, Observer", "ko": "팩토리, 옵저버"}}}
+        {},
+        {"at": {"t6_1": ["ar", 0]}, "notes": {"ar": {"en": "the whole system", "ko": "시스템 전체"}}},
+        {
+          "at": {"t6_1": ["ar", 0], "t6_2": ["su", 0]},
+          "notes": {"ar": {"en": "the whole system", "ko": "시스템 전체"}, "su": {"en": "one part", "ko": "한 부분"}}
+        }
       ]
     }
   ],

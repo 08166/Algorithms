@@ -25,13 +25,19 @@
     {"id": "s6a", "label": "Uncommitted", "color": "red", "x": -4, "y": 2},
     {"id": "s6b", "label": "Committed", "color": "orange", "x": -1.2, "y": 2},
     {"id": "s6c", "label": "Repeatable", "color": "blue", "x": 1.6, "y": 2},
-    {"id": "s6d", "label": "Serializable", "color": "green", "x": 4.4, "y": 2}
+    {"id": "s6d", "label": "Serializable", "color": "green", "x": 4.4, "y": 2},
+    {"id": "n4_src", "label": {"en": "Uncommitted A = 50", "ko": "미완료 A = 50"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n5_src", "label": {"en": "Same query twice", "ko": "같은 질의 두 번"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": "50", "color": "orange"},
     {"id": "t2", "label": "A", "color": "orange"},
     {"id": "t3", "label": {"en": "rows", "ko": "행"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "level", "ko": "수준"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "level", "ko": "수준"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "read", "ko": "읽기"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "read", "ko": "읽기"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "new row added", "ko": "새 행 추가"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "new row added", "ko": "새 행 추가"}, "color": "green"}
   ],
   "steps": [
     {
@@ -110,10 +116,20 @@
       ],
       "key": {"en": "Read Committed: no dirty read", "ko": "Read Committed는 Dirty Read 방지"},
       "metrics": {"k": {"en": "allowed", "ko": "허용"}},
-      "show": ["s4a", "s4b"],
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "red"}, {"from": "n4_src", "to": "s4b", "color": "orange"}],
       "frames": [
-        {"notes": {"s4a": {"en": "all three", "ko": "셋 다"}}},
-        {"notes": {"s4a": {"en": "all three", "ko": "셋 다"}, "s4b": {"en": "two", "ko": "두 가지"}}}
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 2]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "all three", "ko": "셋 다"}},
+          "labels": {"t4_1": {"en": "reads 50", "ko": "50을 읽음"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4a": {"en": "all three", "ko": "셋 다"}, "s4b": {"en": "two", "ko": "두 가지"}},
+          "labels": {"t4_1": {"en": "reads 50", "ko": "50을 읽음"}, "t4_2": {"en": "reads old 70", "ko": "이전 값 70"}}
+        }
       ]
     },
     {
@@ -132,10 +148,20 @@
       ],
       "key": {"en": "Serializable: nothing allowed", "ko": "Serializable은 모두 방지"},
       "metrics": {"k": {"en": "allowed", "ko": "허용"}},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "blue"}, {"from": "n5_src", "to": "s5b", "color": "green"}],
       "frames": [
-        {"notes": {"s5a": {"en": "phantom only", "ko": "Phantom만"}}},
-        {"notes": {"s5a": {"en": "phantom only", "ko": "Phantom만"}, "s5b": {"en": "none", "ko": "없음"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "phantom only", "ko": "Phantom만"}},
+          "labels": {"t5_1": {"en": "2 rows, then 3", "ko": "2행, 다음엔 3행"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "phantom only", "ko": "Phantom만"}, "s5b": {"en": "none", "ko": "없음"}},
+          "labels": {"t5_1": {"en": "2 rows, then 3", "ko": "2행, 다음엔 3행"}, "t5_2": {"en": "2 rows, still 2", "ko": "2행, 그대로 2행"}}
+        }
       ]
     },
     {

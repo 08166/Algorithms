@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Prime", "ko": "기본 영역"}, "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "s1b", "label": {"en": "Index", "ko": "색인 영역"}, "color": "purple", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "s1a", "label": {"en": "Prime", "ko": "기본 영역"}, "color": "green", "x": 0.0, "y": 2},
+    {"id": "s1b", "label": {"en": "Index", "ko": "색인 영역"}, "color": "purple", "x": -2.6, "y": 2},
+    {"id": "s1c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 2.6, "y": 2},
     {"id": "s2a", "label": {"en": "Master", "ko": "마스터"}, "color": "red", "x": -4, "y": 2},
     {"id": "s2b", "label": {"en": "Cylinder", "ko": "실린더"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "s2c", "label": {"en": "Track", "ko": "트랙"}, "color": "purple", "x": 1.6, "y": 2},
@@ -23,9 +23,18 @@
     {"id": "s3d", "label": {"en": "Independent", "ko": "독립"}, "color": "red", "x": 4.4, "y": 2},
     {"id": "s4a", "label": {"en": "Sequential", "ko": "순차 접근"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": {"en": "Direct", "ko": "직접 접근"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s4c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "s4c", "label": {"en": "Overflow", "ko": "오버플로우"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n4_src", "label": "ISAM", "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"}, {"id": "t2", "label": "1005", "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"},
+    {"id": "t2", "label": "1005", "color": "orange"},
+    {"id": "t1_1", "label": "350?", "color": "orange"},
+    {"id": "t1_2", "label": {"en": "new 360", "ko": "새 360"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "read all", "ko": "전부 읽기"}, "color": "green"},
+    {"id": "t4_2", "label": "350?", "color": "green"},
+    {"id": "t4_3", "label": {"en": "1,000 inserts", "ko": "1,000건 삽입"}, "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Areas", "ko": "영역"},
@@ -44,11 +53,18 @@
       "key": {"en": "Prime + index + overflow", "ko": "기본 + 색인 + 오버플로우"},
       "metrics": {"key": "ISAM"},
       "show": ["s1a", "s1b", "s1c"],
+      "flows": [{"from": "s1b", "to": "s1a", "color": "green"}, {"from": "s1a", "to": "s1c", "color": "red"}],
       "frames": [
-        {"notes": {"s1a": {"en": "data", "ko": "데이터"}}},
-        {"notes": {"s1a": {"en": "data", "ko": "데이터"}, "s1b": {"en": "position", "ko": "위치"}}},
+        {"at": {"t1_1": ["s1b", 0], "t1_2": ["s1a", -0.9]}},
         {
-          "notes": {"s1a": {"en": "data", "ko": "데이터"}, "s1b": {"en": "position", "ko": "위치"}, "s1c": {"en": "extra", "ko": "넘친 것"}}
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1a", -0.9]},
+          "notes": {"s1a": {"en": "full", "ko": "가득 참"}},
+          "labels": {"t1_1": "350"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1c", 0]},
+          "notes": {"s1a": {"en": "full", "ko": "가득 참"}, "s1c": {"en": "extra", "ko": "넘친 것"}, "s1b": {"en": "position", "ko": "위치"}},
+          "labels": {"t1_1": "350", "t1_2": "360"}
         }
       ]
     },
@@ -123,12 +139,32 @@
       ],
       "key": {"en": "Overflow ↑ → reorganize", "ko": "오버플로우 ↑ → 재구성"},
       "metrics": {"k": {"en": "point", "ko": "요점"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "green"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "possible", "ko": "가능"}}},
-        {"notes": {"s4a": {"en": "possible", "ko": "가능"}, "s4b": {"en": "possible", "ko": "가능"}}},
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
         {
-          "notes": {"s4a": {"en": "possible", "ko": "가능"}, "s4b": {"en": "possible", "ko": "가능"}, "s4c": {"en": "slower", "ko": "느려짐"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": {"en": "possible", "ko": "가능"}},
+          "labels": {"t4_1": {"en": "in key order", "ko": "키 순서대로"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": {"en": "possible", "ko": "가능"}, "s4b": {"en": "possible", "ko": "가능"}},
+          "labels": {"t4_1": {"en": "in key order", "ko": "키 순서대로"}, "t4_2": {"en": "by the index", "ko": "색인으로 바로"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": {"en": "possible", "ko": "가능"}, "s4b": {"en": "possible", "ko": "가능"}, "s4c": {"en": "slower", "ko": "느려짐"}},
+          "labels": {
+            "t4_1": {"en": "in key order", "ko": "키 순서대로"},
+            "t4_2": {"en": "by the index", "ko": "색인으로 바로"},
+            "t4_3": {"en": "must be rebuilt", "ko": "재구성해야 함"}
+          }
         }
       ]
     }

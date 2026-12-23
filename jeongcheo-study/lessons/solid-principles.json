@@ -24,7 +24,6 @@
     {"id": "us", "label": {"en": "Client code", "ko": "사용하는 코드"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "par", "label": {"en": "Parent slot", "ko": "부모 자리"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "ch", "label": {"en": "Child object", "ko": "자식 객체"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "fat", "label": {"en": "One big interface", "ko": "큰 인터페이스"}, "color": "red", "x": 0.6, "y": -1.4},
     {"id": "ps", "label": {"en": "Printer", "ko": "프린터"}, "color": "blue", "x": -2.6, "y": 2},
     {"id": "mf", "label": {"en": "All-in-one", "ko": "복합기"}, "color": "orange", "x": 3.8, "y": 2},
     {"id": "i1", "label": "Printable", "color": "green", "x": -1.2, "y": -1.2},
@@ -36,7 +35,16 @@
   ],
   "tokens": [
     {"id": "x", "label": {"en": "change", "ko": "변경"}, "color": "red"},
-    {"id": "r", "label": {"en": "call", "ko": "호출"}, "color": "orange"}
+    {"id": "r", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t2_1", "label": "pay()", "color": "orange"},
+    {"id": "t2_2", "label": "pay()", "color": "orange"},
+    {"id": "t2_3", "label": {"en": "new class", "ko": "새 클래스"}, "color": "green"},
+    {"id": "t4_1", "label": "print()", "color": "orange"},
+    {"id": "t4_2", "label": "print()", "color": "green"},
+    {"id": "t4_3", "label": "scan()", "color": "blue"},
+    {"id": "t6_1", "label": "pay()", "color": "orange"},
+    {"id": "t6_2", "label": "pay()", "color": "green"},
+    {"id": "t6_3", "label": "pay()", "color": "blue"}
   ],
   "steps": [
     {
@@ -89,8 +97,14 @@
         {"from": "nw", "to": "pay", "color": "green"}
       ],
       "frames": [
-        {"notes": {"pay": {"en": "unchanged", "ko": "수정 없음"}}},
-        {"notes": {"pay": {"en": "unchanged", "ko": "수정 없음"}, "nw": {"en": "added", "ko": "추가"}}}
+        {"at": {"t2_1": ["pay", 0], "t2_2": ["pay", 0]}},
+        {"at": {"t2_1": ["cd", 0], "t2_2": ["ac", 0]}},
+        {"at": {"t2_1": ["cd", 0], "t2_2": ["ac", 0], "t2_3": ["nw", 0]}, "notes": {"nw": {"en": "added", "ko": "추가"}}},
+        {
+          "at": {"t2_1": ["cd", 0], "t2_2": ["ac", 0], "t2_3": ["pay", 0]},
+          "notes": {"nw": {"en": "added", "ko": "추가"}, "pay": {"en": "not modified", "ko": "수정 없음"}},
+          "labels": {"t2_3": {"en": "works", "ko": "동작함"}}
+        }
       ]
     },
     {
@@ -139,7 +153,18 @@
         {"from": "mf", "to": "i1", "color": "orange"},
         {"from": "mf", "to": "i2", "color": "orange"}
       ],
-      "frames": [{"notes": {"ps": {"en": "print() only", "ko": "print()만"}}}, {"notes": {"mf": "print() + scan()"}}]
+      "frames": [
+        {"at": {"t4_1": ["i1", 0], "t4_2": ["i1", 0], "t4_3": ["i2", 0]}},
+        {"at": {"t4_1": ["ps", 0], "t4_2": ["i1", 0], "t4_3": ["i2", 0]}, "notes": {"ps": {"en": "only this", "ko": "이것만"}}},
+        {
+          "at": {"t4_1": ["ps", 0], "t4_2": ["mf", -0.45], "t4_3": ["i2", 0]},
+          "notes": {"ps": {"en": "only this", "ko": "이것만"}, "mf": "print() + scan()"}
+        },
+        {
+          "at": {"t4_1": ["ps", 0], "t4_2": ["mf", -0.45], "t4_3": ["mf", 0.45]},
+          "notes": {"ps": {"en": "only this", "ko": "이것만"}, "mf": {"en": "both", "ko": "둘 다"}}
+        }
+      ]
     },
     {
       "short": "DIP",
@@ -176,13 +201,13 @@
       "kind": "recap",
       "title": {"en": "Five letters at a glance", "ko": "다섯 글자로 정리하기"},
       "body": [
+        {"en": "S :: one reason to change.", "ko": "S :: 변경 이유는 하나."},
+        {"en": "O :: extend without modifying.", "ko": "O :: 수정하지 않고 확장."},
+        {"en": "L :: the child replaces the parent.", "ko": "L :: 자식이 부모를 대신한다."},
+        {"en": "I :: split the interface.", "ko": "I :: 인터페이스를 나눈다."},
         {
-          "en": "S: one reason to change. O: extend without modifying. L: the child replaces the parent.",
-          "ko": "S: 변경 이유는 하나. O: 수정하지 않고 확장. L: 자식이 부모를 대신한다."
-        },
-        {
-          "en": "I: split the interface. D: depend on abstraction. In the exam, match the situation with the letter.",
-          "ko": "I: 인터페이스를 나눈다. D: 추상화에 의존한다. 시험에서는 상황을 보고 어느 원칙인지 고르는 문제가 나온다."
+          "en": "D :: depend on abstraction. In the exam, match the situation with the letter.",
+          "ko": "D :: 추상화에 의존한다. 시험에서는 상황을 보고 어느 원칙인지 고르는 문제가 나온다."
         }
       ],
       "key": "SRP, OCP, LSP, ISP, DIP",
@@ -194,9 +219,26 @@
         {"from": "nw", "to": "pay", "color": "green"}
       ],
       "frames": [
-        {"notes": {"pay": {"en": "abstraction: DIP", "ko": "추상화: DIP"}}},
-        {"notes": {"nw": {"en": "new class: OCP", "ko": "새 클래스: OCP"}}},
-        {"notes": {"cd": {"en": "replaces parent: LSP", "ko": "부모를 대신: LSP"}}}
+        {"at": {"t6_1": ["cd", 0], "t6_2": ["ac", 0], "t6_3": ["nw", 0]}},
+        {
+          "at": {"t6_1": ["pay", 0], "t6_2": ["ac", 0], "t6_3": ["nw", 0]},
+          "notes": {"pay": {"en": "D: depend on the abstract", "ko": "D: 추상에 의존"}},
+          "labels": {"t6_1": "OK"}
+        },
+        {
+          "at": {"t6_1": ["pay", 0], "t6_2": ["pay", 0], "t6_3": ["nw", 0]},
+          "notes": {"pay": {"en": "abstraction: DIP", "ko": "추상화: DIP"}, "nw": {"en": "O: a new class", "ko": "O: 새 클래스"}},
+          "labels": {"t6_1": "OK", "t6_2": "OK"}
+        },
+        {
+          "at": {"t6_1": ["pay", 0], "t6_2": ["pay", 0], "t6_3": ["pay", 0]},
+          "notes": {
+            "pay": {"en": "abstraction: DIP", "ko": "추상화: DIP"},
+            "nw": {"en": "O: a new class", "ko": "O: 새 클래스"},
+            "cd": {"en": "replaces parent: LSP", "ko": "부모를 대신: LSP"}
+          },
+          "labels": {"t6_1": "OK", "t6_2": "OK", "t6_3": "OK"}
+        }
       ]
     }
   ],

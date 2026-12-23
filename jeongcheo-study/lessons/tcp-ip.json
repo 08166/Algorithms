@@ -1,10 +1,7 @@
 {
   "id": "tcp-ip",
   "title": {"en": "TCP/IP Protocols", "ko": "TCP/IP 프로토콜"},
-  "subtitle": {
-    "en": "The protocols of each TCP/IP layer, from the frame up to the port number.",
-    "ko": "프레임에서 포트 번호까지, TCP/IP 각 계층의 프로토콜"
-  },
+  "subtitle": {"en": "The protocols of each TCP/IP layer, from the frame up to the port number.", "ko": "프레임에서 포트 번호까지, TCP/IP 각 계층의 프로토콜"},
   "learn": [
     {"en": "The four layers and their protocols", "ko": "4개 계층과 계층별 프로토콜"},
     {"en": "HDLC frame and IP header", "ko": "HDLC 프레임과 IP 헤더"},
@@ -34,8 +31,6 @@
     {"id": "sa", "label": "SYN+ACK", "color": "blue"},
     {"id": "ack", "label": "ACK", "color": "orange"},
     {"id": "sk", "label": "ACK", "color": "blue"},
-    {"id": "fin", "label": "FIN", "color": "orange"},
-    {"id": "sfin", "label": "FIN", "color": "blue"},
     {"id": "d1", "label": "1", "color": "orange"},
     {"id": "d2", "label": "2", "color": "orange"},
     {"id": "d3", "label": "3", "color": "orange"},
@@ -46,11 +41,6 @@
     {"id": "f4", "label": {"en": "Info", "ko": "정보부"}, "color": "green"},
     {"id": "f5", "label": "FCS", "color": "red"},
     {"id": "f6", "label": {"en": "Flag", "ko": "플래그"}, "color": "gray"},
-    {"id": "i1", "label": {"en": "Ver", "ko": "버전"}, "color": "gray"},
-    {"id": "i2", "label": "TTL", "color": "red"},
-    {"id": "i3", "label": {"en": "Proto", "ko": "상위"}, "color": "purple"},
-    {"id": "i4", "label": {"en": "Src IP", "ko": "송신"}, "color": "orange"},
-    {"id": "i5", "label": {"en": "Dst IP", "ko": "수신"}, "color": "green"},
     {"id": "q1", "label": "ARP?", "color": "orange"},
     {"id": "q2", "label": "ARP?", "color": "orange"},
     {"id": "mac", "label": "MAC", "color": "green"},
@@ -59,7 +49,15 @@
     {"id": "o3", "label": "25", "color": "orange"},
     {"id": "o4", "label": "53", "color": "purple"},
     {"id": "o5", "label": "80", "color": "green"},
-    {"id": "o6", "label": "443", "color": "green"}
+    {"id": "o6", "label": "443", "color": "green"},
+    {"id": "t1_1", "label": "GET /", "color": "orange"},
+    {"id": "t3_1", "label": "v4", "color": "orange"},
+    {"id": "t3_2", "label": "TTL 3", "color": "red"},
+    {"id": "t3_3", "label": "TCP", "color": "blue"},
+    {"id": "t3_4", "label": {"en": "src", "ko": "송신"}, "color": "green"},
+    {"id": "t3_5", "label": {"en": "dst", "ko": "수신"}, "color": "green"},
+    {"id": "t9_1", "label": "SYN", "color": "orange"},
+    {"id": "t9_2", "label": {"en": "data", "ko": "데이터"}, "color": "green"}
   ],
   "steps": [
     {
@@ -71,16 +69,30 @@
           "en": "TCP/IP has four layers: Application, Transport, Internet, and Link (also called Network Access).",
           "ko": "TCP/IP는 응용, 전송, 인터넷, 링크(네트워크 액세스)의 4개 계층으로 구성된다."
         },
-        {
-          "en": "Application: HTTP, FTP, SMTP, DNS, SNMP. Transport: TCP, UDP. Internet: IP, ICMP, IGMP, ARP, RARP.",
-          "ko": "응용: HTTP, FTP, SMTP, DNS, SNMP. 전송: TCP, UDP. 인터넷: IP, ICMP, IGMP, ARP, RARP"
-        }
+        {"en": "Application :: HTTP, FTP, SMTP, DNS, SNMP.", "ko": "응용 :: HTTP, FTP, SMTP, DNS, SNMP."},
+        {"en": "Transport :: TCP, UDP.", "ko": "전송 :: TCP, UDP."},
+        {"en": "Internet :: IP, ICMP, IGMP, ARP, RARP.", "ko": "인터넷 :: IP, ICMP, IGMP, ARP, RARP"}
       ],
       "key": {"en": "Link: Ethernet, HDLC, PPP, X.25, RS-232C.", "ko": "링크: 이더넷, HDLC, PPP, X.25, RS-232C"},
       "metrics": {},
       "show": ["c", "n", "s"],
       "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t1_1": ["c", 0]}, "notes": {"c": {"en": "application", "ko": "응용"}}},
+        {
+          "at": {"t1_1": ["n", 0]},
+          "notes": {"c": {"en": "application", "ko": "응용"}, "n": {"en": "+ transport, internet", "ko": "+ 전송, 인터넷"}},
+          "labels": {"t1_1": "TCP | GET /"}
+        },
+        {
+          "at": {"t1_1": ["s", 0]},
+          "notes": {
+            "c": {"en": "application", "ko": "응용"},
+            "n": {"en": "+ transport, internet", "ko": "+ 전송, 인터넷"},
+            "s": {"en": "headers are removed", "ko": "헤더를 벗김"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Link: HDLC", "ko": "링크: HDLC"},
@@ -126,10 +138,24 @@
       "metrics": {"seq": {"en": "Packet", "ko": "패킷"}},
       "show": ["hd"],
       "frames": [
-        {"at": {"i1": ["hd", 0], "i2": ["hd", 1], "i3": ["hd", 2], "i4": ["hd", 3], "i5": ["hd", 4]}},
         {
-          "at": {"i1": ["hd", 0], "i2": ["hd", 1], "i3": ["hd", 2], "i4": ["hd", 3], "i5": ["hd", 4]},
+          "at": {"t3_1": ["hd", 0], "t3_2": ["hd", 1.0], "t3_3": ["hd", 2.0], "t3_4": ["hd", 3.0], "t3_5": ["hd", 4.0]},
           "notes": {"hd": {"en": "each router: TTL − 1", "ko": "라우터마다 TTL − 1"}}
+        },
+        {
+          "at": {"t3_1": ["hd", 0], "t3_2": ["hd", 1.0], "t3_3": ["hd", 2.0], "t3_4": ["hd", 3.0], "t3_5": ["hd", 4.0]},
+          "notes": {"hd": {"en": "router 1", "ko": "라우터 1"}},
+          "labels": {"t3_2": "TTL 2"}
+        },
+        {
+          "at": {"t3_1": ["hd", 0], "t3_2": ["hd", 1.0], "t3_3": ["hd", 2.0], "t3_4": ["hd", 3.0], "t3_5": ["hd", 4.0]},
+          "notes": {"hd": {"en": "router 2", "ko": "라우터 2"}},
+          "labels": {"t3_2": "TTL 1"}
+        },
+        {
+          "at": {"t3_1": ["hd", 0], "t3_2": ["hd", 1.0], "t3_3": ["hd", 2.0], "t3_4": ["hd", 3.0], "t3_5": ["hd", 4.0]},
+          "notes": {"hd": {"en": "0, so it is dropped", "ko": "0이면 폐기"}},
+          "labels": {"t3_2": "TTL 0"}
         }
       ]
     },
@@ -142,10 +168,7 @@
           "en": "Host A knows the IP address of host C but not its MAC address. It broadcasts an ARP request on the LAN, and only the owner of the address replies.",
           "ko": "호스트 A는 호스트 C의 IP 주소는 알지만 MAC 주소는 모른다. ARP 요청을 LAN 전체에 브로드캐스트하면 그 주소의 주인만 응답한다."
         },
-        {
-          "en": "RARP does the reverse: it finds the IP address of a known MAC address.",
-          "ko": "RARP는 반대로 MAC 주소로 IP 주소를 찾는다."
-        }
+        {"en": "RARP does the reverse: it finds the IP address of a known MAC address.", "ko": "RARP는 반대로 MAC 주소로 IP 주소를 찾는다."}
       ],
       "key": {"en": "ARP: IP → MAC. RARP: MAC → IP.", "ko": "ARP: IP 주소 → MAC 주소, RARP: MAC 주소 → IP 주소"},
       "metrics": {"seq": "ARP"},
@@ -215,14 +238,8 @@
       "frames": [
         {"at": {"d1": ["c", -0.7], "d2": ["c", 0], "d3": ["c", 0.7]}},
         {"at": {"d1": ["s", -0.7], "d2": ["n", 0], "d3": ["s", 0.7]}, "notes": {"n": {"en": "2 is lost", "ko": "2 손실"}}},
-        {
-          "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "sk": ["n", 0]},
-          "notes": {"s": {"en": "expects 2", "ko": "2를 기대"}}
-        },
-        {
-          "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "sk": ["c", 0]},
-          "notes": {"c": {"en": "duplicate ACKs", "ko": "중복 ACK"}}
-        },
+        {"at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "sk": ["n", 0]}, "notes": {"s": {"en": "expects 2", "ko": "2를 기대"}}},
+        {"at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "sk": ["c", 0]}, "notes": {"c": {"en": "duplicate ACKs", "ko": "중복 ACK"}}},
         {"at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "d2": ["c", 0]}},
         {
           "at": {"d1": ["s", -0.7], "d3": ["s", 0.7], "d2": ["s", 0]},
@@ -245,11 +262,7 @@
         }
       ],
       "key": {"en": "Header size: UDP 8 bytes, TCP 20 to 60 bytes.", "ko": "헤더 크기: UDP 8바이트, TCP 20~60바이트"},
-      "metrics": {
-        "c": {"en": "No state", "ko": "상태 없음"},
-        "s": {"en": "No state", "ko": "상태 없음"},
-        "seq": {"en": "Datagram", "ko": "데이터그램"}
-      },
+      "metrics": {"c": {"en": "No state", "ko": "상태 없음"}, "s": {"en": "No state", "ko": "상태 없음"}, "seq": {"en": "Datagram", "ko": "데이터그램"}},
       "show": ["c", "n", "s"],
       "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
       "frames": [
@@ -268,8 +281,12 @@
           "ko": "포트 번호는 호스트 안의 프로세스를 구분한다. 잘 알려진 포트는 0~1023, 등록된 포트는 1024~49151, 동적 포트는 49152~65535이다."
         },
         {
-          "en": "TCP: FTP 20 and 21, Telnet 23, SMTP 25, HTTP 80, POP3 110, HTTPS 443. UDP: DHCP 67 and 68, TFTP 69, SNMP 161 and 162, RIP 520. DNS 53 uses both.",
-          "ko": "TCP: FTP 20과 21, Telnet 23, SMTP 25, HTTP 80, POP3 110, HTTPS 443. UDP: DHCP 67과 68, TFTP 69, SNMP 161과 162, RIP 520. DNS 53은 둘 다 사용한다."
+          "en": "TCP :: FTP 20 and 21, Telnet 23, SMTP 25, HTTP 80, POP3 110, HTTPS 443.",
+          "ko": "TCP :: FTP 20과 21, Telnet 23, SMTP 25, HTTP 80, POP3 110, HTTPS 443."
+        },
+        {
+          "en": "UDP :: DHCP 67 and 68, TFTP 69, SNMP 161 and 162, RIP 520. DNS 53 uses both.",
+          "ko": "UDP :: DHCP 67과 68, TFTP 69, SNMP 161과 162, RIP 520. DNS 53은 둘 다 사용한다."
         }
       ],
       "key": {"en": "FTP uses port 21 for control and port 20 for data.", "ko": "FTP는 21번을 제어용으로, 20번을 데이터용으로 사용한다."},
@@ -289,19 +306,37 @@
       "kind": "recap",
       "title": {"en": "TCP vs. UDP", "ko": "TCP와 UDP의 비교"},
       "body": [
-        {
-          "en": "TCP: connection-oriented, reliable, ordered byte stream. UDP: connectionless, unreliable, message-oriented.",
-          "ko": "TCP: 연결 지향, 신뢰성 보장, 순서가 유지되는 바이트 스트림. UDP: 비연결, 신뢰성 미보장, 메시지 단위 전송"
-        },
-        {
-          "en": "Link: HDLC, PPP. Internet: IP, ICMP, IGMP, ARP, RARP. Transport: TCP, UDP. Application: HTTP, FTP, SMTP, DNS.",
-          "ko": "링크: HDLC, PPP. 인터넷: IP, ICMP, IGMP, ARP, RARP. 전송: TCP, UDP. 응용: HTTP, FTP, SMTP, DNS"
-        }
+        {"en": "TCP :: connection-oriented, reliable, ordered byte stream.", "ko": "TCP :: 연결 지향, 신뢰성 보장, 순서가 유지되는 바이트 스트림."},
+        {"en": "UDP :: connectionless, unreliable, message-oriented.", "ko": "UDP :: 비연결, 신뢰성 미보장, 메시지 단위 전송"},
+        {"en": "Link :: HDLC, PPP.", "ko": "링크 :: HDLC, PPP."},
+        {"en": "Internet :: IP, ICMP, IGMP, ARP, RARP.", "ko": "인터넷 :: IP, ICMP, IGMP, ARP, RARP."},
+        {"en": "Transport :: TCP, UDP.", "ko": "전송 :: TCP, UDP."},
+        {"en": "Application :: HTTP, FTP, SMTP, DNS.", "ko": "응용 :: HTTP, FTP, SMTP, DNS"}
       ],
       "metrics": {},
       "show": ["c", "n", "s"],
-      "flows": [{"from": "c", "to": "n", "color": "gray"}, {"from": "n", "to": "s", "color": "gray"}],
-      "frames": [{"at": {}}]
+      "flows": [
+        {"from": "c", "to": "n", "color": "gray"},
+        {"from": "n", "to": "s", "color": "gray"},
+        {"from": "s", "to": "n", "color": "blue"},
+        {"from": "n", "to": "c", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t9_1": ["c", 0], "t9_2": ["c", 0.9]}},
+        {"at": {"t9_1": ["n", 0], "t9_2": ["c", 0.9]}},
+        {"at": {"t9_1": ["s", 0], "t9_2": ["c", 0.9]}, "labels": {"t9_1": "ACK"}},
+        {"at": {"t9_1": ["n", 0], "t9_2": ["c", 0.9]}, "labels": {"t9_1": "ACK"}},
+        {
+          "at": {"t9_1": ["c", 0], "t9_2": ["n", 0]},
+          "notes": {"c": {"en": "TCP: connect first", "ko": "TCP: 연결부터"}},
+          "labels": {"t9_1": {"en": "connected", "ko": "연결됨"}}
+        },
+        {
+          "at": {"t9_1": ["c", 0], "t9_2": ["s", 0]},
+          "notes": {"c": {"en": "TCP: connect first", "ko": "TCP: 연결부터"}, "s": {"en": "UDP: just send", "ko": "UDP: 바로 전송"}},
+          "labels": {"t9_1": {"en": "connected", "ko": "연결됨"}}
+        }
+      ]
     }
   ],
   "quiz": [

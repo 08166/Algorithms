@@ -22,15 +22,23 @@
     {"id": "cp", "label": "CPU", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "rg", "label": {"en": "Register", "ko": "레지스터"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "mm", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": -3.2, "y": 5},
-    {"id": "r1", "label": "auto", "color": "orange", "x": -3, "y": 1.5},
-    {"id": "r2", "label": "static", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "r3", "label": "extern", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "r4", "label": "register", "color": "red", "x": 3.8, "y": 1.5}
+    {"id": "r1", "label": "auto", "color": "orange", "x": -3.9, "y": 2},
+    {"id": "r2", "label": "static", "color": "green", "x": 1.3, "y": 2},
+    {"id": "r3", "label": "extern", "color": "blue", "x": 3.9, "y": 2},
+    {"id": "r4", "label": "register", "color": "red", "x": -1.3, "y": 2},
+    {"id": "n5_src", "label": {"en": "Call the function twice", "ko": "함수를 두 번 호출"}, "color": "gray", "x": -1.5, "y": -1, "w": 4}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "blue"},
     {"id": "n", "label": "n", "color": "orange"},
-    {"id": "q", "label": {"en": "request", "ko": "요청"}, "color": "red"}
+    {"id": "q", "label": {"en": "request", "ko": "요청"}, "color": "red"},
+    {"id": "t3_1", "label": "0", "color": "orange"},
+    {"id": "t3_2", "label": "5", "color": "blue"},
+    {"id": "t3_3", "label": "?", "color": "green"},
+    {"id": "t5_1", "label": "n = 1", "color": "orange"},
+    {"id": "t5_2", "label": "n = 1", "color": "orange"},
+    {"id": "t5_3", "label": "n = 1", "color": "green"},
+    {"id": "t5_4", "label": "n = 1", "color": "green"}
   ],
   "steps": [
     {
@@ -111,8 +119,29 @@
       "key": {"en": "Define once, use with extern", "ko": "정의는 한 번, 사용은 extern"},
       "metrics": {"v": "0"},
       "show": ["fa", "ex", "fb"],
-      "flows": [{"from": "fa", "to": "ex", "color": "blue"}, {"from": "fb", "to": "ex", "color": "purple"}],
-      "frames": [{"notes": {"fa": "int total;"}}, {"notes": {"ex": "0"}}, {"notes": {"fb": "extern int total;"}}]
+      "flows": [
+        {"from": "fa", "to": "ex", "color": "blue"},
+        {"from": "fb", "to": "ex", "color": "purple"},
+        {"from": "ex", "to": "fb", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3_1": ["ex", 0]}, "notes": {"ex": "0"}},
+        {"at": {"t3_1": ["ex", 0]}, "notes": {"ex": "0"}},
+        {"at": {"t3_1": ["ex", 0], "t3_2": ["fa", 0]}, "notes": {"ex": "0", "fa": "int total;"}},
+        {
+          "at": {"t3_2": ["ex", 0], "t3_3": ["fb", 0]},
+          "notes": {"ex": "total = 5", "fa": "int total;", "fb": "extern int total;"}
+        },
+        {
+          "at": {"t3_2": ["ex", 0], "t3_3": ["ex", 0.9]},
+          "notes": {"ex": "total = 5", "fa": "int total;", "fb": "extern int total;"}
+        },
+        {
+          "at": {"t3_2": ["ex", 0], "t3_3": ["fb", 0]},
+          "notes": {"ex": "total = 5", "fa": "int total;", "fb": "extern int total;"},
+          "labels": {"t3_3": "5"}
+        }
+      ]
     },
     {
       "short": {"en": "Register", "ko": "레지스터 변수"},
@@ -144,32 +173,56 @@
       "kind": "recap",
       "title": {"en": "Comparing the four", "ko": "네 가지 비교"},
       "body": [
+        {"en": "auto :: lives while the function runs, starts with a garbage value", "ko": "auto :: 함수가 실행되는 동안 산다. 쓰레기 값으로 시작한다"},
+        {"en": "register :: same as auto, but kept in a register for fast access", "ko": "register :: auto와 같지만 레지스터에 두어 접근이 빠르다"},
         {
-          "en": "Automatic and register variables live while the function runs. Static and external variables live for the whole program.",
-          "ko": "자동 변수와 레지스터 변수는 함수가 실행되는 동안, 정적 변수와 외부 변수는 프로그램 전체 동안 산다."
+          "en": "static :: lives for the whole program, starts with 0, keeps its value",
+          "ko": "static :: 프로그램 전체 동안 산다. 0으로 시작하고 값을 유지한다"
         },
-        {"en": "The long-lived ones start at 0. The others start with garbage.", "ko": "오래 사는 쪽은 0으로 시작하고, 나머지는 쓰레기 값으로 시작한다."}
+        {
+          "en": "extern :: lives for the whole program, starts with 0, shared by files",
+          "ko": "extern :: 프로그램 전체 동안 산다. 0으로 시작하고 여러 파일이 함께 쓴다"
+        }
       ],
       "key": {"en": "static, extern → 0 / auto, register → garbage", "ko": "static, extern은 0 / auto, register는 쓰레기 값"},
       "metrics": {},
-      "show": ["r1", "r2", "r3", "r4"],
+      "show": ["r1", "r2", "r3", "r4", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "r1", "color": "orange"},
+        {"from": "n5_src", "to": "r4", "color": "red"},
+        {"from": "n5_src", "to": "r2", "color": "green"},
+        {"from": "n5_src", "to": "r3", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"r1": {"en": "garbage", "ko": "쓰레기 값"}}},
-        {"notes": {"r1": {"en": "garbage", "ko": "쓰레기 값"}, "r2": {"en": "0, kept", "ko": "0, 값 유지"}}},
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 0.19999999999999996], "t5_3": ["n5_src", 2.8], "t5_4": ["n5_src", 3]}},
         {
+          "at": {"t5_1": ["r1", 0], "t5_2": ["r4", 0], "t5_3": ["r2", 0], "t5_4": ["r3", 0]},
           "notes": {
             "r1": {"en": "garbage", "ko": "쓰레기 값"},
+            "r4": {"en": "fast", "ko": "빠른 접근"},
             "r2": {"en": "0, kept", "ko": "0, 값 유지"},
             "r3": {"en": "0, shared", "ko": "0, 공유"}
           }
         },
         {
+          "at": {"t5_1": ["r1", 0], "t5_2": ["r4", 0], "t5_3": ["r2", 0], "t5_4": ["r3", 0]},
           "notes": {
             "r1": {"en": "garbage", "ko": "쓰레기 값"},
+            "r4": {"en": "fast", "ko": "빠른 접근"},
             "r2": {"en": "0, kept", "ko": "0, 값 유지"},
-            "r3": {"en": "0, shared", "ko": "0, 공유"},
-            "r4": {"en": "fast", "ko": "빠른 접근"}
-          }
+            "r3": {"en": "0, shared", "ko": "0, 공유"}
+          },
+          "labels": {"t5_3": "n = 2", "t5_4": "n = 2"}
+        },
+        {
+          "at": {"t5_3": ["r2", 0], "t5_4": ["r3", 0]},
+          "notes": {
+            "r1": {"en": "garbage", "ko": "쓰레기 값"},
+            "r4": {"en": "fast", "ko": "빠른 접근"},
+            "r2": {"en": "0, kept", "ko": "0, 값 유지"},
+            "r3": {"en": "0, shared", "ko": "0, 공유"}
+          },
+          "labels": {"t5_3": "n = 2", "t5_4": "n = 2"}
         }
       ]
     }

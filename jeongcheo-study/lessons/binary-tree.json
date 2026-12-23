@@ -9,10 +9,6 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Level 1", "ko": "레벨 1"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s1b", "label": {"en": "Level 2", "ko": "레벨 2"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s1c", "label": {"en": "Level 3", "ko": "레벨 3"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s1d", "label": {"en": "Depth 3", "ko": "깊이 3"}, "color": "purple", "x": 3.8, "y": 1.5},
     {"id": "s2a", "label": {"en": "Full", "ko": "정 이진"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Complete", "ko": "완전 이진"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Skewed", "ko": "사향"}, "color": "red", "x": 3.2, "y": 1.8},
@@ -33,9 +29,33 @@
     {"id": "s5e", "label": "E", "color": "orange", "x": 4, "y": 3.5},
     {"id": "s6a", "label": {"en": "Preorder", "ko": "전위"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": {"en": "Inorder", "ko": "중위"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": {"en": "Postorder", "ko": "후위"}, "color": "orange", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": {"en": "Postorder", "ko": "후위"}, "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "n1_r", "label": {"en": "Level 1", "ko": "레벨 1"}, "color": "red", "x": 0.0, "y": 0.0},
+    {"id": "n1_a", "label": {"en": "Level 2", "ko": "레벨 2"}, "color": "orange", "x": 0.0, "y": 4.0},
+    {"id": "n1_b", "label": {"en": "Level 2", "ko": "레벨 2"}, "color": "orange", "x": 4.0, "y": 0.0},
+    {"id": "n1_c", "label": {"en": "Level 3", "ko": "레벨 3"}, "color": "green", "x": 0.0, "y": 6.0},
+    {"id": "n1_d", "label": {"en": "Level 3", "ko": "레벨 3"}, "color": "green", "x": 2.0, "y": 4.0},
+    {"id": "n1_e", "label": {"en": "Level 3", "ko": "레벨 3"}, "color": "green", "x": 4.0, "y": 2.0},
+    {"id": "n1_f", "label": {"en": "Level 3", "ko": "레벨 3"}, "color": "green", "x": 6.0, "y": 0.0},
+    {"id": "n2_src", "label": {"en": "Which shape?", "ko": "어떤 모양?"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Same tree", "ko": "같은 트리"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "visit", "ko": "방문"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "visit", "ko": "방문"}, "color": "orange"},
+    {"id": "t1_1", "label": "1", "color": "orange"},
+    {"id": "t1_2", "label": "2", "color": "orange"},
+    {"id": "t1_3", "label": "3", "color": "orange"},
+    {"id": "t1_4", "label": "4", "color": "green"},
+    {"id": "t1_5", "label": "5", "color": "green"},
+    {"id": "t1_6", "label": "6", "color": "green"},
+    {"id": "t1_7", "label": "7", "color": "green"},
+    {"id": "t2_1", "label": {"en": "2 children each", "ko": "자식이 둘씩"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "last level", "ko": "마지막 레벨"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "left only", "ko": "왼쪽으로만"}, "color": "red"},
+    {"id": "t6_1", "label": {"en": "visit", "ko": "방문"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "visit", "ko": "방문"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "visit", "ko": "방문"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Binary tree", "ko": "이진 트리"},
@@ -53,12 +73,68 @@
       ],
       "key": {"en": "Depth 5 → 2^5 − 1 = 31", "ko": "깊이 5 → 2^5 − 1 = 31"},
       "metrics": {"key": {"en": "Maximum", "ko": "최대"}},
-      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "show": ["n1_r", "n1_a", "n1_b", "n1_c", "n1_d", "n1_e", "n1_f"],
+      "flows": [
+        {"from": "n1_r", "to": "n1_a", "color": "orange"},
+        {"from": "n1_r", "to": "n1_b", "color": "orange"},
+        {"from": "n1_a", "to": "n1_c", "color": "green"},
+        {"from": "n1_a", "to": "n1_d", "color": "green"},
+        {"from": "n1_b", "to": "n1_e", "color": "green"},
+        {"from": "n1_b", "to": "n1_f", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s1a": "1"}},
-        {"notes": {"s1a": "1", "s1b": "2"}},
-        {"notes": {"s1a": "1", "s1b": "2", "s1c": "4"}},
-        {"notes": {"s1a": "1", "s1b": "2", "s1c": "4", "s1d": "1 + 2 + 4 = 7"}}
+        {
+          "at": {
+            "t1_1": ["n1_r", 0],
+            "t1_2": ["n1_r", 0.75],
+            "t1_3": ["n1_r", 1.5],
+            "t1_4": ["n1_a", -1.5],
+            "t1_5": ["n1_a", -0.75],
+            "t1_6": ["n1_b", -1.5],
+            "t1_7": ["n1_b", -0.75]
+          },
+          "notes": {"n1_r": {"en": "level 1: 1", "ko": "레벨 1: 1개"}}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_r", 0],
+            "t1_2": ["n1_r", 0.75],
+            "t1_3": ["n1_r", 1.5],
+            "t1_4": ["n1_a", -1.5],
+            "t1_5": ["n1_a", -0.75],
+            "t1_6": ["n1_b", -1.5],
+            "t1_7": ["n1_b", -0.75]
+          },
+          "notes": {"n1_r": {"en": "level 1: 1", "ko": "레벨 1: 1개"}}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_r", 0],
+            "t1_2": ["n1_a", 0],
+            "t1_3": ["n1_b", 0],
+            "t1_4": ["n1_a", -1.5],
+            "t1_5": ["n1_a", -0.75],
+            "t1_6": ["n1_b", -1.5],
+            "t1_7": ["n1_b", -0.75]
+          },
+          "notes": {"n1_r": {"en": "level 1: 1", "ko": "레벨 1: 1개"}, "n1_b": {"en": "level 2: 2", "ko": "레벨 2: 2개"}}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_r", 0],
+            "t1_2": ["n1_a", 0],
+            "t1_3": ["n1_b", 0],
+            "t1_4": ["n1_c", 0],
+            "t1_5": ["n1_d", 0],
+            "t1_6": ["n1_e", 0],
+            "t1_7": ["n1_f", 0]
+          },
+          "notes": {
+            "n1_r": {"en": "level 1: 1", "ko": "레벨 1: 1개"},
+            "n1_b": {"en": "level 2: 2", "ko": "레벨 2: 2개"},
+            "n1_f": {"en": "level 3: 4, total 7", "ko": "레벨 3: 4개, 전체 7개"}
+          }
+        }
       ]
     },
     {
@@ -74,16 +150,32 @@
       ],
       "key": {"en": "Skewed = almost a list", "ko": "사향 = 거의 리스트"},
       "metrics": {"k": {"en": "shape", "ko": "모양"}},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "blue"},
+        {"from": "n2_src", "to": "s2b", "color": "green"},
+        {"from": "n2_src", "to": "s2c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "0 or 2", "ko": "0 또는 2"}}},
-        {"notes": {"s2a": {"en": "0 or 2", "ko": "0 또는 2"}, "s2b": {"en": "from the left", "ko": "왼쪽부터"}}},
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
         {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "0 or 2", "ko": "0 또는 2"}},
+          "labels": {"t2_1": "A(B, C)"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "0 or 2", "ko": "0 또는 2"}, "s2b": {"en": "from the left", "ko": "왼쪽부터"}},
+          "labels": {"t2_1": "A(B, C)", "t2_2": "A(B(D), C)"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
           "notes": {
             "s2a": {"en": "0 or 2", "ko": "0 또는 2"},
             "s2b": {"en": "from the left", "ko": "왼쪽부터"},
             "s2c": {"en": "one side", "ko": "한쪽만"}
-          }
+          },
+          "labels": {"t2_1": "A(B, C)", "t2_2": "A(B(D), C)", "t2_3": "A(B(D))"}
         }
       ]
     },
@@ -191,11 +283,29 @@
       ],
       "key": {"en": "Pre: first, in: middle, post: last", "ko": "전위는 먼저, 중위는 가운데, 후위는 나중"},
       "metrics": {"k": {"en": "root", "ko": "루트"}},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "green"},
+        {"from": "n6_src", "to": "s6c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "first", "ko": "처음"}}},
-        {"notes": {"s6a": {"en": "first", "ko": "처음"}, "s6b": {"en": "middle", "ko": "가운데"}}},
-        {"notes": {"s6a": {"en": "first", "ko": "처음"}, "s6b": {"en": "middle", "ko": "가운데"}, "s6c": {"en": "last", "ko": "마지막"}}}
+        {"at": {"t6_1": ["n6_src", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0]}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0]},
+          "notes": {"s6a": {"en": "first", "ko": "처음"}},
+          "labels": {"t6_1": "[A] B D C …"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0]},
+          "notes": {"s6a": {"en": "first", "ko": "처음"}, "s6b": {"en": "middle", "ko": "가운데"}},
+          "labels": {"t6_1": "[A] B D C …", "t6_2": "D B [A] G …"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]},
+          "notes": {"s6a": {"en": "first", "ko": "처음"}, "s6b": {"en": "middle", "ko": "가운데"}, "s6c": {"en": "last", "ko": "마지막"}},
+          "labels": {"t6_1": "[A] B D C …", "t6_2": "D B [A] G …", "t6_3": "… F C [A]"}
+        }
       ]
     }
   ],

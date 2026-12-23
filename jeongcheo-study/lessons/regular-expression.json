@@ -28,9 +28,33 @@
     {"id": "e1", "label": "010", "color": "blue", "x": -4, "y": 2},
     {"id": "e2", "label": "-", "color": "gray", "x": -1.2, "y": 2},
     {"id": "e3", "label": "[0-9]{4}", "color": "green", "x": 1.6, "y": 2},
-    {"id": "e4", "label": "[0-9]{4}", "color": "green", "x": 4.4, "y": 2}
+    {"id": "e4", "label": "[0-9]{4}", "color": "green", "x": 4.4, "y": 2},
+    {"id": "n2_src", "label": {"en": "Text: abcd", "ko": "글: abcd"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n3_src", "label": {"en": "Repeats of a", "ko": "a의 반복"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n4_src", "label": {"en": "Text", "ko": "글"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_back", "label": "010-1234-5678", "color": "gray", "x": -4, "y": -1, "w": 9.4},
+    {"id": "n5_front", "label": {"en": "Match", "ko": "일치"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "text", "ko": "문자열"}, "color": "blue"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "text", "ko": "문자열"}, "color": "blue"},
+    {"id": "t2_1", "label": "a", "color": "orange"},
+    {"id": "t2_2", "label": "a", "color": "orange"},
+    {"id": "t2_3", "label": "d", "color": "orange"},
+    {"id": "t2_4", "label": "b", "color": "orange"},
+    {"id": "t2_5", "label": "d", "color": "red"},
+    {"id": "t3_1", "label": {"en": "none", "ko": "없음"}, "color": "orange"},
+    {"id": "t3_2", "label": "a", "color": "orange"},
+    {"id": "t3_3", "label": {"en": "none", "ko": "없음"}, "color": "orange"},
+    {"id": "t3_4", "label": "aaa", "color": "orange"},
+    {"id": "t3_5", "label": "aa", "color": "orange"},
+    {"id": "t4_1", "label": "dog", "color": "orange"},
+    {"id": "t4_2", "label": "abab", "color": "orange"},
+    {"id": "t4_3", "label": ".", "color": "orange"},
+    {"id": "t5_1", "label": "010", "color": "orange"},
+    {"id": "t5_2", "label": "-", "color": "green"},
+    {"id": "t5_3", "label": "1234", "color": "purple"},
+    {"id": "t5_4", "label": "5678", "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Purpose", "ko": "쓰임"},
@@ -61,23 +85,46 @@
       "kind": "idea",
       "title": {"en": "Position and one character", "ko": "위치와 문자 하나"},
       "body": [
-        {
-          "en": ". is any one character. ^ is the start of the string and $ is the end.",
-          "ko": ".은 임의의 문자 하나, ^는 문자열의 시작, $는 문자열의 끝이다."
-        },
-        {
-          "en": "[ ] matches one character in the set, and [^ ] one character not in the set.",
-          "ko": "[ ]는 안에 있는 문자 중 하나, [^ ]는 안에 없는 문자 하나와 일치한다."
-        }
+        {"en": ". :: any one character", "ko": ". :: 아무 문자 하나"},
+        {"en": "^ :: the start of the string", "ko": "^ :: 문자열의 시작"},
+        {"en": "$ :: the end of the string", "ko": "$ :: 문자열의 끝"},
+        {"en": "[abc] :: one of the characters inside", "ko": "[abc] :: 안에 있는 문자 중 하나"},
+        {"en": "[^abc] :: one character that is not inside", "ko": "[^abc] :: 안에 없는 문자 하나"}
       ],
       "key": {"en": "^ outside means start, inside [ ] means not", "ko": "^는 밖에서는 시작, [ ] 안에서는 부정"},
       "metrics": {"m": {"en": "1 char", "ko": "한 글자"}},
-      "show": ["dot", "st", "en", "se", "ns"],
+      "show": ["dot", "st", "en", "se", "ns", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "dot", "color": "blue"},
+        {"from": "n2_src", "to": "st", "color": "orange"},
+        {"from": "n2_src", "to": "en", "color": "orange"},
+        {"from": "n2_src", "to": "se", "color": "green"},
+        {"from": "n2_src", "to": "ns", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"dot": {"en": "any one", "ko": "아무 문자"}}},
-        {"notes": {"dot": {"en": "any one", "ko": "아무 문자"}, "st": {"en": "start", "ko": "시작"}}},
-        {"notes": {"dot": {"en": "any one", "ko": "아무 문자"}, "st": {"en": "start", "ko": "시작"}, "en": {"en": "end", "ko": "끝"}}},
         {
+          "at": {
+            "t2_1": ["n2_src", -0.75],
+            "t2_2": ["n2_src", -0.75],
+            "t2_3": ["n2_src", 0],
+            "t2_4": ["n2_src", 0.75],
+            "t2_5": ["n2_src", 0]
+          }
+        },
+        {
+          "at": {"t2_1": ["dot", 0], "t2_2": ["n2_src", -0.75], "t2_3": ["n2_src", 0], "t2_4": ["n2_src", 0.75], "t2_5": ["n2_src", 0]},
+          "notes": {"dot": {"en": "any one", "ko": "아무 문자"}}
+        },
+        {
+          "at": {"t2_1": ["dot", 0], "t2_2": ["st", 0], "t2_3": ["n2_src", 0], "t2_4": ["n2_src", 0.75], "t2_5": ["n2_src", 0]},
+          "notes": {"dot": {"en": "any one", "ko": "아무 문자"}, "st": {"en": "start", "ko": "시작"}}
+        },
+        {
+          "at": {"t2_1": ["dot", 0], "t2_2": ["st", 0], "t2_3": ["en", 0], "t2_4": ["n2_src", 0.75], "t2_5": ["n2_src", 0]},
+          "notes": {"dot": {"en": "any one", "ko": "아무 문자"}, "st": {"en": "start", "ko": "시작"}, "en": {"en": "end", "ko": "끝"}}
+        },
+        {
+          "at": {"t2_1": ["dot", 0], "t2_2": ["st", 0], "t2_3": ["en", 0], "t2_4": ["se", 0], "t2_5": ["n2_src", 0]},
           "notes": {
             "dot": {"en": "any one", "ko": "아무 문자"},
             "st": {"en": "start", "ko": "시작"},
@@ -86,6 +133,7 @@
           }
         },
         {
+          "at": {"t2_1": ["dot", 0], "t2_2": ["st", 0], "t2_3": ["en", 0], "t2_4": ["se", 0], "t2_5": ["ns", 0]},
           "notes": {
             "dot": {"en": "any one", "ko": "아무 문자"},
             "st": {"en": "start", "ko": "시작"},
@@ -101,19 +149,50 @@
       "kind": "idea",
       "title": {"en": "How many times", "ko": "몇 번 반복되는가"},
       "body": [
-        {"en": "* means 0 or more, + means 1 or more, and ? means 0 or 1.", "ko": "*는 0회 이상, +는 1회 이상, ?는 0회 또는 1회이다."},
-        {
-          "en": "{n} means exactly n times, {n,} at least n, and {n,m} from n to m.",
-          "ko": "{n}은 정확히 n회, {n,}은 n회 이상, {n,m}은 n회 이상 m회 이하이다."
-        }
+        {"en": "These say how many times the character in front may repeat.", "ko": "바로 앞의 문자가 몇 번 반복되는지를 정한다."},
+        {"en": "* :: 0 or more times", "ko": "* :: 0회 이상"},
+        {"en": "+ :: 1 or more times", "ko": "+ :: 1회 이상"},
+        {"en": "? :: 0 or 1 time", "ko": "? :: 0회 또는 1회"},
+        {"en": "{n} :: exactly n times", "ko": "{n} :: 정확히 n회"},
+        {"en": "{n,} :: n or more times", "ko": "{n,} :: n회 이상"},
+        {"en": "{n,m} :: from n to m times", "ko": "{n,m} :: n회 이상 m회 이하"}
       ],
       "key": {"en": "* 0 or more, + 1 or more, ? 0 or 1", "ko": "* 0회 이상, + 1회 이상, ? 0회나 1회"},
       "metrics": {},
-      "show": ["as", "pl", "qu", "nn", "nm"],
+      "show": ["as", "pl", "qu", "nn", "nm", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "as", "color": "blue"},
+        {"from": "n3_src", "to": "pl", "color": "orange"},
+        {"from": "n3_src", "to": "qu", "color": "purple"},
+        {"from": "n3_src", "to": "nn", "color": "green"},
+        {"from": "n3_src", "to": "nm", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"as": {"en": "0 or more", "ko": "0회 이상"}}},
-        {"notes": {"as": {"en": "0 or more", "ko": "0회 이상"}, "pl": {"en": "1 or more", "ko": "1회 이상"}}},
         {
+          "at": {
+            "t3_1": ["n3_src", -1.12],
+            "t3_2": ["n3_src", -0.38],
+            "t3_3": ["n3_src", -1.12],
+            "t3_4": ["n3_src", 0.38],
+            "t3_5": ["n3_src", 1.12]
+          }
+        },
+        {
+          "at": {
+            "t3_1": ["as", 0],
+            "t3_2": ["n3_src", -0.38],
+            "t3_3": ["n3_src", -1.12],
+            "t3_4": ["n3_src", 0.38],
+            "t3_5": ["n3_src", 1.12]
+          },
+          "notes": {"as": {"en": "0 or more", "ko": "0회 이상"}}
+        },
+        {
+          "at": {"t3_1": ["as", 0], "t3_2": ["pl", 0], "t3_3": ["n3_src", -1.12], "t3_4": ["n3_src", 0.38], "t3_5": ["n3_src", 1.12]},
+          "notes": {"as": {"en": "0 or more", "ko": "0회 이상"}, "pl": {"en": "1 or more", "ko": "1회 이상"}}
+        },
+        {
+          "at": {"t3_1": ["as", 0], "t3_2": ["pl", 0], "t3_3": ["qu", 0], "t3_4": ["n3_src", 0.38], "t3_5": ["n3_src", 1.12]},
           "notes": {
             "as": {"en": "0 or more", "ko": "0회 이상"},
             "pl": {"en": "1 or more", "ko": "1회 이상"},
@@ -121,6 +200,7 @@
           }
         },
         {
+          "at": {"t3_1": ["as", 0], "t3_2": ["pl", 0], "t3_3": ["qu", 0], "t3_4": ["nn", 0], "t3_5": ["n3_src", 1.12]},
           "notes": {
             "as": {"en": "0 or more", "ko": "0회 이상"},
             "pl": {"en": "1 or more", "ko": "1회 이상"},
@@ -129,6 +209,7 @@
           }
         },
         {
+          "at": {"t3_1": ["as", 0], "t3_2": ["pl", 0], "t3_3": ["qu", 0], "t3_4": ["nn", 0], "t3_5": ["nm", 0]},
           "notes": {
             "as": {"en": "0 or more", "ko": "0회 이상"},
             "pl": {"en": "1 or more", "ko": "1회 이상"},
@@ -144,16 +225,23 @@
       "kind": "idea",
       "title": {"en": "Or, group, escape", "ko": "또는, 묶음, 이스케이프"},
       "body": [
-        {"en": "| means one of the two, and ( ) groups characters into one unit.", "ko": "|는 둘 중 하나, ( )는 여러 문자를 하나로 묶는다."},
-        {"en": "\\ removes the special meaning, so \\. matches a real period.", "ko": "\\는 특별한 뜻을 없앤다. \\.은 실제 마침표와 일치한다."}
+        {"en": "| :: one or the other. cat|dog matches cat or dog", "ko": "| :: 둘 중 하나. cat|dog는 cat이나 dog와 일치한다"},
+        {"en": "( ) :: groups several characters. (ab)+ matches abab", "ko": "( ) :: 여러 문자를 하나로 묶는다. (ab)+는 abab와 일치한다"},
+        {"en": "\\ :: removes the special meaning. \\. matches a real period", "ko": "\\ :: 특별한 뜻을 없앤다. \\.은 실제 마침표와 일치한다"}
       ],
       "key": {"en": "\\. matches a period itself.", "ko": "\\.은 마침표 자체를 찾는다"},
       "metrics": {},
-      "show": ["or", "gr", "bs"],
+      "show": ["or", "gr", "bs", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "or", "color": "blue"},
+        {"from": "n4_src", "to": "gr", "color": "purple"},
+        {"from": "n4_src", "to": "bs", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"or": "cat|dog"}},
-        {"notes": {"or": "cat|dog", "gr": "(ab)+"}},
-        {"notes": {"or": "cat|dog", "gr": "(ab)+", "bs": "\\."}}
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {"at": {"t4_1": ["or", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}, "notes": {"or": "cat|dog"}},
+        {"at": {"t4_1": ["or", 0], "t4_2": ["gr", 0], "t4_3": ["n4_src", 0.75]}, "notes": {"or": "cat|dog", "gr": "(ab)+"}},
+        {"at": {"t4_1": ["or", 0], "t4_2": ["gr", 0], "t4_3": ["bs", 0]}, "notes": {"or": "cat|dog", "gr": "(ab)+", "bs": "\\."}}
       ]
     },
     {
@@ -172,14 +260,42 @@
       ],
       "key": {"en": "[0-9]{4} = four digits", "ko": "[0-9]{4}는 숫자 네 개"},
       "metrics": {"p": "^010-…$"},
-      "show": ["e1", "e2", "e3", "e4"],
+      "show": ["e1", "e2", "e3", "e4", "n5_back", "n5_front"],
+      "flows": [
+        {"from": "n5_back", "to": "e1", "color": "blue"},
+        {"from": "e1", "to": "n5_front", "color": "blue"},
+        {"from": "n5_back", "to": "e2", "color": "gray"},
+        {"from": "e2", "to": "n5_front", "color": "gray"},
+        {"from": "n5_back", "to": "e3", "color": "green"},
+        {"from": "e3", "to": "n5_front", "color": "green"},
+        {"from": "n5_back", "to": "e4", "color": "green"},
+        {"from": "e4", "to": "n5_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"e1": {"en": "fixed", "ko": "고정"}}},
-        {"notes": {"e1": {"en": "fixed", "ko": "고정"}, "e2": {"en": "hyphen", "ko": "하이픈"}}},
+        {"at": {"t5_1": ["n5_back", 0], "t5_2": ["n5_back", 2.8], "t5_3": ["n5_back", 5.6], "t5_4": ["n5_back", 8.4]}},
         {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["n5_back", 2.8], "t5_3": ["n5_back", 5.6], "t5_4": ["n5_back", 8.4]},
+          "notes": {"e1": {"en": "fixed", "ko": "고정"}}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["e2", 0], "t5_3": ["n5_back", 5.6], "t5_4": ["n5_back", 8.4]},
+          "notes": {"e1": {"en": "fixed", "ko": "고정"}, "e2": {"en": "hyphen", "ko": "하이픈"}}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 2.8], "t5_3": ["e3", 0], "t5_4": ["n5_back", 8.4]},
           "notes": {"e1": {"en": "fixed", "ko": "고정"}, "e2": {"en": "hyphen", "ko": "하이픈"}, "e3": {"en": "4 digits", "ko": "숫자 4개"}}
         },
         {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 2.8], "t5_3": ["n5_front", 5.6], "t5_4": ["e4", 0]},
+          "notes": {
+            "e1": {"en": "fixed", "ko": "고정"},
+            "e2": {"en": "hyphen", "ko": "하이픈"},
+            "e3": {"en": "4 digits", "ko": "숫자 4개"},
+            "e4": {"en": "4 digits", "ko": "숫자 4개"}
+          }
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 2.8], "t5_3": ["n5_front", 5.6], "t5_4": ["n5_front", 8.4]},
           "notes": {
             "e1": {"en": "fixed", "ko": "고정"},
             "e2": {"en": "hyphen", "ko": "하이픈"},

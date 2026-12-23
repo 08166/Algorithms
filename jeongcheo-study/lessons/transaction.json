@@ -24,7 +24,11 @@
   "tokens": [
     {"id": "won", "label": "30", "color": "orange"},
     {"id": "l1", "label": "X(T1)", "color": "orange"},
-    {"id": "l2", "label": "X(T2)", "color": "purple"}
+    {"id": "l2", "label": "X(T2)", "color": "purple"},
+    {"id": "t5_1", "label": "70", "color": "orange"},
+    {"id": "t5_2", "label": "70", "color": "green"},
+    {"id": "t8_1", "label": {"en": "20 out", "ko": "20 인출"}, "color": "orange"},
+    {"id": "t8_2", "label": {"en": "20 out", "ko": "20 인출"}, "color": "green"}
   ],
   "steps": [
     {
@@ -151,23 +155,49 @@
         "ko": "병행 제어를 하지 않을 때의 문제: 갱신 분실, 비완료 의존성(Dirty Read), 모순성, 연쇄 복귀"
       },
       "metrics": {"a": "50", "b": "80", "sum": "130", "state": {"en": "Not serializable", "ko": "직렬 불가능"}},
-      "show": ["u1", "u2", "db", "a", "b"],
+      "show": ["u1", "u2", "db", "a"],
       "flows": [
         {"from": "u1", "to": "db", "color": "orange"},
         {"from": "u2", "to": "db", "color": "purple"},
-        {"from": "db", "to": "a", "color": "red"}
+        {"from": "db", "to": "a", "color": "red"},
+        {"from": "a", "to": "db", "color": "blue"},
+        {"from": "db", "to": "u1", "color": "orange"},
+        {"from": "db", "to": "u2", "color": "purple"}
       ],
       "frames": [
-        {"notes": {"u1": "read(A) = 70"}},
-        {"notes": {"u1": "read(A) = 70", "u2": "read(A) = 70"}},
-        {"notes": {"u1": "write(A) = 50", "u2": "read(A) = 70"}},
-        {"notes": {"u2": "write(A) = 50", "a": {"en": "expected 30", "ko": "올바른 값 30"}}}
+        {"at": {"t5_1": ["a", 0], "t5_2": ["a", 0]}},
+        {"at": {"t5_1": ["db", 0], "t5_2": ["db", 0]}},
+        {
+          "at": {"t5_1": ["u1", 0], "t5_2": ["u2", 0]},
+          "notes": {"u1": "read(A) = 70", "u2": "read(A) = 70"},
+          "labels": {"t5_1": "70 − 20 = 50", "t5_2": "70 − 20 = 50"}
+        },
+        {
+          "at": {"t5_1": ["u1", 0], "t5_2": ["u2", 0]},
+          "notes": {"u1": "write(A) = 50", "u2": "read(A) = 70"},
+          "labels": {"t5_1": "50", "t5_2": "50"}
+        },
+        {
+          "at": {"t5_1": ["db", 0], "t5_2": ["u2", 0]},
+          "notes": {"u1": "write(A) = 50", "u2": "write(A) = 50"},
+          "labels": {"t5_1": "50", "t5_2": "50"}
+        },
+        {
+          "at": {"t5_1": ["a", 0], "t5_2": ["db", 0]},
+          "notes": {"u1": "write(A) = 50", "u2": "write(A) = 50"},
+          "labels": {"t5_1": "50", "t5_2": "50"}
+        },
+        {
+          "at": {"t5_2": ["a", 0]},
+          "notes": {"u1": "write(A) = 50", "u2": "write(A) = 50", "a": {"en": "expected 30", "ko": "올바른 값 30"}},
+          "labels": {"t5_2": "50"}
+        }
       ]
     },
     {
       "short": {"en": "Locking", "ko": "로킹"},
       "kind": "solution",
-      "title": {"en": "Isolation: two-phase locking", "ko": "독립성: 2단계 로킹"},
+      "title": {"en": "Isolation: two-phase locking", "ko": "독립성(격리성): 2단계 로킹"},
       "body": [
         {
           "en": "T1 acquires an exclusive lock on A with lock-X(A). T2 requests the same lock and must wait until T1 releases it.",
@@ -234,25 +264,50 @@
       "title": {"en": "The ACID properties", "ko": "ACID 특성"},
       "body": [
         {
-          "en": "Atomicity: all or nothing. Ensured by the recovery system (undo).",
-          "ko": "원자성(Atomicity): 전부 반영되거나 전혀 반영되지 않는다. 회복 시스템(Undo)이 보장한다."
+          "en": "Atomicity :: all or nothing. Ensured by the recovery system (undo).",
+          "ko": "원자성(Atomicity) :: 전부 반영되거나 전혀 반영되지 않는다. 회복 시스템(Undo)이 보장한다."
         },
         {
-          "en": "Consistency: integrity constraints hold before and after the transaction.",
-          "ko": "일관성(Consistency): 트랜잭션 전후로 무결성 제약이 유지된다."
+          "en": "Consistency :: integrity constraints hold before and after the transaction.",
+          "ko": "일관성(Consistency) :: 트랜잭션 전후로 무결성 제약이 유지된다."
         },
         {
-          "en": "Isolation: concurrent transactions do not see each other's intermediate results. Ensured by concurrency control.",
-          "ko": "독립성(Isolation): 동시에 수행되는 트랜잭션은 서로의 중간 결과를 볼 수 없다. 병행 제어가 보장한다."
+          "en": "Isolation :: concurrent transactions do not see each other's intermediate results. Ensured by concurrency control.",
+          "ko": "독립성(격리성, Isolation) :: 동시에 수행되는 트랜잭션은 서로의 중간 결과를 볼 수 없다. 병행 제어가 보장한다."
         },
         {
-          "en": "Durability: committed results persist. Ensured by the recovery system (redo).",
-          "ko": "지속성(Durability): 완료된 결과는 영구히 유지된다. 회복 시스템(Redo)이 보장한다."
+          "en": "Durability :: committed results persist. Ensured by the recovery system (redo).",
+          "ko": "지속성(영속성, Durability) :: 완료된 결과는 영구히 유지된다. 회복 시스템(Redo)이 보장한다."
         }
       ],
       "metrics": {"a": "30", "b": "80", "sum": "110", "state": {"en": "Committed", "ko": "완료"}},
-      "show": ["u1", "u2", "db", "a", "b"],
-      "frames": [{}]
+      "show": ["u1", "u2", "db", "a"],
+      "flows": [
+        {"from": "u1", "to": "db", "color": "blue"},
+        {"from": "db", "to": "a", "color": "green"},
+        {"from": "u2", "to": "db", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["u1", 0], "t8_2": ["u2", 0]}},
+        {
+          "at": {"t8_1": ["db", 0], "t8_2": ["u2", 0]},
+          "notes": {"db": {"en": "all or nothing", "ko": "전부 아니면 전무: 원자성"}, "u2": {"en": "waits: isolation", "ko": "기다림: 독립성"}}
+        },
+        {
+          "at": {"t8_1": ["a", 0], "t8_2": ["db", 0]},
+          "notes": {"db": {"en": "all or nothing", "ko": "전부 아니면 전무: 원자성"}, "u2": {"en": "waits: isolation", "ko": "기다림: 독립성"}},
+          "labels": {"t8_1": "70 → 50"}
+        },
+        {
+          "at": {"t8_2": ["a", 0]},
+          "notes": {
+            "db": {"en": "all or nothing", "ko": "전부 아니면 전무: 원자성"},
+            "u2": {"en": "waits: isolation", "ko": "기다림: 독립성"},
+            "a": {"en": "stays 30: durability", "ko": "계속 30: 지속성"}
+          },
+          "labels": {"t8_2": "50 → 30"}
+        }
+      ]
     }
   ],
   "quiz": [

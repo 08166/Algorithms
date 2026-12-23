@@ -9,9 +9,6 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "3", "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "s1b", "label": "4", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": "5", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "53412", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "35412", "color": "blue", "x": 0, "y": 1.8},
     {"id": "s2c", "label": "34512", "color": "green", "x": 3.2, "y": 1.8},
@@ -22,9 +19,19 @@
     {"id": "s4b", "label": {"en": "Worst", "ko": "최악"}, "color": "red", "x": 2.4, "y": 1.8},
     {"id": "s5a", "label": "gap 4", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "gap 2", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": "gap 1", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": "gap 1", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1_a", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": -1.0, "y": 2.0, "w": 3},
+    {"id": "n1_h", "label": {"en": "In hand", "ko": "손에 든 값"}, "color": "orange", "x": 0.0, "y": -1.0},
+    {"id": "n4_src", "label": {"en": "5 items", "ko": "5개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t1_1", "label": "3", "color": "orange"},
+    {"id": "t1_2", "label": "5", "color": "orange"},
+    {"id": "t1_3", "label": "4", "color": "red"},
+    {"id": "t4_1", "label": "1 2 3 4 5", "color": "green"},
+    {"id": "t4_2", "label": "5 4 3 2 1", "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Method", "ko": "방식"},
@@ -39,16 +46,21 @@
       ],
       "key": "[3, 5] + 4 → [3, 4, 5]",
       "metrics": {"key": {"en": "Insert", "ko": "삽입"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["n1_a", "n1_h"],
+      "flows": [{"from": "n1_a", "to": "n1_h", "color": "orange"}, {"from": "n1_h", "to": "n1_a", "color": "green"}],
       "frames": [
-        {"notes": {"s1a": {"en": "sorted", "ko": "정렬됨"}}},
-        {"notes": {"s1a": {"en": "sorted", "ko": "정렬됨"}, "s1b": {"en": "insert here", "ko": "여기에 삽입"}}},
+        {"at": {"t1_1": ["n1_a", 0], "t1_2": ["n1_a", 1.0], "t1_3": ["n1_a", 2.0]}},
         {
-          "notes": {
-            "s1a": {"en": "sorted", "ko": "정렬됨"},
-            "s1b": {"en": "insert here", "ko": "여기에 삽입"},
-            "s1c": {"en": "pushed back", "ko": "뒤로 밀림"}
-          }
+          "at": {"t1_1": ["n1_a", 0], "t1_2": ["n1_a", 1.0], "t1_3": ["n1_h", 0]},
+          "notes": {"n1_a": {"en": "3, 5: sorted", "ko": "3, 5: 정렬됨"}}
+        },
+        {
+          "at": {"t1_1": ["n1_a", 0], "t1_2": ["n1_a", 2.0], "t1_3": ["n1_h", 0]},
+          "notes": {"n1_a": {"en": "5 moves back", "ko": "5를 뒤로 밀기"}}
+        },
+        {
+          "at": {"t1_1": ["n1_a", 0], "t1_2": ["n1_a", 2.0], "t1_3": ["n1_a", 1.0]},
+          "notes": {"n1_a": {"en": "4 goes in", "ko": "4를 삽입"}}
         }
       ]
     },
@@ -107,8 +119,21 @@
       ],
       "key": {"en": "Sorted: n − 1 comparisons", "ko": "정렬된 경우 비교 n − 1번"},
       "metrics": {"k": {"en": "time", "ko": "시간"}},
-      "show": ["s4a", "s4b"],
-      "frames": [{"notes": {"s4a": "O(n)"}}, {"notes": {"s4a": "O(n)", "s4b": "O(n²)"}}]
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "green"}, {"from": "n4_src", "to": "s4b", "color": "red"}],
+      "frames": [
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", 0.45]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0.45]},
+          "notes": {"s4a": "O(n)"},
+          "labels": {"t4_1": {"en": "4 compares", "ko": "비교 4번"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4a": "O(n)", "s4b": "O(n²)"},
+          "labels": {"t4_1": {"en": "4 compares", "ko": "비교 4번"}, "t4_2": {"en": "10 compares, moves", "ko": "비교, 이동 10번"}}
+        }
+      ]
     },
     {
       "short": {"en": "Shell", "ko": "쉘 정렬"},

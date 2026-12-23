@@ -10,10 +10,10 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "400 C101", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s1b", "label": "400 C312", "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s1c", "label": "400 C413", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "s1d", "label": "100 C413", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s1a", "label": "400 C101", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s1b", "label": "400 C312", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s1c", "label": "400 C413", "color": "blue", "x": 1.3, "y": 2},
+    {"id": "s1d", "label": "100 C413", "color": "red", "x": 3.9, "y": 2},
     {"id": "s2a", "label": {"en": "New 700", "ko": "신입생 700"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Course?", "ko": "과목코드?"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Refused", "ko": "거부"}, "color": "red", "x": 3.2, "y": 1.8},
@@ -25,12 +25,20 @@
     {"id": "s4c", "label": "400 C413", "color": "red", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": {"en": "One table", "ko": "한 테이블"}, "color": "red", "x": 0, "y": 0},
     {"id": "s5b", "label": {"en": "Enrollment", "ko": "수강"}, "color": "blue", "x": 3.4, "y": 0},
-    {"id": "s5c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 0, "y": 3.4}
+    {"id": "s5c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 0, "y": 3.4},
+    {"id": "n1_src", "label": {"en": "Year of 400", "ko": "400번의 학년"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n4_src", "label": "UPDATE 400", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": "700", "color": "orange"},
     {"id": "t2", "label": "C413", "color": "orange"},
-    {"id": "t3", "label": {"en": "split", "ko": "분해"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "2nd year", "ko": "2학년"}, "color": "red"},
+    {"id": "t1_2", "label": {"en": "2nd year", "ko": "2학년"}, "color": "red"},
+    {"id": "t1_3", "label": {"en": "2nd year", "ko": "2학년"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "3rd year", "ko": "3학년"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "3rd year", "ko": "3학년"}, "color": "orange"},
+    {"id": "t4_3", "label": {"en": "missed", "ko": "빠뜨림"}, "color": "red"}
   ],
   "steps": [
     {
@@ -49,19 +57,36 @@
       ],
       "key": {"en": "Enrollment(ID, course, grade, year)", "ko": "수강(학번, 과목코드, 성적, 학년)"},
       "metrics": {"key": {"en": "Duplicate", "ko": "중복"}},
-      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "show": ["s1a", "s1b", "s1c", "s1d", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "blue"},
+        {"from": "n1_src", "to": "s1c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "year 2", "ko": "2학년"}}},
-        {"notes": {"s1a": {"en": "year 2", "ko": "2학년"}, "s1b": {"en": "year 2", "ko": "2학년"}}},
+        {"at": {"t1_1": ["n1_src", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0]}},
         {
-          "notes": {"s1a": {"en": "year 2", "ko": "2학년"}, "s1b": {"en": "year 2", "ko": "2학년"}, "s1c": {"en": "year 2", "ko": "2학년"}}
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0]},
+          "notes": {"s1a": {"en": "year 2", "ko": "2학년"}},
+          "labels": {"t1_1": {"en": "stored", "ko": "저장"}}
         },
         {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0]},
+          "notes": {"s1a": {"en": "year 2", "ko": "2학년"}, "s1b": {"en": "year 2", "ko": "2학년"}},
+          "labels": {"t1_1": {"en": "stored", "ko": "저장"}, "t1_2": {"en": "stored again", "ko": "또 저장"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
           "notes": {
             "s1a": {"en": "year 2", "ko": "2학년"},
             "s1b": {"en": "year 2", "ko": "2학년"},
             "s1c": {"en": "year 2", "ko": "2학년"},
             "s1d": {"en": "year 4", "ko": "4학년"}
+          },
+          "labels": {
+            "t1_1": {"en": "stored", "ko": "저장"},
+            "t1_2": {"en": "stored again", "ko": "또 저장"},
+            "t1_3": {"en": "stored again", "ko": "또 저장"}
           }
         }
       ]
@@ -127,12 +152,19 @@
       ],
       "key": {"en": "Is 400 in year 2 or 3?", "ko": "400번은 2학년인가 3학년인가?"},
       "metrics": {"key": {"en": "Update", "ko": "갱신 이상"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "green"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
       "frames": [
-        {"notes": {"s4a": {"en": "year 3", "ko": "3학년"}}},
-        {"notes": {"s4a": {"en": "year 3", "ko": "3학년"}, "s4b": {"en": "year 3", "ko": "3학년"}}},
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 0]}},
         {
-          "notes": {"s4a": {"en": "year 3", "ko": "3학년"}, "s4b": {"en": "year 3", "ko": "3학년"}, "s4c": {"en": "year 2", "ko": "2학년"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0]},
+          "notes": {"s4a": {"en": "year 3", "ko": "3학년"}},
+          "labels": {"t4_1": {"en": "changed", "ko": "바뀜"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": {"en": "year 3", "ko": "3학년"}, "s4b": {"en": "year 3", "ko": "3학년"}, "s4c": {"en": "year 2", "ko": "2학년"}},
+          "labels": {"t4_1": {"en": "changed", "ko": "바뀜"}, "t4_2": {"en": "changed", "ko": "바뀜"}}
         }
       ]
     },

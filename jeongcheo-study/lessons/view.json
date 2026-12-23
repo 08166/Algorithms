@@ -13,22 +13,32 @@
     {"id": "s1a", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "View", "ko": "뷰"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": "ALTER VIEW", "color": "red", "x": -3.2, "y": 1.8},
-    {"id": "s2b", "label": "DROP VIEW", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s2c", "label": "CREATE VIEW", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s2a", "label": "ALTER VIEW", "color": "red", "x": -2.6, "y": 2},
+    {"id": "s2b", "label": "DROP VIEW", "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s2c", "label": "CREATE VIEW", "color": "green", "x": 2.6, "y": 2},
     {"id": "s3a", "label": {"en": "Table", "ko": "테이블"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": {"en": "View 1", "ko": "뷰 1"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "View 2", "ko": "뷰 2"}, "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": {"en": "Independence", "ko": "독립성"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Security", "ko": "보안성"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": {"en": "Convenience", "ko": "편의성"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": {"en": "DML", "ko": "DML 제약"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Independence", "ko": "독립성"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Security", "ko": "보안성"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Convenience", "ko": "편의성"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": {"en": "DML", "ko": "DML 제약"}, "color": "red", "x": 3.9, "y": 2},
     {"id": "s5a", "label": {"en": "View", "ko": "일반 뷰"}, "color": "purple", "x": -2.4, "y": 1.8},
-    {"id": "s5b", "label": {"en": "Materialized", "ko": "머티리얼"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "s5b", "label": {"en": "Materialized", "ko": "머티리얼"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "View", "ko": "뷰"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n5_src", "label": {"en": "Monthly sales?", "ko": "월별 매출?"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "change it", "ko": "정의 변경"}, "color": "red"},
+    {"id": "t2_2", "label": {"en": "old view", "ko": "옛 뷰"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "+ column", "ko": "열 추가"}, "color": "green"},
+    {"id": "t4_2", "label": {"en": "salary", "ko": "급여"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "3 joins", "ko": "조인 3번"}, "color": "green"},
+    {"id": "t4_4", "label": "INSERT", "color": "red"},
+    {"id": "t5_1", "label": {"en": "query", "ko": "질의"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "query", "ko": "질의"}, "color": "green"}
   ],
   "steps": [
     {
@@ -69,15 +79,26 @@
       "key": "DROP → CREATE",
       "metrics": {"key": {"en": "Redefine", "ko": "재정의"}},
       "show": ["s2a", "s2b", "s2c"],
+      "flows": [{"from": "s2b", "to": "s2c", "color": "green"}],
       "frames": [
-        {"notes": {"s2a": {"en": "not allowed", "ko": "불가"}}},
-        {"notes": {"s2a": {"en": "not allowed", "ko": "불가"}, "s2b": {"en": "delete", "ko": "삭제"}}},
         {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": {"en": "not in standard SQL", "ko": "표준에 없음"}},
+          "labels": {"t2_1": {"en": "error", "ko": "오류"}, "t2_2": {"en": "removed", "ko": "삭제됨"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": {"en": "not in standard SQL", "ko": "표준에 없음"}},
+          "labels": {"t2_1": {"en": "error", "ko": "오류"}, "t2_2": {"en": "removed", "ko": "삭제됨"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0]},
           "notes": {
-            "s2a": {"en": "not allowed", "ko": "불가"},
-            "s2b": {"en": "delete", "ko": "삭제"},
-            "s2c": {"en": "make again", "ko": "다시 생성"}
-          }
+            "s2a": {"en": "not in standard SQL", "ko": "표준에 없음"},
+            "s2c": {"en": "make again", "ko": "다시 생성"},
+            "s2b": {"en": "delete", "ko": "삭제"}
+          },
+          "labels": {"t2_1": {"en": "error", "ko": "오류"}, "t2_2": {"en": "new view", "ko": "새 뷰"}}
         }
       ]
     },
@@ -118,23 +139,47 @@
       ],
       "key": {"en": "The pay column is hidden", "ko": "급여 열을 숨긴다"},
       "metrics": {"key": {"en": "Security", "ko": "보안성"}},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "green"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "green"},
+        {"from": "n4_src", "to": "s4d", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "structure", "ko": "구조 변경"}}},
-        {"notes": {"s4a": {"en": "structure", "ko": "구조 변경"}, "s4b": {"en": "hide", "ko": "숨기기"}}},
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "structure", "ko": "구조 변경"}},
+          "labels": {"t4_1": {"en": "still works", "ko": "그대로 동작"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "structure", "ko": "구조 변경"}, "s4b": {"en": "hide", "ko": "숨기기"}},
+          "labels": {"t4_1": {"en": "still works", "ko": "그대로 동작"}, "t4_2": {"en": "not shown", "ko": "안 보임"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 1.12]},
           "notes": {
             "s4a": {"en": "structure", "ko": "구조 변경"},
             "s4b": {"en": "hide", "ko": "숨기기"},
             "s4c": {"en": "simple SQL", "ko": "간단한 SQL"}
-          }
+          },
+          "labels": {"t4_1": {"en": "still works", "ko": "그대로 동작"}, "t4_2": {"en": "not shown", "ko": "안 보임"}, "t4_3": "SELECT * FROM v"}
         },
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": {"en": "structure", "ko": "구조 변경"},
             "s4b": {"en": "hide", "ko": "숨기기"},
             "s4c": {"en": "simple SQL", "ko": "간단한 SQL"},
             "s4d": {"en": "limited", "ko": "제한"}
+          },
+          "labels": {
+            "t4_1": {"en": "still works", "ko": "그대로 동작"},
+            "t4_2": {"en": "not shown", "ko": "안 보임"},
+            "t4_3": "SELECT * FROM v",
+            "t4_4": {"en": "may fail", "ko": "안 될 수 있음"}
           }
         }
       ]
@@ -155,10 +200,20 @@
       ],
       "key": {"en": "Stored → fast", "ko": "저장해 두어 빠르다"},
       "metrics": {"key": {"en": "Materialized", "ko": "머티리얼라이즈드"}},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "purple"}, {"from": "n5_src", "to": "s5b", "color": "green"}],
       "frames": [
-        {"notes": {"s5a": {"en": "runs each time", "ko": "매번 실행"}}},
-        {"notes": {"s5a": {"en": "runs each time", "ko": "매번 실행"}, "s5b": {"en": "stored", "ko": "저장됨"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "runs each time", "ko": "매번 실행"}},
+          "labels": {"t5_1": {"en": "5 s each time", "ko": "매번 5초"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "runs each time", "ko": "매번 실행"}, "s5b": {"en": "stored", "ko": "저장됨"}},
+          "labels": {"t5_1": {"en": "5 s each time", "ko": "매번 5초"}, "t5_2": {"en": "0.1 s, stored", "ko": "0.1초, 저장된 값"}}
+        }
       ]
     }
   ],

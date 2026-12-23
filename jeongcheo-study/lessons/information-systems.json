@@ -12,10 +12,10 @@
     {"id": "s2a", "label": "TPS", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "MIS", "color": "green", "x": 0, "y": 1.8},
     {"id": "s2c", "label": "DSS", "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "Personnel", "ko": "인사"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": {"en": "Accounting", "ko": "회계"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": "ERP", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": {"en": "Logistics", "ko": "생산, 물류"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Personnel", "ko": "인사"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s3b", "label": {"en": "Accounting", "ko": "회계"}, "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s3c", "label": "ERP", "color": "purple", "x": 0.0, "y": 5.0},
+    {"id": "s3d", "label": {"en": "Logistics", "ko": "생산, 물류"}, "color": "green", "x": 2.6, "y": 2},
     {"id": "s4a", "label": {"en": "Supplier", "ko": "공급자"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s4b", "label": {"en": "Maker", "ko": "제조업체"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "s4c", "label": {"en": "Distributor", "ko": "유통업체"}, "color": "purple", "x": 1.6, "y": 2},
@@ -37,7 +37,10 @@
     {"id": "t3", "label": {"en": "goods", "ko": "상품"}, "color": "orange"},
     {"id": "t4", "label": {"en": "record", "ko": "자료"}, "color": "orange"},
     {"id": "t5", "label": {"en": "request", "ko": "예약"}, "color": "orange"},
-    {"id": "t6", "label": {"en": "part", "ko": "조각"}, "color": "orange"}
+    {"id": "t6", "label": {"en": "part", "ko": "조각"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "hire", "ko": "입사"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "wages", "ko": "급여 지급"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "shipment", "ko": "출고"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -107,7 +110,26 @@
       "key": {"en": "ERP: resources. KMS: know-how.", "ko": "ERP는 자원, KMS는 노하우"},
       "metrics": {"key": "ERP"},
       "show": ["s3a", "s3b", "s3c", "s3d"],
-      "frames": [{"notes": {"s3c": {"en": "integrate", "ko": "통합"}}}]
+      "flows": [
+        {"from": "s3a", "to": "s3c", "color": "purple"},
+        {"from": "s3b", "to": "s3c", "color": "purple"},
+        {"from": "s3d", "to": "s3c", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3d", 0]}},
+        {
+          "at": {"t3_1": ["s3c", -0.75], "t3_2": ["s3b", 0], "t3_3": ["s3d", 0]},
+          "notes": {"s3c": {"en": "integrate", "ko": "통합"}}
+        },
+        {
+          "at": {"t3_1": ["s3c", -0.75], "t3_2": ["s3c", 0], "t3_3": ["s3d", 0]},
+          "notes": {"s3c": {"en": "integrate", "ko": "통합"}}
+        },
+        {
+          "at": {"t3_1": ["s3c", -0.75], "t3_2": ["s3c", 0], "t3_3": ["s3c", 0.75]},
+          "notes": {"s3c": {"en": "one system", "ko": "하나로 통합"}}
+        }
+      ]
     },
     {
       "short": "CRM, SCM",

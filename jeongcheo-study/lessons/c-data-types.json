@@ -10,16 +10,16 @@
   ],
   "metrics": [{"id": "m", "label": {"en": "Size", "ko": "크기"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "ch", "label": "char", "color": "purple", "x": -5.2, "y": 2},
-    {"id": "sh", "label": "short", "color": "blue", "x": -2.4, "y": 2},
-    {"id": "it", "label": "int", "color": "blue", "x": 0.4, "y": 2},
-    {"id": "lo", "label": "long", "color": "blue", "x": 3.2, "y": 2},
-    {"id": "ll", "label": "long long", "color": "blue", "x": 6, "y": 2},
-    {"id": "fl", "label": "float", "color": "orange", "x": -3.2, "y": 1.8},
-    {"id": "db", "label": "double", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "ld", "label": "long double", "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "sg", "label": "signed char", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "us", "label": "unsigned char", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "ch", "label": "char", "color": "purple", "x": 0.0, "y": 0.0},
+    {"id": "sh", "label": "short", "color": "blue", "x": 0.0, "y": 2.6, "w": 2.0},
+    {"id": "it", "label": "int", "color": "blue", "x": 0.0, "y": 5.2, "w": 4.0},
+    {"id": "lo", "label": "long", "color": "blue", "x": 0.0, "y": 7.8, "w": 4.0},
+    {"id": "ll", "label": "long long", "color": "blue", "x": 0.0, "y": 10.4, "w": 8.0},
+    {"id": "fl", "label": "float", "color": "orange", "x": 0.0, "y": 0.0, "w": 4.0},
+    {"id": "db", "label": "double", "color": "orange", "x": 0.0, "y": 3.0, "w": 8.0},
+    {"id": "ld", "label": "long double", "color": "orange", "x": 0.0, "y": 6.0, "w": 8.0},
+    {"id": "sg", "label": "signed char", "color": "blue", "x": -3.4, "y": 3.0},
+    {"id": "us", "label": "unsigned char", "color": "green", "x": 2.6, "y": 3.0},
     {"id": "c0", "label": "'0'", "color": "blue", "x": -4, "y": 2},
     {"id": "cA", "label": "'A'", "color": "orange", "x": -1.2, "y": 2},
     {"id": "ca", "label": "'a'", "color": "purple", "x": 1.6, "y": 2},
@@ -28,21 +28,80 @@
     {"id": "k2", "label": {"en": "Real", "ko": "실수 상수"}, "color": "orange", "x": -2.4, "y": 2},
     {"id": "k3", "label": {"en": "Character", "ko": "문자 상수"}, "color": "purple", "x": 0.4, "y": 2},
     {"id": "k4", "label": {"en": "String", "ko": "문자열 상수"}, "color": "green", "x": 3.2, "y": 2},
-    {"id": "k5", "label": {"en": "Pointer", "ko": "포인터 상수"}, "color": "gray", "x": 6, "y": 2}
+    {"id": "k5", "label": {"en": "Pointer", "ko": "포인터 상수"}, "color": "gray", "x": 6, "y": 2},
+    {"id": "n3_a", "label": {"en": "Store -5", "ko": "-5 저장"}, "color": "orange", "x": -3.4, "y": -1.0},
+    {"id": "n3_b", "label": {"en": "Store 200", "ko": "200 저장"}, "color": "orange", "x": 2.6, "y": 7.0},
+    {"id": "n4_back", "label": {"en": "Characters", "ko": "문자"}, "color": "gray", "x": -4, "y": -1, "w": 9.4},
+    {"id": "n4_front", "label": {"en": "char in memory", "ko": "메모리의 char"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
+    {"id": "n5_src", "label": {"en": "Constants in the code", "ko": "코드에 적은 상수"}, "color": "gray", "x": -1.1, "y": -1, "w": 4}
   ],
-  "tokens": [],
+  "tokens": [
+    {"id": "t1_1", "label": "B", "color": "orange"},
+    {"id": "t1_2", "label": "B", "color": "green"},
+    {"id": "t1_3", "label": "B", "color": "green"},
+    {"id": "t1_4", "label": "B", "color": "purple"},
+    {"id": "t1_5", "label": "B", "color": "purple"},
+    {"id": "t1_6", "label": "B", "color": "purple"},
+    {"id": "t1_7", "label": "B", "color": "purple"},
+    {"id": "t1_8", "label": "B", "color": "blue"},
+    {"id": "t1_9", "label": "B", "color": "blue"},
+    {"id": "t1_10", "label": "B", "color": "blue"},
+    {"id": "t1_11", "label": "B", "color": "blue"},
+    {"id": "t1_12", "label": "B", "color": "red"},
+    {"id": "t1_13", "label": "B", "color": "red"},
+    {"id": "t1_14", "label": "B", "color": "red"},
+    {"id": "t1_15", "label": "B", "color": "red"},
+    {"id": "t1_16", "label": "B", "color": "red"},
+    {"id": "t1_17", "label": "B", "color": "red"},
+    {"id": "t1_18", "label": "B", "color": "red"},
+    {"id": "t1_19", "label": "B", "color": "red"},
+    {"id": "t2_1", "label": "B", "color": "orange"},
+    {"id": "t2_2", "label": "B", "color": "orange"},
+    {"id": "t2_3", "label": "B", "color": "orange"},
+    {"id": "t2_4", "label": "B", "color": "orange"},
+    {"id": "t2_5", "label": "B", "color": "green"},
+    {"id": "t2_6", "label": "B", "color": "green"},
+    {"id": "t2_7", "label": "B", "color": "green"},
+    {"id": "t2_8", "label": "B", "color": "green"},
+    {"id": "t2_9", "label": "B", "color": "green"},
+    {"id": "t2_10", "label": "B", "color": "green"},
+    {"id": "t2_11", "label": "B", "color": "green"},
+    {"id": "t2_12", "label": "B", "color": "green"},
+    {"id": "t2_13", "label": "B", "color": "purple"},
+    {"id": "t2_14", "label": "B", "color": "purple"},
+    {"id": "t2_15", "label": "B", "color": "purple"},
+    {"id": "t2_16", "label": "B", "color": "purple"},
+    {"id": "t2_17", "label": "B", "color": "purple"},
+    {"id": "t2_18", "label": "B", "color": "purple"},
+    {"id": "t2_19", "label": "B", "color": "purple"},
+    {"id": "t2_20", "label": "B", "color": "purple"},
+    {"id": "t3_1", "label": "-5", "color": "orange"},
+    {"id": "t3_2", "label": "200", "color": "orange"},
+    {"id": "t3_3", "label": "-5", "color": "red"},
+    {"id": "t4_1", "label": "'0'", "color": "orange"},
+    {"id": "t4_2", "label": "'A'", "color": "orange"},
+    {"id": "t4_3", "label": "'a'", "color": "orange"},
+    {"id": "t4_4", "label": "' '", "color": "orange"},
+    {"id": "t5_1", "label": "0xA", "color": "orange"},
+    {"id": "t5_2", "label": "2e3", "color": "orange"},
+    {"id": "t5_3", "label": "'A'", "color": "orange"},
+    {"id": "t5_4", "label": "\"A\"", "color": "orange"},
+    {"id": "t5_5", "label": "NULL", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Integer", "ko": "정수형"},
       "kind": "idea",
       "title": {"en": "Integer and character types", "ko": "정수형과 문자형"},
       "body": [
+        {"en": "The data type decides how many bytes a variable takes.", "ko": "자료형에 따라 변수가 차지하는 바이트 수가 다르다."},
+        {"en": "char :: 1 byte", "ko": "char :: 1바이트"},
+        {"en": "short :: 2 bytes", "ko": "short :: 2바이트"},
+        {"en": "int :: 2 or 4 bytes, usually 4 today", "ko": "int :: 2 또는 4바이트, 오늘날은 보통 4바이트"},
+        {"en": "long :: 4 bytes", "ko": "long :: 4바이트"},
+        {"en": "long long :: 8 bytes", "ko": "long long :: 8바이트"},
         {
-          "en": "char is 1 byte, short 2, int 2 or 4, long 4, and long long 8. Today int is usually 4 bytes.",
-          "ko": "char는 1바이트, short는 2, int는 2 또는 4, long은 4, long long은 8바이트이다. 오늘날 int는 보통 4바이트이다."
-        },
-        {
-          "en": "The sizes depend on the environment. On 64-bit Linux and macOS, long is 8 bytes; check with sizeof.",
+          "en": "Sizes depend on the environment. On 64-bit Linux and macOS, long is 8 bytes, so check with sizeof.",
           "ko": "크기는 환경에 따라 다르다. 64비트 리눅스와 macOS에서는 long이 8바이트이므로 sizeof로 확인한다."
         }
       ],
@@ -50,12 +109,37 @@
       "metrics": {"m": {"en": "1 ~ 8 bytes", "ko": "1~8바이트"}},
       "show": ["ch", "sh", "it", "lo", "ll"],
       "frames": [
-        {"notes": {"ch": {"en": "1 byte", "ko": "1바이트"}}},
-        {"notes": {"ch": {"en": "1 byte", "ko": "1바이트"}, "sh": {"en": "2 bytes", "ko": "2바이트"}}},
+        {"at": {"t1_1": ["ch", 0]}, "notes": {"ch": {"en": "1 byte", "ko": "1바이트"}}},
         {
+          "at": {"t1_1": ["ch", 0], "t1_2": ["sh", 0], "t1_3": ["sh", 1.0]},
+          "notes": {"ch": {"en": "1 byte", "ko": "1바이트"}, "sh": {"en": "2 bytes", "ko": "2바이트"}}
+        },
+        {
+          "at": {
+            "t1_1": ["ch", 0],
+            "t1_2": ["sh", 0],
+            "t1_3": ["sh", 1.0],
+            "t1_4": ["it", 0],
+            "t1_5": ["it", 1.0],
+            "t1_6": ["it", 2.0],
+            "t1_7": ["it", 3.0]
+          },
           "notes": {"ch": {"en": "1 byte", "ko": "1바이트"}, "sh": {"en": "2 bytes", "ko": "2바이트"}, "it": {"en": "4 bytes", "ko": "4바이트"}}
         },
         {
+          "at": {
+            "t1_1": ["ch", 0],
+            "t1_2": ["sh", 0],
+            "t1_3": ["sh", 1.0],
+            "t1_4": ["it", 0],
+            "t1_5": ["it", 1.0],
+            "t1_6": ["it", 2.0],
+            "t1_7": ["it", 3.0],
+            "t1_8": ["lo", 0],
+            "t1_9": ["lo", 1.0],
+            "t1_10": ["lo", 2.0],
+            "t1_11": ["lo", 3.0]
+          },
           "notes": {
             "ch": {"en": "1 byte", "ko": "1바이트"},
             "sh": {"en": "2 bytes", "ko": "2바이트"},
@@ -64,6 +148,27 @@
           }
         },
         {
+          "at": {
+            "t1_1": ["ch", 0],
+            "t1_2": ["sh", 0],
+            "t1_3": ["sh", 1.0],
+            "t1_4": ["it", 0],
+            "t1_5": ["it", 1.0],
+            "t1_6": ["it", 2.0],
+            "t1_7": ["it", 3.0],
+            "t1_8": ["lo", 0],
+            "t1_9": ["lo", 1.0],
+            "t1_10": ["lo", 2.0],
+            "t1_11": ["lo", 3.0],
+            "t1_12": ["ll", 0],
+            "t1_13": ["ll", 1.0],
+            "t1_14": ["ll", 2.0],
+            "t1_15": ["ll", 3.0],
+            "t1_16": ["ll", 4.0],
+            "t1_17": ["ll", 5.0],
+            "t1_18": ["ll", 6.0],
+            "t1_19": ["ll", 7.0]
+          },
           "notes": {
             "ch": {"en": "1 byte", "ko": "1바이트"},
             "sh": {"en": "2 bytes", "ko": "2바이트"},
@@ -92,9 +197,50 @@
       "metrics": {"m": {"en": "4, 8 bytes", "ko": "4, 8바이트"}},
       "show": ["fl", "db", "ld"],
       "frames": [
-        {"notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}}},
-        {"notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}, "db": {"en": "8 bytes", "ko": "8바이트"}}},
         {
+          "at": {"t2_1": ["fl", 0], "t2_2": ["fl", 1.0], "t2_3": ["fl", 2.0], "t2_4": ["fl", 3.0]},
+          "notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}}
+        },
+        {
+          "at": {
+            "t2_1": ["fl", 0],
+            "t2_2": ["fl", 1.0],
+            "t2_3": ["fl", 2.0],
+            "t2_4": ["fl", 3.0],
+            "t2_5": ["db", 0],
+            "t2_6": ["db", 1.0],
+            "t2_7": ["db", 2.0],
+            "t2_8": ["db", 3.0],
+            "t2_9": ["db", 4.0],
+            "t2_10": ["db", 5.0],
+            "t2_11": ["db", 6.0],
+            "t2_12": ["db", 7.0]
+          },
+          "notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}, "db": {"en": "8 bytes", "ko": "8바이트"}}
+        },
+        {
+          "at": {
+            "t2_1": ["fl", 0],
+            "t2_2": ["fl", 1.0],
+            "t2_3": ["fl", 2.0],
+            "t2_4": ["fl", 3.0],
+            "t2_5": ["db", 0],
+            "t2_6": ["db", 1.0],
+            "t2_7": ["db", 2.0],
+            "t2_8": ["db", 3.0],
+            "t2_9": ["db", 4.0],
+            "t2_10": ["db", 5.0],
+            "t2_11": ["db", 6.0],
+            "t2_12": ["db", 7.0],
+            "t2_13": ["ld", 0],
+            "t2_14": ["ld", 1.0],
+            "t2_15": ["ld", 2.0],
+            "t2_16": ["ld", 3.0],
+            "t2_17": ["ld", 4.0],
+            "t2_18": ["ld", 5.0],
+            "t2_19": ["ld", 6.0],
+            "t2_20": ["ld", 7.0]
+          },
           "notes": {"fl": {"en": "4 bytes", "ko": "4바이트"}, "db": {"en": "8 bytes", "ko": "8바이트"}, "ld": {"en": "8 or more", "ko": "8 이상"}}
         }
       ]
@@ -112,8 +258,22 @@
       ],
       "key": {"en": "Same size, different range", "ko": "크기는 같고 범위가 다르다"},
       "metrics": {"m": {"en": "1 byte", "ko": "1바이트"}},
-      "show": ["sg", "us"],
-      "frames": [{"notes": {"sg": "-128 ~ 127"}}, {"notes": {"sg": "-128 ~ 127", "us": "0 ~ 255"}}]
+      "show": ["sg", "us", "n3_a", "n3_b"],
+      "flows": [
+        {"from": "n3_a", "to": "sg", "color": "blue"},
+        {"from": "n3_b", "to": "us", "color": "green"},
+        {"from": "n3_a", "to": "us", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t3_1": ["n3_a", 0], "t3_2": ["n3_b", 0], "t3_3": ["n3_a", 0]}},
+        {"at": {"t3_1": ["sg", 0], "t3_2": ["n3_b", 0], "t3_3": ["n3_a", 0]}, "notes": {"sg": "-128 ~ 127"}},
+        {"at": {"t3_1": ["sg", 0], "t3_2": ["us", -0.45], "t3_3": ["n3_a", 0]}, "notes": {"sg": "-128 ~ 127", "us": "0 ~ 255"}},
+        {
+          "at": {"t3_1": ["sg", 0], "t3_2": ["us", -0.45], "t3_3": ["us", 0.45]},
+          "notes": {"sg": "-128 ~ 127", "us": "0 ~ 255"},
+          "labels": {"t3_3": "251"}
+        }
+      ]
     },
     {
       "short": {"en": "ASCII", "ko": "ASCII"},
@@ -131,12 +291,43 @@
       ],
       "key": {"en": "'0' = 48, 'A' = 65, 'a' = 97", "ko": "'0' = 48, 'A' = 65, 'a' = 97"},
       "metrics": {"key": "ASCII"},
-      "show": ["c0", "cA", "ca", "sp"],
+      "show": ["c0", "cA", "ca", "sp", "n4_back", "n4_front"],
+      "flows": [
+        {"from": "n4_back", "to": "c0", "color": "blue"},
+        {"from": "c0", "to": "n4_front", "color": "blue"},
+        {"from": "n4_back", "to": "cA", "color": "orange"},
+        {"from": "cA", "to": "n4_front", "color": "orange"},
+        {"from": "n4_back", "to": "ca", "color": "purple"},
+        {"from": "ca", "to": "n4_front", "color": "purple"},
+        {"from": "n4_back", "to": "sp", "color": "gray"},
+        {"from": "sp", "to": "n4_front", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"c0": "48"}},
-        {"notes": {"c0": "48", "cA": "65"}},
-        {"notes": {"c0": "48", "cA": "65", "ca": "97"}},
-        {"notes": {"c0": "48", "cA": "65", "ca": "97", "sp": "32"}}
+        {"at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.8], "t4_3": ["n4_back", 5.6], "t4_4": ["n4_back", 8.4]}},
+        {
+          "at": {"t4_1": ["c0", 0], "t4_2": ["n4_back", 2.8], "t4_3": ["n4_back", 5.6], "t4_4": ["n4_back", 8.4]},
+          "notes": {"c0": "48"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["cA", 0], "t4_3": ["n4_back", 5.6], "t4_4": ["n4_back", 8.4]},
+          "notes": {"c0": "48", "cA": "65"},
+          "labels": {"t4_1": "48"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["ca", 0], "t4_4": ["n4_back", 8.4]},
+          "notes": {"c0": "48", "cA": "65", "ca": "97"},
+          "labels": {"t4_1": "48", "t4_2": "65"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["n4_front", 5.6], "t4_4": ["sp", 0]},
+          "notes": {"c0": "48", "cA": "65", "ca": "97", "sp": "32"},
+          "labels": {"t4_1": "48", "t4_2": "65", "t4_3": "97"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.8], "t4_3": ["n4_front", 5.6], "t4_4": ["n4_front", 8.4]},
+          "notes": {"c0": "48", "cA": "65", "ca": "97", "sp": "32"},
+          "labels": {"t4_1": "48", "t4_2": "65", "t4_3": "97", "t4_4": "32"}
+        }
       ]
     },
     {
@@ -144,24 +335,62 @@
       "kind": "recap",
       "title": {"en": "Five kinds of constants", "ko": "상수 다섯 가지"},
       "body": [
+        {"en": "A constant is a value that does not change.", "ko": "상수는 변하지 않는 값이다."},
         {
-          "en": "A constant is a fixed value. Integers can be written in decimal, octal with a leading 0, and hexadecimal with 0x.",
-          "ko": "상수는 변하지 않는 값이다. 정수는 10진수, 앞에 0을 붙인 8진수, 0x를 붙인 16진수로 쓴다."
+          "en": "Integer :: decimal 10, octal 012 (starts with 0), hexadecimal 0xA (starts with 0x)",
+          "ko": "정수 상수 :: 10진수 10, 8진수 012(앞에 0), 16진수 0xA(앞에 0x)"
         },
-        {
-          "en": "Single quotes make a character constant and double quotes a string constant. NULL is a pointer that points to nothing.",
-          "ko": "작은따옴표는 문자 상수, 큰따옴표는 문자열 상수이다. NULL은 아무것도 가리키지 않는 포인터이다."
-        }
+        {"en": "Real :: 3.14, or 2e3 in exponent notation", "ko": "실수 상수 :: 3.14, 지수 형식은 2e3"},
+        {"en": "Character :: 'A' in single quotes", "ko": "문자 상수 :: 작은따옴표를 쓴 'A'"},
+        {"en": "String :: \"A\" in double quotes", "ko": "문자열 상수 :: 큰따옴표를 쓴 \"A\""},
+        {"en": "Pointer :: NULL, which points to nothing", "ko": "포인터 상수 :: 아무것도 가리키지 않는 NULL"}
       ],
       "key": {"en": "'A' is a character, \"A\" is a string.", "ko": "'A'는 문자, \"A\"는 문자열"},
       "metrics": {"key": {"en": "Constant", "ko": "상수"}},
-      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "show": ["k1", "k2", "k3", "k4", "k5", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "k1", "color": "blue"},
+        {"from": "n5_src", "to": "k2", "color": "orange"},
+        {"from": "n5_src", "to": "k3", "color": "purple"},
+        {"from": "n5_src", "to": "k4", "color": "green"},
+        {"from": "n5_src", "to": "k5", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"k1": "10, 012, 0xA"}},
-        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3"}},
-        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3", "k3": "'A'"}},
-        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3", "k3": "'A'", "k4": "\"A\""}},
-        {"notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3", "k3": "'A'", "k4": "\"A\"", "k5": "NULL"}}
+        {
+          "at": {
+            "t5_1": ["n5_src", -0.45],
+            "t5_2": ["n5_src", 0.45],
+            "t5_3": ["n5_src", 1.5],
+            "t5_4": ["n5_src", 2.55],
+            "t5_5": ["n5_src", 3.45]
+          }
+        },
+        {
+          "at": {
+            "t5_1": ["k1", 0],
+            "t5_2": ["n5_src", 0.45],
+            "t5_3": ["n5_src", 1.5],
+            "t5_4": ["n5_src", 2.55],
+            "t5_5": ["n5_src", 3.45]
+          },
+          "notes": {"k1": "10, 012, 0xA"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["n5_src", 1.5], "t5_4": ["n5_src", 2.55], "t5_5": ["n5_src", 3.45]},
+          "notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["k3", 0], "t5_4": ["n5_src", 2.55], "t5_5": ["n5_src", 3.45]},
+          "notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["k3", 0], "t5_4": ["k4", 0], "t5_5": ["n5_src", 3.45]},
+          "notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3"}
+        },
+        {
+          "at": {"t5_1": ["k1", 0], "t5_2": ["k2", 0], "t5_3": ["k3", 0], "t5_4": ["k4", 0], "t5_5": ["k5", 0]},
+          "notes": {"k1": "10, 012, 0xA", "k2": "3.14, 2e3"}
+        }
       ]
     }
   ],

@@ -23,9 +23,24 @@
     {"id": "k1", "label": {"en": "Statement", "ko": "문장"}, "color": "gray", "x": -4, "y": 2},
     {"id": "k2", "label": {"en": "Branch", "ko": "분기"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "k3", "label": {"en": "Condition", "ko": "조건"}, "color": "orange", "x": 1.6, "y": 2},
-    {"id": "k4", "label": {"en": "Branch/cond.", "ko": "분기/조건"}, "color": "green", "x": 4.4, "y": 2}
+    {"id": "k4", "label": {"en": "Branch/cond.", "ko": "분기/조건"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "n5_src", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Test data", "ko": "테스트 데이터"}, "color": "gray", "x": 0.2, "y": -1}
   ],
-  "tokens": [{"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"},
+    {"id": "t2_1", "label": "x = 3", "color": "orange"},
+    {"id": "t2_2", "label": {"en": "no print feature", "ko": "인쇄 기능 없음"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "path 1", "ko": "경로 1"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "path 2", "ko": "경로 2"}, "color": "green"},
+    {"id": "t5_1", "label": "c = 31", "color": "orange"},
+    {"id": "t5_2", "label": "i = 0", "color": "green"},
+    {"id": "t5_3", "label": "sum = 0", "color": "blue"},
+    {"id": "t6_1", "label": "x = 5", "color": "orange"},
+    {"id": "t6_2", "label": "x = 5, -5", "color": "green"},
+    {"id": "t6_3", "label": "a = T, F", "color": "blue"},
+    {"id": "t6_4", "label": "T T, F F", "color": "purple"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -70,9 +85,17 @@
       "show": ["i", "c", "o"],
       "flows": [{"from": "i", "to": "c", "color": "orange"}, {"from": "c", "to": "o", "color": "blue"}],
       "frames": [
-        {"notes": {"c": {"en": "endless loop", "ko": "탈출구 없는 반복"}}},
-        {"notes": {"c": {"en": "wrong formula", "ko": "틀린 계산식"}}},
-        {"notes": {"o": {"en": "missing: not seen", "ko": "빠진 기능은 못 찾음"}}}
+        {"at": {"t2_1": ["i", 0], "t2_2": ["c", -0.45]}},
+        {
+          "at": {"t2_1": ["c", 0.45], "t2_2": ["c", -0.45]},
+          "notes": {"c": {"en": "endless loop", "ko": "탈출구 없는 반복"}},
+          "labels": {"t2_1": {"en": "wrong formula", "ko": "틀린 계산식"}}
+        },
+        {
+          "at": {"t2_1": ["o", -0.45], "t2_2": ["o", 0.45]},
+          "notes": {"c": {"en": "endless loop", "ko": "탈출구 없는 반복"}, "o": {"en": "missing: not seen", "ko": "빠진 기능은 못 찾음"}},
+          "labels": {"t2_1": {"en": "error found", "ko": "오류 찾음"}, "t2_2": {"en": "not noticed", "ko": "모르고 지나감"}}
+        }
       ]
     },
     {
@@ -127,7 +150,12 @@
         {"from": "n2", "to": "n4", "color": "blue"},
         {"from": "n3", "to": "n4", "color": "green"}
       ],
-      "frames": [{"notes": {"n1": "N = 4"}}, {"notes": {"n4": "E = 4"}}, {"notes": {"n1": "V(G) = 2"}}]
+      "frames": [
+        {"at": {"t4_1": ["n1", -0.45], "t4_2": ["n1", 0.45]}},
+        {"at": {"t4_1": ["n2", 0], "t4_2": ["n1", 0.45]}},
+        {"at": {"t4_1": ["n4", -0.45], "t4_2": ["n3", 0]}, "notes": {"n4": "E = 4"}},
+        {"at": {"t4_1": ["n4", -0.45], "t4_2": ["n4", 0.45]}, "notes": {"n4": "E = 4", "n1": "V(G) = 2"}}
+      ]
     },
     {
       "short": {"en": "Control structure", "ko": "제어 구조"},
@@ -145,11 +173,29 @@
       ],
       "key": {"en": "Condition, loop, data flow", "ko": "조건 검사, 루프 검사, 데이터 흐름 검사"},
       "metrics": {"key": {"en": "3 kinds", "ko": "3가지"}},
-      "show": ["x1", "x2", "x3"],
+      "show": ["x1", "x2", "x3", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "x1", "color": "orange"},
+        {"from": "n5_src", "to": "x2", "color": "blue"},
+        {"from": "n5_src", "to": "x3", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"x1": "if (c > 30)"}},
-        {"notes": {"x2": "for, while"}},
-        {"notes": {"x3": {"en": "defined → used", "ko": "정의 → 사용"}}}
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
+        {
+          "at": {"t5_1": ["x1", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"x1": "if (c > 30)"},
+          "labels": {"t5_1": {"en": "true", "ko": "참"}}
+        },
+        {
+          "at": {"t5_1": ["x1", 0], "t5_2": ["x2", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"x1": "if (c > 30)", "x2": "for, while"},
+          "labels": {"t5_1": {"en": "true", "ko": "참"}, "t5_2": {"en": "3 rounds", "ko": "3번 반복"}}
+        },
+        {
+          "at": {"t5_1": ["x1", 0], "t5_2": ["x2", 0], "t5_3": ["x3", 0]},
+          "notes": {"x1": "if (c > 30)", "x2": "for, while", "x3": {"en": "defined → used", "ko": "정의 → 사용"}},
+          "labels": {"t5_1": {"en": "true", "ko": "참"}, "t5_2": {"en": "3 rounds", "ko": "3번 반복"}, "t5_3": "print(sum)"}
+        }
       ]
     },
     {
@@ -168,12 +214,53 @@
       ],
       "key": {"en": "Statement, branch, condition, branch/condition", "ko": "문장, 분기, 조건, 분기/조건"},
       "metrics": {"key": {"en": "Test coverage", "ko": "검증 기준"}},
-      "show": ["k1", "k2", "k3", "k4"],
+      "show": ["k1", "k2", "k3", "k4", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "k1", "color": "gray"},
+        {"from": "n6_src", "to": "k2", "color": "blue"},
+        {"from": "n6_src", "to": "k3", "color": "orange"},
+        {"from": "n6_src", "to": "k4", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"k1": {"en": "every line", "ko": "모든 문장"}}},
-        {"notes": {"k2": {"en": "every branch", "ko": "모든 분기"}}},
-        {"notes": {"k3": {"en": "true and false", "ko": "참과 거짓"}}},
-        {"notes": {"k4": {"en": "both", "ko": "둘 다"}}}
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"k1": {"en": "every line", "ko": "모든 문장"}},
+          "labels": {"t6_1": {"en": "5 of 5 lines", "ko": "5줄 중 5줄"}}
+        },
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"k1": {"en": "every line", "ko": "모든 문장"}, "k2": {"en": "every branch", "ko": "모든 분기"}},
+          "labels": {"t6_1": {"en": "5 of 5 lines", "ko": "5줄 중 5줄"}, "t6_2": {"en": "yes and no", "ko": "예, 아니오"}}
+        },
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["k3", 0], "t6_4": ["n6_src", 1.12]},
+          "notes": {
+            "k1": {"en": "every line", "ko": "모든 문장"},
+            "k2": {"en": "every branch", "ko": "모든 분기"},
+            "k3": {"en": "true and false", "ko": "참과 거짓"}
+          },
+          "labels": {
+            "t6_1": {"en": "5 of 5 lines", "ko": "5줄 중 5줄"},
+            "t6_2": {"en": "yes and no", "ko": "예, 아니오"},
+            "t6_3": {"en": "each condition", "ko": "조건마다"}
+          }
+        },
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["k3", 0], "t6_4": ["k4", 0]},
+          "notes": {
+            "k1": {"en": "every line", "ko": "모든 문장"},
+            "k2": {"en": "every branch", "ko": "모든 분기"},
+            "k3": {"en": "true and false", "ko": "참과 거짓"},
+            "k4": {"en": "both", "ko": "둘 다"}
+          },
+          "labels": {
+            "t6_1": {"en": "5 of 5 lines", "ko": "5줄 중 5줄"},
+            "t6_2": {"en": "yes and no", "ko": "예, 아니오"},
+            "t6_3": {"en": "each condition", "ko": "조건마다"},
+            "t6_4": {"en": "branch + condition", "ko": "분기 + 조건"}
+          }
+        }
       ]
     }
   ],

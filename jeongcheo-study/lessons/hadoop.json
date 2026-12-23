@@ -21,22 +21,31 @@
     {"id": "s5b", "label": "YARN", "color": "purple", "x": 0.5, "y": 3.5},
     {"id": "s5c", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": 3.5, "y": 0.5},
     {"id": "s5d", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 0.5, "y": 7},
-    {"id": "s6a", "label": "Sqoop", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": "Hive", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": "Pig", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": "HBase", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s6a", "label": "Sqoop", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": "Hive", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": "Pig", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": "HBase", "color": "purple", "x": 3.9, "y": 2},
     {"id": "s7a", "label": {"en": "Split", "ko": "분할"}, "color": "blue", "x": -5.2, "y": 2},
     {"id": "s7b", "label": {"en": "Copy", "ko": "복제"}, "color": "gray", "x": -2.4, "y": 2},
     {"id": "s7c", "label": "Map", "color": "purple", "x": 0.4, "y": 2},
     {"id": "s7d", "label": "Reduce", "color": "orange", "x": 3.2, "y": 2},
-    {"id": "s7e", "label": {"en": "Save", "ko": "병합, 저장"}, "color": "green", "x": 6, "y": 2}
+    {"id": "s7e", "label": {"en": "Save", "ko": "병합, 저장"}, "color": "green", "x": 6, "y": 2},
+    {"id": "n1_src", "label": {"en": "1 TB file", "ko": "1 TB 파일"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Hadoop data", "ko": "하둡 데이터"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
     {"id": "t2", "label": {"en": "words", "ko": "단어"}, "color": "orange"},
     {"id": "t3", "label": {"en": "count", "ko": "개수"}, "color": "orange"},
     {"id": "t4", "label": {"en": "job", "ko": "작업"}, "color": "orange"},
-    {"id": "t5", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}
+    {"id": "t5", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "job", "ko": "작업"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "count", "ko": "집계"}, "color": "blue"},
+    {"id": "t6_1", "label": {"en": "MySQL rows", "ko": "MySQL 행"}, "color": "orange"},
+    {"id": "t6_2", "label": "SELECT", "color": "green"},
+    {"id": "t6_3", "label": "load → filter", "color": "blue"},
+    {"id": "t6_4", "label": {"en": "row 7?", "ko": "7번 행?"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -55,12 +64,32 @@
       ],
       "key": {"en": "Store, manage, process", "ko": "저장, 관리, 처리"},
       "metrics": {"key": {"en": "Hadoop", "ko": "하둡"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "purple"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "store", "ko": "저장"}}},
-        {"notes": {"s1a": {"en": "store", "ko": "저장"}, "s1b": {"en": "manage", "ko": "자원 관리"}}},
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
         {
-          "notes": {"s1a": {"en": "store", "ko": "저장"}, "s1b": {"en": "manage", "ko": "자원 관리"}, "s1c": {"en": "process", "ko": "처리"}}
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "store", "ko": "저장"}},
+          "labels": {"t1_1": {"en": "split and kept", "ko": "나눠 저장"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"s1a": {"en": "store", "ko": "저장"}, "s1b": {"en": "manage", "ko": "자원 관리"}},
+          "labels": {"t1_1": {"en": "split and kept", "ko": "나눠 저장"}, "t1_2": {"en": "CPU, memory given", "ko": "CPU, 메모리 배정"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": {"en": "store", "ko": "저장"}, "s1b": {"en": "manage", "ko": "자원 관리"}, "s1c": {"en": "process", "ko": "처리"}},
+          "labels": {
+            "t1_1": {"en": "split and kept", "ko": "나눠 저장"},
+            "t1_2": {"en": "CPU, memory given", "ko": "CPU, 메모리 배정"},
+            "t1_3": {"en": "done in parts", "ko": "나눠서 처리"}
+          }
         }
       ]
     },
@@ -180,17 +209,47 @@
       ],
       "key": {"en": "Hive = SQL, Sqoop = transfer", "ko": "Hive는 SQL, Sqoop은 이동"},
       "metrics": {"key": {"en": "Ecosystem", "ko": "도구"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "green"},
+        {"from": "n6_src", "to": "s6c", "color": "orange"},
+        {"from": "n6_src", "to": "s6d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}}},
-        {"notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}, "s6b": "SQL"}},
-        {"notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}, "s6b": "SQL", "s6c": {"en": "data flow", "ko": "데이터 흐름"}}},
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}},
+          "labels": {"t6_1": {"en": "imported", "ko": "가져옴"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}, "s6b": "SQL"},
+          "labels": {"t6_1": {"en": "imported", "ko": "가져옴"}, "t6_2": {"en": "table result", "ko": "표로 결과"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"}, "s6b": "SQL", "s6c": {"en": "data flow", "ko": "데이터 흐름"}},
+          "labels": {
+            "t6_1": {"en": "imported", "ko": "가져옴"},
+            "t6_2": {"en": "table result", "ko": "표로 결과"},
+            "t6_3": {"en": "step by step", "ko": "단계별 처리"}
+          }
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
           "notes": {
             "s6a": {"en": "RDBMS ↔ Hadoop", "ko": "RDBMS ↔ 하둡"},
             "s6b": "SQL",
             "s6c": {"en": "data flow", "ko": "데이터 흐름"},
             "s6d": "NoSQL"
+          },
+          "labels": {
+            "t6_1": {"en": "imported", "ko": "가져옴"},
+            "t6_2": {"en": "table result", "ko": "표로 결과"},
+            "t6_3": {"en": "step by step", "ko": "단계별 처리"},
+            "t6_4": {"en": "read at once", "ko": "바로 읽음"}
           }
         }
       ]

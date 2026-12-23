@@ -13,32 +13,57 @@
     {"id": "s1a", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Interface", "ko": "인터페이스"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Payment", "ko": "결제"}, "color": "gray", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": {"en": "Data format", "ko": "데이터 형식"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": {"en": "Protocol", "ko": "통신 규약"}, "color": "purple", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": {"en": "Constraint", "ko": "제약"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": {"en": "Data format", "ko": "데이터 형식"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": {"en": "Protocol", "ko": "통신 규약"}, "color": "purple", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": {"en": "Constraint", "ko": "제약"}, "color": "orange", "x": 3.9, "y": 2},
     {"id": "s3a", "label": {"en": "Order", "ko": "주문 모듈"}, "color": "blue", "x": 0, "y": 0},
     {"id": "s3b", "label": {"en": "Stock", "ko": "재고 모듈"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s3c", "label": {"en": "Card company", "ko": "카드사"}, "color": "orange", "x": 0, "y": 3.4},
-    {"id": "s4a", "label": {"en": "Login", "ko": "로그인"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Search", "ko": "검색"}, "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": {"en": "Order", "ko": "주문"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": {"en": "Payment", "ko": "결제"}, "color": "green", "x": 3.8, "y": 1.5},
-    {"id": "s5a", "label": {"en": "Performance", "ko": "성능"}, "color": "orange", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Usability", "ko": "사용성"}, "color": "green", "x": 3.8, "y": 1.5},
-    {"id": "s6a", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": {"en": "Target", "ko": "연계 대상"}, "color": "purple", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": {"en": "Scope", "ko": "범위, 내용"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": {"en": "Method", "ko": "연계 방식"}, "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Login", "ko": "로그인"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Search", "ko": "검색"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Order", "ko": "주문"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": {"en": "Payment", "ko": "결제"}, "color": "green", "x": 3.9, "y": 2},
+    {"id": "s5a", "label": {"en": "Performance", "ko": "성능"}, "color": "orange", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Usability", "ko": "사용성"}, "color": "green", "x": 3.9, "y": 2},
+    {"id": "s6a", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": {"en": "Target", "ko": "연계 대상"}, "color": "purple", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": {"en": "Scope", "ko": "범위, 내용"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": {"en": "Method", "ko": "연계 방식"}, "color": "orange", "x": 3.9, "y": 2},
     {"id": "s7a", "label": {"en": "Sent data", "ko": "송신 데이터"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Cycle", "ko": "주기"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Others", "ko": "기타"}, "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Others", "ko": "기타"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n2_back", "label": {"en": "Shop", "ko": "쇼핑몰"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n2_front", "label": {"en": "Card company", "ko": "카드사"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n4_back", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n5_src", "label": {"en": "Login", "ko": "로그인"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n6_front", "label": {"en": "Specification", "ko": "명세서"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n7_front", "label": {"en": "Specification", "ko": "명세서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2_1", "label": "{\"pay\":100}", "color": "orange"},
+    {"id": "t2_2", "label": "GET /pay", "color": "green"},
+    {"id": "t2_3", "label": "x7$kq", "color": "purple"},
+    {"id": "t2_4", "label": {"en": "1.4 s", "ko": "1.4초"}, "color": "red"},
+    {"id": "t4_1", "label": "ID, PW", "color": "orange"},
+    {"id": "t4_2", "label": {"en": "shoes", "ko": "신발"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "shoes 1", "ko": "신발 1개"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "card", "ko": "카드"}, "color": "purple"},
+    {"id": "t5_1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "password", "ko": "비밀번호"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "users", "ko": "접속자"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "new user", "ko": "처음 쓰는 사람"}, "color": "purple"},
+    {"id": "t6_1", "label": {"en": "Payment", "ko": "결제 연동"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "Card company", "ko": "카드사"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "amount, card", "ko": "금액, 카드"}, "color": "blue"},
+    {"id": "t6_4", "label": {"en": "API call", "ko": "API 호출"}, "color": "purple"},
+    {"id": "t7_1", "label": {"en": "amount: number", "ko": "금액: 숫자"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "every day 1 AM", "ko": "매일 1시"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "retry, log", "ko": "재시도, 로그"}, "color": "red"}
   ],
   "steps": [
     {
@@ -75,12 +100,44 @@
       ],
       "key": {"en": "Format, protocol, constraint", "ko": "형식, 규약, 제약"},
       "metrics": {"key": {"en": "Interface", "ko": "인터페이스"}},
-      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "show": ["s2a", "s2b", "s2c", "s2d", "n2_back", "n2_front"],
+      "flows": [
+        {"from": "n2_back", "to": "s2a", "color": "blue"},
+        {"from": "s2a", "to": "n2_front", "color": "blue"},
+        {"from": "n2_back", "to": "s2b", "color": "purple"},
+        {"from": "s2b", "to": "n2_front", "color": "purple"},
+        {"from": "n2_back", "to": "s2c", "color": "red"},
+        {"from": "s2c", "to": "n2_front", "color": "red"},
+        {"from": "n2_back", "to": "s2d", "color": "orange"},
+        {"from": "s2d", "to": "n2_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s2a": "JSON"}},
-        {"notes": {"s2a": "JSON", "s2b": "HTTPS"}},
-        {"notes": {"s2a": "JSON", "s2b": "HTTPS", "s2c": {"en": "encrypt", "ko": "암호화"}}},
         {
+          "at": {"t2_1": ["n2_back", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["n2_back", 5.2], "t2_4": ["n2_back", 7.8]}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_back", 2.5999999999999996], "t2_3": ["n2_back", 5.2], "t2_4": ["n2_back", 7.8]},
+          "notes": {"s2a": "JSON"}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_back", 5.2], "t2_4": ["n2_back", 7.8]},
+          "notes": {"s2a": "JSON", "s2b": "HTTPS"}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 2.5999999999999996], "t2_3": ["s2c", 0], "t2_4": ["n2_back", 7.8]},
+          "notes": {"s2a": "JSON", "s2b": "HTTPS", "s2c": {"en": "encrypt", "ko": "암호화"}}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 2.5999999999999996], "t2_3": ["n2_front", 5.2], "t2_4": ["s2d", 0]},
+          "notes": {"s2a": "JSON", "s2b": "HTTPS", "s2c": {"en": "encrypt", "ko": "암호화"}, "s2d": {"en": "2 s limit", "ko": "2초 이내"}}
+        },
+        {
+          "at": {
+            "t2_1": ["n2_front", 0],
+            "t2_2": ["n2_front", 2.5999999999999996],
+            "t2_3": ["n2_front", 5.2],
+            "t2_4": ["n2_front", 7.8]
+          },
           "notes": {"s2a": "JSON", "s2b": "HTTPS", "s2c": {"en": "encrypt", "ko": "암호화"}, "s2d": {"en": "2 s limit", "ko": "2초 이내"}}
         }
       ]
@@ -123,8 +180,52 @@
       ],
       "key": {"en": "Can be said as a verb", "ko": "동작으로 말할 수 있다"},
       "metrics": {"key": {"en": "Function", "ko": "기능"}},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
-      "frames": [{}]
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_back"],
+      "flows": [
+        {"from": "n4_back", "to": "s4a", "color": "blue"},
+        {"from": "s4a", "to": "n4_back", "color": "blue"},
+        {"from": "n4_back", "to": "s4b", "color": "blue"},
+        {"from": "s4b", "to": "n4_back", "color": "blue"},
+        {"from": "n4_back", "to": "s4c", "color": "green"},
+        {"from": "s4c", "to": "n4_back", "color": "green"},
+        {"from": "n4_back", "to": "s4d", "color": "green"},
+        {"from": "s4d", "to": "n4_back", "color": "green"}
+      ],
+      "frames": [
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]},
+          "labels": {"t4_1": "OK"}
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]},
+          "labels": {"t4_1": "OK", "t4_2": {"en": "24 items", "ko": "24개"}}
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["s4c", 0], "t4_4": ["n4_back", 7.8]},
+          "labels": {"t4_1": "OK", "t4_2": {"en": "24 items", "ko": "24개"}, "t4_3": {"en": "order 7", "ko": "주문 7번"}}
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["n4_back", 5.2], "t4_4": ["s4d", 0]},
+          "labels": {
+            "t4_1": "OK",
+            "t4_2": {"en": "24 items", "ko": "24개"},
+            "t4_3": {"en": "order 7", "ko": "주문 7번"},
+            "t4_4": {"en": "paid", "ko": "결제됨"}
+          }
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 2.5999999999999996], "t4_3": ["n4_back", 5.2], "t4_4": ["n4_back", 7.8]},
+          "labels": {
+            "t4_1": "OK",
+            "t4_2": {"en": "24 items", "ko": "24개"},
+            "t4_3": {"en": "order 7", "ko": "주문 7번"},
+            "t4_4": {"en": "paid", "ko": "결제됨"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Non-functional", "ko": "비기능적"},
@@ -142,18 +243,34 @@
       ],
       "key": {"en": "Can be measured", "ko": "수치로 잴 수 있다"},
       "metrics": {"key": "QoS"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "orange"},
+        {"from": "n5_src", "to": "s5b", "color": "red"},
+        {"from": "n5_src", "to": "s5c", "color": "purple"},
+        {"from": "n5_src", "to": "s5d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}}},
-        {"notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}}},
-        {"notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}, "s5c": "10,000"}},
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
         {
-          "notes": {
-            "s5a": {"en": "2 s", "ko": "2초 이내"},
-            "s5b": {"en": "encrypt", "ko": "암호화"},
-            "s5c": "10,000",
-            "s5d": {"en": "intuitive", "ko": "직관적"}
-          }
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}},
+          "labels": {"t5_1": {"en": "1.4 s", "ko": "1.4초"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}},
+          "labels": {"t5_1": {"en": "1.4 s", "ko": "1.4초"}, "t5_2": "x7$kq"}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}},
+          "labels": {"t5_1": {"en": "1.4 s", "ko": "1.4초"}, "t5_2": "x7$kq", "t5_3": "10,000"}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
+          "notes": {"s5a": {"en": "2 s", "ko": "2초 이내"}, "s5b": {"en": "encrypt", "ko": "암호화"}, "s5d": {"en": "intuitive", "ko": "직관적"}},
+          "labels": {"t5_1": {"en": "1.4 s", "ko": "1.4초"}, "t5_2": "x7$kq", "t5_3": "10,000", "t5_4": {"en": "no manual", "ko": "설명서 없이"}}
         }
       ]
     },
@@ -173,12 +290,25 @@
       ],
       "key": {"en": "Name, target, scope, method", "ko": "이름, 대상, 범위, 방식"},
       "metrics": {"key": {"en": "Specification", "ko": "명세서"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_front"],
+      "flows": [
+        {"from": "s6a", "to": "n6_front", "color": "blue"},
+        {"from": "s6b", "to": "n6_front", "color": "purple"},
+        {"from": "s6c", "to": "n6_front", "color": "green"},
+        {"from": "s6d", "to": "n6_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s6a": "IF-001"}},
-        {"notes": {"s6a": "IF-001", "s6b": {"en": "card firm", "ko": "카드사"}}},
-        {"notes": {"s6a": "IF-001", "s6b": {"en": "card firm", "ko": "카드사"}, "s6c": {"en": "payment", "ko": "결제 데이터"}}},
+        {"at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.5999999999999996], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.5999999999999996], "t6_3": ["n6_front", 5.2], "t6_4": ["s6d", 0]}},
         {
+          "at": {
+            "t6_1": ["n6_front", 0],
+            "t6_2": ["n6_front", 2.5999999999999996],
+            "t6_3": ["n6_front", 5.2],
+            "t6_4": ["n6_front", 7.8]
+          },
           "notes": {"s6a": "IF-001", "s6b": {"en": "card firm", "ko": "카드사"}, "s6c": {"en": "payment", "ko": "결제 데이터"}, "s6d": "API"}
         }
       ]
@@ -199,11 +329,18 @@
       ],
       "key": {"en": "Developer salary is not an item", "ko": "개발자 인건비는 항목이 아니다"},
       "metrics": {"key": {"en": "Cycle", "ko": "주기"}},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_front"],
+      "flows": [
+        {"from": "s7a", "to": "n7_front", "color": "blue"},
+        {"from": "s7b", "to": "n7_front", "color": "orange"},
+        {"from": "s7c", "to": "n7_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "items, format", "ko": "항목, 형식"}}},
-        {"notes": {"s7a": {"en": "items, format", "ko": "항목, 형식"}, "s7b": {"en": "real time, daily", "ko": "실시간, 매일"}}},
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
+        {"at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
+        {"at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["s7c", 0]}},
         {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["n7_front", 6.4]},
           "notes": {
             "s7a": {"en": "items, format", "ko": "항목, 형식"},
             "s7b": {"en": "real time, daily", "ko": "실시간, 매일"},

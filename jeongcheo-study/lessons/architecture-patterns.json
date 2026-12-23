@@ -44,7 +44,8 @@
     {"id": "a", "label": {"en": "result", "ko": "결과"}, "color": "green"},
     {"id": "t1", "label": {"en": "task 1", "ko": "작업 1"}, "color": "blue"},
     {"id": "t2", "label": {"en": "task 2", "ko": "작업 2"}, "color": "purple"},
-    {"id": "t3", "label": {"en": "task 3", "ko": "작업 3"}, "color": "green"}
+    {"id": "t3", "label": {"en": "task 3", "ko": "작업 3"}, "color": "green"},
+    {"id": "t1_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -68,7 +69,19 @@
       "metrics": {},
       "show": ["l3", "l2", "l1"],
       "flows": [{"from": "l3", "to": "l2", "color": "blue"}, {"from": "l2", "to": "l1", "color": "orange"}],
-      "frames": [{"notes": {"l2": {"en": "structure", "ko": "구조"}}}]
+      "frames": [
+        {"at": {"t1_1": ["l3", 0]}, "notes": {"l3": {"en": "screen", "ko": "화면"}}},
+        {
+          "at": {"t1_1": ["l2", 0]},
+          "notes": {"l3": {"en": "screen", "ko": "화면"}, "l2": {"en": "rules", "ko": "업무 규칙"}},
+          "labels": {"t1_1": {"en": "check stock", "ko": "재고 확인"}}
+        },
+        {
+          "at": {"t1_1": ["l1", 0]},
+          "notes": {"l3": {"en": "screen", "ko": "화면"}, "l2": {"en": "rules", "ko": "업무 규칙"}, "l1": {"en": "storage", "ko": "저장소"}},
+          "labels": {"t1_1": {"en": "saved", "ko": "저장"}}
+        }
+      ]
     },
     {
       "short": {"en": "Layered", "ko": "레이어"},

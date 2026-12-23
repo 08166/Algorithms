@@ -18,21 +18,33 @@
     {"id": "s2c", "label": "onmouseup", "color": "green", "x": 0.4, "y": 2},
     {"id": "s2d", "label": "onclick", "color": "purple", "x": 3.2, "y": 2},
     {"id": "s2e", "label": "onmouseout", "color": "gray", "x": 6, "y": 2},
-    {"id": "s3a", "label": "onchange", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": "onload", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": "onkeydown", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": "onkeyup", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": "onchange", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s3b", "label": "onload", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s3c", "label": "onkeydown", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s3d", "label": "onkeyup", "color": "purple", "x": 3.9, "y": 2},
     {"id": "s4a", "label": {"en": "Submit", "ko": "전송 클릭"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "check( )", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Canceled", "ko": "취소됨"}, "color": "red", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": "HTML onclick", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "btn.onclick", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": "addEventListener", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": "addEventListener", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n3_back", "label": {"en": "User, browser", "ko": "사용자, 브라우저"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n3_front", "label": {"en": "Handler runs", "ko": "처리 함수 실행"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n5_src", "label": {"en": "2 handlers", "ko": "처리 함수 2개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "event", "ko": "이벤트"}, "color": "orange"},
     {"id": "t2", "label": {"en": "mouse", "ko": "마우스"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "form", "ko": "폼"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "form", "ko": "폼"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "Seoul → Busan", "ko": "서울 → 부산"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "page ready", "ko": "페이지 준비"}, "color": "green"},
+    {"id": "t3_3", "label": "A ↓", "color": "blue"},
+    {"id": "t3_4", "label": "A ↑", "color": "purple"},
+    {"id": "t5_1", "label": "f()", "color": "orange"},
+    {"id": "t5_2", "label": "f()", "color": "orange"},
+    {"id": "t5_3", "label": "g()", "color": "green"},
+    {"id": "t5_4", "label": "f()", "color": "orange"},
+    {"id": "t5_5", "label": "g()", "color": "green"}
   ],
   "steps": [
     {
@@ -111,14 +123,49 @@
       ],
       "key": {"en": "onload: after everything is ready", "ko": "onload는 모두 준비된 뒤"},
       "metrics": {"key": "onchange, onload"},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["s3a", "s3b", "s3c", "s3d", "n3_back", "n3_front"],
+      "flows": [
+        {"from": "n3_back", "to": "s3a", "color": "blue"},
+        {"from": "s3a", "to": "n3_front", "color": "blue"},
+        {"from": "n3_back", "to": "s3b", "color": "green"},
+        {"from": "s3b", "to": "n3_front", "color": "green"},
+        {"from": "n3_back", "to": "s3c", "color": "orange"},
+        {"from": "s3c", "to": "n3_front", "color": "orange"},
+        {"from": "n3_back", "to": "s3d", "color": "purple"},
+        {"from": "s3d", "to": "n3_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "value", "ko": "값 변경"}}},
-        {"notes": {"s3a": {"en": "value", "ko": "값 변경"}, "s3b": {"en": "loaded", "ko": "로드 완료"}}},
         {
+          "at": {"t3_1": ["n3_back", 0], "t3_2": ["n3_back", 2.5999999999999996], "t3_3": ["n3_back", 5.2], "t3_4": ["n3_back", 7.8]}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_back", 2.5999999999999996], "t3_3": ["n3_back", 5.2], "t3_4": ["n3_back", 7.8]},
+          "notes": {"s3a": {"en": "value", "ko": "값 변경"}}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_back", 5.2], "t3_4": ["n3_back", 7.8]},
+          "notes": {"s3a": {"en": "value", "ko": "값 변경"}, "s3b": {"en": "loaded", "ko": "로드 완료"}}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["s3c", 0], "t3_4": ["n3_back", 7.8]},
           "notes": {"s3a": {"en": "value", "ko": "값 변경"}, "s3b": {"en": "loaded", "ko": "로드 완료"}, "s3c": {"en": "press", "ko": "누름"}}
         },
         {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["n3_front", 5.2], "t3_4": ["s3d", 0]},
+          "notes": {
+            "s3a": {"en": "value", "ko": "값 변경"},
+            "s3b": {"en": "loaded", "ko": "로드 완료"},
+            "s3c": {"en": "press", "ko": "누름"},
+            "s3d": {"en": "release", "ko": "뗌"}
+          }
+        },
+        {
+          "at": {
+            "t3_1": ["n3_front", 0],
+            "t3_2": ["n3_front", 2.5999999999999996],
+            "t3_3": ["n3_front", 5.2],
+            "t3_4": ["n3_front", 7.8]
+          },
           "notes": {
             "s3a": {"en": "value", "ko": "값 변경"},
             "s3b": {"en": "loaded", "ko": "로드 완료"},
@@ -157,26 +204,66 @@
       "kind": "recap",
       "title": {"en": "Three ways to connect an event", "ko": "이벤트를 연결하는 세 가지 방법"},
       "body": [
+        {"en": "1) HTML attribute :: <button onclick=\"alert('Hi')\">.", "ko": "1) HTML 속성 :: <button onclick=\"alert('Hi')\">."},
         {
-          "en": "1) HTML attribute: <button onclick=\"alert('Hi')\">. 2) Property in JavaScript: btn.onclick = function() { … }; where only one handler remains.",
-          "ko": "1) HTML 속성: <button onclick=\"alert('Hi')\">. 2) JavaScript 속성: btn.onclick = function() { … }; 이 방식은 핸들러가 하나만 남는다."
+          "en": "2) Property in JavaScript :: btn.onclick = function() { … }; where only one handler remains.",
+          "ko": "2) JavaScript 속성 :: btn.onclick = function() { … }; 이 방식은 핸들러가 하나만 남는다."
         },
         {
-          "en": "3) Standard: btn.addEventListener(\"click\", function() { … }); Several handlers can be registered for one element, and maintenance is easy, so it is recommended.",
-          "ko": "3) 표준 방식: btn.addEventListener(\"click\", function() { … }); 한 요소에 여러 핸들러를 등록할 수 있고 유지보수가 쉬워 권장한다."
+          "en": "3) Standard :: btn.addEventListener(\"click\", function() { … }); Several handlers can be registered for one element, and maintenance is easy, so it is recommended.",
+          "ko": "3) 표준 방식 :: btn.addEventListener(\"click\", function() { … }); 한 요소에 여러 핸들러를 등록할 수 있고 유지보수가 쉬워 권장한다."
         }
       ],
       "key": {"en": "addEventListener: \"click\", without on", "ko": "addEventListener에는 on을 뺀 \"click\""},
       "metrics": {"key": "addEventListener"},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "gray"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "in the tag", "ko": "태그 안에"}}},
-        {"notes": {"s5a": {"en": "in the tag", "ko": "태그 안에"}, "s5b": {"en": "one only", "ko": "하나만"}}},
         {
+          "at": {
+            "t5_1": ["n5_src", -0.45],
+            "t5_2": ["n5_src", -0.45],
+            "t5_3": ["n5_src", 0.45],
+            "t5_4": ["n5_src", -0.45],
+            "t5_5": ["n5_src", 0.45]
+          }
+        },
+        {
+          "at": {
+            "t5_1": ["s5a", 0],
+            "t5_2": ["n5_src", -0.45],
+            "t5_3": ["n5_src", 0.45],
+            "t5_4": ["n5_src", -0.45],
+            "t5_5": ["n5_src", 0.45]
+          },
+          "notes": {"s5a": {"en": "mixed in HTML", "ko": "HTML에 섞임"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", -0.45], "t5_5": ["n5_src", 0.45]},
+          "notes": {"s5a": {"en": "mixed in HTML", "ko": "HTML에 섞임"}, "s5b": {"en": "one only", "ko": "하나만"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_3": ["s5b", 0], "t5_4": ["n5_src", -0.45], "t5_5": ["n5_src", 0.45]},
+          "notes": {"s5a": {"en": "mixed in HTML", "ko": "HTML에 섞임"}, "s5b": {"en": "f is replaced", "ko": "f가 사라짐"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_3": ["s5b", 0], "t5_4": ["s5c", -0.45], "t5_5": ["n5_src", 0.45]},
           "notes": {
-            "s5a": {"en": "in the tag", "ko": "태그 안에"},
-            "s5b": {"en": "one only", "ko": "하나만"},
+            "s5a": {"en": "mixed in HTML", "ko": "HTML에 섞임"},
+            "s5b": {"en": "f is replaced", "ko": "f가 사라짐"},
             "s5c": {"en": "many", "ko": "여러 개"}
+          }
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_3": ["s5b", 0], "t5_4": ["s5c", -0.45], "t5_5": ["s5c", 0.45]},
+          "notes": {
+            "s5a": {"en": "mixed in HTML", "ko": "HTML에 섞임"},
+            "s5b": {"en": "f is replaced", "ko": "f가 사라짐"},
+            "s5c": {"en": "both run", "ko": "둘 다 실행"}
           }
         }
       ]

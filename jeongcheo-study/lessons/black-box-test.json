@@ -28,11 +28,14 @@
     {"id": "nv", "label": {"en": "New version", "ko": "새 버전"}, "color": "blue", "x": -2, "y": 3.5},
     {"id": "cp", "label": {"en": "Compare", "ko": "비교"}, "color": "purple", "x": 1.5, "y": 3.5},
     {"id": "wh", "label": {"en": "White box", "ko": "화이트박스"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "bl", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8}
+    {"id": "bl", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8},
+    {"id": "n7_src", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
-    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
+    {"id": "t7_1", "label": "x = 5", "color": "orange"},
+    {"id": "t7_2", "label": "x = 5", "color": "green"}
   ],
   "steps": [
     {
@@ -195,10 +198,20 @@
       ],
       "key": {"en": "Path, loop, condition, data flow → white. The rest → black.", "ko": "경로, 루프, 조건, 데이터 흐름은 화이트박스, 나머지는 블랙박스"},
       "metrics": {"key": {"en": "Code / function", "ko": "코드 / 기능"}},
-      "show": ["wh", "bl"],
+      "show": ["wh", "bl", "n7_src"],
+      "flows": [{"from": "n7_src", "to": "wh", "color": "blue"}, {"from": "n7_src", "to": "bl", "color": "gray"}],
       "frames": [
-        {"notes": {"wh": {"en": "path, control", "ko": "경로, 제어 구조"}}},
-        {"notes": {"bl": {"en": "partition, boundary", "ko": "분할, 경계값"}}}
+        {"at": {"t7_1": ["n7_src", 0], "t7_2": ["n7_src", 0]}},
+        {
+          "at": {"t7_1": ["wh", 0], "t7_2": ["n7_src", 0]},
+          "notes": {"wh": {"en": "path, control", "ko": "경로, 제어 구조"}},
+          "labels": {"t7_1": "if → print"}
+        },
+        {
+          "at": {"t7_1": ["wh", 0], "t7_2": ["bl", 0]},
+          "notes": {"wh": {"en": "path, control", "ko": "경로, 제어 구조"}, "bl": {"en": "partition, boundary", "ko": "분할, 경계값"}},
+          "labels": {"t7_1": "if → print", "t7_2": {"en": "output 25", "ko": "출력 25"}}
+        }
       ]
     }
   ],

@@ -19,7 +19,13 @@
     {"id": "h4", "label": "H4", "color": "green"},
     {"id": "data", "label": "Data", "color": "orange"},
     {"id": "t2", "label": "T2", "color": "purple"},
-    {"id": "f", "label": "Frame", "color": "purple"}
+    {"id": "f", "label": "Frame", "color": "purple"},
+    {"id": "t2_1", "label": "Hello", "color": "orange"},
+    {"id": "t8_1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t8_2", "label": "H4", "color": "green"},
+    {"id": "t8_3", "label": "H3", "color": "blue"},
+    {"id": "t8_4", "label": "H2", "color": "purple"},
+    {"id": "t8_5", "label": "0110...", "color": "gray"}
   ],
   "steps": [
     {
@@ -32,8 +38,8 @@
           "ko": "ISO가 제정한 OSI 참조 모델은 통신 기능을 7개 계층으로 나눈다. 각 계층은 하위 계층의 서비스를 이용하고 상위 계층에 서비스를 제공한다."
         },
         {
-          "en": "From layer 7 down to 1: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
-          "ko": "7계층부터 1계층까지: 응용, 표현, 세션, 전송, 네트워크, 데이터 링크, 물리"
+          "en": "From layer 7 down to 1 :: Application, Presentation, Session, Transport, Network, Data Link, Physical.",
+          "ko": "7계층부터 1계층까지 :: 응용, 표현, 세션, 전송, 네트워크, 데이터 링크, 물리"
         }
       ],
       "key": {
@@ -62,7 +68,15 @@
       "key": {"en": "Application-layer protocols: HTTP, FTP, SMTP, Telnet, DNS.", "ko": "응용 계층 프로토콜: HTTP, FTP, SMTP, Telnet, DNS"},
       "metrics": {"layer": "7, 6, 5", "pdu": {"en": "Data, message", "ko": "데이터, 메시지"}},
       "show": ["s"],
-      "frames": [{"at": {"data": ["s", 3]}, "notes": {"s": {"en": "user data", "ko": "사용자 데이터"}}}]
+      "frames": [
+        {"at": {"t2_1": ["s", 0]}, "notes": {"s": {"en": "layer 7: application", "ko": "7계층 응용"}}},
+        {"at": {"t2_1": ["s", 1.0]}, "notes": {"s": {"en": "layer 6: encryption", "ko": "6계층 암호화"}}, "labels": {"t2_1": "x7$kq"}},
+        {
+          "at": {"t2_1": ["s", 2.0]},
+          "notes": {"s": {"en": "layer 5: sync point", "ko": "5계층 동기점"}},
+          "labels": {"t2_1": "x7$kq + SYN"}
+        }
+      ]
     },
     {
       "short": {"en": "L4", "ko": "4계층"},
@@ -201,7 +215,32 @@
       "metrics": {},
       "show": ["s", "r", "d"],
       "flows": [{"from": "s", "to": "r", "color": "orange"}, {"from": "r", "to": "d", "color": "orange"}],
-      "frames": [{"at": {"data": ["s", 3], "h4": ["s", 2], "h3": ["s", 1], "h2": ["s", 0], "t2": ["s", 4]}}]
+      "frames": [
+        {
+          "at": {"t8_1": ["s", 3.0], "t8_2": ["s", 2.0], "t8_5": ["s", 4.0]},
+          "notes": {"s": {"en": "4: segment", "ko": "4계층 세그먼트"}}
+        },
+        {
+          "at": {"t8_1": ["s", 3.0], "t8_2": ["s", 2.0], "t8_3": ["s", 1.0], "t8_5": ["s", 4.0]},
+          "notes": {"s": {"en": "3: packet", "ko": "3계층 패킷"}}
+        },
+        {
+          "at": {"t8_1": ["s", 3.0], "t8_2": ["s", 2.0], "t8_3": ["s", 1.0], "t8_4": ["s", 0], "t8_5": ["s", 4.0]},
+          "notes": {"s": {"en": "2: frame", "ko": "2계층 프레임"}}
+        },
+        {
+          "at": {"t8_1": ["s", 3.0], "t8_2": ["s", 2.0], "t8_3": ["s", 1.0], "t8_4": ["s", 0], "t8_5": ["s", 4.0]},
+          "notes": {"s": {"en": "2: frame", "ko": "2계층 프레임"}}
+        },
+        {
+          "at": {"t8_1": ["s", 3.0], "t8_2": ["s", 2.0], "t8_3": ["s", 1.0], "t8_4": ["s", 0], "t8_5": ["r", 0]},
+          "notes": {"s": {"en": "2: frame", "ko": "2계층 프레임"}}
+        },
+        {
+          "at": {"t8_1": ["s", 3.0], "t8_2": ["s", 2.0], "t8_3": ["s", 1.0], "t8_4": ["s", 0], "t8_5": ["d", 2]},
+          "notes": {"s": {"en": "2: frame", "ko": "2계층 프레임"}, "d": {"en": "1: bits", "ko": "1계층 비트"}}
+        }
+      ]
     }
   ],
   "quiz": [

@@ -16,32 +16,65 @@
     {"id": "s2b", "label": "DBMS", "color": "purple", "x": 0, "y": 0},
     {"id": "s2c", "label": {"en": "App 2", "ko": "응용 2"}, "color": "orange", "x": 0, "y": -3.4},
     {"id": "s2d", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 3.4, "y": 0},
-    {"id": "s3a", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": {"en": "Sharing", "ko": "데이터 공유"}, "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": {"en": "Security", "ko": "보안 유지"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": {"en": "Recovery", "ko": "백업, 복구"}, "color": "orange", "x": 3.8, "y": 1.5},
-    {"id": "s4a", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Cost", "ko": "비용"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": {"en": "Expert", "ko": "전문가"}, "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": {"en": "Complex", "ko": "복잡성"}, "color": "gray", "x": 3.8, "y": 1.5},
-    {"id": "s5a", "label": {"en": "Key-value", "ko": "키-값"}, "color": "red", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "Column", "ko": "컬럼 기반"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Document", "ko": "문서"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Graph", "ko": "그래프"}, "color": "purple", "x": 3.8, "y": 1.5},
-    {"id": "s6a", "label": "Oracle", "color": "red", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": "SQL Server", "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": "DB2", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": "SAP HANA", "color": "orange", "x": 3.8, "y": 1.5},
-    {"id": "s7a", "label": "MySQL", "color": "orange", "x": -3, "y": 1.5},
-    {"id": "s7b", "label": "PostgreSQL", "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s7c", "label": "SQLite", "color": "gray", "x": 0.4, "y": 4.2},
-    {"id": "s7d", "label": "MariaDB", "color": "green", "x": 3.8, "y": 1.5},
-    {"id": "s8a", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s8b", "label": {"en": "Performance", "ko": "성능, 확장성"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s8c", "label": {"en": "Cost", "ko": "비용"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s8d", "label": {"en": "Ecosystem", "ko": "생태계"}, "color": "green", "x": 3.8, "y": 1.5}
+    {"id": "s3a", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "s3b", "label": {"en": "Sharing", "ko": "데이터 공유"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s3c", "label": {"en": "Security", "ko": "보안 유지"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s3d", "label": {"en": "Recovery", "ko": "백업, 복구"}, "color": "orange", "x": 3.9, "y": 2},
+    {"id": "s4a", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Cost", "ko": "비용"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Expert", "ko": "전문가"}, "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": {"en": "Complex", "ko": "복잡성"}, "color": "gray", "x": 3.9, "y": 2},
+    {"id": "s5a", "label": {"en": "Key-value", "ko": "키-값"}, "color": "red", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": {"en": "Column", "ko": "컬럼 기반"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Document", "ko": "문서"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Graph", "ko": "그래프"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "s6a", "label": "Oracle", "color": "red", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": "SQL Server", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": "DB2", "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": "SAP HANA", "color": "orange", "x": 3.9, "y": 2},
+    {"id": "s7a", "label": "MySQL", "color": "orange", "x": -3.9, "y": 2},
+    {"id": "s7b", "label": "PostgreSQL", "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s7c", "label": "SQLite", "color": "gray", "x": 1.3, "y": 2},
+    {"id": "s7d", "label": "MariaDB", "color": "green", "x": 3.9, "y": 2},
+    {"id": "s8a", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s8b", "label": {"en": "Performance", "ko": "성능, 확장성"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s8c", "label": {"en": "Cost", "ko": "비용"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s8d", "label": {"en": "Ecosystem", "ko": "생태계"}, "color": "green", "x": 3.9, "y": 2},
+    {"id": "n3_src", "label": "DBMS", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n4_src", "label": {"en": "One DBMS", "ko": "한곳에 모은 DB"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n5_src", "label": {"en": "Kim's data", "ko": "김민수 데이터"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n6_src", "label": {"en": "Company", "ko": "기업"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n7_src", "label": {"en": "My project", "ko": "내 프로젝트"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n8_src", "label": {"en": "Which DBMS?", "ko": "어떤 DBMS?"}, "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "8 → 10 digits", "ko": "8자리 → 10자리"}, "color": "red"},
+    {"id": "t3_1", "label": {"en": "2 copies", "ko": "2벌"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "orders", "ko": "주문"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "no permission", "ko": "권한 없음"}, "color": "red"},
+    {"id": "t3_4", "label": {"en": "copy", "ko": "사본"}, "color": "blue"},
+    {"id": "t4_1", "label": {"en": "stops", "ko": "멈춤"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "license", "ko": "라이선스"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "hiring", "ko": "채용"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "grows", "ko": "규모 증가"}, "color": "purple"},
+    {"id": "t5_1", "label": {"en": "key", "ko": "키"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "key", "ko": "키"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "key", "ko": "키"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "friend", "ko": "친구"}, "color": "purple"},
+    {"id": "t6_1", "label": {"en": "group-wide", "ko": "전사 업무"}, "color": "red"},
+    {"id": "t6_2", "label": {"en": "sales report", "ko": "매출 보고"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "bank transfer", "ko": "은행 이체"}, "color": "blue"},
+    {"id": "t6_4", "label": {"en": "live data", "ko": "실시간 자료"}, "color": "purple"},
+    {"id": "t7_1", "label": {"en": "website", "ko": "웹사이트"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "complex query", "ko": "복잡한 질의"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "phone app", "ko": "휴대폰 앱"}, "color": "blue"},
+    {"id": "t7_4", "label": {"en": "from MySQL", "ko": "MySQL에서 이전"}, "color": "purple"},
+    {"id": "t8_1", "label": {"en": "features", "ko": "기능"}, "color": "orange"},
+    {"id": "t8_2", "label": {"en": "10x users", "ko": "사용자 10배"}, "color": "green"},
+    {"id": "t8_3", "label": {"en": "5-year cost", "ko": "5년 비용"}, "color": "red"},
+    {"id": "t8_4", "label": {"en": "problem", "ko": "문제 발생"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "File system", "ko": "파일 시스템"},
@@ -57,9 +90,14 @@
       "key": {"en": "Dependency and duplication", "ko": "종속성과 중복성"},
       "metrics": {"key": {"en": "Dependency", "ko": "종속성"}},
       "show": ["s1a", "s1b"],
+      "flows": [{"from": "s1b", "to": "s1a", "color": "blue"}],
       "frames": [
-        {"notes": {"s1a": {"en": "must change", "ko": "수정 필요"}}},
-        {"notes": {"s1a": {"en": "must change", "ko": "수정 필요"}, "s1b": {"en": "format changed", "ko": "형식 변경"}}}
+        {"at": {"t1_1": ["s1b", 0]}},
+        {
+          "at": {"t1_1": ["s1a", 0]},
+          "notes": {"s1a": {"en": "must change", "ko": "수정 필요"}, "s1b": {"en": "format changed", "ko": "형식 변경"}},
+          "labels": {"t1_1": {"en": "must be fixed too", "ko": "함께 고쳐야 함"}}
+        }
       ]
     },
     {
@@ -106,23 +144,51 @@
       ],
       "key": {"en": "No duplicates, consistent, shared, secure", "ko": "중복 제거, 일관성, 공유, 보안"},
       "metrics": {"key": {"en": "Advantages", "ko": "장점"}},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["s3a", "s3b", "s3c", "s3d", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "green"},
+        {"from": "n3_src", "to": "s3b", "color": "blue"},
+        {"from": "n3_src", "to": "s3c", "color": "red"},
+        {"from": "n3_src", "to": "s3d", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "no duplicate", "ko": "중복 제거"}}},
-        {"notes": {"s3a": {"en": "no duplicate", "ko": "중복 제거"}, "s3b": {"en": "many apps", "ko": "여러 응용"}}},
+        {"at": {"t3_1": ["n3_src", -1.12], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]}},
         {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"s3a": {"en": "no duplicate", "ko": "중복 제거"}},
+          "labels": {"t3_1": {"en": "1 copy", "ko": "1벌"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"s3a": {"en": "no duplicate", "ko": "중복 제거"}, "s3b": {"en": "many apps", "ko": "여러 응용"}},
+          "labels": {"t3_1": {"en": "1 copy", "ko": "1벌"}, "t3_2": {"en": "3 apps read it", "ko": "앱 3개가 사용"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["n3_src", 1.12]},
           "notes": {
             "s3a": {"en": "no duplicate", "ko": "중복 제거"},
             "s3b": {"en": "many apps", "ko": "여러 응용"},
             "s3c": {"en": "permission", "ko": "권한"}
+          },
+          "labels": {
+            "t3_1": {"en": "1 copy", "ko": "1벌"},
+            "t3_2": {"en": "3 apps read it", "ko": "앱 3개가 사용"},
+            "t3_3": {"en": "blocked", "ko": "막음"}
           }
         },
         {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
           "notes": {
             "s3a": {"en": "no duplicate", "ko": "중복 제거"},
             "s3b": {"en": "many apps", "ko": "여러 응용"},
             "s3c": {"en": "permission", "ko": "권한"},
             "s3d": {"en": "reliable", "ko": "신뢰성"}
+          },
+          "labels": {
+            "t3_1": {"en": "1 copy", "ko": "1벌"},
+            "t3_2": {"en": "3 apps read it", "ko": "앱 3개가 사용"},
+            "t3_3": {"en": "blocked", "ko": "막음"},
+            "t3_4": {"en": "restored", "ko": "복구됨"}
           }
         }
       ]
@@ -140,12 +206,48 @@
       ],
       "key": {"en": "Central = single point of failure", "ko": "중앙 집중 = 장애에 취약"},
       "metrics": {"key": {"en": "Disadvantages", "ko": "단점"}},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "red"},
+        {"from": "n4_src", "to": "s4b", "color": "orange"},
+        {"from": "n4_src", "to": "s4c", "color": "purple"},
+        {"from": "n4_src", "to": "s4d", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}}},
-        {"notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}, "s4b": {"en": "license", "ko": "라이선스"}}},
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
         {
-          "notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}, "s4b": {"en": "license", "ko": "라이선스"}, "s4c": {"en": "few", "ko": "부족"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}},
+          "labels": {"t4_1": {"en": "all apps stop", "ko": "모든 앱이 멈춤"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}, "s4b": {"en": "license", "ko": "라이선스"}},
+          "labels": {"t4_1": {"en": "all apps stop", "ko": "모든 앱이 멈춤"}, "t4_2": {"en": "yearly cost", "ko": "해마다 비용"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "affects all", "ko": "전체 영향"}, "s4b": {"en": "license", "ko": "라이선스"}, "s4c": {"en": "few", "ko": "부족"}},
+          "labels": {
+            "t4_1": {"en": "all apps stop", "ko": "모든 앱이 멈춤"},
+            "t4_2": {"en": "yearly cost", "ko": "해마다 비용"},
+            "t4_3": {"en": "hard to find", "ko": "구하기 어려움"}
+          }
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
+          "notes": {
+            "s4a": {"en": "affects all", "ko": "전체 영향"},
+            "s4b": {"en": "license", "ko": "라이선스"},
+            "s4c": {"en": "few", "ko": "부족"},
+            "s4d": {"en": "many parts", "ko": "많은 구성 요소"}
+          },
+          "labels": {
+            "t4_1": {"en": "all apps stop", "ko": "모든 앱이 멈춤"},
+            "t4_2": {"en": "yearly cost", "ko": "해마다 비용"},
+            "t4_3": {"en": "hard to find", "ko": "구하기 어려움"},
+            "t4_4": {"en": "slower", "ko": "느려짐"}
+          }
         }
       ]
     },
@@ -165,12 +267,44 @@
       ],
       "key": {"en": "Match the type and the product", "ko": "유형과 제품을 짝지어 기억"},
       "metrics": {"key": "NoSQL"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "red"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "green"},
+        {"from": "n5_src", "to": "s5d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s5a": "Redis"}},
-        {"notes": {"s5a": "Redis", "s5b": "Cassandra"}},
-        {"notes": {"s5a": "Redis", "s5b": "Cassandra", "s5c": "MongoDB"}},
-        {"notes": {"s5a": "Redis", "s5b": "Cassandra", "s5c": "MongoDB", "s5d": "Neo4j"}}
+        {"at": {"t5_1": ["n5_src", -0.45], "t5_2": ["n5_src", -0.45], "t5_3": ["n5_src", -0.45], "t5_4": ["n5_src", 0.45]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.45], "t5_3": ["n5_src", -0.45], "t5_4": ["n5_src", 0.45]},
+          "notes": {"s5a": "Redis"},
+          "labels": {"t5_1": {"en": "u1 → Kim", "ko": "u1 → 김민수"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", -0.45], "t5_4": ["n5_src", 0.45]},
+          "notes": {"s5a": "Redis", "s5b": "Cassandra"},
+          "labels": {"t5_1": {"en": "u1 → Kim", "ko": "u1 → 김민수"}, "t5_2": {"en": "u1 → name, age", "ko": "u1 → 이름, 나이"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 0.45]},
+          "notes": {"s5a": "Redis", "s5b": "Cassandra", "s5c": "MongoDB"},
+          "labels": {
+            "t5_1": {"en": "u1 → Kim", "ko": "u1 → 김민수"},
+            "t5_2": {"en": "u1 → name, age", "ko": "u1 → 이름, 나이"},
+            "t5_3": {"en": "u1 → document", "ko": "u1 → 문서"}
+          }
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
+          "notes": {"s5a": "Redis", "s5b": "Cassandra", "s5c": "MongoDB", "s5d": "Neo4j"},
+          "labels": {
+            "t5_1": {"en": "u1 → Kim", "ko": "u1 → 김민수"},
+            "t5_2": {"en": "u1 → name, age", "ko": "u1 → 이름, 나이"},
+            "t5_3": {"en": "u1 → document", "ko": "u1 → 문서"},
+            "t5_4": {"en": "Kim → Lee", "ko": "김민수 → 이서연"}
+          }
+        }
       ]
     },
     {
@@ -189,23 +323,51 @@
       ],
       "key": {"en": "SAP HANA = in-memory", "ko": "SAP HANA = 인메모리"},
       "metrics": {"key": {"en": "Commercial", "ko": "상용"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "red"},
+        {"from": "n6_src", "to": "s6b", "color": "blue"},
+        {"from": "n6_src", "to": "s6c", "color": "purple"},
+        {"from": "n6_src", "to": "s6d", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "large scale", "ko": "대규모"}}},
-        {"notes": {"s6a": {"en": "large scale", "ko": "대규모"}, "s6b": {"en": "business", "ko": "기업 분석"}}},
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "large scale", "ko": "대규모"}},
+          "labels": {"t6_1": {"en": "large scale", "ko": "대규모 처리"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"s6a": {"en": "large scale", "ko": "대규모"}, "s6b": {"en": "business", "ko": "기업 분석"}},
+          "labels": {"t6_1": {"en": "large scale", "ko": "대규모 처리"}, "t6_2": {"en": "analysis", "ko": "분석"}}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["n6_src", 1.12]},
           "notes": {
             "s6a": {"en": "large scale", "ko": "대규모"},
             "s6b": {"en": "business", "ko": "기업 분석"},
             "s6c": {"en": "transactions", "ko": "트랜잭션"}
+          },
+          "labels": {
+            "t6_1": {"en": "large scale", "ko": "대규모 처리"},
+            "t6_2": {"en": "analysis", "ko": "분석"},
+            "t6_3": {"en": "many at once", "ko": "대량 거래"}
           }
         },
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
           "notes": {
             "s6a": {"en": "large scale", "ko": "대규모"},
             "s6b": {"en": "business", "ko": "기업 분석"},
             "s6c": {"en": "transactions", "ko": "트랜잭션"},
             "s6d": {"en": "in-memory", "ko": "인메모리"}
+          },
+          "labels": {
+            "t6_1": {"en": "large scale", "ko": "대규모 처리"},
+            "t6_2": {"en": "analysis", "ko": "분석"},
+            "t6_3": {"en": "many at once", "ko": "대량 거래"},
+            "t6_4": {"en": "in memory", "ko": "메모리에서"}
           }
         }
       ]
@@ -226,18 +388,37 @@
       ],
       "key": {"en": "No server needed: SQLite", "ko": "서버가 필요 없는 것은 SQLite"},
       "metrics": {"key": {"en": "Open source", "ko": "오픈소스"}},
-      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "show": ["s7a", "s7b", "s7c", "s7d", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "s7a", "color": "orange"},
+        {"from": "n7_src", "to": "s7b", "color": "blue"},
+        {"from": "n7_src", "to": "s7c", "color": "gray"},
+        {"from": "n7_src", "to": "s7d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "web", "ko": "웹"}}},
-        {"notes": {"s7a": {"en": "web", "ko": "웹"}, "s7b": {"en": "advanced", "ko": "고급 기능"}}},
-        {"notes": {"s7a": {"en": "web", "ko": "웹"}, "s7b": {"en": "advanced", "ko": "고급 기능"}, "s7c": {"en": "light", "ko": "경량"}}},
+        {"at": {"t7_1": ["n7_src", -1.12], "t7_2": ["n7_src", -0.38], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", 1.12]}},
         {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["n7_src", -0.38], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", 1.12]},
+          "notes": {"s7a": {"en": "web", "ko": "웹"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["n7_src", 0.38], "t7_4": ["n7_src", 1.12]},
+          "notes": {"s7a": {"en": "web", "ko": "웹"}, "s7b": {"en": "advanced", "ko": "고급 기능"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["n7_src", 1.12]},
+          "notes": {"s7a": {"en": "web", "ko": "웹"}, "s7b": {"en": "advanced", "ko": "고급 기능"}, "s7c": {"en": "light", "ko": "경량"}},
+          "labels": {"t7_3": {"en": "no server", "ko": "서버 없이"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["s7d", 0]},
           "notes": {
             "s7a": {"en": "web", "ko": "웹"},
             "s7b": {"en": "advanced", "ko": "고급 기능"},
             "s7c": {"en": "light", "ko": "경량"},
             "s7d": {"en": "compatible", "ko": "MySQL 호환"}
-          }
+          },
+          "labels": {"t7_3": {"en": "no server", "ko": "서버 없이"}, "t7_4": {"en": "works as is", "ko": "그대로 동작"}}
         }
       ]
     },
@@ -257,19 +438,47 @@
       ],
       "key": {"en": "The most expensive is not the best", "ko": "비싸다고 좋은 것은 아니다"},
       "metrics": {"key": {"en": "Selection", "ko": "선정"}},
-      "show": ["s8a", "s8b", "s8c", "s8d"],
+      "show": ["s8a", "s8b", "s8c", "s8d", "n8_src"],
+      "flows": [
+        {"from": "n8_src", "to": "s8a", "color": "blue"},
+        {"from": "n8_src", "to": "s8b", "color": "orange"},
+        {"from": "n8_src", "to": "s8c", "color": "red"},
+        {"from": "n8_src", "to": "s8d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s8a": {"en": "met?", "ko": "충족"}}},
-        {"notes": {"s8a": {"en": "met?", "ko": "충족"}, "s8b": {"en": "growth", "ko": "증가 대비"}}},
+        {"at": {"t8_1": ["n8_src", -1.12], "t8_2": ["n8_src", -0.38], "t8_3": ["n8_src", 0.38], "t8_4": ["n8_src", 1.12]}},
         {
-          "notes": {"s8a": {"en": "met?", "ko": "충족"}, "s8b": {"en": "growth", "ko": "증가 대비"}, "s8c": {"en": "license", "ko": "라이선스"}}
+          "at": {"t8_1": ["s8a", 0], "t8_2": ["n8_src", -0.38], "t8_3": ["n8_src", 0.38], "t8_4": ["n8_src", 1.12]},
+          "notes": {"s8a": {"en": "met?", "ko": "충족"}},
+          "labels": {"t8_1": {"en": "all there", "ko": "모두 있음"}}
         },
         {
+          "at": {"t8_1": ["s8a", 0], "t8_2": ["s8b", 0], "t8_3": ["n8_src", 0.38], "t8_4": ["n8_src", 1.12]},
+          "notes": {"s8a": {"en": "met?", "ko": "충족"}, "s8b": {"en": "growth", "ko": "증가 대비"}},
+          "labels": {"t8_1": {"en": "all there", "ko": "모두 있음"}, "t8_2": {"en": "keeps up", "ko": "견딤"}}
+        },
+        {
+          "at": {"t8_1": ["s8a", 0], "t8_2": ["s8b", 0], "t8_3": ["s8c", 0], "t8_4": ["n8_src", 1.12]},
+          "notes": {"s8a": {"en": "met?", "ko": "충족"}, "s8b": {"en": "growth", "ko": "증가 대비"}, "s8c": {"en": "license", "ko": "라이선스"}},
+          "labels": {
+            "t8_1": {"en": "all there", "ko": "모두 있음"},
+            "t8_2": {"en": "keeps up", "ko": "견딤"},
+            "t8_3": {"en": "in budget", "ko": "예산 안"}
+          }
+        },
+        {
+          "at": {"t8_1": ["s8a", 0], "t8_2": ["s8b", 0], "t8_3": ["s8c", 0], "t8_4": ["s8d", 0]},
           "notes": {
             "s8a": {"en": "met?", "ko": "충족"},
             "s8b": {"en": "growth", "ko": "증가 대비"},
             "s8c": {"en": "license", "ko": "라이선스"},
             "s8d": {"en": "community", "ko": "커뮤니티"}
+          },
+          "labels": {
+            "t8_1": {"en": "all there", "ko": "모두 있음"},
+            "t8_2": {"en": "keeps up", "ko": "견딤"},
+            "t8_3": {"en": "in budget", "ko": "예산 안"},
+            "t8_4": {"en": "answers exist", "ko": "답을 찾기 쉬움"}
           }
         }
       ]

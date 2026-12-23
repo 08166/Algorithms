@@ -40,7 +40,16 @@
   "tokens": [
     {"id": "m", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
     {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
-    {"id": "c", "label": {"en": "control", "ko": "제어"}, "color": "orange"}
+    {"id": "c", "label": {"en": "control", "ko": "제어"}, "color": "orange"},
+    {"id": "t4_1", "label": "new", "color": "orange"},
+    {"id": "t4_2", "label": "new", "color": "green"},
+    {"id": "t4_3", "label": "new", "color": "blue"},
+    {"id": "t6_1", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
+    {"id": "t6_3", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
+    {"id": "t6_4", "label": {"en": "object", "ko": "객체"}, "color": "green"},
+    {"id": "t6_5", "label": {"en": "object", "ko": "객체"}, "color": "green"},
+    {"id": "t6_6", "label": {"en": "object", "ko": "객체"}, "color": "green"}
   ],
   "steps": [
     {
@@ -154,10 +163,26 @@
         {"from": "cl", "to": "o3", "color": "purple"}
       ],
       "frames": [
-        {"notes": {"cl": "balance, deposit()"}},
-        {"notes": {"o1": "balance 100"}},
-        {"notes": {"o1": "balance 100", "o2": "balance 500"}},
-        {"notes": {"o1": "balance 100", "o2": "balance 500", "o3": "balance 0"}}
+        {"at": {"t4_1": ["cl", 0], "t4_2": ["cl", 0], "t4_3": ["cl", 0]}},
+        {
+          "at": {"t4_1": ["o1", 0], "t4_2": ["cl", 0], "t4_3": ["cl", 0]},
+          "notes": {"o1": "balance 100"},
+          "labels": {"t4_1": {"en": "balance 100", "ko": "잔액 100"}}
+        },
+        {
+          "at": {"t4_1": ["o1", 0], "t4_2": ["o2", 0], "t4_3": ["cl", 0]},
+          "notes": {"o1": "balance 100", "o2": "balance 500"},
+          "labels": {"t4_1": {"en": "balance 100", "ko": "잔액 100"}, "t4_2": {"en": "balance 500", "ko": "잔액 500"}}
+        },
+        {
+          "at": {"t4_1": ["o1", 0], "t4_2": ["o2", 0], "t4_3": ["o3", 0]},
+          "notes": {"o1": "balance 100", "o2": "balance 500", "o3": "balance 0", "cl": "balance, deposit()"},
+          "labels": {
+            "t4_1": {"en": "balance 100", "ko": "잔액 100"},
+            "t4_2": {"en": "balance 500", "ko": "잔액 500"},
+            "t4_3": {"en": "balance 0", "ko": "잔액 0"}
+          }
+        }
       ]
     },
     {
@@ -210,12 +235,36 @@
         {"from": "big", "to": "p3", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"big": {"en": "divide", "ko": "분할"}}},
         {
+          "at": {
+            "t6_1": ["big", 0],
+            "t6_2": ["big", 0],
+            "t6_3": ["big", 0],
+            "t6_4": ["p1", -0.9],
+            "t6_5": ["p2", -0.9],
+            "t6_6": ["p3", -0.9]
+          }
+        },
+        {
+          "at": {
+            "t6_1": ["p1", 0],
+            "t6_2": ["p2", 0],
+            "t6_3": ["p3", 0],
+            "t6_4": ["p1", -0.9],
+            "t6_5": ["p2", -0.9],
+            "t6_6": ["p3", -0.9]
+          },
           "notes": {"p1": {"en": "function", "ko": "기능"}, "p2": {"en": "function", "ko": "기능"}, "p3": {"en": "function", "ko": "기능"}}
         },
-        {"notes": {"p1": {"en": "object", "ko": "객체"}, "p2": {"en": "object", "ko": "객체"}, "p3": {"en": "object", "ko": "객체"}}},
-        {"notes": {"big": {"en": "combine", "ko": "조합"}}}
+        {
+          "at": {"t6_1": ["p1", 0], "t6_2": ["p2", 0], "t6_3": ["p3", 0], "t6_4": ["big", 0], "t6_5": ["big", 0], "t6_6": ["big", 0]},
+          "notes": {
+            "p1": {"en": "function", "ko": "기능"},
+            "p2": {"en": "function", "ko": "기능"},
+            "p3": {"en": "function", "ko": "기능"},
+            "big": {"en": "combine", "ko": "조합"}
+          }
+        }
       ]
     }
   ],

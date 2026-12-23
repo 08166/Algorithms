@@ -34,11 +34,24 @@
     {"id": "cr", "label": {"en": "Change request", "ko": "변경 요청"}, "color": "red", "x": -4, "y": 2},
     {"id": "im", "label": {"en": "Impact", "ko": "영향 분석"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "ap", "label": {"en": "Approval", "ko": "승인"}, "color": "blue", "x": 1.6, "y": 2},
-    {"id": "up", "label": {"en": "Update", "ko": "반영"}, "color": "green", "x": 4.4, "y": 2}
+    {"id": "up", "label": {"en": "Update", "ko": "반영"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "n8_src", "label": {"en": "Withdraw money", "ko": "출금 규칙"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "r", "label": {"en": "request", "ko": "요구"}, "color": "orange"},
-    {"id": "d", "label": {"en": "document", "ko": "문서"}, "color": "green"}
+    {"id": "d", "label": {"en": "document", "ko": "문서"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "how fast?", "ko": "얼마나 빨리?"}, "color": "green"},
+    {"id": "t3_1", "label": {"en": "I want to search", "ko": "검색하고 싶다"}, "color": "orange"},
+    {"id": "t5_1", "label": {"en": "customer", "ko": "고객"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "100 people", "ko": "100명"}, "color": "green"},
+    {"id": "t6_1", "label": {"en": "search", "ko": "검색"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "search", "ko": "검색"}, "color": "red"},
+    {"id": "t6_3", "label": {"en": "sort", "ko": "정렬"}, "color": "green"},
+    {"id": "t7_1", "label": {"en": "search, sort", "ko": "검색, 정렬"}, "color": "orange"},
+    {"id": "t8_1", "label": {"en": "rule", "ko": "규칙"}, "color": "orange"},
+    {"id": "t8_2", "label": {"en": "rule", "ko": "규칙"}, "color": "green"},
+    {"id": "t9_1", "label": {"en": "design", "ko": "설계서"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -84,8 +97,17 @@
       "show": ["rq", "fn", "nf"],
       "flows": [{"from": "rq", "to": "fn", "color": "blue"}, {"from": "rq", "to": "nf", "color": "orange"}],
       "frames": [
-        {"notes": {"fn": {"en": "order a product", "ko": "상품 주문"}}},
-        {"notes": {"nf": {"en": "within 2 seconds", "ko": "2초 이내 응답"}}}
+        {"at": {"t2_1": ["rq", -0.45], "t2_2": ["rq", 0.45]}},
+        {
+          "at": {"t2_1": ["fn", 0], "t2_2": ["rq", 0.45]},
+          "notes": {"fn": {"en": "order a product", "ko": "상품 주문"}},
+          "labels": {"t2_1": {"en": "order saved", "ko": "주문 저장"}}
+        },
+        {
+          "at": {"t2_1": ["fn", 0], "t2_2": ["nf", 0]},
+          "notes": {"fn": {"en": "order a product", "ko": "상품 주문"}, "nf": {"en": "within 2 seconds", "ko": "2초 이내 응답"}},
+          "labels": {"t2_1": {"en": "order saved", "ko": "주문 저장"}, "t2_2": {"en": "2 s", "ko": "2초"}}
+        }
       ]
     },
     {
@@ -107,8 +129,12 @@
       "show": ["ur", "sr"],
       "flows": [{"from": "ur", "to": "sr", "color": "green"}],
       "frames": [
-        {"notes": {"ur": {"en": "I want to search", "ko": "검색하고 싶다"}}},
-        {"notes": {"sr": {"en": "results in 2 seconds", "ko": "2초 안에 결과 출력"}}}
+        {"at": {"t3_1": ["ur", 0]}},
+        {
+          "at": {"t3_1": ["sr", 0]},
+          "notes": {"sr": {"en": "results in 2 seconds", "ko": "2초 안에 결과 출력"}, "ur": {"en": "I want to search", "ko": "검색하고 싶다"}},
+          "labels": {"t3_1": {"en": "results in 2 s", "ko": "2초 안에 결과"}}
+        }
       ]
     },
     {
@@ -149,8 +175,8 @@
           "ko": "해결할 문제를 이해하고, 요구가 어디에서 나오며 어떻게 모을지 정한다. 이해관계자도 이때 식별한다."
         },
         {
-          "en": "Techniques: interview, survey, workshop, brainstorming, scenario, storyboard, prototyping, use case, benchmarking, RFP.",
-          "ko": "기법: 인터뷰, 설문, 워크숍, 브레인스토밍, 시나리오, 스토리보드, 프로토타이핑, 유스케이스, 벤치마킹, 제안요청서(RFP)."
+          "en": "Techniques :: interview, survey, workshop, brainstorming, scenario, storyboard, prototyping, use case, benchmarking, RFP.",
+          "ko": "기법 :: 인터뷰, 설문, 워크숍, 브레인스토밍, 시나리오, 스토리보드, 프로토타이핑, 유스케이스, 벤치마킹, 제안요청서(RFP)."
         }
       ],
       "key": {
@@ -165,9 +191,17 @@
         {"from": "s", "to": "v", "color": "purple"}
       ],
       "frames": [
-        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "interview", "ko": "인터뷰"}}},
-        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "survey", "ko": "설문"}}},
-        {"at": {"r": ["e", 0]}, "notes": {"e": {"en": "brainstorming", "ko": "브레인스토밍"}}}
+        {},
+        {
+          "at": {"t5_1": ["e", -0.45]},
+          "notes": {"e": {"en": "interview", "ko": "인터뷰"}},
+          "labels": {"t5_1": {"en": "wants search", "ko": "검색 원함"}}
+        },
+        {
+          "at": {"t5_1": ["e", -0.45], "t5_2": ["e", 0.45]},
+          "notes": {"e": {"en": "survey", "ko": "설문"}},
+          "labels": {"t5_1": {"en": "wants search", "ko": "검색 원함"}, "t5_2": {"en": "wants sort", "ko": "정렬 원함"}}
+        }
       ]
     },
     {
@@ -193,8 +227,17 @@
         {"from": "s", "to": "v", "color": "purple"}
       ],
       "frames": [
-        {"at": {"r": ["a", 0]}, "notes": {"a": {"en": "duplicate found", "ko": "중복 발견"}}},
-        {"at": {"r": ["a", 0]}, "notes": {"a": {"en": "scope fixed", "ko": "범위 확정"}}}
+        {"at": {"t6_1": ["e", -0.45], "t6_2": ["e", -0.45], "t6_3": ["e", 0.45]}},
+        {
+          "at": {"t6_1": ["a", -0.45], "t6_2": ["e", -0.45], "t6_3": ["e", 0.45]},
+          "notes": {"a": {"en": "3 requests come in", "ko": "요구 3개"}}
+        },
+        {
+          "at": {"t6_1": ["a", -0.45], "t6_2": ["a", 0.45], "t6_3": ["e", 0.45]},
+          "notes": {"a": {"en": "duplicate found", "ko": "중복 발견"}},
+          "labels": {"t6_2": {"en": "duplicate", "ko": "중복"}}
+        },
+        {"at": {"t6_1": ["a", -0.45], "t6_3": ["a", 0.45]}, "notes": {"a": {"en": "scope fixed", "ko": "범위 확정"}}}
       ]
     },
     {
@@ -220,8 +263,12 @@
         {"from": "s", "to": "v", "color": "purple"}
       ],
       "frames": [
-        {"at": {"d": ["s", 0]}, "notes": {"s": {"en": "one meaning only", "ko": "한 가지로만 해석"}}},
-        {"at": {"d": ["s", 0]}, "notes": {"s": {"en": "source is traceable", "ko": "출처 추적 가능"}}}
+        {"at": {"t7_1": ["a", 0]}},
+        {
+          "at": {"t7_1": ["s", 0]},
+          "notes": {"s": {"en": "one meaning, traceable", "ko": "한 가지 뜻, 추적 가능"}},
+          "labels": {"t7_1": "R-01, R-02"}
+        }
       ]
     },
     {
@@ -240,8 +287,21 @@
       ],
       "key": {"en": "Formal: mathematics. Informal: natural language.", "ko": "정형은 수학, 비정형은 자연어"},
       "metrics": {"key": {"en": "Math / language", "ko": "수학 / 자연어"}},
-      "show": ["fo", "inf"],
-      "frames": [{"notes": {"fo": "Z, VDM, Petri-Net"}}, {"notes": {"inf": {"en": "decision table, use case", "ko": "의사결정표, 유스케이스"}}}]
+      "show": ["fo", "inf", "n8_src"],
+      "flows": [{"from": "n8_src", "to": "fo", "color": "purple"}, {"from": "n8_src", "to": "inf", "color": "green"}],
+      "frames": [
+        {"at": {"t8_1": ["n8_src", 0], "t8_2": ["n8_src", 2]}},
+        {
+          "at": {"t8_1": ["fo", 0], "t8_2": ["n8_src", 2]},
+          "notes": {"fo": {"en": "exact, hard to read", "ko": "정확, 읽기 어려움"}},
+          "labels": {"t8_1": {"en": "x ≤ balance", "ko": "x ≤ 잔액"}}
+        },
+        {
+          "at": {"t8_1": ["fo", 0], "t8_2": ["inf", 0]},
+          "notes": {"fo": {"en": "exact, hard to read", "ko": "정확, 읽기 어려움"}, "inf": {"en": "easy, may be vague", "ko": "쉬움, 모호할 수 있음"}},
+          "labels": {"t8_1": {"en": "x ≤ balance", "ko": "x ≤ 잔액"}, "t8_2": {"en": "up to the balance", "ko": "잔액까지 출금"}}
+        }
+      ]
     },
     {
       "short": {"en": "V and V", "ko": "검증, 확인"},
@@ -262,8 +322,16 @@
       "show": ["ve", "va"],
       "flows": [{"from": "ve", "to": "va", "color": "blue"}],
       "frames": [
-        {"notes": {"ve": {"en": "design review, inspection", "ko": "설계서 검토, 인스펙션"}}},
-        {"notes": {"va": {"en": "acceptance test", "ko": "인수 테스트"}}}
+        {
+          "at": {"t9_1": ["ve", 0]},
+          "notes": {"ve": {"en": "every stage", "ko": "단계마다"}},
+          "labels": {"t9_1": {"en": "matches the spec?", "ko": "명세와 같나?"}}
+        },
+        {
+          "at": {"t9_1": ["va", 0]},
+          "notes": {"ve": {"en": "every stage", "ko": "단계마다"}, "va": {"en": "at the end, with users", "ko": "마지막에 사용자와"}},
+          "labels": {"t9_1": {"en": "what the user wants?", "ko": "원한 것인가?"}}
+        }
       ]
     },
     {

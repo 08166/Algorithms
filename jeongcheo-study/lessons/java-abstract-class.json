@@ -22,9 +22,24 @@
     {"id": "v2", "label": "Square(3)", "color": "blue", "x": 0, "y": 1.8},
     {"id": "v3", "label": "s.area()", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "i1", "label": "abstract class", "color": "purple", "x": -2.4, "y": 1.8},
-    {"id": "i2", "label": "interface", "color": "orange", "x": 2.4, "y": 1.8}
+    {"id": "i2", "label": "interface", "color": "orange", "x": 2.4, "y": 1.8},
+    {"id": "n2_src", "label": {"en": "Call", "ko": "호출"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_c1", "label": "class A", "color": "blue", "x": -4.0, "y": 6.0},
+    {"id": "n5_c2", "label": "class B", "color": "blue", "x": 4.0, "y": 6.0}
   ],
-  "tokens": [{"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t1_1", "label": "new Shape()", "color": "red"},
+    {"id": "t1_2", "label": {"en": "name, area()", "ko": "이름, area()"}, "color": "orange"},
+    {"id": "t1_3", "label": {"en": "name, area()", "ko": "이름, area()"}, "color": "green"},
+    {"id": "t2_1", "label": "area()", "color": "orange"},
+    {"id": "t2_2", "label": "name()", "color": "orange"},
+    {"id": "t3_1", "label": "area();", "color": "orange"},
+    {"id": "t3_2", "label": "area();", "color": "red"},
+    {"id": "t5_1", "label": "Shape", "color": "orange"},
+    {"id": "t5_2", "label": "Run", "color": "green"},
+    {"id": "t5_3", "label": "Fly", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -44,7 +59,24 @@
       "metrics": {"key": "abstract"},
       "show": ["a0", "a1", "a2"],
       "flows": [{"from": "a0", "to": "a1", "color": "green"}, {"from": "a0", "to": "a2", "color": "blue"}],
-      "frames": [{"notes": {"a0": {"en": "no new", "ko": "new 불가"}}}, {"notes": {"a1": "new OK"}}, {"notes": {"a2": "new OK"}}]
+      "frames": [
+        {"at": {"t1_3": ["a0", -0.9]}},
+        {
+          "at": {"t1_1": ["a0", 0], "t1_3": ["a0", -0.9]},
+          "notes": {"a0": {"en": "no new", "ko": "new 불가"}},
+          "labels": {"t1_1": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t1_1": ["a0", 0], "t1_2": ["a0", -0.9], "t1_3": ["a0", -0.9]},
+          "notes": {"a0": {"en": "no new", "ko": "new 불가"}},
+          "labels": {"t1_1": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t1_1": ["a0", 0], "t1_2": ["a1", 0], "t1_3": ["a2", 0]},
+          "notes": {"a0": {"en": "no new", "ko": "new 불가"}, "a1": "new OK", "a2": "new OK"},
+          "labels": {"t1_1": {"en": "error", "ko": "오류"}, "t1_2": "new Circle()", "t1_3": "new Square()"}
+        }
+      ]
     },
     {
       "short": {"en": "Method", "ko": "추상 메서드"},
@@ -62,8 +94,21 @@
       ],
       "key": {"en": "An abstract class may have no abstract method.", "ko": "추상 메서드가 없는 추상 클래스도 가능하다"},
       "metrics": {"k": {"en": "Body", "ko": "본문"}},
-      "show": ["p1", "p2"],
-      "frames": [{"notes": {"p1": "area();"}}, {"notes": {"p1": "area();", "p2": "name() { … }"}}]
+      "show": ["p1", "p2", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "p1", "color": "purple"}, {"from": "n2_src", "to": "p2", "color": "green"}],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", -0.45], "t2_2": ["n2_src", 0.45]}},
+        {
+          "at": {"t2_1": ["p1", 0], "t2_2": ["n2_src", 0.45]},
+          "notes": {"p1": "area();"},
+          "labels": {"t2_1": {"en": "no body", "ko": "본문 없음"}}
+        },
+        {
+          "at": {"t2_1": ["p1", 0], "t2_2": ["p2", 0]},
+          "notes": {"p1": "area();", "p2": "name() { … }"},
+          "labels": {"t2_1": {"en": "no body", "ko": "본문 없음"}, "t2_2": {"en": "runs", "ko": "실행됨"}}
+        }
+      ]
     },
     {
       "short": {"en": "Duty", "ko": "재정의 의무"},
@@ -83,7 +128,19 @@
       "metrics": {"key": "@Override"},
       "show": ["c0", "c1", "c2"],
       "flows": [{"from": "c0", "to": "c1", "color": "green"}, {"from": "c0", "to": "c2", "color": "red"}],
-      "frames": [{"notes": {"c1": {"en": "overrides", "ko": "재정의함"}}}, {"notes": {"c2": {"en": "error", "ko": "컴파일 오류"}}}]
+      "frames": [
+        {"at": {"t3_1": ["c0", 0], "t3_2": ["c0", 0]}},
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["c0", 0]},
+          "notes": {"c1": {"en": "overrides", "ko": "재정의함"}},
+          "labels": {"t3_1": "side * side"}
+        },
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["c2", 0]},
+          "notes": {"c1": {"en": "overrides", "ko": "재정의함"}, "c2": {"en": "error", "ko": "컴파일 오류"}},
+          "labels": {"t3_1": "side * side", "t3_2": {"en": "still empty", "ko": "비어 있음"}}
+        }
+      ]
     },
     {
       "short": {"en": "Parent type", "ko": "부모 타입"},
@@ -119,14 +176,23 @@
           "ko": "클래스는 추상 클래스를 하나만 상속(extends)할 수 있지만, 인터페이스는 여러 개를 구현(implements)할 수 있다."
         },
         {
-          "en": "The methods of an interface are public abstract by default, and its fields are constants.",
-          "ko": "인터페이스의 메서드는 기본으로 public abstract이고, 필드는 상수이다."
+          "en": "Methods of an interface are public abstract by default, and its fields are public static final constants. Since Java 8, it can also have default and static methods with a body.",
+          "ko": "인터페이스의 메서드는 기본으로 public abstract이고, 필드는 public static final 상수이다. Java 8부터는 몸체가 있는 default 메서드와 static 메서드도 둘 수 있다."
         }
       ],
       "key": {"en": "extends one, implements many", "ko": "extends는 하나, implements는 여러 개"},
       "metrics": {"k": {"en": "One or many", "ko": "하나와 여러 개"}},
-      "show": ["i1", "i2"],
-      "frames": [{"notes": {"i1": "extends 1"}}, {"notes": {"i1": "extends 1", "i2": "implements N"}}]
+      "show": ["i1", "i2", "n5_c1", "n5_c2"],
+      "flows": [{"from": "i1", "to": "n5_c1", "color": "blue"}, {"from": "i2", "to": "n5_c2", "color": "blue"}],
+      "frames": [
+        {"at": {"t5_1": ["i1", 0], "t5_2": ["i2", -0.45], "t5_3": ["i2", 0.45]}},
+        {"at": {"t5_1": ["n5_c1", 0], "t5_2": ["i2", -0.45], "t5_3": ["i2", 0.45]}, "notes": {"n5_c1": "extends 1"}},
+        {"at": {"t5_1": ["n5_c1", 0], "t5_2": ["n5_c2", -0.45], "t5_3": ["i2", 0.45]}, "notes": {"n5_c1": "extends 1"}},
+        {
+          "at": {"t5_1": ["n5_c1", 0], "t5_2": ["n5_c2", -0.45], "t5_3": ["n5_c2", 0.45]},
+          "notes": {"n5_c1": "extends 1", "n5_c2": "implements N", "i1": "extends 1", "i2": "implements N"}
+        }
+      ]
     }
   ],
   "quiz": [

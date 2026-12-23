@@ -29,7 +29,19 @@
     {"id": "p1", "label": "p1", "color": "green"},
     {"id": "p2", "label": "p2", "color": "purple"},
     {"id": "p3", "label": "p3", "color": "red"},
-    {"id": "p4", "label": "p4", "color": "blue"}
+    {"id": "p4", "label": "p4", "color": "blue"},
+    {"id": "t3_1", "label": {"en": "read 1", "ko": "1 읽기"}, "color": "orange"},
+    {"id": "t3_2", "label": "1", "color": "orange"},
+    {"id": "t3_3", "label": "2", "color": "orange"},
+    {"id": "t3_4", "label": "3", "color": "orange"},
+    {"id": "t3_5", "label": "4", "color": "gray"},
+    {"id": "t4_1", "label": "1", "color": "orange"},
+    {"id": "t4_2", "label": "3", "color": "orange"},
+    {"id": "t4_3", "label": "2", "color": "red"},
+    {"id": "t4_4", "label": "4", "color": "green"},
+    {"id": "t11_1", "label": "FIFO", "color": "orange"},
+    {"id": "t11_2", "label": "LRU", "color": "green"},
+    {"id": "t11_3", "label": "OPT", "color": "blue"}
   ],
   "steps": [
     {
@@ -118,23 +130,24 @@
       "key": {"en": "Locality of reference is what makes demand paging efficient.", "ko": "참조의 구역성(Locality)이 요구 반입을 효율적으로 만든다."},
       "metrics": {"ref": "1 2 3 1 4 1 2", "fault": "3"},
       "show": ["disk", "mem", "cpu"],
-      "flows": [{"from": "mem", "to": "cpu", "color": "green"}, {"from": "cpu", "to": "mem", "color": "blue"}],
       "gantt": [
         {"label": {"en": "1 fault", "ko": "1 부재"}, "len": 1, "color": "red"},
         {"label": {"en": "2 fault", "ko": "2 부재"}, "len": 1, "color": "red"},
         {"label": {"en": "3 fault", "ko": "3 부재"}, "len": 1, "color": "red"},
         {"label": {"en": "1 hit", "ko": "1 적중"}, "len": 1, "color": "green"}
       ],
+      "flows": [{"from": "mem", "to": "cpu", "color": "green"}, {"from": "cpu", "to": "mem", "color": "blue"}],
       "frames": [
+        {"at": {"t3_1": ["cpu", 0], "t3_2": ["mem", 0], "t3_3": ["mem", 1.0], "t3_4": ["mem", 2.0], "t3_5": ["disk", 0]}},
         {
-          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
-          "bars": 3,
-          "notes": {"cpu": {"en": "needs page 1", "ko": "페이지 1 참조"}}
+          "at": {"t3_1": ["mem", 0.9], "t3_2": ["mem", 0], "t3_3": ["mem", 1.0], "t3_4": ["mem", 2.0], "t3_5": ["disk", 0]},
+          "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}},
+          "labels": {"t3_1": {"en": "hit", "ko": "적중"}}
         },
         {
-          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
-          "bars": 4,
-          "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}}
+          "at": {"t3_1": ["cpu", 0], "t3_2": ["mem", 0], "t3_3": ["mem", 1.0], "t3_4": ["mem", 2.0], "t3_5": ["disk", 0]},
+          "notes": {"mem": {"en": "page 1: hit", "ko": "페이지 1 적중"}, "cpu": {"en": "needs page 1", "ko": "페이지 1 참조"}},
+          "labels": {"t3_1": {"en": "data", "ko": "데이터"}}
         }
       ]
     },
@@ -165,12 +178,28 @@
       ],
       "frames": [
         {
-          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
-          "notes": {"cpu": {"en": "needs page 4", "ko": "페이지 4 참조"}}
+          "at": {"t4_1": ["mem", 0], "t4_2": ["mem", 2.0], "t4_3": ["mem", 1.0], "t4_4": ["disk", 1.5]},
+          "notes": {"mem": {"en": "select a victim", "ko": "희생 페이지 선택"}}
         },
         {
-          "at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2], "p4": ["disk", 3]},
+          "at": {"t4_1": ["mem", 0], "t4_2": ["mem", 2.0], "t4_3": ["mem", 1.0], "t4_4": ["disk", 1.5]},
           "notes": {"mem": {"en": "select a victim", "ko": "희생 페이지 선택"}}
+        },
+        {
+          "at": {"t4_1": ["mem", 0], "t4_2": ["mem", 2.0], "t4_3": ["mem", 1.0], "t4_4": ["disk", 1.5]},
+          "notes": {"mem": {"en": "victim", "ko": "희생 페이지"}}
+        },
+        {
+          "at": {"t4_1": ["mem", 0], "t4_2": ["mem", 2.0], "t4_3": ["disk", 0], "t4_4": ["disk", 1.5]},
+          "notes": {"mem": {"en": "victim", "ko": "희생 페이지"}}
+        },
+        {
+          "at": {"t4_1": ["mem", 0], "t4_2": ["mem", 2.0], "t4_3": ["disk", 0], "t4_4": ["disk", 1.5]},
+          "notes": {"mem": {"en": "victim", "ko": "희생 페이지"}}
+        },
+        {
+          "at": {"t4_1": ["mem", 0], "t4_2": ["mem", 2.0], "t4_3": ["disk", 0], "t4_4": ["mem", 1.0]},
+          "notes": {"mem": {"en": "4 is loaded", "ko": "4 적재"}, "cpu": {"en": "needs page 4", "ko": "페이지 4 참조"}}
         }
       ]
     },
@@ -415,7 +444,27 @@
       },
       "metrics": {"ref": "1 2 3 1 4 1 2"},
       "show": ["disk", "mem", "cpu"],
-      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["disk", 2], "p4": ["mem", 2]}}]
+      "flows": [{"from": "cpu", "to": "mem", "color": "orange"}],
+      "frames": [
+        {"at": {"t11_1": ["cpu", -0.75], "t11_2": ["cpu", 0], "t11_3": ["cpu", 0.75]}},
+        {
+          "at": {"t11_1": ["mem", 0], "t11_2": ["cpu", 0], "t11_3": ["cpu", 0.75]},
+          "labels": {"t11_1": {"en": "6 faults", "ko": "부재 6회"}}
+        },
+        {
+          "at": {"t11_1": ["mem", 0], "t11_2": ["mem", 1.0], "t11_3": ["cpu", 0.75]},
+          "labels": {"t11_1": {"en": "6 faults", "ko": "부재 6회"}, "t11_2": {"en": "5 faults", "ko": "부재 5회"}}
+        },
+        {
+          "at": {"t11_1": ["mem", 0], "t11_2": ["mem", 1.0], "t11_3": ["mem", 2.0]},
+          "notes": {"mem": {"en": "fewest", "ko": "가장 적음"}},
+          "labels": {
+            "t11_1": {"en": "6 faults", "ko": "부재 6회"},
+            "t11_2": {"en": "5 faults", "ko": "부재 5회"},
+            "t11_3": {"en": "4 faults", "ko": "부재 4회"}
+          }
+        }
+      ]
     }
   ],
   "quiz": [

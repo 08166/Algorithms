@@ -28,14 +28,18 @@
     {"id": "s5c", "label": {"en": "B+ tree", "ko": "B+ 트리"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s6a", "label": "c", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "a", "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "t", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": "t", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n5_src", "label": {"en": "Node for 6 keys", "ko": "키 6개가 들어가는 노드"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": "55", "color": "orange"},
     {"id": "t2", "label": "20", "color": "orange"},
     {"id": "t3", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
     {"id": "t4", "label": {"en": "range", "ko": "범위"}, "color": "orange"},
-    {"id": "t5", "label": "cat", "color": "orange"}
+    {"id": "t5", "label": "cat", "color": "orange"},
+    {"id": "t5_1", "label": {"en": "at least", "ko": "최소"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "at least", "ko": "최소"}, "color": "green"},
+    {"id": "t5_3", "label": "10 ~ 20", "color": "blue"}
   ],
   "steps": [
     {
@@ -65,7 +69,7 @@
     {
       "short": {"en": "B-tree", "ko": "B 트리"},
       "kind": "idea",
-      "title": {"en": "Every node is at least half full", "ko": "모든 노드가 절반 이상 찬다"},
+      "title": {"en": "Every node except the root is at least half full", "ko": "루트를 뺀 노드가 절반 이상 찬다"},
       "body": [
         {
           "en": "An order-m B-tree is a balanced multiway search tree. Except for the root and leaves, a node has at least m/2 (rounded up) and at most m children.",
@@ -148,11 +152,33 @@
       ],
       "key": {"en": "B: 1/2, B*: 2/3, B+: leaf list", "ko": "B는 1/2, B*는 2/3, B+는 단말 연결"},
       "metrics": {"k": {"en": "feature", "ko": "특징"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": "1/2"}},
-        {"notes": {"s5a": "1/2", "s5b": "2/3"}},
-        {"notes": {"s5a": "1/2", "s5b": "2/3", "s5c": {"en": "leaf list", "ko": "단말 연결"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 1.0], "t5_3": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 1.0], "t5_3": ["n5_src", 2]},
+          "notes": {"s5a": "1/2"},
+          "labels": {"t5_1": {"en": "3 of 6", "ko": "6칸 중 3칸"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 2]},
+          "notes": {"s5a": "1/2", "s5b": "2/3"},
+          "labels": {"t5_1": {"en": "3 of 6", "ko": "6칸 중 3칸"}, "t5_2": {"en": "4 of 6", "ko": "6칸 중 4칸"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": "1/2", "s5b": "2/3", "s5c": {"en": "leaf list", "ko": "단말 연결"}},
+          "labels": {
+            "t5_1": {"en": "3 of 6", "ko": "6칸 중 3칸"},
+            "t5_2": {"en": "4 of 6", "ko": "6칸 중 4칸"},
+            "t5_3": {"en": "leaf → leaf", "ko": "단말 → 단말"}
+          }
+        }
       ]
     },
     {

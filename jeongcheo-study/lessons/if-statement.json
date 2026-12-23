@@ -26,9 +26,19 @@
     {"id": "s5b", "label": {"en": ">= 90 first", "ko": ">= 90 먼저"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s6a", "label": "C", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "Java", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": "Python", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": "Python", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n5_src", "label": "score = 95", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": "a > b ?", "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"}, {"id": "t2", "label": "score", "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
+    {"id": "t2", "label": "score", "color": "orange"},
+    {"id": "t5_1", "label": "95", "color": "red"},
+    {"id": "t5_2", "label": "95", "color": "green"},
+    {"id": "t6_1", "label": "if (a > b) { }", "color": "orange"},
+    {"id": "t6_2", "label": "if (a > b) { }", "color": "green"},
+    {"id": "t6_3", "label": "if a > b:", "color": "purple"}
+  ],
   "steps": [
     {
       "short": {"en": "Branch", "ko": "분기"},
@@ -140,10 +150,25 @@
       ],
       "key": {"en": "Strict condition first", "ko": "까다로운 조건을 먼저"},
       "metrics": {"k": "score = 95"},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "red"}, {"from": "n5_src", "to": "s5b", "color": "green"}],
       "frames": [
-        {"notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}}},
-        {"notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}, "s5b": {"en": "A: correct", "ko": "A, 올바름"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 0]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0]},
+          "notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}},
+          "labels": {"t5_1": "95 >= 70"}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}, "s5b": {"en": "A: correct", "ko": "A, 올바름"}},
+          "labels": {"t5_1": "C", "t5_2": "95 >= 90"}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "C: wrong", "ko": "C, 잘못됨"}, "s5b": {"en": "A: correct", "ko": "A, 올바름"}},
+          "labels": {"t5_1": "C", "t5_2": "A"}
+        }
       ]
     },
     {
@@ -162,11 +187,24 @@
       ],
       "key": "else if ↔ elif",
       "metrics": {"key": "elif"},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "blue"},
+        {"from": "n6_src", "to": "s6b", "color": "orange"},
+        {"from": "n6_src", "to": "s6c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s6a": "{ } else if"}},
-        {"notes": {"s6a": "{ } else if", "s6b": "{ } else if"}},
-        {"notes": {"s6a": "{ } else if", "s6b": "{ } else if", "s6c": ": elif"}}
+        {"at": {"t6_1": ["n6_src", -0.45], "t6_2": ["n6_src", -0.45], "t6_3": ["n6_src", 0.45]}},
+        {"at": {"t6_1": ["s6a", 0], "t6_2": ["n6_src", -0.45], "t6_3": ["n6_src", 0.45]}, "labels": {"t6_1": "else if ( ) { }"}},
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.45]},
+          "labels": {"t6_1": "else if ( ) { }", "t6_2": "else if ( ) { }"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]},
+          "notes": {"s6c": ": elif"},
+          "labels": {"t6_1": "else if ( ) { }", "t6_2": "else if ( ) { }", "t6_3": "elif :"}
+        }
       ]
     }
   ],

@@ -18,28 +18,46 @@
     {"id": "s2a", "label": {"en": "DBA", "ko": "관리자"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "DDL compiler", "ko": "DDL 컴파일러"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Dictionary", "ko": "데이터 사전"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "Student ID", "ko": "학번"}, "color": "blue", "x": -2, "y": 0},
-    {"id": "s3b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 1.5, "y": 0},
-    {"id": "s3c", "label": "2701", "color": "green", "x": -2, "y": 3.5},
-    {"id": "s3d", "label": {"en": "Kim", "ko": "김민수"}, "color": "green", "x": 1.5, "y": 3.5},
     {"id": "s4a", "label": {"en": "Program", "ko": "프로그램"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "DBMS", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Create", "ko": "설계, 구축"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "Tune", "ko": "성능 튜닝"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Back up", "ko": "백업, 복구"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Permission", "ko": "권한, 보안"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Create", "ko": "설계, 구축"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": {"en": "Tune", "ko": "성능 튜닝"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Back up", "ko": "백업, 복구"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Permission", "ko": "권한, 보안"}, "color": "red", "x": 3.9, "y": 2},
     {"id": "s6a", "label": "DBA", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": {"en": "Programmer", "ko": "응용 개발자"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s6c", "label": {"en": "User", "ko": "일반 사용자"}, "color": "blue", "x": 3.2, "y": 1.8},
     {"id": "s7a", "label": "DDL", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": "DML", "color": "green", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": "DCL", "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": "DCL", "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n3_h", "label": {"en": "Attributes", "ko": "속성(열)"}, "color": "purple", "x": -0.5, "y": -1.0, "w": 2},
+    {"id": "n3_r", "label": {"en": "Record 1", "ko": "레코드 1"}, "color": "blue", "x": -0.5, "y": 1.2, "w": 2},
+    {"id": "n3_q", "label": {"en": "Record 2", "ko": "레코드 2"}, "color": "green", "x": -0.5, "y": 3.4, "w": 2},
+    {"id": "n5_src", "label": "DBA", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n6_front", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n7_front", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
     {"id": "t2", "label": "DDL", "color": "orange"},
-    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "No.", "ko": "학번"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "Name", "ko": "이름"}, "color": "green"},
+    {"id": "t3_3", "label": "2701", "color": "orange"},
+    {"id": "t3_4", "label": {"en": "Kim", "ko": "김민수"}, "color": "green"},
+    {"id": "t3_5", "label": "2702", "color": "orange"},
+    {"id": "t3_6", "label": {"en": "Lee", "ko": "이서연"}, "color": "green"},
+    {"id": "t5_1", "label": "CREATE", "color": "orange"},
+    {"id": "t5_2", "label": {"en": "slow SQL", "ko": "느린 SQL"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "nightly copy", "ko": "매일 밤 복사"}, "color": "blue"},
+    {"id": "t5_4", "label": "GRANT", "color": "red"},
+    {"id": "t6_1", "label": {"en": "back up", "ko": "백업"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "Java app", "ko": "Java 앱"}, "color": "green"},
+    {"id": "t6_3", "label": {"en": "look up", "ko": "조회"}, "color": "blue"},
+    {"id": "t7_1", "label": "CREATE", "color": "orange"},
+    {"id": "t7_2", "label": "INSERT", "color": "green"},
+    {"id": "t7_3", "label": "GRANT", "color": "red"}
   ],
   "steps": [
     {
@@ -107,20 +125,23 @@
       ],
       "key": {"en": "Row: one student. Column: name.", "ko": "행은 학생 한 명, 열은 이름"},
       "metrics": {"key": {"en": "Table", "ko": "테이블"}},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["n3_h", "n3_r", "n3_q"],
       "frames": [
-        {"notes": {"s3a": {"en": "attribute", "ko": "속성"}}},
-        {"notes": {"s3a": {"en": "attribute", "ko": "속성"}, "s3b": {"en": "attribute", "ko": "속성"}}},
+        {"at": {"t3_1": ["n3_h", 0], "t3_2": ["n3_h", 1.0]}},
         {
-          "notes": {"s3a": {"en": "attribute", "ko": "속성"}, "s3b": {"en": "attribute", "ko": "속성"}, "s3c": {"en": "record", "ko": "레코드"}}
+          "at": {"t3_1": ["n3_h", 0], "t3_2": ["n3_h", 1.0], "t3_3": ["n3_r", 0], "t3_4": ["n3_r", 1.0]},
+          "notes": {"n3_r": {"en": "one row = one item", "ko": "한 행 = 한 건"}}
         },
         {
-          "notes": {
-            "s3a": {"en": "attribute", "ko": "속성"},
-            "s3b": {"en": "attribute", "ko": "속성"},
-            "s3c": {"en": "record", "ko": "레코드"},
-            "s3d": {"en": "record", "ko": "레코드"}
-          }
+          "at": {
+            "t3_1": ["n3_h", 0],
+            "t3_2": ["n3_h", 1.0],
+            "t3_3": ["n3_r", 0],
+            "t3_4": ["n3_r", 1.0],
+            "t3_5": ["n3_q", 0],
+            "t3_6": ["n3_q", 1.0]
+          },
+          "notes": {"n3_r": {"en": "one row = one item", "ko": "한 행 = 한 건"}}
         }
       ]
     },
@@ -161,17 +182,47 @@
       ],
       "key": {"en": "Administrative responsibility", "ko": "행정적 책임까지 진다"},
       "metrics": {"key": "DBA"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "green"},
+        {"from": "n5_src", "to": "s5d", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "table", "ko": "테이블"}}},
-        {"notes": {"s5a": {"en": "table", "ko": "테이블"}, "s5b": "SQL"}},
-        {"notes": {"s5a": {"en": "table", "ko": "테이블"}, "s5b": "SQL", "s5c": {"en": "strategy", "ko": "전략"}}},
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "table", "ko": "테이블"}},
+          "labels": {"t5_1": {"en": "tables, indexes", "ko": "테이블, 인덱스"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "table", "ko": "테이블"}, "s5b": "SQL"},
+          "labels": {"t5_1": {"en": "tables, indexes", "ko": "테이블, 인덱스"}, "t5_2": {"en": "3 s → 0.1 s", "ko": "3초 → 0.1초"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "table", "ko": "테이블"}, "s5b": "SQL", "s5c": {"en": "strategy", "ko": "전략"}},
+          "labels": {
+            "t5_1": {"en": "tables, indexes", "ko": "테이블, 인덱스"},
+            "t5_2": {"en": "3 s → 0.1 s", "ko": "3초 → 0.1초"},
+            "t5_3": {"en": "can restore", "ko": "되살릴 수 있음"}
+          }
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "table", "ko": "테이블"},
             "s5b": "SQL",
             "s5c": {"en": "strategy", "ko": "전략"},
             "s5d": {"en": "manage", "ko": "관리"}
+          },
+          "labels": {
+            "t5_1": {"en": "tables, indexes", "ko": "테이블, 인덱스"},
+            "t5_2": {"en": "3 s → 0.1 s", "ko": "3초 → 0.1초"},
+            "t5_3": {"en": "can restore", "ko": "되살릴 수 있음"},
+            "t5_4": {"en": "staff only", "ko": "담당자만"}
           }
         }
       ]
@@ -192,12 +243,39 @@
       ],
       "key": {"en": "DBA, programmer, general user", "ko": "DBA, 응용 프로그래머, 일반 사용자"},
       "metrics": {"key": {"en": "Users", "ko": "사용자"}},
-      "show": ["s6a", "s6b", "s6c"],
+      "show": ["s6a", "s6b", "s6c", "n6_front"],
+      "flows": [
+        {"from": "s6a", "to": "n6_front", "color": "red"},
+        {"from": "s6b", "to": "n6_front", "color": "purple"},
+        {"from": "s6c", "to": "n6_front", "color": "blue"},
+        {"from": "n6_front", "to": "s6c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "manages", "ko": "관리"}}},
-        {"notes": {"s6a": {"en": "manages", "ko": "관리"}, "s6b": {"en": "develops", "ko": "개발"}}},
+        {"at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]}},
         {
-          "notes": {"s6a": {"en": "manages", "ko": "관리"}, "s6b": {"en": "develops", "ko": "개발"}, "s6c": {"en": "uses", "ko": "이용"}}
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0]},
+          "labels": {"t6_1": {"en": "looked after", "ko": "관리됨"}}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 3.2], "t6_3": ["s6c", 0]},
+          "labels": {"t6_1": {"en": "looked after", "ko": "관리됨"}, "t6_2": {"en": "app connected", "ko": "앱 연결"}}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 3.2], "t6_3": ["n6_front", 6.4]},
+          "labels": {
+            "t6_1": {"en": "looked after", "ko": "관리됨"},
+            "t6_2": {"en": "app connected", "ko": "앱 연결"},
+            "t6_3": {"en": "result", "ko": "결과"}
+          }
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 3.2], "t6_3": ["s6c", 0]},
+          "notes": {"s6a": {"en": "manages", "ko": "관리"}, "s6b": {"en": "develops", "ko": "개발"}, "s6c": {"en": "uses", "ko": "이용"}},
+          "labels": {
+            "t6_1": {"en": "looked after", "ko": "관리됨"},
+            "t6_2": {"en": "app connected", "ko": "앱 연결"},
+            "t6_3": {"en": "result", "ko": "결과"}
+          }
         }
       ]
     },
@@ -211,17 +289,37 @@
           "ko": "DDL은 구조(스키마)를 생성, 변경, 삭제한다(CREATE, ALTER, DROP). DML은 데이터를 검색, 삽입, 수정, 삭제한다(SELECT, INSERT, UPDATE, DELETE)."
         },
         {
-          "en": "DCL manages access and permissions: GRANT, REVOKE, COMMIT, ROLLBACK.",
-          "ko": "DCL은 접근과 권한을 관리한다(GRANT, REVOKE, COMMIT, ROLLBACK)."
+          "en": "DCL manages access and permissions: GRANT, REVOKE, COMMIT, ROLLBACK. COMMIT and ROLLBACK are sometimes grouped separately as TCL.",
+          "ko": "DCL은 접근과 권한을 관리한다(GRANT, REVOKE, COMMIT, ROLLBACK). COMMIT과 ROLLBACK은 TCL로 따로 나누기도 한다."
         }
       ],
       "key": {"en": "Structure, contents, permission", "ko": "구조, 내용, 권한"},
       "metrics": {"key": "SQL"},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_front"],
+      "flows": [
+        {"from": "s7a", "to": "n7_front", "color": "blue"},
+        {"from": "s7b", "to": "n7_front", "color": "green"},
+        {"from": "s7c", "to": "n7_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s7a": "CREATE"}},
-        {"notes": {"s7a": "CREATE", "s7b": "SELECT"}},
-        {"notes": {"s7a": "CREATE", "s7b": "SELECT", "s7c": "GRANT"}}
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "structure", "ko": "구조 생성"}}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "structure", "ko": "구조 생성"}, "t7_2": {"en": "data", "ko": "데이터 저장"}}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["n7_front", 6.4]},
+          "notes": {"s7a": "CREATE", "s7b": "SELECT", "s7c": "GRANT"},
+          "labels": {
+            "t7_1": {"en": "structure", "ko": "구조 생성"},
+            "t7_2": {"en": "data", "ko": "데이터 저장"},
+            "t7_3": {"en": "permission", "ko": "권한 부여"}
+          }
+        }
       ]
     }
   ],

@@ -20,9 +20,9 @@
     {"id": "s3c", "label": "EAI", "color": "purple", "x": 0.4, "y": 2},
     {"id": "s3d", "label": {"en": "Adapter", "ko": "어댑터"}, "color": "orange", "x": 3.2, "y": 2},
     {"id": "s3e", "label": {"en": "Receiving", "ko": "수신"}, "color": "green", "x": 6, "y": 2},
-    {"id": "s4a", "label": "DB Link", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s4b", "label": "DB Connection", "color": "purple", "x": 0, "y": 1.8},
-    {"id": "s4c", "label": "JDBC", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "DB Link", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s4b", "label": "DB Connection", "color": "purple", "x": 0.0, "y": 2},
+    {"id": "s4c", "label": "JDBC", "color": "orange", "x": 2.6, "y": 2},
     {"id": "s5a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Port", "ko": "포트"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.2, "y": 1.8},
@@ -31,12 +31,20 @@
     {"id": "s6c", "label": "WSDL", "color": "orange", "x": 1.6, "y": 2},
     {"id": "s6d", "label": {"en": "Service", "ko": "서비스"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s7a", "label": {"en": "Direct", "ko": "직접 연계"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s7b", "label": {"en": "Indirect", "ko": "간접 연계"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "s7b", "label": {"en": "Indirect", "ko": "간접 연계"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n4_d", "label": {"en": "Sender DB", "ko": "송신 DB"}, "color": "blue", "x": 0.0, "y": 6.4},
+    {"id": "n7_back", "label": {"en": "System A", "ko": "시스템 A"}, "color": "gray", "x": -2.4, "y": -1.2, "w": 5.8},
+    {"id": "n7_front", "label": {"en": "System B", "ko": "시스템 B"}, "color": "gray", "x": -2.4, "y": 4.8, "w": 5.8}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t4_1", "label": "SELECT", "color": "orange"},
+    {"id": "t4_2", "label": "SELECT", "color": "green"},
+    {"id": "t4_3", "label": "SELECT", "color": "purple"},
+    {"id": "t7_1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "data", "ko": "데이터"}, "color": "green"}
   ],
   "steps": [
     {
@@ -128,11 +136,37 @@
       ],
       "key": {"en": "DB to DB, WAS to DB", "ko": "DB끼리, WAS에서 DB로"},
       "metrics": {"k": {"en": "from", "ko": "출발"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_d"],
+      "flows": [
+        {"from": "s4a", "to": "n4_d", "color": "blue"},
+        {"from": "n4_d", "to": "s4a", "color": "blue"},
+        {"from": "s4b", "to": "n4_d", "color": "blue"},
+        {"from": "n4_d", "to": "s4b", "color": "purple"},
+        {"from": "s4c", "to": "n4_d", "color": "blue"},
+        {"from": "n4_d", "to": "s4c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s4a": "DB → DB"}},
-        {"notes": {"s4a": "DB → DB", "s4b": "WAS → DB"}},
-        {"notes": {"s4a": "DB → DB", "s4b": "WAS → DB", "s4c": {"en": "driver", "ko": "드라이버"}}}
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "labels": {"t4_2": {"en": "pool", "ko": "커넥션 풀"}, "t4_3": {"en": "driver", "ko": "드라이버"}}
+        },
+        {
+          "at": {"t4_1": ["n4_d", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "labels": {"t4_2": {"en": "pool", "ko": "커넥션 풀"}, "t4_3": {"en": "driver", "ko": "드라이버"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_d", 0], "t4_3": ["s4c", 0]},
+          "labels": {"t4_1": {"en": "row 7", "ko": "7번 행"}, "t4_2": {"en": "pool", "ko": "커넥션 풀"}, "t4_3": {"en": "driver", "ko": "드라이버"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_d", 0]},
+          "labels": {"t4_1": {"en": "row 7", "ko": "7번 행"}, "t4_2": {"en": "row 7", "ko": "7번 행"}, "t4_3": {"en": "driver", "ko": "드라이버"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": "DB → DB", "s4b": "WAS → DB", "s4c": {"en": "driver", "ko": "드라이버"}},
+          "labels": {"t4_1": {"en": "row 7", "ko": "7번 행"}, "t4_2": {"en": "row 7", "ko": "7번 행"}, "t4_3": {"en": "row 7", "ko": "7번 행"}}
+        }
       ]
     },
     {
@@ -204,10 +238,31 @@
       ],
       "key": {"en": "Monitoring → indirect", "ko": "모니터링이 필요하면 간접"},
       "metrics": {"k": {"en": "direct, indirect", "ko": "직접, 간접"}},
-      "show": ["s7a", "s7b"],
+      "show": ["s7a", "s7b", "n7_back", "n7_front"],
+      "flows": [
+        {"from": "n7_back", "to": "s7a", "color": "blue"},
+        {"from": "s7a", "to": "n7_front", "color": "blue"},
+        {"from": "n7_back", "to": "s7b", "color": "green"},
+        {"from": "s7b", "to": "n7_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}}},
-        {"notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}, "s7b": {"en": "flexible, watched", "ko": "유연, 통제 가능"}}}
+        {"at": {"t7_1": ["n7_back", 0], "t7_2": ["n7_back", 4.8]}},
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["n7_back", 4.8]}, "notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}}},
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0]},
+          "notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}, "s7b": {"en": "flexible, watched", "ko": "유연, 통제 가능"}},
+          "labels": {"t7_2": {"en": "checked", "ko": "검사"}}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0]},
+          "notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}, "s7b": {"en": "flexible, watched", "ko": "유연, 통제 가능"}},
+          "labels": {"t7_2": {"en": "converted", "ko": "변환"}}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 4.8]},
+          "notes": {"s7a": {"en": "fast, tight", "ko": "빠름, 높은 결합도"}, "s7b": {"en": "flexible, watched", "ko": "유연, 통제 가능"}},
+          "labels": {"t7_2": {"en": "converted", "ko": "변환"}}
+        }
       ]
     }
   ],

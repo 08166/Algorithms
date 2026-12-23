@@ -27,7 +27,11 @@
     {"id": "p4", "label": "p4", "color": "purple"},
     {"id": "p5", "label": "p5", "color": "purple"},
     {"id": "p6", "label": "p6", "color": "purple"},
-    {"id": "rq", "label": {"en": "page 1", "ko": "페이지 1"}, "color": "blue"}
+    {"id": "rq", "label": {"en": "page 1", "ko": "페이지 1"}, "color": "blue"},
+    {"id": "t5_1", "label": "1", "color": "orange"},
+    {"id": "t5_2", "label": "2", "color": "orange"},
+    {"id": "t5_3", "label": "3", "color": "orange"},
+    {"id": "t5_4", "label": "1, 2, 3", "color": "green"}
   ],
   "steps": [
     {
@@ -150,10 +154,9 @@
       "kind": "recap",
       "title": {"en": "Summary", "ko": "정리"},
       "body": [
-        {
-          "en": "Locality: references concentrate on a few pages. Working set: those pages. Thrashing: what happens when they do not fit in memory.",
-          "ko": "구역성: 참조가 일부 페이지에 집중되는 성질. 워킹 셋: 그 페이지들의 집합. 스래싱: 워킹 셋이 주기억장치에 다 들어가지 못할 때 나타나는 현상"
-        },
+        {"en": "Locality :: references concentrate on a few pages.", "ko": "구역성 :: 참조가 일부 페이지에 집중되는 성질."},
+        {"en": "Working set :: those pages.", "ko": "워킹 셋 :: 그 페이지들의 집합."},
+        {"en": "Thrashing :: what happens when they do not fit in memory.", "ko": "스래싱 :: 워킹 셋이 주기억장치에 다 들어가지 못할 때 나타나는 현상"},
         {
           "en": "Adding processes raises CPU utilization only up to a point. After that, thrashing begins.",
           "ko": "프로세스를 늘리면 어느 지점까지는 CPU 이용률이 높아지지만, 그 이후에는 스래싱이 발생한다."
@@ -161,8 +164,28 @@
       ],
       "metrics": {},
       "show": ["cpu", "mem", "disk"],
-      "flows": [{"from": "cpu", "to": "mem", "color": "blue"}, {"from": "disk", "to": "mem", "color": "gray"}],
-      "frames": [{"at": {"p1": ["mem", 0], "p2": ["mem", 1], "p3": ["mem", 2]}}]
+      "flows": [
+        {"from": "cpu", "to": "mem", "color": "blue"},
+        {"from": "disk", "to": "mem", "color": "gray"},
+        {"from": "mem", "to": "cpu", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t5_1": ["disk", -0.75], "t5_2": ["disk", 0], "t5_3": ["disk", 0.75], "t5_4": ["cpu", 0]}},
+        {
+          "at": {"t5_1": ["mem", 0], "t5_2": ["mem", 1.0], "t5_3": ["mem", 2.0], "t5_4": ["cpu", 0]},
+          "notes": {"mem": {"en": "working set fits", "ko": "워킹 셋이 다 들어감"}}
+        },
+        {
+          "at": {"t5_1": ["mem", 0], "t5_2": ["mem", 1.0], "t5_3": ["mem", 2.0], "t5_4": ["mem", 0.8]},
+          "notes": {"mem": {"en": "working set fits", "ko": "워킹 셋이 다 들어감"}},
+          "labels": {"t5_4": {"en": "hit", "ko": "적중"}}
+        },
+        {
+          "at": {"t5_1": ["mem", 0], "t5_2": ["mem", 1.0], "t5_3": ["mem", 2.0], "t5_4": ["cpu", 0]},
+          "notes": {"mem": {"en": "working set fits", "ko": "워킹 셋이 다 들어감"}},
+          "labels": {"t5_4": {"en": "busy", "ko": "계산 중"}}
+        }
+      ]
     }
   ],
   "quiz": [

@@ -4,6 +4,7 @@ use leptos::{prelude::*, svg, wasm_bindgen::JsCast, web_sys::SvgsvgElement};
 const CX: f64 = 46.0; // 격자 한 칸의 가로 절반
 const CY: f64 = 25.0; // 격자 한 칸의 세로 절반
 const H: f64 = 34.0; // 블록 높이
+const MIN_VIEW: (f64, f64) = (460.0, 250.0); // 그림에 담는 가장 작은 범위
 const OUTLINE: &str = "#1d1b18";
 
 /// 바닥 격자 좌표를 화면 좌표로 바꾼다 (아이소메트릭 투영)
@@ -199,14 +200,15 @@ fn note_box(n: &Node, text: &str) -> (f64, f64, f64) {
     (cx, cy - 46.0 - lift, w)
 }
 
-/// 레슨의 블록, 말풍선, 이름이 모두 들어가는 화면 범위. 작은 화면에서도 그림이 크게 보이게 한다
-fn frame_box(l: &Lesson) -> String {
-    let (mut x1, mut x2, mut y1, mut y2) = (-230.0_f64, 230.0_f64, 0.0_f64, 150.0_f64);
+/// 단계의 블록, 말풍선, 이름이 모두 들어가는 화면 범위. 단계마다 그림을 되도록 크게 보여 준다
+fn frame_box(l: &Lesson, step: usize) -> String {
+    let s = &l.steps[step];
+    let (mut x1, mut x2, mut y1, mut y2) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
     let mut fit = |x: f64, y: f64, half: f64| {
         (x1, x2) = (x1.min(x - half), x2.max(x + half));
         (y1, y2) = (y1.min(y), y2.max(y));
     };
-    for n in &l.nodes {
+    for n in s.show.iter().map(|id| find(l, id)) {
         let (cx, cy) = center(n);
         let (back, right, left) = (iso(n.x, n.y), iso(n.x + n.w, n.y), iso(n.x, n.y + 1.0));
         fit(back.0, back.1 - H - 6.0, 0.0);
@@ -214,16 +216,16 @@ fn frame_box(l: &Lesson) -> String {
         fit(left.0, left.1, 0.0);
         fit(cx, cy + H + n.w * CY + 24.0, text_width(&n.label, 11.5) / 2.0);
     }
-    for s in &l.steps {
-        for (id, text) in s.frames.iter().flat_map(|f| &f.notes) {
-            let (x, y, w) = note_box(find(l, id), text);
-            fit(x, y - 16.0, w / 2.0);
-        }
-        for (x, y) in s.flows.iter().flat_map(|f| route(l, &s.show, f)) {
-            fit(x, y, 6.0);
-        }
+    for (id, text) in s.frames.iter().flat_map(|f| &f.notes) {
+        let (x, y, w) = note_box(find(l, id), text);
+        fit(x, y - 16.0, w / 2.0);
     }
-    format!("{:.0} {:.0} {:.0} {:.0}", x1 - 12.0, y1 - 6.0, x2 - x1 + 24.0, y2 - y1 + 12.0)
+    for (x, y) in s.flows.iter().flat_map(|f| route(l, &s.show, f)) {
+        fit(x, y, 6.0);
+    }
+    // 블록이 적은 단계가 지나치게 커지지 않게 최소 크기를 둔다
+    let (w, h) = ((x2 - x1 + 24.0).max(MIN_VIEW.0), (y2 - y1 + 12.0).max(MIN_VIEW.1));
+    format!("{:.0} {:.0} {w:.0} {h:.0}", (x1 + x2 - w) / 2.0, (y1 + y2 - h) / 2.0)
 }
 
 #[component]
@@ -243,7 +245,7 @@ pub fn Scene(
         }
     });
 
-    let view_box = lesson.with_value(frame_box);
+    let view_box = move || lesson.with_value(|l| frame_box(l, step.get()));
     let grid = (-20..=44)
         .flat_map(|i| {
             let i = i as f64 / 2.0;
@@ -336,7 +338,9 @@ pub fn Scene(
                 let at = lesson.with_value(|l| frame.with(|f| f.at.get(&id).map(|(n, slot)| spot(find(l, n), *slot))));
                 at.map_or((last, false, false), |p| (p, true, !visible))
             });
-            let w = (text_width(&t.label, 13.0) + 14.0).max(34.0);
+            let id = t.id.clone();
+            let text = Memo::new(move |_| frame.with(|f| f.labels.get(&id).cloned()).unwrap_or_else(|| t.label.clone()));
+            let w = move || text.with(|t| (text_width(t, 13.0) + 14.0).max(34.0));
             view! {
                 <g
                     class="move"
@@ -345,8 +349,8 @@ pub fn Scene(
                     style:transition-property=move || if place.get().2 { "opacity" } else { "" }
                     text-anchor="middle"
                 >
-                    <rect x=-w / 2.0 y="-15" width=w height="26" rx="13" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.6" />
-                    <text y="3" font-size="12.5" font-weight="700" fill=OUTLINE>{t.label}</text>
+                    <rect x=move || -w() / 2.0 y="-15" width=w height="26" rx="13" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.6" />
+                    <text y="3" font-size="12.5" font-weight="700" fill=OUTLINE>{text}</text>
                 </g>
             }
         })
@@ -402,7 +406,9 @@ mod tests {
     fn every_scene_can_be_laid_out() {
         for lang in [Lang::En, Lang::Ko] {
             for l in load_exams(lang).iter().flat_map(|e| lessons_of(e, lang)) {
-                assert!(!frame_box(&l).contains("NaN"), "{}", l.id);
+                for step in 0..l.steps.len() {
+                    assert!(!frame_box(&l, step).contains("NaN"), "{} {step}", l.id);
+                }
             }
         }
     }

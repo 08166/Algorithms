@@ -12,16 +12,22 @@
     {"id": "s2a", "label": {"en": "Node A", "ko": "노드 A"}, "color": "green", "x": 0, "y": 0},
     {"id": "s2b", "label": {"en": "Node B", "ko": "노드 B"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s2c", "label": {"en": "Node C", "ko": "노드 C"}, "color": "green", "x": 0, "y": 3.4},
-    {"id": "s3a", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "s3b", "label": {"en": "Storage", "ko": "공유 저장소"}, "color": "gray", "x": 0, "y": 1.8},
-    {"id": "s3c", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": -2.6, "y": 2},
+    {"id": "s3b", "label": {"en": "Storage", "ko": "공유 저장소"}, "color": "gray", "x": 0.0, "y": 2},
+    {"id": "s3c", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "green", "x": 2.6, "y": 2},
     {"id": "s4a", "label": "C/S", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "P2P", "color": "green", "x": 0, "y": 1.8},
-    {"id": "s4c", "label": {"en": "Cluster", "ko": "클러스터"}, "color": "purple", "x": 3.2, "y": 1.8}
+    {"id": "s4c", "label": {"en": "Cluster", "ko": "클러스터"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "What goes wrong?", "ko": "무엇이 약점?"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "file", "ko": "파일"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "write", "ko": "쓰기"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "read", "ko": "읽기"}, "color": "green"},
+    {"id": "t4_1", "label": {"en": "server stops", "ko": "서버 멈춤"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "no center", "ko": "중앙 없음"}, "color": "red"},
+    {"id": "t4_3", "label": {"en": "many nodes", "ko": "여러 노드"}, "color": "red"}
   ],
   "steps": [
     {
@@ -96,10 +102,28 @@
       "key": {"en": "Shared storage", "ko": "공유 저장소"},
       "metrics": {"key": {"en": "Cluster", "ko": "클러스터"}},
       "show": ["s3a", "s3b", "s3c"],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "green"},
+        {"from": "s3c", "to": "s3b", "color": "green"},
+        {"from": "s3b", "to": "s3c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "work", "ko": "처리"}}},
-        {"notes": {"s3a": {"en": "work", "ko": "처리"}, "s3b": {"en": "shared", "ko": "공유"}}},
-        {"notes": {"s3a": {"en": "work", "ko": "처리"}, "s3b": {"en": "shared", "ko": "공유"}, "s3c": {"en": "work", "ko": "처리"}}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3c", 0]}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {"s3b": {"en": "shared", "ko": "공유"}},
+          "labels": {"t3_1": {"en": "saved", "ko": "저장됨"}}
+        },
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3b", 0.9]},
+          "notes": {"s3b": {"en": "shared", "ko": "공유"}},
+          "labels": {"t3_1": {"en": "saved", "ko": "저장됨"}}
+        },
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {"s3b": {"en": "shared", "ko": "공유"}, "s3a": {"en": "work", "ko": "처리"}, "s3c": {"en": "work", "ko": "처리"}},
+          "labels": {"t3_1": {"en": "saved", "ko": "저장됨"}, "t3_2": {"en": "same data", "ko": "같은 데이터"}}
+        }
       ]
     },
     {
@@ -118,15 +142,35 @@
       ],
       "key": {"en": "Center, equal, tied", "ko": "중앙, 동등, 묶음"},
       "metrics": {"k": {"en": "weakness", "ko": "약점"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "blue"},
+        {"from": "n4_src", "to": "s4b", "color": "green"},
+        {"from": "n4_src", "to": "s4c", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "server failure", "ko": "서버 장애"}}},
-        {"notes": {"s4a": {"en": "server failure", "ko": "서버 장애"}, "s4b": {"en": "consistency", "ko": "일관성"}}},
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 1.0], "t4_3": ["n4_src", 2]}},
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 1.0], "t4_3": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "server failure", "ko": "서버 장애"}},
+          "labels": {"t4_1": {"en": "all stop", "ko": "모두 멈춤"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "server failure", "ko": "서버 장애"}, "s4b": {"en": "consistency", "ko": "일관성"}},
+          "labels": {"t4_1": {"en": "all stop", "ko": "모두 멈춤"}, "t4_2": {"en": "copies differ", "ko": "사본이 다름"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
           "notes": {
             "s4a": {"en": "server failure", "ko": "서버 장애"},
             "s4b": {"en": "consistency", "ko": "일관성"},
             "s4c": {"en": "cost", "ko": "비용"}
+          },
+          "labels": {
+            "t4_1": {"en": "all stop", "ko": "모두 멈춤"},
+            "t4_2": {"en": "copies differ", "ko": "사본이 다름"},
+            "t4_3": {"en": "costly to build", "ko": "구축비가 큼"}
           }
         }
       ]

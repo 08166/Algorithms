@@ -29,12 +29,16 @@
     {"id": "s6a", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 0, "y": 0},
     {"id": "s6b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 3.4, "y": 0},
     {"id": "s6c", "label": {"en": "Address", "ko": "주소"}, "color": "orange", "x": 0, "y": 3.4},
-    {"id": "s6d", "label": {"en": "Phone", "ko": "전화번호"}, "color": "purple", "x": 0, "y": -3.4}
+    {"id": "s6d", "label": {"en": "Phone", "ko": "전화번호"}, "color": "purple", "x": 0, "y": -3.4},
+    {"id": "n1_src", "label": {"en": "Find 500", "ko": "500 찾기"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
     {"id": "t2", "label": "1003", "color": "orange"},
-    {"id": "t3", "label": {"en": "search", "ko": "검색"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "search", "ko": "검색"}, "color": "orange"},
+    {"id": "t1_1", "label": "500", "color": "red"},
+    {"id": "t1_2", "label": "500", "color": "green"},
+    {"id": "t1_3", "label": "500", "color": "blue"}
   ],
   "steps": [
     {
@@ -50,15 +54,35 @@
       ],
       "key": {"en": "Sequential, direct, indexed", "ko": "순차, 직접, 색인"},
       "metrics": {"key": {"en": "File", "ko": "파일"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "orange"},
+        {"from": "n1_src", "to": "s1c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "in order", "ko": "순서대로"}}},
-        {"notes": {"s1a": {"en": "in order", "ko": "순서대로"}, "s1b": {"en": "calculate", "ko": "계산"}}},
+        {"at": {"t1_1": ["n1_src", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0]}},
         {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0]},
+          "notes": {"s1a": {"en": "in order", "ko": "순서대로"}},
+          "labels": {"t1_1": "1, 2, … 500"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0]},
+          "notes": {"s1a": {"en": "in order", "ko": "순서대로"}, "s1b": {"en": "calculate", "ko": "계산"}},
+          "labels": {"t1_1": "1, 2, … 500", "t1_2": {"en": "address 500", "ko": "500번지"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
           "notes": {
             "s1a": {"en": "in order", "ko": "순서대로"},
             "s1b": {"en": "calculate", "ko": "계산"},
             "s1c": {"en": "look up", "ko": "찾아보기"}
+          },
+          "labels": {
+            "t1_1": "1, 2, … 500",
+            "t1_2": {"en": "address 500", "ko": "500번지"},
+            "t1_3": {"en": "index, then data", "ko": "색인, 그다음 데이터"}
           }
         }
       ]

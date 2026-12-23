@@ -33,7 +33,8 @@
     {"id": "st", "label": "Start 0", "color": "gray"},
     {"id": "sp", "label": "Stop 1", "color": "gray"},
     {"id": "fl", "label": "Flag", "color": "gray"},
-    {"id": "fr", "label": {"en": "Frame", "ko": "프레임"}, "color": "purple"}
+    {"id": "fr", "label": {"en": "Frame", "ko": "프레임"}, "color": "purple"},
+    {"id": "t10_1", "label": "A", "color": "orange"}
   ],
   "steps": [
     {
@@ -299,10 +300,9 @@
           "en": "DTE: input and output. DCE: signal conversion. CCU: communication control for the computer.",
           "ko": "DTE: 입출력, DCE: 신호 변환, CCU: 컴퓨터를 대신한 통신 제어"
         },
-        {
-          "en": "Direction: simplex, half-duplex, full-duplex. Lines: serial, parallel. Timing: synchronous, asynchronous.",
-          "ko": "방향: 단방향, 반이중, 전이중. 전송로: 직렬, 병렬. 동기: 동기식, 비동기식"
-        }
+        {"en": "Direction :: simplex, half-duplex, full-duplex.", "ko": "방향 :: 단방향, 반이중, 전이중."},
+        {"en": "Lines :: serial, parallel.", "ko": "전송로 :: 직렬, 병렬."},
+        {"en": "Timing :: synchronous, asynchronous.", "ko": "동기 :: 동기식, 비동기식"}
       ],
       "metrics": {},
       "show": ["dte", "d1", "d2", "ccu", "host"],
@@ -312,7 +312,21 @@
         {"from": "d2", "to": "ccu", "color": "orange"},
         {"from": "ccu", "to": "host", "color": "blue"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t10_1": ["dte", 0]}, "labels": {"t10_1": "01000001"}},
+        {"at": {"t10_1": ["d1", 0]}, "notes": {"d1": {"en": "to signal", "ko": "신호로"}}, "labels": {"t10_1": "∿∿∿"}},
+        {
+          "at": {"t10_1": ["d2", 0]},
+          "notes": {"d1": {"en": "to signal", "ko": "신호로"}, "d2": {"en": "to bits", "ko": "비트로"}},
+          "labels": {"t10_1": "01000001"}
+        },
+        {
+          "at": {"t10_1": ["ccu", 0]},
+          "notes": {"d1": {"en": "to signal", "ko": "신호로"}, "d2": {"en": "to bits", "ko": "비트로"}},
+          "labels": {"t10_1": {"en": "checked", "ko": "검사"}}
+        },
+        {"at": {"t10_1": ["host", 0]}, "notes": {"d1": {"en": "to signal", "ko": "신호로"}, "d2": {"en": "to bits", "ko": "비트로"}}}
+      ]
     }
   ],
   "quiz": [

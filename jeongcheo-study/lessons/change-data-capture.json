@@ -25,12 +25,15 @@
     {"id": "s5a", "label": {"en": "Source DB", "ko": "원본 DB"}, "color": "blue", "x": 0, "y": 0},
     {"id": "s5b", "label": "Kafka", "color": "orange", "x": 0.5, "y": 3.5},
     {"id": "s5c", "label": {"en": "Search", "ko": "검색 시스템"}, "color": "green", "x": 3.5, "y": 0.5},
-    {"id": "s5d", "label": {"en": "Analysis", "ko": "분석 시스템"}, "color": "purple", "x": 0.5, "y": 7}
+    {"id": "s5d", "label": {"en": "Analysis", "ko": "분석 시스템"}, "color": "purple", "x": 0.5, "y": 7},
+    {"id": "n1_src", "label": {"en": "Every night", "ko": "매일 밤"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "delta", "ko": "변경분"}, "color": "orange"},
     {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "log", "ko": "로그"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "log", "ko": "로그"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "copy all", "ko": "전부 복사"}, "color": "red"},
+    {"id": "t1_2", "label": {"en": "copy changes", "ko": "변경분만 복사"}, "color": "green"}
   ],
   "steps": [
     {
@@ -49,8 +52,21 @@
       ],
       "key": {"en": "1,000,000 rows, 3 changes", "ko": "100만 행 중 변경 3건"},
       "metrics": {"key": {"en": "Change", "ko": "변경"}},
-      "show": ["s1a", "s1b"],
-      "frames": [{"notes": {"s1a": "1,000,000"}}, {"notes": {"s1a": "1,000,000", "s1b": "3"}}]
+      "show": ["s1a", "s1b", "n1_src"],
+      "flows": [{"from": "n1_src", "to": "s1a", "color": "blue"}, {"from": "n1_src", "to": "s1b", "color": "green"}],
+      "frames": [
+        {"at": {"t1_1": ["n1_src", -0.45], "t1_2": ["n1_src", 0.45]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0.45]},
+          "notes": {"s1a": "1,000,000"},
+          "labels": {"t1_1": {"en": "3 hours", "ko": "3시간"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0]},
+          "notes": {"s1a": "1,000,000", "s1b": "3"},
+          "labels": {"t1_1": {"en": "3 hours", "ko": "3시간"}, "t1_2": {"en": "3 rows, 1 s", "ko": "3행, 1초"}}
+        }
+      ]
     },
     {
       "short": {"en": "Delta", "ko": "변경분"},

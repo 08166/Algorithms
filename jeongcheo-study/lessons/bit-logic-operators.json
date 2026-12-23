@@ -29,9 +29,27 @@
     {"id": "c1", "label": "6 & 1", "color": "blue", "x": -4, "y": 2},
     {"id": "c2", "label": "6 && 1", "color": "green", "x": -1.2, "y": 2},
     {"id": "c3", "label": "6 | 1", "color": "purple", "x": 1.6, "y": 2},
-    {"id": "c4", "label": "6 || 1", "color": "orange", "x": 4.4, "y": 2}
+    {"id": "c4", "label": "6 || 1", "color": "orange", "x": 4.4, "y": 2},
+    {"id": "n1_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
+    {"id": "n4_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n6_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"},
+    {"id": "t1_1", "label": "5 > 3", "color": "orange"},
+    {"id": "t1_2", "label": "5 == 3", "color": "orange"},
+    {"id": "t1_3", "label": "5 != 3", "color": "orange"},
+    {"id": "t1_4", "label": "5 > 3 > 2", "color": "orange"},
+    {"id": "t2_1", "label": "1100", "color": "orange"},
+    {"id": "t2_2", "label": "1010", "color": "green"},
+    {"id": "t4_1", "label": "7 && 0", "color": "orange"},
+    {"id": "t4_2", "label": "7 || 0", "color": "orange"},
+    {"id": "t4_3", "label": "!7", "color": "orange"},
+    {"id": "t6_1", "label": "110 & 001", "color": "orange"},
+    {"id": "t6_2", "label": {"en": "true && true", "ko": "참 && 참"}, "color": "orange"},
+    {"id": "t6_3", "label": "110 | 001", "color": "orange"},
+    {"id": "t6_4", "label": {"en": "true || true", "ko": "참 || 참"}, "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Relational", "ko": "관계"},
@@ -49,12 +67,33 @@
       ],
       "key": {"en": "Write a > b && b > c for a range.", "ko": "범위 비교는 a > b && b > c로 쓴다"},
       "metrics": {},
-      "show": ["r1", "r2", "r3", "r4"],
+      "show": ["r1", "r2", "r3", "r4", "n1_front"],
+      "flows": [
+        {"from": "r1", "to": "n1_front", "color": "blue"},
+        {"from": "r2", "to": "n1_front", "color": "orange"},
+        {"from": "r3", "to": "n1_front", "color": "green"},
+        {"from": "r4", "to": "n1_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"r1": "1"}},
-        {"notes": {"r1": "1", "r2": "0"}},
-        {"notes": {"r1": "1", "r2": "0", "r3": "1"}},
-        {"notes": {"r1": "1", "r2": "0", "r3": "1", "r4": "1 > 2 → 0"}}
+        {"at": {"t1_1": ["r1", 0], "t1_2": ["r2", 0], "t1_3": ["r3", 0], "t1_4": ["r4", 0]}},
+        {"at": {"t1_1": ["n1_front", 0], "t1_2": ["r2", 0], "t1_3": ["r3", 0], "t1_4": ["r4", 0]}, "labels": {"t1_1": "1"}},
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.8], "t1_3": ["r3", 0], "t1_4": ["r4", 0]},
+          "labels": {"t1_1": "1", "t1_2": "0"}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.8], "t1_3": ["n1_front", 5.6], "t1_4": ["r4", 0]},
+          "labels": {"t1_1": "1", "t1_2": "0", "t1_3": "1"}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.8], "t1_3": ["n1_front", 5.6], "t1_4": ["r4", 0]},
+          "labels": {"t1_1": "1", "t1_2": "0", "t1_3": "1", "t1_4": "1 > 2"}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 2.8], "t1_3": ["n1_front", 5.6], "t1_4": ["n1_front", 8.4]},
+          "notes": {"r1": "1", "r2": "0", "r3": "1", "r4": "1 > 2 → 0"},
+          "labels": {"t1_1": "1", "t1_2": "0", "t1_3": "1", "t1_4": "0"}
+        }
       ]
     },
     {
@@ -62,17 +101,22 @@
       "kind": "idea",
       "title": {"en": "AND, OR, XOR bit by bit", "ko": "비트끼리 AND, OR, XOR"},
       "body": [
-        {
-          "en": "& gives 1 when both bits are 1, | when at least one is 1, and ^ when the two are different.",
-          "ko": "&는 두 비트가 모두 1일 때, |는 하나라도 1일 때, ^는 서로 다를 때 1이다."
-        },
-        {"en": "Write the numbers in binary and compare them place by place.", "ko": "두 수를 2진수로 적고 같은 자리끼리 비교한다."}
+        {"en": "Write both numbers in binary and compare the bits in the same position.", "ko": "두 수를 2진수로 적고 같은 자리끼리 비교한다."},
+        {"en": "& :: 1 when both bits are 1. 1100 & 1010 = 1000", "ko": "& :: 두 비트가 모두 1일 때 1. 1100 & 1010 = 1000"},
+        {"en": "| :: 1 when at least one bit is 1. 1100 | 1010 = 1110", "ko": "| :: 하나라도 1이면 1. 1100 | 1010 = 1110"},
+        {"en": "^ :: 1 when the bits differ. 1100 ^ 1010 = 0110", "ko": "^ :: 서로 다르면 1. 1100 ^ 1010 = 0110"}
       ],
       "key": {"en": "12 & 10 = 8, 12 | 10 = 14, 12 ^ 10 = 6", "ko": "12 & 10 = 8, 12 | 10 = 14, 12 ^ 10 = 6"},
       "metrics": {"e": "12, 10", "r": "8, 14, 6"},
       "show": ["x", "y", "z"],
       "flows": [{"from": "x", "to": "z", "color": "blue"}, {"from": "y", "to": "z", "color": "purple"}],
-      "frames": [{"notes": {"z": "& → 1000 (8)"}}, {"notes": {"z": "| → 1110 (14)"}}, {"notes": {"z": "^ → 0110 (6)"}}]
+      "frames": [
+        {"at": {"t2_1": ["x", 0], "t2_2": ["y", 0]}},
+        {"at": {"t2_1": ["z", 0], "t2_2": ["z", 0.9]}, "notes": {"z": "| → 1110 (14)"}},
+        {"at": {"t2_1": ["z", 0]}, "notes": {"z": "| → 1110 (14)"}, "labels": {"t2_1": "1000"}},
+        {"at": {"t2_1": ["z", 0]}, "notes": {"z": "|| → 1110 (14)"}, "labels": {"t2_1": "1110"}},
+        {"at": {"t2_1": ["z", 0]}, "notes": {"z": "^ → 0110 (6)"}, "labels": {"t2_1": "0110"}}
+      ]
     },
     {
       "short": {"en": "NOT", "ko": "비트 부정"},
@@ -101,21 +145,31 @@
       "title": {"en": "Logical operators judge the whole value", "ko": "논리 연산자는 값 전체를 본다"},
       "body": [
         {
-          "en": "Every value other than 0 is true. && is true when both are true, and || when at least one is true.",
-          "ko": "0이 아닌 값은 모두 참이다. &&는 둘 다 참일 때, ||는 하나라도 참일 때 참이다."
+          "en": "Logical operators look at the whole value. Any value other than 0 is true.",
+          "ko": "논리 연산자는 값 전체를 본다. 0이 아닌 값은 모두 참이다."
         },
-        {
-          "en": "! turns true into false, so !7 is 0 and !0 is 1. Precedence is !, then &&, then ||.",
-          "ko": "!는 참과 거짓을 바꾼다. !7은 0, !0은 1이다. 우선순위는 !, &&, || 순서이다."
-        }
+        {"en": "&& :: true when both are true", "ko": "&& :: 둘 다 참일 때 참"},
+        {"en": "|| :: true when at least one is true", "ko": "|| :: 하나라도 참이면 참"},
+        {"en": "! :: turns true into false and false into true. !7 is 0, !0 is 1", "ko": "! :: 참과 거짓을 바꾼다. !7은 0, !0은 1"},
+        {"en": "Precedence is !, then &&, then ||.", "ko": "우선순위는 !, &&, || 순서이다."}
       ],
       "key": {"en": "Nonzero is true.", "ko": "0이 아니면 참"},
       "metrics": {"e": "a = 7, b = 0", "r": "0, 1, 0"},
-      "show": ["l1", "l2", "l3"],
+      "show": ["l1", "l2", "l3", "n4_front"],
+      "flows": [
+        {"from": "l1", "to": "n4_front", "color": "blue"},
+        {"from": "l2", "to": "n4_front", "color": "green"},
+        {"from": "l3", "to": "n4_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"l1": "7 && 0 → 0"}},
-        {"notes": {"l1": "7 && 0 → 0", "l2": "7 || 0 → 1"}},
-        {"notes": {"l1": "7 && 0 → 0", "l2": "7 || 0 → 1", "l3": "!7 → 0"}}
+        {"at": {"t4_1": ["l1", 0], "t4_2": ["l2", 0], "t4_3": ["l3", 0]}},
+        {"at": {"t4_1": ["n4_front", 0], "t4_2": ["l2", 0], "t4_3": ["l3", 0]}, "labels": {"t4_1": "0"}},
+        {"at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 3.2], "t4_3": ["l3", 0]}, "labels": {"t4_1": "0", "t4_2": "1"}},
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 3.2], "t4_3": ["n4_front", 6.4]},
+          "notes": {"l1": "7 && 0 → 0", "l2": "7 || 0 → 1", "l3": "!7 → 0"},
+          "labels": {"t4_1": "0", "t4_2": "1", "t4_3": "0"}
+        }
       ]
     },
     {
@@ -155,12 +209,29 @@
       ],
       "key": {"en": "One symbol: bits. Two symbols: true or false.", "ko": "하나는 비트, 둘은 참과 거짓"},
       "metrics": {},
-      "show": ["c1", "c2", "c3", "c4"],
+      "show": ["c1", "c2", "c3", "c4", "n6_front"],
+      "flows": [
+        {"from": "c1", "to": "n6_front", "color": "blue"},
+        {"from": "c2", "to": "n6_front", "color": "green"},
+        {"from": "c3", "to": "n6_front", "color": "purple"},
+        {"from": "c4", "to": "n6_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"c1": "0"}},
-        {"notes": {"c1": "0", "c2": "1"}},
-        {"notes": {"c1": "0", "c2": "1", "c3": "7"}},
-        {"notes": {"c1": "0", "c2": "1", "c3": "7", "c4": "1"}}
+        {"at": {"t6_1": ["c1", 0], "t6_2": ["c2", 0], "t6_3": ["c3", 0], "t6_4": ["c4", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["c2", 0], "t6_3": ["c3", 0], "t6_4": ["c4", 0]}, "labels": {"t6_1": "0"}},
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.8], "t6_3": ["c3", 0], "t6_4": ["c4", 0]},
+          "labels": {"t6_1": "0", "t6_2": "1"}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.8], "t6_3": ["n6_front", 5.6], "t6_4": ["c4", 0]},
+          "labels": {"t6_1": "0", "t6_2": "1", "t6_3": "7 (111)"}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.8], "t6_3": ["n6_front", 5.6], "t6_4": ["n6_front", 8.4]},
+          "notes": {"c1": "0", "c2": "1", "c3": "7", "c4": "1"},
+          "labels": {"t6_1": "0", "t6_2": "1", "t6_3": "7 (111)", "t6_4": "1"}
+        }
       ]
     }
   ],

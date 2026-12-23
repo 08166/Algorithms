@@ -31,7 +31,8 @@
     {"id": "g1", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "blue"},
     {"id": "g2", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "green"},
     {"id": "j", "label": {"en": "Job", "ko": "작업"}, "color": "blue"},
-    {"id": "k", "label": {"en": "Job", "ko": "작업"}, "color": "purple"}
+    {"id": "k", "label": {"en": "Job", "ko": "작업"}, "color": "purple"},
+    {"id": "t7_1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -158,10 +159,7 @@
       "kind": "idea",
       "title": {"en": "Goals and functions", "ko": "운영체제의 목적과 기능"},
       "body": [
-        {
-          "en": "The goals are user convenience and efficient use of resources.",
-          "ko": "운영체제의 목적은 사용자 편의성과 자원의 효율적 사용이다."
-        },
+        {"en": "The goals are user convenience and efficient use of resources.", "ko": "운영체제의 목적은 사용자 편의성과 자원의 효율적 사용이다."},
         {
           "en": "The OS manages processors, memory, I/O devices, and files. It schedules resources, detects errors, and protects data.",
           "ko": "운영체제는 프로세서, 기억장치, 입출력 장치, 파일을 관리한다. 자원을 스케줄링하고 오류를 검사하며 데이터를 보호한다."
@@ -185,13 +183,18 @@
       "kind": "idea",
       "title": {"en": "Performance criteria", "ko": "운영체제의 성능 평가 기준"},
       "body": [
+        {"en": "Throughput :: work completed per unit time.", "ko": "처리 능력(Throughput) :: 단위 시간에 처리하는 일의 양."},
         {
-          "en": "Throughput: work completed per unit time. Turnaround time: from the submission of a job until its result is returned.",
-          "ko": "처리 능력(Throughput): 단위 시간에 처리하는 일의 양. 반환 시간(Turnaround Time): 작업을 의뢰한 때부터 결과를 얻을 때까지 걸린 시간"
+          "en": "Turnaround time :: from the submission of a job until its result is returned.",
+          "ko": "반환 시간(Turnaround Time) :: 작업을 의뢰한 때부터 결과를 얻을 때까지 걸린 시간"
         },
         {
-          "en": "Reliability: how accurately the system solves a given problem. Availability: how quickly the system can be used when it is needed.",
-          "ko": "신뢰도(Reliability): 주어진 문제를 얼마나 정확하게 해결하는지의 정도. 사용 가능도(Availability): 시스템이 필요할 때 얼마나 빨리 사용할 수 있는지의 정도"
+          "en": "Reliability :: how accurately the system solves a given problem.",
+          "ko": "신뢰도(Reliability) :: 주어진 문제를 얼마나 정확하게 해결하는지의 정도."
+        },
+        {
+          "en": "Availability :: how quickly the system can be used when it is needed.",
+          "ko": "사용 가능도(Availability) :: 시스템이 필요할 때 얼마나 빨리 사용할 수 있는지의 정도"
         }
       ],
       "key": {
@@ -233,7 +236,16 @@
         {"from": "app", "to": "os", "color": "blue"},
         {"from": "os", "to": "hw", "color": "orange"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t7_1": ["user", 0]}},
+        {"at": {"t7_1": ["app", 0]}, "labels": {"t7_1": {"en": "save()", "ko": "저장 요청"}}},
+        {"at": {"t7_1": ["os", 0]}, "labels": {"t7_1": {"en": "write", "ko": "쓰기 명령"}}},
+        {
+          "at": {"t7_1": ["hw", 0]},
+          "notes": {"hw": {"en": "the OS runs the hardware", "ko": "운영체제가 하드웨어를 움직임"}},
+          "labels": {"t7_1": {"en": "saved", "ko": "저장됨"}}
+        }
+      ]
     }
   ],
   "quiz": [
@@ -241,10 +253,7 @@
       "q": {"en": "Which hypervisor is installed directly on the hardware?", "ko": "하드웨어에 직접 설치되는 하이퍼바이저는?"},
       "choices": ["Type 1", "Type 2", {"en": "Guest OS", "ko": "게스트 OS"}, {"en": "Host OS", "ko": "호스트 OS"}],
       "answer": 0,
-      "why": {
-        "en": "Type 1 is also called bare metal. Type 2 needs a host OS.",
-        "ko": "Type 1은 베어메탈 방식이라고도 한다. Type 2는 호스트 운영체제가 필요하다."
-      }
+      "why": {"en": "Type 1 is also called bare metal. Type 2 needs a host OS.", "ko": "Type 1은 베어메탈 방식이라고도 한다. Type 2는 호스트 운영체제가 필요하다."}
     },
     {
       "q": {"en": "Which criterion is better when it is smaller?", "ko": "값이 작을수록 좋은 성능 평가 기준은?"},

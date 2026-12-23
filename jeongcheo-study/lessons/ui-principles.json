@@ -16,10 +16,10 @@
     {"id": "f1", "label": {"en": "Expression", "ko": "표현"}, "color": "purple", "x": -3.2, "y": 1.8},
     {"id": "f2", "label": {"en": "Information", "ko": "정보 전달"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "f3", "label": {"en": "Function", "ko": "기능"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "p1", "label": {"en": "Intuitive", "ko": "직관성"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "p2", "label": {"en": "Efficient", "ko": "유효성"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "p3", "label": {"en": "Learnable", "ko": "학습성"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "p4", "label": {"en": "Flexible", "ko": "유연성"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "p1", "label": {"en": "Intuitive", "ko": "직관성"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "p2", "label": {"en": "Efficient", "ko": "유효성"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "p3", "label": {"en": "Learnable", "ko": "학습성"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "p4", "label": {"en": "Flexible", "ko": "유연성"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "g1", "label": {"en": "User-centered", "ko": "사용자 중심"}, "color": "orange", "x": -5.2, "y": 2},
     {"id": "g2", "label": {"en": "Consistent", "ko": "일관성"}, "color": "blue", "x": -2.4, "y": 2},
     {"id": "g3", "label": {"en": "Simple", "ko": "단순성"}, "color": "green", "x": 0.4, "y": 2},
@@ -30,11 +30,33 @@
     {"id": "h3", "label": {"en": "Clear", "ko": "명확성"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "h4", "label": {"en": "Error help", "ko": "오류 해결"}, "color": "red", "x": 4.4, "y": 2},
     {"id": "a1", "label": "UI", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "a2", "label": "UX", "color": "purple", "x": 2.4, "y": 1.8}
+    {"id": "a2", "label": "UX", "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "n2_src", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "First-time user", "ko": "처음 쓰는 사용자"}, "color": "gray", "x": -1.0, "y": -1, "w": 3},
+    {"id": "n4_src", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n5_src", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.2, "y": -1}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
-    {"id": "r", "label": {"en": "feedback", "ko": "피드백"}, "color": "green"}
+    {"id": "r", "label": {"en": "feedback", "ko": "피드백"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "look", "ko": "보기"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "press", "ko": "누르기"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "order", "ko": "주문하기"}, "color": "blue"},
+    {"id": "t3_1", "label": {"en": "bin icon", "ko": "휴지통 그림"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "buy", "ko": "구매"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "second time", "ko": "두 번째"}, "color": "blue"},
+    {"id": "t3_4", "label": {"en": "mistake", "ko": "실수"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "habits", "ko": "습관"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "OK", "ko": "확인"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "pay", "ko": "결제"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "search", "ko": "검색"}, "color": "purple"},
+    {"id": "t4_5", "label": {"en": "another app", "ko": "다른 앱"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "low vision", "ko": "저시력"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "Save", "ko": "저장"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "icon", "ko": "아이콘"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "wrong password", "ko": "비밀번호 오류"}, "color": "red"},
+    {"id": "t6_1", "label": {"en": "press", "ko": "누름"}, "color": "orange"},
+    {"id": "t7_1", "label": {"en": "order button", "ko": "주문 버튼"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -79,11 +101,37 @@
       ],
       "key": {"en": "Expression, information, function", "ko": "표현, 정보 제공과 전달, 기능"},
       "metrics": {"key": {"en": "Fields", "ko": "분야"}, "n": "3"},
-      "show": ["f1", "f2", "f3"],
+      "show": ["f1", "f2", "f3", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "f1", "color": "purple"},
+        {"from": "n2_src", "to": "f2", "color": "blue"},
+        {"from": "n2_src", "to": "f3", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"f1": {"en": "layout", "ko": "구성"}}},
-        {"notes": {"f2": {"en": "physical control", "ko": "물리적 제어"}}},
-        {"notes": {"f3": {"en": "easy use", "ko": "쉬운 사용"}}}
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
+        {
+          "at": {"t2_1": ["f1", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"f1": {"en": "layout", "ko": "구성"}},
+          "labels": {"t2_1": {"en": "clear layout", "ko": "정돈된 화면"}}
+        },
+        {
+          "at": {"t2_1": ["f1", 0], "t2_2": ["f2", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"f1": {"en": "layout", "ko": "구성"}, "f2": {"en": "physical control", "ko": "물리적 제어"}},
+          "labels": {"t2_1": {"en": "clear layout", "ko": "정돈된 화면"}, "t2_2": {"en": "shows the result", "ko": "결과를 알려 줌"}}
+        },
+        {
+          "at": {"t2_1": ["f1", 0], "t2_2": ["f2", 0], "t2_3": ["f3", 0]},
+          "notes": {
+            "f1": {"en": "layout", "ko": "구성"},
+            "f2": {"en": "physical control", "ko": "물리적 제어"},
+            "f3": {"en": "easy use", "ko": "쉬운 사용"}
+          },
+          "labels": {
+            "t2_1": {"en": "clear layout", "ko": "정돈된 화면"},
+            "t2_2": {"en": "shows the result", "ko": "결과를 알려 줌"},
+            "t2_3": {"en": "2 clicks", "ko": "클릭 2번"}
+          }
+        }
       ]
     },
     {
@@ -102,12 +150,53 @@
       ],
       "key": {"en": "Intuitiveness, efficiency, learnability, flexibility", "ko": "직관성, 유효성, 학습성, 유연성"},
       "metrics": {"key": {"en": "Principles", "ko": "설계 원칙"}, "n": "4"},
-      "show": ["p1", "p2", "p3", "p4"],
+      "show": ["p1", "p2", "p3", "p4", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "p1", "color": "blue"},
+        {"from": "n3_src", "to": "p2", "color": "green"},
+        {"from": "n3_src", "to": "p3", "color": "orange"},
+        {"from": "n3_src", "to": "p4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"p1": {"en": "at first sight", "ko": "보자마자"}}},
-        {"notes": {"p2": {"en": "goal achieved", "ko": "목적 달성"}}},
-        {"notes": {"p3": {"en": "easy to learn", "ko": "쉽게 학습"}}},
-        {"notes": {"p4": {"en": "undo, options", "ko": "되돌리기, 선택"}}}
+        {"at": {"t3_1": ["n3_src", -0.45], "t3_2": ["n3_src", 0.45], "t3_3": ["n3_src", 1.55], "t3_4": ["n3_src", 2.45]}},
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["n3_src", 0.45], "t3_3": ["n3_src", 1.55], "t3_4": ["n3_src", 2.45]},
+          "notes": {"p1": {"en": "at first sight", "ko": "보자마자"}},
+          "labels": {"t3_1": {"en": "means delete", "ko": "삭제구나"}}
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["p2", 0], "t3_3": ["n3_src", 1.55], "t3_4": ["n3_src", 2.45]},
+          "notes": {"p1": {"en": "at first sight", "ko": "보자마자"}, "p2": {"en": "goal achieved", "ko": "목적 달성"}},
+          "labels": {"t3_1": {"en": "means delete", "ko": "삭제구나"}, "t3_2": {"en": "order placed", "ko": "주문 완료"}}
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["p2", 0], "t3_3": ["p3", 0], "t3_4": ["n3_src", 2.45]},
+          "notes": {
+            "p1": {"en": "at first sight", "ko": "보자마자"},
+            "p2": {"en": "goal achieved", "ko": "목적 달성"},
+            "p3": {"en": "easy to learn", "ko": "쉽게 학습"}
+          },
+          "labels": {
+            "t3_1": {"en": "means delete", "ko": "삭제구나"},
+            "t3_2": {"en": "order placed", "ko": "주문 완료"},
+            "t3_3": {"en": "faster", "ko": "더 빠름"}
+          }
+        },
+        {
+          "at": {"t3_1": ["p1", 0], "t3_2": ["p2", 0], "t3_3": ["p3", 0], "t3_4": ["p4", 0]},
+          "notes": {
+            "p1": {"en": "at first sight", "ko": "보자마자"},
+            "p2": {"en": "goal achieved", "ko": "목적 달성"},
+            "p3": {"en": "easy to learn", "ko": "쉽게 학습"},
+            "p4": {"en": "undo, options", "ko": "되돌리기, 선택"}
+          },
+          "labels": {
+            "t3_1": {"en": "means delete", "ko": "삭제구나"},
+            "t3_2": {"en": "order placed", "ko": "주문 완료"},
+            "t3_3": {"en": "faster", "ko": "더 빠름"},
+            "t3_4": {"en": "undo", "ko": "되돌림"}
+          }
+        }
       ]
     },
     {
@@ -126,13 +215,79 @@
       ],
       "key": {"en": "User-centered, consistency, simplicity, visibility, standardization", "ko": "사용자 중심, 일관성, 단순성, 가시성, 표준화"},
       "metrics": {"key": {"en": "Guidelines", "ko": "설계 지침"}, "n": "1 ~ 5 / 9"},
-      "show": ["g1", "g2", "g3", "g4", "g5"],
+      "show": ["g1", "g2", "g3", "g4", "g5", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "g1", "color": "orange"},
+        {"from": "n4_src", "to": "g2", "color": "blue"},
+        {"from": "n4_src", "to": "g3", "color": "green"},
+        {"from": "n4_src", "to": "g4", "color": "purple"},
+        {"from": "n4_src", "to": "g5", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"g1": {"en": "real users", "ko": "실사용자"}}},
-        {"notes": {"g2": {"en": "same button", "ko": "같은 버튼"}}},
-        {"notes": {"g3": {"en": "few steps", "ko": "적은 단계"}}},
-        {"notes": {"g4": {"en": "main screen", "ko": "메인 화면"}}},
-        {"notes": {"g5": {"en": "same design", "ko": "디자인 표준"}}}
+        {
+          "at": {
+            "t4_1": ["n4_src", -1.5],
+            "t4_2": ["n4_src", -0.75],
+            "t4_3": ["n4_src", 0],
+            "t4_4": ["n4_src", 0.75],
+            "t4_5": ["n4_src", 1.5]
+          }
+        },
+        {
+          "at": {"t4_1": ["g1", 0], "t4_2": ["n4_src", -0.75], "t4_3": ["n4_src", 0], "t4_4": ["n4_src", 0.75], "t4_5": ["n4_src", 1.5]},
+          "notes": {"g1": {"en": "real users", "ko": "실사용자"}},
+          "labels": {"t4_1": {"en": "built around", "ko": "습관에 맞춤"}}
+        },
+        {
+          "at": {"t4_1": ["g1", 0], "t4_2": ["g2", 0], "t4_3": ["n4_src", 0], "t4_4": ["n4_src", 0.75], "t4_5": ["n4_src", 1.5]},
+          "notes": {"g1": {"en": "real users", "ko": "실사용자"}, "g2": {"en": "same button", "ko": "같은 버튼"}},
+          "labels": {"t4_1": {"en": "built around", "ko": "습관에 맞춤"}, "t4_2": {"en": "same place", "ko": "늘 같은 자리"}}
+        },
+        {
+          "at": {"t4_1": ["g1", 0], "t4_2": ["g2", 0], "t4_3": ["g3", 0], "t4_4": ["n4_src", 0.75], "t4_5": ["n4_src", 1.5]},
+          "notes": {
+            "g1": {"en": "real users", "ko": "실사용자"},
+            "g2": {"en": "same button", "ko": "같은 버튼"},
+            "g3": {"en": "few steps", "ko": "적은 단계"}
+          },
+          "labels": {
+            "t4_1": {"en": "built around", "ko": "습관에 맞춤"},
+            "t4_2": {"en": "same place", "ko": "늘 같은 자리"},
+            "t4_3": {"en": "1 tap", "ko": "한 번에"}
+          }
+        },
+        {
+          "at": {"t4_1": ["g1", 0], "t4_2": ["g2", 0], "t4_3": ["g3", 0], "t4_4": ["g4", 0], "t4_5": ["n4_src", 1.5]},
+          "notes": {
+            "g1": {"en": "real users", "ko": "실사용자"},
+            "g2": {"en": "same button", "ko": "같은 버튼"},
+            "g3": {"en": "few steps", "ko": "적은 단계"},
+            "g4": {"en": "main screen", "ko": "메인 화면"}
+          },
+          "labels": {
+            "t4_1": {"en": "built around", "ko": "습관에 맞춤"},
+            "t4_2": {"en": "same place", "ko": "늘 같은 자리"},
+            "t4_3": {"en": "1 tap", "ko": "한 번에"},
+            "t4_4": {"en": "seen at once", "ko": "바로 보임"}
+          }
+        },
+        {
+          "at": {"t4_1": ["g1", 0], "t4_2": ["g2", 0], "t4_3": ["g3", 0], "t4_4": ["g4", 0], "t4_5": ["g5", 0]},
+          "notes": {
+            "g1": {"en": "real users", "ko": "실사용자"},
+            "g2": {"en": "same button", "ko": "같은 버튼"},
+            "g3": {"en": "few steps", "ko": "적은 단계"},
+            "g4": {"en": "main screen", "ko": "메인 화면"},
+            "g5": {"en": "same design", "ko": "디자인 표준"}
+          },
+          "labels": {
+            "t4_1": {"en": "built around", "ko": "습관에 맞춤"},
+            "t4_2": {"en": "same place", "ko": "늘 같은 자리"},
+            "t4_3": {"en": "1 tap", "ko": "한 번에"},
+            "t4_4": {"en": "seen at once", "ko": "바로 보임"},
+            "t4_5": {"en": "same way", "ko": "같은 방법"}
+          }
+        }
       ]
     },
     {
@@ -151,12 +306,53 @@
       ],
       "key": {"en": "Accessibility, predictability, clarity, error handling", "ko": "접근성, 결과 예측 가능, 명확성, 오류 발생 해결"},
       "metrics": {"key": {"en": "Guidelines", "ko": "설계 지침"}, "n": "6 ~ 9 / 9"},
-      "show": ["h1", "h2", "h3", "h4"],
+      "show": ["h1", "h2", "h3", "h4", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "h1", "color": "blue"},
+        {"from": "n5_src", "to": "h2", "color": "green"},
+        {"from": "n5_src", "to": "h3", "color": "orange"},
+        {"from": "n5_src", "to": "h4", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"h1": {"en": "for everyone", "ko": "누구나"}}},
-        {"notes": {"h2": {"en": "as expected", "ko": "예상대로"}}},
-        {"notes": {"h3": {"en": "clear", "ko": "뚜렷하게"}}},
-        {"notes": {"h4": {"en": "how to fix", "ko": "해결 방법"}}}
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
+        {
+          "at": {"t5_1": ["h1", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"h1": {"en": "for everyone", "ko": "누구나"}},
+          "labels": {"t5_1": {"en": "read aloud", "ko": "음성으로 읽음"}}
+        },
+        {
+          "at": {"t5_1": ["h1", 0], "t5_2": ["h2", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"h1": {"en": "for everyone", "ko": "누구나"}, "h2": {"en": "as expected", "ko": "예상대로"}},
+          "labels": {"t5_1": {"en": "read aloud", "ko": "음성으로 읽음"}, "t5_2": {"en": "it is saved", "ko": "저장됨"}}
+        },
+        {
+          "at": {"t5_1": ["h1", 0], "t5_2": ["h2", 0], "t5_3": ["h3", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {
+            "h1": {"en": "for everyone", "ko": "누구나"},
+            "h2": {"en": "as expected", "ko": "예상대로"},
+            "h3": {"en": "clear", "ko": "뚜렷하게"}
+          },
+          "labels": {
+            "t5_1": {"en": "read aloud", "ko": "음성으로 읽음"},
+            "t5_2": {"en": "it is saved", "ko": "저장됨"},
+            "t5_3": {"en": "with a name", "ko": "이름도 표시"}
+          }
+        },
+        {
+          "at": {"t5_1": ["h1", 0], "t5_2": ["h2", 0], "t5_3": ["h3", 0], "t5_4": ["h4", 0]},
+          "notes": {
+            "h1": {"en": "for everyone", "ko": "누구나"},
+            "h2": {"en": "as expected", "ko": "예상대로"},
+            "h3": {"en": "clear", "ko": "뚜렷하게"},
+            "h4": {"en": "how to fix", "ko": "해결 방법"}
+          },
+          "labels": {
+            "t5_1": {"en": "read aloud", "ko": "음성으로 읽음"},
+            "t5_2": {"en": "it is saved", "ko": "저장됨"},
+            "t5_3": {"en": "with a name", "ko": "이름도 표시"},
+            "t5_4": {"en": "use 8 letters", "ko": "8자 이상으로"}
+          }
+        }
       ]
     },
     {
@@ -178,9 +374,17 @@
       "show": ["us", "ui", "sy"],
       "flows": [{"from": "us", "to": "ui", "color": "orange"}, {"from": "ui", "to": "sy", "color": "blue"}],
       "frames": [
-        {"notes": {"ui": {"en": "label: OK", "ko": "이름: 확인"}}},
-        {"notes": {"ui": {"en": "hint text", "ko": "힌트 표시"}}},
-        {"notes": {"ui": {"en": "easy to find", "ko": "찾기 쉬운 배치"}}}
+        {"at": {"t6_1": ["us", 0]}},
+        {
+          "at": {"t6_1": ["ui", 0]},
+          "notes": {"ui": {"en": "label: OK", "ko": "이름: 확인"}},
+          "labels": {"t6_1": {"en": "OK", "ko": "확인"}}
+        },
+        {
+          "at": {"t6_1": ["sy", 0]},
+          "notes": {"ui": {"en": "label: OK", "ko": "이름: 확인"}},
+          "labels": {"t6_1": {"en": "saved", "ko": "저장됨"}}
+        }
       ]
     },
     {
@@ -202,8 +406,12 @@
       "show": ["a1", "a2"],
       "flows": [{"from": "a1", "to": "a2", "color": "blue"}],
       "frames": [
-        {"notes": {"a1": {"en": "the screen", "ko": "화면"}}},
-        {"notes": {"a2": {"en": "before, during, after", "ko": "쓰기 전, 쓰는 중, 쓴 뒤"}}}
+        {"at": {"t7_1": ["a1", 0]}},
+        {
+          "at": {"t7_1": ["a2", 0]},
+          "notes": {"a2": {"en": "before, during, after", "ko": "쓰기 전, 쓰는 중, 쓴 뒤"}, "a1": {"en": "the screen", "ko": "화면"}},
+          "labels": {"t7_1": {"en": "quick and easy", "ko": "빠르고 편했다"}}
+        }
       ]
     }
   ],

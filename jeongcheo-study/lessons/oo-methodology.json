@@ -22,19 +22,27 @@
     {"id": "ob", "label": {"en": "Object model", "ko": "객체 모델링"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "dy", "label": {"en": "Dynamic model", "ko": "동적 모델링"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "fu", "label": {"en": "Functional model", "ko": "기능 모델링"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "co", "label": "Coad, Yourdon", "color": "purple", "x": -2.4, "y": 1.8},
-    {"id": "wi", "label": "Wirfs-Brock", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "co", "label": "Coad, Yourdon", "color": "purple", "x": -2.4, "y": 2.0},
+    {"id": "wi", "label": "Wirfs-Brock", "color": "green", "x": 2.4, "y": 2.0},
     {"id": "cl", "label": {"en": "Class", "ko": "클래스"}, "color": "purple", "x": 1, "y": -1.5},
     {"id": "i1", "label": {"en": "Implementer", "ko": "구현하는 개발자"}, "color": "blue", "x": -2, "y": 2.5},
     {"id": "i2", "label": {"en": "User", "ko": "사용하는 개발자"}, "color": "green", "x": 1, "y": 3},
     {"id": "i3", "label": {"en": "Extender", "ko": "확장하는 개발자"}, "color": "orange", "x": 4, "y": 2.5},
     {"id": "pre", "label": {"en": "Precondition", "ko": "선행 조건"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "op", "label": "withdraw()", "color": "blue", "x": 0, "y": 1.8},
-    {"id": "post", "label": {"en": "Postcondition", "ko": "결과 조건"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "post", "label": {"en": "Postcondition", "ko": "결과 조건"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n4_a", "label": {"en": "Objects", "ko": "객체 찾기"}, "color": "gray", "x": -2.4, "y": -1.4},
+    {"id": "n4_b", "label": {"en": "Customer spec", "ko": "고객 명세서"}, "color": "gray", "x": 2.4, "y": -1.4}
   ],
   "tokens": [
     {"id": "s", "label": {"en": "step", "ko": "단계"}, "color": "orange"},
-    {"id": "r", "label": {"en": "call", "ko": "호출"}, "color": "orange"}
+    {"id": "r", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "Order class", "ko": "주문 클래스"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "spec", "ko": "명세"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "how?", "ko": "어떻게?"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "call?", "ko": "어떻게 부르지?"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "extend?", "ko": "무엇을 물려받지?"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -56,8 +64,12 @@
       "show": ["mi", "ma"],
       "flows": [{"from": "mi", "to": "ma", "color": "blue"}],
       "frames": [
-        {"notes": {"mi": {"en": "classes, objects", "ko": "클래스, 객체"}}},
-        {"notes": {"ma": {"en": "whole project", "ko": "프로젝트 전체"}}}
+        {"at": {"t1_1": ["mi", 0]}},
+        {
+          "at": {"t1_1": ["ma", 0]},
+          "notes": {"ma": {"en": "whole project", "ko": "프로젝트 전체"}, "mi": {"en": "classes, objects", "ko": "클래스, 객체"}},
+          "labels": {"t1_1": {"en": "release 1", "ko": "1차 배포"}}
+        }
       ]
     },
     {
@@ -93,10 +105,9 @@
           "en": "Analysis is performed in the order object, dynamic, functional modeling, and every part is drawn with graphic notation.",
           "ko": "분석을 객체, 동적, 기능 모델링의 순서로 하며, 모든 구성 요소를 그래픽 표기법으로 나타낸다."
         },
-        {
-          "en": "Object model: static structure, object diagram. Dynamic model: control flow over time, state diagram. Functional model: how data values change, data flow diagram.",
-          "ko": "객체 모델링: 정적 구조를 객체도로 표현한다. 동적 모델링: 제어의 흐름을 상태도로 표현한다. 기능 모델링: 값이 바뀌는 과정을 자료 흐름도로 표현한다."
-        }
+        {"en": "Object model :: static structure, object diagram.", "ko": "객체 모델링 :: 정적 구조를 객체도로 표현한다."},
+        {"en": "Dynamic model :: control flow over time, state diagram.", "ko": "동적 모델링 :: 제어의 흐름을 상태도로 표현한다."},
+        {"en": "Functional model :: how data values change, data flow diagram.", "ko": "기능 모델링 :: 값이 바뀌는 과정을 자료 흐름도로 표현한다."}
       ],
       "key": {"en": "Object, dynamic, functional: object diagram, state diagram, DFD", "ko": "객체, 동적, 기능 순서: 객체도, 상태도, 자료 흐름도"},
       "metrics": {"key": {"en": "3 models", "ko": "모델 3가지"}, "dg": {"en": "Object, state, DFD", "ko": "객체도, 상태도, 자료 흐름도"}},
@@ -127,10 +138,20 @@
         "ko": "Coad와 Yourdon은 E-R 다이어그램, Wirfs-Brock은 분석과 설계의 구분 없음"
       },
       "metrics": {"key": {"en": "E-R / continuous", "ko": "E-R / 연속"}},
-      "show": ["co", "wi"],
+      "show": ["co", "wi", "n4_a", "n4_b"],
+      "flows": [{"from": "n4_a", "to": "co", "color": "purple"}, {"from": "n4_b", "to": "wi", "color": "green"}],
       "frames": [
-        {"notes": {"co": {"en": "E-R diagram", "ko": "E-R 다이어그램"}}},
-        {"notes": {"wi": {"en": "specification → design", "ko": "명세서 → 설계"}}}
+        {"at": {"t4_1": ["n4_a", 0], "t4_2": ["n4_b", 0]}},
+        {
+          "at": {"t4_1": ["co", 0], "t4_2": ["n4_b", 0]},
+          "notes": {"co": {"en": "E-R diagram", "ko": "E-R 다이어그램"}},
+          "labels": {"t4_1": "E-R"}
+        },
+        {
+          "at": {"t4_1": ["co", 0], "t4_2": ["wi", 0]},
+          "notes": {"co": {"en": "E-R diagram", "ko": "E-R 다이어그램"}, "wi": {"en": "specification → design", "ko": "명세서 → 설계"}},
+          "labels": {"t4_1": "E-R", "t4_2": {"en": "design", "ko": "설계"}}
+        }
       ]
     },
     {
@@ -155,9 +176,25 @@
         {"from": "i3", "to": "cl", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"i1": {"en": "inside", "ko": "내부 논리"}}},
-        {"notes": {"i2": {"en": "public methods", "ko": "공개 메서드"}}},
-        {"notes": {"i3": {"en": "what to inherit", "ko": "상속할 부분"}}}
+        {"at": {"t5_1": ["i1", 0], "t5_2": ["i2", 0], "t5_3": ["i3", 0]}},
+        {"at": {"t5_1": ["cl", 0], "t5_2": ["i2", 0], "t5_3": ["i3", 0]}, "labels": {"t5_1": {"en": "body", "ko": "메서드 내부"}}},
+        {
+          "at": {"t5_1": ["i1", 0], "t5_2": ["cl", 0], "t5_3": ["i3", 0]},
+          "labels": {"t5_1": {"en": "body", "ko": "메서드 내부"}, "t5_2": {"en": "public pay()", "ko": "공개 pay()"}}
+        },
+        {
+          "at": {"t5_1": ["i1", 0], "t5_2": ["i2", 0], "t5_3": ["cl", 0]},
+          "labels": {"t5_1": {"en": "body", "ko": "메서드 내부"}, "t5_2": {"en": "public pay()", "ko": "공개 pay()"}, "t5_3": "protected"}
+        },
+        {
+          "at": {"t5_1": ["i1", 0], "t5_2": ["i2", 0], "t5_3": ["i3", 0]},
+          "notes": {
+            "i1": {"en": "inside", "ko": "내부 논리"},
+            "i2": {"en": "public methods", "ko": "공개 메서드"},
+            "i3": {"en": "what to inherit", "ko": "상속할 부분"}
+          },
+          "labels": {"t5_1": {"en": "body", "ko": "메서드 내부"}, "t5_2": {"en": "public pay()", "ko": "공개 pay()"}, "t5_3": "protected"}
+        }
       ]
     },
     {

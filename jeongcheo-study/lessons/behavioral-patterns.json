@@ -37,7 +37,10 @@
   ],
   "tokens": [
     {"id": "r", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
-    {"id": "p", "label": {"en": "position", "ko": "현재 위치"}, "color": "orange"}
+    {"id": "p", "label": {"en": "position", "ko": "현재 위치"}, "color": "orange"},
+    {"id": "t5_1", "label": "Hello", "color": "orange"},
+    {"id": "t5_2", "label": "Hello!!", "color": "green"},
+    {"id": "t5_3", "label": "Ctrl + Z", "color": "blue"}
   ],
   "steps": [
     {
@@ -173,9 +176,19 @@
         {"from": "ed", "to": "s2", "color": "gray", "label": {"en": "save", "ko": "저장"}}
       ],
       "frames": [
-        {"notes": {"ed": "'Hello'", "s1": "'Hello'"}},
-        {"notes": {"ed": "'Hello!!'", "s1": "'Hello'", "s2": "'Hello!!'"}},
-        {"notes": {"ed": "'Hello' (Ctrl + Z)", "s1": "'Hello'", "s2": "'Hello!!'"}}
+        {"at": {"t5_1": ["ed", 0], "t5_2": ["ed", 0.9]}},
+        {"at": {"t5_1": ["s1", 0], "t5_2": ["ed", 0.9]}, "notes": {"s1": "'Hello'"}},
+        {"at": {"t5_1": ["s1", 0], "t5_2": ["s2", 0]}, "notes": {"s1": "'Hello'", "s2": "'Hello!!'"}},
+        {
+          "at": {"t5_1": ["s1", 0], "t5_2": ["s2", 0], "t5_3": ["s1", 0]},
+          "notes": {"s1": "'Hello'", "s2": "'Hello!!'"},
+          "labels": {"t5_3": "Hello"}
+        },
+        {
+          "at": {"t5_1": ["s1", 0], "t5_2": ["s2", 0], "t5_3": ["ed", 0]},
+          "notes": {"s1": "'Hello'", "s2": "'Hello!!'", "ed": {"en": "restored", "ko": "되돌림"}},
+          "labels": {"t5_3": "Hello"}
+        }
       ]
     },
     {

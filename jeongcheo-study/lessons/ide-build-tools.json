@@ -13,10 +13,10 @@
     {"id": "ed", "label": {"en": "Editor", "ko": "편집기"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "co", "label": {"en": "Compiler", "ko": "컴파일러"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "de", "label": {"en": "Debugger", "ko": "디버거"}, "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "xc", "label": "Xcode", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "an", "label": "Android Studio", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "vs", "label": "Visual Studio", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "py", "label": "PyCharm", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "xc", "label": "Xcode", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "an", "label": "Android Studio", "color": "green", "x": -1.3, "y": 2},
+    {"id": "vs", "label": "Visual Studio", "color": "purple", "x": 1.3, "y": 2},
+    {"id": "py", "label": "PyCharm", "color": "orange", "x": 3.9, "y": 2},
     {"id": "b1", "label": {"en": "Preprocess", "ko": "전처리"}, "color": "gray", "x": -5.2, "y": 2},
     {"id": "b2", "label": {"en": "Compile", "ko": "컴파일"}, "color": "blue", "x": -2.4, "y": 2},
     {"id": "b3", "label": {"en": "Package", "ko": "패키징"}, "color": "orange", "x": 0.4, "y": 2},
@@ -32,11 +32,19 @@
     {"id": "apk", "label": {"en": "Android app", "ko": "안드로이드 앱"}, "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "sc", "label": "Git, SVN", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "je", "label": "Jenkins", "color": "red", "x": 0, "y": 1.8},
-    {"id": "rs", "label": {"en": "Build result", "ko": "빌드 결과"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "rs", "label": {"en": "Build result", "ko": "빌드 결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n2_src", "label": {"en": "Developer", "ko": "개발자"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "s", "label": {"en": "source", "ko": "소스"}, "color": "blue"},
-    {"id": "l", "label": {"en": "library", "ko": "라이브러리"}, "color": "purple"}
+    {"id": "l", "label": {"en": "library", "ko": "라이브러리"}, "color": "purple"},
+    {"id": "t2_1", "label": {"en": "iPhone app", "ko": "아이폰 앱"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "Android app", "ko": "안드로이드 앱"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "Windows app", "ko": "윈도우 앱"}, "color": "blue"},
+    {"id": "t2_4", "label": {"en": "script", "ko": "스크립트"}, "color": "purple"},
+    {"id": "t3_1", "label": "Main.java", "color": "orange"},
+    {"id": "t5_1", "label": "compile → jar", "color": "orange"},
+    {"id": "t7_1", "label": "if (release)", "color": "orange"}
   ],
   "steps": [
     {
@@ -79,12 +87,35 @@
       ],
       "key": {"en": "Match the tool with its language and platform.", "ko": "도구를 언어, 플랫폼과 짝지어 외운다."},
       "metrics": {"key": {"en": "Language, platform", "ko": "언어, 플랫폼"}},
-      "show": ["xc", "an", "vs", "py"],
+      "show": ["xc", "an", "vs", "py", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "xc", "color": "blue"},
+        {"from": "n2_src", "to": "an", "color": "green"},
+        {"from": "n2_src", "to": "vs", "color": "purple"},
+        {"from": "n2_src", "to": "py", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"xc": "Swift, iOS"}},
-        {"notes": {"an": "Kotlin, Android"}},
-        {"notes": {"vs": "C#, .NET"}},
-        {"notes": {"py": "Python"}}
+        {"at": {"t2_1": ["n2_src", -1.12], "t2_2": ["n2_src", -0.38], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]}},
+        {
+          "at": {"t2_1": ["xc", 0], "t2_2": ["n2_src", -0.38], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]},
+          "notes": {"xc": "Swift, iOS"},
+          "labels": {"t2_1": ".swift"}
+        },
+        {
+          "at": {"t2_1": ["xc", 0], "t2_2": ["an", 0], "t2_3": ["n2_src", 0.38], "t2_4": ["n2_src", 1.12]},
+          "notes": {"xc": "Swift, iOS", "an": "Kotlin, Android"},
+          "labels": {"t2_1": ".swift", "t2_2": ".kt"}
+        },
+        {
+          "at": {"t2_1": ["xc", 0], "t2_2": ["an", 0], "t2_3": ["vs", 0], "t2_4": ["n2_src", 1.12]},
+          "notes": {"xc": "Swift, iOS", "an": "Kotlin, Android", "vs": "C#, .NET"},
+          "labels": {"t2_1": ".swift", "t2_2": ".kt", "t2_3": ".cs"}
+        },
+        {
+          "at": {"t2_1": ["xc", 0], "t2_2": ["an", 0], "t2_3": ["vs", 0], "t2_4": ["py", 0]},
+          "notes": {"xc": "Swift, iOS", "an": "Kotlin, Android", "vs": "C#, .NET", "py": "Python"},
+          "labels": {"t2_1": ".swift", "t2_2": ".kt", "t2_3": ".cs", "t2_4": ".py"}
+        }
       ]
     },
     {
@@ -106,9 +137,17 @@
       "show": ["ed", "co", "de"],
       "flows": [{"from": "ed", "to": "co", "color": "blue"}, {"from": "co", "to": "de", "color": "orange"}],
       "frames": [
-        {"notes": {"ed": {"en": "external links, DB", "ko": "외부 연계, DB 연동"}}},
-        {"notes": {"co": {"en": "check grammar", "ko": "문법 확인"}}},
-        {"notes": {"de": {"en": "remove errors", "ko": "오류 제거"}}}
+        {"at": {"t3_1": ["ed", 0]}},
+        {"at": {"t3_1": ["co", 0]}, "notes": {"co": {"en": "check grammar", "ko": "문법 확인"}}, "labels": {"t3_1": "Main.class"}},
+        {
+          "at": {"t3_1": ["de", 0]},
+          "notes": {
+            "co": {"en": "check grammar", "ko": "문법 확인"},
+            "de": {"en": "remove errors", "ko": "오류 제거"},
+            "ed": {"en": "external links, DB", "ko": "외부 연계, DB 연동"}
+          },
+          "labels": {"t3_1": {"en": "bug fixed", "ko": "오류 고침"}}
+        }
       ]
     },
     {
@@ -164,8 +203,12 @@
       "show": ["t", "ta"],
       "flows": [{"from": "t", "to": "ta", "color": "orange"}],
       "frames": [
-        {"notes": {"t": {"en": "define every target", "ko": "Target을 모두 정의"}}},
-        {"notes": {"ta": {"en": "runs in that order", "ko": "정의한 순서로 실행"}}}
+        {"at": {"t5_1": ["t", 0]}},
+        {
+          "at": {"t5_1": ["ta", 0]},
+          "notes": {"ta": {"en": "runs in that order", "ko": "정의한 순서로 실행"}, "t": {"en": "define every target", "ko": "Target을 모두 정의"}},
+          "labels": {"t5_1": "app.jar"}
+        }
       ]
     },
     {
@@ -198,8 +241,8 @@
       "title": {"en": "Gradle", "ko": "Gradle"},
       "body": [
         {
-          "en": "Gradle uses a Groovy-based DSL instead of XML, so logic such as if and for can be written.",
-          "ko": "Gradle은 XML 대신 Groovy 기반의 DSL을 스크립트로 써서 if, for 같은 로직을 적을 수 있다."
+          "en": "Gradle uses a Groovy- or Kotlin-based DSL instead of XML, so a script can contain logic such as if and for.",
+          "ko": "Gradle은 XML 대신 Groovy나 Kotlin 기반의 DSL을 스크립트로 써서 if, for 같은 로직을 적을 수 있다."
         },
         {
           "en": "It runs on the JVM, makes up for the weak points of Ant and Maven, supports multi-project builds, and is the standard build system of Android.",
@@ -211,9 +254,21 @@
       "show": ["gs", "gr", "apk"],
       "flows": [{"from": "gs", "to": "gr", "color": "green"}, {"from": "gr", "to": "apk", "color": "blue"}],
       "frames": [
-        {"notes": {"gs": "if, else, for"}},
-        {"notes": {"gr": {"en": "fast build", "ko": "빠른 빌드"}}},
-        {"notes": {"apk": {"en": "default build system", "ko": "기본 빌드 시스템"}}}
+        {"at": {"t7_1": ["gs", 0]}},
+        {
+          "at": {"t7_1": ["gr", 0]},
+          "notes": {"gr": {"en": "fast build", "ko": "빠른 빌드"}},
+          "labels": {"t7_1": {"en": "compiled", "ko": "컴파일됨"}}
+        },
+        {
+          "at": {"t7_1": ["apk", 0]},
+          "notes": {
+            "gr": {"en": "fast build", "ko": "빠른 빌드"},
+            "apk": {"en": "default build system", "ko": "기본 빌드 시스템"},
+            "gs": "if, else, for"
+          },
+          "labels": {"t7_1": "app.apk"}
+        }
       ]
     },
     {

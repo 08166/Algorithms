@@ -11,10 +11,7 @@
     {"en": "Router", "ko": "라우터"},
     {"en": "Gateway", "ko": "게이트웨이"}
   ],
-  "metrics": [
-    {"id": "layer", "label": {"en": "OSI layer", "ko": "OSI 계층"}},
-    {"id": "by", "label": {"en": "Forwards by", "ko": "전달 기준"}}
-  ],
+  "metrics": [{"id": "layer", "label": {"en": "OSI layer", "ko": "OSI 계층"}}, {"id": "by", "label": {"en": "Forwards by", "ko": "전달 기준"}}],
   "nodes": [
     {"id": "a", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "orange", "x": -2.5, "y": 0},
     {"id": "b", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 1, "y": -2.5},
@@ -33,7 +30,9 @@
     {"id": "m3", "label": {"en": "to C", "ko": "C로"}, "color": "orange"},
     {"id": "w", "label": {"en": "weak", "ko": "약함"}, "color": "gray"},
     {"id": "h", "label": "IPv4", "color": "orange"},
-    {"id": "x", "label": "X.25", "color": "purple"}
+    {"id": "x", "label": "X.25", "color": "purple"},
+    {"id": "t7_1", "label": {"en": "to C", "ko": "C에게"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "to B", "ko": "B에게"}, "color": "green"}
   ],
   "steps": [
     {
@@ -182,10 +181,7 @@
           "en": "A gateway connects networks that use different protocols. It converts the format, protocol, and addresses of the data.",
           "ko": "게이트웨이는 프로토콜이 서로 다른 네트워크를 연결한다. 데이터 형식, 프로토콜, 주소를 변환한다."
         },
-        {
-          "en": "It is the entrance to another network and also handles security.",
-          "ko": "다른 네트워크로 들어가는 출입구 역할을 하며 보안 기능도 담당한다."
-        }
+        {"en": "It is the entrance to another network and also handles security.", "ko": "다른 네트워크로 들어가는 출입구 역할을 하며 보안 기능도 담당한다."}
       ],
       "key": {
         "en": "The gateway is often placed at layers 3 and 4. It is also described as covering all layers up to 7.",
@@ -206,10 +202,9 @@
       "kind": "recap",
       "title": {"en": "Devices by OSI layer", "ko": "계층별 네트워크 장비"},
       "body": [
-        {
-          "en": "Layer 1: repeater, hub. Layer 2: bridge, L2 switch. Layer 3: router, L3 switch.",
-          "ko": "1계층: 리피터, 허브. 2계층: 브리지, L2 스위치. 3계층: 라우터, L3 스위치"
-        },
+        {"en": "Layer 1 :: repeater, hub.", "ko": "1계층 :: 리피터, 허브."},
+        {"en": "Layer 2 :: bridge, L2 switch.", "ko": "2계층 :: 브리지, L2 스위치."},
+        {"en": "Layer 3 :: router, L3 switch.", "ko": "3계층 :: 라우터, L3 스위치"},
         {"en": "Hub: sends to all ports. Switch: sends to one port.", "ko": "허브: 모든 포트로 전송, 스위치: 목적지 포트로만 전송"}
       ],
       "metrics": {},
@@ -218,9 +213,16 @@
         {"from": "a", "to": "sw", "color": "gray"},
         {"from": "b", "to": "sw", "color": "gray"},
         {"from": "c", "to": "sw", "color": "gray"},
-        {"from": "d", "to": "sw", "color": "gray"}
+        {"from": "d", "to": "sw", "color": "gray"},
+        {"from": "sw", "to": "c", "color": "purple"},
+        {"from": "sw", "to": "b", "color": "blue"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t7_1": ["a", 0], "t7_2": ["d", 0]}},
+        {"at": {"t7_1": ["sw", 0], "t7_2": ["d", 0]}},
+        {"at": {"t7_1": ["c", 0], "t7_2": ["sw", 0]}, "notes": {"c": {"en": "only port C", "ko": "C 포트로만"}}},
+        {"at": {"t7_1": ["c", 0], "t7_2": ["b", 0]}, "notes": {"c": {"en": "only port C", "ko": "C 포트로만"}}}
+      ]
     }
   ],
   "quiz": [
@@ -229,12 +231,7 @@
         "en": "Which device forwards a frame only to the port of the destination MAC address?",
         "ko": "목적지 MAC 주소가 있는 포트로만 프레임을 보내는 장비는?"
       },
-      "choices": [
-        {"en": "Repeater", "ko": "리피터"},
-        {"en": "Hub", "ko": "허브"},
-        {"en": "Switch", "ko": "스위치"},
-        {"en": "Modem", "ko": "모뎀"}
-      ],
+      "choices": [{"en": "Repeater", "ko": "리피터"}, {"en": "Hub", "ko": "허브"}, {"en": "Switch", "ko": "스위치"}, {"en": "Modem", "ko": "모뎀"}],
       "answer": 2,
       "why": {"en": "A hub sends the signal to every port.", "ko": "허브는 모든 포트로 신호를 보낸다."}
     },
@@ -242,10 +239,7 @@
       "q": {"en": "At which OSI layer does a router work?", "ko": "라우터가 동작하는 OSI 계층은?"},
       "choices": ["1", "2", "3", "4"],
       "answer": 2,
-      "why": {
-        "en": "It forwards packets by IP address, which belongs to the network layer.",
-        "ko": "네트워크 계층의 IP 주소를 기준으로 패킷을 전달한다."
-      }
+      "why": {"en": "It forwards packets by IP address, which belongs to the network layer.", "ko": "네트워크 계층의 IP 주소를 기준으로 패킷을 전달한다."}
     }
   ]
 }

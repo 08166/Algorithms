@@ -9,10 +9,10 @@
   ],
   "metrics": [{"id": "v", "label": {"en": "Value", "ko": "값"}}, {"id": "o", "label": {"en": "Output", "ko": "출력"}}],
   "nodes": [
-    {"id": "d", "label": "%d", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "o", "label": "%o", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "x", "label": "%x", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "c", "label": "%c", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "d", "label": "%d", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "o", "label": "%o", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "x", "label": "%x", "color": "purple", "x": 1.3, "y": 2},
+    {"id": "c", "label": "%c", "color": "green", "x": 3.9, "y": 2},
     {"id": "f", "label": "%f", "color": "orange", "x": -5.2, "y": 2},
     {"id": "e", "label": "%e", "color": "gray", "x": -2.4, "y": 2},
     {"id": "ch", "label": "%c", "color": "purple", "x": 0.4, "y": 2},
@@ -22,17 +22,49 @@
     {"id": "w2", "label": "%-5d", "color": "green", "x": -1.2, "y": 2},
     {"id": "w3", "label": "%05d", "color": "orange", "x": 1.6, "y": 2},
     {"id": "w4", "label": "%.2f", "color": "purple", "x": 4.4, "y": 2},
-    {"id": "n", "label": "\\n", "color": "blue", "x": -5.2, "y": 2},
-    {"id": "r", "label": "\\r", "color": "orange", "x": -2.4, "y": 2},
-    {"id": "tt", "label": "\\t", "color": "green", "x": 0.4, "y": 2},
-    {"id": "b", "label": "\\b", "color": "purple", "x": 3.2, "y": 2},
-    {"id": "z", "label": "\\0", "color": "gray", "x": 6, "y": 2},
-    {"id": "q1", "label": "\\'", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "q2", "label": "\\\"", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "q3", "label": "\\\\", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "q4", "label": "\\a", "color": "red", "x": 3.8, "y": 1.5}
+    {"id": "n", "label": "\\n", "color": "blue", "x": -4.6, "y": 2},
+    {"id": "r", "label": "\\r", "color": "orange", "x": 2.3, "y": 2},
+    {"id": "tt", "label": "\\t", "color": "green", "x": -2.3, "y": 2},
+    {"id": "b", "label": "\\b", "color": "purple", "x": 0.0, "y": 2},
+    {"id": "z", "label": "\\0", "color": "gray", "x": 4.6, "y": 2},
+    {"id": "q1", "label": "\\'", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "q2", "label": "\\\"", "color": "green", "x": -1.3, "y": 2},
+    {"id": "q3", "label": "\\\\", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "q4", "label": "\\a", "color": "red", "x": 3.9, "y": 2},
+    {"id": "n1_front", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n1_src", "label": "int a", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n2_back", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": -5.2, "y": -1, "w": 12.2},
+    {"id": "n2_front", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2},
+    {"id": "n3_back", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": -4, "y": -1, "w": 9.4},
+    {"id": "n3_front", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
+    {"id": "n4_l1", "label": {"en": "Screen: line 1", "ko": "화면: 첫째 줄"}, "color": "gray", "x": -4.6, "y": 4.6, "w": 10},
+    {"id": "n4_l2", "label": {"en": "Screen: line 2", "ko": "화면: 둘째 줄"}, "color": "gray", "x": -4.6, "y": 6.6, "w": 10},
+    {"id": "n5_back", "label": {"en": "In the code", "ko": "코드에 적은 글자"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n5_front", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
-  "tokens": [],
+  "tokens": [
+    {"id": "t1_1", "label": "65", "color": "orange"},
+    {"id": "t1_2", "label": "65", "color": "orange"},
+    {"id": "t1_3", "label": "65", "color": "orange"},
+    {"id": "t1_4", "label": "65", "color": "orange"},
+    {"id": "t1_5", "label": "65", "color": "blue"},
+    {"id": "t2_1", "label": "2.5", "color": "orange"},
+    {"id": "t2_2", "label": "2.5", "color": "orange"},
+    {"id": "t2_3", "label": "65", "color": "green"},
+    {"id": "t2_4", "label": "hello", "color": "purple"},
+    {"id": "t2_5", "label": "&a", "color": "blue"},
+    {"id": "t3_1", "label": "42", "color": "orange"},
+    {"id": "t3_2", "label": "42", "color": "orange"},
+    {"id": "t3_3", "label": "42", "color": "orange"},
+    {"id": "t3_4", "label": "3.14159", "color": "green"},
+    {"id": "t4_1", "label": "AB", "color": "blue"},
+    {"id": "t4_2", "label": {"en": "cursor", "ko": "커서"}, "color": "red"},
+    {"id": "t4_3", "label": {"en": "run", "ko": "실행"}, "color": "orange"},
+    {"id": "t5_1", "label": "\\'", "color": "orange"},
+    {"id": "t5_2", "label": "\\\"", "color": "orange"},
+    {"id": "t5_3", "label": "\\\\", "color": "orange"},
+    {"id": "t5_4", "label": "\\a", "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Integers", "ko": "정수"},
@@ -40,22 +72,77 @@
       "title": {"en": "One value, several formats", "ko": "같은 값, 여러 형식"},
       "body": [
         {
-          "en": "A format specifier decides how a value is printed. %d prints decimal, %o octal, and %x hexadecimal.",
-          "ko": "형 변환 문자는 값을 어떤 형식으로 출력할지 정한다. %d는 10진수, %o는 8진수, %x는 16진수이다."
+          "en": "The memory holds one value, 65. printf prints it in the format that you ask for.",
+          "ko": "메모리에는 값 65가 하나 들어 있다. printf는 이 값을 지정한 형식으로 바꿔 화면에 출력한다."
+        },
+        {"en": "%d :: decimal: 65", "ko": "%d :: 10진수: 65"},
+        {"en": "%o :: octal: 101", "ko": "%o :: 8진수: 101"},
+        {"en": "%x :: hexadecimal: 41 (%X uses capital letters)", "ko": "%x :: 16진수: 41 (%X는 대문자로 출력)"},
+        {"en": "%c :: the character with that code: A", "ko": "%c :: 그 번호에 해당하는 문자: A"},
+        {"en": "Only the printed text changes. The 65 in memory stays the same.", "ko": "바뀌는 것은 출력되는 글자뿐이다. 메모리의 65는 그대로 남는다."}
+      ],
+      "key": {"en": "Same value 65, four different prints", "ko": "같은 값 65가 형식에 따라 네 가지로 출력된다"},
+      "metrics": {"v": "65", "o": "65, 101, 41, A"},
+      "show": ["d", "o", "x", "c", "n1_front", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "d", "color": "blue"},
+        {"from": "d", "to": "n1_front", "color": "blue"},
+        {"from": "n1_src", "to": "o", "color": "orange"},
+        {"from": "o", "to": "n1_front", "color": "orange"},
+        {"from": "n1_src", "to": "x", "color": "purple"},
+        {"from": "x", "to": "n1_front", "color": "purple"},
+        {"from": "n1_src", "to": "c", "color": "green"},
+        {"from": "c", "to": "n1_front", "color": "green"}
+      ],
+      "frames": [
+        {
+          "at": {"t1_1": ["n1_src", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0], "t1_4": ["n1_src", 0], "t1_5": ["n1_src", 0]},
+          "metrics": {"o": ""}
         },
         {
-          "en": "The value in memory does not change. %X prints hexadecimal in capitals.",
-          "ko": "메모리의 값은 바뀌지 않는다. %X는 16진수를 대문자로 출력한다."
+          "at": {"t1_1": ["d", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0], "t1_4": ["n1_src", 0], "t1_5": ["n1_src", 0]},
+          "metrics": {"o": ""}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["o", 0], "t1_3": ["n1_src", 0], "t1_4": ["n1_src", 0], "t1_5": ["n1_src", 0]},
+          "notes": {"o": "101"},
+          "metrics": {"o": "65"}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_front", 0],
+            "t1_2": ["n1_front", 2.5999999999999996],
+            "t1_3": ["x", 0],
+            "t1_4": ["n1_src", 0],
+            "t1_5": ["n1_src", 0]
+          },
+          "notes": {"o": "101", "x": "41"},
+          "labels": {"t1_2": "101"},
+          "metrics": {"o": "65, 101"}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_front", 0],
+            "t1_2": ["n1_front", 2.5999999999999996],
+            "t1_3": ["n1_front", 5.2],
+            "t1_4": ["c", 0],
+            "t1_5": ["n1_src", 0]
+          },
+          "notes": {"o": "101", "x": "41", "c": "A"},
+          "labels": {"t1_2": "101", "t1_3": "41"},
+          "metrics": {"o": "65, 101, 41"}
+        },
+        {
+          "at": {
+            "t1_1": ["n1_front", 0],
+            "t1_2": ["n1_front", 2.5999999999999996],
+            "t1_3": ["n1_front", 5.2],
+            "t1_4": ["n1_front", 7.8],
+            "t1_5": ["n1_src", 0]
+          },
+          "notes": {"o": "101", "x": "41", "c": "A"},
+          "labels": {"t1_2": "101", "t1_3": "41", "t1_4": "A"}
         }
-      ],
-      "key": {"en": "%d decimal, %o octal, %x hexadecimal", "ko": "%d 10진수, %o 8진수, %x 16진수"},
-      "metrics": {"v": "65", "o": "65, 101, 41, A"},
-      "show": ["d", "o", "x", "c"],
-      "frames": [
-        {"notes": {"d": "65"}},
-        {"notes": {"d": "65", "o": "101"}},
-        {"notes": {"d": "65", "o": "101", "x": "41"}},
-        {"notes": {"d": "65", "o": "101", "x": "41", "c": "A"}}
       ]
     },
     {
@@ -63,24 +150,103 @@
       "kind": "idea",
       "title": {"en": "Reals, characters, strings, addresses", "ko": "실수, 문자, 문자열, 주소"},
       "body": [
-        {
-          "en": "%f prints six digits after the decimal point, and %e uses exponent notation.",
-          "ko": "%f는 소수점 아래 6자리까지, %e는 지수 형식으로 출력한다."
-        },
-        {
-          "en": "%c prints one character, %s a string, and %p an address held by a pointer.",
-          "ko": "%c는 문자 하나, %s는 문자열, %p는 포인터의 주소를 출력한다."
-        }
+        {"en": "Each type of value has its own format specifier.", "ko": "값의 종류마다 쓰는 형 변환 문자가 다르다."},
+        {"en": "%f :: a real number with six digits after the point", "ko": "%f :: 실수를 소수점 아래 6자리까지"},
+        {"en": "%e :: a real number in exponent notation", "ko": "%e :: 실수를 지수 형식으로"},
+        {"en": "%c :: one character (code 65 is A)", "ko": "%c :: 문자 하나 (65번 문자는 A)"},
+        {"en": "%s :: a whole string", "ko": "%s :: 문자열 전체"},
+        {"en": "%p :: the address held by a pointer", "ko": "%p :: 포인터가 가진 주소"}
       ],
       "key": {"en": "%f prints six decimal places.", "ko": "%f는 소수점 아래 6자리"},
       "metrics": {},
-      "show": ["f", "e", "ch", "s", "p"],
+      "show": ["f", "e", "ch", "s", "p", "n2_back", "n2_front"],
+      "flows": [
+        {"from": "n2_back", "to": "f", "color": "orange"},
+        {"from": "f", "to": "n2_front", "color": "orange"},
+        {"from": "n2_back", "to": "e", "color": "gray"},
+        {"from": "e", "to": "n2_front", "color": "gray"},
+        {"from": "n2_back", "to": "ch", "color": "purple"},
+        {"from": "ch", "to": "n2_front", "color": "purple"},
+        {"from": "n2_back", "to": "s", "color": "green"},
+        {"from": "s", "to": "n2_front", "color": "green"},
+        {"from": "n2_back", "to": "p", "color": "red"},
+        {"from": "p", "to": "n2_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"f": "2.500000"}},
-        {"notes": {"f": "2.500000", "e": "2.500000e+00"}},
-        {"notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A"}},
-        {"notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A", "s": "hello"}},
-        {"notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A", "s": "hello", "p": "0x7ffc…"}}
+        {
+          "at": {
+            "t2_1": ["n2_back", 0],
+            "t2_2": ["n2_back", 2.8000000000000003],
+            "t2_3": ["n2_back", 5.6000000000000005],
+            "t2_4": ["n2_back", 8.4],
+            "t2_5": ["n2_back", 11.2]
+          }
+        },
+        {
+          "at": {
+            "t2_1": ["f", 0],
+            "t2_2": ["n2_back", 2.8000000000000003],
+            "t2_3": ["n2_back", 5.6000000000000005],
+            "t2_4": ["n2_back", 8.4],
+            "t2_5": ["n2_back", 11.2]
+          },
+          "notes": {"f": "2.500000"}
+        },
+        {
+          "at": {
+            "t2_1": ["n2_front", 0],
+            "t2_2": ["e", 0],
+            "t2_3": ["n2_back", 5.6000000000000005],
+            "t2_4": ["n2_back", 8.4],
+            "t2_5": ["n2_back", 11.2]
+          },
+          "notes": {"f": "2.500000", "e": "2.500000e+00"},
+          "labels": {"t2_1": "2.500000"}
+        },
+        {
+          "at": {
+            "t2_1": ["n2_front", 0],
+            "t2_2": ["n2_front", 2.8000000000000003],
+            "t2_3": ["ch", 0],
+            "t2_4": ["n2_back", 8.4],
+            "t2_5": ["n2_back", 11.2]
+          },
+          "notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A"},
+          "labels": {"t2_1": "2.500000", "t2_2": "2.500000e+00"}
+        },
+        {
+          "at": {
+            "t2_1": ["n2_front", 0],
+            "t2_2": ["n2_front", 2.8000000000000003],
+            "t2_3": ["n2_front", 5.6000000000000005],
+            "t2_4": ["s", 0],
+            "t2_5": ["n2_back", 11.2]
+          },
+          "notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A"},
+          "labels": {"t2_1": "2.500000", "t2_2": "2.500000e+00", "t2_3": "A"}
+        },
+        {
+          "at": {
+            "t2_1": ["n2_front", 0],
+            "t2_2": ["n2_front", 2.8000000000000003],
+            "t2_3": ["n2_front", 5.6000000000000005],
+            "t2_4": ["n2_front", 8.4],
+            "t2_5": ["p", 0]
+          },
+          "notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A", "p": "0x7ffc…"},
+          "labels": {"t2_1": "2.500000", "t2_2": "2.500000e+00", "t2_3": "A"}
+        },
+        {
+          "at": {
+            "t2_1": ["n2_front", 0],
+            "t2_2": ["n2_front", 2.8000000000000003],
+            "t2_3": ["n2_front", 5.6000000000000005],
+            "t2_4": ["n2_front", 8.4],
+            "t2_5": ["n2_front", 11.2]
+          },
+          "notes": {"f": "2.500000", "e": "2.500000e+00", "ch": "A", "p": "0x7ffc…"},
+          "labels": {"t2_1": "2.500000", "t2_2": "2.500000e+00", "t2_3": "A", "t2_5": "0x7ffc…"}
+        }
       ]
     },
     {
@@ -89,19 +255,49 @@
       "title": {"en": "Width and precision", "ko": "폭과 자릿수 지정"},
       "body": [
         {
-          "en": "%5d reserves five columns and aligns right, %-5d aligns left, and %05d fills the blanks with 0.",
-          "ko": "%5d는 다섯 칸을 잡아 오른쪽 정렬, %-5d는 왼쪽 정렬, %05d는 빈칸을 0으로 채운다."
+          "en": "A number between % and the letter sets the width, that is, how many columns to use.",
+          "ko": "%와 문자 사이에 숫자를 쓰면 폭, 곧 몇 칸에 출력할지를 정한다."
         },
-        {"en": "%.2f rounds to two digits after the decimal point.", "ko": "%.2f는 소수점 아래 둘째 자리까지 반올림해 출력한다."}
+        {"en": "%5d :: five columns, aligned right", "ko": "%5d :: 다섯 칸을 잡고 오른쪽 정렬"},
+        {"en": "%-5d :: five columns, aligned left", "ko": "%-5d :: 다섯 칸을 잡고 왼쪽 정렬"},
+        {"en": "%05d :: five columns, blanks filled with 0", "ko": "%05d :: 다섯 칸을 잡고 빈칸을 0으로 채움"},
+        {"en": "%.2f :: rounded to two digits after the point", "ko": "%.2f :: 소수점 아래 둘째 자리까지 반올림"}
       ],
       "key": {"en": "Number = width, .number = precision", "ko": "숫자는 폭, .숫자는 자릿수"},
       "metrics": {"v": "42"},
-      "show": ["w1", "w2", "w3", "w4"],
+      "show": ["w1", "w2", "w3", "w4", "n3_back", "n3_front"],
+      "flows": [
+        {"from": "n3_back", "to": "w1", "color": "blue"},
+        {"from": "w1", "to": "n3_front", "color": "blue"},
+        {"from": "n3_back", "to": "w2", "color": "green"},
+        {"from": "w2", "to": "n3_front", "color": "green"},
+        {"from": "n3_back", "to": "w3", "color": "orange"},
+        {"from": "w3", "to": "n3_front", "color": "orange"},
+        {"from": "n3_back", "to": "w4", "color": "purple"},
+        {"from": "w4", "to": "n3_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"w1": "[   42]"}},
-        {"notes": {"w1": "[   42]", "w2": "[42   ]"}},
-        {"notes": {"w1": "[   42]", "w2": "[42   ]", "w3": "[00042]"}},
-        {"notes": {"w1": "[   42]", "w2": "[42   ]", "w3": "[00042]", "w4": "3.14159 → 3.14"}}
+        {"at": {"t3_1": ["n3_back", 0], "t3_2": ["n3_back", 2.8], "t3_3": ["n3_back", 5.6], "t3_4": ["n3_back", 8.4]}},
+        {"at": {"t3_1": ["w1", 0], "t3_2": ["n3_back", 2.8], "t3_3": ["n3_back", 5.6], "t3_4": ["n3_back", 8.4]}},
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["w2", 0], "t3_3": ["n3_back", 5.6], "t3_4": ["n3_back", 8.4]},
+          "labels": {"t3_1": "[   42]"}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.8], "t3_3": ["w3", 0], "t3_4": ["n3_back", 8.4]},
+          "notes": {"w3": "[00042]"},
+          "labels": {"t3_1": "[   42]", "t3_2": "[42   ]"}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.8], "t3_3": ["n3_front", 5.6], "t3_4": ["w4", 0]},
+          "notes": {"w3": "[00042]", "w4": "3.14159 → 3.14"},
+          "labels": {"t3_1": "[   42]", "t3_2": "[42   ]", "t3_3": "[00042]"}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.8], "t3_3": ["n3_front", 5.6], "t3_4": ["n3_front", 8.4]},
+          "notes": {"w3": "[00042]", "w4": "3.14159 → 3.14"},
+          "labels": {"t3_1": "[   42]", "t3_2": "[42   ]", "t3_3": "[00042]", "t3_4": "3.14"}
+        }
       ]
     },
     {
@@ -110,38 +306,50 @@
       "title": {"en": "Escape sequences that move the cursor", "ko": "커서를 옮기는 이스케이프 시퀀스"},
       "body": [
         {
-          "en": "An escape sequence starts with a backslash and stands for one character that is hard to type.",
-          "ko": "이스케이프 시퀀스는 역슬래시로 시작하며, 직접 입력하기 어려운 문자 하나를 나타낸다."
+          "en": "An escape sequence starts with a backslash and stands for one character that is hard to type. These ones move the cursor, the place where the next character is printed.",
+          "ko": "이스케이프 시퀀스는 역슬래시로 시작하며, 직접 입력하기 어려운 문자 하나를 나타낸다. 아래는 커서, 곧 다음 글자가 찍힐 자리를 옮기는 것들이다."
         },
+        {"en": "\\n :: to the next line", "ko": "\\n :: 다음 줄로"},
+        {"en": "\\t :: to the next tab stop", "ko": "\\t :: 다음 탭 위치로"},
+        {"en": "\\b :: one column back", "ko": "\\b :: 한 칸 뒤로"},
+        {"en": "\\r :: to the start of the current line", "ko": "\\r :: 현재 줄의 처음으로"},
         {
-          "en": "\\n goes to the next line, \\r to the start of the current line, \\t to the next tab stop, and \\b one column back. \\0 is the null character that ends a string.",
-          "ko": "\\n은 다음 줄, \\r은 현재 줄의 처음, \\t는 다음 탭 위치, \\b는 한 칸 뒤로 옮긴다. \\0은 문자열의 끝을 나타내는 널 문자이다."
+          "en": "\\0 :: does not move the cursor. It is the null character that ends a string.",
+          "ko": "\\0 :: 커서를 옮기지 않는다. 문자열의 끝을 나타내는 널 문자이다."
         }
       ],
       "key": {"en": "\\n next line, \\r start of this line", "ko": "\\n은 다음 줄, \\r은 그 줄의 처음"},
       "metrics": {},
-      "show": ["n", "r", "tt", "b", "z"],
+      "show": ["n", "r", "tt", "b", "z", "n4_l1", "n4_l2"],
       "frames": [
-        {"notes": {"n": {"en": "new line", "ko": "줄 바꿈"}}},
-        {"notes": {"n": {"en": "new line", "ko": "줄 바꿈"}, "r": {"en": "line start", "ko": "줄의 처음"}}},
+        {"at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l1", 2.0]}},
+        {"at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l1", 2.0]}},
+        {"at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l2", 0], "t4_3": ["n", 0]}, "notes": {"n": {"en": "new line", "ko": "줄 바꿈"}}},
         {
-          "notes": {"n": {"en": "new line", "ko": "줄 바꿈"}, "r": {"en": "line start", "ko": "줄의 처음"}, "tt": {"en": "tab", "ko": "탭"}}
+          "at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l2", 8.0], "t4_3": ["tt", 0]},
+          "notes": {"n": {"en": "new line", "ko": "줄 바꿈"}, "tt": {"en": "tab", "ko": "탭"}}
         },
         {
+          "at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l2", 7.0], "t4_3": ["b", 0]},
+          "notes": {"n": {"en": "new line", "ko": "줄 바꿈"}, "tt": {"en": "tab", "ko": "탭"}, "b": {"en": "back one", "ko": "한 칸 뒤로"}}
+        },
+        {
+          "at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l2", 0], "t4_3": ["r", 0]},
           "notes": {
             "n": {"en": "new line", "ko": "줄 바꿈"},
-            "r": {"en": "line start", "ko": "줄의 처음"},
             "tt": {"en": "tab", "ko": "탭"},
-            "b": {"en": "back one", "ko": "한 칸 뒤로"}
+            "b": {"en": "back one", "ko": "한 칸 뒤로"},
+            "r": {"en": "line start", "ko": "줄의 처음"}
           }
         },
         {
+          "at": {"t4_1": ["n4_l1", 0], "t4_2": ["n4_l2", 0], "t4_3": ["z", 0]},
           "notes": {
             "n": {"en": "new line", "ko": "줄 바꿈"},
-            "r": {"en": "line start", "ko": "줄의 처음"},
             "tt": {"en": "tab", "ko": "탭"},
             "b": {"en": "back one", "ko": "한 칸 뒤로"},
-            "z": {"en": "null", "ko": "널 문자"}
+            "r": {"en": "line start", "ko": "줄의 처음"},
+            "z": {"en": "null: string ends", "ko": "널 문자: 문자열 끝"}
           }
         }
       ]
@@ -152,22 +360,62 @@
       "title": {"en": "Printing the special symbols", "ko": "특수 기호 그대로 출력하기"},
       "body": [
         {
-          "en": "Quotes and the backslash have a meaning in code, so put a backslash in front to print them.",
-          "ko": "따옴표와 역슬래시는 코드에서 뜻이 있으므로 앞에 역슬래시를 붙여야 그대로 출력된다."
+          "en": "Quotes and the backslash have their own meaning in code. Put a backslash in front to print them as they are.",
+          "ko": "따옴표와 역슬래시는 코드에서 따로 뜻이 있다. 앞에 역슬래시를 붙이면 글자 그대로 출력된다."
         },
-        {
-          "en": "\\a makes a bell sound and \\f moves to the next page. A percent sign is printed with %%.",
-          "ko": "\\a는 벨 소리, \\f는 다음 페이지로 이동이다. 퍼센트 기호는 %%로 출력한다."
-        }
+        {"en": "\\' :: prints '", "ko": "\\' :: ' 출력"},
+        {"en": "\\\" :: prints \"", "ko": "\\\" :: \" 출력"},
+        {"en": "\\\\ :: prints one backslash", "ko": "\\\\ :: 역슬래시 하나 출력"},
+        {"en": "\\a :: makes a bell sound", "ko": "\\a :: 벨 소리"},
+        {"en": "\\f :: moves to the next page", "ko": "\\f :: 다음 페이지로 이동"},
+        {"en": "%% :: prints one % (for printf)", "ko": "%% :: % 하나 출력 (printf에서)"}
       ],
       "key": {"en": "\\\\ prints one backslash.", "ko": "\\\\는 역슬래시 하나를 출력한다"},
       "metrics": {},
-      "show": ["q1", "q2", "q3", "q4"],
+      "show": ["q1", "q2", "q3", "q4", "n5_back", "n5_front"],
+      "flows": [
+        {"from": "n5_back", "to": "q1", "color": "blue"},
+        {"from": "q1", "to": "n5_front", "color": "blue"},
+        {"from": "n5_back", "to": "q2", "color": "green"},
+        {"from": "q2", "to": "n5_front", "color": "green"},
+        {"from": "n5_back", "to": "q3", "color": "orange"},
+        {"from": "q3", "to": "n5_front", "color": "orange"},
+        {"from": "n5_back", "to": "q4", "color": "red"},
+        {"from": "q4", "to": "n5_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"q1": "'"}},
-        {"notes": {"q1": "'", "q2": "\""}},
-        {"notes": {"q1": "'", "q2": "\"", "q3": "\\"}},
-        {"notes": {"q1": "'", "q2": "\"", "q3": "\\", "q4": {"en": "bell", "ko": "벨 소리"}}}
+        {
+          "at": {"t5_1": ["n5_back", 0], "t5_2": ["n5_back", 2.5999999999999996], "t5_3": ["n5_back", 5.2], "t5_4": ["n5_back", 7.8]}
+        },
+        {
+          "at": {"t5_1": ["q1", 0], "t5_2": ["n5_back", 2.5999999999999996], "t5_3": ["n5_back", 5.2], "t5_4": ["n5_back", 7.8]},
+          "notes": {"q1": "'"}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["q2", 0], "t5_3": ["n5_back", 5.2], "t5_4": ["n5_back", 7.8]},
+          "notes": {"q1": "'", "q2": "\""},
+          "labels": {"t5_1": "'"}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 2.5999999999999996], "t5_3": ["q3", 0], "t5_4": ["n5_back", 7.8]},
+          "notes": {"q1": "'", "q2": "\"", "q3": "\\"},
+          "labels": {"t5_1": "'", "t5_2": "\""}
+        },
+        {
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["n5_front", 2.5999999999999996], "t5_3": ["n5_front", 5.2], "t5_4": ["q4", 0]},
+          "notes": {"q1": "'", "q2": "\"", "q3": "\\", "q4": {"en": "bell", "ko": "벨 소리"}},
+          "labels": {"t5_1": "'", "t5_2": "\"", "t5_3": "\\"}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_front", 0],
+            "t5_2": ["n5_front", 2.5999999999999996],
+            "t5_3": ["n5_front", 5.2],
+            "t5_4": ["n5_front", 7.8]
+          },
+          "notes": {"q1": "'", "q2": "\"", "q3": "\\", "q4": {"en": "bell", "ko": "벨 소리"}},
+          "labels": {"t5_1": "'", "t5_2": "\"", "t5_3": "\\", "t5_4": "♪"}
+        }
       ]
     }
   ],

@@ -26,14 +26,31 @@
     {"id": "th", "label": {"en": "Things", "ko": "사물"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "re", "label": {"en": "Relations", "ko": "관계"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "di", "label": {"en": "Diagrams", "ko": "다이어그램"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "pu", "label": "+ public", "color": "green", "x": -3, "y": 1.5},
-    {"id": "pr", "label": "- private", "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "pt", "label": "# protected", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "pk", "label": "~ package", "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "pu", "label": "+ public", "color": "green", "x": -3.9, "y": 2},
+    {"id": "pr", "label": "- private", "color": "red", "x": -1.3, "y": 2},
+    {"id": "pt", "label": "# protected", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "pk", "label": "~ package", "color": "blue", "x": 3.9, "y": 2},
     {"id": "te", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "it", "label": {"en": "Item", "ko": "주문 항목"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "it", "label": {"en": "Item", "ko": "주문 항목"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "Order system", "ko": "주문 시스템"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Other class", "ko": "다른 클래스"}, "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "x", "label": {"en": "standard", "ko": "표준화"}, "color": "orange"}],
+  "tokens": [
+    {"id": "x", "label": {"en": "standard", "ko": "표준화"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "bank", "ko": "은행"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "idea", "ko": "생각"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "what?", "ko": "무엇을?"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "made of?", "ko": "무엇으로?"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "when?", "ko": "언제?"}, "color": "blue"},
+    {"id": "t5_1", "label": {"en": "Customer", "ko": "고객"}, "color": "orange"},
+    {"id": "t6_1", "label": "name", "color": "orange"},
+    {"id": "t6_2", "label": "pin", "color": "red"},
+    {"id": "t6_3", "label": "rate", "color": "green"},
+    {"id": "t6_4", "label": "log", "color": "blue"},
+    {"id": "t7_1", "label": {"en": "order 7", "ko": "주문 7번"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "shoes", "ko": "신발"}, "color": "green"},
+    {"id": "t7_3", "label": {"en": "cap", "ko": "모자"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Modeling", "ko": "개념 모델링"},
@@ -45,8 +62,8 @@
           "ko": "개념 모델링(Conceptual Modeling)은 현실의 복잡한 상황을 단순하게 만들어 눈에 보이게 나타내는 일이다. 이를 통해 요구사항을 분명하게 이해한다."
         },
         {
-          "en": "Kinds: use case diagram, data flow model, state model, goal-based model, user interaction model, object model, data model.",
-          "ko": "종류: 유스케이스 다이어그램, 데이터 흐름 모델, 상태 모델, 목표 기반 모델, 사용자 상호작용 모델, 객체 모델, 데이터 모델."
+          "en": "Kinds :: use case diagram, data flow model, state model, goal-based model, user interaction model, object model, data model.",
+          "ko": "종류 :: 유스케이스 다이어그램, 데이터 흐름 모델, 상태 모델, 목표 기반 모델, 사용자 상호작용 모델, 객체 모델, 데이터 모델."
         }
       ],
       "key": {"en": "It is a picture of the problem, not a numerical calculation.", "ko": "수치 계산이 아니라 문제를 표현하는 그림이다."},
@@ -54,9 +71,21 @@
       "show": ["w", "mo", "sy"],
       "flows": [{"from": "w", "to": "mo", "color": "gray"}, {"from": "mo", "to": "sy", "color": "purple"}],
       "frames": [
-        {"notes": {"w": {"en": "complex", "ko": "복잡함"}}},
-        {"notes": {"mo": {"en": "entities, relations", "ko": "엔티티, 관계"}}},
-        {"notes": {"sy": {"en": "direction", "ko": "개발 방향"}}}
+        {"at": {"t1_1": ["w", 0]}, "notes": {"w": {"en": "complex", "ko": "복잡함"}}},
+        {
+          "at": {"t1_1": ["mo", 0]},
+          "notes": {"w": {"en": "complex", "ko": "복잡함"}, "mo": {"en": "only what matters", "ko": "핵심만"}},
+          "labels": {"t1_1": {"en": "customer, account", "ko": "고객, 계좌"}}
+        },
+        {
+          "at": {"t1_1": ["sy", 0]},
+          "notes": {
+            "w": {"en": "complex", "ko": "복잡함"},
+            "mo": {"en": "only what matters", "ko": "핵심만"},
+            "sy": {"en": "direction", "ko": "개발 방향"}
+          },
+          "labels": {"t1_1": {"en": "code", "ko": "코드"}}
+        }
       ]
     },
     {
@@ -93,13 +122,15 @@
       "kind": "idea",
       "title": {"en": "Features of UML", "ko": "UML의 주요 특성"},
       "body": [
+        {"en": "Visualization :: shows the structure in diagrams.", "ko": "시각화 :: 구조를 다이어그램으로 보인다."},
+        {"en": "Documentation :: records and shares the results.", "ko": "문서화 :: 산출물을 기록하고 공유한다."},
         {
-          "en": "Visualization: shows the structure in diagrams. Documentation: records and shares the results. Specification: gives a complete model of analysis, design, and implementation.",
-          "ko": "시각화: 구조를 다이어그램으로 보인다. 문서화: 산출물을 기록하고 공유한다. 명세화: 분석, 설계, 구현의 완전한 모델을 제공한다."
+          "en": "Specification :: gives a complete model of analysis, design, and implementation.",
+          "ko": "명세화 :: 분석, 설계, 구현의 완전한 모델을 제공한다."
         },
         {
-          "en": "Construction: a model can be mapped to an object-oriented language such as Java. Extensibility and standardization are also features.",
-          "ko": "구축: 모델을 Java 같은 객체지향 언어로 옮길 수 있다. 이 밖에 확장성과 표준화가 있다."
+          "en": "Construction :: a model can be mapped to an object-oriented language such as Java. Extensibility and standardization are also features.",
+          "ko": "구축 :: 모델을 Java 같은 객체지향 언어로 옮길 수 있다. 이 밖에 확장성과 표준화가 있다."
         }
       ],
       "key": {"en": "Visualize, document, specify, construct, extend, standardize", "ko": "시각화, 문서화, 명세화, 구축, 확장성, 표준화"},
@@ -107,8 +138,17 @@
       "show": ["w", "mo", "sy"],
       "flows": [{"from": "w", "to": "mo", "color": "gray"}, {"from": "mo", "to": "sy", "color": "purple"}],
       "frames": [
-        {"notes": {"mo": {"en": "visualize, specify", "ko": "시각화, 명세화"}}},
-        {"notes": {"sy": {"en": "map to Java", "ko": "Java로 매핑"}}}
+        {"at": {"t3_1": ["w", 0]}},
+        {
+          "at": {"t3_1": ["mo", 0]},
+          "notes": {"mo": {"en": "visualize, specify, document", "ko": "시각화, 명세화, 문서화"}},
+          "labels": {"t3_1": {"en": "diagram", "ko": "다이어그램"}}
+        },
+        {
+          "at": {"t3_1": ["sy", 0]},
+          "notes": {"mo": {"en": "visualize, specify, document", "ko": "시각화, 명세화, 문서화"}, "sy": {"en": "construct", "ko": "구축"}},
+          "labels": {"t3_1": "class Order"}
+        }
       ]
     },
     {
@@ -127,11 +167,37 @@
         "ko": "기능적은 유스케이스, 정적은 클래스, 동적은 시퀀스, 상태, 활동"
       },
       "metrics": {"dg": {"en": "Use case, class, sequence", "ko": "유스케이스, 클래스, 시퀀스"}},
-      "show": ["fu", "ss", "dn"],
+      "show": ["fu", "ss", "dn", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "fu", "color": "orange"},
+        {"from": "n4_src", "to": "ss", "color": "blue"},
+        {"from": "n4_src", "to": "dn", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"fu": {"en": "use case", "ko": "유스케이스"}}},
-        {"notes": {"ss": {"en": "class", "ko": "클래스"}}},
-        {"notes": {"dn": {"en": "sequence, state, activity", "ko": "시퀀스, 상태, 활동"}}}
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {
+          "at": {"t4_1": ["fu", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"fu": {"en": "use case", "ko": "유스케이스"}},
+          "labels": {"t4_1": {"en": "place an order", "ko": "주문하기"}}
+        },
+        {
+          "at": {"t4_1": ["fu", 0], "t4_2": ["ss", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"fu": {"en": "use case", "ko": "유스케이스"}, "ss": {"en": "class", "ko": "클래스"}},
+          "labels": {"t4_1": {"en": "place an order", "ko": "주문하기"}, "t4_2": {"en": "Order, Item", "ko": "주문, 상품"}}
+        },
+        {
+          "at": {"t4_1": ["fu", 0], "t4_2": ["ss", 0], "t4_3": ["dn", 0]},
+          "notes": {
+            "fu": {"en": "use case", "ko": "유스케이스"},
+            "ss": {"en": "class", "ko": "클래스"},
+            "dn": {"en": "sequence, state, activity", "ko": "시퀀스, 상태, 활동"}
+          },
+          "labels": {
+            "t4_1": {"en": "place an order", "ko": "주문하기"},
+            "t4_2": {"en": "Order, Item", "ko": "주문, 상품"},
+            "t4_3": {"en": "order → pay", "ko": "주문 → 결제"}
+          }
+        }
       ]
     },
     {
@@ -153,9 +219,21 @@
       "show": ["th", "re", "di"],
       "flows": [{"from": "th", "to": "re", "color": "blue"}, {"from": "re", "to": "di", "color": "orange"}],
       "frames": [
-        {"notes": {"th": {"en": "class, package, note", "ko": "클래스, 패키지, 노트"}}},
-        {"notes": {"re": {"en": "association, generalization", "ko": "연관, 일반화"}}},
-        {"notes": {"di": {"en": "structure, behavior", "ko": "구조, 행위"}}}
+        {"at": {"t5_1": ["th", 0]}},
+        {
+          "at": {"t5_1": ["re", 0]},
+          "notes": {"re": {"en": "association, generalization", "ko": "연관, 일반화"}},
+          "labels": {"t5_1": {"en": "Customer ─ Order", "ko": "고객 ─ 주문"}}
+        },
+        {
+          "at": {"t5_1": ["di", 0]},
+          "notes": {
+            "re": {"en": "association, generalization", "ko": "연관, 일반화"},
+            "di": {"en": "structure, behavior", "ko": "구조, 행위"},
+            "th": {"en": "class, package, note", "ko": "클래스, 패키지, 노트"}
+          },
+          "labels": {"t5_1": {"en": "class diagram", "ko": "클래스 다이어그램"}}
+        }
       ]
     },
     {
@@ -174,12 +252,53 @@
       ],
       "key": "+ public, - private, # protected, ~ package",
       "metrics": {"key": "+ - # ~"},
-      "show": ["pu", "pr", "pt", "pk"],
+      "show": ["pu", "pr", "pt", "pk", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "pu", "color": "green"},
+        {"from": "n6_src", "to": "pr", "color": "red"},
+        {"from": "n6_src", "to": "pt", "color": "orange"},
+        {"from": "n6_src", "to": "pk", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"pu": {"en": "everyone", "ko": "모두"}}},
-        {"notes": {"pr": {"en": "own class", "ko": "자기 클래스"}}},
-        {"notes": {"pt": {"en": "package, subclass", "ko": "패키지, 하위 클래스"}}},
-        {"notes": {"pk": {"en": "same package", "ko": "같은 패키지"}}}
+        {"at": {"t6_1": ["n6_src", -1.12], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]}},
+        {
+          "at": {"t6_1": ["pu", 0], "t6_2": ["n6_src", -0.38], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"pu": {"en": "everyone", "ko": "모두"}},
+          "labels": {"t6_1": {"en": "seen", "ko": "보임"}}
+        },
+        {
+          "at": {"t6_1": ["pu", 0], "t6_2": ["pr", 0], "t6_3": ["n6_src", 0.38], "t6_4": ["n6_src", 1.12]},
+          "notes": {"pu": {"en": "everyone", "ko": "모두"}, "pr": {"en": "own class", "ko": "자기 클래스"}},
+          "labels": {"t6_1": {"en": "seen", "ko": "보임"}, "t6_2": {"en": "hidden", "ko": "안 보임"}}
+        },
+        {
+          "at": {"t6_1": ["pu", 0], "t6_2": ["pr", 0], "t6_3": ["pt", 0], "t6_4": ["n6_src", 1.12]},
+          "notes": {
+            "pu": {"en": "everyone", "ko": "모두"},
+            "pr": {"en": "own class", "ko": "자기 클래스"},
+            "pt": {"en": "package, subclass", "ko": "패키지, 하위 클래스"}
+          },
+          "labels": {
+            "t6_1": {"en": "seen", "ko": "보임"},
+            "t6_2": {"en": "hidden", "ko": "안 보임"},
+            "t6_3": {"en": "if a subclass", "ko": "하위 클래스면"}
+          }
+        },
+        {
+          "at": {"t6_1": ["pu", 0], "t6_2": ["pr", 0], "t6_3": ["pt", 0], "t6_4": ["pk", 0]},
+          "notes": {
+            "pu": {"en": "everyone", "ko": "모두"},
+            "pr": {"en": "own class", "ko": "자기 클래스"},
+            "pt": {"en": "package, subclass", "ko": "패키지, 하위 클래스"},
+            "pk": {"en": "same package", "ko": "같은 패키지"}
+          },
+          "labels": {
+            "t6_1": {"en": "seen", "ko": "보임"},
+            "t6_2": {"en": "hidden", "ko": "안 보임"},
+            "t6_3": {"en": "if a subclass", "ko": "하위 클래스면"},
+            "t6_4": {"en": "if same package", "ko": "같은 패키지면"}
+          }
+        }
       ]
     },
     {
@@ -198,8 +317,22 @@
       "show": ["te", "it"],
       "flows": [{"from": "te", "to": "it", "color": "blue", "uml": "association"}],
       "frames": [
-        {"notes": {"te": {"en": "one order", "ko": "주문 하나에"}, "it": {"en": "1 or more items", "ko": "항목 1개 이상"}}},
-        {"notes": {"te": "1", "it": "1..*"}}
+        {
+          "at": {"t7_1": ["te", 0], "t7_2": ["te", 0.75], "t7_3": ["te", 1.5]},
+          "notes": {"te": {"en": "one order", "ko": "주문 하나에"}}
+        },
+        {
+          "at": {"t7_1": ["te", 0], "t7_2": ["te", 0.75], "t7_3": ["te", 1.5]},
+          "notes": {"te": {"en": "one order", "ko": "주문 하나에"}}
+        },
+        {
+          "at": {"t7_1": ["te", 0], "t7_2": ["it", -0.45], "t7_3": ["te", 1.5]},
+          "notes": {"te": {"en": "one order", "ko": "주문 하나에"}, "it": {"en": "1 or more items", "ko": "항목 1개 이상"}}
+        },
+        {
+          "at": {"t7_1": ["te", 0], "t7_2": ["it", -0.45], "t7_3": ["it", 0.45]},
+          "notes": {"te": {"en": "one order", "ko": "주문 하나에"}, "it": {"en": "1..* : at least one", "ko": "1..* : 1개 이상"}}
+        }
       ]
     }
   ],

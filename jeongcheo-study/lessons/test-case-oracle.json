@@ -20,20 +20,27 @@
     {"id": "ac", "label": {"en": "Actual", "ko": "실제 결과"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "cp", "label": {"en": "Compare", "ko": "비교"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "or", "label": {"en": "Oracle", "ko": "오라클"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "o1", "label": {"en": "True", "ko": "참"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "o2", "label": {"en": "Consistent", "ko": "일관성 검사"}, "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "o3", "label": {"en": "Sampling", "ko": "샘플링"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "o4", "label": {"en": "Heuristic", "ko": "휴리스틱"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "o1", "label": {"en": "True", "ko": "참"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "o2", "label": {"en": "Consistent", "ko": "일관성 검사"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "o3", "label": {"en": "Sampling", "ko": "샘플링"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "o4", "label": {"en": "Heuristic", "ko": "휴리스틱"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "c1", "label": {"en": "Case 1", "ko": "케이스 1"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "c2", "label": {"en": "Case 2", "ko": "케이스 2"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "c3", "label": {"en": "Case 3", "ko": "케이스 3"}, "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "sw", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "vm", "label": {"en": "Virtual", "ko": "가상 시스템"}, "color": "purple", "x": 3.2, "y": 1.8}
+    {"id": "vm", "label": {"en": "Virtual", "ko": "가상 시스템"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "n5_src", "label": {"en": "Test results", "ko": "테스트 결과"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "v", "label": {"en": "value", "ko": "값"}, "color": "orange"},
-    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"}
+    {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
+    {"id": "t3_1", "label": "3, 4", "color": "orange"},
+    {"id": "t5_1", "label": {"en": "1,000 inputs", "ko": "입력 1,000개"}, "color": "orange"},
+    {"id": "t5_2", "label": "v2: 10", "color": "green"},
+    {"id": "t5_3", "label": {"en": "10 inputs", "ko": "입력 10개"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "10 + the rest", "ko": "10개 + 나머지"}, "color": "purple"},
+    {"id": "t7_1", "label": {"en": "same spec", "ko": "같은 사양"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -107,9 +114,17 @@
       "show": ["i", "s", "e"],
       "flows": [{"from": "i", "to": "s", "color": "orange"}, {"from": "s", "to": "e", "color": "blue"}],
       "frames": [
-        {"notes": {"i": {"en": "input spec", "ko": "입력 명세"}}},
-        {"notes": {"s": {"en": "item, environment", "ko": "항목, 환경"}}},
-        {"notes": {"e": {"en": "output spec", "ko": "출력 명세"}}}
+        {"at": {"t3_1": ["i", 0]}},
+        {"at": {"t3_1": ["s", 0]}, "notes": {"s": {"en": "item, environment", "ko": "항목, 환경"}}, "labels": {"t3_1": "3 + 4"}},
+        {
+          "at": {"t3_1": ["e", 0]},
+          "notes": {
+            "s": {"en": "item, environment", "ko": "항목, 환경"},
+            "e": {"en": "output spec", "ko": "출력 명세"},
+            "i": {"en": "input spec", "ko": "입력 명세"}
+          },
+          "labels": {"t3_1": "7"}
+        }
       ]
     },
     {
@@ -155,12 +170,53 @@
         "ko": "참은 전부, 샘플링은 일부, 휴리스틱은 일부+추정, 일관성은 전후 비교"
       },
       "metrics": {"cov": {"en": "All / some", "ko": "전부 / 일부"}},
-      "show": ["o1", "o2", "o3", "o4"],
+      "show": ["o1", "o2", "o3", "o4", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "o1", "color": "green"},
+        {"from": "n5_src", "to": "o2", "color": "blue"},
+        {"from": "n5_src", "to": "o3", "color": "orange"},
+        {"from": "n5_src", "to": "o4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"o1": {"en": "every input", "ko": "모든 입력값"}}},
-        {"notes": {"o2": {"en": "before = after", "ko": "변경 전후 동일"}}},
-        {"notes": {"o3": {"en": "some inputs", "ko": "일부 입력값"}}},
-        {"notes": {"o4": {"en": "some + estimate", "ko": "일부 + 추정"}}}
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
+        {
+          "at": {"t5_1": ["o1", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"o1": {"en": "every input", "ko": "모든 입력값"}},
+          "labels": {"t5_1": {"en": "all checked", "ko": "전부 확인"}}
+        },
+        {
+          "at": {"t5_1": ["o1", 0], "t5_2": ["o2", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"o1": {"en": "every input", "ko": "모든 입력값"}, "o2": {"en": "before = after", "ko": "변경 전후 동일"}},
+          "labels": {"t5_1": {"en": "all checked", "ko": "전부 확인"}, "t5_2": {"en": "v1: 10, same", "ko": "v1도 10"}}
+        },
+        {
+          "at": {"t5_1": ["o1", 0], "t5_2": ["o2", 0], "t5_3": ["o3", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {
+            "o1": {"en": "every input", "ko": "모든 입력값"},
+            "o2": {"en": "before = after", "ko": "변경 전후 동일"},
+            "o3": {"en": "some inputs", "ko": "일부 입력값"}
+          },
+          "labels": {
+            "t5_1": {"en": "all checked", "ko": "전부 확인"},
+            "t5_2": {"en": "v1: 10, same", "ko": "v1도 10"},
+            "t5_3": {"en": "only 10 checked", "ko": "10개만 확인"}
+          }
+        },
+        {
+          "at": {"t5_1": ["o1", 0], "t5_2": ["o2", 0], "t5_3": ["o3", 0], "t5_4": ["o4", 0]},
+          "notes": {
+            "o1": {"en": "every input", "ko": "모든 입력값"},
+            "o2": {"en": "before = after", "ko": "변경 전후 동일"},
+            "o3": {"en": "some inputs", "ko": "일부 입력값"},
+            "o4": {"en": "some + estimate", "ko": "일부 + 추정"}
+          },
+          "labels": {
+            "t5_1": {"en": "all checked", "ko": "전부 확인"},
+            "t5_2": {"en": "v1: 10, same", "ko": "v1도 10"},
+            "t5_3": {"en": "only 10 checked", "ko": "10개만 확인"},
+            "t5_4": {"en": "the rest: about", "ko": "나머지는 추정"}
+          }
+        }
       ]
     },
     {
@@ -206,9 +262,17 @@
       "show": ["hw", "sw", "vm"],
       "flows": [{"from": "hw", "to": "sw", "color": "gray"}, {"from": "sw", "to": "vm", "color": "blue"}],
       "frames": [
-        {"notes": {"hw": {"en": "server, network", "ko": "서버, 네트워크"}}},
-        {"notes": {"sw": {"en": "app and data", "ko": "앱과 데이터"}}},
-        {"notes": {"vm": "VM, VLAN"}}
+        {"at": {"t7_1": ["hw", 0]}},
+        {
+          "at": {"t7_1": ["sw", 0]},
+          "notes": {"sw": {"en": "app and data", "ko": "앱과 데이터"}},
+          "labels": {"t7_1": {"en": "same version", "ko": "같은 버전"}}
+        },
+        {
+          "at": {"t7_1": ["vm", 0]},
+          "notes": {"sw": {"en": "app and data", "ko": "앱과 데이터"}, "vm": "VM, VLAN", "hw": {"en": "server, network", "ko": "서버, 네트워크"}},
+          "labels": {"t7_1": {"en": "kept apart", "ko": "따로 분리"}}
+        }
       ]
     }
   ],

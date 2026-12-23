@@ -26,13 +26,16 @@
     {"id": "s5a", "label": "8: H", "color": "blue", "x": -4, "y": 2},
     {"id": "s5b", "label": "4: D", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s5c", "label": "6: F", "color": "blue", "x": 1.6, "y": 2},
-    {"id": "s5d", "label": "5: E", "color": "green", "x": 4.4, "y": 2}
+    {"id": "s5d", "label": "5: E", "color": "green", "x": 4.4, "y": 2},
+    {"id": "n2_src", "label": {"en": "1,000 items", "ko": "1,000개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": "77?", "color": "orange"},
     {"id": "t2", "label": {"en": "range", "ko": "구간"}, "color": "orange"},
     {"id": "t3", "label": {"en": "key", "ko": "키"}, "color": "orange"},
-    {"id": "t4", "label": "E", "color": "orange"}
+    {"id": "t4", "label": "E", "color": "orange"},
+    {"id": "t2_1", "label": {"en": "near the middle", "ko": "가운데쯤"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "at the end", "ko": "맨 끝"}, "color": "red"}
   ],
   "steps": [
     {
@@ -73,8 +76,21 @@
       ],
       "key": "n = 1,000: 500.5, 1,000",
       "metrics": {"k": {"en": "comparisons", "ko": "비교"}},
-      "show": ["s2a", "s2b"],
-      "frames": [{"notes": {"s2a": "(n + 1) / 2"}}, {"notes": {"s2a": "(n + 1) / 2", "s2b": "n"}}]
+      "show": ["s2a", "s2b", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "s2a", "color": "orange"}, {"from": "n2_src", "to": "s2b", "color": "red"}],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", -0.45], "t2_2": ["n2_src", 0.45]}},
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0.45]},
+          "notes": {"s2a": "(n + 1) / 2"},
+          "labels": {"t2_1": {"en": "about 500", "ko": "약 500번"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": "(n + 1) / 2", "s2b": "n"},
+          "labels": {"t2_1": {"en": "about 500", "ko": "약 500번"}, "t2_2": {"en": "1,000", "ko": "1,000번"}}
+        }
+      ]
     },
     {
       "short": {"en": "Binary", "ko": "이분 검색"},

@@ -26,7 +26,8 @@
     {"id": "r", "label": "200", "color": "green"},
     {"id": "c", "label": "v1", "color": "orange"},
     {"id": "c2", "label": "v2", "color": "red"},
-    {"id": "art", "label": ".jar", "color": "green"}
+    {"id": "art", "label": ".jar", "color": "green"},
+    {"id": "t6_1", "label": {"en": "page?", "ko": "화면 요청"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -180,10 +181,10 @@
       "title": {"en": "Summary", "ko": "정리"},
       "body": [
         {
-          "en": "Hardware environment: client, web server, WAS, database server, file server.",
-          "ko": "하드웨어 환경: 클라이언트, 웹 서버, WAS, 데이터베이스 서버, 파일 서버"
+          "en": "Hardware environment :: client, web server, WAS, database server, file server.",
+          "ko": "하드웨어 환경 :: 클라이언트, 웹 서버, WAS, 데이터베이스 서버, 파일 서버"
         },
-        {"en": "Software environment: system software and development software.", "ko": "소프트웨어 환경: 시스템 소프트웨어와 개발 소프트웨어"}
+        {"en": "Software environment :: system software and development software.", "ko": "소프트웨어 환경 :: 시스템 소프트웨어와 개발 소프트웨어"}
       ],
       "key": {
         "en": "When choosing a language, consider suitability, efficiency, portability, familiarity, and generality.",
@@ -196,7 +197,12 @@
         {"from": "web", "to": "was", "color": "orange"},
         {"from": "was", "to": "db", "color": "blue"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t6_1": ["cl", 0]}},
+        {"at": {"t6_1": ["web", 0]}},
+        {"at": {"t6_1": ["was", 0]}, "labels": {"t6_1": {"en": "find orders", "ko": "주문 찾기"}}},
+        {"at": {"t6_1": ["db", 0]}, "labels": {"t6_1": {"en": "3 orders", "ko": "주문 3건"}}}
+      ]
     }
   ],
   "quiz": [

@@ -32,7 +32,9 @@
     {"id": "rts", "label": "RTS", "color": "orange"},
     {"id": "cts", "label": "CTS", "color": "gray"},
     {"id": "cts2", "label": "CTS", "color": "gray"},
-    {"id": "ack", "label": "ACK", "color": "gray"}
+    {"id": "ack", "label": "ACK", "color": "gray"},
+    {"id": "t6_1", "label": "A", "color": "orange"},
+    {"id": "t6_2", "label": "B", "color": "green"}
   ],
   "steps": [
     {
@@ -134,10 +136,7 @@
       ],
       "frames": [
         {"at": {"t": ["a", 0]}, "notes": {"a": {"en": "has the token", "ko": "토큰 보유"}}},
-        {
-          "at": {"t": ["a", 0], "m": ["c", 0]},
-          "notes": {"a": {"en": "sends", "ko": "전송"}, "c": {"en": "received", "ko": "수신"}}
-        },
+        {"at": {"t": ["a", 0], "m": ["c", 0]}, "notes": {"a": {"en": "sends", "ko": "전송"}, "c": {"en": "received", "ko": "수신"}}},
         {"at": {"t": ["b", 0]}, "notes": {"b": {"en": "nothing to send", "ko": "보낼 데이터 없음"}}},
         {"at": {"t": ["c", 0]}},
         {"at": {"t": ["d", 0]}}
@@ -219,19 +218,31 @@
           "ko": "이더넷: 10Mbps, 고속 이더넷: 100Mbps, 기가비트 이더넷: 1Gbps, FDDI: 광섬유 이중 링으로 100Mbps"
         }
       ],
-      "key": {
-        "en": "CD detects a collision after it happens. CA avoids it beforehand.",
-        "ko": "CD는 충돌이 발생한 뒤 감지하고, CA는 충돌을 미리 회피한다."
-      },
+      "key": {"en": "CD detects a collision after it happens. CA avoids it beforehand.", "ko": "CD는 충돌이 발생한 뒤 감지하고, CA는 충돌을 미리 회피한다."},
       "metrics": {},
       "show": ["a", "b", "c", "d", "bus"],
       "flows": [
         {"from": "a", "to": "bus", "color": "gray"},
         {"from": "b", "to": "bus", "color": "gray"},
         {"from": "c", "to": "bus", "color": "gray"},
-        {"from": "d", "to": "bus", "color": "gray"}
+        {"from": "d", "to": "bus", "color": "gray"},
+        {"from": "bus", "to": "d", "color": "green"},
+        {"from": "bus", "to": "c", "color": "purple"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t6_1": ["a", 0], "t6_2": ["b", 0]}},
+        {"at": {"t6_1": ["bus", 0], "t6_2": ["b", 0]}},
+        {
+          "at": {"t6_1": ["d", 0], "t6_2": ["b", 0]},
+          "notes": {"d": {"en": "CSMA/CD: sent when idle", "ko": "CSMA/CD: 비었을 때 전송"}},
+          "labels": {"t6_2": {"en": "waits", "ko": "대기"}}
+        },
+        {
+          "at": {"t6_1": ["d", 0], "t6_2": ["bus", 2]},
+          "notes": {"d": {"en": "CSMA/CD: sent when idle", "ko": "CSMA/CD: 비었을 때 전송"}}
+        },
+        {"at": {"t6_1": ["d", 0], "t6_2": ["c", 0]}, "notes": {"d": {"en": "CSMA/CD: sent when idle", "ko": "CSMA/CD: 비었을 때 전송"}}}
+      ]
     }
   ],
   "quiz": [
@@ -239,10 +250,7 @@
       "q": {"en": "Which access method is used in wireless LANs?", "ko": "무선 LAN에서 사용하는 매체 접근 방식은?"},
       "choices": ["CSMA/CD", "CSMA/CA", {"en": "Token bus", "ko": "토큰 버스"}, {"en": "Token ring", "ko": "토큰 링"}],
       "answer": 1,
-      "why": {
-        "en": "IEEE 802.11 uses CSMA/CA with optional RTS and CTS frames.",
-        "ko": "IEEE 802.11은 CSMA/CA를 사용하며 RTS와 CTS를 활용할 수 있다."
-      }
+      "why": {"en": "IEEE 802.11 uses CSMA/CA with optional RTS and CTS frames.", "ko": "IEEE 802.11은 CSMA/CA를 사용하며 RTS와 CTS를 활용할 수 있다."}
     },
     {
       "q": {"en": "What does the exponential backoff algorithm decide?", "ko": "지수 백오프 알고리즘이 결정하는 것은?"},

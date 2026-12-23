@@ -21,9 +21,18 @@
     {"id": "s4b", "label": "kim", "color": "blue", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "lee", "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": "SELECT", "color": "green", "x": -2.4, "y": 1.8},
-    {"id": "s5b", "label": "GRANT", "color": "red", "x": 2.4, "y": 1.8}
+    {"id": "s5b", "label": "GRANT", "color": "red", "x": 2.4, "y": 1.8},
+    {"id": "n1_src", "label": "kim", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": "DBA", "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": "SELECT", "color": "orange"}, {"id": "t2", "label": {"en": "revoke", "ko": "회수"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "SELECT", "color": "orange"},
+    {"id": "t2", "label": {"en": "revoke", "ko": "회수"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "read Student", "ko": "학생 조회"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "log in", "ko": "접속"}, "color": "green"},
+    {"id": "t5_1", "label": "REVOKE GRANT OPTION", "color": "red"},
+    {"id": "t5_2", "label": {"en": "still valid", "ko": "그대로 유효"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": "DCL",
@@ -41,8 +50,21 @@
       ],
       "key": {"en": "Object: a table. System: the DBMS.", "ko": "객체 권한은 테이블, 시스템 권한은 DBMS"},
       "metrics": {"k": {"en": "privilege", "ko": "권한"}},
-      "show": ["s1a", "s1b"],
-      "frames": [{"notes": {"s1a": "SELECT"}}, {"notes": {"s1a": "SELECT", "s1b": "CREATE SESSION"}}]
+      "show": ["s1a", "s1b", "n1_src"],
+      "flows": [{"from": "n1_src", "to": "s1a", "color": "green"}, {"from": "n1_src", "to": "s1b", "color": "blue"}],
+      "frames": [
+        {"at": {"t1_1": ["n1_src", -0.45], "t1_2": ["n1_src", 0.45]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 0.45]},
+          "notes": {"s1a": "SELECT"},
+          "labels": {"t1_1": {"en": "rows shown", "ko": "행이 보임"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0]},
+          "notes": {"s1a": "SELECT", "s1b": "CREATE SESSION"},
+          "labels": {"t1_1": {"en": "rows shown", "ko": "행이 보임"}, "t1_2": {"en": "session open", "ko": "접속됨"}}
+        }
+      ]
     },
     {
       "short": "GRANT",
@@ -120,10 +142,15 @@
       ],
       "key": {"en": "SELECT stays, granting stops", "ko": "SELECT는 유지, 부여는 불가"},
       "metrics": {"k": "kim"},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5b", "color": "red"}],
       "frames": [
-        {"notes": {"s5a": {"en": "still ok", "ko": "유지"}}},
-        {"notes": {"s5a": {"en": "still ok", "ko": "유지"}, "s5b": {"en": "revoked", "ko": "회수"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["s5a", 0]}, "labels": {"t5_2": {"en": "can read", "ko": "조회 가능"}}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0]},
+          "notes": {"s5b": {"en": "revoked", "ko": "회수"}, "s5a": {"en": "still ok", "ko": "유지"}},
+          "labels": {"t5_1": {"en": "cannot pass it on", "ko": "남에게 못 줌"}, "t5_2": {"en": "can read", "ko": "조회 가능"}}
+        }
       ]
     }
   ],

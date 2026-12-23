@@ -20,19 +20,25 @@
     {"id": "s3a", "label": "E-R", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": {"en": "Convert", "ko": "변환"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Tables", "ko": "테이블"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "1:N", "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "N:M", "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "1:N", "color": "red", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "N:M", "color": "purple", "x": 3.9, "y": 2},
     {"id": "s5a", "label": "1NF", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "2NF", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "3NF", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s6a", "label": {"en": "Conceptual", "ko": "개념적 설계"}, "color": "green", "x": -2.4, "y": 1.8},
-    {"id": "s6b", "label": {"en": "Logical", "ko": "논리적 설계"}, "color": "purple", "x": 2.4, "y": 1.8}
+    {"id": "s6b", "label": {"en": "Logical", "ko": "논리적 설계"}, "color": "purple", "x": 2.4, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "E-R model", "ko": "E-R 모델"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "student", "ko": "학생"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "table", "ko": "테이블"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "table", "ko": "테이블"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "Student", "ko": "학생"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "Name", "ko": "이름"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "dept – student", "ko": "학과와 학생"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "student – course", "ko": "학생과 과목"}, "color": "purple"},
+    {"id": "t6_1", "label": {"en": "Student", "ko": "학생"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -127,20 +133,37 @@
       ],
       "key": {"en": "N:M → new table", "ko": "N:M → 새 테이블"},
       "metrics": {"k": {"en": "becomes", "ko": "바뀌는 것"}},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "blue"},
+        {"from": "n4_src", "to": "s4b", "color": "orange"},
+        {"from": "n4_src", "to": "s4c", "color": "red"},
+        {"from": "n4_src", "to": "s4d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "table", "ko": "테이블"}}},
-        {"notes": {"s4a": {"en": "table", "ko": "테이블"}, "s4b": {"en": "column", "ko": "열"}}},
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
         {
-          "notes": {"s4a": {"en": "table", "ko": "테이블"}, "s4b": {"en": "column", "ko": "열"}, "s4c": {"en": "foreign key", "ko": "외래키"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "table", "ko": "테이블"}}
         },
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "table", "ko": "테이블"}, "s4b": {"en": "column", "ko": "열"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "table", "ko": "테이블"}, "s4b": {"en": "column", "ko": "열"}, "s4c": {"en": "foreign key", "ko": "외래키"}},
+          "labels": {"t4_3": {"en": "dept_no", "ko": "학과번호"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": {"en": "table", "ko": "테이블"},
             "s4b": {"en": "column", "ko": "열"},
             "s4c": {"en": "foreign key", "ko": "외래키"},
             "s4d": {"en": "new table", "ko": "새 테이블"}
-          }
+          },
+          "labels": {"t4_3": {"en": "dept_no", "ko": "학과번호"}, "t4_4": {"en": "enrollment", "ko": "수강"}}
         }
       ]
     },
@@ -185,9 +208,14 @@
       "key": {"en": "E-R: independent. Schema: dependent.", "ko": "E-R은 독립, 스키마는 종속"},
       "metrics": {"key": "DBMS"},
       "show": ["s6a", "s6b"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "purple"}],
       "frames": [
-        {"notes": {"s6a": {"en": "E-R diagram", "ko": "E-R 다이어그램"}}},
-        {"notes": {"s6a": {"en": "E-R diagram", "ko": "E-R 다이어그램"}, "s6b": {"en": "relation schema", "ko": "릴레이션 스키마"}}}
+        {"at": {"t6_1": ["s6a", 0]}},
+        {
+          "at": {"t6_1": ["s6b", 0]},
+          "notes": {"s6b": {"en": "checked before going on", "ko": "확인한 뒤 다음으로"}, "s6a": {"en": "E-R diagram", "ko": "E-R 다이어그램"}},
+          "labels": {"t6_1": {"en": "Student(No., name)", "ko": "학생(학번, 이름)"}}
+        }
       ]
     }
   ],

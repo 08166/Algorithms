@@ -20,12 +20,27 @@
     {"id": "tu", "label": "TUI", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "wu", "label": "WUI", "color": "blue", "x": 0, "y": 1.8},
     {"id": "to", "label": {"en": "Touch UI", "ko": "터치 UI"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "e1", "label": {"en": "Radio", "ko": "라디오 버튼"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "e2", "label": {"en": "Checkbox", "ko": "체크박스"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "e3", "label": {"en": "Toggle", "ko": "토글 버튼"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "e4", "label": {"en": "Dropdown", "ko": "드롭다운"}, "color": "purple", "x": 3.8, "y": 1.5}
+    {"id": "e1", "label": {"en": "Radio", "ko": "라디오 버튼"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "e2", "label": {"en": "Checkbox", "ko": "체크박스"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "e3", "label": {"en": "Toggle", "ko": "토글 버튼"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "e4", "label": {"en": "Dropdown", "ko": "드롭다운"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n2_src", "label": {"en": "Same service", "ko": "같은 서비스"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "t", "label": {"en": "input", "ko": "입력"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "input", "ko": "입력"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "tap", "ko": "터치"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "address", "ko": "주소"}, "color": "blue"},
+    {"id": "t4_1", "label": "RUN", "color": "orange"},
+    {"id": "t4_2", "label": {"en": "click a link", "ko": "링크 클릭"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "finger", "ko": "손가락"}, "color": "blue"},
+    {"id": "t5_1", "label": {"en": "A, then B", "ko": "A, 다음 B"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "A, then B", "ko": "A, 다음 B"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "press", "ko": "누름"}, "color": "red"},
+    {"id": "t5_4", "label": {"en": "press", "ko": "누름"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": "CLI, GUI",
@@ -63,8 +78,34 @@
       ],
       "key": {"en": "Desktop, mobile, web", "ko": "데스크톱, 모바일, 웹"},
       "metrics": {"in": {"en": "Mouse, touch", "ko": "마우스, 터치"}},
-      "show": ["dt", "mo", "we"],
-      "frames": [{"notes": {"dt": "Windows, macOS"}}, {"notes": {"mo": "Android, iOS"}}, {"notes": {"we": {"en": "browser", "ko": "브라우저"}}}]
+      "show": ["dt", "mo", "we", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "dt", "color": "blue"},
+        {"from": "n2_src", "to": "mo", "color": "orange"},
+        {"from": "n2_src", "to": "we", "color": "green"}
+      ],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
+        {
+          "at": {"t2_1": ["dt", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"dt": "Windows, macOS"},
+          "labels": {"t2_1": {"en": "opens a window", "ko": "창이 열림"}}
+        },
+        {
+          "at": {"t2_1": ["dt", 0], "t2_2": ["mo", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"dt": "Windows, macOS", "mo": "Android, iOS"},
+          "labels": {"t2_1": {"en": "opens a window", "ko": "창이 열림"}, "t2_2": {"en": "full screen", "ko": "전체 화면"}}
+        },
+        {
+          "at": {"t2_1": ["dt", 0], "t2_2": ["mo", 0], "t2_3": ["we", 0]},
+          "notes": {"dt": "Windows, macOS", "mo": "Android, iOS", "we": {"en": "browser", "ko": "브라우저"}},
+          "labels": {
+            "t2_1": {"en": "opens a window", "ko": "창이 열림"},
+            "t2_2": {"en": "full screen", "ko": "전체 화면"},
+            "t2_3": {"en": "web page", "ko": "웹 페이지"}
+          }
+        }
+      ]
     },
     {
       "short": "NUI, OUI",
@@ -104,11 +145,33 @@
       ],
       "key": {"en": "Text, web, touch", "ko": "텍스트, 웹, 터치"},
       "metrics": {"in": {"en": "Text, browser, touch", "ko": "텍스트, 브라우저, 터치"}},
-      "show": ["tu", "wu", "to"],
+      "show": ["tu", "wu", "to", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "tu", "color": "gray"},
+        {"from": "n4_src", "to": "wu", "color": "blue"},
+        {"from": "n4_src", "to": "to", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"tu": "RUN, STOP"}},
-        {"notes": {"wu": {"en": "web page", "ko": "웹 페이지"}}},
-        {"notes": {"to": {"en": "smartphone", "ko": "스마트폰"}}}
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {
+          "at": {"t4_1": ["tu", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"tu": "RUN, STOP"},
+          "labels": {"t4_1": {"en": "running", "ko": "실행 중"}}
+        },
+        {
+          "at": {"t4_1": ["tu", 0], "t4_2": ["wu", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"tu": "RUN, STOP", "wu": {"en": "web page", "ko": "웹 페이지"}},
+          "labels": {"t4_1": {"en": "running", "ko": "실행 중"}, "t4_2": {"en": "page opens", "ko": "페이지 열림"}}
+        },
+        {
+          "at": {"t4_1": ["tu", 0], "t4_2": ["wu", 0], "t4_3": ["to", 0]},
+          "notes": {"tu": "RUN, STOP", "wu": {"en": "web page", "ko": "웹 페이지"}, "to": {"en": "smartphone", "ko": "스마트폰"}},
+          "labels": {
+            "t4_1": {"en": "running", "ko": "실행 중"},
+            "t4_2": {"en": "page opens", "ko": "페이지 열림"},
+            "t4_3": {"en": "zoomed in", "ko": "확대됨"}
+          }
+        }
       ]
     },
     {
@@ -127,12 +190,45 @@
       ],
       "key": {"en": "Radio: one. Checkbox: many.", "ko": "라디오 버튼은 하나, 체크박스는 여러 개"},
       "metrics": {"key": {"en": "One / many", "ko": "하나 / 여러 개"}},
-      "show": ["e1", "e2", "e3", "e4"],
+      "show": ["e1", "e2", "e3", "e4", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "e1", "color": "blue"},
+        {"from": "n5_src", "to": "e2", "color": "green"},
+        {"from": "n5_src", "to": "e3", "color": "orange"},
+        {"from": "n5_src", "to": "e4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"e1": {"en": "only one", "ko": "하나만"}}},
-        {"notes": {"e2": {"en": "several", "ko": "여러 개"}}},
-        {"notes": {"e3": "on / off"}},
-        {"notes": {"e4": {"en": "open the list", "ko": "목록 펼치기"}}}
+        {"at": {"t5_1": ["n5_src", -0.45], "t5_2": ["n5_src", -0.45], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", 0.45]}},
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["n5_src", -0.45], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", 0.45]},
+          "notes": {"e1": {"en": "only one", "ko": "하나만"}},
+          "labels": {"t5_1": {"en": "only B", "ko": "B만 선택"}}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", 0.45]},
+          "notes": {"e1": {"en": "only one", "ko": "하나만"}, "e2": {"en": "several", "ko": "여러 개"}},
+          "labels": {"t5_1": {"en": "only B", "ko": "B만 선택"}, "t5_2": {"en": "A and B", "ko": "A와 B 선택"}}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["e3", 0], "t5_4": ["n5_src", 0.45]},
+          "notes": {"e1": {"en": "only one", "ko": "하나만"}, "e2": {"en": "several", "ko": "여러 개"}, "e3": "on / off"},
+          "labels": {"t5_1": {"en": "only B", "ko": "B만 선택"}, "t5_2": {"en": "A and B", "ko": "A와 B 선택"}, "t5_3": "off → on"}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["e3", 0], "t5_4": ["e4", 0]},
+          "notes": {
+            "e1": {"en": "only one", "ko": "하나만"},
+            "e2": {"en": "several", "ko": "여러 개"},
+            "e3": "on / off",
+            "e4": {"en": "open the list", "ko": "목록 펼치기"}
+          },
+          "labels": {
+            "t5_1": {"en": "only B", "ko": "B만 선택"},
+            "t5_2": {"en": "A and B", "ko": "A와 B 선택"},
+            "t5_3": "off → on",
+            "t5_4": {"en": "Seoul, Busan", "ko": "서울, 부산"}
+          }
+        }
       ]
     }
   ],

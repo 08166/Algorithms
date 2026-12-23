@@ -27,13 +27,17 @@
     {"id": "s4d", "label": "3", "color": "green", "x": 4.4, "y": 2},
     {"id": "s5a", "label": {"en": "Linear", "ko": "선형"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Binary", "ko": "이분"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": {"en": "Hashing", "ko": "해싱"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s5c", "label": {"en": "Hashing", "ko": "해싱"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n5_src", "label": {"en": "Find 7", "ko": "7 찾기"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": "6", "color": "orange"},
     {"id": "t2", "label": "55", "color": "orange"},
     {"id": "t3", "label": "90", "color": "orange"},
-    {"id": "t4", "label": {"en": "range", "ko": "구간"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "range", "ko": "구간"}, "color": "orange"},
+    {"id": "t5_1", "label": {"en": "not sorted", "ko": "정렬 안 됨"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "sorted", "ko": "정렬됨"}, "color": "orange"},
+    {"id": "t5_3", "label": "7 % 10", "color": "green"}
   ],
   "steps": [
     {
@@ -152,11 +156,33 @@
       ],
       "key": "n, log n, 1",
       "metrics": {"k": {"en": "average", "ko": "평균"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "red"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": "O(n)"}},
-        {"notes": {"s5a": "O(n)", "s5b": "O(log n)"}},
-        {"notes": {"s5a": "O(n)", "s5b": "O(log n)", "s5c": "O(1)"}}
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": "O(n)"},
+          "labels": {"t5_1": {"en": "one by one", "ko": "하나씩"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": "O(n)", "s5b": "O(log n)"},
+          "labels": {"t5_1": {"en": "one by one", "ko": "하나씩"}, "t5_2": {"en": "half each time", "ko": "절반씩 줄임"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": "O(n)", "s5b": "O(log n)", "s5c": "O(1)"},
+          "labels": {
+            "t5_1": {"en": "one by one", "ko": "하나씩"},
+            "t5_2": {"en": "half each time", "ko": "절반씩 줄임"},
+            "t5_3": {"en": "address 7", "ko": "7번지"}
+          }
+        }
       ]
     }
   ],

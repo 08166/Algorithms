@@ -25,22 +25,26 @@
     {"id": "x", "label": {"en": "Switch buffer", "ko": "교환기 버퍼"}, "color": "gray", "x": -1, "y": 1.5, "w": 3},
     {"id": "d", "label": {"en": "Destination", "ko": "목적지"}, "color": "blue", "x": 4, "y": 1.5},
     {"id": "n1", "label": {"en": "Node A buffer", "ko": "노드 A 버퍼"}, "color": "orange", "x": -2.5, "y": 0.5, "w": 3},
-    {"id": "n2", "label": {"en": "Node B buffer", "ko": "노드 B 버퍼"}, "color": "blue", "x": -0.5, "y": 4, "w": 3}
+    {"id": "n2", "label": {"en": "Node B buffer", "ko": "노드 B 버퍼"}, "color": "blue", "x": -0.5, "y": 4, "w": 3},
+    {"id": "n4_w", "label": {"en": "Window", "ko": "혼잡 윈도우"}, "color": "blue", "x": -4.0, "y": 5.6, "w": 4}
   ],
   "tokens": [
     {"id": "p1", "label": "1", "color": "orange"},
     {"id": "p2", "label": "2", "color": "orange"},
     {"id": "p3", "label": "3", "color": "orange"},
     {"id": "p4", "label": "4", "color": "orange"},
-    {"id": "p5", "label": "5", "color": "orange"},
-    {"id": "p6", "label": "6", "color": "orange"},
     {"id": "a", "label": "ACK", "color": "green"},
     {"id": "x1", "label": "→B", "color": "orange"},
     {"id": "x2", "label": "→B", "color": "orange"},
     {"id": "x3", "label": "→B", "color": "orange"},
     {"id": "y1", "label": "→A", "color": "blue"},
     {"id": "y2", "label": "→A", "color": "blue"},
-    {"id": "y3", "label": "→A", "color": "blue"}
+    {"id": "y3", "label": "→A", "color": "blue"},
+    {"id": "t6_1", "label": "1", "color": "orange"},
+    {"id": "t6_2", "label": "2, 3", "color": "red"},
+    {"id": "t4_1", "label": "1", "color": "orange"},
+    {"id": "t4_2", "label": {"en": "lost", "ko": "손실"}, "color": "red"},
+    {"id": "t4_3", "label": "1", "color": "orange"}
   ],
   "steps": [
     {
@@ -93,10 +97,7 @@
       "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
       "frames": [
         {"at": {"p1": ["s", 3], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]}},
-        {
-          "at": {"p1": ["n", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]},
-          "notes": {"s": {"en": "wait", "ko": "대기"}}
-        },
+        {"at": {"p1": ["n", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]}, "notes": {"s": {"en": "wait", "ko": "대기"}}},
         {"at": {"p1": ["r", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0]}},
         {"at": {"p1": ["r", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0], "a": ["r", 1]}},
         {"at": {"p1": ["r", 0], "p2": ["s", 2], "p3": ["s", 1], "p4": ["s", 0], "a": ["n", 0]}},
@@ -121,10 +122,7 @@
           "ko": "ACK가 도착하면 윈도우가 앞으로 이동하여 다음 패킷을 보낼 수 있다."
         }
       ],
-      "key": {
-        "en": "The window shrinks as packets are sent and grows again as ACKs arrive.",
-        "ko": "패킷을 보내면 윈도우가 줄고, ACK를 받으면 다시 늘어난다."
-      },
+      "key": {"en": "The window shrinks as packets are sent and grows again as ACKs arrive.", "ko": "패킷을 보내면 윈도우가 줄고, ACK를 받으면 다시 늘어난다."},
       "metrics": {"m": {"en": "Flow", "ko": "흐름 제어"}, "w": "2", "p": {"en": "Receiver", "ko": "수신 측"}},
       "show": ["s", "n", "r"],
       "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
@@ -156,31 +154,55 @@
           "ko": "혼잡 제어는 통신망 전체의 패킷 수를 조절하여 교환기의 대기열이 넘치지 않게 한다."
         },
         {
-          "en": "TCP starts with a small congestion window and grows it (slow start). When a packet is lost, it reduces the window and grows it slowly again (congestion avoidance).",
-          "ko": "TCP는 작은 혼잡 윈도우에서 시작해 크기를 늘린다(느린 시작). 패킷이 손실되면 윈도우를 줄이고 천천히 다시 늘린다(혼잡 회피)."
+          "en": "TCP starts with a small congestion window and grows it quickly (slow start). When a timeout reveals a loss, it cuts the window to 1 and does slow start again. At the threshold it switches to slow growth (congestion avoidance).",
+          "ko": "TCP는 작은 혼잡 윈도우에서 시작해 크기를 빠르게 늘린다(느린 시작). 시간 초과로 손실을 알게 되면 윈도우를 1로 줄이고 다시 느린 시작을 한다. 임계값에 이르면 그때부터 천천히 늘린다(혼잡 회피)."
         }
       ],
       "key": {
         "en": "Flow control protects the receiver. Congestion control protects the network.",
         "ko": "흐름 제어는 수신 측을, 혼잡 제어는 통신망을 보호한다."
       },
-      "metrics": {"m": {"en": "Congestion", "ko": "혼잡 제어"}, "w": "1 → 2 → 4 → 1", "p": {"en": "Network", "ko": "통신망"}},
-      "show": ["s", "n", "r"],
+      "metrics": {"m": {"en": "Congestion", "ko": "혼잡 제어"}, "w": "1, 2, 4, 8 → 1, 2, 4, 5", "p": {"en": "Network", "ko": "통신망"}},
+      "show": ["s", "n", "r", "n4_w"],
       "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
       "frames": [
-        {"at": {"p1": ["s", 3]}, "notes": {"s": {"en": "window 1", "ko": "윈도우 1"}}},
-        {"at": {"p1": ["r", 0], "p2": ["s", 3], "p3": ["s", 2]}, "notes": {"s": {"en": "window 2", "ko": "윈도우 2"}}},
+        {"at": {"t4_1": ["n4_w", -0.9]}, "notes": {"n4_w": {"en": "slow start: 1", "ko": "느린 시작: 1"}}, "metrics": {"w": "1"}},
+        {"at": {"t4_1": ["n4_w", -0.9]}, "notes": {"n4_w": "2"}, "labels": {"t4_1": "2"}, "metrics": {"w": "2"}},
         {
-          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2], "p4": ["s", 3], "p5": ["s", 2], "p6": ["s", 1]},
-          "notes": {"s": {"en": "window 4", "ko": "윈도우 4"}}
+          "at": {"t4_1": ["n4_w", -0.9]},
+          "notes": {"n4_w": {"en": "4: doubles", "ko": "4: 두 배씩"}},
+          "labels": {"t4_1": "4"},
+          "metrics": {"w": "4"}
+        },
+        {"at": {"t4_1": ["n4_w", -0.9]}, "notes": {"n4_w": "8"}, "labels": {"t4_1": "8"}, "metrics": {"w": "8"}},
+        {"at": {"t4_1": ["n4_w", -0.9]}, "notes": {"n4_w": "8"}, "labels": {"t4_1": "8"}, "metrics": {"w": "1"}},
+        {"at": {"t4_1": ["n4_w", -0.9]}, "notes": {"n4_w": "8"}, "labels": {"t4_1": "8"}, "metrics": {"w": "2"}},
+        {
+          "at": {"t4_1": ["n4_w", -0.9], "t4_2": ["n", 0], "t4_3": ["n4_w", 0]},
+          "notes": {"n4_w": {"en": "back to 1, slow start", "ko": "1로, 다시 느린 시작"}, "n": {"en": "timeout", "ko": "시간 초과"}},
+          "labels": {"t4_1": "8"},
+          "metrics": {"w": "4"}
         },
         {
-          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2], "p4": ["n", 0], "p5": ["s", 3], "p6": ["s", 2]},
-          "notes": {"n": {"en": "overflow", "ko": "넘침"}}
+          "at": {"t4_1": ["n4_w", -0.9], "t4_2": ["n", 0], "t4_3": ["n4_w", 0]},
+          "notes": {"n4_w": "2", "n": {"en": "timeout", "ko": "시간 초과"}},
+          "labels": {"t4_1": "8", "t4_3": "2"},
+          "metrics": {"w": "5"}
         },
         {
-          "at": {"p1": ["r", 0], "p2": ["r", 1], "p3": ["r", 2]},
-          "notes": {"s": {"en": "loss: window 1", "ko": "손실: 윈도우 1"}}
+          "at": {"t4_1": ["n4_w", -0.9], "t4_2": ["n", 0], "t4_3": ["n4_w", 0]},
+          "notes": {"n4_w": {"en": "4 = threshold", "ko": "4 = 임계값"}, "n": {"en": "timeout", "ko": "시간 초과"}},
+          "labels": {"t4_1": "8", "t4_3": "4"},
+          "metrics": {"w": "5"}
+        },
+        {
+          "at": {"t4_2": ["n", 0], "t4_3": ["n4_w", 0]},
+          "notes": {
+            "n4_w": {"en": "+1: congestion avoidance", "ko": "+1씩: 혼잡 회피"},
+            "n": {"en": "timeout", "ko": "시간 초과"},
+            "s": {"en": "loss: window 1", "ko": "손실: 윈도우 1"}
+          },
+          "labels": {"t4_3": "5"}
         }
       ]
     },
@@ -224,15 +246,34 @@
       "title": {"en": "Three kinds of traffic control", "ko": "트래픽 제어의 3가지"},
       "body": [
         {
-          "en": "Flow control: between sender and receiver (stop and wait, sliding window). Congestion control: the whole network (slow start, congestion avoidance).",
-          "ko": "흐름 제어: 송신 측과 수신 측 사이(정지-대기, 슬라이딩 윈도우). 혼잡 제어: 통신망 전체(느린 시작, 혼잡 회피)"
+          "en": "Flow control :: between sender and receiver (stop and wait, sliding window).",
+          "ko": "흐름 제어 :: 송신 측과 수신 측 사이(정지-대기, 슬라이딩 윈도우)."
         },
-        {"en": "Deadlock prevention: secure buffer space in the switches.", "ko": "교착상태 방지: 교환기의 버퍼 공간 확보"}
+        {
+          "en": "Congestion control :: the whole network (slow start, congestion avoidance).",
+          "ko": "혼잡 제어 :: 통신망 전체(느린 시작, 혼잡 회피)"
+        },
+        {"en": "Deadlock prevention :: secure buffer space in the switches.", "ko": "교착상태 방지 :: 교환기의 버퍼 공간 확보"}
       ],
       "metrics": {},
       "show": ["s", "n", "r"],
-      "flows": [{"from": "s", "to": "n", "color": "gray"}, {"from": "n", "to": "r", "color": "gray"}],
-      "frames": [{"at": {}}]
+      "flows": [
+        {"from": "s", "to": "n", "color": "gray"},
+        {"from": "n", "to": "r", "color": "gray"},
+        {"from": "r", "to": "n", "color": "blue"},
+        {"from": "n", "to": "s", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t6_1": ["s", 3], "t6_2": ["s", 3.9]}},
+        {"at": {"t6_1": ["n", 0], "t6_2": ["s", 3.9]}},
+        {"at": {"t6_1": ["r", 0], "t6_2": ["s", 3.9]}, "labels": {"t6_1": "ACK"}},
+        {"at": {"t6_1": ["n", 0], "t6_2": ["s", 3.9]}, "labels": {"t6_1": "ACK"}},
+        {
+          "at": {"t6_1": ["s", 3], "t6_2": ["n", 0]},
+          "notes": {"s": {"en": "flow control", "ko": "흐름 제어"}, "n": {"en": "congestion control: slow down", "ko": "혼잡 제어: 속도를 줄임"}},
+          "labels": {"t6_1": {"en": "next", "ko": "다음"}, "t6_2": {"en": "full", "ko": "가득"}}
+        }
+      ]
     }
   ],
   "quiz": [
@@ -248,10 +289,7 @@
         {"en": "Flooding", "ko": "플러딩"}
       ],
       "answer": 1,
-      "why": {
-        "en": "The window size is the number of packets that may be sent without an ACK.",
-        "ko": "윈도우 크기가 ACK 없이 보낼 수 있는 패킷의 수이다."
-      }
+      "why": {"en": "The window size is the number of packets that may be sent without an ACK.", "ko": "윈도우 크기가 ACK 없이 보낼 수 있는 패킷의 수이다."}
     },
     {
       "q": {"en": "What does congestion control protect?", "ko": "혼잡 제어가 보호하는 대상은?"},

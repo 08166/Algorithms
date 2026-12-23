@@ -15,10 +15,10 @@
     {"id": "s2b", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "green", "x": 0, "y": 0},
     {"id": "s2c", "label": {"en": "Support", "ko": "상담"}, "color": "orange", "x": 0, "y": -3.4},
     {"id": "s2d", "label": {"en": "Customer", "ko": "고객 정보"}, "color": "blue", "x": 3.4, "y": 0},
-    {"id": "s3a", "label": {"en": "Integrated", "ko": "통합"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": {"en": "Stored", "ko": "저장"}, "color": "gray", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": {"en": "Operational", "ko": "운영"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": {"en": "Shared", "ko": "공용"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Integrated", "ko": "통합"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s3b", "label": {"en": "Stored", "ko": "저장"}, "color": "gray", "x": -1.3, "y": 2},
+    {"id": "s3c", "label": {"en": "Operational", "ko": "운영"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s3d", "label": {"en": "Shared", "ko": "공용"}, "color": "green", "x": 3.9, "y": 2},
     {"id": "s4a", "label": "ATM", "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s4b", "label": {"en": "Database", "ko": "DB"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s5a", "label": {"en": "Block 0x3F", "ko": "0x3F 번지"}, "color": "red", "x": -2.4, "y": 1.8},
@@ -29,12 +29,27 @@
     {"id": "s6d", "label": {"en": "Account", "ko": "계좌"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s7a", "label": {"en": "Insert", "ko": "삽입"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Update", "ko": "갱신"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Delete", "ko": "삭제"}, "color": "red", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Delete", "ko": "삭제"}, "color": "red", "x": 3.2, "y": 1.8},
+    {"id": "n1_src", "label": {"en": "Kim moved", "ko": "김 고객이 이사함"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n3_src", "label": {"en": "Customer data", "ko": "고객 데이터"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n5_src", "label": {"en": "Find an account", "ko": "계좌 찾기"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n7_front", "label": {"en": "Accounts", "ko": "계좌 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t2", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "transfer", "ko": "이체"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "transfer", "ko": "이체"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "new address", "ko": "새 주소"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "not told", "ko": "연락 못 받음"}, "color": "red"},
+    {"id": "t3_1", "label": {"en": "2 copies", "ko": "2벌"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "record", "ko": "레코드"}, "color": "green"},
+    {"id": "t3_3", "label": {"en": "needed daily", "ko": "매일 필요"}, "color": "red"},
+    {"id": "t3_4", "label": {"en": "3 teams", "ko": "세 부서"}, "color": "blue"},
+    {"id": "t5_1", "label": {"en": "where?", "ko": "어디 있나?"}, "color": "red"},
+    {"id": "t5_2", "label": "110-1?", "color": "green"},
+    {"id": "t7_1", "label": "110-3", "color": "green"},
+    {"id": "t7_2", "label": "+ 50", "color": "blue"},
+    {"id": "t7_3", "label": "110-2", "color": "red"}
   ],
   "steps": [
     {
@@ -50,10 +65,15 @@
       ],
       "key": {"en": "Duplicate → inconsistent", "ko": "중복 → 불일치"},
       "metrics": {"key": {"en": "Duplicate", "ko": "중복"}},
-      "show": ["s1a", "s1b"],
+      "show": ["s1a", "s1b", "n1_src"],
+      "flows": [{"from": "n1_src", "to": "s1b", "color": "red"}],
       "frames": [
-        {"notes": {"s1a": {"en": "Seoul", "ko": "서울"}}},
-        {"notes": {"s1a": {"en": "Seoul", "ko": "서울"}, "s1b": {"en": "Busan", "ko": "부산"}}}
+        {"at": {"t1_1": ["n1_src", 2]}},
+        {
+          "at": {"t1_1": ["s1b", 0], "t1_2": ["s1a", 0]},
+          "notes": {"s1a": {"en": "Seoul", "ko": "서울"}},
+          "labels": {"t1_1": {"en": "Busan", "ko": "부산"}}
+        }
       ]
     },
     {
@@ -97,23 +117,51 @@
       ],
       "key": {"en": "Not data for one person", "ko": "한 사람의 데이터가 아니다"},
       "metrics": {"key": {"en": "Elements", "ko": "요소"}},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["s3a", "s3b", "s3c", "s3d", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "blue"},
+        {"from": "n3_src", "to": "s3b", "color": "gray"},
+        {"from": "n3_src", "to": "s3c", "color": "orange"},
+        {"from": "n3_src", "to": "s3d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "one place", "ko": "한곳에"}}},
-        {"notes": {"s3a": {"en": "one place", "ko": "한곳에"}, "s3b": {"en": "disk", "ko": "저장 장치"}}},
+        {"at": {"t3_1": ["n3_src", -1.12], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]}},
         {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"s3a": {"en": "one place", "ko": "한곳에"}},
+          "labels": {"t3_1": {"en": "1 copy", "ko": "1벌로"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"s3a": {"en": "one place", "ko": "한곳에"}, "s3b": {"en": "disk", "ko": "저장 장치"}},
+          "labels": {"t3_1": {"en": "1 copy", "ko": "1벌로"}, "t3_2": {"en": "on disk", "ko": "디스크에"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["n3_src", 1.12]},
           "notes": {
             "s3a": {"en": "one place", "ko": "한곳에"},
             "s3b": {"en": "disk", "ko": "저장 장치"},
             "s3c": {"en": "essential", "ko": "꼭 필요"}
+          },
+          "labels": {
+            "t3_1": {"en": "1 copy", "ko": "1벌로"},
+            "t3_2": {"en": "on disk", "ko": "디스크에"},
+            "t3_3": {"en": "for the job", "ko": "업무용"}
           }
         },
         {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
           "notes": {
             "s3a": {"en": "one place", "ko": "한곳에"},
             "s3b": {"en": "disk", "ko": "저장 장치"},
             "s3c": {"en": "essential", "ko": "꼭 필요"},
             "s3d": {"en": "together", "ko": "함께"}
+          },
+          "labels": {
+            "t3_1": {"en": "1 copy", "ko": "1벌로"},
+            "t3_2": {"en": "on disk", "ko": "디스크에"},
+            "t3_3": {"en": "for the job", "ko": "업무용"},
+            "t3_4": {"en": "shared", "ko": "같이 씀"}
           }
         }
       ]
@@ -155,10 +203,20 @@
       ],
       "key": {"en": "WHERE account = '110-1'", "ko": "WHERE 계좌번호 = '110-1'"},
       "metrics": {"key": {"en": "Value", "ko": "값"}},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "red"}, {"from": "n5_src", "to": "s5b", "color": "green"}],
       "frames": [
-        {"notes": {"s5a": {"en": "location", "ko": "위치"}}},
-        {"notes": {"s5a": {"en": "location", "ko": "위치"}, "s5b": {"en": "value", "ko": "값"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "location", "ko": "위치"}},
+          "labels": {"t5_1": {"en": "moved: lost", "ko": "옮기면 못 찾음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "location", "ko": "위치"}, "s5b": {"en": "value", "ko": "값"}},
+          "labels": {"t5_1": {"en": "moved: lost", "ko": "옮기면 못 찾음"}, "t5_2": {"en": "found", "ko": "찾음"}}
+        }
       ]
     },
     {
@@ -202,12 +260,23 @@
       ],
       "key": {"en": "Balance changes at every deposit", "ko": "입금할 때마다 잔액이 바뀐다"},
       "metrics": {"key": {"en": "Evolution", "ko": "변화"}},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_front"],
+      "flows": [
+        {"from": "s7a", "to": "n7_front", "color": "green"},
+        {"from": "s7b", "to": "n7_front", "color": "orange"},
+        {"from": "s7c", "to": "n7_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}}},
-        {"notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}, "s7b": {"en": "deposit", "ko": "입금"}}},
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
+        {"at": {"t7_1": ["n7_front", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}, "labels": {"t7_1": "+ 110-3"}},
         {
-          "notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}, "s7b": {"en": "deposit", "ko": "입금"}, "s7c": {"en": "close", "ko": "해지"}}
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": "+ 110-3", "t7_2": "110-1: 150"}
+        },
+        {
+          "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["n7_front", 6.4]},
+          "notes": {"s7a": {"en": "new account", "ko": "계좌 개설"}, "s7b": {"en": "deposit", "ko": "입금"}, "s7c": {"en": "close", "ko": "해지"}},
+          "labels": {"t7_1": "+ 110-3", "t7_2": "110-1: 150", "t7_3": "− 110-2"}
         }
       ]
     }

@@ -26,12 +26,16 @@
     {"id": "s5a", "label": "[3, 4]", "color": "blue", "x": -4, "y": 2},
     {"id": "s5b", "label": "[7]", "color": "orange", "x": -1.2, "y": 2},
     {"id": "s5c", "label": "[7, 2]", "color": "blue", "x": 1.6, "y": 2},
-    {"id": "s5d", "label": "[14]", "color": "green", "x": 4.4, "y": 2}
+    {"id": "s5d", "label": "[14]", "color": "green", "x": 4.4, "y": 2},
+    {"id": "n1_src", "label": {"en": "Tree: + (A, B)", "ko": "트리: + (A, B)"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "see", "ko": "보기"}, "color": "orange"},
     {"id": "t2", "label": "+", "color": "orange"},
-    {"id": "t3", "label": {"en": "stack", "ko": "스택"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "stack", "ko": "스택"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "root first", "ko": "루트 먼저"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "root between", "ko": "루트 가운데"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "root last", "ko": "루트 마지막"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -39,10 +43,8 @@
       "kind": "idea",
       "title": {"en": "Front, middle, back", "ko": "앞, 가운데, 뒤"},
       "body": [
-        {
-          "en": "Prefix (Polish) puts the operator in front: + A B. Infix puts it in the middle: A + B.",
-          "ko": "전위 표기(Prefix, Polish)는 연산자를 앞에 둔다: + A B. 중위 표기(Infix)는 가운데 둔다: A + B."
-        },
+        {"en": "Prefix (Polish) puts the operator in front: + A B.", "ko": "전위 표기(Prefix, Polish)는 연산자를 앞에 둔다: + A B."},
+        {"en": "Infix puts it in the middle :: A + B.", "ko": "중위 표기(Infix)는 가운데 둔다 :: A + B."},
         {
           "en": "Postfix (reverse Polish) puts it at the back: A B +. They correspond to preorder, inorder, and postorder of an expression tree.",
           "ko": "후위 표기(Postfix, Reverse Polish)는 뒤에 둔다: A B +. 수식 트리의 전위, 중위, 후위 운행과 같다."
@@ -50,11 +52,29 @@
       ],
       "key": "+AB, A+B, AB+",
       "metrics": {"key": {"en": "Operator", "ko": "연산자"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s1a": "+ A B"}},
-        {"notes": {"s1a": "+ A B", "s1b": "A + B"}},
-        {"notes": {"s1a": "+ A B", "s1b": "A + B", "s1c": "A B +"}}
+        {"at": {"t1_1": ["n1_src", 0], "t1_2": ["n1_src", 1.0], "t1_3": ["n1_src", 2]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", 1.0], "t1_3": ["n1_src", 2]},
+          "notes": {"s1a": "+ A B"},
+          "labels": {"t1_1": "+, A, B"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 2]},
+          "notes": {"s1a": "+ A B", "s1b": "A + B"},
+          "labels": {"t1_1": "+, A, B", "t1_2": "A, +, B"}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "notes": {"s1a": "+ A B", "s1b": "A + B", "s1c": "A B +"},
+          "labels": {"t1_1": "+, A, B", "t1_2": "A, +, B", "t1_3": "A, B, +"}
+        }
       ]
     },
     {
@@ -134,7 +154,10 @@
           "en": "Operands are pushed. When an operator comes, two are popped, calculated, and the result is pushed.",
           "ko": "피연산자는 push한다. 연산자가 나오면 두 개를 pop해 계산하고 결과를 push한다."
         },
-        {"en": "3 4 + 2 *: push 3, push 4, + gives 7, push 2, * gives 14.", "ko": "3 4 + 2 *: 3과 4를 넣고, +로 7, 2를 넣고, *로 14가 된다."}
+        {
+          "en": "3 4 + 2 * :: push 3, push 4, + gives 7, push 2, * gives 14.",
+          "ko": "3 4 + 2 * :: 3과 4를 넣고, +로 7, 2를 넣고, *로 14가 된다."
+        }
       ],
       "key": "(3 + 4) * 2 = 14",
       "metrics": {"key": {"en": "Stack", "ko": "스택"}},

@@ -10,29 +10,51 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s1b", "label": {"en": "Referential", "ko": "참조"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s1c", "label": {"en": "Domain", "ko": "도메인"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s1d", "label": {"en": "User", "ko": "사용자 정의"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s1a", "label": {"en": "Entity", "ko": "개체"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s1b", "label": {"en": "Referential", "ko": "참조"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s1c", "label": {"en": "Domain", "ko": "도메인"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s1d", "label": {"en": "User", "ko": "사용자 정의"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "s2a", "label": "NULL", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "2701", "color": "red", "x": 0, "y": 1.8},
     {"id": "s2c", "label": "2703", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s3a", "label": {"en": "Enrollment", "ko": "수강 등록"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": {"en": "Check", "ko": "참조 확인"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": "CASCADE", "color": "red", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": "SET NULL", "color": "gray", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "SET DEFAULT", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "RESTRICT", "color": "blue", "x": 3.8, "y": 1.5},
-    {"id": "s5a", "label": "A", "color": "green", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": "Z", "color": "red", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Age 25", "ko": "나이 25"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Age 250", "ko": "나이 250"}, "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s4a", "label": "CASCADE", "color": "red", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": "SET NULL", "color": "gray", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "SET DEFAULT", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "RESTRICT", "color": "blue", "x": 3.9, "y": 2},
+    {"id": "s5a", "label": "A", "color": "green", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": "Z", "color": "red", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Age 25", "ko": "나이 25"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Age 250", "ko": "나이 250"}, "color": "red", "x": 3.9, "y": 2},
     {"id": "s6a", "label": {"en": "Year 27", "ko": "입학 27"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": {"en": "Serial", "ko": "일련번호"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": {"en": "Student ID", "ko": "학번"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s6c", "label": {"en": "Student ID", "ko": "학번"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1_src", "label": "INSERT", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n2_src", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "DELETE dept 10", "ko": "학과 10 삭제"}, "color": "gray", "x": -1.0, "y": -1, "w": 3},
+    {"id": "n5_src", "label": "CHECK", "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "t1", "label": "9999", "color": "orange"}, {"id": "t2", "label": {"en": "ID", "ko": "학번"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "9999", "color": "orange"},
+    {"id": "t2", "label": {"en": "ID", "ko": "학번"}, "color": "orange"},
+    {"id": "t1_1", "label": "NULL", "color": "red"},
+    {"id": "t1_2", "label": {"en": "dept 99", "ko": "학과 99"}, "color": "red"},
+    {"id": "t1_3", "label": {"en": "age 250", "ko": "나이 250"}, "color": "red"},
+    {"id": "t1_4", "label": {"en": "grade up", "ko": "학년 변경"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "No. empty", "ko": "학번 없음"}, "color": "red"},
+    {"id": "t2_2", "label": {"en": "2701 again", "ko": "또 2701"}, "color": "red"},
+    {"id": "t2_3", "label": "2703", "color": "green"},
+    {"id": "t4_1", "label": {"en": "dept 10", "ko": "학과 10"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "dept 10", "ko": "학과 10"}, "color": "blue"},
+    {"id": "t4_3", "label": {"en": "dept 10", "ko": "학과 10"}, "color": "green"},
+    {"id": "t4_4", "label": {"en": "dept 10", "ko": "학과 10"}, "color": "purple"},
+    {"id": "t5_1", "label": "A, B, C, D, F?", "color": "green"},
+    {"id": "t5_2", "label": "A, B, C, D, F?", "color": "red"},
+    {"id": "t5_3", "label": "0 ~ 100?", "color": "green"},
+    {"id": "t5_4", "label": "0 ~ 100?", "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -50,12 +72,44 @@
       ],
       "key": {"en": "Rule: theory. Constraint: DBMS.", "ko": "규정은 이론, 제약조건은 구현"},
       "metrics": {"key": {"en": "Integrity", "ko": "무결성"}},
-      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "show": ["s1a", "s1b", "s1c", "s1d", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "green"},
+        {"from": "n1_src", "to": "s1c", "color": "orange"},
+        {"from": "n1_src", "to": "s1d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s1a": "PK"}},
-        {"notes": {"s1a": "PK", "s1b": "FK"}},
-        {"notes": {"s1a": "PK", "s1b": "FK", "s1c": "CHECK"}},
-        {"notes": {"s1a": "PK", "s1b": "FK", "s1c": "CHECK", "s1d": "TRIGGER"}}
+        {"at": {"t1_1": ["n1_src", -1.12], "t1_2": ["n1_src", -0.38], "t1_3": ["n1_src", 0.38], "t1_4": ["n1_src", 1.12]}},
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", -0.38], "t1_3": ["n1_src", 0.38], "t1_4": ["n1_src", 1.12]},
+          "notes": {"s1a": "PK"},
+          "labels": {"t1_1": {"en": "no empty key", "ko": "빈 키 거부"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.38], "t1_4": ["n1_src", 1.12]},
+          "notes": {"s1a": "PK", "s1b": "FK"},
+          "labels": {"t1_1": {"en": "no empty key", "ko": "빈 키 거부"}, "t1_2": {"en": "no such dept", "ko": "없는 학과"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["n1_src", 1.12]},
+          "notes": {"s1a": "PK", "s1b": "FK", "s1c": "CHECK"},
+          "labels": {
+            "t1_1": {"en": "no empty key", "ko": "빈 키 거부"},
+            "t1_2": {"en": "no such dept", "ko": "없는 학과"},
+            "t1_3": {"en": "out of range", "ko": "범위 밖"}
+          }
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0]},
+          "notes": {"s1a": "PK", "s1b": "FK", "s1c": "CHECK", "s1d": "TRIGGER"},
+          "labels": {
+            "t1_1": {"en": "no empty key", "ko": "빈 키 거부"},
+            "t1_2": {"en": "no such dept", "ko": "없는 학과"},
+            "t1_3": {"en": "out of range", "ko": "범위 밖"},
+            "t1_4": {"en": "own rule checked", "ko": "업무 규칙 검사"}
+          }
+        }
       ]
     },
     {
@@ -65,18 +119,38 @@
       "body": [
         {"en": "The primary key can be neither NULL nor duplicated.", "ko": "기본키는 NULL일 수도, 중복될 수도 없다."},
         {
-          "en": "It guarantees uniqueness, existence of a value, and consistency, so the key does not change.",
-          "ko": "고유성, 값의 존재, 일관성(기본키가 바뀌지 않음)을 보장한다."
+          "en": "Every row has a value and all values differ, so the primary key finds exactly one row.",
+          "ko": "행마다 값이 있고 서로 다르므로, 기본키로 행 하나를 정확히 찾을 수 있다."
         }
       ],
       "key": {"en": "NULL refused, 2701 again refused", "ko": "NULL 거부, 2701 중복 거부"},
       "metrics": {"key": "PK"},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "red"},
+        {"from": "n2_src", "to": "s2b", "color": "red"},
+        {"from": "n2_src", "to": "s2c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "refused", "ko": "거부"}}},
-        {"notes": {"s2a": {"en": "refused", "ko": "거부"}, "s2b": {"en": "duplicate", "ko": "중복 거부"}}},
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
         {
-          "notes": {"s2a": {"en": "refused", "ko": "거부"}, "s2b": {"en": "duplicate", "ko": "중복 거부"}, "s2c": {"en": "stored", "ko": "저장"}}
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "refused", "ko": "거부"}},
+          "labels": {"t2_1": {"en": "cannot save", "ko": "저장 안 됨"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "refused", "ko": "거부"}, "s2b": {"en": "duplicate", "ko": "중복 거부"}},
+          "labels": {"t2_1": {"en": "cannot save", "ko": "저장 안 됨"}, "t2_2": {"en": "already there", "ko": "이미 있음"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
+          "notes": {"s2a": {"en": "refused", "ko": "거부"}, "s2b": {"en": "duplicate", "ko": "중복 거부"}, "s2c": {"en": "stored", "ko": "저장"}},
+          "labels": {
+            "t2_1": {"en": "cannot save", "ko": "저장 안 됨"},
+            "t2_2": {"en": "already there", "ko": "이미 있음"},
+            "t2_3": {"en": "saved", "ko": "저장됨"}
+          }
         }
       ]
     },
@@ -117,17 +191,47 @@
       ],
       "key": {"en": "CASCADE: together. RESTRICT: refuse.", "ko": "CASCADE는 함께, RESTRICT는 거부"},
       "metrics": {"key": "ON DELETE"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "red"},
+        {"from": "n4_src", "to": "s4b", "color": "gray"},
+        {"from": "n4_src", "to": "s4c", "color": "orange"},
+        {"from": "n4_src", "to": "s4d", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "together", "ko": "함께 삭제"}}},
-        {"notes": {"s4a": {"en": "together", "ko": "함께 삭제"}, "s4b": "NULL"}},
-        {"notes": {"s4a": {"en": "together", "ko": "함께 삭제"}, "s4b": "NULL", "s4c": {"en": "default", "ko": "기본값"}}},
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 2], "t4_4": ["n4_src", 2]}},
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 2], "t4_4": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "together", "ko": "함께 삭제"}},
+          "labels": {"t4_1": {"en": "its students go", "ko": "그 학생들도 삭제"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 2], "t4_4": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "together", "ko": "함께 삭제"}, "s4b": "NULL"},
+          "labels": {"t4_1": {"en": "its students go", "ko": "그 학생들도 삭제"}, "t4_2": {"en": "student: NULL", "ko": "학생: NULL"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "together", "ko": "함께 삭제"}, "s4b": "NULL", "s4c": {"en": "default", "ko": "기본값"}},
+          "labels": {
+            "t4_1": {"en": "its students go", "ko": "그 학생들도 삭제"},
+            "t4_2": {"en": "student: NULL", "ko": "학생: NULL"},
+            "t4_3": {"en": "student: dept 0", "ko": "학생: 학과 0"}
+          }
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": {"en": "together", "ko": "함께 삭제"},
             "s4b": "NULL",
             "s4c": {"en": "default", "ko": "기본값"},
             "s4d": {"en": "refused", "ko": "거부"}
+          },
+          "labels": {
+            "t4_1": {"en": "its students go", "ko": "그 학생들도 삭제"},
+            "t4_2": {"en": "student: NULL", "ko": "학생: NULL"},
+            "t4_3": {"en": "student: dept 0", "ko": "학생: 학과 0"},
+            "t4_4": {"en": "not deleted", "ko": "삭제 안 됨"}
           }
         }
       ]
@@ -148,17 +252,47 @@
       ],
       "key": {"en": "Grade Z → refused", "ko": "학점 Z → 거부"},
       "metrics": {"key": "CHECK"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "green"},
+        {"from": "n5_src", "to": "s5b", "color": "red"},
+        {"from": "n5_src", "to": "s5c", "color": "green"},
+        {"from": "n5_src", "to": "s5d", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "ok", "ko": "허용"}}},
-        {"notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "refused", "ko": "거부"}}},
-        {"notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "refused", "ko": "거부"}, "s5c": {"en": "ok", "ko": "허용"}}},
+        {"at": {"t5_1": ["n5_src", -0.45], "t5_2": ["n5_src", -0.45], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", 0.45]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.45], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", 0.45]},
+          "notes": {"s5a": {"en": "ok", "ko": "허용"}},
+          "labels": {"t5_1": {"en": "in the list", "ko": "목록에 있음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.45], "t5_4": ["n5_src", 0.45]},
+          "notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "refused", "ko": "거부"}},
+          "labels": {"t5_1": {"en": "in the list", "ko": "목록에 있음"}, "t5_2": {"en": "not in the list", "ko": "목록에 없음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 0.45]},
+          "notes": {"s5a": {"en": "ok", "ko": "허용"}, "s5b": {"en": "refused", "ko": "거부"}, "s5c": {"en": "ok", "ko": "허용"}},
+          "labels": {
+            "t5_1": {"en": "in the list", "ko": "목록에 있음"},
+            "t5_2": {"en": "not in the list", "ko": "목록에 없음"},
+            "t5_3": {"en": "inside", "ko": "범위 안"}
+          }
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "ok", "ko": "허용"},
             "s5b": {"en": "refused", "ko": "거부"},
             "s5c": {"en": "ok", "ko": "허용"},
             "s5d": {"en": "refused", "ko": "거부"}
+          },
+          "labels": {
+            "t5_1": {"en": "in the list", "ko": "목록에 있음"},
+            "t5_2": {"en": "not in the list", "ko": "목록에 없음"},
+            "t5_3": {"en": "inside", "ko": "범위 안"},
+            "t5_4": {"en": "outside", "ko": "범위 밖"}
           }
         }
       ]

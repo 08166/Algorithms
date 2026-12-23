@@ -10,10 +10,10 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Select σ", "ko": "셀렉트 σ"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s1b", "label": {"en": "Project π", "ko": "프로젝트 π"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s1c", "label": {"en": "Join ⋈", "ko": "조인 ⋈"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s1d", "label": {"en": "Division ÷", "ko": "디비전 ÷"}, "color": "purple", "x": 3.8, "y": 1.5},
+    {"id": "s1a", "label": {"en": "Select σ", "ko": "셀렉트 σ"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s1b", "label": {"en": "Project π", "ko": "프로젝트 π"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s1c", "label": {"en": "Join ⋈", "ko": "조인 ⋈"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s1d", "label": {"en": "Division ÷", "ko": "디비전 ÷"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "s2a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": "σ", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
@@ -31,13 +31,18 @@
     {"id": "s6a", "label": {"en": "Student", "ko": "학생"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s6b", "label": "σ", "color": "purple", "x": -1.2, "y": 2},
     {"id": "s6c", "label": "π", "color": "orange", "x": 1.6, "y": 2},
-    {"id": "s6d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2}
+    {"id": "s6d", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "n1_src", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t2", "label": {"en": "column", "ko": "열"}, "color": "orange"},
     {"id": "t3", "label": "2701", "color": "orange"},
-    {"id": "t4", "label": {"en": "data", "ko": "데이터"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "4th year", "ko": "4학년"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "name", "ko": "이름"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "+ scores", "ko": "+ 성적"}, "color": "blue"},
+    {"id": "t1_4", "label": {"en": "all courses?", "ko": "모든 과목?"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -56,17 +61,47 @@
       ],
       "key": "σ, π, ⋈, ÷",
       "metrics": {"key": {"en": "Procedural", "ko": "절차적"}},
-      "show": ["s1a", "s1b", "s1c", "s1d"],
+      "show": ["s1a", "s1b", "s1c", "s1d", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "s1a", "color": "blue"},
+        {"from": "n1_src", "to": "s1b", "color": "orange"},
+        {"from": "n1_src", "to": "s1c", "color": "green"},
+        {"from": "n1_src", "to": "s1d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "rows", "ko": "행"}}},
-        {"notes": {"s1a": {"en": "rows", "ko": "행"}, "s1b": {"en": "columns", "ko": "열"}}},
-        {"notes": {"s1a": {"en": "rows", "ko": "행"}, "s1b": {"en": "columns", "ko": "열"}, "s1c": {"en": "combine", "ko": "결합"}}},
+        {"at": {"t1_1": ["n1_src", -1.12], "t1_2": ["n1_src", -0.38], "t1_3": ["n1_src", 0.38], "t1_4": ["n1_src", 1.12]}},
         {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["n1_src", -0.38], "t1_3": ["n1_src", 0.38], "t1_4": ["n1_src", 1.12]},
+          "notes": {"s1a": {"en": "rows", "ko": "행"}},
+          "labels": {"t1_1": {"en": "2 rows left", "ko": "2행 남음"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["n1_src", 0.38], "t1_4": ["n1_src", 1.12]},
+          "notes": {"s1a": {"en": "rows", "ko": "행"}, "s1b": {"en": "columns", "ko": "열"}},
+          "labels": {"t1_1": {"en": "2 rows left", "ko": "2행 남음"}, "t1_2": {"en": "1 column left", "ko": "1열 남음"}}
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["n1_src", 1.12]},
+          "notes": {"s1a": {"en": "rows", "ko": "행"}, "s1b": {"en": "columns", "ko": "열"}, "s1c": {"en": "combine", "ko": "결합"}},
+          "labels": {
+            "t1_1": {"en": "2 rows left", "ko": "2행 남음"},
+            "t1_2": {"en": "1 column left", "ko": "1열 남음"},
+            "t1_3": {"en": "wider rows", "ko": "이어진 행"}
+          }
+        },
+        {
+          "at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0], "t1_4": ["s1d", 0]},
           "notes": {
             "s1a": {"en": "rows", "ko": "행"},
             "s1b": {"en": "columns", "ko": "열"},
             "s1c": {"en": "combine", "ko": "결합"},
             "s1d": {"en": "divide", "ko": "나누기"}
+          },
+          "labels": {
+            "t1_1": {"en": "2 rows left", "ko": "2행 남음"},
+            "t1_2": {"en": "1 column left", "ko": "1열 남음"},
+            "t1_3": {"en": "wider rows", "ko": "이어진 행"},
+            "t1_4": {"en": "who took all", "ko": "모두 들은 학생"}
           }
         }
       ]

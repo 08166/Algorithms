@@ -20,19 +20,36 @@
     {"id": "c3", "label": "O(n)", "color": "gray", "x": 0.4, "y": 2},
     {"id": "c4", "label": "O(n log n)", "color": "orange", "x": 3.2, "y": 2},
     {"id": "c5", "label": "O(n²)", "color": "red", "x": 6, "y": 2},
-    {"id": "s1", "label": {"en": "Bubble, etc.", "ko": "버블, 선택"}, "color": "red", "x": -3, "y": 1.5},
-    {"id": "s2", "label": {"en": "Insertion", "ko": "삽입"}, "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s3", "label": {"en": "Heap, merge", "ko": "힙, 병합"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s4", "label": {"en": "Quick", "ko": "퀵"}, "color": "blue", "x": 3.8, "y": 1.5},
+    {"id": "s1", "label": {"en": "Bubble, etc.", "ko": "버블, 선택"}, "color": "red", "x": -3.9, "y": 2},
+    {"id": "s2", "label": {"en": "Insertion", "ko": "삽입"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s3", "label": {"en": "Heap, merge", "ko": "힙, 병합"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s4", "label": {"en": "Quick", "ko": "퀵"}, "color": "blue", "x": 3.9, "y": 2},
     {"id": "t0", "label": "T(n)", "color": "gray", "x": 0, "y": 0},
     {"id": "t1", "label": "T(n/2)", "color": "blue", "x": 0.5, "y": 3.5},
     {"id": "t2", "label": "T(n/2)", "color": "blue", "x": 3.5, "y": 0.5},
     {"id": "g1", "label": "1: if", "color": "orange", "x": -2, "y": 0},
     {"id": "g2", "label": "2: then", "color": "blue", "x": 1.5, "y": 0},
     {"id": "g3", "label": "3: else", "color": "green", "x": -2, "y": 3.5},
-    {"id": "g4", "label": "4: end", "color": "gray", "x": 1.5, "y": 3.5}
+    {"id": "g4", "label": "4: end", "color": "gray", "x": 1.5, "y": 3.5},
+    {"id": "n2_src", "label": {"en": "Search 100 items", "ko": "100개에서 찾기"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n4_src", "label": {"en": "Already sorted", "ko": "이미 정렬된 자료"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
-  "tokens": [{"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"},
+    {"id": "t1_1", "label": {"en": "items x100", "ko": "자료 100배"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "first", "ko": "맨 앞"}, "color": "green"},
+    {"id": "t2_2", "label": {"en": "middle", "ko": "가운데쯤"}, "color": "orange"},
+    {"id": "t2_3", "label": {"en": "last", "ko": "맨 뒤"}, "color": "red"},
+    {"id": "t3_1", "label": "n = 1,024", "color": "orange"},
+    {"id": "t4_1", "label": {"en": "n items", "ko": "n개"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "n items", "ko": "n개"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "n items", "ko": "n개"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "n items", "ko": "n개"}, "color": "purple"},
+    {"id": "t5_1", "label": "n/2", "color": "orange"},
+    {"id": "t5_2", "label": "n/2", "color": "green"},
+    {"id": "t7_1", "label": {"en": "path 1", "ko": "경로 1"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "path 2", "ko": "경로 2"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -53,8 +70,12 @@
       "show": ["n1", "n2"],
       "flows": [{"from": "n1", "to": "n2", "color": "blue"}],
       "frames": [
-        {"notes": {"n1": {"en": "10 operations", "ko": "연산 10번"}}},
-        {"notes": {"n2": {"en": "1,000 operations", "ko": "연산 1,000번"}}}
+        {"at": {"t1_1": ["n1", 0]}},
+        {
+          "at": {"t1_1": ["n2", 0]},
+          "notes": {"n2": {"en": "1,000 operations", "ko": "연산 1,000번"}, "n1": {"en": "10 operations", "ko": "연산 10번"}},
+          "labels": {"t1_1": {"en": "work x100", "ko": "연산도 100배"}}
+        }
       ]
     },
     {
@@ -73,11 +94,33 @@
       ],
       "key": {"en": "Exam: O worst, θ average, Ω best", "ko": "시험에서는 O 최악, θ 평균, Ω 최상"},
       "metrics": {"key": {"en": "Upper bound", "ko": "상한"}},
-      "show": ["om", "th", "bo"],
+      "show": ["om", "th", "bo", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "om", "color": "green"},
+        {"from": "n2_src", "to": "th", "color": "orange"},
+        {"from": "n2_src", "to": "bo", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"om": {"en": "best", "ko": "최상"}}},
-        {"notes": {"th": {"en": "average", "ko": "평균"}}},
-        {"notes": {"bo": {"en": "worst", "ko": "최악"}}}
+        {"at": {"t2_1": ["n2_src", 0], "t2_2": ["n2_src", 1.0], "t2_3": ["n2_src", 2]}},
+        {
+          "at": {"t2_1": ["om", 0], "t2_2": ["n2_src", 1.0], "t2_3": ["n2_src", 2]},
+          "notes": {"om": {"en": "best", "ko": "최상"}},
+          "labels": {"t2_1": {"en": "1 step", "ko": "1번"}}
+        },
+        {
+          "at": {"t2_1": ["om", 0], "t2_2": ["th", 0], "t2_3": ["n2_src", 2]},
+          "notes": {"om": {"en": "best", "ko": "최상"}, "th": {"en": "average", "ko": "평균"}},
+          "labels": {"t2_1": {"en": "1 step", "ko": "1번"}, "t2_2": {"en": "about 50", "ko": "약 50번"}}
+        },
+        {
+          "at": {"t2_1": ["om", 0], "t2_2": ["th", 0], "t2_3": ["bo", 0]},
+          "notes": {"om": {"en": "best", "ko": "최상"}, "th": {"en": "average", "ko": "평균"}, "bo": {"en": "worst", "ko": "최악"}},
+          "labels": {
+            "t2_1": {"en": "1 step", "ko": "1번"},
+            "t2_2": {"en": "about 50", "ko": "약 50번"},
+            "t2_3": {"en": "100 steps", "ko": "100번"}
+          }
+        }
       ]
     },
     {
@@ -104,11 +147,11 @@
         {"from": "c4", "to": "c5", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"c1": "1"}},
-        {"notes": {"c2": "10"}},
-        {"notes": {"c3": "1,024"}},
-        {"notes": {"c4": "10,240"}},
-        {"notes": {"c5": "1,048,576"}}
+        {"at": {"t3_1": ["c1", 0]}},
+        {"at": {"t3_1": ["c2", 0]}, "notes": {"c2": "10"}},
+        {"at": {"t3_1": ["c3", 0]}, "notes": {"c2": "10", "c3": "1,024"}},
+        {"at": {"t3_1": ["c4", 0]}, "notes": {"c2": "10", "c3": "1,024", "c4": "10,240"}},
+        {"at": {"t3_1": ["c5", 0]}, "notes": {"c2": "10", "c3": "1,024", "c4": "10,240", "c5": "1,048,576", "c1": "1"}}
       ]
     },
     {
@@ -127,8 +170,45 @@
       ],
       "key": {"en": "Quick sort's worst case is O(n²).", "ko": "퀵 정렬의 최악은 O(n²)"},
       "metrics": {"o": {"en": "Best / worst", "ko": "최상 / 최악"}, "key": {"en": "Quick sort", "ko": "퀵 정렬"}},
-      "show": ["s1", "s2", "s3", "s4"],
-      "frames": [{"notes": {"s1": "n²"}}, {"notes": {"s2": "n / n²"}}, {"notes": {"s3": "n log n"}}, {"notes": {"s4": "n log n / n²"}}]
+      "show": ["s1", "s2", "s3", "s4", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s1", "color": "red"},
+        {"from": "n4_src", "to": "s2", "color": "orange"},
+        {"from": "n4_src", "to": "s3", "color": "green"},
+        {"from": "n4_src", "to": "s4", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 2], "t4_4": ["n4_src", 2]}},
+        {
+          "at": {"t4_1": ["s1", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 2], "t4_4": ["n4_src", 2]},
+          "notes": {"s1": "n²"},
+          "labels": {"t4_1": {"en": "still n²", "ko": "그래도 n²"}}
+        },
+        {
+          "at": {"t4_1": ["s1", 0], "t4_2": ["s2", 0], "t4_3": ["n4_src", 2], "t4_4": ["n4_src", 2]},
+          "notes": {"s1": "n²", "s2": "n / n²"},
+          "labels": {"t4_1": {"en": "still n²", "ko": "그래도 n²"}, "t4_2": {"en": "only n", "ko": "n번이면 끝"}}
+        },
+        {
+          "at": {"t4_1": ["s1", 0], "t4_2": ["s2", 0], "t4_3": ["s3", 0], "t4_4": ["n4_src", 2]},
+          "notes": {"s1": "n²", "s2": "n / n²", "s3": "n log n"},
+          "labels": {
+            "t4_1": {"en": "still n²", "ko": "그래도 n²"},
+            "t4_2": {"en": "only n", "ko": "n번이면 끝"},
+            "t4_3": {"en": "always n log n", "ko": "늘 n log n"}
+          }
+        },
+        {
+          "at": {"t4_1": ["s1", 0], "t4_2": ["s2", 0], "t4_3": ["s3", 0], "t4_4": ["s4", 0]},
+          "notes": {"s1": "n²", "s2": "n / n²", "s3": "n log n", "s4": "n log n / n²"},
+          "labels": {
+            "t4_1": {"en": "still n²", "ko": "그래도 n²"},
+            "t4_2": {"en": "only n", "ko": "n번이면 끝"},
+            "t4_3": {"en": "always n log n", "ko": "늘 n log n"},
+            "t4_4": {"en": "bad pivot: n²", "ko": "피벗이 나쁘면 n²"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Recurrence", "ko": "점화식"},
@@ -147,11 +227,29 @@
       "key": "T(n) = aT(n/b) + f(n)",
       "metrics": {"o": "O(n log n)", "key": "a = 2, b = 2"},
       "show": ["t0", "t1", "t2"],
-      "flows": [{"from": "t0", "to": "t1", "color": "blue"}, {"from": "t0", "to": "t2", "color": "blue"}],
+      "flows": [
+        {"from": "t0", "to": "t1", "color": "blue"},
+        {"from": "t0", "to": "t2", "color": "blue"},
+        {"from": "t1", "to": "t0", "color": "blue"},
+        {"from": "t2", "to": "t0", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"t0": {"en": "merge: n", "ko": "병합: n"}}},
-        {"notes": {"t1": {"en": "half", "ko": "절반"}, "t2": {"en": "half", "ko": "절반"}}},
-        {"notes": {"t0": "2T(n/2) + n"}}
+        {"at": {"t5_1": ["t0", 0], "t5_2": ["t0", 0]}},
+        {
+          "at": {"t5_1": ["t1", 0], "t5_2": ["t0", 0]},
+          "notes": {"t1": {"en": "half", "ko": "절반"}},
+          "labels": {"t5_1": {"en": "sorted", "ko": "정렬됨"}}
+        },
+        {
+          "at": {"t5_1": ["t0", 0], "t5_2": ["t2", 0]},
+          "notes": {"t1": {"en": "half", "ko": "절반"}, "t2": {"en": "half", "ko": "절반"}},
+          "labels": {"t5_1": {"en": "sorted", "ko": "정렬됨"}, "t5_2": {"en": "sorted", "ko": "정렬됨"}}
+        },
+        {
+          "at": {"t5_2": ["t0", 0]},
+          "notes": {"t1": {"en": "half", "ko": "절반"}, "t2": {"en": "half", "ko": "절반"}, "t0": "2T(n/2) + n"},
+          "labels": {"t5_2": {"en": "merge n", "ko": "n개 병합"}}
+        }
       ]
     },
     {
@@ -205,9 +303,14 @@
         {"from": "g3", "to": "g4", "color": "green"}
       ],
       "frames": [
-        {"notes": {"g4": "4 - 4 + 2"}},
-        {"notes": {"g4": {"en": "1 region + 1", "ko": "영역 1 + 1"}}},
-        {"notes": {"g1": {"en": "1 if + 1", "ko": "if 1개 + 1"}}}
+        {"at": {"t7_1": ["g1", -0.45], "t7_2": ["g1", 0.45]}},
+        {"at": {"t7_1": ["g2", 0], "t7_2": ["g1", 0.45]}},
+        {"at": {"t7_1": ["g4", 0], "t7_2": ["g3", 0]}, "notes": {"g4": "4 - 4 + 2"}},
+        {
+          "at": {"t7_2": ["g4", 0]},
+          "notes": {"g4": {"en": "1 region + 1", "ko": "영역 1 + 1"}, "g1": {"en": "1 if + 1", "ko": "if 1개 + 1"}},
+          "labels": {"t7_2": {"en": "2 paths", "ko": "경로 2개"}}
+        }
       ]
     }
   ],

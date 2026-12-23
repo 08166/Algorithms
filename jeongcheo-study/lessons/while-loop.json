@@ -30,14 +30,18 @@
     {"id": "s6b", "label": "print(i)", "color": "green", "x": -1.2, "y": 2},
     {"id": "s6c", "label": "if i > 5:", "color": "orange", "x": 1.6, "y": 2},
     {"id": "s6d", "label": "break", "color": "red", "x": 4.4, "y": 2},
-    {"id": "s7a", "label": "for", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s7b", "label": "while", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": "do~while", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7a", "label": "for", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s7b", "label": "while", "color": "orange", "x": 0.0, "y": 2},
+    {"id": "s7c", "label": "do~while", "color": "green", "x": 2.6, "y": 2},
+    {"id": "n7_b", "label": {"en": "Body", "ko": "본문"}, "color": "blue", "x": 0.0, "y": 6.0}
   ],
   "tokens": [
     {"id": "t1", "label": "i", "color": "orange"},
     {"id": "t2", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
-    {"id": "t3", "label": "num", "color": "orange"}
+    {"id": "t3", "label": "num", "color": "orange"},
+    {"id": "t7_1", "label": "i = 1, 2, 3", "color": "orange"},
+    {"id": "t7_2", "label": {"en": "false", "ko": "거짓"}, "color": "red"},
+    {"id": "t7_3", "label": {"en": "no check yet", "ko": "검사 전"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -228,16 +232,43 @@
       ],
       "key": {"en": "Before: while. After: do~while.", "ko": "선검사 while, 후검사 do~while"},
       "metrics": {"key": {"en": "Check time", "ko": "검사 시점"}},
-      "show": ["s7a", "s7b", "s7c"],
+      "show": ["s7a", "s7b", "s7c", "n7_b"],
+      "flows": [
+        {"from": "s7a", "to": "n7_b", "color": "blue"},
+        {"from": "n7_b", "to": "s7a", "color": "blue"},
+        {"from": "s7c", "to": "n7_b", "color": "blue"},
+        {"from": "n7_b", "to": "s7c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "known count", "ko": "정해진 횟수"}}},
-        {"notes": {"s7a": {"en": "known count", "ko": "정해진 횟수"}, "s7b": {"en": "0 or more", "ko": "0번 이상"}}},
+        {"at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]}},
         {
+          "at": {"t7_1": ["n7_b", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "run 3 times", "ko": "3번 실행"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "3 times", "ko": "3번"}, "t7_2": {"en": "0 times", "ko": "0번"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["n7_b", 0]},
+          "labels": {
+            "t7_1": {"en": "3 times", "ko": "3번"},
+            "t7_2": {"en": "0 times", "ko": "0번"},
+            "t7_3": {"en": "run once", "ko": "1번 실행"}
+          }
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
+          "labels": {"t7_1": {"en": "3 times", "ko": "3번"}, "t7_2": {"en": "0 times", "ko": "0번"}, "t7_3": {"en": "false", "ko": "거짓"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0]},
           "notes": {
             "s7a": {"en": "known count", "ko": "정해진 횟수"},
             "s7b": {"en": "0 or more", "ko": "0번 이상"},
             "s7c": {"en": "1 or more", "ko": "1번 이상"}
-          }
+          },
+          "labels": {"t7_1": {"en": "3 times", "ko": "3번"}, "t7_2": {"en": "0 times", "ko": "0번"}, "t7_3": {"en": "1 time", "ko": "1번"}}
         }
       ]
     }

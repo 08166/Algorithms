@@ -9,24 +9,35 @@
   ],
   "metrics": [{"id": "m", "label": {"en": "Stage", "ko": "단계"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "ar", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "st", "label": {"en": "Structure", "ko": "구조체"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "pt", "label": {"en": "Pointer", "ko": "포인터"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "ar", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -4.0, "y": 0.0, "w": 3.0},
+    {"id": "st", "label": {"en": "Structure", "ko": "구조체"}, "color": "green", "x": -4.0, "y": 4.0, "w": 3.0},
     {"id": "s1", "label": "struct Book", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2", "label": "struct Book b;", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3", "label": "b.price", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "m1", "label": "char title[20]", "color": "purple", "x": -3.2, "y": 1.8},
-    {"id": "m2", "label": "int price", "color": "blue", "x": 0, "y": 1.8},
-    {"id": "m3", "label": "double rate", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "m1", "label": "char title[20]", "color": "purple", "x": -7.0, "y": 2.0, "w": 7.0},
+    {"id": "m2", "label": "int price", "color": "blue", "x": 0.4, "y": 2.0, "w": 2.0},
+    {"id": "m3", "label": "double rate", "color": "orange", "x": 2.8, "y": 2.0, "w": 3.0},
     {"id": "bp", "label": "p = &b", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "bo", "label": "b", "color": "blue", "x": 0, "y": 1.8},
     {"id": "ma", "label": "p->price", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "t1", "label": "int", "color": "gray", "x": -3, "y": 1.5},
-    {"id": "t2", "label": "struct", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "t3", "label": "typedef", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "t4", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "purple", "x": 3.8, "y": 1.5}
+    {"id": "t1", "label": "int", "color": "gray", "x": -3.9, "y": 2},
+    {"id": "t2", "label": "struct", "color": "green", "x": -1.3, "y": 2},
+    {"id": "t3", "label": "typedef", "color": "blue", "x": 1.3, "y": 2},
+    {"id": "t4", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "purple", "x": 3.9, "y": 2}
   ],
-  "tokens": [{"id": "t", "label": "b", "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": "b", "color": "orange"},
+    {"id": "t1_1", "label": "1", "color": "orange"},
+    {"id": "t1_2", "label": "2", "color": "orange"},
+    {"id": "t1_3", "label": "3", "color": "orange"},
+    {"id": "t1_4", "label": "\"C\"", "color": "green"},
+    {"id": "t1_5", "label": "200", "color": "purple"},
+    {"id": "t1_6", "label": "4.5", "color": "blue"},
+    {"id": "t3_1", "label": {"en": "byte 0", "ko": "0번지"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "byte 20", "ko": "20번지"}, "color": "orange"},
+    {"id": "t3_3", "label": {"en": "byte 24", "ko": "24번지"}, "color": "orange"},
+    {"id": "t5_1", "label": "int + char[]", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -45,7 +56,74 @@
       "key": {"en": "Array: one type. Structure: many types.", "ko": "배열은 한 자료형, 구조체는 여러 자료형"},
       "metrics": {"key": "struct"},
       "show": ["ar", "st"],
-      "frames": [{"notes": {"ar": "int int int"}}, {"notes": {"ar": "int int int", "st": "char[] int double"}}]
+      "frames": [
+        {
+          "at": {
+            "t1_1": ["ar", 0],
+            "t1_2": ["ar", 1.0],
+            "t1_3": ["ar", 2.0],
+            "t1_4": ["st", 0],
+            "t1_5": ["st", 1.0],
+            "t1_6": ["st", 2.0]
+          },
+          "notes": {"ar": {"en": "one type only: int int int", "ko": "한 가지 자료형: int int int"}}
+        },
+        {
+          "at": {
+            "t1_1": ["ar", 0],
+            "t1_2": ["ar", 1.0],
+            "t1_3": ["ar", 2.0],
+            "t1_4": ["st", 0],
+            "t1_5": ["st", 1.0],
+            "t1_6": ["st", 2.0]
+          },
+          "notes": {"ar": "int int int"}
+        },
+        {
+          "at": {
+            "t1_1": ["ar", 0],
+            "t1_2": ["ar", 1.0],
+            "t1_3": ["ar", 2.0],
+            "t1_4": ["st", 0],
+            "t1_5": ["st", 1.0],
+            "t1_6": ["st", 2.0]
+          },
+          "notes": {"ar": "int int int"}
+        },
+        {
+          "at": {
+            "t1_1": ["ar", 0],
+            "t1_2": ["ar", 1.0],
+            "t1_3": ["ar", 2.0],
+            "t1_4": ["st", 0],
+            "t1_5": ["st", 1.0],
+            "t1_6": ["st", 2.0]
+          },
+          "notes": {"ar": "int int int", "st": "char[ ], int, double"}
+        },
+        {
+          "at": {
+            "t1_1": ["ar", 0],
+            "t1_2": ["ar", 1.0],
+            "t1_3": ["ar", 2.0],
+            "t1_4": ["st", 0],
+            "t1_5": ["st", 1.0],
+            "t1_6": ["st", 2.0]
+          },
+          "notes": {"ar": "int int int", "st": "char[] int double"}
+        },
+        {
+          "at": {
+            "t1_1": ["ar", 0],
+            "t1_2": ["ar", 1.0],
+            "t1_3": ["ar", 2.0],
+            "t1_4": ["st", 0],
+            "t1_5": ["st", 1.0],
+            "t1_6": ["st", 2.0]
+          },
+          "notes": {"ar": "int int int", "st": "char[] int double"}
+        }
+      ]
     },
     {
       "short": {"en": "Three steps", "ko": "3단계"},
@@ -89,9 +167,13 @@
       "metrics": {"key": {"en": "32 bytes", "ko": "32바이트"}},
       "show": ["m1", "m2", "m3"],
       "frames": [
-        {"notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}}},
-        {"notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}, "m2": {"en": "4 bytes", "ko": "4바이트"}}},
+        {"at": {"t3_1": ["m1", 0]}, "notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}}},
         {
+          "at": {"t3_1": ["m1", 0], "t3_2": ["m2", 0]},
+          "notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}, "m2": {"en": "4 bytes", "ko": "4바이트"}}
+        },
+        {
+          "at": {"t3_1": ["m1", 0], "t3_2": ["m2", 0], "t3_3": ["m3", 0]},
           "notes": {"m1": {"en": "20 bytes", "ko": "20바이트"}, "m2": {"en": "4 bytes", "ko": "4바이트"}, "m3": {"en": "8 bytes", "ko": "8바이트"}}
         }
       ]
@@ -137,19 +219,28 @@
       "key": {"en": "typedef makes an alias.", "ko": "typedef는 별칭을 만든다"},
       "metrics": {"key": "typedef"},
       "show": ["t1", "t2", "t3", "t4"],
+      "flows": [
+        {"from": "t1", "to": "t2", "color": "green"},
+        {"from": "t2", "to": "t3", "color": "blue"},
+        {"from": "t3", "to": "t4", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"t1": {"en": "basic", "ko": "기본"}}},
-        {"notes": {"t1": {"en": "basic", "ko": "기본"}, "t2": {"en": "user-defined", "ko": "사용자 정의"}}},
+        {"at": {"t5_1": ["t1", 0]}},
+        {"at": {"t5_1": ["t2", 0]}, "notes": {"t2": {"en": "user-defined", "ko": "사용자 정의"}}, "labels": {"t5_1": "struct Book"}},
         {
-          "notes": {"t1": {"en": "basic", "ko": "기본"}, "t2": {"en": "user-defined", "ko": "사용자 정의"}, "t3": {"en": "alias", "ko": "별칭"}}
+          "at": {"t5_1": ["t3", 0]},
+          "notes": {"t2": {"en": "user-defined", "ko": "사용자 정의"}, "t3": {"en": "alias", "ko": "별칭"}},
+          "labels": {"t5_1": "Book"}
         },
         {
+          "at": {"t5_1": ["t4", 0]},
           "notes": {
-            "t1": {"en": "basic", "ko": "기본"},
             "t2": {"en": "user-defined", "ko": "사용자 정의"},
             "t3": {"en": "alias", "ko": "별칭"},
-            "t4": {"en": "data + next", "ko": "데이터 + next"}
-          }
+            "t4": {"en": "data + next", "ko": "데이터 + next"},
+            "t1": {"en": "basic", "ko": "기본"}
+          },
+          "labels": {"t5_1": "Book + next"}
         }
       ]
     }

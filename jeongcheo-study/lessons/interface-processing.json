@@ -22,15 +22,31 @@
     {"id": "s5a", "label": {"en": "Entity", "ko": "개체 정의서"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Table", "ko": "테이블 정의서"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Code", "ko": "코드 정의서"}, "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": {"en": "Unit", "ko": "단위"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": {"en": "Item", "ko": "항목"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": {"en": "Code", "ko": "코드"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 3.8, "y": 1.5}
+    {"id": "s6a", "label": {"en": "Unit", "ko": "단위"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": {"en": "Item", "ko": "항목"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": {"en": "Code", "ko": "코드"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": 3.9, "y": 2},
+    {"id": "n4_back", "label": {"en": "Requests", "ko": "요청"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n4_front", "label": {"en": "Processed", "ko": "처리됨"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n5_src", "label": {"en": "Customer data", "ko": "고객 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_front", "label": {"en": "Send spec", "ko": "송신 명세"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "log", "ko": "로그"}, "color": "orange"},
     {"id": "t2", "label": {"en": "payment", "ko": "결제"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "order", "ko": "주문"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t4_1", "label": "1", "color": "orange"},
+    {"id": "t4_2", "label": "2", "color": "green"},
+    {"id": "t4_3", "label": "3", "color": "green"},
+    {"id": "t4_4", "label": "2, 3", "color": "green"},
+    {"id": "t4_5", "label": "4 ~ 900", "color": "purple"},
+    {"id": "t5_1", "label": {"en": "Customer", "ko": "고객"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "name", "ko": "이름"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "grade", "ko": "등급"}, "color": "purple"},
+    {"id": "t6_1", "label": {"en": "member", "ko": "회원 테이블"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "CHAR 13", "ko": "CHAR 13, 필수"}, "color": "green"},
+    {"id": "t6_3", "label": "01 ~ 05", "color": "blue"},
+    {"id": "t6_4", "label": {"en": "resident no.", "ko": "주민번호"}, "color": "red"}
   ],
   "steps": [
     {
@@ -105,16 +121,51 @@
       ],
       "key": {"en": "2:00 a.m. batch", "ko": "새벽 2시 일괄 처리"},
       "metrics": {"key": {"en": "When", "ko": "시점"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_back", "n4_front"],
+      "flows": [
+        {"from": "n4_back", "to": "s4a", "color": "red"},
+        {"from": "s4a", "to": "n4_front", "color": "red"},
+        {"from": "n4_back", "to": "s4b", "color": "orange"},
+        {"from": "n4_back", "to": "s4c", "color": "blue"},
+        {"from": "s4c", "to": "n4_front", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "at once", "ko": "즉시"}}},
-        {"notes": {"s4a": {"en": "at once", "ko": "즉시"}, "s4b": {"en": "gathered", "ko": "모아서"}}},
+        {"at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 3.4], "t4_3": ["n4_back", 3.8], "t4_5": ["n4_back", 6.4]}},
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_back", 3.4], "t4_3": ["n4_back", 3.8], "t4_5": ["n4_back", 6.4]},
+          "notes": {"s4a": {"en": "at once", "ko": "즉시"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_back", 3.8], "t4_5": ["n4_back", 6.4]},
+          "notes": {"s4a": {"en": "at once", "ko": "즉시"}, "s4b": {"en": "gathered", "ko": "모아서"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_3": ["s4b", 0], "t4_5": ["n4_back", 6.4]},
+          "notes": {"s4a": {"en": "at once", "ko": "즉시"}, "s4b": {"en": "gathered", "ko": "모아서"}},
+          "labels": {"t4_3": "2, 3"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_3": ["s4b", 0], "t4_4": ["n4_front", 3.4], "t4_5": ["n4_back", 6.4]},
+          "notes": {"s4a": {"en": "at once", "ko": "즉시"}, "s4b": {"en": "gathered", "ko": "모아서"}},
+          "labels": {"t4_3": "2, 3"}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_3": ["s4b", 0], "t4_4": ["n4_front", 3.4], "t4_5": ["s4c", 0]},
           "notes": {
             "s4a": {"en": "at once", "ko": "즉시"},
             "s4b": {"en": "gathered", "ko": "모아서"},
             "s4c": {"en": "at 2 a.m.", "ko": "정해진 시간"}
-          }
+          },
+          "labels": {"t4_3": "2, 3", "t4_5": {"en": "wait for 1 AM", "ko": "1시까지 대기"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_3": ["s4b", 0], "t4_4": ["n4_front", 3.4], "t4_5": ["n4_front", 6.4]},
+          "notes": {
+            "s4a": {"en": "at once", "ko": "즉시"},
+            "s4b": {"en": "gathered", "ko": "모아서"},
+            "s4c": {"en": "at 2 a.m.", "ko": "정해진 시간"}
+          },
+          "labels": {"t4_3": "2, 3"}
         }
       ]
     },
@@ -134,16 +185,32 @@
       ],
       "key": {"en": "Data type and length → table definition", "ko": "자료형과 길이는 테이블 정의서"},
       "metrics": {"k": {"en": "content", "ko": "내용"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "attributes", "ko": "속성, 식별자"}}},
-        {"notes": {"s5a": {"en": "attributes", "ko": "속성, 식별자"}, "s5b": {"en": "type, length", "ko": "자료형, 길이"}}},
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "attributes", "ko": "속성, 식별자"}},
+          "labels": {"t5_1": {"en": "ID, name", "ko": "번호, 이름"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "attributes", "ko": "속성, 식별자"}, "s5b": {"en": "type, length", "ko": "자료형, 길이"}},
+          "labels": {"t5_1": {"en": "ID, name", "ko": "번호, 이름"}, "t5_2": "VARCHAR(20)"}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
           "notes": {
             "s5a": {"en": "attributes", "ko": "속성, 식별자"},
             "s5b": {"en": "type, length", "ko": "자료형, 길이"},
             "s5c": {"en": "naming rule", "ko": "명명 규칙"}
-          }
+          },
+          "labels": {"t5_1": {"en": "ID, name", "ko": "번호, 이름"}, "t5_2": "VARCHAR(20)", "t5_3": "G01 = VIP"}
         }
       ]
     },
@@ -163,24 +230,32 @@
       ],
       "key": {"en": "Encrypt personal data", "ko": "개인정보는 암호화 대상"},
       "metrics": {"key": {"en": "Specification", "ko": "명세"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_front"],
+      "flows": [
+        {"from": "s6a", "to": "n6_front", "color": "blue"},
+        {"from": "s6b", "to": "n6_front", "color": "green"},
+        {"from": "s6c", "to": "n6_front", "color": "orange"},
+        {"from": "s6d", "to": "n6_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "table, file", "ko": "테이블, 파일"}}},
-        {"notes": {"s6a": {"en": "table, file", "ko": "테이블, 파일"}, "s6b": {"en": "type, length", "ko": "타입, 길이"}}},
+        {"at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.5999999999999996], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]}},
+        {"at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.5999999999999996], "t6_3": ["n6_front", 5.2], "t6_4": ["s6d", 0]}},
         {
-          "notes": {
-            "s6a": {"en": "table, file", "ko": "테이블, 파일"},
-            "s6b": {"en": "type, length", "ko": "타입, 길이"},
-            "s6c": {"en": "range", "ko": "값의 범위"}
-          }
-        },
-        {
+          "at": {
+            "t6_1": ["n6_front", 0],
+            "t6_2": ["n6_front", 2.5999999999999996],
+            "t6_3": ["n6_front", 5.2],
+            "t6_4": ["n6_front", 7.8]
+          },
           "notes": {
             "s6a": {"en": "table, file", "ko": "테이블, 파일"},
             "s6b": {"en": "type, length", "ko": "타입, 길이"},
             "s6c": {"en": "range", "ko": "값의 범위"},
             "s6d": {"en": "encrypt", "ko": "암호화"}
-          }
+          },
+          "labels": {"t6_4": {"en": "encrypt", "ko": "암호화 대상"}}
         }
       ]
     }

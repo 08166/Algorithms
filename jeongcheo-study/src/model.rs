@@ -170,6 +170,10 @@ pub struct Frame {
     pub at: HashMap<String, (String, f64)>,
     /// 블록 id -> 블록 위에 띄울 말풍선
     pub notes: HashMap<String, String>,
+    /// 토큰 id -> 이 장면에서 바뀐 글자. 값이 변환되는 모습을 보여 준다
+    pub labels: HashMap<String, String>,
+    /// 지표 id -> 이 장면까지 나온 값. 없으면 단계의 값을 쓴다
+    pub metrics: HashMap<String, String>,
     /// 아래 막대를 앞에서부터 몇 개 보여 줄지
     pub bars: usize,
 }

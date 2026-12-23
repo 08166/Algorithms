@@ -22,13 +22,21 @@
     {"id": "c", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "purple", "x": 3, "y": 5},
     {"id": "g", "label": {"en": "Common area", "ko": "공통 영역"}, "color": "green", "x": 0, "y": -2, "w": 2},
     {"id": "x", "label": {"en": "External file", "ko": "외부 파일"}, "color": "gray", "x": 0.3, "y": -2},
-    {"id": "rec", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 0.3, "y": -2}
+    {"id": "rec", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 0.3, "y": -2},
+    {"id": "n1_ap", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": 6.0}
   ],
   "tokens": [
     {"id": "v", "label": {"en": "price", "ko": "가격"}, "color": "green"},
     {"id": "s", "label": {"en": "record", "ko": "레코드"}, "color": "orange"},
     {"id": "f", "label": "flag=2", "color": "red"},
-    {"id": "j", "label": {"en": "jump", "ko": "분기"}, "color": "red"}
+    {"id": "j", "label": {"en": "jump", "ko": "분기"}, "color": "red"},
+    {"id": "t1_1", "label": {"en": "login", "ko": "로그인"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "order", "ko": "주문"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "old", "ko": "옛 버전"}, "color": "red"},
+    {"id": "t5_1", "label": "v1", "color": "orange"},
+    {"id": "t5_2", "label": "v1", "color": "orange"},
+    {"id": "t5_3", "label": "v2", "color": "red"},
+    {"id": "t5_4", "label": "v2", "color": "red"}
   ],
   "steps": [
     {
@@ -50,14 +58,29 @@
         "ko": "모듈의 독립성은 결합도와 응집도로 측정한다. 결합도는 낮게, 응집도는 높게 한다."
       },
       "metrics": {},
-      "show": ["a", "b", "c"],
+      "show": ["a", "b", "c", "n1_ap"],
+      "flows": [
+        {"from": "a", "to": "n1_ap", "color": "blue"},
+        {"from": "b", "to": "n1_ap", "color": "orange"},
+        {"from": "c", "to": "n1_ap", "color": "purple"}
+      ],
       "frames": [
+        {"at": {"t1_1": ["a", 0], "t1_2": ["b", 0], "t1_3": ["c", 0]}},
+        {"at": {"t1_1": ["n1_ap", -0.75], "t1_2": ["b", 0], "t1_3": ["c", 0]}},
+        {"at": {"t1_1": ["n1_ap", -0.75], "t1_2": ["n1_ap", 0], "t1_3": ["c", 0]}},
         {
+          "at": {"t1_1": ["n1_ap", -0.75], "t1_2": ["n1_ap", 0], "t1_3": ["c", 0]},
+          "notes": {"c": {"en": "A and B stay", "ko": "A와 B는 그대로"}},
+          "labels": {"t1_3": {"en": "replaced", "ko": "교체됨"}}
+        },
+        {
+          "at": {"t1_1": ["n1_ap", -0.75], "t1_2": ["n1_ap", 0], "t1_3": ["n1_ap", 0.75]},
           "notes": {
+            "c": {"en": "A and B stay", "ko": "A와 B는 그대로"},
             "a": {"en": "one function", "ko": "한 가지 기능"},
-            "b": {"en": "one function", "ko": "한 가지 기능"},
-            "c": {"en": "one function", "ko": "한 가지 기능"}
-          }
+            "b": {"en": "one function", "ko": "한 가지 기능"}
+          },
+          "labels": {"t1_3": {"en": "pay", "ko": "결제"}}
         }
       ]
     },
@@ -144,14 +167,40 @@
         "q": {"en": "Weak", "ko": "나쁨"}
       },
       "show": ["a", "b", "x"],
-      "flows": [{"from": "a", "to": "x", "color": "gray"}, {"from": "b", "to": "x", "color": "gray"}],
+      "flows": [
+        {"from": "a", "to": "x", "color": "gray"},
+        {"from": "b", "to": "x", "color": "gray"},
+        {"from": "x", "to": "a", "color": "blue"},
+        {"from": "x", "to": "b", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"x": {"en": "format v1", "ko": "형식 v1"}}},
+        {"at": {"t5_1": ["x", 0], "t5_2": ["x", 0]}},
         {
+          "at": {"t5_1": ["a", -0.45], "t5_2": ["b", -0.45]},
+          "notes": {"a": {"en": "must change", "ko": "수정 필요"}, "b": {"en": "must change", "ko": "수정 필요"}},
+          "labels": {"t5_1": {"en": "reads v1", "ko": "v1을 읽음"}, "t5_2": {"en": "reads v1", "ko": "v1을 읽음"}}
+        },
+        {
+          "at": {"t5_1": ["a", -0.45], "t5_2": ["b", -0.45], "t5_3": ["x", 0], "t5_4": ["x", 0]},
           "notes": {
-            "x": {"en": "format v2", "ko": "형식 v2"},
             "a": {"en": "must change", "ko": "수정 필요"},
-            "b": {"en": "must change", "ko": "수정 필요"}
+            "b": {"en": "must change", "ko": "수정 필요"},
+            "x": {"en": "format v1", "ko": "형식 v1"}
+          },
+          "labels": {"t5_1": {"en": "reads v1", "ko": "v1을 읽음"}, "t5_2": {"en": "reads v1", "ko": "v1을 읽음"}}
+        },
+        {
+          "at": {"t5_1": ["a", -0.45], "t5_2": ["b", -0.45], "t5_3": ["a", 0.45], "t5_4": ["b", 0.45]},
+          "notes": {
+            "a": {"en": "must be fixed", "ko": "수정 필요"},
+            "b": {"en": "must be fixed", "ko": "수정 필요"},
+            "x": {"en": "format v1", "ko": "형식 v1"}
+          },
+          "labels": {
+            "t5_1": {"en": "reads v1", "ko": "v1을 읽음"},
+            "t5_2": {"en": "reads v1", "ko": "v1을 읽음"},
+            "t5_3": {"en": "error", "ko": "오류"},
+            "t5_4": {"en": "error", "ko": "오류"}
           }
         }
       ]

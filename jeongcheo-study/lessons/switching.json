@@ -34,9 +34,10 @@
     {"id": "m", "label": {"en": "Message", "ko": "메시지"}, "color": "orange"},
     {"id": "p1", "label": "1", "color": "orange"},
     {"id": "p2", "label": "2", "color": "orange"},
-    {"id": "p3", "label": "3", "color": "orange"},
     {"id": "d1", "label": "D1", "color": "orange"},
-    {"id": "d2", "label": "D2", "color": "orange"}
+    {"id": "d2", "label": "D2", "color": "orange"},
+    {"id": "t6_1", "label": "1", "color": "orange"},
+    {"id": "t6_2", "label": "2", "color": "green"}
   ],
   "steps": [
     {
@@ -45,12 +46,13 @@
       "title": {"en": "Line configurations", "ko": "회선 구성 방식"},
       "body": [
         {
-          "en": "Point-to-point: each terminal has its own line to the computer. Multipoint: several terminals share one line.",
-          "ko": "점대점(Point-to-Point): 단말기마다 컴퓨터와 일대일로 연결한다. 다중점(Multipoint): 하나의 회선에 여러 단말기를 연결한다."
+          "en": "Point-to-point :: each terminal has its own line to the computer.",
+          "ko": "점대점(Point-to-Point) :: 단말기마다 컴퓨터와 일대일로 연결한다."
         },
+        {"en": "Multipoint :: several terminals share one line.", "ko": "다중점(Multipoint) :: 하나의 회선에 여러 단말기를 연결한다."},
         {
-          "en": "Line multiplexing: a multiplexer gathers the terminals of an area and sends their data over one high-speed line.",
-          "ko": "회선 다중(Line Multiplexing): 다중화 장치가 일정 지역의 단말기들을 모아 하나의 고속 회선으로 전송한다."
+          "en": "Line multiplexing :: a multiplexer gathers the terminals of an area and sends their data over one high-speed line.",
+          "ko": "회선 다중(Line Multiplexing) :: 다중화 장치가 일정 지역의 단말기들을 모아 하나의 고속 회선으로 전송한다."
         }
       ],
       "key": {
@@ -222,14 +224,11 @@
       "kind": "recap",
       "title": {"en": "Comparison", "ko": "비교"},
       "body": [
-        {
-          "en": "Circuit switching: exclusive path, real time. Message switching: store and forward by whole message. Packet switching: store and forward by packet.",
-          "ko": "회선 교환: 경로 독점, 실시간 전송. 메시지 교환: 메시지 단위 축적 교환. 패킷 교환: 패킷 단위 축적 교환"
-        },
-        {
-          "en": "Virtual circuit: one path, in order. Datagram: independent paths, order may change.",
-          "ko": "가상 회선: 하나의 경로, 순서 유지. 데이터그램: 독립된 경로, 순서가 바뀔 수 있음"
-        }
+        {"en": "Circuit switching :: exclusive path, real time.", "ko": "회선 교환 :: 경로 독점, 실시간 전송."},
+        {"en": "Message switching :: store and forward by whole message.", "ko": "메시지 교환 :: 메시지 단위 축적 교환."},
+        {"en": "Packet switching :: store and forward by packet.", "ko": "패킷 교환 :: 패킷 단위 축적 교환"},
+        {"en": "Virtual circuit :: one path, in order.", "ko": "가상 회선 :: 하나의 경로, 순서 유지."},
+        {"en": "Datagram :: independent paths, order may change.", "ko": "데이터그램 :: 독립된 경로, 순서가 바뀔 수 있음"}
       ],
       "metrics": {},
       "show": ["s", "n1", "n2", "n3", "r"],
@@ -240,7 +239,15 @@
         {"from": "s", "to": "n2", "color": "gray"},
         {"from": "n2", "to": "r", "color": "gray"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t6_1": ["s", -0.45], "t6_2": ["s", 0.45]}},
+        {"at": {"t6_1": ["n1", 0], "t6_2": ["n2", 0]}},
+        {"at": {"t6_1": ["n3", 0], "t6_2": ["r", -0.45]}, "notes": {"r": {"en": "2 came first: datagram", "ko": "2가 먼저: 데이터그램"}}},
+        {
+          "at": {"t6_1": ["r", 0.45], "t6_2": ["r", -0.45]},
+          "notes": {"r": {"en": "2 came first: datagram", "ko": "2가 먼저: 데이터그램"}}
+        }
+      ]
     }
   ],
   "quiz": [

@@ -22,22 +22,44 @@
     {"id": "h1", "label": "main.c", "color": "blue", "x": 0, "y": 0},
     {"id": "h2", "label": "stdio.h", "color": "gray", "x": 0.5, "y": 3.5},
     {"id": "h3", "label": {"en": "Library", "ko": "라이브러리"}, "color": "green", "x": 3.5, "y": 0.5},
-    {"id": "i1", "label": "scanf()", "color": "blue", "x": -5.2, "y": 2},
-    {"id": "i2", "label": "printf()", "color": "green", "x": -2.4, "y": 2},
-    {"id": "i3", "label": "getchar()", "color": "blue", "x": 0.4, "y": 2},
-    {"id": "i4", "label": "putchar()", "color": "green", "x": 3.2, "y": 2},
-    {"id": "i5", "label": "puts()", "color": "green", "x": 6, "y": 2},
+    {"id": "i1", "label": "scanf()", "color": "blue", "x": -4.6, "y": 2},
+    {"id": "i2", "label": "printf()", "color": "green", "x": 0.0, "y": 2},
+    {"id": "i3", "label": "getchar()", "color": "blue", "x": -2.3, "y": 2},
+    {"id": "i4", "label": "putchar()", "color": "green", "x": 2.3, "y": 2},
+    {"id": "i5", "label": "puts()", "color": "green", "x": 4.6, "y": 2},
     {"id": "f1", "label": "fopen()", "color": "blue", "x": -4, "y": 2},
     {"id": "f2", "label": "fgets()", "color": "orange", "x": -1.2, "y": 2},
     {"id": "f3", "label": "fgetc()", "color": "purple", "x": 1.6, "y": 2},
     {"id": "f4", "label": "fclose()", "color": "gray", "x": 4.4, "y": 2},
-    {"id": "a1", "label": "string.h", "color": "blue", "x": -5.2, "y": 2},
-    {"id": "a2", "label": "stdlib.h", "color": "orange", "x": -2.4, "y": 2},
-    {"id": "a3", "label": "ctype.h", "color": "purple", "x": 0.4, "y": 2},
-    {"id": "a4", "label": "math.h", "color": "green", "x": 3.2, "y": 2},
-    {"id": "a5", "label": "time.h", "color": "gray", "x": 6, "y": 2}
+    {"id": "a1", "label": "string.h", "color": "blue", "x": -4.6, "y": 2},
+    {"id": "a2", "label": "stdlib.h", "color": "orange", "x": -2.3, "y": 2},
+    {"id": "a3", "label": "ctype.h", "color": "purple", "x": 0.0, "y": 2},
+    {"id": "a4", "label": "math.h", "color": "green", "x": 2.3, "y": 2},
+    {"id": "a5", "label": "time.h", "color": "gray", "x": 4.6, "y": 2},
+    {"id": "n5_back", "label": {"en": "Keyboard", "ko": "키보드"}, "color": "gray", "x": -4.6, "y": -1, "w": 10.2},
+    {"id": "n5_front", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -4.6, "y": 5, "w": 10.2},
+    {"id": "n6_fl", "label": {"en": "File", "ko": "파일"}, "color": "gray", "x": -3.2, "y": -2.0},
+    {"id": "n7_src", "label": {"en": "What do you need?", "ko": "무엇이 필요한가?"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
-  "tokens": [{"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "green"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "green"},
+    {"id": "t1_1", "label": "printf()", "color": "orange"},
+    {"id": "t1_2", "label": "GUI", "color": "purple"},
+    {"id": "t4_1", "label": {"en": "declaration", "ko": "선언"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "call", "ko": "호출"}, "color": "green"},
+    {"id": "t5_1", "label": "42", "color": "orange"},
+    {"id": "t5_2", "label": "A", "color": "green"},
+    {"id": "t5_3", "label": "42", "color": "orange"},
+    {"id": "t5_4", "label": "A", "color": "green"},
+    {"id": "t5_5", "label": "Hello⏎", "color": "purple"},
+    {"id": "t6_1", "label": "\"r\"", "color": "blue"},
+    {"id": "t6_2", "label": "fp", "color": "orange"},
+    {"id": "t7_1", "label": {"en": "length", "ko": "글자 수"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "memory", "ko": "메모리"}, "color": "orange"},
+    {"id": "t7_3", "label": {"en": "is digit?", "ko": "숫자인가?"}, "color": "orange"},
+    {"id": "t7_4", "label": "√2", "color": "orange"},
+    {"id": "t7_5", "label": {"en": "time", "ko": "시간"}, "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Library", "ko": "라이브러리"},
@@ -56,8 +78,24 @@
       "key": {"en": "Reuse shortens development time.", "ko": "재사용으로 개발 시간이 줄어든다"},
       "metrics": {"k": {"en": "Standard, external", "ko": "표준, 외부"}},
       "show": ["me", "sl", "xl"],
-      "flows": [{"from": "me", "to": "sl", "color": "green"}, {"from": "me", "to": "xl", "color": "purple"}],
-      "frames": [{"notes": {"sl": {"en": "built in", "ko": "기본 제공"}}}, {"notes": {"xl": {"en": "install first", "ko": "별도 설치"}}}]
+      "flows": [
+        {"from": "me", "to": "sl", "color": "green"},
+        {"from": "me", "to": "xl", "color": "purple"},
+        {"from": "sl", "to": "me", "color": "blue"},
+        {"from": "xl", "to": "me", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t1_1": ["me", -0.45], "t1_2": ["me", 0.45]}},
+        {"at": {"t1_1": ["sl", 0], "t1_2": ["me", 0.45]}, "notes": {"sl": {"en": "built in", "ko": "기본 제공"}}},
+        {
+          "at": {"t1_1": ["me", -0.45], "t1_2": ["xl", 0]},
+          "notes": {"sl": {"en": "built in", "ko": "기본 제공"}, "xl": {"en": "install first", "ko": "별도 설치"}}
+        },
+        {
+          "at": {"t1_1": ["me", -0.45], "t1_2": ["me", 0.45]},
+          "notes": {"sl": {"en": "built in", "ko": "기본 제공"}, "xl": {"en": "install first", "ko": "별도 설치"}}
+        }
+      ]
     },
     {
       "short": {"en": "Static", "ko": "정적"},
@@ -124,11 +162,22 @@
       "key": {"en": "Header: declaration. Library: implementation.", "ko": "헤더는 선언, 라이브러리는 구현"},
       "metrics": {"key": "#include"},
       "show": ["h1", "h2", "h3"],
-      "flows": [{"from": "h2", "to": "h1", "color": "gray"}, {"from": "h1", "to": "h3", "color": "blue"}],
+      "flows": [
+        {"from": "h2", "to": "h1", "color": "gray"},
+        {"from": "h1", "to": "h3", "color": "blue"},
+        {"from": "h3", "to": "h1", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"h2": {"en": "declaration", "ko": "선언"}}},
-        {"notes": {"h1": {"en": "call", "ko": "호출"}}},
-        {"notes": {"h3": {"en": "implementation", "ko": "구현"}}}
+        {"at": {"t4_1": ["h2", 0], "t4_2": ["h1", -0.45]}},
+        {"at": {"t4_1": ["h1", 0.45], "t4_2": ["h1", -0.45]}, "notes": {"h1": {"en": "call", "ko": "호출"}}},
+        {
+          "at": {"t4_1": ["h1", 0.45], "t4_2": ["h3", 0]},
+          "notes": {"h1": {"en": "call", "ko": "호출"}, "h3": {"en": "implementation", "ko": "구현"}}
+        },
+        {
+          "at": {"t4_1": ["h1", 0.45], "t4_2": ["h1", -0.45]},
+          "notes": {"h1": {"en": "call", "ko": "호출"}, "h3": {"en": "implementation", "ko": "구현"}, "h2": {"en": "declaration", "ko": "선언"}}
+        }
       ]
     },
     {
@@ -137,27 +186,60 @@
       "title": {"en": "Standard input and output", "ko": "표준 입출력"},
       "body": [
         {
-          "en": "scanf() reads by format and needs the address of a variable, as in &n. printf() writes by format.",
-          "ko": "scanf()는 형식에 맞춰 입력받으며 &n처럼 변수의 주소를 넘긴다. printf()는 형식에 맞춰 출력한다."
+          "en": "scanf() :: reads input in a format. Pass the address, as in &n",
+          "ko": "scanf() :: 형식에 맞춰 입력받는다. &n처럼 변수의 주소를 넘긴다"
         },
-        {
-          "en": "getchar() and putchar() handle one character, and puts() writes a string and moves to the next line.",
-          "ko": "getchar()와 putchar()는 문자 하나를, puts()는 문자열을 출력하고 줄을 바꾼다."
-        }
+        {"en": "getchar() :: reads one character", "ko": "getchar() :: 문자 하나를 입력받는다"},
+        {"en": "printf() :: prints in a format", "ko": "printf() :: 형식에 맞춰 출력한다"},
+        {"en": "putchar() :: prints one character", "ko": "putchar() :: 문자 하나를 출력한다"},
+        {"en": "puts() :: prints a string and moves to the next line", "ko": "puts() :: 문자열을 출력하고 줄을 바꾼다"}
       ],
       "key": {"en": "scanf needs an address: &n", "ko": "scanf에는 주소 &n을 넘긴다"},
       "metrics": {"key": "stdio.h"},
-      "show": ["i1", "i2", "i3", "i4", "i5"],
+      "show": ["i1", "i2", "i3", "i4", "i5", "n5_back", "n5_front"],
+      "flows": [
+        {"from": "n5_back", "to": "i1", "color": "blue"},
+        {"from": "n5_back", "to": "i3", "color": "blue"},
+        {"from": "i2", "to": "n5_front", "color": "green"},
+        {"from": "i4", "to": "n5_front", "color": "green"},
+        {"from": "i5", "to": "n5_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"i1": "%d, &n"}},
-        {"notes": {"i1": "%d, &n", "i2": "%d, n"}},
-        {"notes": {"i1": "%d, &n", "i2": "%d, n", "i3": {"en": "read 1", "ko": "문자 입력"}}},
-        {"notes": {"i1": "%d, &n", "i2": "%d, n", "i3": {"en": "read 1", "ko": "문자 입력"}, "i4": {"en": "write 1", "ko": "문자 출력"}}},
+        {"at": {"t5_1": ["n5_back", 0], "t5_2": ["n5_back", 2.3], "t5_3": ["i2", 0], "t5_4": ["i4", 0], "t5_5": ["i5", 0]}},
         {
+          "at": {"t5_1": ["i1", 0], "t5_2": ["n5_back", 2.3], "t5_3": ["i2", 0], "t5_4": ["i4", 0], "t5_5": ["i5", 0]},
+          "notes": {"i1": "%d, &n"}
+        },
+        {
+          "at": {"t5_1": ["i1", 0], "t5_2": ["i3", 0], "t5_3": ["i2", 0], "t5_4": ["i4", 0], "t5_5": ["i5", 0]},
+          "notes": {"i1": "%d, &n", "i3": {"en": "read 1", "ko": "문자 입력"}}
+        },
+        {
+          "at": {"t5_1": ["i1", 0], "t5_2": ["i3", 0], "t5_3": ["n5_front", 4.6], "t5_4": ["i4", 0], "t5_5": ["i5", 0]},
+          "notes": {"i1": "%d, &n", "i3": {"en": "read 1", "ko": "문자 입력"}}
+        },
+        {
+          "at": {
+            "t5_1": ["i1", 0],
+            "t5_2": ["i3", 0],
+            "t5_3": ["n5_front", 4.6],
+            "t5_4": ["n5_front", 6.8999999999999995],
+            "t5_5": ["i5", 0]
+          },
+          "notes": {"i1": "%d, &n", "i3": {"en": "read 1", "ko": "문자 입력"}}
+        },
+        {
+          "at": {
+            "t5_1": ["i1", 0],
+            "t5_2": ["i3", 0],
+            "t5_3": ["n5_front", 4.6],
+            "t5_4": ["n5_front", 6.8999999999999995],
+            "t5_5": ["n5_front", 9.2]
+          },
           "notes": {
             "i1": "%d, &n",
-            "i2": "%d, n",
             "i3": {"en": "read 1", "ko": "문자 입력"},
+            "i2": "%d, n",
             "i4": {"en": "write 1", "ko": "문자 출력"},
             "i5": {"en": "string", "ko": "문자열"}
           }
@@ -170,27 +252,50 @@
       "title": {"en": "File input and output", "ko": "파일 입출력"},
       "body": [
         {
-          "en": "fopen() opens a file and returns a file pointer, or NULL if it fails. The mode is r, w, or a.",
-          "ko": "fopen()은 파일을 열고 파일 포인터를 반환하며, 실패하면 NULL을 반환한다. 모드는 r, w, a이다."
+          "en": "fopen() :: opens a file and returns a file pointer. Returns NULL if it fails. Modes are r, w, and a",
+          "ko": "fopen() :: 파일을 열고 파일 포인터를 반환한다. 실패하면 NULL을 반환한다. 모드는 r, w, a이다"
         },
+        {"en": "fgets(s, n, fp) :: reads up to n - 1 characters", "ko": "fgets(s, n, fp) :: 최대 n - 1글자를 읽는다"},
+        {"en": "fscanf() :: reads input from a file in a format", "ko": "fscanf() :: 파일에서 형식에 맞춰 읽는다"},
         {
-          "en": "fgets(s, n, fp) reads at most n - 1 characters, and fgetc() returns one character or EOF at the end. fclose() closes the file.",
-          "ko": "fgets(s, n, fp)는 최대 n - 1글자를 읽는다. fgetc()는 문자 하나를 읽고 파일 끝이면 EOF를 반환한다. fclose()는 파일을 닫는다."
-        }
+          "en": "fgetc() :: reads one character, or returns EOF at the end of the file",
+          "ko": "fgetc() :: 문자 하나를 읽고, 파일 끝이면 EOF를 반환한다"
+        },
+        {"en": "fclose() :: closes the file", "ko": "fclose() :: 파일을 닫는다"}
       ],
       "key": {"en": "Open → read or write → close", "ko": "열기 → 읽기와 쓰기 → 닫기"},
       "metrics": {"key": "FILE *"},
-      "show": ["f1", "f2", "f3", "f4"],
+      "show": ["f1", "f2", "f3", "f4", "n6_fl"],
       "flows": [
         {"from": "f1", "to": "f2", "color": "blue"},
         {"from": "f2", "to": "f3", "color": "orange"},
-        {"from": "f3", "to": "f4", "color": "purple"}
+        {"from": "f3", "to": "f4", "color": "purple"},
+        {"from": "f1", "to": "n6_fl", "color": "blue"},
+        {"from": "n6_fl", "to": "f1", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"f1": {"en": "FILE * or NULL", "ko": "FILE * 또는 NULL"}}},
-        {"notes": {"f2": {"en": "n - 1 chars", "ko": "n - 1글자"}}},
-        {"notes": {"f3": {"en": "1 char or EOF", "ko": "1글자나 EOF"}}},
-        {"notes": {"f4": {"en": "close", "ko": "닫기"}}}
+        {"at": {"t6_1": ["f1", 0], "t6_2": ["f1", 0.9]}},
+        {"at": {"t6_1": ["n6_fl", 0], "t6_2": ["f1", 0.9]}},
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0]},
+          "notes": {"f2": {"en": "n - 1 chars", "ko": "n - 1글자"}},
+          "labels": {"t6_1": "FILE *"}
+        },
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f3", 0]},
+          "notes": {"f2": {"en": "n - 1 chars", "ko": "n - 1글자"}, "f3": {"en": "1 char or EOF", "ko": "1글자나 EOF"}},
+          "labels": {"t6_1": "FILE *"}
+        },
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["f4", 0]},
+          "notes": {
+            "f2": {"en": "n - 1 chars", "ko": "n - 1글자"},
+            "f3": {"en": "1 char or EOF", "ko": "1글자나 EOF"},
+            "f4": {"en": "close", "ko": "닫기"},
+            "f1": {"en": "FILE * or NULL", "ko": "FILE * 또는 NULL"}
+          },
+          "labels": {"t6_1": "FILE *"}
+        }
       ]
     },
     {
@@ -198,24 +303,59 @@
       "kind": "recap",
       "title": {"en": "Main standard headers", "ko": "주요 표준 헤더"},
       "body": [
-        {
-          "en": "string.h handles strings, stdlib.h conversion and memory, and ctype.h single characters.",
-          "ko": "string.h는 문자열, stdlib.h는 변환과 메모리, ctype.h는 문자 하나를 다룬다."
-        },
-        {
-          "en": "math.h has sqrt() and pow(), and time.h has time() and clock(). stdbool.h defines bool, true, and false.",
-          "ko": "math.h에는 sqrt()와 pow(), time.h에는 time()과 clock()이 있다. stdbool.h는 bool, true, false를 정의한다."
-        }
+        {"en": "string.h :: strings, such as strlen()", "ko": "string.h :: strlen() 같은 문자열 함수"},
+        {"en": "stdlib.h :: conversion and memory, such as malloc()", "ko": "stdlib.h :: malloc() 같은 변환과 메모리 함수"},
+        {"en": "ctype.h :: one character, such as isdigit()", "ko": "ctype.h :: isdigit() 같은 문자 하나를 다루는 함수"},
+        {"en": "math.h :: sqrt(), pow()", "ko": "math.h :: sqrt(), pow()"},
+        {"en": "time.h :: time(), clock()", "ko": "time.h :: time(), clock()"},
+        {"en": "stdbool.h :: defines bool, true, and false", "ko": "stdbool.h :: bool, true, false를 정의한다"}
       ],
       "key": {"en": "Pick the header by the job.", "ko": "하려는 일에 맞는 헤더를 고른다"},
       "metrics": {"key": {"en": "Header", "ko": "헤더 파일"}},
-      "show": ["a1", "a2", "a3", "a4", "a5"],
+      "show": ["a1", "a2", "a3", "a4", "a5", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "a1", "color": "blue"},
+        {"from": "n7_src", "to": "a2", "color": "orange"},
+        {"from": "n7_src", "to": "a3", "color": "purple"},
+        {"from": "n7_src", "to": "a4", "color": "green"},
+        {"from": "n7_src", "to": "a5", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"a1": "strlen"}},
-        {"notes": {"a1": "strlen", "a2": "malloc"}},
-        {"notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit"}},
-        {"notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit", "a4": "sqrt"}},
-        {"notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit", "a4": "sqrt", "a5": "clock"}}
+        {
+          "at": {
+            "t7_1": ["n7_src", -0.45],
+            "t7_2": ["n7_src", 0.45],
+            "t7_3": ["n7_src", 1.0],
+            "t7_4": ["n7_src", 1.55],
+            "t7_5": ["n7_src", 2.45]
+          }
+        },
+        {
+          "at": {
+            "t7_1": ["a1", 0],
+            "t7_2": ["n7_src", 0.45],
+            "t7_3": ["n7_src", 1.0],
+            "t7_4": ["n7_src", 1.55],
+            "t7_5": ["n7_src", 2.45]
+          },
+          "notes": {"a1": "strlen"}
+        },
+        {
+          "at": {"t7_1": ["a1", 0], "t7_2": ["a2", 0], "t7_3": ["n7_src", 1.0], "t7_4": ["n7_src", 1.55], "t7_5": ["n7_src", 2.45]},
+          "notes": {"a1": "strlen", "a2": "malloc"}
+        },
+        {
+          "at": {"t7_1": ["a1", 0], "t7_2": ["a2", 0], "t7_3": ["a3", 0], "t7_4": ["n7_src", 1.55], "t7_5": ["n7_src", 2.45]},
+          "notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit"}
+        },
+        {
+          "at": {"t7_1": ["a1", 0], "t7_2": ["a2", 0], "t7_3": ["a3", 0], "t7_4": ["a4", 0], "t7_5": ["n7_src", 2.45]},
+          "notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit", "a4": "sqrt"}
+        },
+        {
+          "at": {"t7_1": ["a1", 0], "t7_2": ["a2", 0], "t7_3": ["a3", 0], "t7_4": ["a4", 0], "t7_5": ["a5", 0]},
+          "notes": {"a1": "strlen", "a2": "malloc", "a3": "isdigit", "a4": "sqrt", "a5": "clock"}
+        }
       ]
     }
   ],

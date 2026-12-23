@@ -16,15 +16,26 @@
     {"id": "s2a", "label": "t", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "t ∈ Student", "ko": "t ∈ 학생"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Row", "ko": "행"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s3b", "label": {"en": "ID", "ko": "학번"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "s3c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s3b", "label": {"en": "ID", "ko": "학번"}, "color": "blue", "x": 1.3, "y": 2},
+    {"id": "s3c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 0.0, "y": 5.0},
     {"id": "s4a", "label": "∀", "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s4b", "label": "∃", "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s5a", "label": {"en": "Algebra", "ko": "관계 대수"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s5b", "label": {"en": "Calculus", "ko": "관계 해석"}, "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "s5b", "label": {"en": "Calculus", "ko": "관계 해석"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "3 scores: 90 85 70", "ko": "점수: 90 85 70"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n5_src", "label": {"en": "Names in dept CS", "ko": "컴공 학생 이름"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"}, {"id": "t2", "label": "t", "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
+    {"id": "t2", "label": "t", "color": "orange"},
+    {"id": "t3_1", "label": {"en": "Kim", "ko": "김민수"}, "color": "orange"},
+    {"id": "t3_2", "label": "2701", "color": "green"},
+    {"id": "t4_1", "label": {"en": "all over 80?", "ko": "모두 80 넘나?"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "any over 80?", "ko": "하나라도 넘나?"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "select, then project", "ko": "고른 뒤 이름만"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "name where dept = CS", "ko": "학과 = 컴공인 이름"}, "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Concept", "ko": "개념"},
@@ -88,11 +99,14 @@
       "key": {"en": "{ <value, value> | condition }", "ko": "{ <값, 값> | 조건 }"},
       "metrics": {"key": "DRC"},
       "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3c", "color": "green"}, {"from": "s3b", "to": "s3c", "color": "green"}],
       "frames": [
-        {"notes": {"s3a": {"en": "value", "ko": "값"}}},
-        {"notes": {"s3a": {"en": "value", "ko": "값"}, "s3b": {"en": "value", "ko": "값"}}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]}},
+        {"at": {"t3_1": ["s3c", 0], "t3_2": ["s3b", 0]}, "notes": {"s3c": {"en": "<name, ID>", "ko": "<이름, 학번>"}}},
         {
-          "notes": {"s3a": {"en": "value", "ko": "값"}, "s3b": {"en": "value", "ko": "값"}, "s3c": {"en": "<name, ID>", "ko": "<이름, 학번>"}}
+          "at": {"t3_2": ["s3c", 0]},
+          "notes": {"s3c": {"en": "<name, ID>", "ko": "<이름, 학번>"}, "s3a": {"en": "value", "ko": "값"}, "s3b": {"en": "value", "ko": "값"}},
+          "labels": {"t3_2": {"en": "<Kim, 2701>", "ko": "<김민수, 2701>"}}
         }
       ]
     },
@@ -106,10 +120,20 @@
       ],
       "key": {"en": "∀ = All, ∃ = Exist", "ko": "∀ 모두(All), ∃ 존재(Exist)"},
       "metrics": {"key": "∀ ∃"},
-      "show": ["s4a", "s4b"],
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "blue"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
       "frames": [
-        {"notes": {"s4a": {"en": "for all", "ko": "모든"}}},
-        {"notes": {"s4a": {"en": "for all", "ko": "모든"}, "s4b": {"en": "at least one", "ko": "하나 이상"}}}
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 2]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 2]},
+          "notes": {"s4a": {"en": "for all", "ko": "모든"}},
+          "labels": {"t4_1": {"en": "false: 70", "ko": "거짓: 70"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4a": {"en": "for all", "ko": "모든"}, "s4b": {"en": "at least one", "ko": "하나 이상"}},
+          "labels": {"t4_1": {"en": "false: 70", "ko": "거짓: 70"}, "t4_2": {"en": "true: 90", "ko": "참: 90"}}
+        }
       ]
     },
     {
@@ -128,10 +152,20 @@
       ],
       "key": {"en": "Algebra: how. Calculus: what.", "ko": "대수는 어떻게, 해석은 무엇"},
       "metrics": {"k": {"en": "method", "ko": "방식"}},
-      "show": ["s5a", "s5b"],
+      "show": ["s5a", "s5b", "n5_src"],
+      "flows": [{"from": "n5_src", "to": "s5a", "color": "blue"}, {"from": "n5_src", "to": "s5b", "color": "green"}],
       "frames": [
-        {"notes": {"s5a": {"en": "procedural", "ko": "절차적"}}},
-        {"notes": {"s5a": {"en": "procedural", "ko": "절차적"}, "s5b": {"en": "non-procedural", "ko": "비절차적"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "procedural", "ko": "절차적"}},
+          "labels": {"t5_1": {"en": "Kim, Lee", "ko": "김, 이"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5a": {"en": "procedural", "ko": "절차적"}, "s5b": {"en": "non-procedural", "ko": "비절차적"}},
+          "labels": {"t5_1": {"en": "Kim, Lee", "ko": "김, 이"}, "t5_2": {"en": "Kim, Lee", "ko": "김, 이"}}
+        }
       ]
     }
   ],

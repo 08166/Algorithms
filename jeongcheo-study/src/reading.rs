@@ -1,6 +1,6 @@
 //! 레슨을 글로 읽는 화면. 다이어그램과 같은 JSON을 위에서 아래로 펼친다
 
-use crate::{browser::open_step, icon::*, lesson::{KeyPoint, QuizCard}, model::{Lesson, Step, Ui}, theme};
+use crate::{browser::open_step, icon::*, lesson::{Body, KeyPoint, QuizCard}, model::{Lesson, Step, Ui}, theme};
 use leptos::prelude::*;
 
 fn section_id(step: usize) -> String {
@@ -85,7 +85,7 @@ fn section(i: usize, s: Step, key: String, see: String, show_diagram: Callback<u
                 <h2 class="flex min-w-0 items-baseline gap-2.5 text-xl leading-snug font-extrabold"><span class="text-mute">{i + 1}</span>{s.title}</h2>
                 <button class="btn h-[26px] text-xs" on:click=move |_| show_diagram.run(i)><Icon d=LAYERS />{see}</button>
             </div>
-            {s.body.into_iter().map(|p| view! { <p class="mb-3 text-[14.5px] leading-[1.8] text-soft">{p}</p> }).collect_view()}
+            <div class="mb-4 text-[15px] leading-[1.8]"><Body text=s.body /></div>
             {(!s.gantt.is_empty()).then(|| view! {
                 <div class="mb-4 flex">
                     {s.gantt.into_iter().map(|b| view! {

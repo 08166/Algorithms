@@ -31,9 +31,20 @@
     {"id": "p3", "label": "main()", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "r1", "label": "try (open)", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "r2", "label": {"en": "Use", "ko": "사용"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "r3", "label": "close()", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "r3", "label": "close()", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n5_c", "label": {"en": "Caller", "ko": "호출한 쪽"}, "color": "gray", "x": 0.0, "y": 5.6}
   ],
-  "tokens": [{"id": "t", "label": {"en": "exception", "ko": "예외"}, "color": "red"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "exception", "ko": "예외"}, "color": "red"},
+    {"id": "t2_1", "label": "OutOfMemory", "color": "red"},
+    {"id": "t2_2", "label": "1 / 0", "color": "orange"},
+    {"id": "t2_3", "label": {"en": "no file", "ko": "파일 없음"}, "color": "green"},
+    {"id": "t4_1", "label": "NullPointer", "color": "red"},
+    {"id": "t5_1", "label": {"en": "may throw IOException", "ko": "IOException 가능"}, "color": "green"},
+    {"id": "t5_2", "label": "new Exception", "color": "red"},
+    {"id": "t7_1", "label": "r", "color": "orange"},
+    {"id": "t7_2", "label": {"en": "exception", "ko": "예외"}, "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Purpose", "ko": "목적"},
@@ -82,7 +93,20 @@
         {"from": "h1", "to": "h3", "color": "purple"},
         {"from": "h1", "to": "h4", "color": "blue"}
       ],
-      "frames": [{"notes": {"h2": {"en": "serious", "ko": "심각한 오류"}}}, {"notes": {"h3": "unchecked"}}, {"notes": {"h4": "checked"}}]
+      "frames": [
+        {"at": {"t2_1": ["h0", -0.75], "t2_2": ["h0", 0], "t2_3": ["h0", 0.75]}},
+        {"at": {"t2_1": ["h2", 0], "t2_2": ["h0", 0], "t2_3": ["h0", 0.75]}, "notes": {"h2": {"en": "serious", "ko": "심각한 오류"}}},
+        {"at": {"t2_1": ["h2", 0], "t2_2": ["h1", 0], "t2_3": ["h0", 0.75]}, "notes": {"h2": {"en": "serious", "ko": "심각한 오류"}}},
+        {
+          "at": {"t2_1": ["h2", 0], "t2_2": ["h3", 0], "t2_3": ["h1", 0]},
+          "notes": {"h2": {"en": "serious", "ko": "심각한 오류"}, "h3": "unchecked"}
+        },
+        {
+          "at": {"t2_1": ["h2", 0], "t2_2": ["h3", 0], "t2_3": ["h4", 0]},
+          "notes": {"h2": {"en": "serious", "ko": "심각한 오류"}, "h3": "unchecked", "h4": "checked"},
+          "labels": {"t2_3": {"en": "must be handled", "ko": "꼭 처리"}}
+        }
+      ]
     },
     {
       "short": {"en": "try", "ko": "try"},
@@ -94,8 +118,8 @@
           "ko": "예외가 날 수 있는 코드를 try에 넣는다. 10 / 0에서 ArithmeticException이 발생하면 try의 나머지는 건너뛰고 catch를 실행한다."
         },
         {
-          "en": "finally always runs, whether or not an exception occurs, and even when try contains return.",
-          "ko": "finally는 예외가 발생하든 아니든 항상 실행되고, try에 return이 있어도 실행된다."
+          "en": "finally runs whether or not an exception occurs, even if try has a return. It does not run if the JVM exits first, as with System.exit().",
+          "ko": "finally는 예외가 발생하든 아니든 실행되고, try에 return이 있어도 실행된다. 다만 System.exit()처럼 JVM이 먼저 끝나면 실행되지 않는다."
         }
       ],
       "key": {"en": "finally always runs.", "ko": "finally는 항상 실행된다"},
@@ -127,9 +151,17 @@
       "show": ["m1", "m2", "m3"],
       "flows": [{"from": "m1", "to": "m2", "color": "blue"}, {"from": "m2", "to": "m3", "color": "purple"}],
       "frames": [
-        {"notes": {"m1": {"en": "1st", "ko": "첫째"}}},
-        {"notes": {"m2": {"en": "2nd", "ko": "둘째"}}},
-        {"notes": {"m3": {"en": "last", "ko": "마지막"}}}
+        {},
+        {
+          "at": {"t4_1": ["m1", 0]},
+          "notes": {"m1": {"en": "1st", "ko": "첫째"}},
+          "labels": {"t4_1": {"en": "not this", "ko": "아님"}}
+        },
+        {
+          "at": {"t4_1": ["m2", 0]},
+          "notes": {"m1": {"en": "1st", "ko": "첫째"}, "m2": {"en": "2nd", "ko": "둘째"}, "m3": {"en": "last", "ko": "마지막"}},
+          "labels": {"t4_1": {"en": "caught", "ko": "잡힘"}}
+        }
       ]
     },
     {
@@ -148,10 +180,20 @@
       ],
       "key": {"en": "throw: cause. throws: declare.", "ko": "throw는 발생, throws는 선언"},
       "metrics": {"key": "throw / throws"},
-      "show": ["w1", "w2"],
+      "show": ["w1", "w2", "n5_c"],
+      "flows": [{"from": "w2", "to": "n5_c", "color": "orange"}, {"from": "w1", "to": "n5_c", "color": "red"}],
       "frames": [
-        {"notes": {"w1": {"en": "in the body", "ko": "메서드 안"}}},
-        {"notes": {"w1": {"en": "in the body", "ko": "메서드 안"}, "w2": {"en": "declaration", "ko": "메서드 선언부"}}}
+        {"at": {"t5_1": ["w2", 0], "t5_2": ["w1", 0]}},
+        {"at": {"t5_1": ["n5_c", -0.45], "t5_2": ["w1", 0]}, "notes": {"n5_c": {"en": "told in advance", "ko": "미리 알림"}}},
+        {
+          "at": {"t5_1": ["n5_c", -0.45], "t5_2": ["n5_c", 0.45]},
+          "notes": {
+            "n5_c": {"en": "told in advance", "ko": "미리 알림"},
+            "w1": {"en": "in the body", "ko": "메서드 안"},
+            "w2": {"en": "declaration", "ko": "메서드 선언부"}
+          },
+          "labels": {"t5_2": {"en": "thrown", "ko": "발생"}}
+        }
       ]
     },
     {
@@ -197,9 +239,18 @@
       "show": ["r1", "r2", "r3"],
       "flows": [{"from": "r1", "to": "r2", "color": "blue"}, {"from": "r2", "to": "r3", "color": "orange"}],
       "frames": [
-        {"notes": {"r1": {"en": "open", "ko": "열기"}}},
-        {"notes": {"r2": {"en": "read", "ko": "읽기"}}},
-        {"notes": {"r3": {"en": "automatic", "ko": "자동"}}}
+        {"at": {"t7_1": ["r1", 0]}},
+        {"at": {"t7_1": ["r2", 0]}, "notes": {"r2": {"en": "read", "ko": "읽기"}}},
+        {
+          "at": {"t7_1": ["r3", -0.45], "t7_2": ["r2", 0]},
+          "notes": {"r2": {"en": "read", "ko": "읽기"}, "r3": {"en": "automatic", "ko": "자동"}},
+          "labels": {"t7_1": {"en": "closed", "ko": "닫힘"}}
+        },
+        {
+          "at": {"t7_1": ["r3", -0.45], "t7_2": ["r3", 0.45]},
+          "notes": {"r2": {"en": "read", "ko": "읽기"}, "r3": {"en": "automatic", "ko": "자동"}, "r1": {"en": "open", "ko": "열기"}},
+          "labels": {"t7_1": {"en": "closed", "ko": "닫힘"}, "t7_2": {"en": "still closed", "ko": "그래도 닫힘"}}
+        }
       ]
     }
   ],

@@ -30,7 +30,15 @@
     {"id": "w1", "label": {"en": "Phone", "ko": "Phone 객체"}, "color": "green", "x": 0.5, "y": 3.5},
     {"id": "w2", "label": {"en": "Tablet", "ko": "Tablet 객체"}, "color": "red", "x": 3.5, "y": 0.5}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "address", "ko": "주소"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "address", "ko": "주소"}, "color": "green"},
+    {"id": "t5_1", "label": "d.on()", "color": "orange"},
+    {"id": "t5_2", "label": "d.call()", "color": "red"},
+    {"id": "t6_1", "label": "q", "color": "green"},
+    {"id": "t6_2", "label": "q", "color": "red"}
+  ],
   "steps": [
     {
       "short": {"en": "Implicit", "ko": "묵시적"},
@@ -126,11 +134,26 @@
       "key": {"en": "Child → parent: automatic", "ko": "자식 → 부모는 자동"},
       "metrics": {"key": {"en": "Upcasting", "ko": "업캐스팅"}},
       "show": ["u1", "u2", "u3"],
-      "flows": [{"from": "u1", "to": "u2", "color": "blue"}, {"from": "u3", "to": "u2", "color": "purple"}],
+      "flows": [
+        {"from": "u1", "to": "u2", "color": "blue"},
+        {"from": "u3", "to": "u2", "color": "purple"},
+        {"from": "u1", "to": "u3", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"u1": {"en": "child type", "ko": "자식 타입"}}},
-        {"notes": {"u2": {"en": "one object", "ko": "객체 하나"}}},
-        {"notes": {"u3": {"en": "parent type", "ko": "부모 타입"}}}
+        {"at": {"t4_1": ["u1", 0], "t4_2": ["u1", 0]}},
+        {"at": {"t4_1": ["u2", 0], "t4_2": ["u1", 0]}, "notes": {"u2": {"en": "one object", "ko": "객체 하나"}}},
+        {
+          "at": {"t4_1": ["u2", 0], "t4_2": ["u3", 0]},
+          "notes": {"u2": {"en": "one object", "ko": "객체 하나"}, "u3": {"en": "parent type", "ko": "부모 타입"}}
+        },
+        {
+          "at": {"t4_1": ["u2", 0], "t4_2": ["u2", 0]},
+          "notes": {
+            "u2": {"en": "one object", "ko": "객체 하나"},
+            "u3": {"en": "parent type", "ko": "부모 타입"},
+            "u1": {"en": "child type", "ko": "자식 타입"}
+          }
+        }
       ]
     },
     {
@@ -151,7 +174,19 @@
       "metrics": {"k": "Device d"},
       "show": ["v0", "v1", "v2"],
       "flows": [{"from": "v0", "to": "v1", "color": "green"}, {"from": "v0", "to": "v2", "color": "red"}],
-      "frames": [{"notes": {"v1": {"en": "Phone's on()", "ko": "Phone의 on()"}}}, {"notes": {"v2": {"en": "error", "ko": "컴파일 오류"}}}]
+      "frames": [
+        {"at": {"t5_1": ["v0", -0.45], "t5_2": ["v0", 0.45]}},
+        {
+          "at": {"t5_1": ["v1", 0], "t5_2": ["v0", 0.45]},
+          "notes": {"v1": {"en": "Phone's on()", "ko": "Phone의 on()"}},
+          "labels": {"t5_1": {"en": "runs", "ko": "실행됨"}}
+        },
+        {
+          "at": {"t5_1": ["v1", 0], "t5_2": ["v2", 0]},
+          "notes": {"v1": {"en": "Phone's on()", "ko": "Phone의 on()"}, "v2": {"en": "error", "ko": "컴파일 오류"}},
+          "labels": {"t5_1": {"en": "runs", "ko": "실행됨"}, "t5_2": {"en": "error", "ko": "오류"}}
+        }
+      ]
     },
     {
       "short": {"en": "Downcasting", "ko": "다운캐스팅"},
@@ -171,7 +206,19 @@
       "metrics": {"key": "instanceof"},
       "show": ["w0", "w1", "w2"],
       "flows": [{"from": "w0", "to": "w1", "color": "green"}, {"from": "w0", "to": "w2", "color": "red"}],
-      "frames": [{"notes": {"w1": {"en": "OK", "ko": "가능"}}}, {"notes": {"w2": {"en": "exception", "ko": "예외 발생"}}}]
+      "frames": [
+        {"at": {"t6_1": ["w0", 0], "t6_2": ["w0", 0]}},
+        {
+          "at": {"t6_1": ["w1", 0], "t6_2": ["w0", 0]},
+          "notes": {"w1": {"en": "OK", "ko": "가능"}},
+          "labels": {"t6_1": "q.call() OK"}
+        },
+        {
+          "at": {"t6_1": ["w1", 0], "t6_2": ["w2", 0]},
+          "notes": {"w1": {"en": "OK", "ko": "가능"}, "w2": {"en": "exception", "ko": "예외 발생"}},
+          "labels": {"t6_1": "q.call() OK", "t6_2": {"en": "exception", "ko": "예외"}}
+        }
+      ]
     }
   ],
   "quiz": [

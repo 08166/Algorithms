@@ -38,7 +38,11 @@
   ],
   "tokens": [
     {"id": "c", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
-    {"id": "r", "label": {"en": "report", "ko": "보고서"}, "color": "green"}
+    {"id": "r", "label": {"en": "report", "ko": "보고서"}, "color": "green"},
+    {"id": "t1_1", "label": {"en": "spec v2", "ko": "명세서 v2"}, "color": "orange"},
+    {"id": "t1_2", "label": "login.c v3", "color": "green"},
+    {"id": "t5_1", "label": {"en": "spec v1.2", "ko": "명세서 v1.2"}, "color": "orange"},
+    {"id": "t6_1", "label": "SHOP", "color": "orange"}
   ],
   "steps": [
     {
@@ -60,9 +64,21 @@
       "show": ["cm", "dc", "sr"],
       "flows": [{"from": "dc", "to": "cm", "color": "blue"}, {"from": "sr", "to": "cm", "color": "green"}],
       "frames": [
-        {"notes": {"dc": {"en": "requirements, design", "ko": "요구사항, 설계"}}},
-        {"notes": {"sr": {"en": "source, test code", "ko": "소스, 테스트 코드"}}},
-        {"notes": {"cm": {"en": "track and control", "ko": "추적과 통제"}}}
+        {"at": {"t1_1": ["dc", 0], "t1_2": ["sr", 0]}},
+        {
+          "at": {"t1_1": ["cm", 0], "t1_2": ["sr", 0]},
+          "notes": {"cm": {"en": "track and control", "ko": "추적과 통제"}},
+          "labels": {"t1_1": {"en": "recorded", "ko": "기록됨"}}
+        },
+        {
+          "at": {"t1_1": ["cm", 0], "t1_2": ["cm", 0]},
+          "notes": {
+            "cm": {"en": "track and control", "ko": "추적과 통제"},
+            "dc": {"en": "requirements, design", "ko": "요구사항, 설계"},
+            "sr": {"en": "source, test code", "ko": "소스, 테스트 코드"}
+          },
+          "labels": {"t1_1": {"en": "recorded", "ko": "기록됨"}, "t1_2": {"en": "recorded", "ko": "기록됨"}}
+        }
       ]
     },
     {
@@ -164,10 +180,27 @@
         {"from": "p3", "to": "p4", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"p1": {"en": "what", "ko": "무엇을"}}},
-        {"notes": {"p2": {"en": "approve changes", "ko": "변경 승인"}}},
-        {"notes": {"p3": {"en": "correct?", "ko": "정확한가"}}},
-        {"notes": {"p4": {"en": "tell everyone", "ko": "상태 공유"}}}
+        {"at": {"t5_1": ["p1", 0]}},
+        {
+          "at": {"t5_1": ["p2", 0]},
+          "notes": {"p2": {"en": "approve changes", "ko": "변경 승인"}},
+          "labels": {"t5_1": {"en": "approved", "ko": "승인됨"}}
+        },
+        {
+          "at": {"t5_1": ["p3", 0]},
+          "notes": {"p2": {"en": "approve changes", "ko": "변경 승인"}, "p3": {"en": "correct?", "ko": "정확한가"}},
+          "labels": {"t5_1": {"en": "no mismatch", "ko": "일치함"}}
+        },
+        {
+          "at": {"t5_1": ["p4", 0]},
+          "notes": {
+            "p2": {"en": "approve changes", "ko": "변경 승인"},
+            "p3": {"en": "correct?", "ko": "정확한가"},
+            "p4": {"en": "tell everyone", "ko": "상태 공유"},
+            "p1": {"en": "what", "ko": "무엇을"}
+          },
+          "labels": {"t5_1": {"en": "reported", "ko": "보고됨"}}
+        }
       ]
     },
     {
@@ -197,10 +230,14 @@
         {"from": "i3", "to": "i4", "color": "orange"}
       ],
       "frames": [
-        {"notes": {"i1": "SHOP"}},
-        {"notes": {"i2": "SRS"}},
-        {"notes": {"i3": "v1.2"}},
-        {"notes": {"i4": {"en": "draft 3", "ko": "초안 3"}}}
+        {"at": {"t6_1": ["i1", 0]}},
+        {"at": {"t6_1": ["i2", 0]}, "notes": {"i2": "SRS"}, "labels": {"t6_1": "SHOP-SRS"}},
+        {"at": {"t6_1": ["i3", 0]}, "notes": {"i2": "SRS", "i3": "v1.2"}, "labels": {"t6_1": "SHOP-SRS-v1.2"}},
+        {
+          "at": {"t6_1": ["i4", 0]},
+          "notes": {"i2": "SRS", "i3": "v1.2", "i4": {"en": "draft 3", "ko": "초안 3"}, "i1": "SHOP"},
+          "labels": {"t6_1": "SHOP-SRS-v1.2-D3"}
+        }
       ]
     },
     {

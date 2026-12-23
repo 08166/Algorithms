@@ -24,7 +24,13 @@
   "tokens": [
     {"id": "p1", "label": "P1", "color": "orange"},
     {"id": "p2", "label": "P2", "color": "purple"},
-    {"id": "p3", "label": "P3", "color": "red"}
+    {"id": "p3", "label": "P3", "color": "red"},
+    {"id": "t1_1", "label": "P1 10", "color": "orange"},
+    {"id": "t1_2", "label": "P2 2", "color": "green"},
+    {"id": "t1_3", "label": "P3 3", "color": "blue"},
+    {"id": "t1_4", "label": "?", "color": "gray"},
+    {"id": "t8_1", "label": "P1", "color": "orange"},
+    {"id": "t8_2", "label": "P2", "color": "green"}
   ],
   "steps": [
     {
@@ -49,9 +55,10 @@
       "show": ["queue", "cpu"],
       "flows": [{"from": "queue", "to": "cpu", "color": "blue"}],
       "frames": [
-        {"at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]}},
+        {"at": {"t1_1": ["queue", 2.0], "t1_2": ["queue", 1.0], "t1_3": ["queue", 0]}},
+        {"at": {"t1_1": ["queue", 2.0], "t1_2": ["queue", 1.0], "t1_3": ["queue", 0]}},
         {
-          "at": {"p1": ["queue", 2], "p2": ["queue", 1], "p3": ["queue", 0]},
+          "at": {"t1_1": ["queue", 2.0], "t1_2": ["queue", 1.0], "t1_3": ["queue", 0], "t1_4": ["cpu", 0]},
           "notes": {"cpu": {"en": "Who is next?", "ko": "다음은 누구?"}}
         }
       ]
@@ -254,12 +261,12 @@
       "title": {"en": "Preemptive vs. nonpreemptive", "ko": "선점형과 비선점형"},
       "body": [
         {
-          "en": "Nonpreemptive: FCFS, SJF, HRRN. The running process releases the CPU voluntarily.",
-          "ko": "비선점형: FCFS, SJF, HRN. 실행 중인 프로세스가 스스로 CPU를 반납한다."
+          "en": "Nonpreemptive :: FCFS, SJF, HRRN. The running process releases the CPU voluntarily.",
+          "ko": "비선점형 :: FCFS, SJF, HRN. 실행 중인 프로세스가 스스로 CPU를 반납한다."
         },
         {
-          "en": "Preemptive: RR, SRT, multilevel queue, multilevel feedback queue. The OS can reclaim the CPU at any time.",
-          "ko": "선점형: RR, SRT, 다단계 큐, 다단계 피드백 큐. 운영체제가 CPU를 강제로 회수할 수 있다."
+          "en": "Preemptive :: RR, SRT, multilevel queue, multilevel feedback queue. The OS can reclaim the CPU at any time.",
+          "ko": "선점형 :: RR, SRT, 다단계 큐, 다단계 피드백 큐. 운영체제가 CPU를 강제로 회수할 수 있다."
         }
       ],
       "key": {
@@ -268,7 +275,21 @@
       },
       "metrics": {},
       "show": ["queue", "cpu", "done"],
-      "frames": [{"at": {"p2": ["done", 2], "p3": ["done", 1], "p1": ["done", 0]}}]
+      "flows": [
+        {"from": "queue", "to": "cpu", "color": "blue"},
+        {"from": "cpu", "to": "done", "color": "green"},
+        {"from": "cpu", "to": "queue", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["queue", 2.0], "t8_2": ["queue", 1.0]}},
+        {"at": {"t8_1": ["cpu", 0], "t8_2": ["queue", 1.0]}},
+        {"at": {"t8_1": ["done", 0], "t8_2": ["cpu", 0]}, "notes": {"done": {"en": "ran to the end", "ko": "끝까지 실행"}}},
+        {
+          "at": {"t8_1": ["done", 0], "t8_2": ["queue", 0]},
+          "notes": {"done": {"en": "ran to the end", "ko": "끝까지 실행"}, "queue": {"en": "time is up, taken back", "ko": "시간이 끝나 회수됨"}},
+          "labels": {"t8_2": {"en": "P2 (rest)", "ko": "P2 남은 일"}}
+        }
+      ]
     }
   ],
   "quiz": [

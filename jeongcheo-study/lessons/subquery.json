@@ -21,9 +21,19 @@
     {"id": "s3c", "label": "3000", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": "WHERE", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "HAVING", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s4c", "label": "FROM", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s4c", "label": "FROM", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n3_src", "label": "IN (1000, 3000)", "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {"id": "n4_src", "label": {"en": "Inner SELECT", "ko": "하위 질의"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t1", "label": "T1", "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "T1", "color": "orange"},
+    {"id": "t3_1", "label": {"en": "in the list?", "ko": "목록에 있나?"}, "color": "green"},
+    {"id": "t3_2", "label": {"en": "in the list?", "ko": "목록에 있나?"}, "color": "red"},
+    {"id": "t3_3", "label": {"en": "in the list?", "ko": "목록에 있나?"}, "color": "green"},
+    {"id": "t4_1", "label": "1000", "color": "orange"},
+    {"id": "t4_2", "label": "75", "color": "green"},
+    {"id": "t4_3", "label": {"en": "3 rows", "ko": "3행"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Unknown value", "ko": "모르는 값"},
@@ -83,11 +93,33 @@
       ],
       "key": "IN (1000, 3000)",
       "metrics": {"key": "IN"},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "s3a", "color": "green"},
+        {"from": "n3_src", "to": "s3b", "color": "red"},
+        {"from": "n3_src", "to": "s3c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "in", "ko": "있음"}}},
-        {"notes": {"s3a": {"en": "in", "ko": "있음"}, "s3b": {"en": "not in", "ko": "없음"}}},
-        {"notes": {"s3a": {"en": "in", "ko": "있음"}, "s3b": {"en": "not in", "ko": "없음"}, "s3c": {"en": "in", "ko": "있음"}}}
+        {"at": {"t3_1": ["n3_src", 0], "t3_2": ["n3_src", 1.0], "t3_3": ["n3_src", 2]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 1.0], "t3_3": ["n3_src", 2]},
+          "notes": {"s3a": {"en": "in", "ko": "있음"}},
+          "labels": {"t3_1": {"en": "name shown", "ko": "이름 출력"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["n3_src", 2]},
+          "notes": {"s3a": {"en": "in", "ko": "있음"}, "s3b": {"en": "not in", "ko": "없음"}},
+          "labels": {"t3_1": {"en": "name shown", "ko": "이름 출력"}, "t3_2": {"en": "skipped", "ko": "건너뜀"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
+          "notes": {"s3a": {"en": "in", "ko": "있음"}, "s3b": {"en": "not in", "ko": "없음"}, "s3c": {"en": "in", "ko": "있음"}},
+          "labels": {
+            "t3_1": {"en": "name shown", "ko": "이름 출력"},
+            "t3_2": {"en": "skipped", "ko": "건너뜀"},
+            "t3_3": {"en": "name shown", "ko": "이름 출력"}
+          }
+        }
       ]
     },
     {
@@ -106,12 +138,32 @@
       ],
       "key": {"en": "One: =, several: IN", "ko": "하나면 =, 여럿이면 IN"},
       "metrics": {"k": {"en": "position", "ko": "위치"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "blue"},
+        {"from": "n4_src", "to": "s4b", "color": "orange"},
+        {"from": "n4_src", "to": "s4c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "value", "ko": "값"}}},
-        {"notes": {"s4a": {"en": "value", "ko": "값"}, "s4b": {"en": "group value", "ko": "그룹 값"}}},
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
         {
-          "notes": {"s4a": {"en": "value", "ko": "값"}, "s4b": {"en": "group value", "ko": "그룹 값"}, "s4c": {"en": "table", "ko": "테이블"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": {"en": "value", "ko": "값"}},
+          "labels": {"t4_1": {"en": "No. = 1000", "ko": "학번 = 1000"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": {"en": "value", "ko": "값"}, "s4b": {"en": "group value", "ko": "그룹 값"}},
+          "labels": {"t4_1": {"en": "No. = 1000", "ko": "학번 = 1000"}, "t4_2": "AVG > 75"}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": {"en": "value", "ko": "값"}, "s4b": {"en": "group value", "ko": "그룹 값"}, "s4c": {"en": "table", "ko": "테이블"}},
+          "labels": {
+            "t4_1": {"en": "No. = 1000", "ko": "학번 = 1000"},
+            "t4_2": "AVG > 75",
+            "t4_3": {"en": "used as a table", "ko": "테이블처럼 사용"}
+          }
         }
       ]
     }

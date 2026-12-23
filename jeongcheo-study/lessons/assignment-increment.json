@@ -28,9 +28,17 @@
     {"id": "o1", "label": "f( )", "color": "blue", "x": -4, "y": 2},
     {"id": "o2", "label": "arr[ ]", "color": "green", "x": -1.2, "y": 2},
     {"id": "o3", "label": "s.age", "color": "orange", "x": 1.6, "y": 2},
-    {"id": "o4", "label": "p->age", "color": "purple", "x": 4.4, "y": 2}
+    {"id": "o4", "label": "p->age", "color": "purple", "x": 4.4, "y": 2},
+    {"id": "n6_back", "label": {"en": "Expression", "ko": "식"}, "color": "gray", "x": -4, "y": -1, "w": 9.4},
+    {"id": "n6_front", "label": {"en": "What you reach", "ko": "닿는 곳"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"},
+    {"id": "t6_1", "label": "f(3)", "color": "orange"},
+    {"id": "t6_2", "label": "arr[2]", "color": "orange"},
+    {"id": "t6_3", "label": "s.age", "color": "orange"},
+    {"id": "t6_4", "label": "p->age", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Assignment", "ko": "할당"},
@@ -107,7 +115,8 @@
           "en": "The conditional operator selects A if the condition is true and B if it is false. It is the only operator in C with three operands.",
           "ko": "조건 연산자는 조건이 참이면 A, 거짓이면 B를 고른다. C에서 피연산자가 세 개인 유일한 연산자이다."
         },
-        {"en": "max = a > b ? a : b; stores the larger value.", "ko": "max = a > b ? a : b;는 더 큰 값을 저장한다."}
+        {"en": "max = a > b ?", "ko": "max = a > b ?"},
+        {"en": "a  :: b; stores the larger value.", "ko": "a  :: b;는 더 큰 값을 저장한다."}
       ],
       "key": {"en": "A short if-else that gives a value", "ko": "값을 돌려주는 짧은 if-else"},
       "metrics": {},
@@ -143,25 +152,67 @@
       "kind": "recap",
       "title": {"en": "Call, index, member", "ko": "호출, 인덱스, 멤버"},
       "body": [
-        {"en": "( ) calls a function, and [ ] chooses an element of an array.", "ko": "( )는 함수를 호출하고, [ ]는 배열의 원소를 고른다."},
-        {
-          "en": ". reaches a member from a structure variable, and -> from a structure pointer.",
-          "ko": ".은 구조체 변수에서, ->는 구조체 포인터에서 멤버에 접근한다."
-        }
+        {"en": "( ) :: calls a function", "ko": "( ) :: 함수를 호출한다"},
+        {"en": "[ ] :: picks an element of an array", "ko": "[ ] :: 배열의 원소를 고른다"},
+        {"en": ". :: reaches a member from a structure variable", "ko": ". :: 구조체 변수에서 멤버에 접근한다"},
+        {"en": "-> :: reaches a member from a pointer to a structure", "ko": "-> :: 구조체 포인터에서 멤버에 접근한다"}
       ],
       "key": {"en": "p->age is (*p).age.", "ko": "p->age는 (*p).age와 같다"},
       "metrics": {},
-      "show": ["o1", "o2", "o3", "o4"],
+      "show": ["o1", "o2", "o3", "o4", "n6_back", "n6_front"],
+      "flows": [
+        {"from": "n6_back", "to": "o1", "color": "blue"},
+        {"from": "o1", "to": "n6_front", "color": "blue"},
+        {"from": "n6_back", "to": "o2", "color": "green"},
+        {"from": "o2", "to": "n6_front", "color": "green"},
+        {"from": "n6_back", "to": "o3", "color": "orange"},
+        {"from": "o3", "to": "n6_front", "color": "orange"},
+        {"from": "n6_back", "to": "o4", "color": "purple"},
+        {"from": "o4", "to": "n6_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"o1": {"en": "call", "ko": "호출"}}},
-        {"notes": {"o1": {"en": "call", "ko": "호출"}, "o2": {"en": "element", "ko": "원소"}}},
-        {"notes": {"o1": {"en": "call", "ko": "호출"}, "o2": {"en": "element", "ko": "원소"}, "o3": {"en": "variable", "ko": "변수"}}},
+        {"at": {"t6_1": ["n6_back", 0], "t6_2": ["n6_back", 2.8], "t6_3": ["n6_back", 5.6], "t6_4": ["n6_back", 8.4]}},
         {
+          "at": {"t6_1": ["o1", 0], "t6_2": ["n6_back", 2.8], "t6_3": ["n6_back", 5.6], "t6_4": ["n6_back", 8.4]},
+          "notes": {"o1": {"en": "call", "ko": "호출"}}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["o2", 0], "t6_3": ["n6_back", 5.6], "t6_4": ["n6_back", 8.4]},
+          "notes": {"o1": {"en": "call", "ko": "호출"}, "o2": {"en": "element", "ko": "원소"}},
+          "labels": {"t6_1": {"en": "runs f", "ko": "함수 실행"}}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.8], "t6_3": ["o3", 0], "t6_4": ["n6_back", 8.4]},
+          "notes": {"o1": {"en": "call", "ko": "호출"}, "o2": {"en": "element", "ko": "원소"}, "o3": {"en": "variable", "ko": "변수"}},
+          "labels": {"t6_1": {"en": "runs f", "ko": "함수 실행"}, "t6_2": {"en": "3rd element", "ko": "3번째 원소"}}
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.8], "t6_3": ["n6_front", 5.6], "t6_4": ["o4", 0]},
           "notes": {
             "o1": {"en": "call", "ko": "호출"},
             "o2": {"en": "element", "ko": "원소"},
             "o3": {"en": "variable", "ko": "변수"},
             "o4": {"en": "pointer", "ko": "포인터"}
+          },
+          "labels": {
+            "t6_1": {"en": "runs f", "ko": "함수 실행"},
+            "t6_2": {"en": "3rd element", "ko": "3번째 원소"},
+            "t6_3": {"en": "member", "ko": "멤버"}
+          }
+        },
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_front", 2.8], "t6_3": ["n6_front", 5.6], "t6_4": ["n6_front", 8.4]},
+          "notes": {
+            "o1": {"en": "call", "ko": "호출"},
+            "o2": {"en": "element", "ko": "원소"},
+            "o3": {"en": "variable", "ko": "변수"},
+            "o4": {"en": "pointer", "ko": "포인터"}
+          },
+          "labels": {
+            "t6_1": {"en": "runs f", "ko": "함수 실행"},
+            "t6_2": {"en": "3rd element", "ko": "3번째 원소"},
+            "t6_3": {"en": "member", "ko": "멤버"},
+            "t6_4": {"en": "member", "ko": "멤버"}
           }
         }
       ]

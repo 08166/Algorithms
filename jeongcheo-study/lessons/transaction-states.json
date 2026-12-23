@@ -22,15 +22,20 @@
     {"id": "s4a", "label": "123", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": {"en": "Transaction", "ko": "트랜잭션"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "456", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Atomicity", "ko": "원자성"}, "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Isolation", "ko": "격리성"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Durability", "ko": "영속성"}, "color": "purple", "x": 3.8, "y": 1.5}
+    {"id": "s5a", "label": {"en": "Atomicity", "ko": "원자성"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": {"en": "Consistency", "ko": "일관성"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Isolation", "ko": "격리성"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Durability", "ko": "영속성"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n5_src", "label": {"en": "Send 30: A → B", "ko": "30 송금: A → B"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": "A", "color": "orange"},
     {"id": "t2", "label": "T1", "color": "orange"},
-    {"id": "t3", "label": "1000", "color": "orange"}
+    {"id": "t3", "label": "1000", "color": "orange"},
+    {"id": "t5_1", "label": {"en": "stops half way", "ko": "중간에 멈춤"}, "color": "red"},
+    {"id": "t5_2", "label": "A 70, B 80", "color": "green"},
+    {"id": "t5_3", "label": {"en": "another one", "ko": "다른 송금"}, "color": "blue"},
+    {"id": "t5_4", "label": {"en": "power cut", "ko": "정전"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -43,8 +48,8 @@
           "ko": "트랜잭션은 전부 반영되거나 전부 폐기되는 하나의 논리적 작업 단위이다. 계좌 이체, 주문 처리, 재고 차감이 그 예이다."
         },
         {
-          "en": "Points on a card: read(A) → A = A + 20 → write(A) → COMMIT.",
-          "ko": "카드 적립: read(A) → A = A + 20 → write(A) → COMMIT"
+          "en": "Points on a card :: read(A) → A = A + 20 → write(A) → COMMIT.",
+          "ko": "카드 적립 :: read(A) → A = A + 20 → write(A) → COMMIT"
         }
       ],
       "key": {"en": "read → calculate → write → COMMIT", "ko": "읽기 → 계산 → 쓰기 → COMMIT"},
@@ -131,33 +136,61 @@
       "title": {"en": "Four promises", "ko": "네 가지 약속"},
       "body": [
         {
-          "en": "Atomicity: all or nothing. Consistency: integrity and constraints are kept before and after, so the total does not change.",
-          "ko": "원자성은 전부 아니면 전무이다. 일관성은 전후로 무결성과 제약조건이 유지되어 전체 합계가 변하지 않는 것이다."
+          "en": "Atomicity is all or nothing. Consistency means integrity and constraints hold before and after. In a transfer, for example, the total of the two accounts stays the same.",
+          "ko": "원자성은 전부 아니면 전무이다. 일관성은 전후로 무결성과 제약조건이 유지되는 것이다. 계좌 이체라면 두 계좌의 합계가 그대로이다."
         },
         {
           "en": "Isolation: transactions running at the same time do not interfere. Durability: committed results survive failures thanks to logs and checkpoints.",
-          "ko": "격리성(고립성)은 동시에 실행되어도 서로 간섭하지 않는 것이다. 영속성은 로그와 체크포인트 덕분에 COMMIT된 결과가 장애에도 남는 것이다."
+          "ko": "격리성(독립성, 고립성)은 동시에 실행되어도 서로 간섭하지 않는 것이다. 영속성(지속성)은 로그와 체크포인트 덕분에 COMMIT된 결과가 장애에도 남는 것이다."
         }
       ],
       "key": {"en": "Atomicity, Consistency, Isolation, Durability", "ko": "원자성, 일관성, 격리성, 영속성"},
       "metrics": {"key": "ACID"},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "orange"},
+        {"from": "n5_src", "to": "s5d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "all or none", "ko": "전부 또는 전무"}}},
-        {"notes": {"s5a": {"en": "all or none", "ko": "전부 또는 전무"}, "s5b": {"en": "rules kept", "ko": "규칙 유지"}}},
+        {"at": {"t5_1": ["n5_src", -0.45], "t5_2": ["n5_src", 0.45], "t5_3": ["n5_src", 1.55], "t5_4": ["n5_src", 2.45]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0.45], "t5_3": ["n5_src", 1.55], "t5_4": ["n5_src", 2.45]},
+          "notes": {"s5a": {"en": "all or none", "ko": "전부 또는 전무"}},
+          "labels": {"t5_1": {"en": "all undone", "ko": "모두 취소"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 1.55], "t5_4": ["n5_src", 2.45]},
+          "notes": {"s5a": {"en": "all or none", "ko": "전부 또는 전무"}, "s5b": {"en": "rules kept", "ko": "규칙 유지"}},
+          "labels": {"t5_1": {"en": "all undone", "ko": "모두 취소"}, "t5_2": {"en": "total still 150", "ko": "합계 그대로 150"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 2.45]},
           "notes": {
             "s5a": {"en": "all or none", "ko": "전부 또는 전무"},
             "s5b": {"en": "rules kept", "ko": "규칙 유지"},
             "s5c": {"en": "no interference", "ko": "간섭 없음"}
+          },
+          "labels": {
+            "t5_1": {"en": "all undone", "ko": "모두 취소"},
+            "t5_2": {"en": "total still 150", "ko": "합계 그대로 150"},
+            "t5_3": {"en": "cannot see it", "ko": "중간값을 못 봄"}
           }
         },
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "all or none", "ko": "전부 또는 전무"},
             "s5b": {"en": "rules kept", "ko": "규칙 유지"},
             "s5c": {"en": "no interference", "ko": "간섭 없음"},
             "s5d": {"en": "permanent", "ko": "영구 보존"}
+          },
+          "labels": {
+            "t5_1": {"en": "all undone", "ko": "모두 취소"},
+            "t5_2": {"en": "total still 150", "ko": "합계 그대로 150"},
+            "t5_3": {"en": "cannot see it", "ko": "중간값을 못 봄"},
+            "t5_4": {"en": "70, 80 remain", "ko": "70, 80 남음"}
           }
         }
       ]

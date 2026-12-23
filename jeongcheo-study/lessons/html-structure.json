@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": "<p>", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s1b", "label": "Hello", "color": "gray", "x": 0, "y": 1.8},
-    {"id": "s1c", "label": "</p>", "color": "orange", "x": 3.2, "y": 1.8},
+    {"id": "s1a", "label": "<p>", "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s1b", "label": "Hello", "color": "gray", "x": 0.0, "y": 2},
+    {"id": "s1c", "label": "</p>", "color": "orange", "x": 2.6, "y": 2},
     {"id": "s2a", "label": "<html>", "color": "purple", "x": 0, "y": 0},
     {"id": "s2b", "label": "<head>", "color": "blue", "x": 3.4, "y": 0},
     {"id": "s2c", "label": "<body>", "color": "green", "x": 0, "y": 3.4},
@@ -27,9 +27,29 @@
     {"id": "s5b", "label": "<br>", "color": "orange", "x": -2.4, "y": 2},
     {"id": "s5c", "label": "<hr>", "color": "gray", "x": 0.4, "y": 2},
     {"id": "s5d", "label": "<div>", "color": "purple", "x": 3.2, "y": 2},
-    {"id": "s5e", "label": "<center>", "color": "red", "x": 6, "y": 2}
+    {"id": "s5e", "label": "<center>", "color": "red", "x": 6, "y": 2},
+    {"id": "n1_b", "label": {"en": "Browser", "ko": "브라우저"}, "color": "green", "x": 0.0, "y": 6.4},
+    {"id": "n3_src", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_back", "label": "<head>", "color": "gray", "x": -5.2, "y": -1, "w": 12.2},
+    {"id": "n4_front", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2},
+    {"id": "n5_front", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "read", "ko": "해석"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "read", "ko": "해석"}, "color": "orange"},
+    {"id": "t1_1", "label": "<p>Hello</p>", "color": "orange"},
+    {"id": "t3_1", "label": {"en": "page", "ko": "페이지"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "page", "ko": "페이지"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "My shop", "ko": "내 가게"}, "color": "orange"},
+    {"id": "t4_2", "label": "UTF-8", "color": "green"},
+    {"id": "t4_3", "label": "p { color: red }", "color": "blue"},
+    {"id": "t4_4", "label": "a.css", "color": "purple"},
+    {"id": "t4_5", "label": "a.js", "color": "red"},
+    {"id": "t5_1", "label": {"en": "text", "ko": "글"}, "color": "orange"},
+    {"id": "t5_2", "label": "A, B", "color": "green"},
+    {"id": "t5_3", "label": {"en": "line", "ko": "선"}, "color": "gray"},
+    {"id": "t5_4", "label": {"en": "menu", "ko": "메뉴"}, "color": "blue"},
+    {"id": "t5_5", "label": {"en": "text", "ko": "글"}, "color": "purple"}
+  ],
   "steps": [
     {
       "short": "HTML",
@@ -47,11 +67,26 @@
       ],
       "key": "<p>Hello</p>",
       "metrics": {"key": {"en": "Tag", "ko": "태그"}},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_b"],
+      "flows": [
+        {"from": "s1a", "to": "s1b", "color": "blue"},
+        {"from": "s1b", "to": "s1c", "color": "orange"},
+        {"from": "s1c", "to": "n1_b", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "start", "ko": "시작"}}},
-        {"notes": {"s1a": {"en": "start", "ko": "시작"}, "s1b": {"en": "content", "ko": "내용"}}},
-        {"notes": {"s1a": {"en": "start", "ko": "시작"}, "s1b": {"en": "content", "ko": "내용"}, "s1c": {"en": "end", "ko": "종료"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "content", "ko": "내용"}}},
+        {"at": {"t1_1": ["s1c", 0]}, "notes": {"s1b": {"en": "content", "ko": "내용"}, "s1c": {"en": "end", "ko": "종료"}}},
+        {
+          "at": {"t1_1": ["n1_b", 0]},
+          "notes": {
+            "s1b": {"en": "content", "ko": "내용"},
+            "s1c": {"en": "end", "ko": "종료"},
+            "n1_b": {"en": "a paragraph", "ko": "문단 하나"},
+            "s1a": {"en": "start", "ko": "시작"}
+          },
+          "labels": {"t1_1": "Hello"}
+        }
       ]
     },
     {
@@ -95,10 +130,20 @@
       ],
       "key": {"en": "First line of the document", "ko": "문서의 첫 줄"},
       "metrics": {"key": "<!DOCTYPE html>"},
-      "show": ["s3a", "s3b"],
+      "show": ["s3a", "s3b", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "s3a", "color": "green"}, {"from": "n3_src", "to": "s3b", "color": "red"}],
       "frames": [
-        {"notes": {"s3a": {"en": "standard", "ko": "표준 모드"}}},
-        {"notes": {"s3a": {"en": "standard", "ko": "표준 모드"}, "s3b": {"en": "quirks", "ko": "호환 모드"}}}
+        {"at": {"t3_1": ["n3_src", 0], "t3_2": ["n3_src", 0]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0]},
+          "notes": {"s3a": {"en": "standard", "ko": "표준 모드"}},
+          "labels": {"t3_1": {"en": "as HTML5", "ko": "HTML5대로"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]},
+          "notes": {"s3a": {"en": "standard", "ko": "표준 모드"}, "s3b": {"en": "quirks", "ko": "호환 모드"}},
+          "labels": {"t3_1": {"en": "as HTML5", "ko": "HTML5대로"}, "t3_2": {"en": "layout differs", "ko": "모양이 달라짐"}}
+        }
       ]
     },
     {
@@ -117,12 +162,67 @@
       ],
       "key": {"en": "<h1> belongs in body, not head", "ko": "<h1>은 head가 아니라 body에 쓴다"},
       "metrics": {"key": "meta, link"},
-      "show": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "s4e", "n4_back", "n4_front"],
+      "flows": [
+        {"from": "n4_back", "to": "s4a", "color": "blue"},
+        {"from": "s4a", "to": "n4_front", "color": "blue"},
+        {"from": "n4_back", "to": "s4b", "color": "purple"},
+        {"from": "s4b", "to": "n4_front", "color": "purple"},
+        {"from": "n4_back", "to": "s4c", "color": "green"},
+        {"from": "s4c", "to": "n4_front", "color": "green"},
+        {"from": "n4_back", "to": "s4d", "color": "green"},
+        {"from": "s4d", "to": "n4_front", "color": "green"},
+        {"from": "n4_back", "to": "s4e", "color": "orange"},
+        {"from": "s4e", "to": "n4_front", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}}},
-        {"notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}, "s4b": "charset"}},
-        {"notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}, "s4b": "charset", "s4c": {"en": "inner CSS", "ko": "내부 CSS"}}},
         {
+          "at": {
+            "t4_1": ["n4_back", 0],
+            "t4_2": ["n4_back", 2.8000000000000003],
+            "t4_3": ["n4_back", 5.6000000000000005],
+            "t4_4": ["n4_back", 8.4],
+            "t4_5": ["n4_back", 11.2]
+          }
+        },
+        {
+          "at": {
+            "t4_1": ["s4a", 0],
+            "t4_2": ["n4_back", 2.8000000000000003],
+            "t4_3": ["n4_back", 5.6000000000000005],
+            "t4_4": ["n4_back", 8.4],
+            "t4_5": ["n4_back", 11.2]
+          },
+          "notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}}
+        },
+        {
+          "at": {
+            "t4_1": ["n4_front", 0],
+            "t4_2": ["s4b", 0],
+            "t4_3": ["n4_back", 5.6000000000000005],
+            "t4_4": ["n4_back", 8.4],
+            "t4_5": ["n4_back", 11.2]
+          },
+          "notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}, "s4b": "charset"}
+        },
+        {
+          "at": {
+            "t4_1": ["n4_front", 0],
+            "t4_2": ["n4_front", 2.8000000000000003],
+            "t4_3": ["s4c", 0],
+            "t4_4": ["n4_back", 8.4],
+            "t4_5": ["n4_back", 11.2]
+          },
+          "notes": {"s4a": {"en": "tab title", "ko": "탭 제목"}, "s4b": "charset", "s4c": {"en": "inner CSS", "ko": "내부 CSS"}}
+        },
+        {
+          "at": {
+            "t4_1": ["n4_front", 0],
+            "t4_2": ["n4_front", 2.8000000000000003],
+            "t4_3": ["n4_front", 5.6000000000000005],
+            "t4_4": ["s4d", 0],
+            "t4_5": ["n4_back", 11.2]
+          },
           "notes": {
             "s4a": {"en": "tab title", "ko": "탭 제목"},
             "s4b": "charset",
@@ -131,6 +231,29 @@
           }
         },
         {
+          "at": {
+            "t4_1": ["n4_front", 0],
+            "t4_2": ["n4_front", 2.8000000000000003],
+            "t4_3": ["n4_front", 5.6000000000000005],
+            "t4_4": ["n4_front", 8.4],
+            "t4_5": ["s4e", 0]
+          },
+          "notes": {
+            "s4a": {"en": "tab title", "ko": "탭 제목"},
+            "s4b": "charset",
+            "s4c": {"en": "inner CSS", "ko": "내부 CSS"},
+            "s4d": {"en": "outer CSS", "ko": "외부 CSS"},
+            "s4e": "JS"
+          }
+        },
+        {
+          "at": {
+            "t4_1": ["n4_front", 0],
+            "t4_2": ["n4_front", 2.8000000000000003],
+            "t4_3": ["n4_front", 5.6000000000000005],
+            "t4_4": ["n4_front", 8.4],
+            "t4_5": ["n4_front", 11.2]
+          },
           "notes": {
             "s4a": {"en": "tab title", "ko": "탭 제목"},
             "s4b": "charset",
@@ -157,29 +280,66 @@
       ],
       "key": {"en": "Appearance moved to CSS", "ko": "모양 지정은 CSS로 옮겨 갔다"},
       "metrics": {"key": "<p>, <br>, <div>"},
-      "show": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "s5e", "n5_front"],
+      "flows": [
+        {"from": "s5a", "to": "n5_front", "color": "blue"},
+        {"from": "s5b", "to": "n5_front", "color": "orange"},
+        {"from": "s5c", "to": "n5_front", "color": "gray"},
+        {"from": "s5d", "to": "n5_front", "color": "purple"},
+        {"from": "s5e", "to": "n5_front", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "paragraph", "ko": "문단"}}},
-        {"notes": {"s5a": {"en": "paragraph", "ko": "문단"}, "s5b": {"en": "line break", "ko": "줄바꿈"}}},
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0], "t5_5": ["s5e", 0]}},
         {
-          "notes": {"s5a": {"en": "paragraph", "ko": "문단"}, "s5b": {"en": "line break", "ko": "줄바꿈"}, "s5c": {"en": "line", "ko": "수평선"}}
+          "at": {"t5_1": ["n5_front", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0], "t5_5": ["s5e", 0]},
+          "labels": {"t5_1": {"en": "paragraph", "ko": "문단"}}
         },
         {
-          "notes": {
-            "s5a": {"en": "paragraph", "ko": "문단"},
-            "s5b": {"en": "line break", "ko": "줄바꿈"},
-            "s5c": {"en": "line", "ko": "수평선"},
-            "s5d": {"en": "area", "ko": "구역"}
-          }
+          "at": {
+            "t5_1": ["n5_front", 0],
+            "t5_2": ["n5_front", 2.8000000000000003],
+            "t5_3": ["s5c", 0],
+            "t5_4": ["s5d", 0],
+            "t5_5": ["s5e", 0]
+          },
+          "labels": {"t5_1": {"en": "paragraph", "ko": "문단"}, "t5_2": "A ↵ B"}
         },
         {
+          "at": {
+            "t5_1": ["n5_front", 0],
+            "t5_2": ["n5_front", 2.8000000000000003],
+            "t5_3": ["n5_front", 5.6000000000000005],
+            "t5_4": ["s5d", 0],
+            "t5_5": ["s5e", 0]
+          },
+          "labels": {"t5_1": {"en": "paragraph", "ko": "문단"}, "t5_2": "A ↵ B", "t5_3": "────"}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_front", 0],
+            "t5_2": ["n5_front", 2.8000000000000003],
+            "t5_3": ["n5_front", 5.6000000000000005],
+            "t5_4": ["n5_front", 8.4],
+            "t5_5": ["s5e", 0]
+          },
+          "labels": {"t5_1": {"en": "paragraph", "ko": "문단"}, "t5_2": "A ↵ B", "t5_3": "────", "t5_4": {"en": "[ menu ]", "ko": "[ 메뉴 ]"}}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_front", 0],
+            "t5_2": ["n5_front", 2.8000000000000003],
+            "t5_3": ["n5_front", 5.6000000000000005],
+            "t5_4": ["n5_front", 8.4],
+            "t5_5": ["n5_front", 11.2]
+          },
           "notes": {
             "s5a": {"en": "paragraph", "ko": "문단"},
             "s5b": {"en": "line break", "ko": "줄바꿈"},
             "s5c": {"en": "line", "ko": "수평선"},
             "s5d": {"en": "area", "ko": "구역"},
             "s5e": {"en": "use CSS", "ko": "CSS로 대체"}
-          }
+          },
+          "labels": {"t5_1": {"en": "paragraph", "ko": "문단"}, "t5_2": "A ↵ B", "t5_3": "────", "t5_4": {"en": "[ menu ]", "ko": "[ 메뉴 ]"}}
         }
       ]
     }

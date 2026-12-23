@@ -21,18 +21,31 @@
     {"id": "s3a", "label": {"en": "User", "ko": "사용자"}, "color": "blue", "x": 0, "y": 0},
     {"id": "s3b", "label": "Active", "color": "red", "x": 3.4, "y": 0},
     {"id": "s3c", "label": "Standby", "color": "green", "x": 0, "y": 3.4},
-    {"id": "s4a", "label": "MTBF", "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "s4b", "label": "MTTR", "color": "red", "x": 0, "y": 1.8},
-    {"id": "s4c", "label": {"en": "Availability", "ko": "가용성"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s4a", "label": "MTBF", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s4b", "label": "MTTR", "color": "red", "x": 1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Availability", "ko": "가용성"}, "color": "blue", "x": 0.0, "y": 5.0},
     {"id": "s5a", "label": {"en": "Redundancy", "ko": "이중화"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Clustering", "ko": "클러스터링"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Balancing", "ko": "로드밸런싱"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "label": "Active", "color": "green", "x": -3, "y": 1.5},
-    {"id": "s6b", "label": "Active", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s6c", "label": "Active", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "s6d", "label": "Standby", "color": "gray", "x": 3.8, "y": 1.5}
+    {"id": "s6a", "label": "Active", "color": "green", "x": -3.9, "y": 2},
+    {"id": "s6b", "label": "Active", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": "Active", "color": "blue", "x": 1.3, "y": 2},
+    {"id": "s6d", "label": "Standby", "color": "gray", "x": 3.9, "y": 2},
+    {"id": "n5_src", "label": {"en": "Users", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Requests", "ko": "요청"}, "color": "gray", "x": 0.0, "y": -1}
   ],
-  "tokens": [{"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t4_1", "label": "99", "color": "orange"},
+    {"id": "t4_2", "label": "99 + 1", "color": "red"},
+    {"id": "t5_1", "label": {"en": "1 server fails", "ko": "1대 고장"}, "color": "red"},
+    {"id": "t5_2", "label": {"en": "3 servers", "ko": "서버 3대"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "300 requests", "ko": "요청 300개"}, "color": "blue"},
+    {"id": "t6_1", "label": "100", "color": "orange"},
+    {"id": "t6_2", "label": "100", "color": "green"},
+    {"id": "t6_3", "label": "200", "color": "blue"},
+    {"id": "t6_4", "label": {"en": "waiting", "ko": "기다림"}, "color": "gray"}
+  ],
   "steps": [
     {
       "short": {"en": "Clustering", "ko": "클러스터링"},
@@ -129,10 +142,15 @@
       "key": "99 ÷ (99 + 1) = 99%",
       "metrics": {"key": {"en": "Availability", "ko": "가용성"}},
       "show": ["s4a", "s4b", "s4c"],
+      "flows": [{"from": "s4a", "to": "s4c", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "blue"}],
       "frames": [
-        {"notes": {"s4a": {"en": "99 h", "ko": "99시간"}}},
-        {"notes": {"s4a": {"en": "99 h", "ko": "99시간"}, "s4b": {"en": "1 h", "ko": "1시간"}}},
-        {"notes": {"s4a": {"en": "99 h", "ko": "99시간"}, "s4b": {"en": "1 h", "ko": "1시간"}, "s4c": "99 %"}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]}},
+        {"at": {"t4_1": ["s4c", 0], "t4_2": ["s4b", 0]}, "notes": {"s4c": "99 %"}},
+        {
+          "at": {"t4_2": ["s4c", 0]},
+          "notes": {"s4c": "99 %", "s4a": {"en": "99 h", "ko": "99시간"}, "s4b": {"en": "1 h", "ko": "1시간"}},
+          "labels": {"t4_2": "99 / 100"}
+        }
       ]
     },
     {
@@ -148,12 +166,32 @@
       ],
       "key": {"en": "Spare, tie, spread", "ko": "여분, 묶기, 나누기"},
       "metrics": {"key": "HA"},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "purple"},
+        {"from": "n5_src", "to": "s5c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "spare", "ko": "여분"}}},
-        {"notes": {"s5a": {"en": "spare", "ko": "여분"}, "s5b": {"en": "as one", "ko": "하나처럼"}}},
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
         {
-          "notes": {"s5a": {"en": "spare", "ko": "여분"}, "s5b": {"en": "as one", "ko": "하나처럼"}, "s5c": {"en": "spread", "ko": "부하 분산"}}
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "spare", "ko": "여분"}},
+          "labels": {"t5_1": {"en": "spare takes over", "ko": "예비가 대신함"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "spare", "ko": "여분"}, "s5b": {"en": "as one", "ko": "하나처럼"}},
+          "labels": {"t5_1": {"en": "spare takes over", "ko": "예비가 대신함"}, "t5_2": {"en": "act as one", "ko": "하나로 동작"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": {"en": "spare", "ko": "여분"}, "s5b": {"en": "as one", "ko": "하나처럼"}, "s5c": {"en": "spread", "ko": "부하 분산"}},
+          "labels": {
+            "t5_1": {"en": "spare takes over", "ko": "예비가 대신함"},
+            "t5_2": {"en": "act as one", "ko": "하나로 동작"},
+            "t5_3": {"en": "100 each", "ko": "100개씩"}
+          }
         }
       ]
     },
@@ -173,24 +211,28 @@
       ],
       "key": {"en": "AA: performance. AS: stability.", "ko": "AA는 성능, AS는 안정성"},
       "metrics": {"k": {"en": "mode", "ko": "방식"}},
-      "show": ["s6a", "s6b", "s6c", "s6d"],
+      "show": ["s6a", "s6b", "s6c", "s6d", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "s6a", "color": "green"},
+        {"from": "n6_src", "to": "s6b", "color": "green"},
+        {"from": "n6_src", "to": "s6c", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"s6a": {"en": "AA: works", "ko": "AA: 동작"}}},
-        {"notes": {"s6a": {"en": "AA: works", "ko": "AA: 동작"}, "s6b": {"en": "AA: works", "ko": "AA: 동작"}}},
+        {"at": {"t6_1": ["n6_src", -0.45], "t6_2": ["n6_src", -0.45], "t6_3": ["n6_src", 0.45]}},
         {
-          "notes": {
-            "s6a": {"en": "AA: works", "ko": "AA: 동작"},
-            "s6b": {"en": "AA: works", "ko": "AA: 동작"},
-            "s6c": {"en": "AS: works", "ko": "AS: 동작"}
-          }
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["n6_src", 0.45]},
+          "notes": {"s6a": {"en": "AA: works", "ko": "AA: 동작"}, "s6b": {"en": "AA: works", "ko": "AA: 동작"}},
+          "labels": {"t6_1": {"en": "works", "ko": "처리"}, "t6_2": {"en": "works", "ko": "처리"}}
         },
         {
+          "at": {"t6_1": ["s6a", 0], "t6_2": ["s6b", 0], "t6_3": ["s6c", 0], "t6_4": ["s6d", 0]},
           "notes": {
             "s6a": {"en": "AA: works", "ko": "AA: 동작"},
             "s6b": {"en": "AA: works", "ko": "AA: 동작"},
             "s6c": {"en": "AS: works", "ko": "AS: 동작"},
             "s6d": {"en": "AS: waits", "ko": "AS: 대기"}
-          }
+          },
+          "labels": {"t6_1": {"en": "works", "ko": "처리"}, "t6_2": {"en": "works", "ko": "처리"}, "t6_3": {"en": "works alone", "ko": "혼자 처리"}}
         }
       ]
     }

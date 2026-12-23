@@ -16,28 +16,36 @@
     {"id": "s2a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Middleware", "ko": "미들웨어"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "Middleware", "ko": "미들웨어"}, "color": "purple", "x": -2.4, "y": 1.8},
-    {"id": "s3b", "label": {"en": "Solution", "ko": "솔루션"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s3a", "label": {"en": "Middleware", "ko": "미들웨어"}, "color": "purple", "x": -1.3, "y": 2},
+    {"id": "s3b", "label": {"en": "Solution", "ko": "솔루션"}, "color": "green", "x": 1.3, "y": 2},
     {"id": "s4a", "label": {"en": "Application", "ko": "애플리케이션"}, "color": "blue", "x": 0, "y": 0},
     {"id": "s4b", "label": "ODBC, JDBC", "color": "purple", "x": 0.5, "y": 3.5},
     {"id": "s4c", "label": "Oracle", "color": "orange", "x": 3.5, "y": 0.5},
     {"id": "s4d", "label": "MySQL", "color": "green", "x": 0.5, "y": 7},
-    {"id": "s5a", "label": "ADO, DAO", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": "OLE DB", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": "DRDA", "color": "purple", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": "IDAPI", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": "ADO, DAO", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": "OLE DB", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": "DRDA", "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": "IDAPI", "color": "orange", "x": 3.9, "y": 2},
     {"id": "s6a", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "RPC", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s6c", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s7a", "label": {"en": "Sender", "ko": "송신"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Queue", "ko": "메시지 큐"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Receiver", "ko": "수신"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n3_a", "label": {"en": "Order app", "ko": "주문 앱"}, "color": "gray", "x": -4.2, "y": 2.0},
+    {"id": "n3_b", "label": {"en": "Stock app", "ko": "재고 앱"}, "color": "gray", "x": 4.2, "y": 2.0},
+    {"id": "n5_src", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t2", "label": "SQL", "color": "orange"},
     {"id": "t3", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "message", "ko": "메시지"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
+    {"id": "t5_1", "label": "SELECT", "color": "orange"},
+    {"id": "t5_2", "label": "SELECT", "color": "green"},
+    {"id": "t5_3", "label": "SELECT", "color": "blue"},
+    {"id": "t5_4", "label": "SELECT", "color": "purple"}
   ],
   "steps": [
     {
@@ -101,10 +109,24 @@
       ],
       "key": {"en": "Role vs. product", "ko": "역할과 제품"},
       "metrics": {"key": {"en": "Solution", "ko": "솔루션"}},
-      "show": ["s3a", "s3b"],
+      "show": ["s3a", "s3b", "n3_a", "n3_b"],
+      "flows": [
+        {"from": "n3_a", "to": "s3a", "color": "purple"},
+        {"from": "s3a", "to": "s3b", "color": "green"},
+        {"from": "s3b", "to": "n3_b", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "role", "ko": "역할"}}},
-        {"notes": {"s3a": {"en": "role", "ko": "역할"}, "s3b": {"en": "product", "ko": "제품"}}}
+        {"at": {"t3_1": ["n3_a", 0]}},
+        {"at": {"t3_1": ["s3a", 0]}, "notes": {"s3a": {"en": "carries data", "ko": "데이터를 나름"}}},
+        {
+          "at": {"t3_1": ["s3b", 0]},
+          "notes": {"s3a": {"en": "carries data", "ko": "데이터를 나름"}, "s3b": {"en": "carries it in practice", "ko": "실제로 나르는 제품"}},
+          "labels": {"t3_1": "Tuxedo, Kafka"}
+        },
+        {
+          "at": {"t3_1": ["n3_b", 0]},
+          "notes": {"s3a": {"en": "carries data", "ko": "데이터를 나름"}, "s3b": {"en": "carries it in practice", "ko": "실제로 나르는 제품"}}
+        }
       ]
     },
     {
@@ -150,17 +172,47 @@
       ],
       "key": "DRDA = IBM",
       "metrics": {"k": {"en": "feature", "ko": "특징"}},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "purple"},
+        {"from": "n5_src", "to": "s5d", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"s5a": "Microsoft"}},
-        {"notes": {"s5a": "Microsoft", "s5b": {"en": "many sources", "ko": "다양한 원본"}}},
-        {"notes": {"s5a": "Microsoft", "s5b": {"en": "many sources", "ko": "다양한 원본"}, "s5c": "IBM"}},
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0]},
+          "notes": {"s5a": "Microsoft"},
+          "labels": {"t5_1": {"en": "Windows DB", "ko": "윈도우 DB"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0], "t5_4": ["n5_src", 0]},
+          "notes": {"s5a": "Microsoft", "s5b": {"en": "many sources", "ko": "다양한 원본"}},
+          "labels": {"t5_1": {"en": "Windows DB", "ko": "윈도우 DB"}, "t5_2": {"en": "Excel", "ko": "스프레드시트"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 0]},
+          "notes": {"s5a": "Microsoft", "s5b": {"en": "many sources", "ko": "다양한 원본"}, "s5c": "IBM"},
+          "labels": {
+            "t5_1": {"en": "Windows DB", "ko": "윈도우 DB"},
+            "t5_2": {"en": "Excel", "ko": "스프레드시트"},
+            "t5_3": {"en": "IBM DB", "ko": "IBM DB"}
+          }
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": "Microsoft",
             "s5b": {"en": "many sources", "ko": "다양한 원본"},
             "s5c": "IBM",
             "s5d": {"en": "integrated", "ko": "통합"}
+          },
+          "labels": {
+            "t5_1": {"en": "Windows DB", "ko": "윈도우 DB"},
+            "t5_2": {"en": "Excel", "ko": "스프레드시트"},
+            "t5_3": {"en": "IBM DB", "ko": "IBM DB"},
+            "t5_4": {"en": "many DBs", "ko": "여러 DB"}
           }
         }
       ]
@@ -206,8 +258,8 @@
           "ko": "MOM(메시지 지향 미들웨어)은 메시지 기반의 비동기 전달을 보장한다. 받는 쪽이 바쁘거나 꺼져 있어도 된다."
         },
         {
-          "en": "It is used to synchronize data between different distributed databases. Oracle MQ, JMS, and MSMQ are examples.",
-          "ko": "이기종 분산 DB의 데이터 동기화에 쓰인다. Oracle MQ, JMS, MSMQ가 그 예이다."
+          "en": "It is used to synchronize data between different distributed databases. IBM MQ, Oracle AQ (Advanced Queuing), JMS, and MSMQ are examples. Exam material may call the Oracle product Oracle MQ.",
+          "ko": "이기종 분산 DB의 데이터 동기화에 쓰인다. IBM MQ, Oracle AQ(Advanced Queuing), JMS, MSMQ가 그 예이다. 시험에는 Oracle MQ라는 이름으로 나오기도 한다."
         }
       ],
       "key": {"en": "RPC waits, MOM leaves it", "ko": "RPC는 기다리고, MOM은 맡긴다"},

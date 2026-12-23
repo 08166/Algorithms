@@ -16,13 +16,13 @@
     {"id": "s2a", "label": {"en": "Format", "ko": "레코드 양식"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Clustering", "ko": "레코드 집중"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s2c", "label": {"en": "Path", "ko": "접근 경로"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s3a", "label": {"en": "Student rec.", "ko": "학생 레코드"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s3b", "label": {"en": "Course rec.", "ko": "과목 레코드"}, "color": "green", "x": 0, "y": 1.8},
-    {"id": "s3c", "label": {"en": "Physical DB", "ko": "물리적 DB"}, "color": "gray", "x": 3.2, "y": 1.8},
-    {"id": "s4a", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": {"en": "Count", "ko": "레코드 수"}, "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": {"en": "Tendency", "ko": "갱신 성향"}, "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": {"en": "Growth", "ko": "크기 변화"}, "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s3a", "label": {"en": "Student rec.", "ko": "학생 레코드"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s3b", "label": {"en": "Course rec.", "ko": "과목 레코드"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s3c", "label": {"en": "Physical DB", "ko": "물리적 DB"}, "color": "gray", "x": 0.0, "y": 5.0},
+    {"id": "s4a", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": {"en": "Count", "ko": "레코드 수"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": {"en": "Tendency", "ko": "갱신 성향"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": {"en": "Growth", "ko": "크기 변화"}, "color": "green", "x": 3.9, "y": 2},
     {"id": "s5a", "label": {"en": "Response", "ko": "반응 시간"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Space", "ko": "공간 활용도"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Throughput", "ko": "처리량"}, "color": "green", "x": 3.2, "y": 1.8},
@@ -33,11 +33,26 @@
     {"id": "s6e", "label": {"en": "Partition", "ko": "파티셔닝"}, "color": "green", "x": 6, "y": 2},
     {"id": "s7a", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Tuning", "ko": "성능 튜닝"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Backup", "ko": "백업, 복구"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Backup", "ko": "백업, 복구"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n2_src", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "5 years ahead", "ko": "앞으로 5년"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n5_src", "label": {"en": "Working DB", "ko": "운영 중인 DB"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "table", "ko": "테이블"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "setting", "ko": "설정"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "setting", "ko": "설정"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "name", "ko": "이름"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "same dept", "ko": "같은 학과"}, "color": "green"},
+    {"id": "t2_3", "label": "2701?", "color": "blue"},
+    {"id": "t3_1", "label": {"en": "2701, Kim", "ko": "2701, 김민수"}, "color": "orange"},
+    {"id": "t3_2", "label": "C1, SQL", "color": "green"},
+    {"id": "t4_1", "label": {"en": "find by No.", "ko": "학번으로 찾기"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "students", "ko": "학생"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "daily use", "ko": "하루 사용"}, "color": "blue"},
+    {"id": "t4_4", "label": {"en": "growth", "ko": "증가"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "1 query", "ko": "질의 1개"}, "color": "orange"},
+    {"id": "t5_2", "label": "100 GB", "color": "green"},
+    {"id": "t5_3", "label": {"en": "many users", "ko": "여러 사용자"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -80,16 +95,32 @@
       ],
       "key": {"en": "Format, clustering, access path", "ko": "양식, 집중, 접근 경로"},
       "metrics": {"key": {"en": "Access path", "ko": "접근 경로"}},
-      "show": ["s2a", "s2b", "s2c"],
+      "show": ["s2a", "s2b", "s2c", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "s2a", "color": "blue"},
+        {"from": "n2_src", "to": "s2b", "color": "green"},
+        {"from": "n2_src", "to": "s2c", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "type, size", "ko": "타입, 크기"}}},
-        {"notes": {"s2a": {"en": "type, size", "ko": "타입, 크기"}, "s2b": {"en": "near", "ko": "가까이 저장"}}},
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
         {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "type, size", "ko": "타입, 크기"}},
+          "labels": {"t2_1": "CHAR(10)"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"s2a": {"en": "type, size", "ko": "타입, 크기"}, "s2b": {"en": "near", "ko": "가까이 저장"}},
+          "labels": {"t2_1": "CHAR(10)", "t2_2": {"en": "same block", "ko": "같은 블록에"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0]},
           "notes": {
             "s2a": {"en": "type, size", "ko": "타입, 크기"},
             "s2b": {"en": "near", "ko": "가까이 저장"},
             "s2c": {"en": "index, hash", "ko": "인덱스, 해시"}
-          }
+          },
+          "labels": {"t2_1": "CHAR(10)", "t2_2": {"en": "same block", "ko": "같은 블록에"}, "t2_3": {"en": "address 7", "ko": "7번지"}}
         }
       ]
     },
@@ -110,14 +141,16 @@
       "key": {"en": "Several record types together", "ko": "여러 타입의 레코드"},
       "metrics": {"key": {"en": "Record", "ko": "레코드"}},
       "show": ["s3a", "s3b", "s3c"],
+      "flows": [{"from": "s3a", "to": "s3c", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "green"}],
       "frames": [
-        {"notes": {"s3a": {"en": "type A", "ko": "타입 A"}}},
-        {"notes": {"s3a": {"en": "type A", "ko": "타입 A"}, "s3b": {"en": "type B", "ko": "타입 B"}}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0]}},
+        {"at": {"t3_1": ["s3c", -0.45], "t3_2": ["s3b", 0]}, "notes": {"s3c": {"en": "several types", "ko": "여러 타입"}}},
         {
+          "at": {"t3_1": ["s3c", -0.45], "t3_2": ["s3c", 0.45]},
           "notes": {
+            "s3c": {"en": "several types", "ko": "여러 타입"},
             "s3a": {"en": "type A", "ko": "타입 A"},
-            "s3b": {"en": "type B", "ko": "타입 B"},
-            "s3c": {"en": "several types", "ko": "여러 타입"}
+            "s3b": {"en": "type B", "ko": "타입 B"}
           }
         }
       ]
@@ -138,18 +171,39 @@
       ],
       "key": {"en": "Many reads or many updates?", "ko": "조회가 많은가, 갱신이 많은가"},
       "metrics": {"k": {"en": "check", "ko": "확인"}},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "purple"},
+        {"from": "n4_src", "to": "s4b", "color": "blue"},
+        {"from": "n4_src", "to": "s4c", "color": "orange"},
+        {"from": "n4_src", "to": "s4d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "structure", "ko": "구조"}}},
-        {"notes": {"s4a": {"en": "structure", "ko": "구조"}, "s4b": "1,000,000"}},
-        {"notes": {"s4a": {"en": "structure", "ko": "구조"}, "s4b": "1,000,000", "s4c": {"en": "read 90 %", "ko": "조회 90%"}}},
+        {"at": {"t4_1": ["n4_src", -1.12], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]}},
         {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", -0.38], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "structure", "ko": "구조"}},
+          "labels": {"t4_1": {"en": "add one", "ko": "하나 만들기"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.38], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "structure", "ko": "구조"}, "s4b": "1,000,000"},
+          "labels": {"t4_1": {"en": "add one", "ko": "하나 만들기"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["n4_src", 1.12]},
+          "notes": {"s4a": {"en": "structure", "ko": "구조"}, "s4b": "1,000,000", "s4c": {"en": "read 90 %", "ko": "조회 90%"}},
+          "labels": {"t4_1": {"en": "add one", "ko": "하나 만들기"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
           "notes": {
             "s4a": {"en": "structure", "ko": "구조"},
             "s4b": "1,000,000",
             "s4c": {"en": "read 90 %", "ko": "조회 90%"},
             "s4d": {"en": "+10 % / year", "ko": "연 10%"}
-          }
+          },
+          "labels": {"t4_1": {"en": "add one", "ko": "하나 만들기"}}
         }
       ]
     },
@@ -169,11 +223,33 @@
       ],
       "key": {"en": "You cannot maximize all three", "ko": "셋을 모두 최대로 할 수는 없다"},
       "metrics": {"key": {"en": "Options", "ko": "옵션"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "red"},
+        {"from": "n5_src", "to": "s5b", "color": "blue"},
+        {"from": "n5_src", "to": "s5c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}}},
-        {"notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}, "s5b": "80 %"}},
-        {"notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}, "s5b": "80 %", "s5c": {"en": "500 / s", "ko": "초당 500"}}}
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}},
+          "labels": {"t5_1": {"en": "answered", "ko": "응답함"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}, "s5b": "80 %"},
+          "labels": {"t5_1": {"en": "answered", "ko": "응답함"}, "t5_2": {"en": "80 GB of data", "ko": "데이터 80 GB"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": {"en": "0.2 s", "ko": "0.2초"}, "s5b": "80 %", "s5c": {"en": "500 / s", "ko": "초당 500"}},
+          "labels": {
+            "t5_1": {"en": "answered", "ko": "응답함"},
+            "t5_2": {"en": "80 GB of data", "ko": "데이터 80 GB"},
+            "t5_3": {"en": "all handled", "ko": "모두 처리"}
+          }
+        }
       ]
     },
     {

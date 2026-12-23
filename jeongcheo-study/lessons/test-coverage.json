@@ -20,9 +20,17 @@
     {"id": "s2", "label": {"en": "Decision", "ko": "결정"}, "color": "blue", "x": -2.4, "y": 2},
     {"id": "s3", "label": {"en": "C/D", "ko": "조건/결정"}, "color": "orange", "x": 0.4, "y": 2},
     {"id": "s4", "label": {"en": "MC/DC", "ko": "변경 조건/결정"}, "color": "purple", "x": 3.2, "y": 2},
-    {"id": "s5", "label": {"en": "Multiple", "ko": "다중 조건"}, "color": "green", "x": 6, "y": 2}
+    {"id": "s5", "label": {"en": "Multiple", "ko": "다중 조건"}, "color": "green", "x": 6, "y": 2},
+    {"id": "n1_src", "label": {"en": "Test run", "ko": "테스트 실행"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "label": {"en": "Test case 1", "ko": "테스트 케이스 1"}, "color": "gray", "x": -2.0, "y": -3}
   ],
-  "tokens": [{"id": "t", "label": {"en": "case", "ko": "케이스"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "case", "ko": "케이스"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "8 of 10 functions", "ko": "기능 10개 중 8개"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "90 of 100 lines", "ko": "100줄 중 90줄"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "3 of 4 decisions", "ko": "결정 4개 중 3개"}, "color": "blue"},
+    {"id": "t2_1", "label": "a = 1, b = 1", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Coverage", "ko": "커버리지"},
@@ -40,11 +48,33 @@
       ],
       "key": {"en": "Tested part / whole", "ko": "테스트한 부분 / 전체"},
       "metrics": {"key": {"en": "3 kinds", "ko": "유형 3가지"}},
-      "show": ["fu", "li", "co"],
+      "show": ["fu", "li", "co", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "fu", "color": "green"},
+        {"from": "n1_src", "to": "li", "color": "blue"},
+        {"from": "n1_src", "to": "co", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"fu": {"en": "functions, screens", "ko": "기능 수, 화면 수"}}},
-        {"notes": {"li": {"en": "source lines", "ko": "소스 라인 수"}}},
-        {"notes": {"co": {"en": "statement, condition", "ko": "구문, 조건, 결정"}}}
+        {"at": {"t1_1": ["n1_src", -0.75], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]}},
+        {
+          "at": {"t1_1": ["fu", 0], "t1_2": ["n1_src", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"fu": {"en": "functions, screens", "ko": "기능 수, 화면 수"}},
+          "labels": {"t1_1": "80%"}
+        },
+        {
+          "at": {"t1_1": ["fu", 0], "t1_2": ["li", 0], "t1_3": ["n1_src", 0.75]},
+          "notes": {"fu": {"en": "functions, screens", "ko": "기능 수, 화면 수"}, "li": {"en": "source lines", "ko": "소스 라인 수"}},
+          "labels": {"t1_1": "80%", "t1_2": "90%"}
+        },
+        {
+          "at": {"t1_1": ["fu", 0], "t1_2": ["li", 0], "t1_3": ["co", 0]},
+          "notes": {
+            "fu": {"en": "functions, screens", "ko": "기능 수, 화면 수"},
+            "li": {"en": "source lines", "ko": "소스 라인 수"},
+            "co": {"en": "statement, condition", "ko": "구문, 조건, 결정"}
+          },
+          "labels": {"t1_1": "80%", "t1_2": "90%", "t1_3": "75%"}
+        }
       ]
     },
     {
@@ -63,8 +93,16 @@
       ],
       "key": {"en": "All statements once: the weakest criterion", "ko": "모든 구문 한 번: 가장 약한 기준"},
       "metrics": {"n": "1", "key": {"en": "Statement", "ko": "구문"}},
-      "show": ["tt"],
-      "frames": [{"at": {"t": ["tt", 0]}, "notes": {"tt": {"en": "discount runs", "ko": "할인 실행"}}}]
+      "show": ["tt", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "tt", "color": "green"}],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", 0]}},
+        {
+          "at": {"t2_1": ["tt", 0]},
+          "notes": {"tt": {"en": "discount runs", "ko": "할인 실행"}},
+          "labels": {"t2_1": {"en": "every line ran", "ko": "모든 구문 실행"}}
+        }
+      ]
     },
     {
       "short": {"en": "Decision", "ko": "결정"},

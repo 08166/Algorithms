@@ -26,7 +26,10 @@
   "tokens": [
     {"id": "p1", "label": "P1", "color": "orange"},
     {"id": "p2", "label": "P2", "color": "purple"},
-    {"id": "p3", "label": "P3", "color": "green"}
+    {"id": "p3", "label": "P3", "color": "green"},
+    {"id": "t8_1", "label": "P1", "color": "orange"},
+    {"id": "t8_2", "label": "P2", "color": "green"},
+    {"id": "t8_3", "label": "P3", "color": "blue"}
   ],
   "steps": [
     {
@@ -62,12 +65,12 @@
       "title": {"en": "Preemptive and nonpreemptive scheduling", "ko": "선점과 비선점 스케줄링"},
       "body": [
         {
-          "en": "Nonpreemptive: once a process has the CPU, no other process can take it away until it finishes.",
-          "ko": "비선점: 프로세스가 CPU를 할당받으면 끝날 때까지 다른 프로세스가 빼앗을 수 없다."
+          "en": "Nonpreemptive :: once a process has the CPU, no other process can take it away until it finishes.",
+          "ko": "비선점 :: 프로세스가 CPU를 할당받으면 끝날 때까지 다른 프로세스가 빼앗을 수 없다."
         },
         {
-          "en": "Preemptive: a process with a higher priority can take the CPU from the running process.",
-          "ko": "선점: 우선순위가 더 높은 프로세스가 실행 중인 프로세스의 CPU를 빼앗을 수 있다."
+          "en": "Preemptive :: a process with a higher priority can take the CPU from the running process.",
+          "ko": "선점 :: 우선순위가 더 높은 프로세스가 실행 중인 프로세스의 CPU를 빼앗을 수 있다."
         }
       ],
       "key": {
@@ -130,10 +133,7 @@
         {"at": {"p1": ["q1", 0], "p2": ["q2", 0], "p3": ["q3", 0]}},
         {"at": {"p1": ["cpu", 0], "p2": ["q2", 0], "p3": ["q3", 0]}},
         {"at": {"p2": ["cpu", 0], "p3": ["q3", 0]}, "notes": {"q1": {"en": "empty", "ko": "비어 있음"}}},
-        {
-          "at": {"p3": ["cpu", 0]},
-          "notes": {"q1": {"en": "empty", "ko": "비어 있음"}, "q2": {"en": "empty", "ko": "비어 있음"}}
-        }
+        {"at": {"p3": ["cpu", 0]}, "notes": {"q1": {"en": "empty", "ko": "비어 있음"}, "q2": {"en": "empty", "ko": "비어 있음"}}}
       ]
     },
     {
@@ -224,12 +224,12 @@
       "title": {"en": "Summary", "ko": "정리"},
       "body": [
         {
-          "en": "Preemptive: RR, SRT, MLQ, MFQ. They suit time-sharing systems but add context-switch overhead.",
-          "ko": "선점: RR, SRT, MLQ, MFQ. 시분할 시스템에 적합하지만 문맥 교환 오버헤드가 있다."
+          "en": "Preemptive :: RR, SRT, MLQ, MFQ. They suit time-sharing systems but add context-switch overhead.",
+          "ko": "선점 :: RR, SRT, MLQ, MFQ. 시분할 시스템에 적합하지만 문맥 교환 오버헤드가 있다."
         },
         {
-          "en": "Nonpreemptive: FIFO, SJF, HRN, priority, deadline. They are simple, but a short job may wait for a long one.",
-          "ko": "비선점: FIFO, SJF, HRN, 우선순위, 기한부. 단순하지만 짧은 작업이 긴 작업을 기다릴 수 있다."
+          "en": "Nonpreemptive :: FIFO, SJF, HRN, priority, deadline. They are simple, but a short job may wait for a long one.",
+          "ko": "비선점 :: FIFO, SJF, HRN, 우선순위, 기한부. 단순하지만 짧은 작업이 긴 작업을 기다릴 수 있다."
         }
       ],
       "metrics": {},
@@ -239,7 +239,12 @@
         {"from": "q2", "to": "cpu", "color": "orange"},
         {"from": "q3", "to": "cpu", "color": "gray"}
       ],
-      "frames": [{"at": {"p1": ["q1", 0], "p2": ["q2", 0], "p3": ["q3", 0]}}]
+      "frames": [
+        {"at": {"t8_1": ["q1", 2], "t8_2": ["q2", 2], "t8_3": ["q3", 2]}},
+        {"at": {"t8_1": ["cpu", 0], "t8_2": ["q2", 2], "t8_3": ["q3", 2]}},
+        {"at": {"t8_2": ["cpu", 0], "t8_3": ["q3", 2]}},
+        {"at": {"t8_3": ["cpu", 0]}, "notes": {"cpu": {"en": "runs last", "ko": "맨 나중에 실행"}}}
+      ]
     }
   ],
   "quiz": [

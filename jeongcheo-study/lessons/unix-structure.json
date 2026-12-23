@@ -21,14 +21,21 @@
     {"id": "dat", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 4, "y": 2},
     {"id": "c1", "label": "CPU 1", "color": "blue", "x": 2, "y": -1},
     {"id": "c2", "label": "CPU 2", "color": "blue", "x": 4.5, "y": 1.5},
-    {"id": "mem", "label": {"en": "Memory", "ko": "주기억장치"}, "color": "green", "x": -2.5, "y": 1.5, "w": 3}
+    {"id": "mem", "label": {"en": "Memory", "ko": "주기억장치"}, "color": "green", "x": -2.5, "y": 1.5, "w": 3},
+    {"id": "s5_boot", "label": {"en": "Boot block", "ko": "부트 블록"}, "color": "gray", "x": -3.9, "y": 2},
+    {"id": "s5_sup", "label": {"en": "Super block", "ko": "슈퍼 블록"}, "color": "purple", "x": -1.3, "y": 2},
+    {"id": "s5_ino", "label": {"en": "I-node block", "ko": "i-node 블록"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s5_dat", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 3.9, "y": 2}
   ],
   "tokens": [
     {"id": "c", "label": "cat a.c", "color": "purple"},
     {"id": "r", "label": "a.c", "color": "green"},
     {"id": "i", "label": "i-node 7", "color": "orange"},
     {"id": "a", "label": "P1", "color": "orange"},
-    {"id": "b", "label": "P2", "color": "purple"}
+    {"id": "b", "label": "P2", "color": "purple"},
+    {"id": "t1_1", "label": "ls", "color": "orange"},
+    {"id": "t5_1", "label": {"en": "power on", "ko": "전원"}, "color": "orange"},
+    {"id": "t7_1", "label": "cat a.txt", "color": "orange"}
   ],
   "steps": [
     {
@@ -54,7 +61,13 @@
         {"from": "sh", "to": "k", "color": "purple"},
         {"from": "k", "to": "hw", "color": "orange"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t1_1": ["user", 0]}},
+        {"at": {"t1_1": ["ut", 0]}},
+        {"at": {"t1_1": ["sh", 0]}, "labels": {"t1_1": {"en": "run ls", "ko": "ls 실행"}}},
+        {"at": {"t1_1": ["k", 0]}, "labels": {"t1_1": {"en": "read disk", "ko": "디스크 읽기"}}},
+        {"at": {"t1_1": ["hw", 0]}, "labels": {"t1_1": {"en": "read disk", "ko": "디스크 읽기"}}}
+      ]
     },
     {
       "short": "Multi-",
@@ -120,8 +133,8 @@
           "ko": "Bourne 쉘(sh)은 UNIX의 초기 쉘이다. C 쉘(csh)은 C 언어와 비슷한 문법을 사용한다. Korn 쉘(ksh)은 두 쉘의 기능을 결합하였다."
         },
         {
-          "en": "Bash extends the Bourne shell and is the default in many Linux distributions. Z shell (zsh) extends it further and is the default in macOS.",
-          "ko": "bash는 Bourne 쉘을 확장한 것으로 많은 Linux 배포판의 기본 쉘이다. zsh은 이를 더 확장한 것으로 macOS의 기본 쉘이다."
+          "en": "Bash extends the Bourne shell and is the default in many Linux distributions. Z shell (zsh) is a separate shell that most resembles the Korn shell and is the default in macOS.",
+          "ko": "bash는 Bourne 쉘을 확장한 것으로 많은 Linux 배포판의 기본 쉘이다. zsh은 Korn 쉘과 가장 비슷한 별도의 쉘로 macOS의 기본 쉘이다."
         }
       ],
       "key": {
@@ -150,22 +163,48 @@
       "kind": "idea",
       "title": {"en": "Blocks of the UNIX file system", "ko": "UNIX 파일 시스템의 구조"},
       "body": [
+        {"en": "Boot block :: code needed to start the system.", "ko": "부트 블록 :: 부팅에 필요한 코드."},
         {
-          "en": "Boot block: code needed to start the system. Super block: information about the whole file system, such as its size.",
-          "ko": "부트 블록: 부팅에 필요한 코드. 슈퍼 블록: 크기 등 전체 파일 시스템에 대한 정보"
+          "en": "Super block :: information about the whole file system, such as its size.",
+          "ko": "슈퍼 블록 :: 크기 등 전체 파일 시스템에 대한 정보"
         },
-        {
-          "en": "I-node block: information about each file. Data block: the actual contents of files.",
-          "ko": "i-node 블록: 각 파일에 대한 정보. 데이터 블록: 실제 파일 데이터"
-        }
+        {"en": "I-node block :: information about each file.", "ko": "i-node 블록 :: 각 파일에 대한 정보."},
+        {"en": "Data block :: the actual contents of files.", "ko": "데이터 블록 :: 실제 파일 데이터"}
       ],
       "metrics": {},
-      "show": ["boot", "sup", "ino", "dat"],
+      "show": ["s5_boot", "s5_sup", "s5_ino", "s5_dat"],
+      "flows": [
+        {"from": "s5_boot", "to": "s5_sup", "color": "purple"},
+        {"from": "s5_sup", "to": "s5_ino", "color": "orange"},
+        {"from": "s5_ino", "to": "s5_dat", "color": "green"}
+      ],
       "frames": [
-        {"at": {}, "notes": {"boot": {"en": "booting", "ko": "부팅"}}},
-        {"at": {}, "notes": {"sup": {"en": "whole file system", "ko": "파일 시스템 전체 정보"}}},
-        {"at": {}, "notes": {"ino": {"en": "file information", "ko": "파일별 정보"}}},
-        {"at": {}, "notes": {"dat": {"en": "file contents", "ko": "실제 데이터"}}}
+        {},
+        {"at": {"t5_1": ["s5_boot", 0]}, "notes": {"s5_boot": {"en": "booting", "ko": "부팅"}}},
+        {
+          "at": {"t5_1": ["s5_sup", 0]},
+          "notes": {"s5_boot": {"en": "booting", "ko": "부팅"}, "s5_sup": {"en": "whole file system", "ko": "파일 시스템 전체 정보"}},
+          "labels": {"t5_1": "16 GB"}
+        },
+        {
+          "at": {"t5_1": ["s5_ino", 0]},
+          "notes": {
+            "s5_boot": {"en": "booting", "ko": "부팅"},
+            "s5_sup": {"en": "whole file system", "ko": "파일 시스템 전체 정보"},
+            "s5_ino": {"en": "file information", "ko": "파일별 정보"}
+          },
+          "labels": {"t5_1": "a.txt: 700"}
+        },
+        {
+          "at": {"t5_1": ["s5_dat", 0]},
+          "notes": {
+            "s5_boot": {"en": "booting", "ko": "부팅"},
+            "s5_sup": {"en": "whole file system", "ko": "파일 시스템 전체 정보"},
+            "s5_ino": {"en": "file information", "ko": "파일별 정보"},
+            "s5_dat": {"en": "file contents", "ko": "실제 데이터"}
+          },
+          "labels": {"t5_1": "Hello"}
+        }
       ]
     },
     {
@@ -201,7 +240,10 @@
       "title": {"en": "Summary", "ko": "정리"},
       "body": [
         {"en": "User → utility → shell → kernel → hardware.", "ko": "사용자 → 유틸리티 → 쉘 → 커널 → 하드웨어"},
-        {"en": "File system: boot block, super block, i-node block, data block.", "ko": "파일 시스템: 부트 블록, 슈퍼 블록, i-node 블록, 데이터 블록"}
+        {
+          "en": "File system :: boot block, super block, i-node block, data block.",
+          "ko": "파일 시스템 :: 부트 블록, 슈퍼 블록, i-node 블록, 데이터 블록"
+        }
       ],
       "metrics": {},
       "show": ["user", "ut", "sh", "k", "hw"],
@@ -211,7 +253,13 @@
         {"from": "sh", "to": "k", "color": "purple"},
         {"from": "k", "to": "hw", "color": "orange"}
       ],
-      "frames": [{"at": {}}]
+      "frames": [
+        {"at": {"t7_1": ["user", 0]}},
+        {"at": {"t7_1": ["ut", 0]}},
+        {"at": {"t7_1": ["sh", 0]}},
+        {"at": {"t7_1": ["k", 0]}, "labels": {"t7_1": {"en": "read", "ko": "읽기"}}},
+        {"at": {"t7_1": ["hw", 0]}, "labels": {"t7_1": "Hello"}}
+      ]
     }
   ],
   "quiz": [

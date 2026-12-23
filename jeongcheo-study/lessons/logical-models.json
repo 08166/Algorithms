@@ -23,22 +23,38 @@
     {"id": "s4a", "label": {"en": "Tuple", "ko": "튜플"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Domain", "ko": "도메인"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": "SQL", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Many joins", "ko": "많은 조인"}, "color": "red", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": {"en": "Video, text", "ko": "영상, 글"}, "color": "red", "x": 3.8, "y": 1.5},
-    {"id": "s6a", "label": {"en": "Student", "ko": "학생 객체"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s6b", "label": {"en": "Data", "ko": "데이터"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "label": {"en": "Method", "ko": "메서드"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s7a", "label": {"en": "Hierarchical", "ko": "계층형"}, "color": "orange", "x": -3, "y": 1.5},
-    {"id": "s7b", "label": {"en": "Network", "ko": "네트워크형"}, "color": "blue", "x": 0.4, "y": -1.2},
-    {"id": "s7c", "label": {"en": "Relational", "ko": "관계형"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s7d", "label": {"en": "Object", "ko": "객체지향형"}, "color": "purple", "x": 3.8, "y": 1.5}
+    {"id": "s5a", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": "SQL", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Many joins", "ko": "많은 조인"}, "color": "red", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": {"en": "Video, text", "ko": "영상, 글"}, "color": "red", "x": 3.9, "y": 2},
+    {"id": "s6a", "label": {"en": "Student", "ko": "학생 객체"}, "color": "blue", "x": 0.0, "y": -1.0},
+    {"id": "s6b", "label": {"en": "Data", "ko": "데이터"}, "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s6c", "label": {"en": "Method", "ko": "메서드"}, "color": "purple", "x": 1.3, "y": 2},
+    {"id": "s7a", "label": {"en": "Hierarchical", "ko": "계층형"}, "color": "orange", "x": -3.9, "y": 2},
+    {"id": "s7b", "label": {"en": "Network", "ko": "네트워크형"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s7c", "label": {"en": "Relational", "ko": "관계형"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s7d", "label": {"en": "Object", "ko": "객체지향형"}, "color": "purple", "x": 3.9, "y": 2},
+    {"id": "n4_src", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "Relational DB", "ko": "관계형 DB"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n7_src", "label": {"en": "Student – course", "ko": "학생과 과목"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "search", "ko": "탐색"}, "color": "orange"},
     {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "link", "ko": "연결"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "link", "ko": "연결"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "2701, Kim", "ko": "2701, 김민수"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "No., name", "ko": "학번, 이름"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "grade", "ko": "학년"}, "color": "blue"},
+    {"id": "t5_1", "label": {"en": "wrong value", "ko": "틀린 값"}, "color": "green"},
+    {"id": "t5_2", "label": "SELECT", "color": "green"},
+    {"id": "t5_3", "label": {"en": "5 tables", "ko": "테이블 5개"}, "color": "red"},
+    {"id": "t5_4", "label": {"en": "video", "ko": "영상"}, "color": "red"},
+    {"id": "t6_1", "label": {"en": "state", "ko": "상태"}, "color": "orange"},
+    {"id": "t6_2", "label": "enroll(SQL)", "color": "green"},
+    {"id": "t7_1", "label": "N:M", "color": "red"},
+    {"id": "t7_2", "label": "N:M", "color": "green"},
+    {"id": "t7_3", "label": "N:M", "color": "blue"},
+    {"id": "t7_4", "label": "N:M", "color": "purple"}
   ],
   "steps": [
     {
@@ -76,8 +92,8 @@
           "ko": "상위를 지우면 하위도 연쇄 삭제된다. N:M을 표현할 수 없고, 구조가 바뀌면 전체를 다시 구성해야 하며 삽입과 삭제가 복잡하다."
         },
         {
-          "en": "Its strengths are easy integrity constraints, fast search, easy implementation and modification, and independence.",
-          "ko": "무결성 제약조건을 두기 쉽고 검색이 빠르며 구현과 수정이 쉽고 독립성이 있는 것은 장점이다."
+          "en": "Its strengths are easy integrity constraints, fast search along a fixed path, and a simple structure that is easy to understand.",
+          "ko": "무결성 제약조건을 두기 쉽고, 정해진 경로를 따라가므로 검색이 빠르며, 구조가 단순해 이해하기 쉬운 것은 장점이다."
         }
       ],
       "key": {"en": "No N:M", "ko": "N:M 표현 불가"},
@@ -124,8 +140,8 @@
       "title": {"en": "Everything is a table", "ko": "모두 표로 나타낸다"},
       "body": [
         {
-          "en": "The relational model simplifies the complexity of the other two into tables. It expresses 1:1, 1:N, and N:M freely. Oracle, MySQL, PostgreSQL, and MS SQL Server use it.",
-          "ko": "관계형 모델은 앞의 두 모델의 복잡함을 표 형태로 단순화한 것이다. 1:1, 1:N, N:M을 모두 자유롭게 표현한다. Oracle, MySQL, PostgreSQL, MS SQL Server가 사용한다."
+          "en": "The relational model simplifies the two earlier models into tables. 1:1 and 1:N use a foreign key, and N:M uses a junction table. Oracle, MySQL, PostgreSQL, and MS SQL Server use it.",
+          "ko": "관계형 모델은 앞의 두 모델의 복잡함을 표 형태로 단순화한 것이다. 1:1과 1:N은 외래키로, N:M은 교차 테이블로 표현한다. Oracle, MySQL, PostgreSQL, MS SQL Server가 사용한다."
         },
         {
           "en": "The basic unit is a relation. A row is a tuple, a column is an attribute, and the range of values is a domain. It uses SQL and guarantees ACID.",
@@ -134,12 +150,23 @@
       ],
       "key": {"en": "Relation = table", "ko": "릴레이션 = 테이블"},
       "metrics": {"key": {"en": "Relation", "ko": "릴레이션"}},
-      "show": ["s4a", "s4b", "s4c"],
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "s4a", "color": "blue"},
+        {"from": "n4_src", "to": "s4b", "color": "orange"},
+        {"from": "n4_src", "to": "s4c", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "row", "ko": "행"}}},
-        {"notes": {"s4a": {"en": "row", "ko": "행"}, "s4b": {"en": "column", "ko": "열"}}},
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}, "notes": {"s4a": {"en": "row", "ko": "행"}}},
         {
-          "notes": {"s4a": {"en": "row", "ko": "행"}, "s4b": {"en": "column", "ko": "열"}, "s4c": {"en": "value range", "ko": "값의 범위"}}
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.75]},
+          "notes": {"s4a": {"en": "row", "ko": "행"}, "s4b": {"en": "column", "ko": "열"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": {"en": "row", "ko": "행"}, "s4b": {"en": "column", "ko": "열"}, "s4c": {"en": "value range", "ko": "값의 범위"}},
+          "labels": {"t4_3": "1 ~ 4"}
         }
       ]
     },
@@ -159,17 +186,43 @@
       ],
       "key": {"en": "Many joins → slow", "ko": "조인이 많으면 느리다"},
       "metrics": {"key": {"en": "Relational", "ko": "관계형"}},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "green"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "red"},
+        {"from": "n5_src", "to": "s5d", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "strong", "ko": "강점"}}},
-        {"notes": {"s5a": {"en": "strong", "ko": "강점"}, "s5b": {"en": "easy", "ko": "쉬운 질의"}}},
-        {"notes": {"s5a": {"en": "strong", "ko": "강점"}, "s5b": {"en": "easy", "ko": "쉬운 질의"}, "s5c": {"en": "slow", "ko": "느림"}}},
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "strong", "ko": "강점"}},
+          "labels": {"t5_1": {"en": "blocked", "ko": "막음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "strong", "ko": "강점"}, "s5b": {"en": "easy", "ko": "쉬운 질의"}},
+          "labels": {"t5_1": {"en": "blocked", "ko": "막음"}, "t5_2": {"en": "short", "ko": "짧게 씀"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "strong", "ko": "강점"}, "s5b": {"en": "easy", "ko": "쉬운 질의"}, "s5c": {"en": "slow", "ko": "느림"}},
+          "labels": {"t5_1": {"en": "blocked", "ko": "막음"}, "t5_2": {"en": "short", "ko": "짧게 씀"}, "t5_3": {"en": "3 s", "ko": "3초"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "strong", "ko": "강점"},
             "s5b": {"en": "easy", "ko": "쉬운 질의"},
             "s5c": {"en": "slow", "ko": "느림"},
             "s5d": {"en": "weak", "ko": "약점"}
+          },
+          "labels": {
+            "t5_1": {"en": "blocked", "ko": "막음"},
+            "t5_2": {"en": "short", "ko": "짧게 씀"},
+            "t5_3": {"en": "3 s", "ko": "3초"},
+            "t5_4": {"en": "does not fit", "ko": "칸에 안 맞음"}
           }
         }
       ]
@@ -191,15 +244,22 @@
       "key": {"en": "Object = data + method", "ko": "객체 = 데이터 + 메서드"},
       "metrics": {"key": {"en": "Object", "ko": "객체"}},
       "show": ["s6a", "s6b", "s6c"],
+      "flows": [{"from": "s6a", "to": "s6b", "color": "orange"}, {"from": "s6a", "to": "s6c", "color": "purple"}],
       "frames": [
-        {"notes": {"s6a": {"en": "object", "ko": "객체"}}},
-        {"notes": {"s6a": {"en": "object", "ko": "객체"}, "s6b": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {"at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45]}},
         {
+          "at": {"t6_1": ["s6b", 0], "t6_2": ["s6a", 0.45]},
+          "notes": {"s6b": {"en": "ID, name", "ko": "학번, 이름"}},
+          "labels": {"t6_1": {"en": "2701, Kim", "ko": "2701, 김민수"}}
+        },
+        {
+          "at": {"t6_1": ["s6b", 0], "t6_2": ["s6c", 0]},
           "notes": {
-            "s6a": {"en": "object", "ko": "객체"},
             "s6b": {"en": "ID, name", "ko": "학번, 이름"},
-            "s6c": {"en": "enroll()", "ko": "수강신청()"}
-          }
+            "s6c": {"en": "enroll()", "ko": "수강신청()"},
+            "s6a": {"en": "object", "ko": "객체"}
+          },
+          "labels": {"t6_1": {"en": "2701, Kim", "ko": "2701, 김민수"}, "t6_2": {"en": "SQL added", "ko": "SQL 추가"}}
         }
       ]
     },
@@ -212,21 +272,54 @@
           "en": "Hierarchical is a tree, network is a graph, relational is a table, and object-oriented is an object.",
           "ko": "계층형은 트리, 네트워크형은 그래프, 관계형은 표, 객체지향형은 객체이다."
         },
-        {"en": "Only the hierarchical model cannot express N:M directly.", "ko": "넷 중 N:M을 직접 표현하지 못하는 것은 계층형이다."}
+        {
+          "en": "Only the hierarchical model has no way to express N:M. The relational model expresses it with a junction table, as two 1:N relationships.",
+          "ko": "넷 중 구조 자체로 N:M을 표현하지 못하는 것은 계층형이다. 관계형은 교차 테이블을 두어 1:N 두 개로 풀어 표현한다."
+        }
       ],
       "key": {"en": "Tree, graph, table, object", "ko": "트리, 그래프, 표, 객체"},
       "metrics": {"k": {"en": "shape", "ko": "모양"}},
-      "show": ["s7a", "s7b", "s7c", "s7d"],
+      "show": ["s7a", "s7b", "s7c", "s7d", "n7_src"],
+      "flows": [
+        {"from": "n7_src", "to": "s7a", "color": "orange"},
+        {"from": "n7_src", "to": "s7b", "color": "blue"},
+        {"from": "n7_src", "to": "s7c", "color": "green"},
+        {"from": "n7_src", "to": "s7d", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s7a": {"en": "tree", "ko": "트리"}}},
-        {"notes": {"s7a": {"en": "tree", "ko": "트리"}, "s7b": {"en": "graph", "ko": "그래프"}}},
-        {"notes": {"s7a": {"en": "tree", "ko": "트리"}, "s7b": {"en": "graph", "ko": "그래프"}, "s7c": {"en": "table", "ko": "표"}}},
+        {"at": {"t7_1": ["n7_src", 0], "t7_2": ["n7_src", 0], "t7_3": ["n7_src", 2], "t7_4": ["n7_src", 2]}},
         {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["n7_src", 0], "t7_3": ["n7_src", 2], "t7_4": ["n7_src", 2]},
+          "notes": {"s7a": {"en": "tree", "ko": "트리"}},
+          "labels": {"t7_1": {"en": "not directly", "ko": "직접 표현 못 함"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["n7_src", 2], "t7_4": ["n7_src", 2]},
+          "notes": {"s7a": {"en": "tree", "ko": "트리"}, "s7b": {"en": "graph", "ko": "그래프"}},
+          "labels": {"t7_1": {"en": "not directly", "ko": "직접 표현 못 함"}, "t7_2": {"en": "drawn as lines", "ko": "선으로 표현"}}
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["n7_src", 2]},
+          "notes": {"s7a": {"en": "tree", "ko": "트리"}, "s7b": {"en": "graph", "ko": "그래프"}, "s7c": {"en": "table", "ko": "표"}},
+          "labels": {
+            "t7_1": {"en": "not directly", "ko": "직접 표현 못 함"},
+            "t7_2": {"en": "drawn as lines", "ko": "선으로 표현"},
+            "t7_3": {"en": "by a table", "ko": "표로 표현"}
+          }
+        },
+        {
+          "at": {"t7_1": ["s7a", 0], "t7_2": ["s7b", 0], "t7_3": ["s7c", 0], "t7_4": ["s7d", 0]},
           "notes": {
             "s7a": {"en": "tree", "ko": "트리"},
             "s7b": {"en": "graph", "ko": "그래프"},
             "s7c": {"en": "table", "ko": "표"},
             "s7d": {"en": "object", "ko": "객체"}
+          },
+          "labels": {
+            "t7_1": {"en": "not directly", "ko": "직접 표현 못 함"},
+            "t7_2": {"en": "drawn as lines", "ko": "선으로 표현"},
+            "t7_3": {"en": "by a table", "ko": "표로 표현"},
+            "t7_4": {"en": "by references", "ko": "참조로 표현"}
           }
         }
       ]

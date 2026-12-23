@@ -16,19 +16,44 @@
     {"id": "b1", "label": "add(9)", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "b2", "label": "add(5)", "color": "gray", "x": 0, "y": 1.8},
     {"id": "b3", "label": "remove(2)", "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "c1", "label": "a = {1, 2, 3}", "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "c2", "label": "b = {3, 4}", "color": "orange", "x": 2.4, "y": 1.8},
-    {"id": "d1", "label": "a | b", "color": "green", "x": -3, "y": 1.5},
-    {"id": "d2", "label": "a & b", "color": "purple", "x": 0.4, "y": -1.2},
-    {"id": "d3", "label": "a - b", "color": "blue", "x": 0.4, "y": 4.2},
-    {"id": "d4", "label": "b - a", "color": "orange", "x": 3.8, "y": 1.5},
+    {"id": "c1", "label": "a = {1, 2, 3}", "color": "blue", "x": -3.0, "y": 2.0, "w": 3.0},
+    {"id": "c2", "label": "b = {3, 4}", "color": "orange", "x": 2.0, "y": 2.0, "w": 2.0},
+    {"id": "d1", "label": "a | b", "color": "green", "x": -3.9, "y": 2},
+    {"id": "d2", "label": "a & b", "color": "purple", "x": -1.3, "y": 2},
+    {"id": "d3", "label": "a - b", "color": "blue", "x": 1.3, "y": 2},
+    {"id": "d4", "label": "b - a", "color": "orange", "x": 3.9, "y": 2},
     {"id": "e1", "label": "s[0]", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "e2", "label": "s[0:2]", "color": "red", "x": 0, "y": 1.8},
     {"id": "e3", "label": "list(s)", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "f1", "label": "{ }", "color": "orange", "x": -2.4, "y": 1.8},
-    {"id": "f2", "label": "set( )", "color": "red", "x": 2.4, "y": 1.8}
+    {"id": "f1", "label": "{ }", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "f2", "label": "set( )", "color": "red", "x": 1.3, "y": 2},
+    {"id": "n2_s", "label": "s = { }", "color": "blue", "x": -2.6, "y": 6.4, "w": 6},
+    {"id": "n3_o", "label": {"en": "In both", "ko": "둘 다 있음"}, "color": "green", "x": 0.0, "y": 6.4},
+    {"id": "n4_src", "label": "a = {1, 2, 3}, b = {3, 4}", "color": "gray", "x": -1.5, "y": -1, "w": 4},
+    {"id": "n5_src", "label": "s = {2, 5, 9}", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_t", "label": "type( )", "color": "gray", "x": 0.0, "y": 6.4}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t2_1", "label": "2", "color": "orange"},
+    {"id": "t2_2", "label": "5", "color": "orange"},
+    {"id": "t2_3", "label": "9", "color": "green"},
+    {"id": "t2_4", "label": "5", "color": "gray"},
+    {"id": "t3_1", "label": "1", "color": "orange"},
+    {"id": "t3_2", "label": "2", "color": "orange"},
+    {"id": "t3_3", "label": "3", "color": "orange"},
+    {"id": "t3_4", "label": "3", "color": "blue"},
+    {"id": "t3_5", "label": "4", "color": "blue"},
+    {"id": "t4_1", "label": "a, b", "color": "orange"},
+    {"id": "t4_2", "label": "a, b", "color": "green"},
+    {"id": "t4_3", "label": "a, b", "color": "blue"},
+    {"id": "t4_4", "label": "a, b", "color": "purple"},
+    {"id": "t5_1", "label": "[0]", "color": "red"},
+    {"id": "t5_2", "label": "[0:2]", "color": "red"},
+    {"id": "t5_3", "label": "2, 5, 9", "color": "green"},
+    {"id": "t6_1", "label": "{ }", "color": "orange"},
+    {"id": "t6_2", "label": "set()", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Structure", "ko": "구조"},
@@ -70,11 +95,26 @@
       ],
       "key": {"en": "add: one element at a time", "ko": "add는 원소 하나씩"},
       "metrics": {"key": "add, remove"},
-      "show": ["b1", "b2", "b3"],
+      "show": ["b1", "b2", "b3", "n2_s"],
+      "flows": [
+        {"from": "n2_s", "to": "b3", "color": "red"},
+        {"from": "b1", "to": "n2_s", "color": "blue"},
+        {"from": "b2", "to": "n2_s", "color": "blue"},
+        {"from": "n2_s", "to": "b2", "color": "blue"}
+      ],
       "frames": [
-        {"notes": {"b1": "{2, 5, 9}"}},
-        {"notes": {"b1": "{2, 5, 9}", "b2": {"en": "no change", "ko": "변화 없음"}}},
-        {"notes": {"b1": "{2, 5, 9}", "b2": {"en": "no change", "ko": "변화 없음"}, "b3": "{5}"}}
+        {"at": {"t2_1": ["n2_s", 0.4], "t2_2": ["n2_s", 2.5], "t2_3": ["b1", 0], "t2_4": ["b2", 0]}},
+        {"at": {"t2_1": ["n2_s", 0.4], "t2_2": ["n2_s", 2.5], "t2_3": ["b1", 0], "t2_4": ["b2", 0]}},
+        {"at": {"t2_1": ["n2_s", 0.4], "t2_2": ["n2_s", 2.5], "t2_3": ["b1", 0], "t2_4": ["b2", 0]}},
+        {"at": {"t2_1": ["n2_s", 0.4], "t2_2": ["n2_s", 2.5], "t2_3": ["b1", 0], "t2_4": ["b2", 0]}},
+        {"at": {"t2_1": ["n2_s", 0.4], "t2_2": ["n2_s", 2.5], "t2_3": ["b1", 0], "t2_4": ["b2", 0]}},
+        {"at": {"t2_1": ["b3", 0], "t2_2": ["n2_s", 2.5], "t2_3": ["b1", 0], "t2_4": ["b2", 0]}, "notes": {"b3": "{5}"}},
+        {"at": {"t2_2": ["n2_s", 2.5], "t2_3": ["n2_s", 4.6], "t2_4": ["b2", 0]}, "notes": {"b3": "{5}"}},
+        {"at": {"t2_2": ["n2_s", 2.5], "t2_3": ["n2_s", 4.6], "t2_4": ["n2_s", 2.5]}, "notes": {"b3": "{5}"}},
+        {
+          "at": {"t2_2": ["n2_s", 2.5], "t2_3": ["n2_s", 4.6], "t2_4": ["b2", 0]},
+          "notes": {"b3": "{5}", "b2": {"en": "already there", "ko": "이미 있음"}, "b1": "{2, 5, 9}"}
+        }
       ]
     },
     {
@@ -93,10 +133,17 @@
       ],
       "key": {"en": "Common element: 3", "ko": "공통 원소는 3"},
       "metrics": {"k": "a, b"},
-      "show": ["c1", "c2"],
+      "show": ["c1", "c2", "n3_o"],
+      "flows": [{"from": "c1", "to": "n3_o", "color": "green"}, {"from": "c2", "to": "n3_o", "color": "green"}],
       "frames": [
-        {"notes": {"c1": {"en": "1, 2 only", "ko": "1, 2만"}}},
-        {"notes": {"c1": {"en": "1, 2 only", "ko": "1, 2만"}, "c2": {"en": "4 only", "ko": "4만"}}}
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["c1", 1.0], "t3_3": ["c1", 2.0], "t3_4": ["c2", 0], "t3_5": ["c2", 1.0]},
+          "notes": {"c1": {"en": "1, 2 only", "ko": "1, 2만"}, "c2": {"en": "4 only", "ko": "4만"}}
+        },
+        {
+          "at": {"t3_1": ["c1", 0], "t3_2": ["c1", 1.0], "t3_3": ["n3_o", 0], "t3_4": ["n3_o", 0], "t3_5": ["c2", 1.0]},
+          "notes": {"c1": {"en": "1, 2 only", "ko": "1, 2만"}, "c2": {"en": "4 only", "ko": "4만"}}
+        }
       ]
     },
     {
@@ -112,12 +159,31 @@
       ],
       "key": {"en": "union |, intersection &, difference -", "ko": "합 |, 교 &, 차 -"},
       "metrics": {"key": "|, &, -"},
-      "show": ["d1", "d2", "d3", "d4"],
+      "show": ["d1", "d2", "d3", "d4", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "d1", "color": "green"},
+        {"from": "n4_src", "to": "d2", "color": "purple"},
+        {"from": "n4_src", "to": "d3", "color": "blue"},
+        {"from": "n4_src", "to": "d4", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"d1": "{1, 2, 3, 4}"}},
-        {"notes": {"d1": "{1, 2, 3, 4}", "d2": "{3}"}},
-        {"notes": {"d1": "{1, 2, 3, 4}", "d2": "{3}", "d3": "{1, 2}"}},
-        {"notes": {"d1": "{1, 2, 3, 4}", "d2": "{3}", "d3": "{1, 2}", "d4": "{4}"}}
+        {"at": {"t4_1": ["n4_src", 0], "t4_2": ["n4_src", 0.19999999999999996], "t4_3": ["n4_src", 2.8], "t4_4": ["n4_src", 3]}},
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["n4_src", 0.19999999999999996], "t4_3": ["n4_src", 2.8], "t4_4": ["n4_src", 3]},
+          "labels": {"t4_1": "1, 2, 3, 4"}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["n4_src", 2.8], "t4_4": ["n4_src", 3]},
+          "labels": {"t4_1": "1, 2, 3, 4", "t4_2": "3"}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0], "t4_4": ["n4_src", 3]},
+          "labels": {"t4_1": "1, 2, 3, 4", "t4_2": "3", "t4_3": "1, 2"}
+        },
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["d2", 0], "t4_3": ["d3", 0], "t4_4": ["d4", 0]},
+          "labels": {"t4_1": "1, 2, 3, 4", "t4_2": "3", "t4_3": "1, 2", "t4_4": "4"}
+        }
       ]
     },
     {
@@ -136,11 +202,24 @@
       ],
       "key": {"en": "Indexing and slicing: not supported", "ko": "인덱싱, 슬라이싱 불가"},
       "metrics": {"key": "TypeError"},
-      "show": ["e1", "e2", "e3"],
+      "show": ["e1", "e2", "e3", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "e1", "color": "red"},
+        {"from": "n5_src", "to": "e2", "color": "red"},
+        {"from": "n5_src", "to": "e3", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"e1": "TypeError"}},
-        {"notes": {"e1": "TypeError", "e2": "TypeError"}},
-        {"notes": {"e1": "TypeError", "e2": "TypeError", "e3": {"en": "OK", "ko": "가능"}}}
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
+        {"at": {"t5_1": ["e1", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}, "labels": {"t5_1": "TypeError"}},
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["n5_src", 0.75]},
+          "labels": {"t5_1": "TypeError", "t5_2": "TypeError"}
+        },
+        {
+          "at": {"t5_1": ["e1", 0], "t5_2": ["e2", 0], "t5_3": ["e3", 0]},
+          "notes": {"e3": {"en": "OK", "ko": "가능"}},
+          "labels": {"t5_1": "TypeError", "t5_2": "TypeError", "t5_3": "[2, 5, 9]"}
+        }
       ]
     },
     {
@@ -156,8 +235,17 @@
       ],
       "key": {"en": "Empty set = set()", "ko": "빈 집합은 set()"},
       "metrics": {"key": "set()"},
-      "show": ["f1", "f2"],
-      "frames": [{"notes": {"f1": "dict"}}, {"notes": {"f1": "dict", "f2": "set"}}]
+      "show": ["f1", "f2", "n6_t"],
+      "flows": [{"from": "f1", "to": "n6_t", "color": "orange"}, {"from": "f2", "to": "n6_t", "color": "red"}],
+      "frames": [
+        {"at": {"t6_1": ["f1", 0], "t6_2": ["f2", 0]}},
+        {"at": {"t6_1": ["n6_t", -0.45], "t6_2": ["f2", 0]}, "labels": {"t6_1": "dict"}},
+        {
+          "at": {"t6_1": ["n6_t", -0.45], "t6_2": ["n6_t", 0.45]},
+          "notes": {"f1": "dict", "f2": "set"},
+          "labels": {"t6_1": "dict", "t6_2": "set"}
+        }
+      ]
     }
   ],
   "quiz": [

@@ -28,9 +28,34 @@
     {"id": "e2", "label": "s[::-1]", "color": "purple", "x": 0, "y": 1.8},
     {"id": "e3", "label": "s[4:1:-1]", "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "f1", "label": "s[9]", "color": "red", "x": -2.4, "y": 1.8},
-    {"id": "f2", "label": "s[2:9]", "color": "green", "x": 2.4, "y": 1.8}
+    {"id": "f2", "label": "s[2:9]", "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "n1_back", "label": "s[ i ]", "color": "gray", "x": -5.0, "y": -1, "w": 10.2},
+    {"id": "n2_src", "label": "s[ -i ]", "color": "gray", "x": -0.4, "y": -1},
+    {"id": "n4_src", "label": "s = \"RUST!\"", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": "s = \"RUST!\"", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": "s = \"RUST!\"", "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n7_src", "label": "s = \"RUST!\"", "color": "gray", "x": 0.0, "y": -1.2}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t1_1", "label": "s[0]", "color": "orange"},
+    {"id": "t1_2", "label": "s[3]", "color": "orange"},
+    {"id": "t1_3", "label": "s[len(s) - 1]", "color": "orange"},
+    {"id": "t2_1", "label": "s[-1]", "color": "orange"},
+    {"id": "t2_2", "label": "s[-2]", "color": "orange"},
+    {"id": "t2_3", "label": "s[-5]", "color": "orange"},
+    {"id": "t4_1", "label": "0 1", "color": "orange"},
+    {"id": "t4_2", "label": "2 3 4", "color": "green"},
+    {"id": "t4_3", "label": "0 1 2 3 4", "color": "purple"},
+    {"id": "t5_1", "label": "-2 -1", "color": "orange"},
+    {"id": "t5_2", "label": "0 ~ -2", "color": "green"},
+    {"id": "t5_3", "label": "-4 -3 -2", "color": "purple"},
+    {"id": "t6_1", "label": "0 2 4", "color": "orange"},
+    {"id": "t6_2", "label": "4 3 2 1 0", "color": "green"},
+    {"id": "t6_3", "label": "4 3 2", "color": "purple"},
+    {"id": "t7_1", "label": "9", "color": "red"},
+    {"id": "t7_2", "label": "2 ~ 8", "color": "green"}
+  ],
   "steps": [
     {
       "short": {"en": "Index", "ko": "인덱싱"},
@@ -42,8 +67,33 @@
       ],
       "key": {"en": "Last index = len(s) − 1", "ko": "마지막 인덱스 = len(s) − 1"},
       "metrics": {"k": "s[i]"},
-      "show": ["a0", "a1", "a2", "a3", "a4"],
-      "frames": [{"notes": {"a0": "0", "a1": "1", "a2": "2", "a3": "3", "a4": "4"}}]
+      "show": ["a0", "a1", "a2", "a3", "a4", "n1_back"],
+      "flows": [
+        {"from": "n1_back", "to": "a0", "color": "blue"},
+        {"from": "n1_back", "to": "a3", "color": "blue"},
+        {"from": "n1_back", "to": "a4", "color": "blue"}
+      ],
+      "frames": [
+        {
+          "at": {"t1_1": ["n1_back", 0], "t1_2": ["n1_back", 6.8999999999999995], "t1_3": ["n1_back", 3.0]},
+          "labels": {"t1_3": "s[4]"}
+        },
+        {
+          "at": {"t1_1": ["a0", 0], "t1_2": ["n1_back", 6.8999999999999995], "t1_3": ["n1_back", 3.0]},
+          "notes": {"a0": "0"},
+          "labels": {"t1_3": "s[4]"}
+        },
+        {
+          "at": {"t1_1": ["a0", 0], "t1_2": ["a3", 0], "t1_3": ["n1_back", 3.0]},
+          "notes": {"a0": "0", "a3": "3"},
+          "labels": {"t1_3": "s[4]"}
+        },
+        {
+          "at": {"t1_1": ["a0", 0], "t1_2": ["a3", 0], "t1_3": ["a4", 0]},
+          "notes": {"a0": "0", "a3": "3", "a4": "4", "a1": "1", "a2": "2"},
+          "labels": {"t1_3": "s[4]"}
+        }
+      ]
     },
     {
       "short": {"en": "Negative", "ko": "음수 인덱스"},
@@ -58,8 +108,21 @@
       ],
       "key": "s[-1] = s[len(s) - 1]",
       "metrics": {"k": "s[-i]"},
-      "show": ["a0", "a1", "a2", "a3", "a4"],
-      "frames": [{"notes": {"a0": "-5", "a1": "-4", "a2": "-3", "a3": "-2", "a4": "-1"}}]
+      "show": ["a0", "a1", "a2", "a3", "a4", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "a4", "color": "blue"},
+        {"from": "n2_src", "to": "a3", "color": "blue"},
+        {"from": "n2_src", "to": "a0", "color": "blue"}
+      ],
+      "frames": [
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
+        {"at": {"t2_1": ["a4", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}, "notes": {"a4": "-1"}},
+        {"at": {"t2_1": ["a4", 0], "t2_2": ["a3", 0], "t2_3": ["n2_src", 0.75]}, "notes": {"a4": "-1", "a3": "-2"}},
+        {
+          "at": {"t2_1": ["a4", 0], "t2_2": ["a3", 0], "t2_3": ["a0", 0]},
+          "notes": {"a4": "-1", "a3": "-2", "a0": "-5", "a1": "-4", "a2": "-3"}
+        }
+      ]
     },
     {
       "short": {"en": "Slice", "ko": "슬라이싱"},
@@ -98,11 +161,20 @@
       ],
       "key": "s[:n] + s[n:] = s",
       "metrics": {"key": "[:y], [x:]"},
-      "show": ["c1", "c2", "c3"],
+      "show": ["c1", "c2", "c3", "n4_src"],
+      "flows": [
+        {"from": "n4_src", "to": "c1", "color": "blue"},
+        {"from": "n4_src", "to": "c2", "color": "orange"},
+        {"from": "n4_src", "to": "c3", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"c1": "\"RU\""}},
-        {"notes": {"c1": "\"RU\"", "c2": "\"ST!\""}},
-        {"notes": {"c1": "\"RU\"", "c2": "\"ST!\"", "c3": "\"RUST!\""}}
+        {"at": {"t4_1": ["n4_src", -0.75], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}},
+        {"at": {"t4_1": ["c1", 0], "t4_2": ["n4_src", 0], "t4_3": ["n4_src", 0.75]}, "labels": {"t4_1": "\"RU\""}},
+        {"at": {"t4_1": ["c1", 0], "t4_2": ["c2", 0], "t4_3": ["n4_src", 0.75]}, "labels": {"t4_1": "\"RU\"", "t4_2": "\"ST!\""}},
+        {
+          "at": {"t4_1": ["c1", 0], "t4_2": ["c2", 0], "t4_3": ["c3", 0]},
+          "labels": {"t4_1": "\"RU\"", "t4_2": "\"ST!\"", "t4_3": "\"RUST!\""}
+        }
       ]
     },
     {
@@ -118,11 +190,20 @@
       ],
       "key": {"en": "The end is excluded here too", "ko": "음수여도 끝은 포함하지 않는다"},
       "metrics": {"key": "[-x:]"},
-      "show": ["d1", "d2", "d3"],
+      "show": ["d1", "d2", "d3", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "d1", "color": "blue"},
+        {"from": "n5_src", "to": "d2", "color": "orange"},
+        {"from": "n5_src", "to": "d3", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"d1": "\"T!\""}},
-        {"notes": {"d1": "\"T!\"", "d2": "\"RUST\""}},
-        {"notes": {"d1": "\"T!\"", "d2": "\"RUST\"", "d3": "\"UST\""}}
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
+        {"at": {"t5_1": ["d1", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}, "labels": {"t5_1": "\"T!\""}},
+        {"at": {"t5_1": ["d1", 0], "t5_2": ["d2", 0], "t5_3": ["n5_src", 0.75]}, "labels": {"t5_1": "\"T!\"", "t5_2": "\"RUST\""}},
+        {
+          "at": {"t5_1": ["d1", 0], "t5_2": ["d2", 0], "t5_3": ["d3", 0]},
+          "labels": {"t5_1": "\"T!\"", "t5_2": "\"RUST\"", "t5_3": "\"UST\""}
+        }
       ]
     },
     {
@@ -141,11 +222,23 @@
       ],
       "key": {"en": "[::-1] reverses", "ko": "[::-1]은 뒤집기"},
       "metrics": {"key": "[x:y:z]"},
-      "show": ["e1", "e2", "e3"],
+      "show": ["e1", "e2", "e3", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "e1", "color": "blue"},
+        {"from": "n6_src", "to": "e2", "color": "purple"},
+        {"from": "n6_src", "to": "e3", "color": "orange"}
+      ],
       "frames": [
-        {"notes": {"e1": "\"RS!\""}},
-        {"notes": {"e1": "\"RS!\"", "e2": "\"!TSUR\""}},
-        {"notes": {"e1": "\"RS!\"", "e2": "\"!TSUR\"", "e3": "\"!TS\""}}
+        {"at": {"t6_1": ["n6_src", -0.75], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]}},
+        {"at": {"t6_1": ["e1", 0], "t6_2": ["n6_src", 0], "t6_3": ["n6_src", 0.75]}, "labels": {"t6_1": "\"RS!\""}},
+        {
+          "at": {"t6_1": ["e1", 0], "t6_2": ["e2", 0], "t6_3": ["n6_src", 0.75]},
+          "labels": {"t6_1": "\"RS!\"", "t6_2": "\"!TSUR\""}
+        },
+        {
+          "at": {"t6_1": ["e1", 0], "t6_2": ["e2", 0], "t6_3": ["e3", 0]},
+          "labels": {"t6_1": "\"RS!\"", "t6_2": "\"!TSUR\"", "t6_3": "\"!TS\""}
+        }
       ]
     },
     {
@@ -161,8 +254,17 @@
       ],
       "key": {"en": "Index: error. Slice: shorter result.", "ko": "인덱싱은 오류, 슬라이싱은 있는 만큼"},
       "metrics": {"key": "IndexError"},
-      "show": ["f1", "f2"],
-      "frames": [{"notes": {"f1": "IndexError"}}, {"notes": {"f1": "IndexError", "f2": "\"ST!\""}}]
+      "show": ["f1", "f2", "n7_src"],
+      "flows": [{"from": "n7_src", "to": "f1", "color": "red"}, {"from": "n7_src", "to": "f2", "color": "green"}],
+      "frames": [
+        {"at": {"t7_1": ["n7_src", -0.45], "t7_2": ["n7_src", 0.45]}},
+        {"at": {"t7_1": ["f1", 0], "t7_2": ["n7_src", 0.45]}, "labels": {"t7_1": "IndexError"}},
+        {
+          "at": {"t7_1": ["f1", 0], "t7_2": ["f2", 0]},
+          "notes": {"f2": {"en": "only what exists", "ko": "있는 만큼만"}},
+          "labels": {"t7_1": "IndexError", "t7_2": "\"ST!\""}
+        }
+      ]
     }
   ],
   "quiz": [

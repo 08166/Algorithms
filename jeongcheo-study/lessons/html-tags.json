@@ -13,29 +13,48 @@
     {"id": "s1a", "label": "<ul>", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": "<ol>", "color": "green", "x": 0, "y": 1.8},
     {"id": "s1c", "label": "<dl>", "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "s2a", "label": "<h1>", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s2b", "label": "<sup>", "color": "orange", "x": 0.4, "y": -1.2},
-    {"id": "s2c", "label": "<sub>", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s2d", "label": "<!-- -->", "color": "gray", "x": 3.8, "y": 1.5},
-    {"id": "s3a", "label": "<i>", "color": "gray", "x": -3, "y": 1.5},
-    {"id": "s3b", "label": "<em>", "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s3c", "label": "<b>", "color": "gray", "x": 0.4, "y": 4.2},
-    {"id": "s3d", "label": "<strong>", "color": "green", "x": 3.8, "y": 1.5},
-    {"id": "s4a", "label": "<img>", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "s4b", "label": "<map>", "color": "purple", "x": 0.4, "y": -1.2},
-    {"id": "s4c", "label": "<video>", "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s4d", "label": "<applet>", "color": "red", "x": 3.8, "y": 1.5},
+    {"id": "s2a", "label": "<h1>", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s2b", "label": "<sup>", "color": "orange", "x": -1.3, "y": 2},
+    {"id": "s2c", "label": "<sub>", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s2d", "label": "<!-- -->", "color": "gray", "x": 3.9, "y": 2},
+    {"id": "s3a", "label": "<i>", "color": "gray", "x": -3.9, "y": 2},
+    {"id": "s3b", "label": "<em>", "color": "green", "x": -1.3, "y": 2},
+    {"id": "s3c", "label": "<b>", "color": "gray", "x": 1.3, "y": 2},
+    {"id": "s3d", "label": "<strong>", "color": "green", "x": 3.9, "y": 2},
+    {"id": "s4a", "label": "<img>", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s4b", "label": "<map>", "color": "purple", "x": -1.3, "y": 2},
+    {"id": "s4c", "label": "<video>", "color": "green", "x": 1.3, "y": 2},
+    {"id": "s4d", "label": "<applet>", "color": "red", "x": 3.9, "y": 2},
     {"id": "s5a", "label": "<a href>", "color": "blue", "x": 0, "y": 0},
     {"id": "s5b", "label": "_self", "color": "green", "x": 3.4, "y": 0},
     {"id": "s5c", "label": "_blank", "color": "orange", "x": 0, "y": 3.4},
     {"id": "s6a", "label": "<table>", "color": "purple", "x": -4, "y": 2},
     {"id": "s6b", "label": "<tr>", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s6c", "label": "<th>", "color": "orange", "x": 1.6, "y": 2},
-    {"id": "s6d", "label": "<td>", "color": "green", "x": 4.4, "y": 2}
+    {"id": "s6d", "label": "<td>", "color": "green", "x": 4.4, "y": 2},
+    {"id": "n1_front", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n2_front", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n3_front", "label": {"en": "Screen reader", "ko": "화면 낭독기"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n4_front", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "cell", "ko": "셀"}, "color": "orange"}
+    {"id": "t2", "label": {"en": "cell", "ko": "셀"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "milk", "ko": "우유"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "milk", "ko": "우유"}, "color": "green"},
+    {"id": "t1_3", "label": "HTML", "color": "purple"},
+    {"id": "t2_1", "label": {"en": "Title", "ko": "제목"}, "color": "orange"},
+    {"id": "t2_2", "label": "2", "color": "green"},
+    {"id": "t2_3", "label": "2", "color": "blue"},
+    {"id": "t2_4", "label": {"en": "memo", "ko": "메모"}, "color": "gray"},
+    {"id": "t3_1", "label": "Hi", "color": "gray"},
+    {"id": "t3_2", "label": "Hi", "color": "green"},
+    {"id": "t3_3", "label": "Hi", "color": "gray"},
+    {"id": "t3_4", "label": "Hi", "color": "red"},
+    {"id": "t4_1", "label": "cat.png", "color": "orange"},
+    {"id": "t4_2", "label": {"en": "click Seoul", "ko": "서울 클릭"}, "color": "green"},
+    {"id": "t4_3", "label": "movie.mp4", "color": "blue"},
+    {"id": "t4_4", "label": "app.class", "color": "red"}
   ],
   "steps": [
     {
@@ -54,11 +73,31 @@
       ],
       "key": {"en": "ul, ol → li. dl → dt + dd.", "ko": "ul, ol 안에는 li, dl 안에는 dt와 dd"},
       "metrics": {"key": "<li>"},
-      "show": ["s1a", "s1b", "s1c"],
+      "show": ["s1a", "s1b", "s1c", "n1_front"],
+      "flows": [
+        {"from": "s1a", "to": "n1_front", "color": "blue"},
+        {"from": "s1b", "to": "n1_front", "color": "green"},
+        {"from": "s1c", "to": "n1_front", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s1a": {"en": "bullets", "ko": "기호"}}},
-        {"notes": {"s1a": {"en": "bullets", "ko": "기호"}, "s1b": "1, 2, 3"}},
-        {"notes": {"s1a": {"en": "bullets", "ko": "기호"}, "s1b": "1, 2, 3", "s1c": "dt + dd"}}
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]}},
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["s1b", 0], "t1_3": ["s1c", 0]},
+          "labels": {"t1_1": {"en": "• milk", "ko": "• 우유"}}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 3.2], "t1_3": ["s1c", 0]},
+          "labels": {"t1_1": {"en": "• milk", "ko": "• 우유"}, "t1_2": {"en": "1. milk", "ko": "1. 우유"}}
+        },
+        {
+          "at": {"t1_1": ["n1_front", 0], "t1_2": ["n1_front", 3.2], "t1_3": ["n1_front", 6.4]},
+          "notes": {"s1a": {"en": "bullets", "ko": "기호"}, "s1b": "1, 2, 3", "s1c": "dt + dd"},
+          "labels": {
+            "t1_1": {"en": "• milk", "ko": "• 우유"},
+            "t1_2": {"en": "1. milk", "ko": "1. 우유"},
+            "t1_3": {"en": "HTML: a language", "ko": "HTML: 마크업 언어"}
+          }
+        }
       ]
     },
     {
@@ -77,12 +116,31 @@
       ],
       "key": {"en": "h1 is the largest", "ko": "h1이 가장 크다"},
       "metrics": {"key": "<h1> ~ <h6>"},
-      "show": ["s2a", "s2b", "s2c", "s2d"],
+      "show": ["s2a", "s2b", "s2c", "s2d", "n2_front"],
+      "flows": [
+        {"from": "s2a", "to": "n2_front", "color": "blue"},
+        {"from": "s2b", "to": "n2_front", "color": "orange"},
+        {"from": "s2c", "to": "n2_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s2a": {"en": "heading", "ko": "제목"}}},
-        {"notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²"}},
-        {"notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²", "s2c": "H₂O"}},
-        {"notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²", "s2c": "H₂O", "s2d": {"en": "comment", "ko": "주석"}}}
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0], "t2_4": ["s2d", 0]}},
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["s2b", 0], "t2_3": ["s2c", 0], "t2_4": ["s2d", 0]},
+          "labels": {"t2_1": {"en": "TITLE", "ko": "큰 제목"}}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 2.5999999999999996], "t2_3": ["s2c", 0], "t2_4": ["s2d", 0]},
+          "labels": {"t2_1": {"en": "TITLE", "ko": "큰 제목"}, "t2_2": "x²"}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 2.5999999999999996], "t2_3": ["n2_front", 5.2], "t2_4": ["s2d", 0]},
+          "labels": {"t2_1": {"en": "TITLE", "ko": "큰 제목"}, "t2_2": "x²", "t2_3": "H₂O"}
+        },
+        {
+          "at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 2.5999999999999996], "t2_3": ["n2_front", 5.2], "t2_4": ["s2d", 0]},
+          "notes": {"s2a": {"en": "heading", "ko": "제목"}, "s2b": "x²", "s2c": "H₂O", "s2d": {"en": "comment", "ko": "주석"}},
+          "labels": {"t2_1": {"en": "TITLE", "ko": "큰 제목"}, "t2_2": "x²", "t2_3": "H₂O", "t2_4": {"en": "not shown", "ko": "화면에 안 나옴"}}
+        }
       ]
     },
     {
@@ -101,18 +159,38 @@
       ],
       "key": "i → em, b → strong",
       "metrics": {"key": "<em>, <strong>"},
-      "show": ["s3a", "s3b", "s3c", "s3d"],
+      "show": ["s3a", "s3b", "s3c", "s3d", "n3_front"],
+      "flows": [
+        {"from": "s3a", "to": "n3_front", "color": "gray"},
+        {"from": "s3b", "to": "n3_front", "color": "green"},
+        {"from": "s3c", "to": "n3_front", "color": "gray"},
+        {"from": "s3d", "to": "n3_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s3a": {"en": "style", "ko": "모양"}}},
-        {"notes": {"s3a": {"en": "style", "ko": "모양"}, "s3b": {"en": "emphasis", "ko": "강조"}}},
-        {"notes": {"s3a": {"en": "style", "ko": "모양"}, "s3b": {"en": "emphasis", "ko": "강조"}, "s3c": {"en": "style", "ko": "모양"}}},
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]}},
+        {"at": {"t3_1": ["n3_front", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]}},
         {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["s3c", 0], "t3_4": ["s3d", 0]},
+          "labels": {"t3_2": {"en": "Hi (emphasis)", "ko": "Hi (강조)"}}
+        },
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 2.5999999999999996], "t3_3": ["n3_front", 5.2], "t3_4": ["s3d", 0]},
+          "labels": {"t3_2": {"en": "Hi (emphasis)", "ko": "Hi (강조)"}}
+        },
+        {
+          "at": {
+            "t3_1": ["n3_front", 0],
+            "t3_2": ["n3_front", 2.5999999999999996],
+            "t3_3": ["n3_front", 5.2],
+            "t3_4": ["n3_front", 7.8]
+          },
           "notes": {
             "s3a": {"en": "style", "ko": "모양"},
             "s3b": {"en": "emphasis", "ko": "강조"},
             "s3c": {"en": "style", "ko": "모양"},
             "s3d": {"en": "importance", "ko": "중요"}
-          }
+          },
+          "labels": {"t3_2": {"en": "Hi (emphasis)", "ko": "Hi (강조)"}, "t3_4": {"en": "Hi (important)", "ko": "Hi (중요)"}}
         }
       ]
     },
@@ -132,12 +210,28 @@
       ],
       "key": {"en": "<applet>: removed", "ko": "<applet>은 폐지"},
       "metrics": {"key": "<video>, <audio>"},
-      "show": ["s4a", "s4b", "s4c", "s4d"],
+      "show": ["s4a", "s4b", "s4c", "s4d", "n4_front"],
+      "flows": [
+        {"from": "s4a", "to": "n4_front", "color": "blue"},
+        {"from": "s4b", "to": "n4_front", "color": "purple"},
+        {"from": "s4c", "to": "n4_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s4a": {"en": "image", "ko": "이미지"}}},
-        {"notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>"}},
-        {"notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>", "s4c": "HTML5"}},
-        {"notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>", "s4c": "HTML5", "s4d": {"en": "removed", "ko": "폐지"}}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]}},
+        {"at": {"t4_1": ["n4_front", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]}},
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.5999999999999996], "t4_3": ["s4c", 0], "t4_4": ["s4d", 0]},
+          "labels": {"t4_2": {"en": "Seoul page", "ko": "서울 페이지"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.5999999999999996], "t4_3": ["n4_front", 5.2], "t4_4": ["s4d", 0]},
+          "labels": {"t4_2": {"en": "Seoul page", "ko": "서울 페이지"}}
+        },
+        {
+          "at": {"t4_1": ["n4_front", 0], "t4_2": ["n4_front", 2.5999999999999996], "t4_3": ["n4_front", 5.2], "t4_4": ["s4d", 0]},
+          "notes": {"s4a": {"en": "image", "ko": "이미지"}, "s4b": "+ <area>", "s4c": "HTML5", "s4d": {"en": "removed", "ko": "폐지"}},
+          "labels": {"t4_2": {"en": "Seoul page", "ko": "서울 페이지"}, "t4_4": {"en": "blocked", "ko": "막힘"}}
+        }
       ]
     },
     {

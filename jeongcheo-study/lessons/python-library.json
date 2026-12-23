@@ -26,17 +26,41 @@
     {"id": "e3", "label": "random", "color": "orange", "x": 0.4, "y": 2},
     {"id": "e4", "label": "datetime", "color": "purple", "x": 3.2, "y": 2},
     {"id": "e5", "label": "json", "color": "gray", "x": 6, "y": 2},
-    {"id": "f1", "label": "urllib", "color": "blue", "x": -3, "y": 1.5},
-    {"id": "f2", "label": "socket", "color": "purple", "x": 0.4, "y": -1.2},
-    {"id": "f3", "label": "threading", "color": "orange", "x": 0.4, "y": 4.2},
-    {"id": "f4", "label": "multiprocessing", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "f1", "label": "urllib", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "f2", "label": "socket", "color": "purple", "x": -1.3, "y": 2},
+    {"id": "f3", "label": "threading", "color": "orange", "x": 1.3, "y": 2},
+    {"id": "f4", "label": "multiprocessing", "color": "green", "x": 3.9, "y": 2},
     {"id": "g1", "label": {"en": "Web page", "ko": "웹 페이지"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "g2", "label": "Scrapy", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "g3", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "g3", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n2_back", "label": {"en": "math module", "ko": "math 모듈"}, "color": "gray", "x": -2.4, "y": -1.2, "w": 5.8},
+    {"id": "n2_front", "label": {"en": "My code", "ko": "내 코드"}, "color": "gray", "x": -2.4, "y": 4.8, "w": 5.8},
+    {"id": "n3_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n4_back", "label": {"en": "My program", "ko": "내 프로그램"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n5_back", "label": {"en": "My program", "ko": "내 프로그램"}, "color": "gray", "x": -5.2, "y": -1, "w": 12.2},
+    {"id": "n6_back", "label": {"en": "My program", "ko": "내 프로그램"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n6_front", "label": {"en": "Outside world", "ko": "바깥"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
-    {"id": "p", "label": {"en": "page", "ko": "페이지"}, "color": "orange"}
+    {"id": "p", "label": {"en": "page", "ko": "페이지"}, "color": "orange"},
+    {"id": "t2_1", "label": "math", "color": "orange"},
+    {"id": "t2_2", "label": "sqrt", "color": "green"},
+    {"id": "t3_1", "label": "-7", "color": "orange"},
+    {"id": "t3_2", "label": "2, 5", "color": "green"},
+    {"id": "t3_3", "label": "\"hi\"", "color": "purple"},
+    {"id": "t4_1", "label": "getcwd()", "color": "orange"},
+    {"id": "t4_2", "label": "argv", "color": "green"},
+    {"id": "t4_3", "label": "findall", "color": "purple"},
+    {"id": "t5_1", "label": "cos(0)", "color": "orange"},
+    {"id": "t5_2", "label": "2, 4, 9", "color": "orange"},
+    {"id": "t5_3", "label": "[1, 2, 3]", "color": "orange"},
+    {"id": "t5_4", "label": "now()", "color": "orange"},
+    {"id": "t5_5", "label": "{\"a\": 1}", "color": "orange"},
+    {"id": "t6_1", "label": "URL", "color": "orange"},
+    {"id": "t6_2", "label": {"en": "bytes", "ko": "바이트"}, "color": "blue"},
+    {"id": "t6_3", "label": {"en": "task A", "ko": "작업 A"}, "color": "green"},
+    {"id": "t6_4", "label": {"en": "task B", "ko": "작업 B"}, "color": "green"}
   ],
   "steps": [
     {
@@ -76,8 +100,19 @@
       ],
       "key": {"en": "from module import function", "ko": "from 모듈 import 함수"},
       "metrics": {"key": "from … import"},
-      "show": ["b1", "b2"],
-      "frames": [{"notes": {"b1": "math.sqrt(9)"}}, {"notes": {"b1": "math.sqrt(9)", "b2": "sqrt(9)"}}]
+      "show": ["b1", "b2", "n2_back", "n2_front"],
+      "flows": [
+        {"from": "n2_back", "to": "b1", "color": "blue"},
+        {"from": "b1", "to": "n2_front", "color": "blue"},
+        {"from": "n2_back", "to": "b2", "color": "orange"},
+        {"from": "b2", "to": "n2_front", "color": "orange"}
+      ],
+      "frames": [
+        {"at": {"t2_1": ["n2_back", 0], "t2_2": ["n2_back", 4.8]}},
+        {"at": {"t2_1": ["b1", 0], "t2_2": ["n2_back", 4.8]}, "labels": {"t2_1": "math.sqrt(9)"}},
+        {"at": {"t2_1": ["n2_front", 0], "t2_2": ["b2", 0]}, "labels": {"t2_1": "3.0", "t2_2": "sqrt(9)"}},
+        {"at": {"t2_1": ["n2_front", 0], "t2_2": ["n2_front", 4.8]}, "labels": {"t2_1": "3.0", "t2_2": "3.0"}}
+      ]
     },
     {
       "short": {"en": "Built-in", "ko": "내장 함수"},
@@ -92,11 +127,21 @@
       ],
       "key": {"en": "abs, pow, print, len", "ko": "abs, pow, print, len"},
       "metrics": {"key": {"en": "Built-in", "ko": "내장 함수"}},
-      "show": ["c1", "c2", "c3"],
+      "show": ["c1", "c2", "c3", "n3_front"],
+      "flows": [
+        {"from": "c1", "to": "n3_front", "color": "blue"},
+        {"from": "c2", "to": "n3_front", "color": "orange"},
+        {"from": "c3", "to": "n3_front", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"c1": "7"}},
-        {"notes": {"c1": "7", "c2": "32"}},
-        {"notes": {"c1": "7", "c2": "32", "c3": {"en": "output", "ko": "출력"}}}
+        {"at": {"t3_1": ["c1", 0], "t3_2": ["c2", 0], "t3_3": ["c3", 0]}},
+        {"at": {"t3_1": ["n3_front", 0], "t3_2": ["c2", 0], "t3_3": ["c3", 0]}, "labels": {"t3_1": "7"}},
+        {"at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 3.2], "t3_3": ["c3", 0]}, "labels": {"t3_1": "7", "t3_2": "32"}},
+        {
+          "at": {"t3_1": ["n3_front", 0], "t3_2": ["n3_front", 3.2], "t3_3": ["n3_front", 6.4]},
+          "notes": {"c1": "7", "c2": "32", "c3": {"en": "output", "ko": "출력"}},
+          "labels": {"t3_1": "7", "t3_2": "32", "t3_3": "hi"}
+        }
       ]
     },
     {
@@ -115,11 +160,37 @@
       ],
       "key": {"en": "re = regular expression", "ko": "re는 정규 표현식"},
       "metrics": {"key": "os, sys, re"},
-      "show": ["d1", "d2", "d3"],
+      "show": ["d1", "d2", "d3", "n4_back"],
+      "flows": [
+        {"from": "n4_back", "to": "d1", "color": "blue"},
+        {"from": "d1", "to": "n4_back", "color": "blue"},
+        {"from": "n4_back", "to": "d2", "color": "orange"},
+        {"from": "d2", "to": "n4_back", "color": "orange"},
+        {"from": "n4_back", "to": "d3", "color": "purple"},
+        {"from": "d3", "to": "n4_back", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"d1": {"en": "folder", "ko": "폴더"}}},
-        {"notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit"}},
-        {"notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit", "d3": "findall, sub"}}
+        {"at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 3.2], "t4_3": ["n4_back", 6.4]}},
+        {
+          "at": {"t4_1": ["d1", 0], "t4_2": ["n4_back", 3.2], "t4_3": ["n4_back", 6.4]},
+          "notes": {"d1": {"en": "folder", "ko": "폴더"}},
+          "labels": {"t4_1": "/home/kim"}
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["d2", 0], "t4_3": ["n4_back", 6.4]},
+          "notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit"},
+          "labels": {"t4_1": "/home/kim", "t4_2": "['a.py', '3']"}
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 3.2], "t4_3": ["d3", 0]},
+          "notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit", "d3": "findall, sub"},
+          "labels": {"t4_1": "/home/kim", "t4_2": "['a.py', '3']", "t4_3": "['12', '7']"}
+        },
+        {
+          "at": {"t4_1": ["n4_back", 0], "t4_2": ["n4_back", 3.2], "t4_3": ["n4_back", 6.4]},
+          "notes": {"d1": {"en": "folder", "ko": "폴더"}, "d2": "argv, exit", "d3": "findall, sub"},
+          "labels": {"t4_1": "/home/kim", "t4_2": "['a.py', '3']", "t4_3": "['12', '7']"}
+        }
       ]
     },
     {
@@ -138,14 +209,94 @@
       ],
       "key": "statistics.mean([2, 4, 9]) = 5",
       "metrics": {"key": "math, random"},
-      "show": ["e1", "e2", "e3", "e4", "e5"],
+      "show": ["e1", "e2", "e3", "e4", "e5", "n5_back"],
+      "flows": [
+        {"from": "n5_back", "to": "e1", "color": "blue"},
+        {"from": "e1", "to": "n5_back", "color": "blue"},
+        {"from": "n5_back", "to": "e2", "color": "green"},
+        {"from": "e2", "to": "n5_back", "color": "green"},
+        {"from": "n5_back", "to": "e3", "color": "orange"},
+        {"from": "e3", "to": "n5_back", "color": "orange"},
+        {"from": "n5_back", "to": "e4", "color": "purple"},
+        {"from": "e4", "to": "n5_back", "color": "purple"},
+        {"from": "n5_back", "to": "e5", "color": "gray"},
+        {"from": "e5", "to": "n5_back", "color": "gray"}
+      ],
       "frames": [
-        {"notes": {"e1": "cos, log"}},
-        {"notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}}},
-        {"notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice"}},
-        {"notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}}},
         {
-          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}, "e5": "JSON"}
+          "at": {
+            "t5_1": ["n5_back", 0],
+            "t5_2": ["n5_back", 2.8000000000000003],
+            "t5_3": ["n5_back", 5.6000000000000005],
+            "t5_4": ["n5_back", 8.4],
+            "t5_5": ["n5_back", 11.2]
+          }
+        },
+        {
+          "at": {
+            "t5_1": ["e1", 0],
+            "t5_2": ["n5_back", 2.8000000000000003],
+            "t5_3": ["n5_back", 5.6000000000000005],
+            "t5_4": ["n5_back", 8.4],
+            "t5_5": ["n5_back", 11.2]
+          },
+          "notes": {"e1": "cos, log"},
+          "labels": {"t5_1": "1.0"}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_back", 0],
+            "t5_2": ["e2", 0],
+            "t5_3": ["n5_back", 5.6000000000000005],
+            "t5_4": ["n5_back", 8.4],
+            "t5_5": ["n5_back", 11.2]
+          },
+          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}},
+          "labels": {"t5_1": "1.0", "t5_2": {"en": "mean 5", "ko": "평균 5"}}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_back", 0],
+            "t5_2": ["n5_back", 2.8000000000000003],
+            "t5_3": ["e3", 0],
+            "t5_4": ["n5_back", 8.4],
+            "t5_5": ["n5_back", 11.2]
+          },
+          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice"},
+          "labels": {"t5_1": "1.0", "t5_2": {"en": "mean 5", "ko": "평균 5"}, "t5_3": "2"}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_back", 0],
+            "t5_2": ["n5_back", 2.8000000000000003],
+            "t5_3": ["n5_back", 5.6000000000000005],
+            "t5_4": ["e4", 0],
+            "t5_5": ["n5_back", 11.2]
+          },
+          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}},
+          "labels": {"t5_1": "1.0", "t5_2": {"en": "mean 5", "ko": "평균 5"}, "t5_3": "2", "t5_4": "12-25 09:00"}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_back", 0],
+            "t5_2": ["n5_back", 2.8000000000000003],
+            "t5_3": ["n5_back", 5.6000000000000005],
+            "t5_4": ["n5_back", 8.4],
+            "t5_5": ["e5", 0]
+          },
+          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}, "e5": "JSON"},
+          "labels": {"t5_1": "1.0", "t5_2": {"en": "mean 5", "ko": "평균 5"}, "t5_3": "2", "t5_4": "12-25 09:00", "t5_5": "'{\"a\": 1}'"}
+        },
+        {
+          "at": {
+            "t5_1": ["n5_back", 0],
+            "t5_2": ["n5_back", 2.8000000000000003],
+            "t5_3": ["n5_back", 5.6000000000000005],
+            "t5_4": ["n5_back", 8.4],
+            "t5_5": ["n5_back", 11.2]
+          },
+          "notes": {"e1": "cos, log", "e2": {"en": "mean", "ko": "평균"}, "e3": "choice", "e4": {"en": "date", "ko": "날짜"}, "e5": "JSON"},
+          "labels": {"t5_1": "1.0", "t5_2": {"en": "mean 5", "ko": "평균 5"}, "t5_3": "2", "t5_4": "12-25 09:00", "t5_5": "'{\"a\": 1}'"}
         }
       ]
     },
@@ -165,18 +316,38 @@
       ],
       "key": {"en": "threading: thread. multiprocessing: process.", "ko": "threading은 스레드, multiprocessing은 프로세스"},
       "metrics": {"key": "urllib, socket"},
-      "show": ["f1", "f2", "f3", "f4"],
+      "show": ["f1", "f2", "f3", "f4", "n6_back", "n6_front"],
+      "flows": [
+        {"from": "n6_back", "to": "f1", "color": "blue"},
+        {"from": "f1", "to": "n6_front", "color": "blue"},
+        {"from": "n6_front", "to": "f1", "color": "blue"},
+        {"from": "f1", "to": "n6_back", "color": "blue"},
+        {"from": "n6_back", "to": "f2", "color": "purple"},
+        {"from": "f2", "to": "n6_front", "color": "purple"},
+        {"from": "n6_back", "to": "f3", "color": "orange"},
+        {"from": "n6_back", "to": "f4", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"f1": "URL"}},
-        {"notes": {"f1": "URL", "f2": {"en": "network", "ko": "통신"}}},
-        {"notes": {"f1": "URL", "f2": {"en": "network", "ko": "통신"}, "f3": {"en": "thread", "ko": "스레드"}}},
         {
-          "notes": {
-            "f1": "URL",
-            "f2": {"en": "network", "ko": "통신"},
-            "f3": {"en": "thread", "ko": "스레드"},
-            "f4": {"en": "process", "ko": "프로세스"}
-          }
+          "at": {"t6_1": ["n6_back", 0], "t6_2": ["n6_back", 2.5999999999999996], "t6_3": ["n6_back", 5.2], "t6_4": ["n6_back", 7.8]}
+        },
+        {"at": {"t6_1": ["f1", 0], "t6_2": ["n6_back", 2.5999999999999996], "t6_3": ["n6_back", 5.2], "t6_4": ["n6_back", 7.8]}},
+        {
+          "at": {"t6_1": ["n6_front", 0], "t6_2": ["n6_back", 2.5999999999999996], "t6_3": ["n6_back", 5.2], "t6_4": ["n6_back", 7.8]}
+        },
+        {
+          "at": {"t6_1": ["f1", 0], "t6_2": ["n6_back", 2.5999999999999996], "t6_3": ["n6_back", 5.2], "t6_4": ["n6_back", 7.8]},
+          "labels": {"t6_1": "HTML"}
+        },
+        {
+          "at": {"t6_1": ["n6_back", 0], "t6_2": ["f2", 0], "t6_3": ["n6_back", 5.2], "t6_4": ["n6_back", 7.8]},
+          "notes": {"f2": {"en": "network", "ko": "통신"}},
+          "labels": {"t6_1": "HTML"}
+        },
+        {
+          "at": {"t6_1": ["n6_back", 0], "t6_2": ["n6_front", 2.5999999999999996], "t6_3": ["f3", 0], "t6_4": ["f4", 0]},
+          "notes": {"f2": {"en": "network", "ko": "통신"}, "f3": {"en": "thread", "ko": "스레드"}, "f4": {"en": "process", "ko": "프로세스"}},
+          "labels": {"t6_1": "HTML"}
         }
       ]
     },

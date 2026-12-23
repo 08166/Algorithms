@@ -22,19 +22,28 @@
     {"id": "s3c", "label": {"en": "Index", "ko": "인덱스"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": {"en": "Hash", "ko": "해시"}, "color": "orange", "x": -2.4, "y": 1.8},
     {"id": "s4b", "label": {"en": "B+ tree", "ko": "B+ 트리"}, "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "s5a", "label": {"en": "Search", "ko": "검색"}, "color": "green", "x": -3, "y": 1.5},
-    {"id": "s5b", "label": {"en": "Load", "ko": "부하"}, "color": "green", "x": 0.4, "y": -1.2},
-    {"id": "s5c", "label": {"en": "Sort", "ko": "정렬"}, "color": "green", "x": 0.4, "y": 4.2},
-    {"id": "s5d", "label": "UNIQUE", "color": "green", "x": 3.8, "y": 1.5},
+    {"id": "s5a", "label": {"en": "Search", "ko": "검색"}, "color": "green", "x": -3.9, "y": 2},
+    {"id": "s5b", "label": {"en": "Load", "ko": "부하"}, "color": "green", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Sort", "ko": "정렬"}, "color": "green", "x": 1.3, "y": 2},
+    {"id": "s5d", "label": "UNIQUE", "color": "green", "x": 3.9, "y": 2},
     {"id": "s6a", "label": "INSERT", "color": "blue", "x": 0, "y": 0},
     {"id": "s6b", "label": {"en": "Table", "ko": "테이블"}, "color": "green", "x": 3.4, "y": 0},
-    {"id": "s6c", "label": {"en": "Index", "ko": "인덱스"}, "color": "orange", "x": 0, "y": 3.4}
+    {"id": "s6c", "label": {"en": "Index", "ko": "인덱스"}, "color": "orange", "x": 0, "y": 3.4},
+    {"id": "n4_src", "label": {"en": "Query", "ko": "질의"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "With an index", "ko": "인덱스가 있으면"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "search", "ko": "검색"}, "color": "orange"},
     {"id": "t2", "label": "2081533", "color": "orange"},
     {"id": "t3", "label": {"en": "ID", "ko": "학번"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "row", "ko": "행"}, "color": "orange"}
+    {"id": "t4", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "No. = 2701", "ko": "학번 = 2701"}, "color": "green"},
+    {"id": "t4_2", "label": "10 ~ 20", "color": "blue"},
+    {"id": "t4_3", "label": "10 ~ 20", "color": "red"},
+    {"id": "t5_1", "label": "2701?", "color": "orange"},
+    {"id": "t5_2", "label": {"en": "1,000,000 rows", "ko": "1,000,000행"}, "color": "green"},
+    {"id": "t5_3", "label": "ORDER BY", "color": "blue"},
+    {"id": "t5_4", "label": {"en": "2701 again", "ko": "또 2701"}, "color": "red"}
   ],
   "steps": [
     {
@@ -127,8 +136,30 @@
       ],
       "key": {"en": "= hash, BETWEEN B+ tree", "ko": "=는 해시, BETWEEN은 B+ 트리"},
       "metrics": {"k": {"en": "strong at", "ko": "강점"}},
-      "show": ["s4a", "s4b"],
-      "frames": [{"notes": {"s4a": "="}}, {"notes": {"s4a": "=", "s4b": "<, BETWEEN"}}]
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "orange"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
+      "frames": [
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", 0.45], "t4_3": ["n4_src", 0.45]}},
+        {
+          "at": {"t4_1": ["s4a", -0.45], "t4_2": ["n4_src", 0.45], "t4_3": ["n4_src", 0.45]},
+          "notes": {"s4a": "="},
+          "labels": {"t4_1": {"en": "1 step", "ko": "한 번에"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", -0.45], "t4_2": ["s4b", 0], "t4_3": ["n4_src", 0.45]},
+          "notes": {"s4a": "=", "s4b": "<, BETWEEN"},
+          "labels": {"t4_1": {"en": "1 step", "ko": "한 번에"}, "t4_2": {"en": "read in order", "ko": "순서대로 읽음"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", -0.45], "t4_2": ["s4b", 0], "t4_3": ["s4a", 0.45]},
+          "notes": {"s4a": "=", "s4b": "<, BETWEEN"},
+          "labels": {
+            "t4_1": {"en": "1 step", "ko": "한 번에"},
+            "t4_2": {"en": "read in order", "ko": "순서대로 읽음"},
+            "t4_3": {"en": "cannot", "ko": "못 함"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Pros", "ko": "장점"},
@@ -146,17 +177,47 @@
       ],
       "key": {"en": "SELECT is faster", "ko": "SELECT가 빨라진다"},
       "metrics": {"k": {"en": "better", "ko": "좋아짐"}},
-      "show": ["s5a", "s5b", "s5c", "s5d"],
+      "show": ["s5a", "s5b", "s5c", "s5d", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "green"},
+        {"from": "n5_src", "to": "s5b", "color": "green"},
+        {"from": "n5_src", "to": "s5c", "color": "green"},
+        {"from": "n5_src", "to": "s5d", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "fast", "ko": "빠름"}}},
-        {"notes": {"s5a": {"en": "fast", "ko": "빠름"}, "s5b": {"en": "less", "ko": "감소"}}},
-        {"notes": {"s5a": {"en": "fast", "ko": "빠름"}, "s5b": {"en": "less", "ko": "감소"}, "s5c": {"en": "ready", "ko": "이미 정렬"}}},
+        {"at": {"t5_1": ["n5_src", -1.12], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", -0.38], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "fast", "ko": "빠름"}},
+          "labels": {"t5_1": {"en": "3 reads", "ko": "3번만 읽음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.38], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "fast", "ko": "빠름"}, "s5b": {"en": "less", "ko": "감소"}},
+          "labels": {"t5_1": {"en": "3 reads", "ko": "3번만 읽음"}, "t5_2": {"en": "not all read", "ko": "다 읽지 않음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["n5_src", 1.12]},
+          "notes": {"s5a": {"en": "fast", "ko": "빠름"}, "s5b": {"en": "less", "ko": "감소"}, "s5c": {"en": "ready", "ko": "이미 정렬"}},
+          "labels": {
+            "t5_1": {"en": "3 reads", "ko": "3번만 읽음"},
+            "t5_2": {"en": "not all read", "ko": "다 읽지 않음"},
+            "t5_3": {"en": "no sorting", "ko": "정렬 생략"}
+          }
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0], "t5_4": ["s5d", 0]},
           "notes": {
             "s5a": {"en": "fast", "ko": "빠름"},
             "s5b": {"en": "less", "ko": "감소"},
             "s5c": {"en": "ready", "ko": "이미 정렬"},
             "s5d": {"en": "no duplicate", "ko": "중복 방지"}
+          },
+          "labels": {
+            "t5_1": {"en": "3 reads", "ko": "3번만 읽음"},
+            "t5_2": {"en": "not all read", "ko": "다 읽지 않음"},
+            "t5_3": {"en": "no sorting", "ko": "정렬 생략"},
+            "t5_4": {"en": "rejected", "ko": "거부"}
           }
         }
       ]

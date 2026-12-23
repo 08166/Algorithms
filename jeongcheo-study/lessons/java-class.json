@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "m1", "label": {"en": "Field", "ko": "필드"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "m2", "label": {"en": "Constructor", "ko": "생성자"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "m3", "label": {"en": "Method", "ko": "메서드"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "m1", "label": {"en": "Field", "ko": "필드"}, "color": "blue", "x": 0.0, "y": 2},
+    {"id": "m2", "label": {"en": "Constructor", "ko": "생성자"}, "color": "orange", "x": -2.6, "y": 2},
+    {"id": "m3", "label": {"en": "Method", "ko": "메서드"}, "color": "green", "x": 2.6, "y": 2},
     {"id": "n1", "label": "new Book(…)", "color": "blue", "x": -4, "y": 2},
     {"id": "n2", "label": {"en": "Constructor", "ko": "생성자"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "n3", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 1.6, "y": 2},
@@ -33,9 +33,23 @@
     {"id": "k5", "label": {"en": "Wrapper", "ko": "래퍼"}, "color": "green", "x": 6, "y": 2},
     {"id": "w1", "label": "int 5", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "w2", "label": "Integer", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "w3", "label": "int 5", "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "w3", "label": "int 5", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1_src", "label": "new Box(2, 3)", "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n6_src", "label": {"en": "Try to use it", "ko": "써 보기"}, "color": "gray", "x": 0.4, "y": -1}
   ],
-  "tokens": [{"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
+    {"id": "t1_1", "label": "2, 3", "color": "orange"},
+    {"id": "t3_1", "label": "2, 3", "color": "orange"},
+    {"id": "t3_2", "label": "4, 5", "color": "green"},
+    {"id": "t5_1", "label": "javac", "color": "orange"},
+    {"id": "t5_2", "label": "javac", "color": "green"},
+    {"id": "t6_1", "label": "new", "color": "red"},
+    {"id": "t6_2", "label": "Outer.Inner", "color": "orange"},
+    {"id": "t6_3", "label": "new Run() { … }", "color": "orange"},
+    {"id": "t6_4", "label": "extends", "color": "red"},
+    {"id": "t6_5", "label": "7", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Members", "ko": "구성 요소"},
@@ -53,12 +67,24 @@
       ],
       "key": {"en": "class = field + constructor + method", "ko": "클래스 = 필드 + 생성자 + 메서드"},
       "metrics": {"key": "class"},
-      "show": ["m1", "m2", "m3"],
+      "show": ["m1", "m2", "m3", "n1_src"],
+      "flows": [
+        {"from": "n1_src", "to": "m2", "color": "orange"},
+        {"from": "m2", "to": "m1", "color": "blue"},
+        {"from": "m1", "to": "m3", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"m1": {"en": "state", "ko": "상태"}}},
-        {"notes": {"m1": {"en": "state", "ko": "상태"}, "m2": {"en": "on creation", "ko": "생성할 때"}}},
+        {"at": {"t1_1": ["n1_src", 0]}},
+        {"at": {"t1_1": ["m2", 0]}, "notes": {"m2": {"en": "on creation", "ko": "생성할 때"}}},
         {
-          "notes": {"m1": {"en": "state", "ko": "상태"}, "m2": {"en": "on creation", "ko": "생성할 때"}, "m3": {"en": "behavior", "ko": "동작"}}
+          "at": {"t1_1": ["m1", 0]},
+          "notes": {"m2": {"en": "on creation", "ko": "생성할 때"}, "m1": {"en": "state", "ko": "상태"}},
+          "labels": {"t1_1": "w = 2, h = 3"}
+        },
+        {
+          "at": {"t1_1": ["m3", 0]},
+          "notes": {"m2": {"en": "on creation", "ko": "생성할 때"}, "m1": {"en": "state", "ko": "상태"}, "m3": {"en": "behavior", "ko": "동작"}},
+          "labels": {"t1_1": "area() → 6"}
         }
       ]
     },
@@ -109,7 +135,15 @@
       "metrics": {"k": "w * h"},
       "show": ["b0", "b1", "b2"],
       "flows": [{"from": "b0", "to": "b1", "color": "blue"}, {"from": "b0", "to": "b2", "color": "orange"}],
-      "frames": [{"notes": {"b1": "2 * 3 = 6"}}, {"notes": {"b2": "4 * 5 = 20"}}]
+      "frames": [
+        {"at": {"t3_1": ["b0", -0.45], "t3_2": ["b0", 0.45]}},
+        {"at": {"t3_1": ["b1", 0], "t3_2": ["b0", 0.45]}, "notes": {"b1": "2 * 3 = 6"}, "labels": {"t3_1": "area() → 6"}},
+        {
+          "at": {"t3_1": ["b1", 0], "t3_2": ["b2", 0]},
+          "notes": {"b1": "2 * 3 = 6", "b2": "4 * 5 = 20"},
+          "labels": {"t3_1": "area() → 6", "t3_2": "area() → 20"}
+        }
+      ]
     },
     {
       "short": {"en": "Default", "ko": "기본 생성자"},
@@ -153,46 +187,88 @@
       "metrics": {"key": "public class"},
       "show": ["f0", "f1", "f2"],
       "flows": [{"from": "f0", "to": "f1", "color": "green"}, {"from": "f0", "to": "f2", "color": "blue"}],
-      "frames": [{"notes": {"f1": {"en": "public: one", "ko": "public은 하나"}}}, {"notes": {"f2": {"en": "no public", "ko": "public 없음"}}}]
+      "frames": [
+        {"at": {"t5_1": ["f0", 0], "t5_2": ["f0", 0]}},
+        {
+          "at": {"t5_1": ["f1", 0], "t5_2": ["f2", 0]},
+          "notes": {"f1": {"en": "public: one", "ko": "public은 하나"}, "f2": {"en": "no public", "ko": "public 없음"}},
+          "labels": {"t5_1": "Shop.class", "t5_2": "Item.class"}
+        }
+      ]
     },
     {
       "short": {"en": "Kinds", "ko": "종류"},
       "kind": "idea",
       "title": {"en": "Kinds of classes", "ko": "클래스의 종류"},
       "body": [
+        {"en": "Abstract :: cannot create objects with new", "ko": "추상 클래스 :: new로 객체를 만들 수 없다"},
+        {"en": "Inner :: declared inside another class", "ko": "내부 클래스 :: 다른 클래스 안에 선언한다"},
+        {"en": "Anonymous :: has no name and is used once", "ko": "익명 클래스 :: 이름 없이 한 번만 쓴다"},
+        {"en": "Final :: cannot be inherited", "ko": "최종(final) 클래스 :: 상속할 수 없다"},
         {
-          "en": "An abstract class cannot create objects. An inner class is declared inside another class. An anonymous class has no name and is used once.",
-          "ko": "추상 클래스는 객체를 만들 수 없다. 내부 클래스는 다른 클래스 안에 선언한다. 익명 클래스는 이름 없이 한 번만 쓴다."
-        },
-        {
-          "en": "A final class cannot be inherited, and a wrapper class turns a primitive value into an object.",
-          "ko": "최종(final) 클래스는 상속할 수 없고, 래퍼 클래스는 기본형 값을 객체로 감싼다."
+          "en": "Wrapper :: wraps a primitive value in an object, as Integer does for int",
+          "ko": "래퍼 클래스 :: 기본형 값을 객체로 감싼다. int는 Integer로 감싼다"
         }
       ],
       "key": {"en": "String is a final class.", "ko": "String은 final 클래스이다"},
       "metrics": {"key": "final"},
-      "show": ["k1", "k2", "k3", "k4", "k5"],
+      "show": ["k1", "k2", "k3", "k4", "k5", "n6_src"],
+      "flows": [
+        {"from": "n6_src", "to": "k1", "color": "purple"},
+        {"from": "n6_src", "to": "k2", "color": "blue"},
+        {"from": "n6_src", "to": "k3", "color": "orange"},
+        {"from": "n6_src", "to": "k4", "color": "red"},
+        {"from": "n6_src", "to": "k5", "color": "green"}
+      ],
       "frames": [
-        {"notes": {"k1": {"en": "no new", "ko": "new 불가"}}},
-        {"notes": {"k1": {"en": "no new", "ko": "new 불가"}, "k2": {"en": "inside", "ko": "클래스 안"}}},
         {
-          "notes": {"k1": {"en": "no new", "ko": "new 불가"}, "k2": {"en": "inside", "ko": "클래스 안"}, "k3": {"en": "used once", "ko": "일회용"}}
+          "at": {
+            "t6_1": ["n6_src", -1.5],
+            "t6_2": ["n6_src", -0.75],
+            "t6_3": ["n6_src", 0],
+            "t6_4": ["n6_src", 0.75],
+            "t6_5": ["n6_src", 1.5]
+          }
         },
         {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["n6_src", -0.75], "t6_3": ["n6_src", 0], "t6_4": ["n6_src", 0.75], "t6_5": ["n6_src", 1.5]},
+          "notes": {"k1": {"en": "no new", "ko": "new 불가"}},
+          "labels": {"t6_1": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["n6_src", 0], "t6_4": ["n6_src", 0.75], "t6_5": ["n6_src", 1.5]},
+          "notes": {"k1": {"en": "no new", "ko": "new 불가"}, "k2": {"en": "inside", "ko": "클래스 안"}},
+          "labels": {"t6_1": {"en": "error", "ko": "오류"}}
+        },
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["k3", 0], "t6_4": ["n6_src", 0.75], "t6_5": ["n6_src", 1.5]},
+          "notes": {"k1": {"en": "no new", "ko": "new 불가"}, "k2": {"en": "inside", "ko": "클래스 안"}, "k3": {"en": "used once", "ko": "일회용"}},
+          "labels": {"t6_1": {"en": "error", "ko": "오류"}, "t6_3": {"en": "once", "ko": "한 번"}}
+        },
+        {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["k3", 0], "t6_4": ["k4", 0], "t6_5": ["n6_src", 1.5]},
           "notes": {
             "k1": {"en": "no new", "ko": "new 불가"},
             "k2": {"en": "inside", "ko": "클래스 안"},
             "k3": {"en": "used once", "ko": "일회용"},
             "k4": {"en": "no subclass", "ko": "상속 불가"}
-          }
+          },
+          "labels": {"t6_1": {"en": "error", "ko": "오류"}, "t6_3": {"en": "once", "ko": "한 번"}, "t6_4": {"en": "error", "ko": "오류"}}
         },
         {
+          "at": {"t6_1": ["k1", 0], "t6_2": ["k2", 0], "t6_3": ["k3", 0], "t6_4": ["k4", 0], "t6_5": ["k5", 0]},
           "notes": {
             "k1": {"en": "no new", "ko": "new 불가"},
             "k2": {"en": "inside", "ko": "클래스 안"},
             "k3": {"en": "used once", "ko": "일회용"},
             "k4": {"en": "no subclass", "ko": "상속 불가"},
             "k5": "Integer"
+          },
+          "labels": {
+            "t6_1": {"en": "error", "ko": "오류"},
+            "t6_3": {"en": "once", "ko": "한 번"},
+            "t6_4": {"en": "error", "ko": "오류"},
+            "t6_5": "Integer 7"
           }
         }
       ]

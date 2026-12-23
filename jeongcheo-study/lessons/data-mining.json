@@ -28,14 +28,21 @@
     {"id": "s6b", "label": {"en": "Car seat", "ko": "카시트"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s7a", "label": {"en": "Diaper", "ko": "기저귀"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Both", "ko": "둘 다"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Confidence", "ko": "신뢰도"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7c", "label": {"en": "Confidence", "ko": "신뢰도"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n4_src", "label": {"en": "Incoming data", "ko": "들어온 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "Past data", "ko": "과거 데이터"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "t3", "label": {"en": "model", "ko": "모델"}, "color": "orange"},
     {"id": "t4", "label": {"en": "customer", "ko": "고객"}, "color": "orange"},
-    {"id": "t5", "label": "X → Y", "color": "orange"}
+    {"id": "t5", "label": "X → Y", "color": "orange"},
+    {"id": "t4_1", "label": {"en": "free prize!", "ko": "공짜 당첨!"}, "color": "red"},
+    {"id": "t4_2", "label": {"en": "5 customers", "ko": "고객 5명"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "ads +10", "ko": "광고비 +10"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "3 months idle", "ko": "3개월 미접속"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "1,000 at 3 a.m.", "ko": "새벽 3시 1,000만"}, "color": "red"}
   ],
   "steps": [
     {
@@ -125,10 +132,20 @@
       ],
       "key": {"en": "Groups known: classification", "ko": "그룹이 정해져 있으면 분류"},
       "metrics": {"key": {"en": "Classification", "ko": "분류"}},
-      "show": ["s4a", "s4b"],
+      "show": ["s4a", "s4b", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "blue"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
       "frames": [
-        {"notes": {"s4a": {"en": "spam or not", "ko": "스팸인가"}}},
-        {"notes": {"s4a": {"en": "spam or not", "ko": "스팸인가"}, "s4b": {"en": "similar", "ko": "비슷한 고객"}}}
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", 0.45]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0.45]},
+          "notes": {"s4a": {"en": "spam or not", "ko": "스팸인가"}},
+          "labels": {"t4_1": {"en": "group: spam", "ko": "스팸 그룹으로"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4a": {"en": "spam or not", "ko": "스팸인가"}, "s4b": {"en": "similar", "ko": "비슷한 고객"}},
+          "labels": {"t4_1": {"en": "group: spam", "ko": "스팸 그룹으로"}, "t4_2": {"en": "2 + 3 formed", "ko": "2명 + 3명으로 묶임"}}
+        }
       ]
     },
     {
@@ -147,15 +164,35 @@
       ],
       "key": {"en": "Ad cost ↑ → sales ↑", "ko": "광고비 ↑ → 매출 ↑"},
       "metrics": {"key": {"en": "Regression", "ko": "회귀"}},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "red"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "ad → sales", "ko": "광고비 → 매출"}}},
-        {"notes": {"s5a": {"en": "ad → sales", "ko": "광고비 → 매출"}, "s5b": {"en": "churn", "ko": "고객 이탈"}}},
+        {"at": {"t5_1": ["n5_src", -0.75], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]}},
         {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "ad → sales", "ko": "광고비 → 매출"}},
+          "labels": {"t5_1": {"en": "sales +30", "ko": "매출 +30"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 0.75]},
+          "notes": {"s5a": {"en": "ad → sales", "ko": "광고비 → 매출"}, "s5b": {"en": "churn", "ko": "고객 이탈"}},
+          "labels": {"t5_1": {"en": "sales +30", "ko": "매출 +30"}, "t5_2": {"en": "likely to leave", "ko": "떠날 것 같음"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
           "notes": {
             "s5a": {"en": "ad → sales", "ko": "광고비 → 매출"},
             "s5b": {"en": "churn", "ko": "고객 이탈"},
             "s5c": {"en": "card fraud", "ko": "카드 사기"}
+          },
+          "labels": {
+            "t5_1": {"en": "sales +30", "ko": "매출 +30"},
+            "t5_2": {"en": "likely to leave", "ko": "떠날 것 같음"},
+            "t5_3": {"en": "unusual!", "ko": "평소와 다름"}
           }
         }
       ]

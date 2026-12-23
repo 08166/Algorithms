@@ -29,14 +29,18 @@
     {"id": "s6c", "label": {"en": "Meeting", "ko": "검토 회의"}, "color": "orange", "x": 0.4, "y": 2},
     {"id": "s6d", "label": {"en": "Rework", "ko": "재작업"}, "color": "red", "x": 3.2, "y": 2},
     {"id": "s6e", "label": {"en": "Follow-up", "ko": "추적"}, "color": "green", "x": 6, "y": 2},
-    {"id": "s7a", "label": {"en": "Peer", "ko": "동료 검토"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s7b", "label": {"en": "Walkthrough", "ko": "워크스루"}, "color": "purple", "x": 0, "y": 1.8},
-    {"id": "s7c", "label": {"en": "Inspection", "ko": "인스펙션"}, "color": "green", "x": 3.2, "y": 1.8}
+    {"id": "s7a", "label": {"en": "Peer", "ko": "동료 검토"}, "color": "blue", "x": -2.6, "y": 2},
+    {"id": "s7b", "label": {"en": "Walkthrough", "ko": "워크스루"}, "color": "purple", "x": 0.0, "y": 2},
+    {"id": "s7c", "label": {"en": "Inspection", "ko": "인스펙션"}, "color": "green", "x": 2.6, "y": 2},
+    {"id": "n2_src", "label": {"en": "Tester", "ko": "테스터"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "screen", "ko": "화면"}, "color": "orange"},
     {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "document", "ko": "문서"}, "color": "orange"}
+    {"id": "t3", "label": {"en": "document", "ko": "문서"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "0.5 s? 3 s?", "ko": "0.5초? 3초?"}, "color": "red"},
+    {"id": "t2_2", "label": {"en": "1.4 s", "ko": "1.4초"}, "color": "green"},
+    {"id": "t7_1", "label": {"en": "doc", "ko": "문서"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -70,10 +74,20 @@
       ],
       "key": {"en": "'Fast' cannot be tested, '2 s' can", "ko": "'빠르게'는 못 재고 '2초'는 잰다"},
       "metrics": {"key": {"en": "Measurable", "ko": "측정 가능"}},
-      "show": ["s2a", "s2b"],
+      "show": ["s2a", "s2b", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "s2a", "color": "red"}, {"from": "n2_src", "to": "s2b", "color": "green"}],
       "frames": [
-        {"notes": {"s2a": {"en": "ambiguous", "ko": "모호함"}}},
-        {"notes": {"s2a": {"en": "ambiguous", "ko": "모호함"}, "s2b": {"en": "testable", "ko": "측정 가능"}}}
+        {"at": {"t2_1": ["n2_src", -0.45], "t2_2": ["n2_src", 0.45]}},
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["n2_src", 0.45]},
+          "notes": {"s2a": {"en": "ambiguous", "ko": "모호함"}},
+          "labels": {"t2_1": {"en": "no answer", "ko": "판정 못 함"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2b", 0]},
+          "notes": {"s2a": {"en": "ambiguous", "ko": "모호함"}, "s2b": {"en": "testable", "ko": "측정 가능"}},
+          "labels": {"t2_1": {"en": "no answer", "ko": "판정 못 함"}, "t2_2": {"en": "pass", "ko": "통과"}}
+        }
       ]
     },
     {
@@ -190,15 +204,22 @@
       "key": {"en": "Who finds the defect?", "ko": "누가 결함을 찾는가"},
       "metrics": {"key": {"en": "Formality", "ko": "공식성"}},
       "show": ["s7a", "s7b", "s7c"],
+      "flows": [{"from": "s7a", "to": "s7b", "color": "purple"}, {"from": "s7b", "to": "s7c", "color": "green"}],
       "frames": [
-        {"notes": {"s7a": {"en": "informal", "ko": "비공식"}}},
-        {"notes": {"s7a": {"en": "informal", "ko": "비공식"}, "s7b": {"en": "short meeting", "ko": "짧은 회의"}}},
+        {"at": {"t7_1": ["s7a", 0]}, "labels": {"t7_1": {"en": "1 peer reads", "ko": "동료가 읽음"}}},
         {
+          "at": {"t7_1": ["s7b", 0]},
+          "notes": {"s7b": {"en": "short meeting", "ko": "짧은 회의"}},
+          "labels": {"t7_1": {"en": "team meeting", "ko": "팀이 회의"}}
+        },
+        {
+          "at": {"t7_1": ["s7c", 0]},
           "notes": {
-            "s7a": {"en": "informal", "ko": "비공식"},
             "s7b": {"en": "short meeting", "ko": "짧은 회의"},
-            "s7c": {"en": "formal", "ko": "공식"}
-          }
+            "s7c": {"en": "formal", "ko": "공식"},
+            "s7a": {"en": "informal", "ko": "비공식"}
+          },
+          "labels": {"t7_1": {"en": "defect list", "ko": "결함 목록"}}
         }
       ]
     }

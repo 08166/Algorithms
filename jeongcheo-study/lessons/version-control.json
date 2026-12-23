@@ -36,7 +36,11 @@
   ],
   "tokens": [
     {"id": "f", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
-    {"id": "c", "label": {"en": "commit", "ko": "커밋"}, "color": "green"}
+    {"id": "c", "label": {"en": "commit", "ko": "커밋"}, "color": "green"},
+    {"id": "t1_1", "label": {"en": "change a price", "ko": "가격 바꾸기"}, "color": "orange"},
+    {"id": "t5_1", "label": {"en": "one editor", "ko": "한 명만 수정"}, "color": "orange"},
+    {"id": "t7_1", "label": "main.c", "color": "orange"},
+    {"id": "t7_2", "label": "main.c", "color": "green"}
   ],
   "steps": [
     {
@@ -58,9 +62,13 @@
       "show": ["ch", "ve", "cf"],
       "flows": [{"from": "ch", "to": "ve", "color": "green"}, {"from": "ve", "to": "cf", "color": "blue"}],
       "frames": [
-        {"notes": {"ch": {"en": "is it valid?", "ko": "타당한가"}}},
-        {"notes": {"ve": "v1, v2, v3"}},
-        {"notes": {"cf": {"en": "everything", "ko": "전체"}}}
+        {"at": {"t1_1": ["ch", 0]}},
+        {"at": {"t1_1": ["ve", 0]}, "notes": {"ve": "v1, v2, v3"}, "labels": {"t1_1": "v3"}},
+        {
+          "at": {"t1_1": ["cf", 0]},
+          "notes": {"ve": "v1, v2, v3", "cf": {"en": "everything", "ko": "전체"}, "ch": {"en": "is it valid?", "ko": "타당한가"}},
+          "labels": {"t1_1": {"en": "v3 released", "ko": "v3 릴리즈"}}
+        }
       ]
     },
     {
@@ -72,7 +80,7 @@
           "en": "Developers copy finished files into a shared folder every day. A manager copies them to one PC, compiles them, and asks for a fix if there is an error.",
           "ko": "개발자는 완성한 파일을 매일 공유 폴더에 복사한다. 담당자 한 명이 자기 PC로 가져와 컴파일하고, 오류가 있으면 등록한 개발자에게 수정을 요청한다."
         },
-        {"en": "Tools: SCCS, RCS, PVCS, QVCS.", "ko": "종류: SCCS, RCS, PVCS, QVCS."}
+        {"en": "Tools :: SCCS, RCS, PVCS, QVCS.", "ko": "종류 :: SCCS, RCS, PVCS, QVCS."}
       ],
       "key": "SCCS, RCS, PVCS, QVCS",
       "metrics": {"repo": {"en": "Shared folder", "ko": "공유 폴더"}, "tool": "RCS, SCCS"},
@@ -98,9 +106,10 @@
           "ko": "버전 관리 자료를 중앙 서버에 둔다. 개발자는 자료를 자기 PC로 복사해 작업하고 변경 내용을 서버에 반영한다."
         },
         {
-          "en": "If the server fails, cooperation and version control stop until it is restored. Tools: CVS, SVN, CMVC, Perforce, CVSNT, ClearCase.",
-          "ko": "서버에 문제가 생기면 복구될 때까지 협업과 버전 관리가 멈춘다. 종류: CVS, SVN, CMVC, Perforce, CVSNT, Clear Case."
-        }
+          "en": "If the server fails, cooperation and version control stop until it is restored.",
+          "ko": "서버에 문제가 생기면 복구될 때까지 협업과 버전 관리가 멈춘다."
+        },
+        {"en": "Tools :: CVS, SVN, CMVC, Perforce, CVSNT, ClearCase.", "ko": "종류 :: CVS, SVN, CMVC, Perforce, CVSNT, Clear Case."}
       ],
       "key": {"en": "Server down = version control stops", "ko": "서버 장애 = 버전 관리 중단"},
       "metrics": {"repo": {"en": "One, central", "ko": "중앙에 하나"}, "tool": "CVS, SVN"},
@@ -129,8 +138,12 @@
           "ko": "자료를 원격 저장소와 지역 저장소에 함께 둔다. 변경을 지역 저장소에 먼저 커밋(Commit)한 뒤 원격 저장소에 반영(Push)한다."
         },
         {
-          "en": "Work goes on with the local repository even if the remote has a problem. Tools: Git, Bazaar, Mercurial, TeamWare, BitKeeper, Plastic SCM, GNU arch.",
-          "ko": "원격 저장소에 문제가 생겨도 지역 저장소로 작업할 수 있다. 종류: Git, Bazaar, Mercurial, TeamWare, Bitkeeper, Plastic SCM, GNU arch."
+          "en": "Work goes on with the local repository even if the remote has a problem.",
+          "ko": "원격 저장소에 문제가 생겨도 지역 저장소로 작업할 수 있다."
+        },
+        {
+          "en": "Tools :: Git, Bazaar, Mercurial, TeamWare, BitKeeper, Plastic SCM, GNU arch.",
+          "ko": "종류 :: Git, Bazaar, Mercurial, TeamWare, Bitkeeper, Plastic SCM, GNU arch."
         }
       ],
       "key": {"en": "Commit locally, then push", "ko": "지역에 커밋한 뒤 원격에 푸시"},
@@ -167,9 +180,26 @@
         {"from": "sn", "to": "gt", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"rc": {"en": "file lock", "ko": "파일 잠금"}}},
-        {"notes": {"cv": {"en": "several people", "ko": "동시 작업"}}},
-        {"notes": {"sn": {"en": "commit as a group", "ko": "묶음 커밋"}}}
+        {"at": {"t5_1": ["rc", 0]}},
+        {
+          "at": {"t5_1": ["cv", 0]},
+          "notes": {"cv": {"en": "several people", "ko": "동시 작업"}},
+          "labels": {"t5_1": {"en": "many editors", "ko": "여럿이 수정"}}
+        },
+        {
+          "at": {"t5_1": ["sn", 0]},
+          "notes": {"cv": {"en": "several people", "ko": "동시 작업"}, "sn": {"en": "commit as a group", "ko": "묶음 커밋"}},
+          "labels": {"t5_1": {"en": "one commit", "ko": "한 번에 커밋"}}
+        },
+        {
+          "at": {"t5_1": ["gt", 0]},
+          "notes": {
+            "cv": {"en": "several people", "ko": "동시 작업"},
+            "sn": {"en": "commit as a group", "ko": "묶음 커밋"},
+            "rc": {"en": "file lock", "ko": "파일 잠금"}
+          },
+          "labels": {"t5_1": {"en": "own repository", "ko": "각자 저장소"}}
+        }
       ]
     },
     {
@@ -215,9 +245,17 @@
       "show": ["tr", "br", "tg"],
       "flows": [{"from": "tr", "to": "br", "color": "green"}, {"from": "tr", "to": "tg", "color": "orange"}],
       "frames": [
-        {"notes": {"tr": {"en": "main source", "ko": "메인 소스"}}},
-        {"notes": {"br": {"en": "new feature", "ko": "새 기능"}}},
-        {"notes": {"tg": "v1.0"}}
+        {"at": {"t7_1": ["tr", 0], "t7_2": ["tr", 0]}},
+        {
+          "at": {"t7_1": ["br", 0], "t7_2": ["tr", 0]},
+          "notes": {"br": {"en": "new feature", "ko": "새 기능"}},
+          "labels": {"t7_1": "main.c + login"}
+        },
+        {
+          "at": {"t7_1": ["br", 0], "t7_2": ["tg", 0]},
+          "notes": {"br": {"en": "new feature", "ko": "새 기능"}, "tg": "v1.0", "tr": {"en": "main source", "ko": "메인 소스"}},
+          "labels": {"t7_1": "main.c + login", "t7_2": "main.c (v1.0)"}
+        }
       ]
     }
   ],

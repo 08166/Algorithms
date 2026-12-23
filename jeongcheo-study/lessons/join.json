@@ -28,9 +28,27 @@
     {"id": "s6a", "label": "100", "color": "blue", "x": -3.4, "y": 0},
     {"id": "s6b", "label": {"en": "No condition", "ko": "조건 없음"}, "color": "purple", "x": 0, "y": 0},
     {"id": "s6c", "label": "300", "color": "orange", "x": 0, "y": -3.4},
-    {"id": "s6d", "label": "30,000", "color": "red", "x": 3.4, "y": 0}
+    {"id": "s6d", "label": "30,000", "color": "red", "x": 3.4, "y": 0},
+    {"id": "n1_r", "label": {"en": "Together", "ko": "함께 보기"}, "color": "green", "x": 0.0, "y": 5.0},
+    {"id": "n3_src", "label": {"en": "Score table", "ko": "성적 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "Score table", "ko": "성적 테이블"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "Rows with no match", "ko": "짝이 없는 행"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
-  "tokens": [{"id": "t1", "label": "2701", "color": "orange"}, {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t1", "label": "2701", "color": "orange"},
+    {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "2701, Kim", "ko": "2701, 김민수"}, "color": "orange"},
+    {"id": "t1_2", "label": "2701, 90", "color": "green"},
+    {"id": "t3_1", "label": "2701, 90", "color": "green"},
+    {"id": "t3_2", "label": "2702, 75", "color": "green"},
+    {"id": "t3_3", "label": {"en": "no score row", "ko": "성적 행 없음"}, "color": "red"},
+    {"id": "t4_1", "label": "2701, 90", "color": "green"},
+    {"id": "t4_2", "label": "2702, 75", "color": "green"},
+    {"id": "t4_3", "label": {"en": "Park, NULL", "ko": "박지훈, NULL"}, "color": "blue"},
+    {"id": "t5_1", "label": {"en": "student 2703", "ko": "학생 2703"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "score of 9999", "ko": "9999의 성적"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "both rows", "ko": "두 행 모두"}, "color": "blue"}
+  ],
   "steps": [
     {
       "short": {"en": "Two tables", "ko": "두 테이블"},
@@ -42,10 +60,20 @@
       ],
       "key": {"en": "Common column: student ID", "ko": "공통 열: 학번"},
       "metrics": {"key": {"en": "Common", "ko": "공통 열"}},
-      "show": ["s1a", "s1b"],
+      "show": ["s1a", "s1b", "n1_r"],
+      "flows": [{"from": "s1a", "to": "n1_r", "color": "green"}, {"from": "s1b", "to": "n1_r", "color": "green"}],
       "frames": [
-        {"notes": {"s1a": {"en": "ID, name", "ko": "학번, 이름"}}},
-        {"notes": {"s1a": {"en": "ID, name", "ko": "학번, 이름"}, "s1b": {"en": "ID, score", "ko": "학번, 점수"}}}
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1b", 0]}},
+        {"at": {"t1_1": ["n1_r", 0], "t1_2": ["s1b", 0]}},
+        {
+          "at": {"t1_2": ["n1_r", 0]},
+          "notes": {
+            "n1_r": {"en": "matched by 2701", "ko": "2701로 연결"},
+            "s1a": {"en": "ID, name", "ko": "학번, 이름"},
+            "s1b": {"en": "ID, score", "ko": "학번, 점수"}
+          },
+          "labels": {"t1_2": {"en": "Kim, 90", "ko": "김민수, 90"}}
+        }
       ]
     },
     {
@@ -89,11 +117,20 @@
       ],
       "key": {"en": "2703 is missing", "ko": "2703이 빠졌다"},
       "metrics": {"key": {"en": "Missing", "ko": "누락"}},
-      "show": ["s3a", "s3b", "s3c"],
+      "show": ["s3a", "s3b", "s3c", "n3_src"],
+      "flows": [{"from": "n3_src", "to": "s3a", "color": "green"}, {"from": "n3_src", "to": "s3b", "color": "green"}],
       "frames": [
-        {"notes": {"s3a": "90"}},
-        {"notes": {"s3a": "90", "s3b": "75"}},
-        {"notes": {"s3a": "90", "s3b": "75", "s3c": {"en": "missing", "ko": "빠짐"}}}
+        {"at": {"t3_1": ["n3_src", -0.45], "t3_2": ["n3_src", 0.45]}},
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["n3_src", 0.45]},
+          "notes": {"s3a": "90"},
+          "labels": {"t3_1": {"en": "Kim, 90", "ko": "김민수, 90"}}
+        },
+        {
+          "at": {"t3_1": ["s3a", 0], "t3_2": ["s3b", 0], "t3_3": ["s3c", 0]},
+          "notes": {"s3a": "90", "s3b": "75", "s3c": {"en": "missing", "ko": "빠짐"}},
+          "labels": {"t3_1": {"en": "Kim, 90", "ko": "김민수, 90"}, "t3_2": {"en": "Lee, 75", "ko": "이서연, 75"}}
+        }
       ]
     },
     {
@@ -109,8 +146,21 @@
       ],
       "key": {"en": "2703, Park, NULL", "ko": "2703, 박지훈, NULL"},
       "metrics": {"key": "LEFT"},
-      "show": ["s4a", "s4b", "s4c"],
-      "frames": [{"notes": {"s4a": "90"}}, {"notes": {"s4a": "90", "s4b": "75"}}, {"notes": {"s4a": "90", "s4b": "75", "s4c": "NULL"}}]
+      "show": ["s4a", "s4b", "s4c", "n4_src"],
+      "flows": [{"from": "n4_src", "to": "s4a", "color": "green"}, {"from": "n4_src", "to": "s4b", "color": "green"}],
+      "frames": [
+        {"at": {"t4_1": ["n4_src", -0.45], "t4_2": ["n4_src", 0.45]}},
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["n4_src", 0.45]},
+          "notes": {"s4a": "90"},
+          "labels": {"t4_1": {"en": "Kim, 90", "ko": "김민수, 90"}}
+        },
+        {
+          "at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]},
+          "notes": {"s4a": "90", "s4b": "75", "s4c": {"en": "kept", "ko": "남겨 둠"}},
+          "labels": {"t4_1": {"en": "Kim, 90", "ko": "김민수, 90"}, "t4_2": {"en": "Lee, 75", "ko": "이서연, 75"}}
+        }
+      ]
     },
     {
       "short": "RIGHT, FULL",
@@ -122,11 +172,33 @@
       ],
       "key": {"en": "The name says which side is kept", "ko": "이름이 유지하는 쪽이다"},
       "metrics": {"key": "OUTER"},
-      "show": ["s5a", "s5b", "s5c"],
+      "show": ["s5a", "s5b", "s5c", "n5_src"],
+      "flows": [
+        {"from": "n5_src", "to": "s5a", "color": "blue"},
+        {"from": "n5_src", "to": "s5b", "color": "orange"},
+        {"from": "n5_src", "to": "s5c", "color": "purple"}
+      ],
       "frames": [
-        {"notes": {"s5a": {"en": "left", "ko": "왼쪽"}}},
-        {"notes": {"s5a": {"en": "left", "ko": "왼쪽"}, "s5b": {"en": "right", "ko": "오른쪽"}}},
-        {"notes": {"s5a": {"en": "left", "ko": "왼쪽"}, "s5b": {"en": "right", "ko": "오른쪽"}, "s5c": {"en": "both", "ko": "양쪽"}}}
+        {"at": {"t5_1": ["n5_src", 0], "t5_2": ["n5_src", 1.0], "t5_3": ["n5_src", 2]}},
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["n5_src", 1.0], "t5_3": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "left", "ko": "왼쪽"}},
+          "labels": {"t5_1": {"en": "score NULL", "ko": "점수 NULL"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["n5_src", 2]},
+          "notes": {"s5a": {"en": "left", "ko": "왼쪽"}, "s5b": {"en": "right", "ko": "오른쪽"}},
+          "labels": {"t5_1": {"en": "score NULL", "ko": "점수 NULL"}, "t5_2": {"en": "name NULL", "ko": "이름 NULL"}}
+        },
+        {
+          "at": {"t5_1": ["s5a", 0], "t5_2": ["s5b", 0], "t5_3": ["s5c", 0]},
+          "notes": {"s5a": {"en": "left", "ko": "왼쪽"}, "s5b": {"en": "right", "ko": "오른쪽"}, "s5c": {"en": "both", "ko": "양쪽"}},
+          "labels": {
+            "t5_1": {"en": "score NULL", "ko": "점수 NULL"},
+            "t5_2": {"en": "name NULL", "ko": "이름 NULL"},
+            "t5_3": {"en": "both kept", "ko": "둘 다 남음"}
+          }
+        }
       ]
     },
     {
