@@ -216,11 +216,12 @@ fn find<'a>(l: &'a Lesson, id: &str) -> &'a Node {
 fn fit_name(text: &str, room: f64) -> Option<(Vec<String>, f64)> {
     let size = |lines: &[&str]| lines.iter().map(|t| NAME * room / text_width(t, NAME)).fold(NAME, f64::min);
     let halves = text.match_indices(' ').map(|(i, _)| vec![&text[..i], &text[i + 1..]]);
-    // 한 줄로 들어가면 나누지 않는다
+    let widest = |lines: &[&str]| lines.iter().map(|t| text_width(t, NAME)).fold(0.0, f64::max);
+    // 한 줄로 들어가면 나누지 않고, 나눌 때 글자 크기가 같으면 두 줄의 길이가 고른 쪽을 고른다
     let best = std::iter::once(vec![text])
         .chain(halves)
         .map(|lines| (size(&lines), lines))
-        .reduce(|a, b| if b.0 > a.0 + 0.1 { b } else { a })?;
+        .reduce(|a, b| if b.0 > a.0 + 0.1 || (a.1.len() == 2 && b.0 > a.0 - 0.1 && widest(&b.1) < widest(&a.1)) { b } else { a })?;
     (best.0 >= 9.5).then(|| (best.1.iter().map(|t| t.to_string()).collect(), best.0))
 }
 
@@ -338,7 +339,7 @@ fn zone_name(l: &Lesson, s: &Step, z: &Zone) -> ((f64, f64), f64) {
     let long = text_width(&z.label, SIZE) + z.label.chars().count() as f64 * 1.4;
     let paths: Vec<_> = s.flows.iter().map(|f| route(l, &s.show, f)).collect();
     let shown: Vec<&Node> = s.show.iter().map(|id| find(l, id)).collect();
-    let notes: Vec<_> = s.frames.iter().flat_map(|f| &f.notes).map(|(id, t)| note_box(s, find(l, id), t)).collect();
+    let notes: Vec<_> = s.frames.iter().flat_map(|f| &f.notes).map(|(id, t)| note_box(l, s, find(l, id), t)).collect();
     let near = |p: (f64, f64), path: &[(f64, f64); 3]| {
         path.windows(2).any(|w| {
             let d = (w[1].0 - w[0].0, w[1].1 - w[0].1);
@@ -350,8 +351,8 @@ fn zone_name(l: &Lesson, s: &Step, z: &Zone) -> ((f64, f64), f64) {
         paths.iter().any(|path| near(p, path))
             || shown.iter().any(|n| {
                 let (cx, cy) = center(n);
-                let below = cy + H + n.w * CY + 14.0;
-                let named = inner_name(n).is_none() && (p.0 - cx).abs() < text_width(&n.label, 11.5) / 2.0 + 4.0 && (p.1 - below).abs() < 10.0;
+                let (spots, tall) = name_spots(n);
+                let named = spots.iter().any(|q| (p.0 - q.0).abs() < 9.0 && (p.1 - q.1).abs() < tall + 3.0);
                 let body = is_human(n) && (p.0 - cx).abs() < 34.0 && p.1 < cy + H && p.1 > cy - 30.0;
                 named || body || covers(n, p)
             })
@@ -430,8 +431,27 @@ fn cube(n: &Node) -> impl IntoView + use<> {
     }
 }
 
-/// 말풍선의 가운데와 폭. 윗면의 토큰을 가리지 않게 긴 블록이나 토큰이 쌓인 블록에서는 더 높이 띄운다
-fn note_box(s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
+/// 블록 이름이 지나는 점들과 글자 높이의 절반. 긴 블록의 이름은 면을 따라 기울어 있다
+fn name_spots(n: &Node) -> ([(f64, f64); 9], f64) {
+    let (cx, cy) = center(n);
+    let widest = |lines: &[String], size: f64| lines.iter().map(|t| text_width(t, size)).fold(0.0, f64::max) / 2.0;
+    let ((x, y), half, tall, slope) = match inner_name(n) {
+        Some((lines, size)) if n.w > 1.0 => {
+            let (x, y) = iso(n.x + n.w / 2.0, n.y + 1.0);
+            ((x, y - H / 2.0), widest(&lines, size), 7.0 * lines.len() as f64, CY / CX)
+        }
+        Some((lines, size)) => ((cx, cy + CY + 13.0), widest(&lines, size), 7.0 * lines.len() as f64, 0.0),
+        None => ((cx, cy + H + n.w * CY + 14.0), text_width(&n.label, 11.5) / 2.0, 7.0, 0.0),
+    };
+    (std::array::from_fn(|i| {
+        let d = half * (i as f64 / 4.0 - 1.0);
+        (x + d, y + d * slope)
+    }), tall)
+}
+
+/// 말풍선의 가운데와 폭. 윗면의 토큰을 가리지 않게 긴 블록이나 토큰이 쌓인 블록에서는 더 높이 띄우고,
+/// 뒤에 있는 블록의 이름을 가리면 가리지 않을 만큼만 옆이나 위로 옮긴다
+fn note_box(l: &Lesson, s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
     let (cx, cy) = center(n);
     let w = text_width(text, 12.0) + 18.0;
     let tokens = pile(s, &n.id).len();
@@ -442,7 +462,13 @@ fn note_box(s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
     } else {
         tokens.saturating_sub(1) as f64 * PILE
     };
-    (cx, cy - 52.0 - lift, w)
+    let y = cy - 52.0 - lift;
+    let names: Vec<_> = s.show.iter().filter(|id| **id != n.id).map(|id| name_spots(find(l, id))).collect();
+    let clear = |&(dx, dy): &(f64, f64)| {
+        names.iter().all(|(spots, tall)| spots.iter().all(|p| (cx + dx - p.0).abs() >= w / 2.0 + 1.0 || (y + dy - p.1).abs() >= 10.0 + tall))
+    };
+    let (dx, dy) = (0..=8).map(|i| i as f64 * 7.0).flat_map(|d| [(0.0, -d.min(28.0)), (d, 0.0), (-d, 0.0)]).find(clear).unwrap_or_default();
+    (cx + dx, y + dy, w)
 }
 
 /// 단계의 블록, 말풍선, 이름이 모두 들어가는 화면 범위. 크기는 늘 같고, 넘치는 단계에서만 넓힌다
@@ -470,7 +496,7 @@ fn frame_box(l: &Lesson, step: usize, view: (f64, f64)) -> (f64, f64, f64, f64) 
         fit(x, y, 8.0);
     }
     for (id, text) in s.frames.iter().flat_map(|f| &f.notes) {
-        let (x, y, w) = note_box(s, find(l, id), text);
+        let (x, y, w) = note_box(l, s, find(l, id), text);
         fit(x, y - 16.0, w / 2.0);
     }
     for (x, y) in s.flows.iter().flat_map(|f| route(l, &s.show, f)) {
@@ -576,7 +602,7 @@ pub fn Scene(
                 f.notes
                     .iter()
                     .map(|(id, text)| {
-                        let (x, y, w) = note_box(&l.steps[step.get()], find(l, id), text);
+                        let (x, y, w) = note_box(l, &l.steps[step.get()], find(l, id), text);
                         view! {
                             <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
                                 {tag(w, 23.0)}
