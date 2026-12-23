@@ -56,9 +56,7 @@ fn seat(s: &Step, n: &Node, slot: f64, width: f64) -> (f64, f64) {
     }
     let level = pile(s, &n.id).iter().position(|&t| t == slot).unwrap_or(0);
     let (x, y) = center(n);
-    // 사람은 토큰을 손에 든 것처럼 가슴 높이에 둔다
-    let hand = if is_human(n) { 14.0 } else { 0.0 };
-    (x, y + hand - level as f64 * PILE)
+    (x, y - headroom(n) - level as f64 * PILE)
 }
 
 fn center(n: &Node) -> (f64, f64) {
@@ -72,6 +70,15 @@ fn is_human(n: &Node) -> bool {
 /// 블록의 높이. 사람은 얇은 판 위에 선다
 fn height(n: &Node) -> f64 {
     if is_human(n) { 14.0 } else { H }
+}
+
+/// 윗면에서 첫 토큰까지의 높이. 사람은 몸을 가리지 않게 머리 위에 둔다
+fn headroom(n: &Node) -> f64 {
+    match n.shape {
+        Some(Shape::Person) => 43.0,
+        Some(Shape::People) => 33.0,
+        _ => 0.0,
+    }
 }
 
 /// 블록의 겉모양. 시계 방향의 육각형
@@ -322,13 +329,61 @@ fn zone_corners(l: &Lesson, z: &Zone) -> [(f64, f64); 4] {
     [iso(x1, y1), iso(x2, y1), iso(x2, y2), iso(x1, y2)]
 }
 
-/// 한 덩어리를 묶는 점선 구역. 이름은 바닥에 누운 글자로 앞쪽 변을 따라 적는다
-fn zone(l: &Lesson, z: &Zone) -> impl IntoView + use<> {
-    let corners = zone_corners(l, z);
-    let (x, y) = corners[3];
+/// 구역 이름을 바닥에 눕혀 적을 자리: 시작점과 글자가 나아가는 세로 방향(내려가면 1, 올라가면 -1).
+/// 앞쪽 두 변, 뒤쪽 두 변 순서로 변을 따라 밀어 보며 선, 블록, 말풍선에 가장 덜 가리는 곳을 고른다
+fn zone_name(l: &Lesson, s: &Step, z: &Zone) -> ((f64, f64), f64) {
+    const SIZE: f64 = 14.0;
+    const SLIDES: usize = 12;
+    let [back, right, front, left] = zone_corners(l, z);
+    let long = text_width(&z.label, SIZE) + z.label.chars().count() as f64 * 1.4;
+    let paths: Vec<_> = s.flows.iter().map(|f| route(l, &s.show, f)).collect();
+    let shown: Vec<&Node> = s.show.iter().map(|id| find(l, id)).collect();
+    let notes: Vec<_> = s.frames.iter().flat_map(|f| &f.notes).map(|(id, t)| note_box(s, find(l, id), t)).collect();
+    let near = |p: (f64, f64), path: &[(f64, f64); 3]| {
+        path.windows(2).any(|w| {
+            let d = (w[1].0 - w[0].0, w[1].1 - w[0].1);
+            let t = (((p.0 - w[0].0) * d.0 + (p.1 - w[0].1) * d.1) / (d.0 * d.0 + d.1 * d.1).max(1.0)).clamp(0.0, 1.0);
+            (w[0].0 + d.0 * t - p.0).hypot(w[0].1 + d.1 * t - p.1) < 9.0
+        })
+    };
+    let blocked = |p: (f64, f64)| {
+        paths.iter().any(|path| near(p, path))
+            || shown.iter().any(|n| {
+                let (cx, cy) = center(n);
+                let below = cy + H + n.w * CY + 14.0;
+                let named = inner_name(n).is_none() && (p.0 - cx).abs() < text_width(&n.label, 11.5) / 2.0 + 4.0 && (p.1 - below).abs() < 10.0;
+                let body = is_human(n) && (p.0 - cx).abs() < 34.0 && p.1 < cy + H && p.1 > cy - 30.0;
+                named || body || covers(n, p)
+            })
+            || notes.iter().any(|&(x, y, w)| (p.0 - x).abs() < w / 2.0 + 2.0 && (p.1 - y).abs() < 14.0)
+    };
+    let mut best = (usize::MAX, (left, 1.0));
+    // 변의 두 끝, 글자가 나아가는 세로 방향, 변에서 글자 밑줄까지의 거리
+    for (a, b, down, off) in [(left, front, 1.0, 17.0), (front, right, -1.0, 17.0), (left, back, -1.0, -7.0), (back, right, 1.0, -7.0)] {
+        let side = (b.0 - a.0).hypot(b.1 - a.1);
+        let room = (side - long - 16.0).max(0.0);
+        for i in 0..=SLIDES {
+            let t = (8.0 + room * i as f64 / SLIDES as f64) / side;
+            let (x, y) = (a.0 + (b.0 - a.0) * t - down * 0.894 * off, a.1 + (b.1 - a.1) * t + 0.447 * off);
+            let hits = (0..=24).filter(|k| {
+                let d = long * *k as f64 / 24.0;
+                // 글자의 밑줄과 윗줄에서 모두 잰다
+                [-3.0, 13.0].iter().any(|h| blocked((x + d * 0.894 + down * 0.894 * h, y + d * 0.447 * down - 0.447 * h)))
+            }).count();
+            if hits < best.0 {
+                best = (hits, ((x, y), down));
+            }
+        }
+    }
+    best.1
+}
+
+/// 한 덩어리를 묶는 점선 구역
+fn zone(l: &Lesson, s: &Step, z: &Zone) -> impl IntoView + use<> {
+    let ((x, y), down) = zone_name(l, s, z);
     view! {
-        <path d=rounded(&corners, 12.0) class="fill-card stroke-mute" fill-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5" />
-        <text transform=format!("matrix(0.894 0.447 -0.894 0.447 {:.1} {:.1})", x - 2.0, y + 15.0) font-size="14" font-weight="800" letter-spacing="1.4" class="fill-mute">{z.label.clone()}</text>
+        <path d=rounded(&zone_corners(l, z), 12.0) class="fill-card stroke-mute" fill-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5" />
+        <text transform=format!("matrix(0.894 {:.3} {:.3} 0.447 {x:.1} {y:.1})", 0.447 * down, -0.894 * down) font-size="14" font-weight="800" letter-spacing="1.4" class="fill-mute">{z.label.clone()}</text>
     }
 }
 
@@ -379,10 +434,13 @@ fn cube(n: &Node) -> impl IntoView + use<> {
 fn note_box(s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
     let (cx, cy) = center(n);
     let w = text_width(text, 12.0) + 18.0;
-    let lift = if n.w > 1.0 {
+    let tokens = pile(s, &n.id).len();
+    let lift = if is_human(n) {
+        if tokens == 0 { 0.0 } else { headroom(n) - 24.0 + (tokens - 1) as f64 * PILE }
+    } else if n.w > 1.0 {
         (w / 2.0).min((n.w - 1.0) * CX / 2.0) * CY / CX
     } else {
-        pile(s, &n.id).len().saturating_sub(1) as f64 * PILE
+        tokens.saturating_sub(1) as f64 * PILE
     };
     (cx, cy - 52.0 - lift, w)
 }
@@ -399,7 +457,7 @@ fn frame_box(l: &Lesson, step: usize, view: (f64, f64)) -> (f64, f64, f64, f64) 
         let (cx, cy) = center(n);
         let (back, right, left) = (iso(n.x, n.y), iso(n.x + n.w, n.y), iso(n.x, n.y + 1.0));
         let stack = if n.w > 1.0 { 0 } else { pile(s, &n.id).len().saturating_sub(1) };
-        fit(back.0, back.1 - H - 6.0 - stack as f64 * PILE, 0.0);
+        fit(back.0, back.1 - H - 6.0 - headroom(n) - stack as f64 * PILE, 0.0);
         fit(right.0, right.1, 0.0);
         fit(left.0, left.1, 0.0);
         if inner_name(n).is_none() {
@@ -510,7 +568,7 @@ pub fn Scene(
         })
     };
 
-    let zones = move || lesson.with_value(|l| l.steps[step.get()].zones.iter().map(|z| zone(l, z)).collect_view());
+    let zones = move || lesson.with_value(|l| { let s = &l.steps[step.get()]; s.zones.iter().map(|z| zone(l, s, z)).collect_view() });
 
     let notes = move || {
         lesson.with_value(|l| {
