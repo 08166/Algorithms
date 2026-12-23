@@ -139,22 +139,60 @@ fn toward(a: (f64, f64), b: (f64, f64), d: f64) -> (f64, f64) {
     (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t)
 }
 
-/// 두 블록을 잇는 곧은 선의 양 끝. 블록의 중간 높이에서 이어 블록의 테두리에서 끊는다
-fn route(l: &Lesson, f: &Flow) -> [(f64, f64); 2] {
-    const N: usize = 240;
+/// 바닥 격자를 따라 많아야 한 번 꺾어 가는 길: 출발, 꺾는 곳, 도착.
+/// 양 끝은 블록의 테두리이고, 두 방향 중 블록에 덜 가려지는 쪽으로 꺾는다
+fn route(l: &Lesson, show: &[String], f: &Flow) -> [(f64, f64); 3] {
+    const N: usize = 120;
+    const SHORT: f64 = 22.0; // 꺾은 뒤 이보다 짧으면 어디로 들어가는지 보이지 않는다
     let (from, to) = (find(l, &f.from), find(l, &f.to));
     let (a, b) = anchors(from, to);
-    let middle = |n: &Node, at: (f64, f64)| { let (x, y) = iso(at.0, at.1); (x, y - height(n) / 2.0) };
-    let (p, q) = (middle(from, a), middle(to, b));
-    let path: Vec<_> = (0..=N).map(|i| i as f64 / N as f64).map(|t| (p.0 + (q.0 - p.0) * t, p.1 + (q.1 - p.1) * t)).collect();
-    let first = path.iter().position(|&p| !covers(from, p)).unwrap_or(0);
-    let last = path.iter().rposition(|&p| !covers(to, p)).unwrap_or(N).max(first);
-    [path[first], path[last]]
+    let shown: Vec<&Node> = l.nodes.iter().filter(|n| show.contains(&n.id)).collect();
+    let ways = [(b.0, a.1), (a.0, b.1)].map(|bend| {
+        let (p, q, r) = (iso(a.0, a.1), iso(bend.0, bend.1), iso(b.0, b.1));
+        let between = |p: (f64, f64), q: (f64, f64), i: usize| {
+            let t = i as f64 / N as f64;
+            (p.0 + (q.0 - p.0) * t, p.1 + (q.1 - p.1) * t)
+        };
+        let path: Vec<_> = (0..N).map(|i| between(p, q, i)).chain((0..=N).map(|i| between(q, r, i))).collect();
+        let first = path.iter().position(|&p| !covers(from, p)).unwrap_or(0);
+        let last = path.iter().rposition(|&p| !covers(to, p)).unwrap_or(2 * N).max(first);
+        let hidden = path[first..=last].iter().filter(|&&p| shown.iter().any(|n| covers(n, p))).count();
+        let (start, end) = (path[first], path[last]);
+        let straight = (p.0 - q.0).hypot(p.1 - q.1) < 1.0 || (r.0 - q.0).hypot(r.1 - q.1) < 1.0;
+        // 꺾는 곳이 블록 안이면 남은 구간은 곧은 선이다
+        let bends = !straight && first < N && last > N;
+        let short = bends && [start, end].iter().any(|e| (e.0 - q.0).hypot(e.1 - q.1) < SHORT);
+        let bend = if bends { q } else { between(start, end, N / 2) };
+        (hidden + if short { N / 4 } else { 0 }, [start, bend, end])
+    });
+    let [one, two] = ways;
+    if two.0 < one.0 { two.1 } else { one.1 }
 }
 
-/// 이 단계에서 자리를 옮기는 토큰이 있는지
-fn moves(s: &Step) -> bool {
-    s.frames.windows(2).any(|w| w[0].at.iter().any(|(id, place)| w[1].at.get(id).is_some_and(|next| next != place)))
+/// 꺾은선의 모서리를 둥글린 경로
+fn smooth(list: &[(f64, f64)]) -> String {
+    let mut path = format!("M{:.1} {:.1}", list[0].0, list[0].1);
+    for w in list.windows(3) {
+        let (a, q, b) = (toward(w[1], w[0], 10.0), w[1], toward(w[1], w[2], 10.0));
+        path += &format!("L{:.1} {:.1}Q{:.1} {:.1} {:.1} {:.1}", a.0, a.1, q.0, q.1, b.0, b.1);
+    }
+    let end = list[list.len() - 1];
+    path + &format!("L{:.1} {:.1}", end.0, end.1)
+}
+
+/// 토큰이 블록 사이를 건너는 길. 두 블록을 잇는 선이 있으면 그 선을 따라간다
+fn trail(l: &Lesson, s: &Step, from: (&str, f64), to: (&str, f64), width: f64) -> Vec<(f64, f64)> {
+    let link = s.flows.iter().find_map(|f| {
+        let along = f.from == from.0 && f.to == to.0;
+        let against = f.from == to.0 && f.to == from.0;
+        (along || against).then(|| {
+            let mut path = route(l, &s.show, f);
+            if against { path.reverse(); }
+            path
+        })
+    });
+    let ends = [from, to].map(|(id, slot)| seat(s, find(l, id), slot, width));
+    [ends[0]].into_iter().chain(link.into_iter().flatten()).chain([ends[1]]).collect()
 }
 
 /// 모서리를 둥글린 다각형
@@ -178,12 +216,11 @@ fn find<'a>(l: &'a Lesson, id: &str) -> &'a Node {
 fn fit_name(text: &str, room: f64) -> Option<(Vec<String>, f64)> {
     let size = |lines: &[&str]| lines.iter().map(|t| NAME * room / text_width(t, NAME)).fold(NAME, f64::min);
     let halves = text.match_indices(' ').map(|(i, _)| vec![&text[..i], &text[i + 1..]]);
-    let widest = |lines: &[&str]| lines.iter().map(|t| text_width(t, NAME)).fold(0.0, f64::max);
-    // 한 줄로 들어가면 나누지 않고, 나눌 때 글자 크기가 같으면 두 줄의 길이가 고른 쪽을 고른다
+    // 한 줄로 들어가면 나누지 않는다
     let best = std::iter::once(vec![text])
         .chain(halves)
         .map(|lines| (size(&lines), lines))
-        .reduce(|a, b| if b.0 > a.0 + 0.1 || (a.1.len() == 2 && b.0 > a.0 - 0.1 && widest(&b.1) < widest(&a.1)) { b } else { a })?;
+        .reduce(|a, b| if b.0 > a.0 + 0.1 { b } else { a })?;
     (best.0 >= 9.5).then(|| (best.1.iter().map(|t| t.to_string()).collect(), best.0))
 }
 
@@ -299,20 +336,22 @@ fn zone_name(l: &Lesson, s: &Step, z: &Zone) -> ((f64, f64), f64) {
     const SLIDES: usize = 12;
     let [back, right, front, left] = zone_corners(l, z);
     let long = text_width(&z.label, SIZE) + z.label.chars().count() as f64 * 1.4;
-    let lines: Vec<_> = s.flows.iter().map(|f| route(l, f)).collect();
+    let paths: Vec<_> = s.flows.iter().map(|f| route(l, &s.show, f)).collect();
     let shown: Vec<&Node> = s.show.iter().map(|id| find(l, id)).collect();
-    let notes: Vec<_> = s.frames.iter().flat_map(|f| &f.notes).map(|(id, t)| note_box(l, s, find(l, id), t)).collect();
-    let near = |p: (f64, f64), [a, b]: &[(f64, f64); 2]| {
-        let d = (b.0 - a.0, b.1 - a.1);
-        let t = (((p.0 - a.0) * d.0 + (p.1 - a.1) * d.1) / (d.0 * d.0 + d.1 * d.1).max(1.0)).clamp(0.0, 1.0);
-        (a.0 + d.0 * t - p.0).hypot(a.1 + d.1 * t - p.1) < 9.0
+    let notes: Vec<_> = s.frames.iter().flat_map(|f| &f.notes).map(|(id, t)| note_box(s, find(l, id), t)).collect();
+    let near = |p: (f64, f64), path: &[(f64, f64); 3]| {
+        path.windows(2).any(|w| {
+            let d = (w[1].0 - w[0].0, w[1].1 - w[0].1);
+            let t = (((p.0 - w[0].0) * d.0 + (p.1 - w[0].1) * d.1) / (d.0 * d.0 + d.1 * d.1).max(1.0)).clamp(0.0, 1.0);
+            (w[0].0 + d.0 * t - p.0).hypot(w[0].1 + d.1 * t - p.1) < 9.0
+        })
     };
     let blocked = |p: (f64, f64)| {
-        lines.iter().any(|line| near(p, line))
+        paths.iter().any(|path| near(p, path))
             || shown.iter().any(|n| {
                 let (cx, cy) = center(n);
-                let (spots, tall) = name_spots(n);
-                let named = spots.iter().any(|q| (p.0 - q.0).abs() < 9.0 && (p.1 - q.1).abs() < tall + 3.0);
+                let below = cy + H + n.w * CY + 14.0;
+                let named = inner_name(n).is_none() && (p.0 - cx).abs() < text_width(&n.label, 11.5) / 2.0 + 4.0 && (p.1 - below).abs() < 10.0;
                 let body = is_human(n) && (p.0 - cx).abs() < 34.0 && p.1 < cy + H && p.1 > cy - 30.0;
                 named || body || covers(n, p)
             })
@@ -372,7 +411,7 @@ fn cube(n: &Node) -> impl IntoView + use<> {
     let shape = rounded(&outline(n), 9.0);
     let top = points(&[up(back), up(right), up(front), up(left)]);
     let wall_r = points(&[up(front), up(right), right, front]);
-    let edges = points(&[up(left), up(front), up(right)]);
+    let edges = smooth(&[up(left), up(front), up(right)]);
     let shadow = rounded(&[back, right, front, left].map(|(x, y)| (x, y + 9.0)), 9.0);
     let clip = format!("block-{}", n.id);
     // 사람이 선 판은 사람보다 눈에 띄지 않게 회색으로 둔다
@@ -385,33 +424,14 @@ fn cube(n: &Node) -> impl IntoView + use<> {
             <path d=shape.clone() fill=format!("url(#{paint}-side)") />
             <polygon points=wall_r fill="#3c2814" opacity="0.07" />
             <polygon points=top fill=format!("url(#{paint}-top)") />
-            <polyline points=edges fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" stroke-linejoin="round" />
+            <path d=edges fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" />
         </g>
         <path d=shape fill="none" stroke=OUTLINE stroke-width="1.9" />
     }
 }
 
-/// 블록 이름이 지나는 점들과 글자 높이의 절반. 긴 블록의 이름은 면을 따라 기울어 있다
-fn name_spots(n: &Node) -> ([(f64, f64); 9], f64) {
-    let (cx, cy) = center(n);
-    let widest = |lines: &[String], size: f64| lines.iter().map(|t| text_width(t, size)).fold(0.0, f64::max) / 2.0;
-    let ((x, y), half, tall, slope) = match inner_name(n) {
-        Some((lines, size)) if n.w > 1.0 => {
-            let (x, y) = iso(n.x + n.w / 2.0, n.y + 1.0);
-            ((x, y - H / 2.0), widest(&lines, size), 7.0 * lines.len() as f64, CY / CX)
-        }
-        Some((lines, size)) => ((cx, cy + CY + 13.0), widest(&lines, size), 7.0 * lines.len() as f64, 0.0),
-        None => ((cx, cy + H + n.w * CY + 14.0), text_width(&n.label, 11.5) / 2.0, 7.0, 0.0),
-    };
-    (std::array::from_fn(|i| {
-        let d = half * (i as f64 / 4.0 - 1.0);
-        (x + d, y + d * slope)
-    }), tall)
-}
-
-/// 말풍선의 가운데와 폭. 윗면의 토큰을 가리지 않게 긴 블록이나 토큰이 쌓인 블록에서는 더 높이 띄우고,
-/// 뒤에 있는 블록의 이름을 가리면 가리지 않을 만큼만 옆이나 위로 옮긴다
-fn note_box(l: &Lesson, s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
+/// 말풍선의 가운데와 폭. 윗면의 토큰을 가리지 않게 긴 블록이나 토큰이 쌓인 블록에서는 더 높이 띄운다
+fn note_box(s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
     let (cx, cy) = center(n);
     let w = text_width(text, 12.0) + 18.0;
     let tokens = pile(s, &n.id).len();
@@ -422,13 +442,7 @@ fn note_box(l: &Lesson, s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
     } else {
         tokens.saturating_sub(1) as f64 * PILE
     };
-    let y = cy - 52.0 - lift;
-    let names: Vec<_> = s.show.iter().filter(|id| **id != n.id).map(|id| name_spots(find(l, id))).collect();
-    let clear = |&(dx, dy): &(f64, f64)| {
-        names.iter().all(|(spots, tall)| spots.iter().all(|p| (cx + dx - p.0).abs() >= w / 2.0 + 1.0 || (y + dy - p.1).abs() >= 10.0 + tall))
-    };
-    let (dx, dy) = (0..=8).map(|i| i as f64 * 7.0).flat_map(|d| [(0.0, -d.min(28.0)), (d, 0.0), (-d, 0.0)]).find(clear).unwrap_or_default();
-    (cx + dx, y + dy, w)
+    (cx, cy - 52.0 - lift, w)
 }
 
 /// 단계의 블록, 말풍선, 이름이 모두 들어가는 화면 범위. 크기는 늘 같고, 넘치는 단계에서만 넓힌다
@@ -456,28 +470,35 @@ fn frame_box(l: &Lesson, step: usize, view: (f64, f64)) -> (f64, f64, f64, f64) 
         fit(x, y, 8.0);
     }
     for (id, text) in s.frames.iter().flat_map(|f| &f.notes) {
-        let (x, y, w) = note_box(l, s, find(l, id), text);
+        let (x, y, w) = note_box(s, find(l, id), text);
         fit(x, y - 16.0, w / 2.0);
     }
-    for (x, y) in s.flows.iter().flat_map(|f| route(l, f)) {
+    for (x, y) in s.flows.iter().flat_map(|f| route(l, &s.show, f)) {
         fit(x, y, 6.0);
     }
     let (w, h) = ((x2 - x1 + 24.0).max(view.0), (y2 - y1 + 12.0).max(view.1));
     ((x1 + x2 - w) / 2.0, (y1 + y2 - h) / 2.0, w, h)
 }
 
-/// 선을 따라 한쪽으로 가는 점. 길이와 상관없이 같은 빠르기로 가고, 화살표를 덮기 전에 사라진다
-fn dot(p: (f64, f64), q: (f64, f64), color: &'static str) -> impl IntoView + use<> {
-    const SPEED: f64 = 50.0; // 1초에 가는 거리
-    let end = toward(q, p, 14.0);
-    let dur = format!("{:.2}s", ((p.0 - end.0).hypot(p.1 - end.1) / SPEED).max(1.6));
-    let path = format!("M{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, end.0, end.1);
-    view! {
-        <circle r="4.3" fill=color stroke=OUTLINE stroke-width="1.4">
-            <animateMotion dur=dur.clone() repeatCount="indefinite" path=path />
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur=dur repeatCount="indefinite" />
-        </circle>
-    }
+/// 선을 따라 흐르는 점. 길이와 상관없이 같은 빠르기로 가고, 화살표를 덮기 전에 사라진다
+fn dots(p: (f64, f64), q: (f64, f64), r: (f64, f64), color: &'static str) -> impl IntoView + use<> {
+    const SPEED: f64 = 75.0; // 1초에 가는 거리
+    let end = toward(r, q, 14.0);
+    let long = (p.0 - q.0).hypot(p.1 - q.1) + (q.0 - end.0).hypot(q.1 - end.1);
+    let time = (long / SPEED).max(1.2);
+    let count = if long > 70.0 { 2 } else { 1 };
+    let path = smooth(&[p, q, end]);
+    (0..count)
+        .map(|i| {
+            let (dur, begin) = (format!("{time:.2}s"), format!("-{:.2}s", time * i as f64 / count as f64));
+            view! {
+                <circle r="4.3" fill=color stroke=OUTLINE stroke-width="1.4">
+                    <animateMotion dur=dur.clone() begin=begin.clone() repeatCount="indefinite" path=path.clone() />
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur=dur begin=begin repeatCount="indefinite" />
+                </circle>
+            }
+        })
+        .collect_view()
 }
 
 /// 어두운 바탕에서도 보이는 알약 모양의 이름표
@@ -491,10 +512,11 @@ fn tag(w: f64, h: f64) -> impl IntoView {
 /// 토큰이 지금 있는 곳
 #[derive(Clone, Default, PartialEq)]
 struct Place {
-    at: (f64, f64),
+    node: String,
+    slot: f64,
     visible: bool,
-    /// 떠나온 자리. 처음 나타날 때는 없다
-    from: Option<(f64, f64)>,
+    /// 여기까지 온 길. 처음 나타날 때는 비어 있다
+    path: Vec<(f64, f64)>,
 }
 
 #[component]
@@ -527,19 +549,19 @@ pub fn Scene(
     let flows = move || {
         lesson.with_value(|l| {
             let s = &l.steps[step.get()];
-            let busy = moves(s);
             s.flows
                 .iter()
                 .map(|f| {
-                    let [p, q] = route(l, f);
+                    let [p, q, r] = route(l, &s.show, f);
                     // 화살표는 블록 바로 앞에서 멈추고, 관계선은 블록에 닿는다
-                    let (p, q) = if f.uml.is_none() { (toward(p, q, GAP / 2.0), toward(q, p, GAP)) } else { (p, q) };
-                    // 토큰이 움직이는 단계에서는 눈이 토큰만 따라가게 점을 두지 않는다. 표기법을 보여 주는 선에도 두지 않는다
-                    let dot = (f.uml.is_none() && !busy).then(|| dot(p, q, theme::hex(f.color)));
+                    let (p, r) = if f.uml.is_none() { (toward(p, q, GAP / 2.0), toward(r, q, GAP)) } else { (p, r) };
+                    let path = smooth(&[p, q, r]);
+                    // 표기법을 보여 주는 선에는 움직이는 점을 얹지 않는다
+                    let dots = f.uml.is_none().then(|| dots(p, q, r, theme::hex(f.color)));
                     let dash = f.uml.is_some_and(Uml::dashed).then_some("7 5");
                     view! {
-                        <path d=format!("M{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, q.0, q.1) class="stroke-ink" stroke-width="1.9" stroke-linecap="round" stroke-dasharray=dash marker-end=line_end(f.uml) />
-                        <g class="flow">{dot}</g>
+                        <path d=path.clone() class="stroke-ink" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-dasharray=dash marker-end=line_end(f.uml) />
+                        <g class="flow">{dots}</g>
                     }
                 })
                 .collect_view()
@@ -554,7 +576,7 @@ pub fn Scene(
                 f.notes
                     .iter()
                     .map(|(id, text)| {
-                        let (x, y, w) = note_box(l, &l.steps[step.get()], find(l, id), text);
+                        let (x, y, w) = note_box(&l.steps[step.get()], find(l, id), text);
                         view! {
                             <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
                                 {tag(w, 23.0)}
@@ -575,16 +597,15 @@ pub fn Scene(
                 .iter()
                 .filter_map(|f| {
                     let t = f.label.clone()?;
-                    let [a, b] = route(l, f);
+                    let [p, q, r] = route(l, &s.show, f);
                     let w = text_width(&t, 12.0) + 18.0;
+                    let (first, last) = ((p.0 - q.0).abs(), (q.0 - r.0).abs());
+                    let (a, b) = if last > first || last > w + 24.0 { (q, r) } else { (p, q) };
                     // 선과 점을 가리지 않게 선의 바로 아래쪽 빈 곳에 놓는다. 사람은 이름이 아래에 있으므로 위쪽에 놓는다
                     let above = is_human(find(l, if b.1 > a.1 { &f.from } else { &f.to }));
-                    let along = if above { 0.5 } else { 0.6 };
-                    let long = (b.0 - a.0).hypot(b.1 - a.1).max(1.0);
-                    let (nx, ny) = ((a.1 - b.1) / long, (b.0 - a.0) / long);
-                    let side = if (ny < 0.0) == above { 1.0 } else { -1.0 };
-                    let away = side * (nx.abs() * w / 2.0 + ny.abs() * 10.5 + 5.0);
-                    let (x, y) = (a.0 + (b.0 - a.0) * along + nx * away, a.1 + (b.1 - a.1) * along + ny * away);
+                    let (up, along) = if above { (-1.0, 0.5) } else { (1.0, 0.6) };
+                    let side = if (b.0 - a.0) * (b.1 - a.1) > 0.0 { -up } else { up };
+                    let (x, y) = (a.0 + (b.0 - a.0) * along + side * (w / 2.0 + 2.0), a.1 + (b.1 - a.1) * along + 15.0 * up);
                     Some(view! {
                         <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
                             {tag(w, 21.0)}
@@ -604,25 +625,28 @@ pub fn Scene(
             let text = Memo::new(move |_| frame.with(|f| f.labels.get(&id).cloned()).unwrap_or_else(|| t.label.clone()));
             let w = move || text.with(|t| (text_width(t, 12.5) + 14.0).max(30.0));
             let id = t.id.clone();
-            let sit = move |node: &str, slot: f64| lesson.with_value(|l| seat(&l.steps[step.get()], find(l, node), slot, w()));
             // 사라질 때는 마지막 자리에서 흐려지고, 다시 나타날 때는 건너오지 않고 새 자리에서 바로 보인다
             let place = Memo::new(move |old: Option<&Place>| {
                 let old = old.cloned().unwrap_or_default();
+                let step = step.get();
                 let Some((node, slot)) = frame.with(|f| f.at.get(&id).cloned()) else {
-                    return Place { visible: false, from: None, ..old };
+                    return Place { visible: false, path: Vec::new(), ..old };
                 };
-                let at = sit(&node, slot);
-                // 글자가 바뀌면 폭과 함께 자리도 달라지므로, 다시 계산하지 않고 실제로 있던 자리에서 출발한다
-                let from = (old.visible && old.at != at).then_some(old.at);
-                Place { at, visible: true, from }
+                let path = if old.visible && (&old.node, old.slot) != (&node, slot) {
+                    lesson.with_value(|l| trail(l, &l.steps[step], (&old.node, old.slot), (&node, slot), w()))
+                } else {
+                    Vec::new()
+                };
+                Place { node, slot, visible: true, path }
             });
-            let at = move || place.with(|p| p.at);
+            let at = move || lesson.with_value(|l| place.with(|p| if p.node.is_empty() { (0.0, 0.0) } else { seat(&l.steps[step.get()], find(l, &p.node), p.slot, w()) }));
             let ride = NodeRef::<svg::AnimateMotion>::new();
             Effect::new(move |_| {
-                let (Some(el), Some(from)) = (ride.get(), place.with(|p| p.from)) else { return };
+                let path = place.with(|p| p.path.clone());
+                let (Some(el), Some(&(x, y))) = (ride.get(), path.last()) else { return };
                 if browser::prefers_less_motion() { return; }
-                let (x, y) = untrack(at);
-                let _ = el.set_attribute("path", &format!("M{:.1} {:.1}L0 0", from.0 - x, from.1 - y));
+                let path: Vec<_> = path.iter().map(|p| (p.0 - x, p.1 - y)).collect();
+                let _ = el.set_attribute("path", &smooth(&path));
                 let _ = el.unchecked_ref::<SvgAnimationElement>().begin_element();
             });
             view! {
@@ -631,11 +655,11 @@ pub fn Scene(
                         <animateMotion
                             node_ref=ride
                             begin="indefinite"
-                            dur="1.1s"
+                            dur="0.95s"
                             calcMode="spline"
                             keyPoints="0;1"
                             keyTimes="0;1"
-                            keySplines="0.3 0.1 0.7 0.9"
+                            keySplines="0.4 0 0.3 1"
                         />
                         <rect x=move || -w() / 2.0 y="-12" width=w height="24" rx="12" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.6" />
                         <text y="4.5" font-size="12.5" font-weight="700" fill=OUTLINE>{text}</text>
