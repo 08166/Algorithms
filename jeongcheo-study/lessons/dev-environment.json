@@ -10,15 +10,15 @@
   ],
   "metrics": [{"id": "phase", "label": {"en": "Phase", "ko": "단계"}}, {"id": "tool", "label": {"en": "Tools", "ko": "도구"}}],
   "nodes": [
-    {"id": "cl", "icon": "user", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.5, "y": 2},
+    {"id": "cl", "icon": "server", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.5, "y": 2},
     {"id": "web", "icon": "server", "label": {"en": "Web server", "ko": "웹 서버"}, "color": "orange", "x": -1, "y": 2},
     {"id": "was", "icon": "server", "label": "WAS", "color": "blue", "x": 2, "y": 2},
-    {"id": "db", "icon": "disk", "label": {"en": "DB server", "ko": "DB 서버"}, "color": "green", "x": 5, "y": 2},
-    {"id": "dev", "icon": "user", "label": {"en": "Developer PC", "ko": "개발자 PC"}, "color": "gray", "x": -3, "y": 2},
-    {"id": "repo", "icon": "disk", "label": {"en": "Repository", "ko": "저장소"}, "color": "purple", "x": 0, "y": 2},
+    {"id": "db", "icon": "server", "label": {"en": "DB server", "ko": "DB 서버"}, "color": "green", "x": 5, "y": 2},
+    {"id": "dev", "icon": "server", "label": {"en": "Developer PC", "ko": "개발자 PC"}, "color": "gray", "x": -3, "y": 2},
+    {"id": "repo", "shape": "drum", "label": {"en": "Repository", "ko": "저장소"}, "color": "purple", "x": 0, "y": 2},
     {"id": "bld", "icon": "server", "label": {"en": "Build server", "ko": "빌드 서버"}, "color": "blue", "x": 3, "y": 2},
-    {"id": "prod", "label": {"en": "Production", "ko": "운영 서버"}, "color": "green", "x": 3, "y": -2},
-    {"id": "dv2", "label": {"en": "Developer 2", "ko": "개발자 2"}, "color": "gray", "x": 0.5, "y": 5}
+    {"id": "prod", "icon": "server", "label": {"en": "Production", "ko": "운영 서버"}, "color": "green", "x": 3, "y": -2},
+    {"id": "dv2", "shape": "person", "label": {"en": "Developer 2", "ko": "개발자 2"}, "color": "gray", "x": 0.5, "y": 5}
   ],
   "tokens": [
     {"id": "rq", "label": "GET", "color": "orange"},
@@ -49,6 +49,7 @@
         "ko": "웹 서버: Apache HTTP Server, Nginx, IIS. WAS: Tomcat, JEUS, WebLogic, WebSphere"
       },
       "metrics": {"phase": {"en": "Request", "ko": "요청"}},
+      "zones": [{"label": {"en": "SERVER ENVIRONMENT", "ko": "서버 환경"}, "nodes": ["web", "was", "db"]}],
       "show": ["cl", "web", "was", "db"],
       "flows": [
         {"from": "cl", "to": "web", "color": "orange"},
@@ -191,6 +192,7 @@
         "ko": "개발 언어 선정 기준: 적정성, 효율성, 이식성, 친밀성, 범용성"
       },
       "metrics": {},
+      "zones": [{"label": {"en": "SERVER ENVIRONMENT", "ko": "서버 환경"}, "nodes": ["web", "was", "db"]}],
       "show": ["cl", "web", "was", "db"],
       "flows": [
         {"from": "cl", "to": "web", "color": "orange"},

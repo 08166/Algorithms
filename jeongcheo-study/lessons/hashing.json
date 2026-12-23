@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "label": {"en": "Key 1234", "ko": "키 1234"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1a", "icon": "key", "label": {"en": "Key 1234", "ko": "키 1234"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": {"en": "Hash", "ko": "해시 함수"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s1c", "label": {"en": "Address 70", "ko": "주소 70"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "1234", "color": "blue", "x": -3.2, "y": 1.8},

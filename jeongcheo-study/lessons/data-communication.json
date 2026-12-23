@@ -18,9 +18,9 @@
     {"id": "d1", "label": "DCE", "color": "purple", "x": -2, "y": 1},
     {"id": "d2", "label": "DCE", "color": "purple", "x": 0.5, "y": 1},
     {"id": "ccu", "label": "CCU", "color": "green", "x": 3, "y": 1},
-    {"id": "host", "label": {"en": "Computer", "ko": "컴퓨터"}, "color": "blue", "x": 5.5, "y": 1},
-    {"id": "s", "icon": "user", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 0.5, "w": 3},
-    {"id": "r", "icon": "user", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 3, "y": 0.5, "w": 3}
+    {"id": "host", "icon": "server", "label": {"en": "Computer", "ko": "컴퓨터"}, "color": "blue", "x": 5.5, "y": 1},
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 0.5, "w": 3},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 3, "y": 0.5, "w": 3}
   ],
   "tokens": [
     {"id": "d", "label": "1011", "color": "orange"},

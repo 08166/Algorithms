@@ -15,7 +15,7 @@
     {"id": "r3", "label": "5 != 3", "color": "green", "x": 1.6, "y": 2},
     {"id": "r4", "label": "5 > 3 > 2", "color": "red", "x": 4.4, "y": 2},
     {"id": "x", "label": "12: 1100", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "z", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "z", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "y", "label": "10: 1010", "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "n0", "label": "12: 0…1100", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "n1", "label": "~12: 1…0011", "color": "orange", "x": 0, "y": 1.8},
@@ -30,9 +30,9 @@
     {"id": "c2", "label": "6 && 1", "color": "green", "x": -1.2, "y": 2},
     {"id": "c3", "label": "6 | 1", "color": "purple", "x": 1.6, "y": 2},
     {"id": "c4", "label": "6 || 1", "color": "orange", "x": 4.4, "y": 2},
-    {"id": "n1_front", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
-    {"id": "n4_front", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
-    {"id": "n6_front", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
+    {"id": "n1_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
+    {"id": "n4_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n6_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "blue"},

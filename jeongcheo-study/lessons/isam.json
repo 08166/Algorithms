@@ -52,6 +52,7 @@
       ],
       "key": {"en": "Prime + index + overflow", "ko": "기본 + 색인 + 오버플로우"},
       "metrics": {"key": "ISAM"},
+      "zones": [{"label": {"en": "ISAM FILE", "ko": "ISAM 파일"}, "nodes": ["s1a", "s1b", "s1c"]}],
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1b", "to": "s1a", "color": "green"}, {"from": "s1a", "to": "s1c", "color": "red"}],
       "frames": [

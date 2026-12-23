@@ -35,7 +35,7 @@
     {"id": "n4_front", "icon": "memory", "label": {"en": "Heap", "ko": "힙"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n5_front", "icon": "memory", "label": {"en": "Heap", "ko": "힙"}, "color": "gray", "x": -2.6, "y": 5, "w": 6.2},
     {"id": "n6_back", "label": {"en": "Call", "ko": "호출"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
-    {"id": "n6_front", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
+    {"id": "n6_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "request", "ko": "요청"}, "color": "blue"},

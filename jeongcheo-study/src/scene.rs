@@ -1,4 +1,4 @@
-use crate::{browser, icon, model::{Flow, Frame, Lesson, Node, Step, Uml}, theme};
+use crate::{browser, icon, model::{Flow, Frame, Lesson, Node, Shape, Step, Uml, Zone}, theme};
 use leptos::{prelude::*, svg, wasm_bindgen::JsCast, web_sys::{SvgAnimationElement, SvgsvgElement}};
 
 const CX: f64 = 56.0; // 격자 한 칸의 가로 절반
@@ -56,16 +56,27 @@ fn seat(s: &Step, n: &Node, slot: f64, width: f64) -> (f64, f64) {
     }
     let level = pile(s, &n.id).iter().position(|&t| t == slot).unwrap_or(0);
     let (x, y) = center(n);
-    (x, y - level as f64 * PILE)
+    // 사람은 토큰을 손에 든 것처럼 가슴 높이에 둔다
+    let hand = if is_human(n) { 14.0 } else { 0.0 };
+    (x, y + hand - level as f64 * PILE)
 }
 
 fn center(n: &Node) -> (f64, f64) {
     spot(n, (n.w - 1.0) / 2.0)
 }
 
+fn is_human(n: &Node) -> bool {
+    matches!(n.shape, Some(Shape::Person | Shape::People))
+}
+
+/// 블록의 높이. 사람은 얇은 판 위에 선다
+fn height(n: &Node) -> f64 {
+    if is_human(n) { 14.0 } else { H }
+}
+
 /// 블록의 겉모양. 시계 방향의 육각형
 fn outline(n: &Node) -> [(f64, f64); 6] {
-    let up = |(x, y): (f64, f64)| (x, y - H);
+    let up = |(x, y): (f64, f64)| (x, y - height(n));
     let (a, b) = (n.x + n.w, n.y + 1.0);
     let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
     [up(back), up(right), right, front, left, up(left)]
@@ -206,15 +217,20 @@ fn fit_name(text: &str, room: f64) -> Option<(Vec<String>, f64)> {
     (best.0 >= 9.5).then(|| (best.1.iter().map(|t| t.to_string()).collect(), best.0))
 }
 
-/// 블록 앞면의 이름이 들어갈 폭
-fn name_room(n: &Node) -> f64 {
-    if n.w > 1.0 { n.w * CX - 18.0 } else { 2.0 * CX - 10.0 }
+/// 앞면에 들어가는 이름. 사람은 앞면이 얇아 언제나 아래에 적는다
+fn inner_name(n: &Node) -> Option<(Vec<String>, f64)> {
+    if is_human(n) { None } else { fit_name(&n.label, name_room(n)) }
 }
 
-/// 블록 이름. 언제나 앞면에 적고, 긴 블록에서는 면을 따라 적는다. 두 줄로도 넘칠 때만 블록 아래에 적는다
+/// 블록 앞면의 이름이 들어갈 폭
+fn name_room(n: &Node) -> f64 {
+    if n.shape == Some(Shape::Drum) { 80.0 } else if n.w > 1.0 { n.w * CX - 18.0 } else { 2.0 * CX - 10.0 }
+}
+
+/// 블록 이름. 언제나 앞면에 적고, 긴 블록에서는 면을 따라 적는다. 사람이거나 두 줄로도 넘칠 때만 블록 아래에 적는다
 fn name(n: &Node) -> impl IntoView + use<> {
     let (cx, cy) = center(n);
-    let fitted = fit_name(&n.label, name_room(n));
+    let fitted = inner_name(n);
     let inside = fitted.is_some();
     let (lines, size) = fitted.unwrap_or_else(|| (vec![n.label.clone()], 11.5));
     let place = if inside && n.w > 1.0 {
@@ -264,35 +280,98 @@ fn picture(l: StoredValue<Lesson>, step: Memo<usize>, n: &Node) -> Option<impl I
     })
 }
 
+/// 저장소를 나타내는 원통
+fn drum(n: &Node) -> impl IntoView + use<> {
+    const RX: f64 = 44.0;
+    const RY: f64 = 22.0;
+    let (x, y) = center(n);
+    let paint = theme::paint(n.color);
+    let body = format!("M{0} 0V{H}A{RX} {RY} 0 0 0 {RX} {H}V0A{RX} {RY} 0 0 0 {0} 0Z", -RX);
+    let edge = format!("M{} 3A{RX} {RY} 0 0 0 {} 3", 3.0 - RX, RX - 3.0);
+    view! {
+        <g transform=format!("translate({x:.1} {y:.1})")>
+            <ellipse cy=H + 8.0 rx=RX ry=RY class="fill-shade" filter="url(#soft)" />
+            <path d=body fill=format!("url(#{paint}-side)") stroke=OUTLINE stroke-width="1.9" />
+            <ellipse rx=RX ry=RY fill=format!("url(#{paint}-top)") stroke=OUTLINE stroke-width="1.9" />
+            <path d=edge fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" />
+        </g>
+    }
+}
+
+/// 판 위에 선 사람. 여럿이면 셋을 그린다
+fn people(n: &Node) -> impl IntoView + use<> {
+    let (x, y) = center(n);
+    let floor = y + H - height(n);
+    let spots: &[(f64, f64, f64)] = if n.shape == Some(Shape::People) { &[(-23.0, -5.0, 0.72), (23.0, -5.0, 0.72), (0.0, 6.0, 0.8)] } else { &[(0.0, 2.0, 1.0)] };
+    let paint = theme::paint(n.color);
+    spots.iter().map(|&(dx, dy, size)| view! {
+        <g transform=format!("translate({:.1} {:.1}) scale({size})", x + dx, floor + dy) stroke=OUTLINE stroke-width="1.9">
+            <path d="M-17 0V-24A17 17 0 0 1 17 -24V0A17 7 0 0 1 -17 0Z" fill=format!("url(#{paint}-side)") />
+            <circle cy="-50" r="12" fill="#fdf6ea" />
+        </g>
+    }).collect_view()
+}
+
+/// 점선 구역의 네 모서리. 시계 방향으로 뒤, 오른쪽, 앞, 왼쪽
+fn zone_corners(l: &Lesson, z: &Zone) -> [(f64, f64); 4] {
+    const PAD: f64 = 0.42;
+    let nodes: Vec<&Node> = z.nodes.iter().map(|id| find(l, id)).collect();
+    let low = |pick: fn(&Node) -> f64| nodes.iter().map(|n| pick(n)).fold(f64::MAX, f64::min) - PAD;
+    let high = |pick: fn(&Node) -> f64| nodes.iter().map(|n| pick(n)).fold(f64::MIN, f64::max) + PAD;
+    let (x1, x2, y1, y2) = (low(|n| n.x), high(|n| n.x + n.w), low(|n| n.y), high(|n| n.y + 1.0));
+    [iso(x1, y1), iso(x2, y1), iso(x2, y2), iso(x1, y2)]
+}
+
+/// 한 덩어리를 묶는 점선 구역. 이름은 바닥에 누운 글자로 앞쪽 변을 따라 적는다
+fn zone(l: &Lesson, z: &Zone) -> impl IntoView + use<> {
+    let corners = zone_corners(l, z);
+    let (x, y) = corners[3];
+    view! {
+        <path d=rounded(&corners, 12.0) class="fill-card stroke-mute" fill-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5" />
+        <text transform=format!("matrix(0.894 0.447 -0.894 0.447 {:.1} {:.1})", x - 2.0, y + 15.0) font-size="14" font-weight="800" letter-spacing="1.4" class="fill-mute">{z.label.clone()}</text>
+    }
+}
+
 fn block(l: StoredValue<Lesson>, step: Memo<usize>, n: Node) -> impl IntoView {
+    let id = n.id.clone();
+    let shown = move || l.with_value(|l| l.steps[step.get()].show.contains(&id));
+    let body = match n.shape {
+        Some(Shape::Drum) => drum(&n).into_any(),
+        Some(_) => view! { {cube(&n)} {people(&n)} }.into_any(),
+        None => cube(&n).into_any(),
+    };
+    view! {
+        <g class="move" style:opacity=move || if shown() { "1" } else { "0" }>
+            {body}
+            {picture(l, step, &n)}
+            {name(&n)}
+        </g>
+    }
+}
+
+fn cube(n: &Node) -> impl IntoView + use<> {
     let (a, b) = (n.x + n.w, n.y + 1.0);
-    let up = |(x, y): (f64, f64)| (x, y - H);
+    let up = |(x, y): (f64, f64)| (x, y - height(n));
     let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
-    let shape = rounded(&outline(&n), 9.0);
+    let shape = rounded(&outline(n), 9.0);
     let top = points(&[up(back), up(right), up(front), up(left)]);
     let wall_r = points(&[up(front), up(right), right, front]);
     let edges = smooth(&[up(left), up(front), up(right)]);
     let shadow = rounded(&[back, right, front, left].map(|(x, y)| (x, y + 9.0)), 9.0);
     let clip = format!("block-{}", n.id);
-    let paint = theme::paint(n.color);
-
-    let id = n.id.clone();
-    let shown = move || l.with_value(|l| l.steps[step.get()].show.contains(&id));
+    // 사람이 선 판은 사람보다 눈에 띄지 않게 회색으로 둔다
+    let paint = if is_human(n) { "gray" } else { theme::paint(n.color) };
 
     view! {
-        <g class="move" style:opacity=move || if shown() { "1" } else { "0" }>
-            <path d=shadow class="fill-shade" filter="url(#soft)" />
-            <clipPath id=clip.clone()><path d=shape.clone() /></clipPath>
-            <g clip-path=format!("url(#{clip})")>
-                <path d=shape.clone() fill=format!("url(#{paint}-side)") />
-                <polygon points=wall_r fill="#3c2814" opacity="0.07" />
-                <polygon points=top fill=format!("url(#{paint}-top)") />
-                <path d=edges fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" />
-            </g>
-            <path d=shape fill="none" stroke=OUTLINE stroke-width="1.9" />
-            {picture(l, step, &n)}
-            {name(&n)}
+        <path d=shadow class="fill-shade" filter="url(#soft)" />
+        <clipPath id=clip.clone()><path d=shape.clone() /></clipPath>
+        <g clip-path=format!("url(#{clip})")>
+            <path d=shape.clone() fill=format!("url(#{paint}-side)") />
+            <polygon points=wall_r fill="#3c2814" opacity="0.07" />
+            <polygon points=top fill=format!("url(#{paint}-top)") />
+            <path d=edges fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" />
         </g>
+        <path d=shape fill="none" stroke=OUTLINE stroke-width="1.9" />
     }
 }
 
@@ -323,11 +402,14 @@ fn frame_box(l: &Lesson, step: usize, view: (f64, f64)) -> (f64, f64, f64, f64) 
         fit(back.0, back.1 - H - 6.0 - stack as f64 * PILE, 0.0);
         fit(right.0, right.1, 0.0);
         fit(left.0, left.1, 0.0);
-        if fit_name(&n.label, name_room(n)).is_none() {
+        if inner_name(n).is_none() {
             fit(cx, cy + H + n.w * CY + 24.0, text_width(&n.label, 11.5) / 2.0);
         } else {
             fit(cx, cy + H + n.w * CY + 10.0, 0.0);
         }
+    }
+    for (x, y) in s.zones.iter().flat_map(|z| zone_corners(l, z)) {
+        fit(x, y, 8.0);
     }
     for (id, text) in s.frames.iter().flat_map(|f| &f.notes) {
         let (x, y, w) = note_box(s, find(l, id), text);
@@ -428,6 +510,8 @@ pub fn Scene(
         })
     };
 
+    let zones = move || lesson.with_value(|l| l.steps[step.get()].zones.iter().map(|z| zone(l, z)).collect_view());
+
     let notes = move || {
         lesson.with_value(|l| {
             frame.with(|f| {
@@ -459,9 +543,11 @@ pub fn Scene(
                     let w = text_width(&t, 12.0) + 18.0;
                     let (first, last) = ((p.0 - q.0).abs(), (q.0 - r.0).abs());
                     let (a, b) = if last > first || last > w + 24.0 { (q, r) } else { (p, q) };
-                    // 선과 점을 가리지 않게 선의 바로 아래쪽 빈 곳에 놓는다
-                    let side = if (b.0 - a.0) * (b.1 - a.1) > 0.0 { -1.0 } else { 1.0 };
-                    let (x, y) = (a.0 + (b.0 - a.0) * 0.6 + side * (w / 2.0 + 2.0), a.1 + (b.1 - a.1) * 0.6 + 15.0);
+                    // 선과 점을 가리지 않게 선의 바로 아래쪽 빈 곳에 놓는다. 사람은 이름이 아래에 있으므로 위쪽에 놓는다
+                    let above = is_human(find(l, if b.1 > a.1 { &f.from } else { &f.to }));
+                    let (up, along) = if above { (-1.0, 0.5) } else { (1.0, 0.6) };
+                    let side = if (b.0 - a.0) * (b.1 - a.1) > 0.0 { -up } else { up };
+                    let (x, y) = (a.0 + (b.0 - a.0) * along + side * (w / 2.0 + 2.0), a.1 + (b.1 - a.1) * along + 15.0 * up);
                     Some(view! {
                         <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
                             {tag(w, 21.0)}
@@ -560,6 +646,7 @@ pub fn Scene(
                 </marker>
             </defs>
             <rect x=move || floor().0 y=move || floor().1 width=move || floor().2 height=move || floor().3 fill="url(#tiles)" mask="url(#floor)" />
+            {zones}
             {flows}
             {blocks}
             {labels}

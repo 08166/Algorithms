@@ -25,10 +25,10 @@
     {"id": "e3", "label": {"en": "Toggle", "ko": "토글 버튼"}, "color": "orange", "x": 1.3, "y": 2},
     {"id": "e4", "label": {"en": "Dropdown", "ko": "드롭다운"}, "color": "purple", "x": 3.9, "y": 2},
     {"id": "n2_src", "icon": "gear", "label": {"en": "Same service", "ko": "같은 서비스"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n4_src", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n5_src", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n1_src", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n3_src", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2}
+    {"id": "n4_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1},
+    {"id": "n1_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t2_1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},

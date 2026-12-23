@@ -10,7 +10,7 @@
   "metrics": [{"id": "m", "label": {"en": "Stage", "ko": "단계"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
     {"id": "ar", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -4.0, "y": 0.0, "w": 3.0},
-    {"id": "st", "icon": "layers", "label": {"en": "Structure", "ko": "구조체"}, "color": "green", "x": -4.0, "y": 4.0, "w": 3.0},
+    {"id": "st", "label": {"en": "Structure", "ko": "구조체"}, "color": "green", "x": -4.0, "y": 4.0, "w": 3.0},
     {"id": "s1", "label": "struct Book", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2", "label": "struct Book b;", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3", "label": "b.price", "color": "green", "x": 3.2, "y": 1.8},

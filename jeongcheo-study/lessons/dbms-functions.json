@@ -23,16 +23,16 @@
     {"id": "s4c", "label": "UPDATE", "color": "orange", "x": 1.3, "y": 2},
     {"id": "s4d", "label": "DELETE", "color": "red", "x": 3.9, "y": 2},
     {"id": "s5a", "icon": "lock", "label": {"en": "Security", "ko": "보안, 권한"}, "color": "red", "x": -3.2, "y": 1.8},
-    {"id": "s5b", "icon": "lock", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "s5b", "label": {"en": "Integrity", "ko": "무결성"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Concurrency", "ko": "병행 제어"}, "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "s6a", "label": "GRANT", "color": "green", "x": -3.9, "y": 2},
     {"id": "s6b", "label": "REVOKE", "color": "red", "x": -1.3, "y": 2},
     {"id": "s6c", "icon": "check", "label": "COMMIT", "color": "blue", "x": 1.3, "y": 2},
     {"id": "s6d", "label": "ROLLBACK", "color": "orange", "x": 3.9, "y": 2},
     {"id": "n1_src", "icon": "disk", "label": "DBMS", "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n4_front", "icon": "user", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n4_front", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n5_src", "label": {"en": "Requests", "ko": "들어온 요청"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n6_src", "icon": "user", "label": "DBA", "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n6_src", "shape": "person", "label": "DBA", "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "structure", "ko": "구조"}, "color": "orange"},

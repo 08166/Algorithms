@@ -16,7 +16,7 @@
   "nodes": [
     {"id": "disk", "label": {"en": "Backing Store", "ko": "보조기억장치"}, "color": "gray", "x": -2.5, "y": 2, "w": 4},
     {
-      "id": "mem",
+      "id": "mem", "icon": "memory",
       "label": {"en": "Main Memory (3 frames)", "ko": "주기억장치 (프레임 3개)"},
       "color": "orange",
       "x": 1.5,

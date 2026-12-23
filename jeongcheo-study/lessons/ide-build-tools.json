@@ -22,18 +22,18 @@
     {"id": "b3", "icon": "folder", "label": {"en": "Package", "ko": "패키징"}, "color": "orange", "x": 0.4, "y": 2},
     {"id": "b4", "icon": "check", "label": {"en": "Test", "ko": "테스트"}, "color": "red", "x": 3.2, "y": 2},
     {"id": "b5", "label": {"en": "Deploy", "ko": "배포"}, "color": "green", "x": 6, "y": 2},
-    {"id": "t", "icon": "file", "label": "build.xml", "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "t", "label": "build.xml", "color": "orange", "x": -2.4, "y": 1.8},
     {"id": "ta", "label": "Ant", "color": "red", "x": 2.4, "y": 1.8},
-    {"id": "pom", "icon": "file", "label": "pom.xml", "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "pom", "label": "pom.xml", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "mv", "label": "Maven", "color": "blue", "x": 0, "y": 1.8},
     {"id": "ce", "label": {"en": "Central repo", "ko": "중앙 저장소"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "gs", "icon": "gear", "label": "build.gradle", "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "gs", "label": "build.gradle", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "gr", "label": "Gradle", "color": "blue", "x": 0, "y": 1.8},
     {"id": "apk", "icon": "window", "label": {"en": "Android app", "ko": "안드로이드 앱"}, "color": "orange", "x": 3.2, "y": 1.8},
     {"id": "sc", "label": "Git, SVN", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "je", "label": "Jenkins", "color": "red", "x": 0, "y": 1.8},
-    {"id": "rs", "icon": "gear", "label": {"en": "Build result", "ko": "빌드 결과"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n2_src", "icon": "user", "label": {"en": "Developer", "ko": "개발자"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "rs", "label": {"en": "Build result", "ko": "빌드 결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n2_src", "shape": "person", "label": {"en": "Developer", "ko": "개발자"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "s", "label": {"en": "source", "ko": "소스"}, "color": "blue"},
@@ -63,6 +63,7 @@
       ],
       "key": {"en": "Editor + compiler + debugger", "ko": "편집기 + 컴파일러 + 디버거"},
       "metrics": {"key": {"en": "3 parts", "ko": "구성 요소 3가지"}},
+      "zones": [{"label": {"en": "IDE", "ko": "통합 개발 환경"}, "nodes": ["ed", "co", "de"]}],
       "show": ["ed", "co", "de"],
       "flows": [{"from": "ed", "to": "co", "color": "blue"}, {"from": "co", "to": "de", "color": "orange"}],
       "frames": [
@@ -142,6 +143,7 @@
       ],
       "key": {"en": "JDBC is for Java, ODBC does not depend on the DBMS.", "ko": "JDBC는 Java용, ODBC는 DBMS 종류에 관계없는 표준"},
       "metrics": {"key": "JDBC, ODBC"},
+      "zones": [{"label": {"en": "IDE", "ko": "통합 개발 환경"}, "nodes": ["ed", "co", "de"]}],
       "show": ["ed", "co", "de"],
       "flows": [{"from": "ed", "to": "co", "color": "blue"}, {"from": "co", "to": "de", "color": "orange"}],
       "frames": [

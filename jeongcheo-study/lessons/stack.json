@@ -19,7 +19,7 @@
     {"id": "s4a", "label": "push", "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "pop", "color": "red", "x": 0, "y": 1.8},
     {"id": "s4c", "label": "top", "color": "blue", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "icon": "code", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3.9, "y": 2},
+    {"id": "s5a", "label": {"en": "Function call", "ko": "함수 호출"}, "color": "blue", "x": -3.9, "y": 2},
     {"id": "s5b", "label": {"en": "Expression", "ko": "수식 계산"}, "color": "orange", "x": -1.3, "y": 2},
     {"id": "s5c", "label": {"en": "Interrupt", "ko": "인터럽트"}, "color": "red", "x": 1.3, "y": 2},
     {"id": "s5d", "label": {"en": "Back", "ko": "뒤로 가기"}, "color": "green", "x": 3.9, "y": 2},

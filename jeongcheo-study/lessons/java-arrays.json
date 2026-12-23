@@ -11,8 +11,8 @@
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
     {"id": "c1", "label": "C: int a[3]", "color": "gray", "x": -3.2, "y": -2.0, "w": 3.0},
-    {"id": "c2", "icon": "code", "label": "Java: a", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "c3", "icon": "code", "label": {"en": "Object", "ko": "배열 객체"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "c2", "label": "Java: a", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "c3", "label": {"en": "Object", "ko": "배열 객체"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "d1", "label": "int[] a;", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "d2", "label": "new int[3]", "color": "orange", "x": 0, "y": 1.8},
     {"id": "d3", "label": "a[0] = 6;", "color": "green", "x": 3.2, "y": 1.8},
@@ -122,6 +122,7 @@
       ],
       "key": {"en": "Array: length. String: length().", "ko": "배열은 length, 문자열은 length()"},
       "metrics": {"key": "length = 4"},
+      "zones": [{"label": {"en": "ARRAY v", "ko": "배열 v"}, "nodes": ["x0", "x1", "x2", "x3", "x4"]}],
       "show": ["x0", "x1", "x2", "x3", "x4"],
       "flows": [
         {"from": "x0", "to": "x1", "color": "blue"},

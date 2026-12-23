@@ -25,12 +25,12 @@
     {"id": "s4c", "label": {"en": "Resident no.", "ko": "주민번호"}, "color": "gray", "x": 0, "y": 3.4},
     {"id": "s5a", "label": {"en": "Enrollment", "ko": "수강"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "FK: ID", "ko": "FK 학번"}, "color": "red", "x": 0, "y": 1.8},
-    {"id": "s5c", "icon": "user", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s6a", "icon": "user", "label": {"en": "Student ID", "ko": "학번"}, "color": "blue", "x": -1.3, "y": 2},
+    {"id": "s5c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s6a", "label": {"en": "Student ID", "ko": "학번"}, "color": "blue", "x": -1.3, "y": 2},
     {"id": "s6b", "icon": "code", "label": {"en": "Course code", "ko": "과목코드"}, "color": "orange", "x": 1.3, "y": 2},
     {"id": "s6c", "label": {"en": "Together", "ko": "합치면"}, "color": "green", "x": 0.0, "y": 5.0},
-    {"id": "n1_src", "icon": "user", "label": {"en": "Find Kim Minsu", "ko": "김민수를 찾기"}, "color": "gray", "x": -1.0, "y": -1, "w": 3},
-    {"id": "n2_src", "icon": "user", "label": {"en": "Find one student", "ko": "학생 한 명 찾기"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
+    {"id": "n1_src", "label": {"en": "Find Kim Minsu", "ko": "김민수를 찾기"}, "color": "gray", "x": -1.0, "y": -1, "w": 3},
+    {"id": "n2_src", "label": {"en": "Find one student", "ko": "학생 한 명 찾기"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t3", "label": "2701", "color": "orange"},

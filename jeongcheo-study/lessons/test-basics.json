@@ -24,10 +24,10 @@
     {"id": "m2", "icon": "code", "label": {"en": "Module B", "ko": "모듈 B"}, "color": "red", "x": 0.4, "y": -1.2},
     {"id": "m3", "icon": "code", "label": {"en": "Module C", "ko": "모듈 C"}, "color": "gray", "x": 0.4, "y": 4.2},
     {"id": "m4", "icon": "code", "label": {"en": "Module D", "ko": "모듈 D"}, "color": "gray", "x": 3.8, "y": 1.5},
-    {"id": "tc", "icon": "check", "label": {"en": "Test cases", "ko": "테스트 케이스"}, "color": "orange", "x": -2.4, "y": 1.8},
+    {"id": "tc", "label": {"en": "Test cases", "ko": "테스트 케이스"}, "color": "orange", "x": -2.4, "y": 1.8},
     {"id": "ap", "icon": "window", "label": {"en": "App", "ko": "애플리케이션"}, "color": "blue", "x": 2.4, "y": 1.8},
     {"id": "nb", "label": {"en": "No defects", "ko": "결함 없음"}, "color": "green", "x": -3.2, "y": 1.8},
-    {"id": "us", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "us", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "rq", "icon": "file", "label": {"en": "Requirement", "ko": "요구사항"}, "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "n1_src", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n3_src", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "gray", "x": 0.0, "y": -1}

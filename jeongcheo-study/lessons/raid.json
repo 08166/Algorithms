@@ -15,10 +15,10 @@
   ],
   "nodes": [
     {"id": "c", "icon": "chip", "label": {"en": "RAID controller", "ko": "RAID 컨트롤러"}, "color": "gray", "x": -2.6, "y": 1.2},
-    {"id": "d1", "label": {"en": "Disk 1", "ko": "디스크 1"}, "color": "orange", "x": 1.2, "y": 4.65, "w": 3},
-    {"id": "d2", "label": {"en": "Disk 2", "ko": "디스크 2"}, "color": "blue", "x": 1.2, "y": 2.35, "w": 3},
-    {"id": "d3", "label": {"en": "Disk 3", "ko": "디스크 3"}, "color": "green", "x": 1.2, "y": 0.05, "w": 3},
-    {"id": "d4", "label": {"en": "Disk 4", "ko": "디스크 4"}, "color": "purple", "x": 1.2, "y": -2.25, "w": 3}
+    {"id": "d1", "icon": "disk", "label": {"en": "Disk 1", "ko": "디스크 1"}, "color": "orange", "x": 1.2, "y": 4.65, "w": 3},
+    {"id": "d2", "icon": "disk", "label": {"en": "Disk 2", "ko": "디스크 2"}, "color": "blue", "x": 1.2, "y": 2.35, "w": 3},
+    {"id": "d3", "icon": "disk", "label": {"en": "Disk 3", "ko": "디스크 3"}, "color": "green", "x": 1.2, "y": 0.05, "w": 3},
+    {"id": "d4", "icon": "disk", "label": {"en": "Disk 4", "ko": "디스크 4"}, "color": "purple", "x": 1.2, "y": -2.25, "w": 3}
   ],
   "tokens": [
     {"id": "A", "label": "A", "color": "orange"},

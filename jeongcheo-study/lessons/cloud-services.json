@@ -17,12 +17,12 @@
     {"id": "sa", "label": "SaaS", "color": "green", "x": 1.6, "y": 2},
     {"id": "ev", "label": {"en": "Event", "ko": "이벤트"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "fn", "icon": "code", "label": {"en": "Function", "ko": "함수"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "re", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "re", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "a1", "icon": "window", "label": {"en": "App", "ko": "앱"}, "color": "blue", "x": -4.6, "y": -0.2},
-    {"id": "go", "icon": "user", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "orange", "x": -1.8, "y": -0.2},
-    {"id": "hv", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "gray", "x": 1, "y": -0.2},
+    {"id": "go", "icon": "gear", "label": {"en": "Guest OS", "ko": "게스트 OS"}, "color": "orange", "x": -1.8, "y": -0.2},
+    {"id": "hv", "icon": "gear", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "gray", "x": 1, "y": -0.2},
     {"id": "a2", "label": {"en": "Container", "ko": "컨테이너"}, "color": "green", "x": -3, "y": 4.4},
-    {"id": "ho", "icon": "server", "label": {"en": "Host OS", "ko": "호스트 OS"}, "color": "gray", "x": 1, "y": 4.4}
+    {"id": "ho", "icon": "gear", "label": {"en": "Host OS", "ko": "호스트 OS"}, "color": "gray", "x": 1, "y": 4.4}
   ],
   "tokens": [
     {"id": "x", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
@@ -138,6 +138,7 @@
       ],
       "key": {"en": "VM: a whole OS. Container: only what the app needs.", "ko": "가상머신은 OS 전체, 컨테이너는 앱에 필요한 것만"},
       "metrics": {"who": "-", "ex": "Docker"},
+      "zones": [{"label": {"en": "VIRTUAL MACHINE", "ko": "가상 머신"}, "nodes": ["a1", "go"]}],
       "show": ["a1", "go", "hv", "a2", "ho"],
       "flows": [
         {"from": "a1", "to": "go", "color": "blue"},

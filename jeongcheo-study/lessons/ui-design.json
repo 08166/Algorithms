@@ -11,10 +11,10 @@
   "metrics": [{"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}, {"id": "mv", "label": {"en": "Interactive?", "ko": "상호 작용"}}],
   "nodes": [
     {"id": "s1", "label": {"en": "Problem", "ko": "문제 정의"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s2", "icon": "user", "label": {"en": "User model", "ko": "사용자 모델 정의"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s2", "icon": "layers", "label": {"en": "User model", "ko": "사용자 모델 정의"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3", "icon": "gear", "label": {"en": "Task", "ko": "작업 분석"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "s4", "icon": "code", "label": {"en": "Object", "ko": "객체와 기능 정의"}, "color": "purple", "x": -3.2, "y": 1.8},
-    {"id": "s5", "icon": "window", "label": {"en": "UI definition", "ko": "UI 정의"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "s4", "label": {"en": "Object", "ko": "객체와 기능 정의"}, "color": "purple", "x": -3.2, "y": 1.8},
+    {"id": "s5", "label": {"en": "UI definition", "ko": "UI 정의"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "s6", "label": {"en": "Evaluation", "ko": "디자인 평가"}, "color": "red", "x": 3.2, "y": 1.8},
     {"id": "wf", "label": {"en": "Wireframe", "ko": "와이어프레임"}, "color": "gray", "x": -4, "y": 2},
     {"id": "mk", "label": {"en": "Mockup", "ko": "목업"}, "color": "blue", "x": -1.2, "y": 2},
@@ -23,7 +23,7 @@
     {"id": "k1", "label": {"en": "Type 1", "ko": "1류"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "k2", "label": {"en": "Type 2", "ko": "2류"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "k3", "label": {"en": "Type 3", "ko": "3류"}, "color": "purple", "x": 3.2, "y": 1.8},
-    {"id": "n6_src", "icon": "user", "label": {"en": "Person", "ko": "사람"}, "color": "gray", "x": 0.0, "y": -1.2}
+    {"id": "n6_src", "shape": "person", "label": {"en": "Person", "ko": "사람"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "design", "ko": "설계"}, "color": "orange"},

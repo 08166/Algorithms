@@ -37,8 +37,8 @@
     {"id": "n4_v0", "label": "v[0]", "color": "blue", "x": -2.0, "y": 5.6},
     {"id": "n4_v1", "label": "v[1]", "color": "blue", "x": 2.0, "y": 5.6},
     {"id": "n5_t", "label": "t", "color": "gray", "x": 0.4, "y": 8.0},
-    {"id": "n7_g", "icon": "code", "label": {"en": "No object", "ko": "대상 없음"}, "color": "red", "x": -3.2, "y": 5.4},
-    {"id": "n7_o", "icon": "code", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": 0.0, "y": 5.4},
+    {"id": "n7_g", "label": {"en": "No object", "ko": "대상 없음"}, "color": "red", "x": -3.2, "y": 5.4},
+    {"id": "n7_o", "label": {"en": "Object", "ko": "객체"}, "color": "blue", "x": 0.0, "y": 5.4},
     {"id": "n7_z", "label": {"en": "Unknown address", "ko": "모르는 주소"}, "color": "red", "x": 3.2, "y": 5.4}
   ],
   "tokens": [
@@ -126,6 +126,7 @@
       ],
       "key": {"en": "*(p + i) = v[i]", "ko": "*(p + i) = v[i]"},
       "metrics": {"p": "100 → 116", "v": "10 → 50"},
+      "zones": [{"label": {"en": "ARRAY v", "ko": "배열 v"}, "nodes": ["a0", "a1", "a2", "a3", "a4"]}],
       "show": ["a0", "a1", "a2", "a3", "a4"],
       "frames": [
         {"at": {"t": ["a0", 0]}, "notes": {"a0": "*p"}},
@@ -194,6 +195,7 @@
       ],
       "key": {"en": "Pass & to change the original.", "ko": "원본을 바꾸려면 &로 넘긴다"},
       "metrics": {},
+      "zones": [{"label": {"en": "main( )", "ko": "main( )"}, "nodes": ["mx", "my"]}, {"label": {"en": "swap( )", "ko": "swap( )"}, "nodes": ["sa", "sb"]}],
       "show": ["mx", "my", "sa", "sb", "n5_t"],
       "flows": [
         {"from": "sa", "to": "mx", "color": "orange"},
@@ -291,6 +293,7 @@
       ],
       "key": {"en": "Quotient = row, remainder = column", "ko": "몫은 행, 나머지는 열"},
       "metrics": {"p": "m[0]", "v": "5"},
+      "zones": [{"label": {"en": "ROW 0", "ko": "0행"}, "nodes": ["m00", "m01", "m02"]}, {"label": {"en": "ROW 1", "ko": "1행"}, "nodes": ["m10", "m11", "m12"]}],
       "show": ["m00", "m01", "m02", "m10", "m11", "m12"],
       "frames": [
         {"at": {"t": ["m00", 0]}, "notes": {"m00": "p"}},

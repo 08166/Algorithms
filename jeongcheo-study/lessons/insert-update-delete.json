@@ -12,7 +12,7 @@
   "nodes": [
     {"id": "s1a", "label": {"en": "2703, Park", "ko": "2703, 박지훈"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": "INSERT", "color": "purple", "x": 0, "y": 1.8},
-    {"id": "s1c", "icon": "user", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Student", "ko": "학생"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": {"en": "ID", "ko": "학번"}, "color": "green", "x": -3.9, "y": 2},
     {"id": "s2b", "label": {"en": "Course no.", "ko": "과목번호"}, "color": "green", "x": -1.3, "y": 2},
     {"id": "s2c", "label": {"en": "Grade", "ko": "학점"}, "color": "gray", "x": 1.3, "y": 2},
@@ -32,7 +32,7 @@
     {"id": "n2_src", "label": "INSERT", "color": "gray", "x": 0.0, "y": -1},
     {"id": "n4_src", "label": "DELETE 2703", "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n5_src", "label": {"en": "No WHERE", "ko": "WHERE 없음"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n6_front", "icon": "user", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
+    {"id": "n6_front", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
     {"id": "t1", "label": "2703", "color": "orange"},

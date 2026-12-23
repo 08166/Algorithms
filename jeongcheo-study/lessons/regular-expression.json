@@ -9,7 +9,7 @@
   ],
   "metrics": [{"id": "p", "label": {"en": "Pattern", "ko": "패턴"}}, {"id": "m", "label": {"en": "Match", "ko": "일치"}}],
   "nodes": [
-    {"id": "tx", "icon": "file", "label": {"en": "Text", "ko": "문자열"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "tx", "label": {"en": "Text", "ko": "문자열"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "re", "label": {"en": "Pattern", "ko": "패턴"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "ok", "label": {"en": "Match", "ko": "일치한 부분"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "dot", "label": ".", "color": "blue", "x": -5.2, "y": 2},
@@ -29,9 +29,9 @@
     {"id": "e2", "label": "-", "color": "gray", "x": -1.2, "y": 2},
     {"id": "e3", "label": "[0-9]{4}", "color": "green", "x": 1.6, "y": 2},
     {"id": "e4", "label": "[0-9]{4}", "color": "green", "x": 4.4, "y": 2},
-    {"id": "n2_src", "icon": "file", "label": {"en": "Text: abcd", "ko": "글: abcd"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n2_src", "label": {"en": "Text: abcd", "ko": "글: abcd"}, "color": "gray", "x": 0.4, "y": -1},
     {"id": "n3_src", "label": {"en": "Repeats of a", "ko": "a의 반복"}, "color": "gray", "x": 0.4, "y": -1},
-    {"id": "n4_src", "icon": "file", "label": {"en": "Text", "ko": "글"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n4_src", "label": {"en": "Text", "ko": "글"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n5_back", "label": "010-1234-5678", "color": "gray", "x": -4, "y": -1, "w": 9.4},
     {"id": "n5_front", "label": {"en": "Match", "ko": "일치"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],

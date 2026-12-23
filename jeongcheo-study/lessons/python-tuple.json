@@ -72,6 +72,7 @@
       ],
       "key": {"en": "( ): ordered, immutable", "ko": "( )는 순서 있음, 변경 불가"},
       "metrics": {"key": "tuple"},
+      "zones": [{"label": {"en": "ONE TUPLE", "ko": "튜플 하나"}, "nodes": ["a0", "a1", "a2", "a3"]}],
       "show": ["a0", "a1", "a2", "a3", "n1_src"],
       "flows": [
         {"from": "n1_src", "to": "a0", "color": "purple"},
@@ -179,6 +180,7 @@
       ],
       "key": {"en": "0-based index", "ko": "0부터 시작하는 인덱스"},
       "metrics": {"k": "n[i]"},
+      "zones": [{"label": {"en": "TUPLE n", "ko": "튜플 n"}, "nodes": ["d0", "d1", "d2", "d3", "d4"]}],
       "show": ["d0", "d1", "d2", "d3", "d4", "n4_src"],
       "flows": [{"from": "n4_src", "to": "d2", "color": "blue"}, {"from": "n4_src", "to": "d4", "color": "blue"}],
       "frames": [

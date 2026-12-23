@@ -24,7 +24,7 @@
     {"id": "x", "icon": "file", "label": {"en": "External file", "ko": "외부 파일"}, "color": "gray", "x": 0.3, "y": -2},
     {"id": "rec", "icon": "file", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 0.3, "y": -2},
     {"id": "n1_ap", "icon": "code", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": 6.0},
-    {"id": "n8_c1", "icon": "list", "label": {"en": "Data", "ko": "자료"}, "color": "green", "x": -5.5, "y": 2.0},
+    {"id": "n8_c1", "label": {"en": "Data", "ko": "자료"}, "color": "green", "x": -5.5, "y": 2.0},
     {"id": "n8_c2", "label": {"en": "Stamp", "ko": "스탬프"}, "color": "green", "x": -3.3, "y": 2.0},
     {"id": "n8_c3", "label": {"en": "Control", "ko": "제어"}, "color": "blue", "x": -1.1, "y": 2.0},
     {"id": "n8_c4", "label": {"en": "External", "ko": "외부"}, "color": "blue", "x": 1.1, "y": 2.0},

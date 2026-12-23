@@ -26,7 +26,7 @@
     {"id": "s6a", "label": "v1", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "v2", "color": "gray", "x": 0, "y": 1.8},
     {"id": "s6c", "label": "v3", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n2_src", "icon": "lock", "label": {"en": "No locks", "ko": "잠금 없음"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "label": {"en": "No locks", "ko": "잠금 없음"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n4_src", "label": {"en": "Optimistic check", "ko": "낙관적 검사"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
     {"id": "n6_src", "label": {"en": "Cleaner", "ko": "정리 작업"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],

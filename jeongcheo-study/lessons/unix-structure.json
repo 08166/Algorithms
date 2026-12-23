@@ -10,22 +10,22 @@
   ],
   "metrics": [{"id": "term", "label": {"en": "Term", "ko": "용어"}}, {"id": "role", "label": {"en": "Role", "ko": "역할"}}],
   "nodes": [
-    {"id": "user", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": -3.8, "y": 2},
+    {"id": "user", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": -3.8, "y": 2},
     {"id": "ut", "label": {"en": "Utility", "ko": "유틸리티"}, "color": "green", "x": -1.3, "y": 2},
     {"id": "sh", "icon": "window", "label": {"en": "Shell", "ko": "쉘"}, "color": "purple", "x": 1.2, "y": 2},
     {"id": "k", "icon": "gear", "label": {"en": "Kernel", "ko": "커널"}, "color": "orange", "x": 3.7, "y": 2},
     {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": 6, "y": 2},
     {"id": "boot", "label": {"en": "Boot block", "ko": "부트 블록"}, "color": "gray", "x": -3.8, "y": 2},
     {"id": "sup", "label": {"en": "Super block", "ko": "슈퍼 블록"}, "color": "purple", "x": -1.2, "y": 2},
-    {"id": "ino", "icon": "server", "label": {"en": "I-node block", "ko": "i-node 블록"}, "color": "orange", "x": 1.4, "y": 2},
-    {"id": "dat", "icon": "list", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 4, "y": 2},
-    {"id": "c1", "label": "CPU 1", "color": "blue", "x": 2, "y": -1},
-    {"id": "c2", "label": "CPU 2", "color": "blue", "x": 4.5, "y": 1.5},
+    {"id": "ino", "label": {"en": "I-node block", "ko": "i-node 블록"}, "color": "orange", "x": 1.4, "y": 2},
+    {"id": "dat", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 4, "y": 2},
+    {"id": "c1", "icon": "chip", "label": "CPU 1", "color": "blue", "x": 2, "y": -1},
+    {"id": "c2", "icon": "chip", "label": "CPU 2", "color": "blue", "x": 4.5, "y": 1.5},
     {"id": "mem", "icon": "memory", "label": {"en": "Memory", "ko": "주기억장치"}, "color": "green", "x": -2.5, "y": 1.5, "w": 3},
     {"id": "s5_boot", "label": {"en": "Boot block", "ko": "부트 블록"}, "color": "gray", "x": -3.9, "y": 2},
     {"id": "s5_sup", "label": {"en": "Super block", "ko": "슈퍼 블록"}, "color": "purple", "x": -1.3, "y": 2},
-    {"id": "s5_ino", "icon": "server", "label": {"en": "I-node block", "ko": "i-node 블록"}, "color": "orange", "x": 1.3, "y": 2},
-    {"id": "s5_dat", "icon": "list", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 3.9, "y": 2}
+    {"id": "s5_ino", "label": {"en": "I-node block", "ko": "i-node 블록"}, "color": "orange", "x": 1.3, "y": 2},
+    {"id": "s5_dat", "label": {"en": "Data block", "ko": "데이터 블록"}, "color": "green", "x": 3.9, "y": 2}
   ],
   "tokens": [
     {"id": "c", "label": "cat a.c", "color": "purple"},
@@ -62,6 +62,7 @@
       ],
       "key": {"en": "UNIX is an open system: its source code was made available.", "ko": "UNIX는 소스가 공개된 개방형 시스템이다."},
       "metrics": {},
+      "zones": [{"label": {"en": "UNIX", "ko": "유닉스"}, "nodes": ["ut", "sh", "k"]}],
       "show": ["user", "ut", "sh", "k", "hw"],
       "flows": [
         {"from": "user", "to": "ut", "color": "gray"},
@@ -124,6 +125,7 @@
         }
       ],
       "metrics": {"term": {"en": "Shell", "ko": "쉘"}, "role": {"en": "Command interpreter", "ko": "명령어 해석기"}},
+      "zones": [{"label": {"en": "UNIX", "ko": "유닉스"}, "nodes": ["ut", "sh", "k"]}],
       "show": ["user", "ut", "sh", "k", "hw"],
       "flows": [
         {"from": "user", "to": "ut", "color": "gray"},
@@ -158,6 +160,7 @@
         "ko": "쉘은 프로그래밍 기능도 제공한다. 명령어를 모은 파일을 쉘 스크립트라고 한다."
       },
       "metrics": {"term": "sh, csh, ksh, bash, zsh"},
+      "zones": [{"label": {"en": "UNIX", "ko": "유닉스"}, "nodes": ["ut", "sh", "k"]}],
       "show": ["user", "ut", "sh", "k", "hw"],
       "flows": [
         {"from": "user", "to": "ut", "color": "gray"},
@@ -188,6 +191,7 @@
         {"en": "Data block :: the actual contents of files.", "ko": "데이터 블록 :: 실제 파일 데이터"}
       ],
       "metrics": {},
+      "zones": [{"label": {"en": "FILE SYSTEM", "ko": "파일 시스템"}, "nodes": ["s5_boot", "s5_sup", "s5_ino", "s5_dat"]}],
       "show": ["s5_boot", "s5_sup", "s5_ino", "s5_dat"],
       "flows": [
         {"from": "s5_boot", "to": "s5_sup", "color": "purple"},
@@ -242,6 +246,7 @@
         "ko": "파일 이름은 i-node에 없다. 디렉터리가 이름과 i-node 번호를 연결한다."
       },
       "metrics": {"term": "i-node 7", "role": {"en": "owner, size, addresses", "ko": "소유자, 크기, 주소"}},
+      "zones": [{"label": {"en": "FILE SYSTEM", "ko": "파일 시스템"}, "nodes": ["boot", "sup", "ino", "dat"]}],
       "show": ["boot", "sup", "ino", "dat"],
       "flows": [{"from": "ino", "to": "dat", "color": "orange"}],
       "frames": [
@@ -262,6 +267,7 @@
         }
       ],
       "metrics": {},
+      "zones": [{"label": {"en": "UNIX", "ko": "유닉스"}, "nodes": ["ut", "sh", "k"]}],
       "show": ["user", "ut", "sh", "k", "hw"],
       "flows": [
         {"from": "user", "to": "ut", "color": "gray"},

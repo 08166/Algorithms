@@ -22,7 +22,7 @@
     {"id": "s4b", "label": "WHERE", "color": "orange", "x": -2.4, "y": 2},
     {"id": "s4c", "label": "GROUP BY", "color": "purple", "x": 0.4, "y": 2},
     {"id": "s4d", "label": "HAVING", "color": "red", "x": 3.2, "y": 2},
-    {"id": "s4e", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 6, "y": 2},
+    {"id": "s4e", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 6, "y": 2},
     {"id": "s5a", "label": "WHERE", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "GROUP BY", "color": "purple", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "HAVING", "color": "red", "x": 3.2, "y": 1.8},

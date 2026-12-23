@@ -21,7 +21,7 @@
     {"id": "c2", "label": "(byte)", "color": "orange", "x": 0, "y": 1.8},
     {"id": "c3", "label": "byte 44", "color": "red", "x": 3.2, "y": 1.8},
     {"id": "u1", "label": "Phone p", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "u2", "icon": "code", "label": {"en": "Phone object", "ko": "Phone 객체"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "u2", "label": {"en": "Phone object", "ko": "Phone 객체"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "u3", "label": "Device d", "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "v0", "label": "Device d", "color": "purple", "x": 0, "y": 0},
     {"id": "v1", "label": "d.on()", "color": "green", "x": 0.5, "y": 3.5},

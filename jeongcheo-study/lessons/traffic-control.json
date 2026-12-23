@@ -17,11 +17,11 @@
     {"id": "p", "label": {"en": "Protects", "ko": "보호 대상"}}
   ],
   "nodes": [
-    {"id": "s", "icon": "user", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -4, "y": 1.5, "w": 4},
     {"id": "n", "icon": "server", "label": {"en": "Switch", "ko": "교환기"}, "color": "gray", "x": 0.9, "y": 1.5},
-    {"id": "r", "icon": "user", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 3},
-    {"id": "h1", "label": {"en": "Host 1", "ko": "호스트 1"}, "color": "orange", "x": -3.5, "y": -0.5},
-    {"id": "h2", "label": {"en": "Host 2", "ko": "호스트 2"}, "color": "orange", "x": -3.5, "y": 3.5},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 2.7, "y": 1.5, "w": 3},
+    {"id": "h1", "icon": "server", "label": {"en": "Host 1", "ko": "호스트 1"}, "color": "orange", "x": -3.5, "y": -0.5},
+    {"id": "h2", "icon": "server", "label": {"en": "Host 2", "ko": "호스트 2"}, "color": "orange", "x": -3.5, "y": 3.5},
     {"id": "x", "icon": "memory", "label": {"en": "Switch buffer", "ko": "교환기 버퍼"}, "color": "gray", "x": -1, "y": 1.5, "w": 3},
     {"id": "d", "label": {"en": "Destination", "ko": "목적지"}, "color": "blue", "x": 4, "y": 1.5},
     {"id": "n1", "icon": "memory", "label": {"en": "Node A buffer", "ko": "노드 A 버퍼"}, "color": "orange", "x": -2.5, "y": 0.5, "w": 3},

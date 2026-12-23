@@ -34,8 +34,8 @@
     {"id": "t2", "label": "14 << 1", "color": "green", "x": -1.2, "y": 2},
     {"id": "t3", "label": "28 > 20", "color": "purple", "x": 1.6, "y": 2},
     {"id": "t4", "label": "r = 1", "color": "red", "x": 4.4, "y": 2},
-    {"id": "n3_front", "icon": "list", "label": {"en": "Order of evaluation", "ko": "계산 순서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
-    {"id": "n4_front", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
+    {"id": "n3_front", "label": {"en": "Order of evaluation", "ko": "계산 순서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {"id": "n4_front", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": -4, "y": 5, "w": 9.4}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "calculate", "ko": "계산"}, "color": "orange"},

@@ -34,7 +34,7 @@
     {"id": "s6d", "label": "<td>", "color": "green", "x": 4.4, "y": 2},
     {"id": "n1_front", "icon": "window", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
     {"id": "n2_front", "icon": "window", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
-    {"id": "n3_front", "icon": "window", "label": {"en": "Screen reader", "ko": "화면 낭독기"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n3_front", "label": {"en": "Screen reader", "ko": "화면 낭독기"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n4_front", "icon": "globe", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [

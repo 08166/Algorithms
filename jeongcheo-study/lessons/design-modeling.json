@@ -17,12 +17,12 @@
     {"id": "fan", "label": {"en": "Fan-in / Fan-out", "ko": "팬인 / 팬아웃"}}
   ],
   "nodes": [
-    {"id": "req", "icon": "layers", "label": {"en": "Analysis", "ko": "요구 분석"}, "color": "orange", "x": -3.2, "y": 3.6},
+    {"id": "req", "label": {"en": "Analysis", "ko": "요구 분석"}, "color": "orange", "x": -3.2, "y": 3.6},
     {"id": "hi", "label": {"en": "High-level", "ko": "상위 설계"}, "color": "blue", "x": -0.6, "y": 3.6},
     {"id": "lo", "label": {"en": "Low-level", "ko": "하위 설계"}, "color": "purple", "x": 2, "y": 3.6},
     {"id": "imp", "label": {"en": "Coding", "ko": "구현"}, "color": "green", "x": 4.6, "y": 3.6},
     {"id": "tst", "label": {"en": "Testing", "ko": "테스트"}, "color": "gray", "x": 7.2, "y": 3.6},
-    {"id": "st", "icon": "layers", "label": {"en": "Structure", "ko": "구조 모델"}, "color": "blue", "x": -1, "y": 5},
+    {"id": "st", "label": {"en": "Structure", "ko": "구조 모델"}, "color": "blue", "x": -1, "y": 5},
     {"id": "bh", "label": {"en": "Behavior", "ko": "행위 모델"}, "color": "orange", "x": 4.5, "y": 5},
     {"id": "sys", "icon": "gear", "label": {"en": "System", "ko": "시스템"}, "color": "purple", "x": 1.5, "y": 1.5},
     {"id": "a", "label": "A", "color": "orange", "x": 0, "y": 0},
@@ -33,10 +33,10 @@
     {"id": "f", "label": "F", "color": "purple", "x": 4.3, "y": 4.3},
     {"id": "g", "label": "G", "color": "green", "x": 5.3, "y": 8.3},
     {"id": "h", "label": "H", "color": "green", "x": 8.3, "y": 5.3},
-    {"id": "n8_q", "icon": "list", "label": {"en": "Order", "ko": "주문 업무"}, "color": "gray", "x": 0.0, "y": -1.0},
+    {"id": "n8_q", "label": {"en": "Order", "ko": "주문 업무"}, "color": "gray", "x": 0.0, "y": -1.0},
     {"id": "n8_a", "label": {"en": "Structured", "ko": "구조적"}, "color": "blue", "x": -3.4, "y": 2.0},
-    {"id": "n8_b", "icon": "list", "label": {"en": "Data", "ko": "자료 중심"}, "color": "orange", "x": 0.0, "y": 2.0},
-    {"id": "n8_c", "icon": "code", "label": {"en": "Objects", "ko": "객체지향"}, "color": "green", "x": 3.4, "y": 2.0}
+    {"id": "n8_b", "label": {"en": "Data", "ko": "자료 중심"}, "color": "orange", "x": 0.0, "y": 2.0},
+    {"id": "n8_c", "label": {"en": "Objects", "ko": "객체지향"}, "color": "green", "x": 3.4, "y": 2.0}
   ],
   "tokens": [
     {"id": "m", "label": {"en": "What", "ko": "무엇을"}, "color": "orange"},

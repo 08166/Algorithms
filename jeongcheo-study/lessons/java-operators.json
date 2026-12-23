@@ -34,7 +34,7 @@
     {"id": "e5", "label": "&&", "color": "green", "x": 6, "y": 2},
     {"id": "n4_l", "label": {"en": "Left: false", "ko": "왼쪽: false"}, "color": "blue", "x": -2.6, "y": -1.0},
     {"id": "n4_r", "label": {"en": "Right", "ko": "오른쪽"}, "color": "gray", "x": 2.6, "y": -1.0},
-    {"id": "n5_j", "icon": "code", "label": "Java", "color": "orange", "x": -2.4, "y": 6.4},
+    {"id": "n5_j", "label": "Java", "color": "orange", "x": -2.4, "y": 6.4},
     {"id": "n5_c", "label": "C", "color": "blue", "x": 2.4, "y": 6.4}
   ],
   "tokens": [

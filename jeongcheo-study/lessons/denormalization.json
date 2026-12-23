@@ -9,9 +9,9 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "icon": "list", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": -3.4, "y": 0},
+    {"id": "s1a", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": -3.4, "y": 0},
     {"id": "s1b", "label": {"en": "Join", "ko": "조인"}, "color": "purple", "x": 0, "y": 0},
-    {"id": "s1c", "icon": "user", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": 0, "y": -3.4},
+    {"id": "s1c", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": 0, "y": -3.4},
     {"id": "s1d", "label": {"en": "Slow", "ko": "느린 조회"}, "color": "red", "x": 3.4, "y": 0},
     {"id": "s2a", "icon": "table", "label": {"en": "Table", "ko": "테이블"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s2b", "label": {"en": "Column", "ko": "컬럼"}, "color": "orange", "x": 0, "y": 1.8},

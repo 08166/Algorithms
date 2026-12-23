@@ -17,7 +17,7 @@
     {"id": "rule", "label": {"en": "Point", "ko": "요점"}}
   ],
   "nodes": [
-    {"id": "s1", "icon": "list", "label": {"en": "Orders", "ko": "주문"}, "color": "blue", "x": -3, "y": 1.5},
+    {"id": "s1", "label": {"en": "Orders", "ko": "주문"}, "color": "blue", "x": -3, "y": 1.5},
     {"id": "s2", "label": {"en": "Billing", "ko": "결제"}, "color": "blue", "x": -0.2, "y": 4.3},
     {"id": "s3", "label": {"en": "Shipping", "ko": "배송"}, "color": "blue", "x": 3.5, "y": 3},
     {"id": "cm", "icon": "code", "label": {"en": "Common module", "ko": "공통 모듈"}, "color": "green", "x": 0.5, "y": -0.5},

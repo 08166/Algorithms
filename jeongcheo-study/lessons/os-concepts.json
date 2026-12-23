@@ -19,10 +19,10 @@
   "nodes": [
     {"id": "hw", "label": {"en": "Hardware", "ko": "하드웨어"}, "color": "gray", "x": -3.5, "y": 2},
     {"id": "os", "icon": "gear", "label": {"en": "Operating system", "ko": "운영체제"}, "color": "orange", "x": -0.5, "y": 2},
-    {"id": "hyp1", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "purple", "x": -0.5, "y": 2},
-    {"id": "hyp2", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "purple", "x": 2, "y": 2},
+    {"id": "hyp1", "icon": "gear", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "purple", "x": -0.5, "y": 2},
+    {"id": "hyp2", "icon": "gear", "label": {"en": "Hypervisor", "ko": "하이퍼바이저"}, "color": "purple", "x": 2, "y": 2},
     {"id": "app", "icon": "window", "label": {"en": "Application", "ko": "응용 프로그램"}, "color": "blue", "x": 2.5, "y": 2},
-    {"id": "user", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 5.5, "y": 2},
+    {"id": "user", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 5.5, "y": 2},
     {"id": "vm1", "label": {"en": "VM 1", "ko": "가상 머신 1"}, "color": "blue", "x": 4, "y": -1},
     {"id": "vm2", "label": {"en": "VM 2", "ko": "가상 머신 2"}, "color": "green", "x": 4, "y": 3.5}
   ],
@@ -58,6 +58,7 @@
         "ko": "운영체제는 컴퓨터를 사용하기 위한 인터페이스를 제공하고 자원을 관리한다."
       },
       "metrics": {},
+      "zones": [{"label": {"en": "COMPUTER", "ko": "컴퓨터"}, "nodes": ["hw", "os", "app"]}],
       "show": ["hw", "os", "app", "user"],
       "flows": [
         {"from": "user", "to": "app", "color": "gray"},
@@ -174,6 +175,7 @@
         }
       ],
       "metrics": {},
+      "zones": [{"label": {"en": "COMPUTER", "ko": "컴퓨터"}, "nodes": ["hw", "os", "app"]}],
       "show": ["hw", "os", "app", "user"],
       "flows": [
         {"from": "user", "to": "app", "color": "gray"},
@@ -215,6 +217,7 @@
         "ko": "처리 능력, 신뢰도, 사용 가능도는 높을수록 좋고 반환 시간만 짧을수록 좋다."
       },
       "metrics": {},
+      "zones": [{"label": {"en": "COMPUTER", "ko": "컴퓨터"}, "nodes": ["hw", "os", "app"]}],
       "show": ["hw", "os", "app", "user"],
       "flows": [
         {"from": "user", "to": "app", "color": "gray"},
@@ -243,6 +246,7 @@
         }
       ],
       "metrics": {},
+      "zones": [{"label": {"en": "COMPUTER", "ko": "컴퓨터"}, "nodes": ["hw", "os", "app"]}],
       "show": ["hw", "os", "app", "user"],
       "flows": [
         {"from": "user", "to": "app", "color": "gray"},

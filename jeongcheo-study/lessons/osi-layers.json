@@ -9,21 +9,21 @@
   ],
   "metrics": [{"id": "layer", "label": {"en": "Layer", "ko": "계층"}}, {"id": "pdu", "label": {"en": "PDU", "ko": "데이터 단위"}}],
   "nodes": [
-    {"id": "s", "icon": "user", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -2.5, "y": 1, "w": 5},
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -2.5, "y": 1, "w": 5},
     {"id": "r", "icon": "server", "label": {"en": "Router", "ko": "라우터"}, "color": "gray", "x": 4, "y": 1},
-    {"id": "d", "icon": "user", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "green", "x": 2, "y": 3.5, "w": 5},
-    {"id": "n1_l7", "label": {"en": "7 Application", "ko": "7 응용"}, "color": "orange", "x": -6.6, "y": 2.0},
+    {"id": "d", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "green", "x": 2, "y": 3.5, "w": 5},
+    {"id": "n1_l7", "icon": "window", "label": {"en": "7 Application", "ko": "7 응용"}, "color": "orange", "x": -6.6, "y": 2.0},
     {"id": "n1_l6", "label": {"en": "6 Presentation", "ko": "6 표현"}, "color": "orange", "x": -4.4, "y": 2.0},
     {"id": "n1_l5", "label": {"en": "5 Session", "ko": "5 세션"}, "color": "orange", "x": -2.2, "y": 2.0},
     {"id": "n1_l4", "label": {"en": "4 Transport", "ko": "4 전송"}, "color": "green", "x": 0.0, "y": 2.0},
-    {"id": "n1_l3", "label": {"en": "3 Network", "ko": "3 네트워크"}, "color": "blue", "x": 2.2, "y": 2.0},
+    {"id": "n1_l3", "icon": "globe", "label": {"en": "3 Network", "ko": "3 네트워크"}, "color": "blue", "x": 2.2, "y": 2.0},
     {"id": "n1_l2", "label": {"en": "2 Data Link", "ko": "2 데이터 링크"}, "color": "blue", "x": 4.4, "y": 2.0},
     {"id": "n1_l1", "label": {"en": "1 Physical", "ko": "1 물리"}, "color": "purple", "x": 6.6, "y": 2.0},
-    {"id": "n9_a", "icon": "user", "label": {"en": "Sender", "ko": "송신 측"}, "color": "gray", "x": -4.5, "y": 0.0},
+    {"id": "n9_a", "label": {"en": "Sender", "ko": "송신 측"}, "color": "gray", "x": -4.5, "y": 0.0},
     {"id": "n9_s", "label": {"en": "Syntax", "ko": "구문"}, "color": "blue", "x": 0.0, "y": -2.6},
     {"id": "n9_m", "label": {"en": "Semantics", "ko": "의미"}, "color": "green", "x": 0.0, "y": 0.0},
     {"id": "n9_t", "label": {"en": "Timing", "ko": "타이밍"}, "color": "orange", "x": 0.0, "y": 2.6},
-    {"id": "n9_b", "icon": "user", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "gray", "x": 4.5, "y": 0.0}
+    {"id": "n9_b", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "gray", "x": 4.5, "y": 0.0}
   ],
   "tokens": [
     {"id": "h2", "label": "H2", "color": "purple"},

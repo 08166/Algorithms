@@ -11,7 +11,7 @@
   "nodes": [
     {"id": "s1a", "label": "score = 95", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": "score >= 90", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s1c", "icon": "gear", "label": {"en": "Run block", "ko": "블록 실행"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s1c", "label": {"en": "Run block", "ko": "블록 실행"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "score >= 90", "color": "orange", "x": 0, "y": 0},
     {"id": "s2b", "label": {"en": "Block", "ko": "블록"}, "color": "gray", "x": 3.4, "y": 0},
     {"id": "s2c", "label": {"en": "Next", "ko": "다음 문장"}, "color": "green", "x": 0, "y": 3.4},
@@ -25,7 +25,7 @@
     {"id": "s5a", "label": {"en": ">= 70 first", "ko": ">= 70 먼저"}, "color": "red", "x": -2.4, "y": 1.8},
     {"id": "s5b", "label": {"en": ">= 90 first", "ko": ">= 90 먼저"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s6a", "label": "C", "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "s6b", "icon": "code", "label": "Java", "color": "orange", "x": 0, "y": 1.8},
+    {"id": "s6b", "label": "Java", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s6c", "icon": "code", "label": "Python", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "n5_src", "label": "score = 95", "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n6_src", "label": "a > b ?", "color": "gray", "x": 0.0, "y": -1.2}

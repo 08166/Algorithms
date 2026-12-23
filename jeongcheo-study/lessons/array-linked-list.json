@@ -29,7 +29,7 @@
     {"id": "s5c", "label": "B", "color": "blue", "x": 3.2, "y": 1.8},
     {"id": "s6a", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s6b", "icon": "list", "label": {"en": "Linked list", "ko": "연결 리스트"}, "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "n1_src", "icon": "list", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n1_src", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n3_src", "icon": "table", "label": {"en": "Index", "ko": "인덱스"}, "color": "gray", "x": 0.0, "y": -1},
     {"id": "n6_src", "label": {"en": "1,000 items", "ko": "자료 1,000개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
@@ -133,6 +133,7 @@
       ],
       "key": {"en": "a[2] at once", "ko": "a[2]에 바로 접근"},
       "metrics": {"key": {"en": "Index", "ko": "인덱스"}},
+      "zones": [{"label": {"en": "CONTIGUOUS MEMORY", "ko": "연속된 기억 공간"}, "nodes": ["s3a", "s3b", "s3c", "s3d"]}],
       "show": ["s3a", "s3b", "s3c", "s3d", "n3_src"],
       "flows": [{"from": "n3_src", "to": "s3c", "color": "green"}, {"from": "n3_src", "to": "s3a", "color": "blue"}],
       "frames": [

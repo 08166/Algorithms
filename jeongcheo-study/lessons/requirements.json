@@ -14,14 +14,14 @@
     {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
   ],
   "nodes": [
-    {"id": "cu", "icon": "user", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "cu", "shape": "person", "label": {"en": "Customer", "ko": "고객"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "bl", "label": {"en": "Baseline", "ko": "베이스라인"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "dv", "icon": "user", "label": {"en": "Developer", "ko": "개발자"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "dv", "shape": "person", "label": {"en": "Developer", "ko": "개발자"}, "color": "blue", "x": 3.2, "y": 1.8},
     {"id": "rq", "icon": "file", "label": {"en": "Requirements", "ko": "요구사항"}, "color": "purple", "x": 1, "y": -1.5},
     {"id": "fn", "label": {"en": "Functional", "ko": "기능적"}, "color": "blue", "x": -2, "y": 2.5},
     {"id": "nf", "label": {"en": "Non-functional", "ko": "비기능적"}, "color": "orange", "x": 4, "y": 2.5},
-    {"id": "ur", "icon": "user", "label": {"en": "User req.", "ko": "사용자 요구"}, "color": "green", "x": -2.4, "y": 1.8},
-    {"id": "sr", "icon": "gear", "label": {"en": "System req.", "ko": "시스템 요구"}, "color": "blue", "x": 2.4, "y": 1.8},
+    {"id": "ur", "label": {"en": "User req.", "ko": "사용자 요구"}, "color": "green", "x": -2.4, "y": 1.8},
+    {"id": "sr", "label": {"en": "System req.", "ko": "시스템 요구"}, "color": "blue", "x": 2.4, "y": 1.8},
     {"id": "e", "label": {"en": "Elicit", "ko": "도출"}, "color": "green", "x": -4, "y": 2},
     {"id": "a", "label": {"en": "Analyze", "ko": "분석"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "s", "label": {"en": "Specify", "ko": "명세"}, "color": "purple", "x": 1.6, "y": 2},

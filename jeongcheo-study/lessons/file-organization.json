@@ -26,7 +26,7 @@
     {"id": "s5a", "icon": "table", "label": {"en": "Index", "ko": "인덱스"}, "color": "purple", "x": 0, "y": 0},
     {"id": "s5b", "label": {"en": "Block 1", "ko": "블록 1"}, "color": "green", "x": 3.4, "y": 0},
     {"id": "s5c", "label": {"en": "Block 2", "ko": "블록 2"}, "color": "orange", "x": 0, "y": 3.4},
-    {"id": "s6a", "icon": "list", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 0, "y": 0},
+    {"id": "s6a", "label": {"en": "Data", "ko": "데이터"}, "color": "green", "x": 0, "y": 0},
     {"id": "s6b", "label": {"en": "Name", "ko": "이름"}, "color": "blue", "x": 3.4, "y": 0},
     {"id": "s6c", "label": {"en": "Address", "ko": "주소"}, "color": "orange", "x": 0, "y": 3.4},
     {"id": "s6d", "label": {"en": "Phone", "ko": "전화번호"}, "color": "purple", "x": 0, "y": -3.4},
@@ -101,6 +101,7 @@
       ],
       "key": {"en": "Payroll: from the first to the last", "ko": "급여 처리: 처음부터 끝까지"},
       "metrics": {"key": {"en": "Sequential", "ko": "순차"}},
+      "zones": [{"label": {"en": "SEQUENTIAL FILE", "ko": "순차 파일"}, "nodes": ["s2a", "s2b", "s2c", "s2d"]}],
       "show": ["s2a", "s2b", "s2c", "s2d"],
       "flows": [
         {"from": "s2a", "to": "s2b", "color": "blue"},

@@ -17,7 +17,7 @@
     {"id": "s2b", "label": "D", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s2c", "label": "C", "color": "blue", "x": 1.6, "y": 2},
     {"id": "s2d", "label": "B", "color": "green", "x": 4.4, "y": 2},
-    {"id": "s3a", "label": {"en": "Document 1", "ko": "문서 1"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s3a", "icon": "file", "label": {"en": "Document 1", "ko": "문서 1"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "icon": "memory", "label": {"en": "Queue", "ko": "대기열"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s3c", "label": {"en": "Printer", "ko": "프린터"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": "[1]", "color": "blue", "x": -4, "y": 2},
@@ -30,7 +30,7 @@
     {"id": "n4_q", "label": {"en": "Deque", "ko": "데크"}, "color": "green", "x": -1.5, "y": 2.0, "w": 3},
     {"id": "n4_f", "label": "Front", "color": "blue", "x": -4.0, "y": 2.0},
     {"id": "n4_r", "label": "Rear", "color": "orange", "x": 4.0, "y": 2.0},
-    {"id": "n6_src", "icon": "code", "label": {"en": "A, B, C go in", "ko": "A, B, C 넣기"}, "color": "gray", "x": 0.0, "y": -1.2}
+    {"id": "n6_src", "label": {"en": "A, B, C go in", "ko": "A, B, C 넣기"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "out", "ko": "나가기"}, "color": "orange"},

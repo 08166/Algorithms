@@ -25,7 +25,7 @@
     {"id": "s4d", "icon": "memory", "label": {"en": "Heap", "ko": "힙"}, "color": "red", "x": 3.9, "y": 2},
     {"id": "s5a", "label": "n²", "color": "red", "x": -2.4, "y": 1.8},
     {"id": "s5b", "icon": "file", "label": "n log n", "color": "green", "x": 2.4, "y": 1.8},
-    {"id": "n2_src", "icon": "list", "label": {"en": "Data to sort", "ko": "정렬할 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "label": {"en": "Data to sort", "ko": "정렬할 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n3_src", "label": "4 3 1 2", "color": "gray", "x": 0.0, "y": -1},
     {"id": "n4_src", "label": "3, A1, A2", "color": "gray", "x": 0.0, "y": -1},
     {"id": "n5_src", "label": {"en": "1,000 items", "ko": "1,000개"}, "color": "gray", "x": 0.0, "y": -1.2}

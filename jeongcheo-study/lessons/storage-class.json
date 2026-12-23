@@ -15,10 +15,10 @@
     {"id": "sk", "icon": "memory", "label": {"en": "Stack", "ko": "스택"}, "color": "gray", "x": 3.2, "y": 1.8},
     {"id": "sf", "label": "count()", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "sn", "label": "static n", "color": "green", "x": 0, "y": 1.8},
-    {"id": "da", "icon": "list", "label": {"en": "Data area", "ko": "데이터 영역"}, "color": "gray", "x": 3.2, "y": 1.8},
-    {"id": "fa", "icon": "code", "label": "a.c", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "da", "label": {"en": "Data area", "ko": "데이터 영역"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "fa", "label": "a.c", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "ex", "label": "int total", "color": "green", "x": 0, "y": 1.8},
-    {"id": "fb", "icon": "code", "label": "b.c", "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "fb", "label": "b.c", "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "cp", "icon": "chip", "label": "CPU", "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "rg", "icon": "chip", "label": {"en": "Register", "ko": "레지스터"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "mm", "icon": "memory", "label": {"en": "Memory", "ko": "메모리"}, "color": "gray", "x": -3.2, "y": 5},
@@ -26,7 +26,7 @@
     {"id": "r2", "label": "static", "color": "green", "x": 1.3, "y": 2},
     {"id": "r3", "label": "extern", "color": "blue", "x": 3.9, "y": 2},
     {"id": "r4", "icon": "chip", "label": "register", "color": "red", "x": -1.3, "y": 2},
-    {"id": "n5_src", "icon": "code", "label": {"en": "Call the function twice", "ko": "함수를 두 번 호출"}, "color": "gray", "x": -1.5, "y": -1, "w": 4}
+    {"id": "n5_src", "label": {"en": "Call the function twice", "ko": "함수를 두 번 호출"}, "color": "gray", "x": -1.5, "y": -1, "w": 4}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "blue"},

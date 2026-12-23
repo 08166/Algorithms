@@ -25,8 +25,8 @@
     {"id": "s5b", "label": "T2", "color": "blue", "x": 2.4, "y": 1.8},
     {"id": "s6a", "label": {"en": "Serializable", "ko": "직렬성"}, "color": "green", "x": -2.4, "y": 1.8},
     {"id": "s6b", "label": {"en": "Deadlock", "ko": "교착상태"}, "color": "red", "x": 2.4, "y": 1.8},
-    {"id": "n2_src", "label": {"en": "2 users", "ko": "사용자 2명"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n3_src", "icon": "list", "label": {"en": "Data A", "ko": "데이터 A"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "shape": "people", "label": {"en": "2 users", "ko": "사용자 2명"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Data A", "ko": "데이터 A"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n6_src", "label": "2PL", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

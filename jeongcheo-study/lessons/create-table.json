@@ -32,12 +32,12 @@
     {"id": "s7a", "label": "3 <> 1", "color": "blue", "x": -4, "y": 2},
     {"id": "s7b", "label": "3 <> 2", "color": "blue", "x": -1.2, "y": 2},
     {"id": "s7c", "label": "3 <> NULL", "color": "red", "x": 1.6, "y": 2},
-    {"id": "s7d", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": 4.4, "y": 2},
+    {"id": "s7d", "label": {"en": "Result", "ko": "결과"}, "color": "gray", "x": 4.4, "y": 2},
     {"id": "n1_src", "icon": "code", "label": "SQL", "color": "gray", "x": 0.0, "y": -1},
     {"id": "n2_src", "label": "INSERT", "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n3_src", "label": "INSERT", "color": "gray", "x": 0.0, "y": -1},
     {"id": "n5_src", "label": "IN ('T', 'F')?", "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
-    {"id": "n6_src", "icon": "user", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1.2}
+    {"id": "n6_src", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},

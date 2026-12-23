@@ -11,8 +11,8 @@
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
     {"id": "s1a", "label": "style.css", "color": "green", "x": 0, "y": 0},
-    {"id": "s1b", "label": {"en": "Page 1", "ko": "페이지 1"}, "color": "blue", "x": 3.4, "y": 0},
-    {"id": "s1c", "label": {"en": "Page 2", "ko": "페이지 2"}, "color": "blue", "x": 0, "y": 3.4},
+    {"id": "s1b", "icon": "file", "label": {"en": "Page 1", "ko": "페이지 1"}, "color": "blue", "x": 3.4, "y": 0},
+    {"id": "s1c", "icon": "file", "label": {"en": "Page 2", "ko": "페이지 2"}, "color": "blue", "x": 0, "y": 3.4},
     {"id": "s2a", "label": "p", "color": "blue", "x": -2.6, "y": 2},
     {"id": "s2b", "label": "color", "color": "orange", "x": 0.0, "y": 2},
     {"id": "s2c", "label": "red", "color": "red", "x": 2.6, "y": 2},
@@ -27,11 +27,11 @@
     {"id": "s5a", "label": "!important", "color": "red", "x": -5.2, "y": 2},
     {"id": "s5b", "label": {"en": "Inline", "ko": "인라인"}, "color": "orange", "x": -2.4, "y": 2},
     {"id": "s5c", "label": "#id", "color": "purple", "x": 0.4, "y": 2},
-    {"id": "s5d", "icon": "code", "label": ".class", "color": "green", "x": 3.2, "y": 2},
+    {"id": "s5d", "label": ".class", "color": "green", "x": 3.2, "y": 2},
     {"id": "s5e", "label": {"en": "tag", "ko": "태그"}, "color": "gray", "x": 6, "y": 2},
     {"id": "n2_h", "label": "<p>Hi</p>", "color": "gray", "x": 5.4, "y": 2.0},
-    {"id": "n3_front", "icon": "window", "label": {"en": "Page elements", "ko": "페이지 요소"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
-    {"id": "n5_back", "icon": "file", "label": {"en": "Text color", "ko": "글자 색"}, "color": "gray", "x": -5.2, "y": -1, "w": 12.2}
+    {"id": "n3_front", "label": {"en": "Page elements", "ko": "페이지 요소"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n5_back", "label": {"en": "Text color", "ko": "글자 색"}, "color": "gray", "x": -5.2, "y": -1, "w": 12.2}
   ],
   "tokens": [
     {"id": "t2_1", "label": "p", "color": "orange"},

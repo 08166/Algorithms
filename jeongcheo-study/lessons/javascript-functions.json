@@ -10,7 +10,7 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "icon": "server", "label": "if, switch", "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s1a", "label": "if, switch", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s1b", "label": "for, while", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s1c", "label": "do~while", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": "(3, 4)", "color": "blue", "x": -3.2, "y": 1.8},

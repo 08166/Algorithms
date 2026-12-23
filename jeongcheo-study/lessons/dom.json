@@ -22,7 +22,7 @@
     {"id": "s3a", "icon": "file", "label": {"en": "Document", "ko": "문서"}, "color": "purple", "x": -3.9, "y": 2},
     {"id": "s3b", "label": {"en": "Element", "ko": "요소"}, "color": "blue", "x": -1.3, "y": 2},
     {"id": "s3c", "label": {"en": "Attribute", "ko": "속성"}, "color": "orange", "x": 1.3, "y": 2},
-    {"id": "s3d", "icon": "file", "label": {"en": "Text", "ko": "텍스트"}, "color": "green", "x": 3.9, "y": 2},
+    {"id": "s3d", "label": {"en": "Text", "ko": "텍스트"}, "color": "green", "x": 3.9, "y": 2},
     {"id": "s4a", "label": "getElementById", "color": "blue", "x": -3.9, "y": 2},
     {"id": "s4b", "label": "getElementsByTagName", "color": "orange", "x": -1.3, "y": 2},
     {"id": "s4c", "label": "querySelector", "color": "green", "x": 1.3, "y": 2},
@@ -34,10 +34,10 @@
     {"id": "s6a", "label": {"en": "Click", "ko": "클릭"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s6b", "label": "hi( )", "color": "orange", "x": -1.2, "y": 2},
     {"id": "s6c", "label": {"en": "Find #msg", "ko": "#msg 찾기"}, "color": "purple", "x": 1.6, "y": 2},
-    {"id": "s6d", "icon": "file", "label": {"en": "New text", "ko": "새 글자"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s6d", "label": {"en": "New text", "ko": "새 글자"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "n3_src", "label": "<p id=\"a\">Hello</p>", "color": "gray", "x": -1.0, "y": -1, "w": 3},
     {"id": "n4_back", "label": "<p id=\"a\"> <p> <p class=\"b\">", "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
-    {"id": "n5_front", "icon": "window", "label": {"en": "Page", "ko": "페이지"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
+    {"id": "n5_front", "icon": "file", "label": {"en": "Page", "ko": "페이지"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "document", "ko": "문서"}, "color": "orange"},

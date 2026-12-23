@@ -15,7 +15,7 @@
   "nodes": [
     {"id": "a", "label": {"en": "Doctor", "ko": "의사"}, "color": "blue", "x": -2.6, "y": 1.8},
     {"id": "b", "label": {"en": "Patient", "ko": "환자"}, "color": "green", "x": 2.6, "y": 1.8},
-    {"id": "p", "icon": "user", "label": {"en": "Person", "ko": "사람"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "p", "label": {"en": "Person", "ko": "사람"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "c", "label": {"en": "Printer", "ko": "프린터"}, "color": "orange", "x": 0.2, "y": 1.8},
     {"id": "k", "label": {"en": "Paper", "ko": "용지"}, "color": "gray", "x": 3.6, "y": 1.8},
     {"id": "up", "label": {"en": "Payment", "ko": "결제 수단"}, "color": "purple", "x": 1, "y": -1.5},

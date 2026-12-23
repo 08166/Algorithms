@@ -17,8 +17,8 @@
     {"id": "sym", "label": {"en": "Notation", "ko": "표기"}}
   ],
   "nodes": [
-    {"id": "cu", "icon": "user", "label": {"en": "Customer", "ko": "고객"}, "color": "gray", "x": -3.2, "y": 2},
-    {"id": "p1", "icon": "list", "label": {"en": "Take order", "ko": "주문 접수"}, "color": "blue", "x": 0.2, "y": 2},
+    {"id": "cu", "shape": "person", "label": {"en": "Customer", "ko": "고객"}, "color": "gray", "x": -3.2, "y": 2},
+    {"id": "p1", "label": {"en": "Take order", "ko": "주문 접수"}, "color": "blue", "x": 0.2, "y": 2},
     {"id": "db", "icon": "file", "label": {"en": "Order file", "ko": "주문 파일"}, "color": "green", "x": 3.6, "y": -1},
     {"id": "p2", "label": {"en": "Ship", "ko": "배송 처리"}, "color": "blue", "x": 3.6, "y": 4},
     {"id": "s1", "label": {"en": "1.1 Check", "ko": "1.1 확인"}, "color": "purple", "x": -1.2, "y": 2},
@@ -28,7 +28,7 @@
     {"id": "c2", "label": {"en": "Every ≥ 40", "ko": "모두 40 이상"}, "color": "orange", "x": -2.5, "y": 3, "w": 2},
     {"id": "ok", "label": {"en": "Pass", "ko": "합격"}, "color": "green", "x": 3.2, "y": 3},
     {"id": "no", "label": {"en": "Fail", "ko": "불합격"}, "color": "red", "x": 3.2, "y": 0},
-    {"id": "dd", "icon": "list", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": 0.5, "y": -1.5},
+    {"id": "dd", "label": {"en": "Order", "ko": "주문"}, "color": "blue", "x": 0.5, "y": -1.5},
     {"id": "d1", "label": {"en": "Number", "ko": "번호"}, "color": "green", "x": -2, "y": 3},
     {"id": "d2", "icon": "list", "label": {"en": "Item list", "ko": "상품 목록"}, "color": "orange", "x": 0.8, "y": 3},
     {"id": "d3", "label": {"en": "Memo", "ko": "메모"}, "color": "gray", "x": 3.6, "y": 3}

@@ -18,7 +18,7 @@
   ],
   "nodes": [
     {"id": "code", "icon": "code", "label": {"en": "Code", "ko": "코드"}, "color": "gray", "x": -2.5, "y": 1.5},
-    {"id": "data", "icon": "list", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": -0.5, "y": -0.5},
+    {"id": "data", "label": {"en": "Data", "ko": "데이터"}, "color": "gray", "x": -0.5, "y": -0.5},
     {"id": "heap", "icon": "memory", "label": {"en": "Heap", "ko": "힙"}, "color": "gray", "x": 1.5, "y": -2.5},
     {"id": "s1", "label": {"en": "Stack of T1", "ko": "T1의 스택"}, "color": "orange", "x": -0.5, "y": 4.5},
     {"id": "s2", "label": {"en": "Stack of T2", "ko": "T2의 스택"}, "color": "blue", "x": 4.5, "y": -0.5},
@@ -48,6 +48,7 @@
       ],
       "key": {"en": "A thread is also called a lightweight process (LWP).", "ko": "스레드를 경량 프로세스(Light Weight Process)라고도 한다."},
       "metrics": {},
+      "zones": [{"label": {"en": "SHARED BY THREADS", "ko": "스레드가 공유"}, "nodes": ["code", "data", "heap"]}],
       "show": ["code", "data", "heap", "s1", "s2"],
       "flows": [
         {"from": "s1", "to": "code", "color": "blue"},
@@ -73,6 +74,7 @@
       ],
       "key": {"en": "Shared: code, data, heap. Private: stack, registers.", "ko": "공유: 코드, 데이터, 힙. 독립: 스택, 레지스터"},
       "metrics": {},
+      "zones": [{"label": {"en": "SHARED BY THREADS", "ko": "스레드가 공유"}, "nodes": ["code", "data", "heap"]}],
       "show": ["code", "data", "heap", "s1", "s2"],
       "flows": [
         {"from": "s1", "to": "code", "color": "orange"},
@@ -104,6 +106,7 @@
       ],
       "key": {"en": "Because memory is shared, access to it must be synchronized.", "ko": "메모리를 공유하므로 접근을 동기화해야 한다."},
       "metrics": {},
+      "zones": [{"label": {"en": "SHARED BY THREADS", "ko": "스레드가 공유"}, "nodes": ["code", "data", "heap"]}],
       "show": ["code", "data", "heap", "s1", "s2"],
       "flows": [{"from": "s1", "to": "data", "color": "orange"}, {"from": "s2", "to": "data", "color": "blue"}],
       "frames": [
@@ -188,6 +191,7 @@
         }
       ],
       "metrics": {},
+      "zones": [{"label": {"en": "SHARED BY THREADS", "ko": "스레드가 공유"}, "nodes": ["code", "data", "heap"]}],
       "show": ["code", "data", "heap", "s1", "s2"],
       "flows": [
         {"from": "s1", "to": "code", "color": "orange"},

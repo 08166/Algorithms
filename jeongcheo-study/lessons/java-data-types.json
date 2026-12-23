@@ -12,7 +12,7 @@
   "nodes": [
     {"id": "m1", "label": "int n", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "m2", "label": "String s", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "m3", "icon": "code", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "m3", "label": {"en": "Object", "ko": "객체"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "i1", "label": "byte", "color": "blue", "x": 0.0, "y": 0.0},
     {"id": "i2", "label": "short", "color": "blue", "x": 0.0, "y": 2.6, "w": 2.0},
     {"id": "i3", "label": "int", "color": "green", "x": 0.0, "y": 5.2, "w": 4.0},
@@ -25,7 +25,7 @@
     {"id": "c1", "label": "char", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "c2", "label": "String", "color": "orange", "x": 0, "y": 1.8},
     {"id": "c3", "label": "boolean", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "r1", "icon": "code", "label": "class", "color": "blue", "x": -4.6, "y": 2},
+    {"id": "r1", "label": "class", "color": "blue", "x": -4.6, "y": 2},
     {"id": "r2", "icon": "code", "label": "interface", "color": "purple", "x": -2.3, "y": 2},
     {"id": "r3", "icon": "list", "label": {"en": "Array", "ko": "배열"}, "color": "green", "x": 0.0, "y": 2},
     {"id": "r4", "label": "String", "color": "orange", "x": 2.3, "y": 2},

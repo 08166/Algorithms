@@ -139,6 +139,24 @@ pub struct Node {
     pub w: f64,
     /// 윗면에 그릴 아이콘 이름. 이름은 icon.rs 에 있다
     pub icon: Option<String>,
+    /// 블록이 아닌 모양. 없으면 네모난 블록이다
+    pub shape: Option<Shape>,
+}
+
+/// 뜻이 바로 보이는 모양: 사람, 여러 사람, 저장소
+#[derive(Deserialize, Clone, Copy, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum Shape {
+    Person,
+    People,
+    Drum,
+}
+
+/// 한 덩어리에 속하는 블록들을 묶는 점선 구역
+#[derive(Deserialize, Clone)]
+pub struct Zone {
+    pub label: String,
+    pub nodes: Vec<String>,
 }
 
 /// 블록 사이를 옮겨 다니는 동그라미
@@ -161,6 +179,8 @@ pub struct Step {
     pub show: Vec<String>,
     /// 차례로 재생되는 장면들. 마지막 장면에서 멈춘다
     pub frames: Vec<Frame>,
+    #[serde(default)]
+    pub zones: Vec<Zone>,
     #[serde(default)]
     pub flows: Vec<Flow>,
     #[serde(default)]

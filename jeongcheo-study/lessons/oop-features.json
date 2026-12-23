@@ -14,7 +14,7 @@
   "metrics": [{"id": "what", "label": {"en": "Does", "ko": "하는 일"}}, {"id": "gain", "label": {"en": "Benefit", "ko": "효과"}}],
   "nodes": [
     {"id": "us", "icon": "code", "label": {"en": "Outside code", "ko": "외부 코드"}, "color": "gray", "x": -3.2, "y": 1.8},
-    {"id": "if", "icon": "code", "label": {"en": "Public methods", "ko": "공개 메서드"}, "color": "green", "x": 0, "y": 1.8},
+    {"id": "if", "label": {"en": "Public methods", "ko": "공개 메서드"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "pv", "label": {"en": "balance", "ko": "잔액"}, "color": "red", "x": 3.2, "y": 1.8},
     {"id": "vh", "label": {"en": "Vehicle", "ko": "자동차(추상)"}, "color": "purple", "x": 1, "y": -1.5},
     {"id": "c1", "label": {"en": "Sedan", "ko": "승용차"}, "color": "blue", "x": -2, "y": 2.5},
@@ -23,8 +23,8 @@
     {"id": "an", "label": {"en": "Animal", "ko": "동물"}, "color": "purple", "x": 1, "y": -1.5},
     {"id": "dg", "label": {"en": "Dog", "ko": "개"}, "color": "blue", "x": -2, "y": 2.5},
     {"id": "ct", "label": {"en": "Cat", "ko": "고양이"}, "color": "orange", "x": 4, "y": 2.5},
-    {"id": "cl", "icon": "user", "label": {"en": "Caller", "ko": "호출하는 코드"}, "color": "gray", "x": 1, "y": -4.6},
-    {"id": "r1", "icon": "user", "label": "is member of", "color": "blue", "x": -3.9, "y": 2},
+    {"id": "cl", "label": {"en": "Caller", "ko": "호출하는 코드"}, "color": "gray", "x": 1, "y": -4.6},
+    {"id": "r1", "label": "is member of", "color": "blue", "x": -3.9, "y": 2},
     {"id": "r2", "label": "is instance of", "color": "green", "x": -1.3, "y": 2},
     {"id": "r3", "label": "is part of", "color": "orange", "x": 1.3, "y": 2},
     {"id": "r4", "label": "is a", "color": "purple", "x": 3.9, "y": 2}

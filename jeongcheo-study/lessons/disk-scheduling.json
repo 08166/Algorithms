@@ -20,7 +20,7 @@
     {"id": "n6_f", "label": "FCFS", "color": "red", "x": -3.9, "y": 2.0},
     {"id": "n6_s", "label": "SSTF", "color": "green", "x": -1.3, "y": 2.0},
     {"id": "n6_c", "label": "SCAN", "color": "blue", "x": 1.3, "y": 2.0},
-    {"id": "n6_d", "icon": "code", "label": "C-SCAN", "color": "purple", "x": 3.9, "y": 2.0}
+    {"id": "n6_d", "label": "C-SCAN", "color": "purple", "x": 3.9, "y": 2.0}
   ],
   "tokens": [
     {"id": "h", "label": "▼", "color": "red"},

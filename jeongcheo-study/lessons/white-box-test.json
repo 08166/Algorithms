@@ -10,22 +10,22 @@
   ],
   "metrics": [{"id": "v", "label": "V(G)"}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "i", "icon": "list", "label": {"en": "Input", "ko": "입력"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "i", "label": {"en": "Input", "ko": "입력"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "c", "icon": "code", "label": {"en": "Source code", "ko": "소스코드"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "o", "icon": "list", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "o", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "n1", "label": "1: if", "color": "orange", "x": -0.6, "y": -1.4},
     {"id": "n2", "label": "2: then", "color": "blue", "x": 3.4, "y": -1.4},
     {"id": "n3", "label": "3: else", "color": "green", "x": -0.6, "y": 2.6},
     {"id": "n4", "label": "4: end", "color": "gray", "x": 3.4, "y": 2.6},
     {"id": "x1", "label": {"en": "Condition", "ko": "조건 검사"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "x2", "label": {"en": "Loop", "ko": "루프 검사"}, "color": "blue", "x": 0, "y": 1.8},
-    {"id": "x3", "icon": "list", "label": {"en": "Data flow", "ko": "데이터 흐름"}, "color": "purple", "x": 3.2, "y": 1.8},
+    {"id": "x3", "label": {"en": "Data flow", "ko": "데이터 흐름"}, "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "k1", "label": {"en": "Statement", "ko": "문장"}, "color": "gray", "x": -4, "y": 2},
     {"id": "k2", "label": {"en": "Branch", "ko": "분기"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "k3", "label": {"en": "Condition", "ko": "조건"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "k4", "label": {"en": "Branch/cond.", "ko": "분기/조건"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "n5_src", "icon": "code", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n6_src", "icon": "check", "label": {"en": "Test data", "ko": "테스트 데이터"}, "color": "gray", "x": 0.2, "y": -1}
+    {"id": "n6_src", "label": {"en": "Test data", "ko": "테스트 데이터"}, "color": "gray", "x": 0.2, "y": -1}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "path", "ko": "경로"}, "color": "red"},

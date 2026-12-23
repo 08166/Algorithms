@@ -17,9 +17,9 @@
     {"id": "run", "label": {"en": "Running", "ko": "실행 중"}}
   ],
   "nodes": [
-    {"id": "q1", "label": {"en": "Queue 1 (high)", "ko": "큐 1 (상위)"}, "color": "red", "x": -2, "y": -1.7, "w": 3},
-    {"id": "q2", "label": {"en": "Queue 2", "ko": "큐 2 (중위)"}, "color": "orange", "x": -2, "y": 1.3, "w": 3},
-    {"id": "q3", "label": {"en": "Queue 3 (low)", "ko": "큐 3 (하위)"}, "color": "gray", "x": -2, "y": 4.3, "w": 3},
+    {"id": "q1", "icon": "memory", "label": {"en": "Queue 1 (high)", "ko": "큐 1 (상위)"}, "color": "red", "x": -2, "y": -1.7, "w": 3},
+    {"id": "q2", "icon": "memory", "label": {"en": "Queue 2", "ko": "큐 2 (중위)"}, "color": "orange", "x": -2, "y": 1.3, "w": 3},
+    {"id": "q3", "icon": "memory", "label": {"en": "Queue 3 (low)", "ko": "큐 3 (하위)"}, "color": "gray", "x": -2, "y": 4.3, "w": 3},
     {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": 4, "y": 1.3},
     {"id": "done", "label": {"en": "Completed", "ko": "완료"}, "color": "green", "x": 6, "y": -1}
   ],
@@ -123,6 +123,7 @@
       ],
       "key": {"en": "In MLQ, a process cannot move to another queue.", "ko": "MLQ에서는 프로세스가 다른 큐로 이동할 수 없다."},
       "metrics": {"algo": "MLQ", "pre": {"en": "Yes", "ko": "선점"}, "run": "P1 → P2 → P3"},
+      "zones": [{"label": {"en": "READY QUEUES", "ko": "준비 상태 큐"}, "nodes": ["q1", "q2", "q3"]}],
       "show": ["q1", "q2", "q3", "cpu"],
       "flows": [
         {"from": "q1", "to": "cpu", "color": "red"},
@@ -152,6 +153,7 @@
       ],
       "key": {"en": "MLQ: fixed queue. MFQ: processes move between queues.", "ko": "MLQ: 큐 고정, MFQ: 큐 사이를 이동"},
       "metrics": {"algo": "MFQ", "pre": {"en": "Yes", "ko": "선점"}, "run": "P1"},
+      "zones": [{"label": {"en": "READY QUEUES", "ko": "준비 상태 큐"}, "nodes": ["q1", "q2", "q3"]}],
       "show": ["q1", "q2", "q3", "cpu"],
       "flows": [
         {"from": "q1", "to": "cpu", "color": "red"},
@@ -181,6 +183,7 @@
         }
       ],
       "metrics": {"algo": {"en": "Priority", "ko": "우선순위"}, "pre": {"en": "No", "ko": "비선점"}, "run": "P1, P2, P3"},
+      "zones": [{"label": {"en": "READY QUEUES", "ko": "준비 상태 큐"}, "nodes": ["q1", "q2", "q3"]}],
       "show": ["q1", "q2", "q3", "cpu"],
       "flows": [
         {"from": "q1", "to": "cpu", "color": "red"},
@@ -233,6 +236,7 @@
         }
       ],
       "metrics": {},
+      "zones": [{"label": {"en": "READY QUEUES", "ko": "준비 상태 큐"}, "nodes": ["q1", "q2", "q3"]}],
       "show": ["q1", "q2", "q3", "cpu"],
       "flows": [
         {"from": "q1", "to": "cpu", "color": "red"},

@@ -15,7 +15,7 @@
   ],
   "nodes": [
     {"id": "h1", "label": {"en": "Staff", "ko": "담당자"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "h2", "icon": "user", "label": {"en": "Manager", "ko": "팀장"}, "color": "orange", "x": 0, "y": 1.8},
+    {"id": "h2", "label": {"en": "Manager", "ko": "팀장"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "h3", "label": {"en": "Director", "ko": "부서장"}, "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "bt", "label": {"en": "Button", "ko": "버튼"}, "color": "gray", "x": -3.4, "y": 1.8},
     {"id": "cm", "label": {"en": "Command", "ko": "명령 객체"}, "color": "orange", "x": 0, "y": 1.8},

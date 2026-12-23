@@ -20,7 +20,7 @@
     {"id": "s3c", "label": {"en": "Apply", "ko": "적용"}, "color": "green", "x": 1.6, "y": 2},
     {"id": "s3d", "label": {"en": "Maintain", "ko": "유지보수"}, "color": "gray", "x": 4.4, "y": 2},
     {"id": "s4a", "label": {"en": "Classify", "ko": "분류"}, "color": "blue", "x": -2.4, "y": 1.8},
-    {"id": "s4b", "label": {"en": "Cluster", "ko": "군집화"}, "color": "green", "x": 2.4, "y": 1.8},
+    {"id": "s4b", "icon": "server", "label": {"en": "Cluster", "ko": "군집화"}, "color": "green", "x": 2.4, "y": 1.8},
     {"id": "s5a", "label": {"en": "Regression", "ko": "회귀 분석"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Prediction", "ko": "예측"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Anomaly", "ko": "이상 탐지"}, "color": "red", "x": 3.2, "y": 1.8},
@@ -29,8 +29,8 @@
     {"id": "s7a", "label": {"en": "Diaper", "ko": "기저귀"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Both", "ko": "둘 다"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "s7c", "label": {"en": "Confidence", "ko": "신뢰도"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n4_src", "icon": "list", "label": {"en": "Incoming data", "ko": "들어온 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n5_src", "icon": "list", "label": {"en": "Past data", "ko": "과거 데이터"}, "color": "gray", "x": 0.0, "y": -1.2}
+    {"id": "n4_src", "label": {"en": "Incoming data", "ko": "들어온 데이터"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n5_src", "label": {"en": "Past data", "ko": "과거 데이터"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},

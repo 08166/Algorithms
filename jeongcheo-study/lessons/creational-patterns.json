@@ -13,11 +13,11 @@
     {"id": "ex", "label": {"en": "Example", "ko": "예"}}
   ],
   "nodes": [
-    {"id": "cl", "icon": "user", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "cl", "icon": "server", "label": {"en": "Client", "ko": "클라이언트"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "cr", "label": {"en": "Creator", "ko": "생성자(추상)"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "s1", "label": {"en": "Warrior creator", "ko": "전사 생성"}, "color": "blue", "x": 3.2, "y": 0},
     {"id": "s2", "label": {"en": "Wizard creator", "ko": "마법사 생성"}, "color": "green", "x": 3.2, "y": 3.6},
-    {"id": "fa", "icon": "disk", "label": {"en": "DB factory", "ko": "DB 팩토리(추상)"}, "color": "purple", "x": 1, "y": -1.5},
+    {"id": "fa", "label": {"en": "DB factory", "ko": "DB 팩토리(추상)"}, "color": "purple", "x": 1, "y": -1.5},
     {"id": "fm", "label": {"en": "MySQL factory", "ko": "MySQL 팩토리"}, "color": "blue", "x": -1.8, "y": 2},
     {"id": "fo", "label": {"en": "Oracle factory", "ko": "Oracle 팩토리"}, "color": "orange", "x": 3.8, "y": 2},
     {"id": "pm", "label": "Connection + Command", "color": "blue", "x": -1.8, "y": 5},

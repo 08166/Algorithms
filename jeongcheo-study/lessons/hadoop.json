@@ -16,7 +16,7 @@
     {"id": "s3c", "label": {"en": "Pairs", "ko": "키-값 쌍"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s4a", "label": {"en": "Pairs", "ko": "키-값 쌍"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "Reduce", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s4c", "icon": "list", "label": {"en": "Result", "ko": "최종 결과"}, "color": "blue", "x": 3.2, "y": 1.8},
+    {"id": "s4c", "label": {"en": "Result", "ko": "최종 결과"}, "color": "blue", "x": 3.2, "y": 1.8},
     {"id": "s5a", "icon": "gear", "label": {"en": "Job", "ko": "작업"}, "color": "blue", "x": 0, "y": 0},
     {"id": "s5b", "label": "YARN", "color": "purple", "x": 0.5, "y": 3.5},
     {"id": "s5c", "icon": "server", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "green", "x": 3.5, "y": 0.5},
@@ -30,8 +30,8 @@
     {"id": "s7c", "label": "Map", "color": "purple", "x": 0.4, "y": 2},
     {"id": "s7d", "label": "Reduce", "color": "orange", "x": 3.2, "y": 2},
     {"id": "s7e", "label": {"en": "Save", "ko": "병합, 저장"}, "color": "green", "x": 6, "y": 2},
-    {"id": "n1_src", "label": {"en": "1 TB file", "ko": "1 TB 파일"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n6_src", "icon": "list", "label": {"en": "Hadoop data", "ko": "하둡 데이터"}, "color": "gray", "x": 0.0, "y": -1}
+    {"id": "n1_src", "icon": "file", "label": {"en": "1 TB file", "ko": "1 TB 파일"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n6_src", "label": {"en": "Hadoop data", "ko": "하둡 데이터"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},

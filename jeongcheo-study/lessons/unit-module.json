@@ -17,11 +17,11 @@
     {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}
   ],
   "nodes": [
-    {"id": "ca", "icon": "user", "label": {"en": "Caller", "ko": "호출 모듈"}, "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "ca", "label": {"en": "Caller", "ko": "호출 모듈"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "um", "icon": "code", "label": {"en": "Unit module", "ko": "단위 모듈"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "up", "icon": "code", "label": {"en": "Upper function", "ko": "상위 기능"}, "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "sp", "icon": "file", "label": {"en": "Spec", "ko": "기능 명세서"}, "color": "orange", "x": -3.2, "y": 1.8},
-    {"id": "io", "icon": "list", "label": {"en": "Input, output", "ko": "입출력 기능"}, "color": "blue", "x": 0, "y": 1.8},
+    {"id": "io", "label": {"en": "Input, output", "ko": "입출력 기능"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "al", "label": {"en": "Algorithm", "ko": "알고리즘"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "bp", "label": {"en": "Big problem", "ko": "큰 문제"}, "color": "red", "x": -4, "y": 2},
     {"id": "s1", "label": {"en": "Part 1", "ko": "부분 1"}, "color": "blue", "x": 0.4, "y": -1},
@@ -30,15 +30,15 @@
     {"id": "us", "icon": "code", "label": {"en": "Other module", "ko": "다른 모듈"}, "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "if", "icon": "code", "label": {"en": "Interface", "ko": "인터페이스"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "hd", "label": {"en": "Inside", "ko": "내부 구현"}, "color": "orange", "x": 3.2, "y": 1.8},
-    {"id": "cu", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -3.2, "y": 1.8},
+    {"id": "cu", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "green", "x": -3.2, "y": 1.8},
     {"id": "ac", "label": {"en": "Account", "ko": "계좌"}, "color": "purple", "x": 0, "y": 1.8},
-    {"id": "dt", "icon": "list", "label": {"en": "Data", "ko": "내부 자료"}, "color": "gray", "x": 3.2, "y": 1.8},
+    {"id": "dt", "label": {"en": "Data", "ko": "내부 자료"}, "color": "gray", "x": 3.2, "y": 1.8},
     {"id": "wb", "label": {"en": "White box", "ko": "화이트박스"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "bb", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8},
     {"id": "pl", "icon": "file", "label": {"en": "Plan", "ko": "코딩 계획"}, "color": "gray", "x": -4, "y": 2},
     {"id": "cd", "label": {"en": "Coding", "ko": "코딩"}, "color": "blue", "x": -1.2, "y": 2},
     {"id": "cm", "label": {"en": "Compile", "ko": "컴파일"}, "color": "orange", "x": 1.6, "y": 2},
-    {"id": "ts", "icon": "code", "label": {"en": "Code test", "ko": "코드 테스트"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "ts", "icon": "check", "label": {"en": "Code test", "ko": "코드 테스트"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "n6_src", "icon": "code", "label": {"en": "Unit module", "ko": "단위 모듈"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

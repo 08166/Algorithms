@@ -10,9 +10,9 @@
   ],
   "metrics": [{"id": "in", "label": {"en": "Test input", "ko": "테스트 입력"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "i", "icon": "list", "label": {"en": "Input", "ko": "입력"}, "color": "orange", "x": -3.2, "y": 1.8},
+    {"id": "i", "label": {"en": "Input", "ko": "입력"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "b", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 0, "y": 1.8},
-    {"id": "o", "icon": "list", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "o", "label": {"en": "Output", "ko": "출력"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "lo", "label": {"en": "Too small", "ko": "0 이하"}, "color": "red", "x": -3.2, "y": 1.8},
     {"id": "ok", "label": {"en": "Valid", "ko": "유효"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "hi", "label": {"en": "Too big", "ko": "11 이상"}, "color": "red", "x": 3.2, "y": 1.8},
@@ -30,8 +30,8 @@
     {"id": "wh", "label": {"en": "White box", "ko": "화이트박스"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "bl", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8},
     {"id": "n7_src", "icon": "code", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n2_src", "icon": "check", "label": {"en": "Test values", "ko": "시험할 값"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n3_src", "icon": "check", "label": {"en": "Test values", "ko": "시험할 값"}, "color": "gray", "x": 0.2, "y": -1}
+    {"id": "n2_src", "label": {"en": "Test values", "ko": "시험할 값"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Test values", "ko": "시험할 값"}, "color": "gray", "x": 0.2, "y": -1}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},

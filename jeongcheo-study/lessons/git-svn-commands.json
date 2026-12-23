@@ -18,7 +18,7 @@
     {"id": "lo", "label": {"en": "Local", "ko": "지역 저장소"}, "color": "blue", "x": 1.6, "y": 2},
     {"id": "re", "label": {"en": "Remote", "ko": "원격 저장소"}, "color": "purple", "x": 4.4, "y": 2},
     {"id": "m1", "label": "main", "color": "blue", "x": -3.4, "y": 1.2},
-    {"id": "m2", "label": "commit 2", "color": "blue", "x": -0.2, "y": 1.2},
+    {"id": "m2", "icon": "check", "label": "commit 2", "color": "blue", "x": -0.2, "y": 1.2},
     {"id": "b1", "label": "feature", "color": "green", "x": 0.2, "y": 5},
     {"id": "m3", "label": {"en": "merge", "ko": "병합"}, "color": "purple", "x": 4, "y": 1.2},
     {"id": "im", "icon": "folder", "label": {"en": "My folder", "ko": "내 폴더"}, "color": "gray", "x": -3.2, "y": 1.8},
@@ -45,6 +45,7 @@
       ],
       "key": {"en": "init: new. clone: copy. remote: register.", "ko": "init은 새로 만들기, clone은 복사, remote는 원격 등록"},
       "metrics": {"cmd": "init, clone, remote", "to": {"en": "Local", "ko": "지역 저장소"}},
+      "zones": [{"label": {"en": "MY COMPUTER", "ko": "내 컴퓨터"}, "nodes": ["wd", "lo"]}],
       "show": ["wd", "lo", "re"],
       "flows": [{"from": "re", "to": "lo", "color": "purple"}, {"from": "lo", "to": "wd", "color": "green"}],
       "frames": [
@@ -70,6 +71,7 @@
       ],
       "key": {"en": "add → staging, commit → local", "ko": "add는 스테이징으로, commit은 지역 저장소로"},
       "metrics": {"cmd": "add, commit", "to": {"en": "Local", "ko": "지역 저장소"}},
+      "zones": [{"label": {"en": "MY COMPUTER", "ko": "내 컴퓨터"}, "nodes": ["wd", "st", "lo"]}],
       "show": ["wd", "st", "lo", "re"],
       "flows": [{"from": "wd", "to": "st", "color": "gray"}, {"from": "st", "to": "lo", "color": "orange"}],
       "frames": [
@@ -92,6 +94,7 @@
       ],
       "key": "add → commit → push",
       "metrics": {"cmd": "push", "to": {"en": "Remote", "ko": "원격 저장소"}},
+      "zones": [{"label": {"en": "MY COMPUTER", "ko": "내 컴퓨터"}, "nodes": ["wd", "st", "lo"]}],
       "show": ["wd", "st", "lo", "re"],
       "flows": [
         {"from": "wd", "to": "st", "color": "gray"},
@@ -118,6 +121,7 @@
       ],
       "key": "pull = fetch + merge",
       "metrics": {"cmd": "fetch, pull", "to": {"en": "Local / working folder", "ko": "지역 / 작업 폴더"}},
+      "zones": [{"label": {"en": "MY COMPUTER", "ko": "내 컴퓨터"}, "nodes": ["wd", "lo"]}],
       "show": ["wd", "lo", "re"],
       "flows": [{"from": "re", "to": "lo", "color": "purple"}, {"from": "lo", "to": "wd", "color": "blue"}],
       "frames": [

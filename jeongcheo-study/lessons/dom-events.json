@@ -12,7 +12,7 @@
     {"id": "s1a", "label": {"en": "Action", "ko": "사용자 동작"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s1b", "label": {"en": "Event", "ko": "이벤트"}, "color": "orange", "x": -1.2, "y": 2},
     {"id": "s1c", "label": {"en": "Handler", "ko": "핸들러"}, "color": "purple", "x": 1.6, "y": 2},
-    {"id": "s1d", "icon": "list", "label": {"en": "Result", "ko": "화면 변화"}, "color": "green", "x": 4.4, "y": 2},
+    {"id": "s1d", "label": {"en": "Result", "ko": "화면 변화"}, "color": "green", "x": 4.4, "y": 2},
     {"id": "s2a", "label": "onmouseover", "color": "blue", "x": -5.2, "y": 2},
     {"id": "s2b", "label": "onmousedown", "color": "orange", "x": -2.4, "y": 2},
     {"id": "s2c", "label": "onmouseup", "color": "green", "x": 0.4, "y": 2},
@@ -25,11 +25,11 @@
     {"id": "s4a", "label": {"en": "Submit", "ko": "전송 클릭"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s4b", "label": "check( )", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s4c", "label": {"en": "Canceled", "ko": "취소됨"}, "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "s5a", "icon": "file", "label": "HTML onclick", "color": "gray", "x": -3.2, "y": 1.8},
+    {"id": "s5a", "label": "HTML onclick", "color": "gray", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": "btn.onclick", "color": "orange", "x": 0, "y": 1.8},
     {"id": "s5c", "label": "addEventListener", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n3_back", "icon": "user", "label": {"en": "User, browser", "ko": "사용자, 브라우저"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
-    {"id": "n3_front", "icon": "gear", "label": {"en": "Handler runs", "ko": "처리 함수 실행"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "n3_back", "label": {"en": "User, browser", "ko": "사용자, 브라우저"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {"id": "n3_front", "label": {"en": "Handler runs", "ko": "처리 함수 실행"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n5_src", "label": {"en": "2 handlers", "ko": "처리 함수 2개"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [

@@ -15,7 +15,7 @@
     {"id": "s1c", "icon": "file", "label": {"en": "Report", "ko": "보고서"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s2a", "label": {"en": "Overview", "ko": "개요"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s2b", "label": {"en": "Work", "ko": "작업 내역"}, "color": "orange", "x": -1.2, "y": 2},
-    {"id": "s2c", "icon": "list", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 1.6, "y": 2},
+    {"id": "s2c", "label": {"en": "Result", "ko": "결과"}, "color": "green", "x": 1.6, "y": 2},
     {"id": "s2d", "label": {"en": "Problem", "ko": "문제점"}, "color": "red", "x": 4.4, "y": 2},
     {"id": "s3a", "label": {"en": "Overview", "ko": "개요"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s3b", "label": {"en": "Summary", "ko": "요약"}, "color": "orange", "x": 0, "y": 1.8},
@@ -25,7 +25,7 @@
     {"id": "s5a", "label": {"en": "Account ledger", "ko": "계정 관리대장"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s5b", "icon": "lock", "label": {"en": "Encrypt", "ko": "암호화"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "s5c", "label": {"en": "Keep safely", "ko": "안전 보관"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n3_back", "icon": "server", "label": {"en": "Server work", "ko": "서버 작업"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
+    {"id": "n3_back", "label": {"en": "Server work", "ko": "서버 작업"}, "color": "gray", "x": -3.2, "y": -1.2, "w": 7.4},
     {"id": "n3_front", "icon": "file", "label": {"en": "Report", "ko": "보고서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [

@@ -20,11 +20,11 @@
     {"id": "e1", "label": {"en": "Part 1", "ko": "요소 1"}, "color": "green", "x": -2.6, "y": 2},
     {"id": "e2", "label": {"en": "Part 2", "ko": "요소 2"}, "color": "orange", "x": 0.4, "y": 2},
     {"id": "e3", "label": {"en": "Part 3", "ko": "요소 3"}, "color": "purple", "x": 3.4, "y": 2},
-    {"id": "in", "icon": "list", "label": {"en": "Input", "ko": "입력"}, "color": "gray", "x": 0.4, "y": -1.2},
+    {"id": "in", "label": {"en": "Input", "ko": "입력"}, "color": "gray", "x": 0.4, "y": -1.2},
     {"id": "sv", "icon": "server", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 0.5, "y": -1.5},
-    {"id": "k1", "icon": "user", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "green", "x": -2, "y": 3},
-    {"id": "k2", "icon": "user", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "green", "x": 0.8, "y": 3},
-    {"id": "k3", "icon": "user", "label": {"en": "Client 100", "ko": "클라이언트 100"}, "color": "green", "x": 3.6, "y": 3},
+    {"id": "k1", "icon": "server", "label": {"en": "Client 1", "ko": "클라이언트 1"}, "color": "green", "x": -2, "y": 3},
+    {"id": "k2", "icon": "server", "label": {"en": "Client 2", "ko": "클라이언트 2"}, "color": "green", "x": 0.8, "y": 3},
+    {"id": "k3", "icon": "server", "label": {"en": "Client 100", "ko": "클라이언트 100"}, "color": "green", "x": 3.6, "y": 3},
     {"id": "n8_m", "icon": "code", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": 6.0}
   ],
   "tokens": [
@@ -66,6 +66,7 @@
         "ko": "좋은 설계는 모듈 사이의 결합도는 약하고, 모듈 안의 응집도는 강하다."
       },
       "metrics": {},
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "gray"}, {"from": "e2", "to": "e3", "color": "gray"}],
       "frames": [
@@ -99,6 +100,7 @@
         "why": {"en": "One purpose", "ko": "하나의 목적"},
         "q": {"en": "Best", "ko": "가장 좋음"}
       },
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "green"}, {"from": "e3", "to": "e2", "color": "green"}],
       "frames": [
@@ -127,6 +129,7 @@
         "why": {"en": "Output becomes input", "ko": "출력이 다음 입력"},
         "q": {"en": "Very good", "ko": "매우 좋음"}
       },
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3"],
       "flows": [
         {"from": "e1", "to": "e2", "color": "orange", "label": {"en": "output", "ko": "출력"}},
@@ -157,6 +160,7 @@
         "why": {"en": "Same data", "ko": "같은 자료"},
         "q": {"en": "Good", "ko": "좋음"}
       },
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3", "in"],
       "flows": [
         {"from": "in", "to": "e1", "color": "gray"},
@@ -183,6 +187,7 @@
         {"en": "An example is checking permission first and then opening a file.", "ko": "권한을 확인한 뒤 파일을 여는 경우가 그 예이다."}
       ],
       "metrics": {"rank": {"en": "4 Procedural", "ko": "4 절차적"}, "why": {"en": "Order", "ko": "실행 순서"}, "q": {"en": "Fair", "ko": "보통"}},
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "gray"}, {"from": "e2", "to": "e3", "color": "gray"}],
       "frames": [
@@ -207,6 +212,7 @@
         {"en": "Opening a log and clearing a counter have nothing else in common.", "ko": "로그 파일 열기와 카운터 초기화는 시점 말고는 공통점이 없다."}
       ],
       "metrics": {"rank": {"en": "5 Temporal", "ko": "5 시간적"}, "why": {"en": "Same moment", "ko": "같은 시점"}, "q": {"en": "Weak", "ko": "나쁨"}},
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3"],
       "frames": [
         {},
@@ -235,6 +241,7 @@
         "why": {"en": "Similar kind", "ko": "비슷한 성격"},
         "q": {"en": "Poor", "ko": "매우 나쁨"}
       },
+      "zones": [{"label": {"en": "ONE MODULE", "ko": "모듈 하나"}, "nodes": ["e1", "e2", "e3"]}],
       "show": ["e1", "e2", "e3", "in"],
       "flows": [{"from": "in", "to": "e2", "color": "red", "label": {"en": "select", "ko": "선택"}}],
       "frames": [

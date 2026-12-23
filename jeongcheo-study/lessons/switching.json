@@ -17,16 +17,16 @@
     {"id": "unit", "label": {"en": "Unit", "ko": "전송 단위"}}
   ],
   "nodes": [
-    {"id": "s", "icon": "user", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -3.8, "y": 1.8},
+    {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -3.8, "y": 1.8},
     {"id": "n1", "icon": "server", "label": {"en": "Node 1", "ko": "노드 1"}, "color": "gray", "x": -0.4, "y": -1.2},
     {"id": "n2", "icon": "server", "label": {"en": "Node 2", "ko": "노드 2"}, "color": "gray", "x": -1, "y": 4.4},
     {"id": "n3", "icon": "server", "label": {"en": "Node 3", "ko": "노드 3"}, "color": "gray", "x": 3, "y": -1.2},
-    {"id": "r", "icon": "user", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 4.8, "y": 2.8},
-    {"id": "host", "label": {"en": "Computer", "ko": "컴퓨터"}, "color": "blue", "x": -3.5, "y": 1.5},
+    {"id": "r", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "blue", "x": 4.8, "y": 2.8},
+    {"id": "host", "icon": "server", "label": {"en": "Computer", "ko": "컴퓨터"}, "color": "blue", "x": -3.5, "y": 1.5},
     {"id": "mux", "label": {"en": "Multiplexer", "ko": "다중화 장치"}, "color": "purple", "x": -0.5, "y": 1.5},
-    {"id": "t1", "label": {"en": "Terminal 1", "ko": "단말 1"}, "color": "orange", "x": 3, "y": -1},
-    {"id": "t2", "label": {"en": "Terminal 2", "ko": "단말 2"}, "color": "orange", "x": 4, "y": 1.5},
-    {"id": "t3", "label": {"en": "Terminal 3", "ko": "단말 3"}, "color": "orange", "x": 2.5, "y": 4}
+    {"id": "t1", "icon": "server", "label": {"en": "Terminal 1", "ko": "단말 1"}, "color": "orange", "x": 3, "y": -1},
+    {"id": "t2", "icon": "server", "label": {"en": "Terminal 2", "ko": "단말 2"}, "color": "orange", "x": 4, "y": 1.5},
+    {"id": "t3", "icon": "server", "label": {"en": "Terminal 3", "ko": "단말 3"}, "color": "orange", "x": 2.5, "y": 4}
   ],
   "tokens": [
     {"id": "c", "label": {"en": "Call", "ko": "호 설정"}, "color": "gray"},

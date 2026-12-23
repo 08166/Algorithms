@@ -24,7 +24,7 @@
     {"id": "s4c", "label": {"en": "Cloud", "ko": "클라우드"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s5a", "label": {"en": "Local", "ko": "로컬"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s5b", "label": {"en": "Staging", "ko": "스테이징"}, "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s5c", "label": {"en": "Production", "ko": "운영"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "s5c", "icon": "server", "label": {"en": "Production", "ko": "운영"}, "color": "green", "x": 3.2, "y": 1.8},
     {"id": "s6a", "label": {"en": "Automation", "ko": "자동화"}, "color": "blue", "x": -3.9, "y": 2},
     {"id": "s6b", "label": {"en": "Cost", "ko": "비용"}, "color": "orange", "x": -1.3, "y": 2},
     {"id": "s6c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "green", "x": 1.3, "y": 2},
@@ -33,7 +33,7 @@
     {"id": "s7b", "label": {"en": "Collaboration", "ko": "협업 도구"}, "color": "orange", "x": -1.3, "y": 2},
     {"id": "s7c", "label": {"en": "Automation", "ko": "자동화"}, "color": "purple", "x": 1.3, "y": 2},
     {"id": "s7d", "label": {"en": "Redundancy", "ko": "이중화"}, "color": "green", "x": 3.9, "y": 2},
-    {"id": "n1_d", "icon": "user", "label": {"en": "Developer", "ko": "개발자"}, "color": "gray", "x": -5.4, "y": 2.0},
+    {"id": "n1_d", "shape": "person", "label": {"en": "Developer", "ko": "개발자"}, "color": "gray", "x": -5.4, "y": 2.0},
     {"id": "n2_e", "label": {"en": "Employee", "ko": "직원"}, "color": "green", "x": 5.2, "y": 2.0},
     {"id": "n6_src", "icon": "gear", "label": {"en": "Our service", "ko": "우리 서비스"}, "color": "gray", "x": 0.0, "y": -1},
     {"id": "n7_src", "label": {"en": "Cloud", "ko": "클라우드"}, "color": "gray", "x": 0.0, "y": -1}

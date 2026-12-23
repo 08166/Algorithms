@@ -32,7 +32,7 @@
     {"id": "i4", "label": "Draft ID", "color": "gray", "x": 4.4, "y": 2},
     {"id": "c1", "icon": "check", "label": {"en": "Review", "ko": "요청 검토"}, "color": "orange", "x": -5.2, "y": 2},
     {"id": "c2", "icon": "file", "label": {"en": "Document", "ko": "문서화"}, "color": "blue", "x": -2.4, "y": 2},
-    {"id": "c3", "icon": "check", "label": {"en": "Track, test", "ko": "추적, 테스트"}, "color": "gray", "x": 0.4, "y": 2},
+    {"id": "c3", "label": {"en": "Track, test", "ko": "추적, 테스트"}, "color": "gray", "x": 0.4, "y": 2},
     {"id": "c4", "label": {"en": "Approve", "ko": "승인"}, "color": "purple", "x": 3.2, "y": 2},
     {"id": "c5", "label": {"en": "Release", "ko": "배포"}, "color": "green", "x": 6, "y": 2}
   ],

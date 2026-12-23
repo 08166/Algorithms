@@ -15,16 +15,16 @@
     {"id": "seq", "label": {"en": "Segment", "ko": "세그먼트"}}
   ],
   "nodes": [
-    {"id": "c", "icon": "user", "label": {"en": "Client", "ko": "클라이언트"}, "color": "orange", "x": -3, "y": 2},
+    {"id": "c", "icon": "server", "label": {"en": "Client", "ko": "클라이언트"}, "color": "orange", "x": -3, "y": 2},
     {"id": "n", "icon": "globe", "label": {"en": "Internet", "ko": "인터넷"}, "color": "gray", "x": 0.5, "y": 2},
     {"id": "s", "icon": "server", "label": {"en": "Server", "ko": "서버"}, "color": "blue", "x": 4, "y": 2},
     {"id": "fr", "label": {"en": "HDLC frame", "ko": "HDLC 프레임"}, "color": "purple", "x": -2.5, "y": 1.5, "w": 6},
-    {"id": "hd", "icon": "globe", "label": {"en": "IP header", "ko": "IP 헤더"}, "color": "blue", "x": -2, "y": 1.5, "w": 5},
+    {"id": "hd", "label": {"en": "IP header", "ko": "IP 헤더"}, "color": "blue", "x": -2, "y": 1.5, "w": 5},
     {"id": "ha", "icon": "server", "label": {"en": "Host A", "ko": "호스트 A"}, "color": "orange", "x": -3.5, "y": 1.5},
     {"id": "lan", "icon": "globe", "label": "LAN", "color": "gray", "x": -0.5, "y": 1.5},
     {"id": "hb", "icon": "server", "label": {"en": "Host B", "ko": "호스트 B"}, "color": "blue", "x": 2.5, "y": -0.5},
     {"id": "hc", "icon": "server", "label": {"en": "Host C", "ko": "호스트 C"}, "color": "blue", "x": 2.5, "y": 3.5},
-    {"id": "pt", "icon": "server", "label": {"en": "Server ports", "ko": "서버 포트"}, "color": "blue", "x": -2, "y": 2, "w": 6}
+    {"id": "pt", "label": {"en": "Server ports", "ko": "서버 포트"}, "color": "blue", "x": -2, "y": 2, "w": 6}
   ],
   "tokens": [
     {"id": "syn", "label": "SYN", "color": "orange"},
@@ -180,6 +180,7 @@
       ],
       "key": {"en": "ARP: IP → MAC. RARP: MAC → IP.", "ko": "ARP: IP 주소 → MAC 주소, RARP: MAC 주소 → IP 주소"},
       "metrics": {"seq": "ARP"},
+      "zones": [{"label": {"en": "ONE LAN", "ko": "같은 LAN"}, "nodes": ["ha", "lan", "hb", "hc"]}],
       "show": ["ha", "lan", "hb", "hc"],
       "flows": [
         {"from": "ha", "to": "lan", "color": "orange"},

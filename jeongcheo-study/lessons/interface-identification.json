@@ -9,10 +9,10 @@
   ],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
   "nodes": [
-    {"id": "s1a", "icon": "user", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -4, "y": 2},
+    {"id": "s1a", "icon": "server", "label": {"en": "Client", "ko": "클라이언트"}, "color": "blue", "x": -4, "y": 2},
     {"id": "s1b", "icon": "globe", "label": {"en": "Network", "ko": "네트워크"}, "color": "purple", "x": -1.2, "y": 2},
     {"id": "s1c", "icon": "server", "label": {"en": "Server", "ko": "서버"}, "color": "green", "x": 1.6, "y": 2},
-    {"id": "s1d", "icon": "disk", "label": {"en": "Database", "ko": "데이터"}, "color": "orange", "x": 4.4, "y": 2},
+    {"id": "s1d", "shape": "drum", "label": {"en": "Database", "ko": "데이터"}, "color": "orange", "x": 4.4, "y": 2},
     {"id": "s2a", "label": {"en": "Performance", "ko": "성능"}, "color": "orange", "x": -3.9, "y": 2},
     {"id": "s2b", "icon": "lock", "label": {"en": "Security", "ko": "보안"}, "color": "red", "x": -1.3, "y": 2},
     {"id": "s2c", "label": {"en": "Scalability", "ko": "확장성"}, "color": "purple", "x": 1.3, "y": 2},

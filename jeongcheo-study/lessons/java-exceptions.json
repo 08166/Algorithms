@@ -28,11 +28,11 @@
     {"id": "w2", "label": "throws", "color": "orange", "x": 2.4, "y": 1.8},
     {"id": "p1", "label": "divide()", "color": "red", "x": -3.2, "y": 1.8},
     {"id": "p2", "label": "calc()", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "p3", "icon": "code", "label": "main()", "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "p3", "label": "main()", "color": "green", "x": 3.2, "y": 1.8},
     {"id": "r1", "label": "try (open)", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "r2", "label": {"en": "Use", "ko": "사용"}, "color": "orange", "x": 0, "y": 1.8},
     {"id": "r3", "label": "close()", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n5_c", "icon": "user", "label": {"en": "Caller", "ko": "호출한 쪽"}, "color": "gray", "x": 0.0, "y": 5.6}
+    {"id": "n5_c", "label": {"en": "Caller", "ko": "호출한 쪽"}, "color": "gray", "x": 0.0, "y": 5.6}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "exception", "ko": "예외"}, "color": "red"},

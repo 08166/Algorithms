@@ -28,10 +28,10 @@
     {"id": "s5b", "label": "hostname", "color": "blue", "x": -1.3, "y": 2},
     {"id": "s5c", "label": "pathname", "color": "orange", "x": 1.3, "y": 2},
     {"id": "s5d", "label": "search", "color": "green", "x": 3.9, "y": 2},
-    {"id": "s6a", "icon": "window", "label": {"en": "Current page", "ko": "현재 페이지"}, "color": "blue", "x": -3.2, "y": 1.8},
+    {"id": "s6a", "icon": "file", "label": {"en": "Current page", "ko": "현재 페이지"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "href = URL", "color": "orange", "x": 0, "y": 1.8},
-    {"id": "s6c", "icon": "window", "label": {"en": "New page", "ko": "새 페이지"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n1_front", "icon": "window", "label": {"en": "Page, no reload", "ko": "새로고침 없는 페이지"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {"id": "s6c", "icon": "file", "label": {"en": "New page", "ko": "새 페이지"}, "color": "green", "x": 3.2, "y": 1.8},
+    {"id": "n1_front", "label": {"en": "Page, no reload", "ko": "새로고침 없는 페이지"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n5_src", "label": "https://shop.com/cart/view?id=7", "color": "gray", "x": -2.0, "y": -1, "w": 5}
   ],
   "tokens": [
