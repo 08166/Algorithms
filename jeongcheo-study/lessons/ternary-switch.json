@@ -50,15 +50,13 @@
       "kind": "idea",
       "title": {"en": "Pick one of two values", "ko": "두 값 중 하나를 고른다"},
       "body": [
-        {"en": "The conditional operator condition ?", "ko": "삼항 연산자 조건식 ?"},
         {
-          "en": "a  :: b yields a when the condition is true and b when it is false.",
-          "ko": "참값  :: 거짓값은 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 선택한다."
+          "en": "The conditional operator condition ? a : b yields a when the condition is true and b when it is false.",
+          "ko": "삼항 연산자 조건식 ? 참값 : 거짓값은 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 선택한다."
         },
-        {"en": "big = a > b ?", "ko": "big = a > b ?"},
         {
-          "en": "a  :: b; stores the larger of a and b. It can be used in C and Java.",
-          "ko": "a  :: b;는 a와 b 중 큰 값을 big에 저장한다. C와 Java에서 쓸 수 있다."
+          "en": "big = a > b ? a : b; stores the larger of a and b. It can be used in C and Java.",
+          "ko": "big = a > b ? a : b;는 a와 b 중 큰 값을 big에 저장한다. C와 Java에서 쓸 수 있다."
         }
       ],
       "key": {"en": "condition ? true : false", "ko": "조건식 ? 참값 : 거짓값"},
@@ -109,11 +107,9 @@
           "en": "The operator is shorter than an if statement and is convenient when assigning a value.",
           "ko": "삼항 연산자는 if문보다 짧아서 값을 대입할 때 편리하다."
         },
-        {"en": "Nested operators such as a > b ?", "ko": "a > b ?"},
-        {"en": "a  :: b > c ?", "ko": "a  :: b > c ?"},
         {
-          "en": "b  :: c are hard to read. In such cases, an if statement is recommended.",
-          "ko": "b  :: c처럼 중첩하면 읽기 어려워진다. 이럴 때는 if문을 쓰는 것이 좋다."
+          "en": "Nested operators such as a > b ? a : b > c ? b : c are hard to read. In such cases, an if statement is recommended.",
+          "ko": "a > b ? a : b > c ? b : c처럼 중첩하면 읽기 어려워진다. 이럴 때는 if문을 쓰는 것이 좋다."
         }
       ],
       "key": {"en": "Complex branch → if", "ko": "복잡한 분기는 if문"},

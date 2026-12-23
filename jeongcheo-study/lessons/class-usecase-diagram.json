@@ -80,12 +80,12 @@
       "title": {"en": "Reading one operation", "ko": "오퍼레이션 한 줄 읽기"},
       "body": [
         {
-          "en": "In '+ resize(int, int)  :: void', + is the access modifier, resize is the name, (int, int) is the parameter list, and void is the return type.",
-          "ko": "'+ resize(int, int)  :: void'에서 +는 접근 제어자, resize는 이름, (int, int)는 매개변수, void는 반환 타입이다."
+          "en": "In '+ resize(int, int) : void', + is the access modifier, resize is the name, (int, int) is the parameter list, and void is the return type.",
+          "ko": "'+ resize(int, int) : void'에서 +는 접근 제어자, resize는 이름, (int, int)는 매개변수, void는 반환 타입이다."
         },
         {
-          "en": "An attribute is written as 'name  :: type', such as '- price : int'.",
-          "ko": "속성은 '- price  :: int'처럼 '이름 : 타입'으로 적는다."
+          "en": "An attribute is written as 'name : type', such as '- price : int'.",
+          "ko": "속성은 '- price : int'처럼 '이름 : 타입'으로 적는다."
         }
       ],
       "key": {"en": "Access, name, (parameters) : return type", "ko": "접근 제어자, 이름, (매개변수) : 반환 타입"},

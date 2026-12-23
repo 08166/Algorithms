@@ -142,8 +142,8 @@
       "title": {"en": "[ ] stops, get does not", "ko": "[ ]는 멈추고 get은 넘어간다"},
       "body": [
         {
-          "en": "For d = {\"kim\" :: 95, \"lee\": 70}, d[\"park\"] raises KeyError because there is no such key.",
-          "ko": "d = {\"kim\" :: 95, \"lee\": 70}에서 d[\"park\"]은 그런 키가 없어 KeyError가 발생한다."
+          "en": "For d = {\"kim\": 95, \"lee\": 70}, d[\"park\"] raises KeyError because there is no such key.",
+          "ko": "d = {\"kim\": 95, \"lee\": 70}에서 d[\"park\"]은 그런 키가 없어 KeyError가 발생한다."
         },
         {
           "en": "d.get(\"park\", 0) returns the default value 0 instead. Without a default, get returns None.",
@@ -216,10 +216,9 @@
           "en": "d[\"lee\"] = 80 changes the value if the key exists and adds a new pair if it does not.",
           "ko": "d[\"lee\"] = 80은 키가 있으면 값을 바꾸고 없으면 새 쌍을 추가한다."
         },
-        {"en": "pop(\"kim\") removes the pair and returns 95.", "ko": "pop(\"kim\")은 쌍을 지우고 값 95를 반환한다."},
         {
-          "en": "update({\"choi\" :: 60}) merges the pairs of another dictionary.",
-          "ko": "update({\"choi\" :: 60})는 다른 딕셔너리의 쌍을 합친다."
+          "en": "pop(\"kim\") removes the pair and returns 95. update({\"choi\": 60}) merges the pairs of another dictionary.",
+          "ko": "pop(\"kim\")은 쌍을 지우고 값 95를 반환한다. update({\"choi\": 60})는 다른 딕셔너리의 쌍을 합친다."
         }
       ],
       "key": {"en": "pop returns the value", "ko": "pop은 값을 반환한다"},

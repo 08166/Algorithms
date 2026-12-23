@@ -107,13 +107,14 @@
       "kind": "idea",
       "title": {"en": "Address classes", "ko": "주소 클래스"},
       "body": [
-        {"en": "The first octet determines the class.", "ko": "첫 번째 옥텟으로 클래스를 구분한다."},
+        {"en": "The first octet tells the class.", "ko": "첫 번째 옥텟으로 클래스를 구분한다."},
+        {"en": "A :: 0 to 127", "ko": "A :: 0~127"},
+        {"en": "B :: 128 to 191", "ko": "B :: 128~191"},
+        {"en": "C :: 192 to 223", "ko": "C :: 192~223"},
+        {"en": "D :: 224 to 239 (multicast)", "ko": "D :: 224~239(멀티캐스트)"},
+        {"en": "E :: 240 to 255 (reserved)", "ko": "E :: 240~255(예약)"},
         {
-          "en": "A :: 0 to 127, B: 128 to 191, C: 192 to 223, D: 224 to 239 (multicast), E: 240 to 255 (reserved).",
-          "ko": "A :: 0~127, B: 128~191, C: 192~223, D: 224~239(멀티캐스트), E: 240~255(예약)"
-        },
-        {
-          "en": "The default masks are 255.0.0.0 for class A, 255.255.0.0 for B, and 255.255.255.0 for C.",
+          "en": "The default subnet masks are 255.0.0.0 for class A, 255.255.0.0 for class B, and 255.255.255.0 for class C.",
           "ko": "기본 서브넷 마스크는 A 클래스 255.0.0.0, B 클래스 255.255.0.0, C 클래스 255.255.255.0이다."
         }
       ],

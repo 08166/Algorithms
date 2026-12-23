@@ -80,8 +80,8 @@
       "title": {"en": "__init__ runs when an object is created", "ko": "객체를 만들 때 __init__이 실행된다"},
       "body": [
         {
-          "en": "class Dog :: with def __init__(self, name): self.name = name defines the constructor.",
-          "ko": "class Dog :: 안에 def __init__(self, name): self.name = name을 적으면 생성자가 된다."
+          "en": "class Dog: with def __init__(self, name): self.name = name defines the constructor.",
+          "ko": "class Dog: 안에 def __init__(self, name): self.name = name을 적으면 생성자가 된다."
         },
         {
           "en": "d = Dog(\"Coco\") calls it automatically and stores the name in the instance variable self.name.",

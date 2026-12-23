@@ -115,8 +115,7 @@
           "en": "The conditional operator selects A if the condition is true and B if it is false. It is the only operator in C with three operands.",
           "ko": "조건 연산자는 조건이 참이면 A, 거짓이면 B를 고른다. C에서 피연산자가 세 개인 유일한 연산자이다."
         },
-        {"en": "max = a > b ?", "ko": "max = a > b ?"},
-        {"en": "a  :: b; stores the larger value.", "ko": "a  :: b;는 더 큰 값을 저장한다."}
+        {"en": "max = a > b ? a : b; stores the larger value.", "ko": "max = a > b ? a : b;는 더 큰 값을 저장한다."}
       ],
       "key": {"en": "A short if-else that gives a value", "ko": "값을 돌려주는 짧은 if-else"},
       "metrics": {},

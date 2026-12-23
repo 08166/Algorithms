@@ -65,12 +65,12 @@
       "title": {"en": "A small function without a name", "ko": "이름 없는 작은 함수"},
       "body": [
         {
-          "en": "lambda x :: x * 10 is a function in one line. The part before the colon is the parameter, and the part after it is the returned value.",
-          "ko": "lambda x :: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수, 뒤가 반환값이다."
+          "en": "lambda x: x * 10 is a function in one line. The part before the colon is the parameter, and the part after it is the returned value.",
+          "ko": "lambda x: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수, 뒤가 반환값이다."
         },
         {
-          "en": "map(lambda x :: x * 10, [2, 3, 5]) works without a separate def.",
-          "ko": "map(lambda x :: x * 10, [2, 3, 5])처럼 쓰면 def로 따로 정의하지 않아도 된다."
+          "en": "map(lambda x: x * 10, [2, 3, 5]) works without a separate def.",
+          "ko": "map(lambda x: x * 10, [2, 3, 5])처럼 쓰면 def로 따로 정의하지 않아도 된다."
         }
       ],
       "key": {"en": "lambda parameter: value", "ko": "lambda 매개변수: 반환값"},

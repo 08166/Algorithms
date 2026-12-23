@@ -44,7 +44,7 @@
       "title": {"en": "Front, middle, back", "ko": "앞, 가운데, 뒤"},
       "body": [
         {"en": "Prefix (Polish) puts the operator in front: + A B.", "ko": "전위 표기(Prefix, Polish)는 연산자를 앞에 둔다: + A B."},
-        {"en": "Infix puts it in the middle :: A + B.", "ko": "중위 표기(Infix)는 가운데 둔다 :: A + B."},
+        {"en": "Infix puts it in the middle: A + B.", "ko": "중위 표기(Infix)는 가운데 둔다: A + B."},
         {
           "en": "Postfix (reverse Polish) puts it at the back: A B +. They correspond to preorder, inorder, and postorder of an expression tree.",
           "ko": "후위 표기(Postfix, Reverse Polish)는 뒤에 둔다: A B +. 수식 트리의 전위, 중위, 후위 운행과 같다."

@@ -106,8 +106,8 @@
         },
         {"en": "Its original space disappears, and it is fixed at the given position.", "ko": "원래 차지하던 공간은 사라지고 지정한 위치에 놓인다."},
         {
-          "en": "top :: 50px; left: 20px; means 50 down from the top and 20 from the left.",
-          "ko": "top :: 50px; left: 20px;이면 기준의 위에서 50px, 왼쪽에서 20px 떨어진 곳이다."
+          "en": "top: 50px; left: 20px; means 50 down from the top and 20 from the left.",
+          "ko": "top: 50px; left: 20px;이면 기준의 위에서 50px, 왼쪽에서 20px 떨어진 곳이다."
         }
       ],
       "key": {"en": "Ancestor needs relative etc.", "ko": "기준이 될 조상에 relative 등을 준다"},

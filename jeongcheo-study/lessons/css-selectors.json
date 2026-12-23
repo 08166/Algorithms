@@ -83,12 +83,8 @@
           "ko": "선택자(Selector)는 스타일을 적용할 대상을 고르고, 중괄호 안에 스타일을 선언한다."
         },
         {
-          "en": "A property and its value are separated by a colon, and each declaration ends with a semicolon.",
-          "ko": "속성과 값은 콜론으로 구분하고 선언마다 세미콜론으로 끝낸다."
-        },
-        {
-          "en": "p { color :: red; text-align: center; } makes every paragraph red and centered.",
-          "ko": "p { color :: red; text-align: center; }는 모든 문단의 글자를 빨간색으로, 가운데 정렬한다."
+          "en": "A property and its value are separated by a colon, and each declaration ends with a semicolon. p { color: red; text-align: center; } makes every paragraph red and centered.",
+          "ko": "속성과 값은 콜론으로 구분하고 선언마다 세미콜론으로 끝낸다. p { color: red; text-align: center; }는 모든 문단의 글자를 빨간색으로, 가운데 정렬한다."
         }
       ],
       "key": {"en": "Colon between, semicolon at the end", "ko": "사이는 콜론, 끝은 세미콜론"},
@@ -176,8 +172,8 @@
           "ko": "그룹 선택자는 선택자를 쉼표로 나열해 한 번에 같은 스타일을 적용한다."
         },
         {
-          "en": "h1, h2, p { text-align :: center; } centers all three kinds of elements.",
-          "ko": "h1, h2, p { text-align :: center; }는 세 종류의 요소를 모두 가운데로 정렬한다."
+          "en": "h1, h2, p { text-align: center; } centers all three kinds of elements.",
+          "ko": "h1, h2, p { text-align: center; }는 세 종류의 요소를 모두 가운데로 정렬한다."
         }
       ],
       "key": {"en": "Separate with commas", "ko": "쉼표로 구분한다"},

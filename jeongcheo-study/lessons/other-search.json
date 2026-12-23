@@ -124,8 +124,12 @@
           "ko": "이분 검색과 비슷하지만 피보나치 수열로 구간을 나눈다."
         },
         {
-          "en": "It is O(log n) and can reduce the number of accesses. It is used for sequential access devices such as tapes.",
-          "ko": "O(log n)이고 접근 횟수를 줄일 수 있어 테이프 같은 순차 접근 장치에 쓴다."
+          "en": "It is O(log n). It makes slightly more comparisons than binary search.",
+          "ko": "O(log n)이다. 비교 횟수는 이분 검색보다 조금 많다."
+        },
+        {
+          "en": "It finds positions with only addition and subtraction, and the next position is closer. That suits devices such as tape, where moving takes time.",
+          "ko": "덧셈과 뺄셈만으로 위치를 구하고, 다음 위치가 가깝다. 그래서 테이프처럼 이동에 시간이 걸리는 장치에 알맞다."
         }
       ],
       "key": "13 → 8 + 5 → 5 + 3",
