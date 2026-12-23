@@ -1,4 +1,4 @@
-use crate::{browser::open_home, content::Lang, icon::*, model::{Exam, Lesson, Ui}};
+use crate::{browser::{self, open_home}, content::Lang, icon::*, model::{Exam, Lesson, Ui}};
 use leptos::{ev, html, prelude::*};
 
 const REPO: &str = "https://github.com/08166/Algorithms";
@@ -44,7 +44,7 @@ pub fn Header(
                 </button>
                 <Search lessons=lessons label=ui.search.clone() empty=ui.no_result.clone() />
                 <div class="max-sm:hidden"><Languages lang=lang label=ui.language.clone() /></div>
-                <button class="field px-[7px]" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| dark.update(|d| *d = !*d)>
+                <button class="field px-[7px]" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| { dark.update(|d| *d = !*d); browser::write_dark(dark.get_untracked()); }>
                     <Icon d=Signal::derive(move || if dark.get() { SUN } else { MOON }) />
                 </button>
                 <a href=REPO target="_blank" rel="noopener" class="hidden pl-1 leading-tight 2xl:block">

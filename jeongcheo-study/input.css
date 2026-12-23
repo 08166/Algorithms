@@ -38,6 +38,8 @@
 }
 
 :root {
+  /* 밝은 테마를 고른 사람에게는 사파리의 자동 어둡게가 끼어들지 않게 한다 */
+  color-scheme: light only;
   --card-shadow: inset 0 1px 0 #ffffffa6, 0 1px 0 #503c230f, 0 10px 22px -16px #503c2359;
   --btn-shadow: 0 1.5px 0 #34302b;
   --on-shadow: inset 0 1px 0 #ffffff8c, 1.5px 2.5px 0 #1d1b18;
@@ -51,8 +53,13 @@
   --gray-top-1: #f7f0e7; --gray-top-2: #f0e7dc; --gray-side-1: #ece2d5; --gray-side-2: #ddd0bf;
 }
 
+/* 테마를 정하기 전의 빈 화면이 어두운 휴대폰에서 하얗게 번쩍이지 않게 한다 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; --color-paper: #0b0c10; }
+}
+
 :root[data-theme="dark"] {
-  color-scheme: dark;
+  color-scheme: dark only;
   --color-paper: #0b0c10;
   --color-main: #111318;
   --color-panel: #101116;
@@ -110,16 +117,15 @@
   :root[data-theme="dark"] .mark { @apply border-b border-leafy text-leafy; background: none; }
 }
 
-/* PDF에서 잘라 온 그림, 표, 코드. 1포인트의 크기를 화면에 맞추고, 어두운 화면에서는 글자를 밝게 뒤집는다 */
+/* PDF에서 잘라 온 그림, 표, 코드. 1포인트의 크기를 화면에 맞춘다. 바탕색은 pdf.js가 읽어 그림에 함께 칠한다 */
 .sheet { container-type: inline-size; }
 .crop {
   --pt: min(var(--pt-max), (100cqw - 60px) / var(--widest));
   --pt-max: 1.7px;
-  display: block;
+  @apply block rounded-md bg-card;
   width: calc(var(--pt) * var(--w));
   height: calc(var(--pt) * var(--h));
 }
-:root[data-theme="dark"] .crop { filter: invert(1) hue-rotate(180deg); }
 @media (min-width: 1024px) { .crop { --pt-max: 2px; } }
 
 /* 나타나고 사라질 때 부드럽게 바뀐다 */

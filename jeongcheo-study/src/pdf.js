@@ -42,15 +42,20 @@ function pageAt(url, number, scale) {
   return page;
 }
 
-// 흰 바탕을 투명하게 바꿔 카드의 색이 비치게 한다. 흰 종이에 올리면 원래 색과 똑같다
-function clearWhite(context, width, height) {
+/// 흰 종이와 검은 글자를 카드의 색에 맞춘다. 바탕이 어두우면 글자를 밝게 뒤집는다.
+/// 바탕까지 그림에 칠해 두어, 브라우저가 카드의 색을 바꿔도 글자가 묻히지 않는다
+function paint(canvas) {
+  const context = canvas.getContext("2d");
+  const { width, height } = canvas;
   const image = context.getImageData(0, 0, width, height);
-  const data = image.data;
+  // 색 이름을 숫자로 바꾸려고 한 점을 칠해 읽는다
+  context.fillStyle = getComputedStyle(canvas).backgroundColor;
+  context.fillRect(0, 0, 1, 1);
+  const paper = context.getImageData(0, 0, 1, 1).data;
+  const ink = paper[0] + paper[1] + paper[2] < 384 ? 255 : 0;
+  const { data } = image;
   for (let i = 0; i < data.length; i += 4) {
-    const white = Math.min(data[i], data[i + 1], data[i + 2]);
-    const alpha = 255 - white;
-    for (let c = i; c < i + 3; c++) data[c] = alpha ? ((data[c] - white) * 255) / alpha : 0;
-    data[i + 3] = alpha;
+    for (let c = 0; c < 3; c++) data[i + c] = ink + ((paper[c] - ink) * data[i + c]) / 255;
   }
   context.putImageData(image, 0, 0);
 }
@@ -108,7 +113,7 @@ export function warm(url) {
 
 /// host 안의 글자 자리를 채우고, canvas마다 data-box("쪽,왼쪽,위,너비,높이")에 적힌 부분을 그린다.
 /// lazy 이면 host를 밀어 가까워진 canvas만 그리고, 멀어지면 메모리를 비운다.
-/// lazy 가 아니면 카드 안에 놓는 조각이라 흰 바탕을 지운다
+/// lazy 가 아니면 카드 안에 놓는 조각이라 카드의 색에 맞춘다
 export function show(host, url, lazy, done) {
   const states = new Map();
   let stopped = false;
@@ -127,10 +132,9 @@ export function show(host, url, lazy, done) {
       const [left, top, wide, high] = [x, y, w, h].map((n) => Math.round(n * scale));
       canvas.width = wide;
       canvas.height = high;
-      const context = canvas.getContext("2d");
-      context.drawImage(page, left, top, wide, high, 0, 0, wide, high);
+      canvas.getContext("2d").drawImage(page, left, top, wide, high, 0, 0, wide, high);
       if (lazy) done(true);
-      else clearWhite(context, wide, high);
+      else paint(canvas);
     } catch {
       state.width = 0;
       if (!stopped) done(false);
@@ -164,8 +168,15 @@ export function show(host, url, lazy, done) {
     if (lazy) near.observe(canvas);
     size.observe(canvas);
   }
+  // 밝기를 바꾸면 카드의 색으로 다시 그린다
+  const theme = new MutationObserver(() => {
+    if (lazy) return;
+    for (const [canvas, state] of states) { state.width = 0; draw(canvas); }
+  });
+  theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
   return () => {
     stopped = true;
+    theme.disconnect();
     near.disconnect();
     size.disconnect();
   };

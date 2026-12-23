@@ -43,12 +43,11 @@ fn App() -> impl IntoView {
         document().set_title(&content::load_ui(lang).site);
     });
     let dark = RwSignal::new(browser::read_dark());
-    Effect::new(move |before: Option<bool>| {
+    // 직접 고르기 전에는 보는 중에 바뀌어도 컴퓨터나 휴대폰의 설정을 따른다
+    browser::on_system_theme(move || dark.set(browser::read_dark()));
+    Effect::new(move |_| {
         let dark = dark.get();
-        // 직접 바꿨을 때만 저장해, 그 전에는 컴퓨터의 설정을 따른다
-        if before.is_some() { browser::write_dark(dark); }
         if let Some(root) = document().document_element() { let _ = root.set_attribute("data-theme", if dark { "dark" } else { "light" }); }
-        dark
     });
     let exam = RwSignal::new(exam_for_address());
     Effect::new(move |_| browser::write_exam(&exam.get()));

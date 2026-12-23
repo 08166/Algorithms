@@ -1,7 +1,7 @@
 //! 주소창과 브라우저 저장소를 다루는 곳
 
 use crate::{content::Lang, mock::{Format, Run}};
-use leptos::{prelude::*, web_sys::Storage};
+use leptos::{prelude::*, wasm_bindgen::{closure::Closure, JsCast}, web_sys::{MediaQueryList, Storage}};
 use std::collections::HashSet;
 
 const DONE_KEY: &str = "done-lessons";
@@ -76,13 +76,23 @@ pub fn write_lang(lang: Lang) {
     write(LANG_KEY, lang.code());
 }
 
+fn system_theme() -> Option<MediaQueryList> {
+    window().match_media("(prefers-color-scheme: dark)").ok().flatten()
+}
+
 /// 고른 적이 없으면 컴퓨터의 설정을 따른다
 pub fn read_dark() -> bool {
     match read(THEME_KEY).as_str() {
         "dark" => true,
         "light" => false,
-        _ => window().match_media("(prefers-color-scheme: dark)").ok().flatten().is_some_and(|m| m.matches()),
+        _ => system_theme().is_some_and(|m| m.matches()),
     }
+}
+
+/// 컴퓨터의 밝기 설정이 바뀔 때마다 알린다. 사이트가 열려 있는 동안 계속 쓴다
+pub fn on_system_theme(changed: impl FnMut() + 'static) {
+    let changed = Closure::<dyn FnMut()>::new(changed).into_js_value();
+    if let Some(m) = system_theme() { let _ = m.add_event_listener_with_callback("change", changed.unchecked_ref()); }
 }
 
 /// 휴대폰처럼 좁은 화면인지
