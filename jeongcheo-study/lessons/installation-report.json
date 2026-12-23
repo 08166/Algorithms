@@ -150,8 +150,8 @@
       "title": {"en": "Platform result and system result", "ko": "플랫폼 결과와 시스템 결과"},
       "body": [
         {
-          "en": "The platform result reviews each product: type (software, DB, VPN), equipment (UNIX, NT), software name, installation date, test result (success or failure), and corrections.",
-          "ko": "플랫폼 설치 결과는 제품별로 구분(S/W, DB, VPN 등), 장비(UNIX, NT 등), S/W명, 설치 일자, 설치 테스트 결과(성공/실패), 수정 사항을 적는다."
+          "en": "The platform result reviews each product: type (software, DB, VPN), equipment (UNIX, NT), software name, installation date, test result (success or failure), and the number installed.",
+          "ko": "플랫폼 설치 결과는 제품별로 구분(S/W, DB, VPN 등), 장비(UNIX, NT 등), S/W명, 설치 일자, 설치 테스트 결과(성공/실패), 설치 수량을 적는다."
         },
         {
           "en": "The system result verifies that every component was installed as planned and records the system name, date, test, and person in charge.",

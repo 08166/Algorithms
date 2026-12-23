@@ -149,8 +149,8 @@
           "ko": "프로젝트의 규모와 기간에 따라 검토 기준과 방법을 정한다."
         },
         {
-          "en": "Reviewers such as analysts, architects, users, and testers are selected, and the schedule and procedure are announced.",
-          "ko": "분석가, 아키텍트, 사용자, 테스터 같은 검토자를 선정하고 일정과 절차를 알린다."
+          "en": "Reviewers such as quality managers, analysts, architects, users, and testers are selected, and the schedule and procedure are announced.",
+          "ko": "품질관리자, 분석가, 아키텍트, 사용자, 테스터 같은 검토자를 선정하고 일정과 절차를 알린다."
         }
       ],
       "key": {"en": "Criteria, reviewers, schedule", "ko": "기준, 검토자, 일정"},
@@ -216,15 +216,21 @@
       "title": {"en": "Complete, accurate, consistent", "ko": "완전성, 정확성, 일관성"},
       "body": [
         {
-          "en": "Functional completeness is the ratio of elicited functions to all user functions, and quality completeness is the same ratio for non-functional requirements. Functional accuracy is the ratio of clearly described functions to elicited ones.",
-          "ko": "기능 완전성은 전체 사용자 기능 중 도출된 비율이고, 품질 완전성은 비기능 요구사항의 같은 비율이다. 기능 정확성은 도출된 기능 중 명확하게 기술된 비율이다."
+          "en": "Functional completeness :: functional requirements elicited / all functional requirements of the users",
+          "ko": "기능 완전성 :: 도출된 기능 요구사항 수 / 전체 사용자 기능 요구사항 수"
         },
+        {"en": "Quality completeness :: the same ratio for non-functional requirements", "ko": "품질 완전성 :: 비기능 요구사항에 같은 식을 쓴다"},
         {
-          "en": "Quality accuracy is whether non-functional requirements are specific enough to verify. Consistency is how free requirements are from conflict: conflicting requirements divided by elicited ones. A lower ratio is better.",
-          "ko": "품질 정확성은 비기능 요구사항이 검증할 수 있을 만큼 구체적인 정도이다. 일관성은 도출된 요구사항 중 충돌하는 수의 비율로 평가하며, 이 값은 낮을수록 좋다."
+          "en": "Functional accuracy :: functional requirements described logically / detailed functional requirements elicited",
+          "ko": "기능 정확성 :: 논리적으로 기술된 기능 요구사항 수 / 도출된 세부 기능 요구사항 수"
+        },
+        {"en": "Quality accuracy :: the same ratio for non-functional requirements", "ko": "품질 정확성 :: 비기능 요구사항에 같은 식을 쓴다"},
+        {
+          "en": "Consistency :: conflicts between related requirements / relations among the elicited requirements. Lower is better",
+          "ko": "일관성 :: 연관된 요구사항끼리 충돌한 건수 / 도출된 요구사항 사이의 연관 건수. 낮을수록 좋다"
         }
       ],
-      "key": {"en": "Complete: nothing missing. Accurate: clear.", "ko": "완전성은 빠짐없이, 정확성은 분명하게"},
+      "key": {"en": "Complete: nothing missing. Accurate: described logically.", "ko": "완전성은 빠짐없이, 정확성은 논리에 맞게"},
       "metrics": {"k": {"en": "measure", "ko": "측정"}},
       "show": ["s7a", "s7b", "s7c", "n7_front"],
       "flows": [
@@ -239,10 +245,9 @@
         {
           "at": {"t7_1": ["n7_front", 0], "t7_2": ["n7_front", 3.2], "t7_3": ["n7_front", 6.4]},
           "notes": {
-            "n7_front": {"en": "lower is better", "ko": "낮을수록 좋음"},
             "s7a": {"en": "elicited / all", "ko": "도출 / 전체"},
-            "s7b": {"en": "clear / elicited", "ko": "명확 / 도출"},
-            "s7c": {"en": "conflicts / elicited", "ko": "충돌 / 도출"}
+            "s7b": {"en": "logical / detailed", "ko": "논리적 / 세부"},
+            "s7c": {"en": "conflicts / relations", "ko": "충돌 / 연관: 낮을수록 좋음"}
           },
           "labels": {"t7_1": "90%", "t7_2": "80%", "t7_3": "20%"}
         }
