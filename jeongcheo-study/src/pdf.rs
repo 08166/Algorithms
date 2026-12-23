@@ -6,10 +6,16 @@ use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen(module = "/src/pdf.js")]
 extern "C" {
+    fn warm(url: &str);
     fn show(host: &HtmlElement, url: &str, lazy: bool, done: &Closure<dyn FnMut(bool)>) -> Function;
 }
 
-/// host 안의 canvas에 문제를 그린다. 화면이 사라지면 그리기를 멈춘다.
+/// 문제를 열기 전에 PDF를 미리 받아 둔다
+pub fn prepare(url: &str) {
+    warm(url);
+}
+
+/// host 안에 문제의 글자와 그림을 채운다. 화면이 사라지면 그리기를 멈춘다.
 /// lazy 이면 밀어서 보는 긴 화면이라 가까운 것만 그린다.
 /// ready 는 처음에 None, 그린 뒤에는 성공했는지를 담는다
 pub fn draw(host: &HtmlElement, url: &str, lazy: bool, ready: RwSignal<Option<bool>>) {

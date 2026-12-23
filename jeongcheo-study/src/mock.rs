@@ -2,6 +2,7 @@
 
 use crate::{content::{parse, Lang}, model::{Course, Lesson}};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 const UI: &str = include_str!("../exams/ui.json");
 const FORMATS: &str = include_str!("../exams/formats.json");
@@ -25,6 +26,7 @@ pub struct Words {
     pub open: String,
     #[serde(rename = "continue")]
     pub continue_: String,
+    pub retry: String,
     pub see_result: String,
     pub resume: String,
     pub finished: String,
@@ -66,8 +68,13 @@ pub struct Words {
     pub loading: String,
     pub failed: String,
     pub confirm: String,
-    pub confirm_left: String,
+    pub confirm_blank: String,
+    pub confirm_about: String,
+    pub confirm_flags: String,
+    pub submit_anyway: String,
     pub keep: String,
+    pub result: String,
+    pub untried: String,
     pub time_up: String,
     pub pass: String,
     pub low: String,
@@ -81,10 +88,7 @@ pub struct Words {
     pub why: String,
     pub lesson: String,
     pub only_wrong: String,
-    pub again: String,
-    pub again_confirm: String,
     pub redraw: String,
-    pub redraw_confirm: String,
 }
 
 /// 시험마다 다른 과목과 시간
@@ -109,7 +113,7 @@ impl Format {
     }
 }
 
-/// 기출문제 한 회. 문제는 원본 PDF에만 있고, 여기에는 답과 해설과 PDF 안의 위치만 적는다
+/// 기출문제 한 회. 문제 문장은 원본 PDF에서 읽고, 여기에는 답과 해설과 PDF 안의 위치만 적는다
 #[derive(Deserialize, Clone)]
 pub struct PastSet {
     pub id: String,
@@ -149,8 +153,11 @@ pub struct PastQuestion {
     pub lesson: String,
     /// 단이나 쪽이 바뀌면 영역이 여러 개다
     pub stem: Vec<Area>,
-    /// 문제에 딸린 그림, 표, 코드
+    /// 문제에 딸린 그림, 표, 코드. 이것만 그림으로 보여 준다
     pub figure: Vec<Area>,
+    /// 문제와 보기 네 개의 줄바꿈을 잇는 법. 줄이 바뀐 곳마다 단어 중간이면 +, 단어 사이면 빈칸.
+    /// 글자가 없고 그림뿐인 보기는 None
+    pub breaks: Vec<Option<String>>,
     pub choices: Vec<Vec<Area>>,
     /// 보기마다 맞거나 틀린 이유
     pub notes: Vec<String>,
@@ -166,13 +173,13 @@ pub struct Item {
 
 #[derive(Clone)]
 pub enum Body {
-    Paper { stem: Vec<Area>, figure: Vec<Area>, choices: Vec<Vec<Area>>, notes: Vec<String> },
+    Paper { stem: Vec<Area>, figure: Vec<Area>, breaks: Vec<Option<String>>, choices: Vec<Vec<Area>>, notes: Vec<String> },
     Text { q: String, choices: Vec<String>, why: String },
 }
 
 impl From<PastQuestion> for Item {
     fn from(q: PastQuestion) -> Self {
-        Item { answer: q.answer, lesson: q.lesson, body: Body::Paper { stem: q.stem, figure: q.figure, choices: q.choices, notes: q.notes } }
+        Item { answer: q.answer, lesson: q.lesson, body: Body::Paper { stem: q.stem, figure: q.figure, breaks: q.breaks, choices: q.choices, notes: q.notes } }
     }
 }
 
@@ -240,6 +247,9 @@ pub struct Run {
     pub current: usize,
     pub left_ms: f64,
     pub done: bool,
+    /// 제출한 뒤에 풀어 본 문제와 고른 보기. 점수에는 넣지 않는다
+    #[serde(default)]
+    pub tried: BTreeMap<usize, usize>,
     /// 모의고사에서 뽑은 문제. 기출문제는 비어 있다
     #[serde(default)]
     pub picks: Vec<Pick>,
@@ -248,7 +258,7 @@ pub struct Run {
 impl Run {
     pub fn new(format: &Format, picks: Vec<Pick>) -> Self {
         let n = format.questions();
-        Run { answers: vec![None; n], flags: vec![false; n], current: 0, left_ms: f64::from(format.minutes) * 60_000.0, done: false, picks }
+        Run { answers: vec![None; n], flags: vec![false; n], current: 0, left_ms: f64::from(format.minutes) * 60_000.0, done: false, tried: BTreeMap::new(), picks }
     }
 
     /// 저장된 답안이 지금 시험에 맞는지. 문제 수가 바뀌었거나 값이 망가졌으면 쓰지 않는다
@@ -260,6 +270,26 @@ impl Run {
 
     pub fn answered(&self) -> usize {
         self.answers.iter().flatten().count()
+    }
+
+    /// 고른 답. 제출한 뒤에 풀어 본 답도 포함한다
+    pub fn picked(&self, i: usize) -> Option<usize> {
+        self.answers[i].or_else(|| self.tried.get(&i).copied())
+    }
+
+    /// 정답과 해설을 보여 줄 문제인지. 안 푼 문제는 풀어 볼 때까지 가린다
+    pub fn shown(&self, i: usize) -> bool {
+        self.done && self.picked(i).is_some()
+    }
+
+    /// 풀 때는 같은 답을 다시 누르면 지운다. 제출한 뒤에는 안 푼 문제만 한 번 풀어 볼 수 있다
+    pub fn pick(&mut self, choice: usize) {
+        let i = self.current;
+        if !self.done {
+            self.answers[i] = (self.answers[i] != Some(choice)).then_some(choice);
+        } else if self.picked(i).is_none() {
+            self.tried.insert(i, choice);
+        }
     }
 }
 
@@ -353,6 +383,8 @@ mod tests {
                 assert!((1..=CHOICES).contains(&q.answer), "{at}: 정답 번호");
                 assert_eq!((q.choices.len(), q.notes.len()), (CHOICES, CHOICES), "{at}: 보기와 해설의 수");
                 assert!(q.notes.iter().all(|n| !n.is_empty()), "{at}: 빈 해설");
+                assert_eq!(q.breaks.len(), CHOICES + 1, "{at}: 문제와 보기의 줄바꿈");
+                assert!(q.breaks[0].is_some() && q.breaks.iter().flatten().flat_map(|b| b.chars()).all(|c| c == '+' || c == ' '), "{at}: 줄바꿈 기호");
                 assert!(exam.has(&q.lesson), "{at}: 없는 레슨 {}", q.lesson);
                 for part in q.choices.iter().chain([&q.stem]) {
                     assert!(!part.is_empty(), "{at}: 위치가 없음");
@@ -410,6 +442,21 @@ mod tests {
             let report = grade(&key, &format, &answers);
             assert_eq!((report.right, report.average, report.verdict), (right.to_vec(), average, verdict));
         }
+    }
+
+    #[test]
+    fn blank_questions_stay_hidden_until_tried() {
+        let format = load_format("industrial", Lang::Ko).unwrap();
+        let mut run = Run::new(&format, vec![]);
+        run.pick(2);
+        assert!(!run.shown(0), "제출하기 전에 정답이 보임");
+        run.done = true;
+        run.pick(3);
+        assert_eq!((run.answers[0], run.shown(0), run.shown(1)), (Some(2), true, false));
+        run.current = 1;
+        run.pick(4);
+        run.pick(1);
+        assert_eq!((run.answers[1], run.picked(1), run.shown(1)), (None, Some(4), true), "풀어 본 답이 점수에 들어가거나 바뀜");
     }
 
     #[test]

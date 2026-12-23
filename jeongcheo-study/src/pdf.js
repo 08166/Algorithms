@@ -55,7 +55,58 @@ function clearWhite(context, width, height) {
   context.putImageData(image, 0, 0);
 }
 
-/// host 안의 canvas마다 data-box("쪽,왼쪽,위,너비,높이")에 적힌 부분을 그린다.
+const MARKS = "①②③④";
+
+// 쪽마다 읽어 둔 글자. 다음 문제를 바로 보여 준다
+const readings = new Map();
+
+function read(url, number) {
+  const key = `${url} ${number}`;
+  if (!readings.has(key)) {
+    const reading = open(url).then((file) => file.getPage(number))
+      .then(async (page) => ({ height: page.view[3], items: (await page.getTextContent()).items }));
+    readings.set(key, reading);
+    reading.catch(() => readings.delete(key));
+  }
+  return readings.get(key);
+}
+
+/// 영역 안의 글자를 줄마다 읽는다
+async function lines(url, box) {
+  const [number, x, y, w, h] = box.split(",").map(Number);
+  const { height, items } = await read(url, number);
+  const found = [];
+  for (const { str, transform, width } of items) {
+    const left = transform[4];
+    const base = height - transform[5];
+    if (!str || base <= y + 3 || base > y + h + 1 || left >= x + w - 1 || left + width <= x + 1) continue;
+    const line = found.find((l) => Math.abs(l.base - base) < 3) ?? found[found.push({ base, parts: [] }) - 1];
+    line.parts.push({ left, str });
+  }
+  return found.sort((a, b) => a.base - b.base)
+    .map((l) => l.parts.sort((a, b) => a.left - b.left).map((p) => p.str).join("").trim())
+    .filter(Boolean);
+}
+
+/// data-text("영역;영역")에 적힌 곳의 글자를 읽는다. 문장은 고치지 않고 줄바꿈만 잇는다.
+/// 앞의 문제 번호와 보기 번호는 화면에 따로 있으므로 뺀다
+async function sentence(target, url) {
+  const { text, breaks, mark } = target.dataset;
+  const all = (await Promise.all(text.split(";").map((box) => lines(url, box)))).flat();
+  let whole = all.map((line, i) => (i && breaks[i - 1] !== "+" ? " " : "") + line).join("");
+  // 짧은 보기는 한 줄에 두 개가 붙어 있다
+  if (mark) whole = whole.split(new RegExp(`(?=[${MARKS}])`)).find((part) => part[0] === MARKS[mark - 1]) ?? "";
+  whole = whole.replace(mark ? /^.\s*/ : /^\d+\.\s*/, "").trim();
+  if (!whole) throw new Error(`글자가 없음: ${text}`);
+  return whole;
+}
+
+/// 문제를 열기 전에 파일과 첫 쪽을 미리 읽는다
+export function warm(url) {
+  read(url, 1).catch(() => {});
+}
+
+/// host 안의 글자 자리를 채우고, canvas마다 data-box("쪽,왼쪽,위,너비,높이")에 적힌 부분을 그린다.
 /// lazy 이면 host를 밀어 가까워진 canvas만 그리고, 멀어지면 메모리를 비운다.
 /// lazy 가 아니면 카드 안에 놓는 조각이라 흰 바탕을 지운다
 export function show(host, url, lazy, done) {
@@ -78,12 +129,23 @@ export function show(host, url, lazy, done) {
       canvas.height = high;
       const context = canvas.getContext("2d");
       context.drawImage(page, left, top, wide, high, 0, 0, wide, high);
-      if (!lazy) clearWhite(context, wide, high);
-      done(true);
+      if (lazy) done(true);
+      else clearWhite(context, wide, high);
     } catch {
       state.width = 0;
       if (!stopped) done(false);
     }
+  }
+
+  const texts = [...host.querySelectorAll("[data-text]")];
+  if (texts.length) {
+    // 자리를 다시 쓰므로 앞 문제의 글자부터 지우고, 다 읽은 다음 한꺼번에 채운다
+    for (const t of texts) t.textContent = "";
+    Promise.all(texts.map((t) => sentence(t, url))).then((all) => {
+      if (stopped) return;
+      texts.forEach((t, i) => { t.textContent = all[i]; });
+      done(true);
+    }, () => stopped || done(false));
   }
 
   const near = new IntersectionObserver((entries) => {

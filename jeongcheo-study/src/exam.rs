@@ -1,6 +1,6 @@
 //! 시간을 재며 푸는 시험 화면. 왼쪽에 문제 하나, 오른쪽에 답안지
 
-use crate::{browser, icon::*, mock::{self, Format, Item, Pdf, Report, Run, Verdict}, paper::{Layouts, PaperView}, question::{choice_key, Ask, Bank, Question}};
+use crate::{browser, icon::*, mock::{self, Format, Item, Pdf, Report, Run, Verdict}, paper::{Layouts, PaperView}, question::{choice_key, Bank, Question}};
 use leptos::{ev, html, prelude::*, web_sys::js_sys::Date};
 use std::time::Duration;
 
@@ -10,13 +10,18 @@ const LONGEST_TICK_MS: f64 = 3000.0;
 /// 이만큼 남으면 시계를 눈에 띄게 한다
 const HURRY_MS: f64 = 5.0 * 60_000.0;
 
+/// 결과 화면의 주소는 시험 주소 뒤에 이것을 붙인다
+pub const RESULT: &str = "result";
+
 /// 시험 한 회의 내용
 #[derive(Clone)]
 pub struct Round {
     /// 답안을 저장할 이름
     pub id: String,
     pub name: String,
+    /// 목록의 주소와 이 시험을 푸는 주소
     pub back: &'static str,
+    pub here: String,
     pub items: Vec<Item>,
     pub format: Format,
     /// 원본 문제지가 있으면 출처를 밝히고, 원본으로도 볼 수 있다
@@ -35,9 +40,8 @@ pub struct Desk {
     only_wrong: RwSignal<bool>,
     /// 좁은 화면에서 답안지를 펼쳤는지
     open: RwSignal<bool>,
-    /// 제출할지 묻는 중인지
-    asking: RwSignal<bool>,
-    again: Callback<()>,
+    /// 제출할지 묻는 창
+    asking: NodeRef<html::Dialog>,
     card: NodeRef<html::Div>,
     side: NodeRef<html::Div>,
 }
@@ -62,6 +66,16 @@ impl Desk {
         })
     }
 
+    /// 정답을 가려 둔 문제가 하나도 없는지
+    pub fn all_shown(self) -> bool {
+        self.run.with(|r| (0..r.answers.len()).all(|i| r.shown(i)))
+    }
+
+    /// 제출한 뒤에도 안 푼 문제에는 정답 대신 풀어 보라는 말을 보여 준다
+    pub fn untried(self, i: usize) -> Option<AnyView> {
+        self.run.with(|r| r.done && !r.shown(i)).then(|| view! { <p class="mb-4 rounded-xl bg-recap px-3 py-2.5 text-[14px] leading-[1.6] font-semibold">{self.bank.word(|w| &w.untried)}</p> }.into_any())
+    }
+
     /// 맞음, 틀림, 미응답. 색과 함께 기호로도 구분한다
     pub fn mark(self, i: usize) -> (&'static str, &'static str, String) {
         if self.is_right(i) {
@@ -73,12 +87,8 @@ impl Desk {
         }
     }
 
-    /// 같은 답을 다시 누르면 지운다
     pub fn answer(self, choice: usize) {
-        self.run.update(|r| if !r.done {
-            let answer = &mut r.answers[r.current];
-            *answer = (*answer != Some(choice)).then_some(choice);
-        });
+        self.run.update(|r| r.pick(choice));
     }
 
     fn go(self, i: usize) {
@@ -98,36 +108,43 @@ impl Desk {
         if let Some(i) = untrack(|| self.neighbor(forward)) { self.go(i); }
     }
 
-    /// 채점하고 결과를 연다. 문제는 처음 틀린 것으로 옮긴다
+    fn ask(self) {
+        if let Some(dialog) = self.asking.get_untracked() { let _ = dialog.show_modal(); }
+    }
+
+    /// 채점해서 저장하고 결과 화면으로 간다. 문제는 처음 틀린 것으로 옮긴다
     fn finish(self) {
-        self.asking.set(false);
-        self.run.update(|r| r.done = true);
+        if let Some(dialog) = self.asking.get_untracked() { dialog.close(); }
         let missed = untrack(|| (0..self.total()).find(|&i| !self.is_right(i)));
-        self.go(missed.unwrap_or(0));
-        self.open.set(true);
-        if let Some(side) = self.side.get_untracked() { side.set_scroll_top(0); }
+        self.run.update(|r| { r.done = true; r.current = missed.unwrap_or(0); });
+        self.round.with_value(|p| {
+            self.run.with_untracked(|r| browser::write_run(&p.id, r));
+            browser::clear_run(&p.id);
+            browser::open(&format!("{}/{RESULT}", p.here));
+        });
     }
 }
 
-/// run 부터 이어서 본다. again 은 답안을 지우고 새로 시작한다
+/// run 부터 이어서 본다. 제출한 답안이면 결과 화면이다
 #[component]
-pub fn ExamPage(bank: Bank, round: Round, run: Run, again: Callback<()>) -> impl IntoView {
+pub fn ExamPage(bank: Bank, round: Round, run: Run) -> impl IntoView {
     let desk = Desk {
         bank,
         paper: RwSignal::new(round.pdf.is_some() && browser::read_paper()),
         round: StoredValue::new(round),
+        // 좁은 화면에서도 결과를 열면 점수부터 보인다
+        open: RwSignal::new(run.done),
         run: RwSignal::new(run),
         only_wrong: RwSignal::new(false),
-        open: RwSignal::new(false),
-        asking: RwSignal::new(false),
-        again,
+        asking: NodeRef::new(),
         card: NodeRef::new(),
         side: NodeRef::new(),
     };
     Effect::new(move |_| desk.run.with(|r| desk.round.with_value(|p| browser::write_run(&p.id, r))));
     start_clock(desk);
     let keys = window_event_listener(ev::keydown, move |e| {
-        if e.meta_key() || e.ctrl_key() || e.alt_key() || browser::is_typing(false) { return; }
+        let asking = desk.asking.get_untracked().is_some_and(|d| d.open());
+        if asking || e.meta_key() || e.ctrl_key() || e.alt_key() || browser::is_typing(false) { return; }
         match e.key().as_str() {
             "ArrowLeft" => desk.step(false),
             "ArrowRight" => desk.step(true),
@@ -166,10 +183,13 @@ pub fn ExamPage(bank: Bank, round: Round, run: Run, again: Callback<()>) -> impl
                         {move || done.get().then(|| view! { <Score desk=desk /> })}
                         <Cells desk=desk />
                     </div>
-                    {move || (!done.get()).then(|| view! { <div class="border-t border-line p-3"><Submit desk=desk /></div> })}
+                    {move || (!done.get()).then(|| view! { <div class="border-t border-line p-3">
+                        <button class="btn-on h-10 w-full justify-center" on:click=move |_| desk.ask()>{desk.bank.word(|w| &w.submit)}</button>
+                    </div> })}
                 </div>
             </aside>
             <div class="border-t border-line bg-paper p-2.5 lg:hidden"><Controls desk=desk /></div>
+            <SubmitDialog desk=desk />
         </main>
     }
 }
@@ -195,7 +215,6 @@ fn TopBar(desk: Desk) -> impl IntoView {
     let (name, back, pdf) = desk.round.with_value(|p| (p.name.clone(), p.back, p.pdf.clone()));
     let left = Memo::new(move |_| desk.run.with(|r| (r.left_ms / 1000.0).ceil() as u32));
     let hurry = Memo::new(move |_| desk.run.with(|r| r.left_ms <= HURRY_MS));
-    let ask = move |_| { desk.open.set(true); desk.asking.set(true); };
     view! {
         <div class="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 border-b border-line px-2.5 py-1.5 sm:flex-nowrap lg:col-span-2 lg:px-4 lg:py-2">
             <a class="field px-[7px]" href=back aria-label=bank.word(|w| &w.back)><Icon d=LEFT_ARROW /></a>
@@ -209,6 +228,9 @@ fn TopBar(desk: Desk) -> impl IntoView {
                 })}
             </div>
             {pdf.map(|_| view! { <Layouts desk=desk /> })}
+            {move || desk.done().then(|| view! {
+                <div class="flex items-center justify-between gap-2.5 max-sm:w-full"><span class="pill h-8 bg-recap text-[13px]"><Icon d=CHECK />{bank.word(|w| &w.result)}</span><Again desk=desk /></div>
+            })}
             // 좁은 화면에서는 시계부터 다음 줄로 내린다
             <div class="flex items-center gap-2.5 max-sm:w-full" class:hidden=move || desk.done()>
                 <span class="pill h-8 text-[13px] tabular-nums" class=("bg-bad", move || hurry.get()) role="timer" aria-label=bank.word(|w| &w.time)>
@@ -217,7 +239,7 @@ fn TopBar(desk: Desk) -> impl IntoView {
                 <span class="whitespace-nowrap text-mute tabular-nums max-sm:flex-1">
                     {bank.word(|w| &w.answered)}" "<b class="text-ink">{move || desk.run.with(|r| r.answered())}</b>{format!(" / {}", desk.total())}
                 </span>
-                <button class="btn-on h-8 max-lg:px-2.5" on:click=ask>{bank.word(|w| &w.submit)}</button>
+                <button class="btn-on h-8 max-lg:px-2.5" on:click=move |_| desk.ask()>{bank.word(|w| &w.submit)}</button>
             </div>
         </div>
     }
@@ -233,7 +255,8 @@ fn Card(desk: Desk) -> impl IntoView {
     move || {
         let i = current.get();
         let item = desk.round.with_value(|p| p.items[i].clone());
-        let picked = Memo::new(move |_| desk.run.with(|r| r.answers[i]));
+        let picked = Memo::new(move |_| desk.run.with(|r| r.picked(i)));
+        let shown = Memo::new(move |_| desk.run.with(|r| r.shown(i)));
         view! {
             <article class="panel p-2 max-sm:min-h-full max-sm:rounded-none max-sm:border-0 max-sm:shadow-none sm:p-4 lg:p-6">
                 <div class="mb-3 flex flex-wrap items-center gap-2 lg:mb-4">
@@ -244,7 +267,8 @@ fn Card(desk: Desk) -> impl IntoView {
                         view! { <span class=format!("pill {color}")><span aria-hidden="true">{sign}</span>{text}</span> }
                     })}
                 </div>
-                <Question bank=desk.bank item=item picked=picked shown=done pick=Callback::new(move |n| desk.answer(n)) />
+                {move || desk.untried(i)}
+                <Question bank=desk.bank item=item picked=picked shown=shown pick=Callback::new(move |n| desk.answer(n)) />
             </article>
         }
     }
@@ -299,7 +323,7 @@ fn Legend(desk: Desk) -> impl IntoView {
 /// 답안지를 덮은 화면을 닫는 단추. 넓은 화면에서는 늘 보이므로 필요 없다
 #[component]
 fn Close(desk: Desk) -> impl IntoView {
-    view! { <button class="btn h-9 lg:hidden" on:click=move |_| { desk.asking.set(false); desk.open.set(false); }>{desk.bank.word(|w| &w.close)}</button> }
+    view! { <button class="btn h-9 lg:hidden" on:click=move |_| desk.open.set(false)>{desk.bank.word(|w| &w.close)}</button> }
 }
 
 /// 과목별 문항 칸. 번호 아래에 고른 답을 적고, 채점한 뒤에는 맞고 틀림을 적는다
@@ -348,15 +372,38 @@ fn Cells(desk: Desk) -> impl IntoView {
     }
 }
 
+/// 제출하기 전에 묻는 창. 안 푼 문제가 있으면 계속 푸는 쪽을 먼저 권한다
 #[component]
-fn Submit(desk: Desk) -> impl IntoView {
+fn SubmitDialog(desk: Desk) -> impl IntoView {
     let bank = desk.bank;
-    let left = Signal::derive(move || desk.run.with(|r| {
-        let blank = r.answers.len() - r.answered();
-        let flagged = r.flags.iter().filter(|f| **f).count();
-        bank.word(|w| &w.confirm_left).replace("{n}", &blank.to_string()).replace("{f}", &flagged.to_string())
-    }));
-    view! { <Ask bank=bank asking=desk.asking main=true label=bank.word(|w| &w.submit) question=bank.word(|w| &w.confirm) detail=left yes=Callback::new(move |()| desk.finish()) /> }
+    let blank = Memo::new(move |_| desk.run.with(|r| r.answers.len() - r.answered()));
+    let flags = Memo::new(move |_| desk.run.with(|r| r.flags.iter().filter(|f| **f).count()));
+    let title = move || match blank.get() {
+        0 => bank.word(|w| &w.confirm),
+        n => bank.numbered(|w| &w.confirm_blank, n),
+    };
+    let close = move |_| if let Some(dialog) = desk.asking.get_untracked() { dialog.close(); };
+    view! {
+        <dialog node_ref=desk.asking aria-labelledby="submit-title" class="panel m-auto w-[min(420px,calc(100vw-32px))] p-5 text-ink backdrop:bg-black/50">
+            <h2 id="submit-title" class="text-[19px] font-extrabold">{title}</h2>
+            <p class="mt-2 text-[14.5px] leading-[1.6] text-soft">{bank.word(|w| &w.confirm_about)}</p>
+            {move || (flags.get() > 0).then(|| view! { <p class="text-[14.5px] leading-[1.6] text-soft">{bank.numbered(|w| &w.confirm_flags, flags.get())}</p> })}
+            <div class="mt-5 grid grid-cols-2 gap-2.5">
+                <button class="btn-on h-12 justify-center text-[15px]" on:click=close>{bank.word(|w| &w.keep)}</button>
+                <button class="btn h-12 justify-center text-[15px]" on:click=move |_| desk.finish()>
+                    {move || if blank.get() == 0 { bank.word(|w| &w.submit) } else { bank.word(|w| &w.submit_anyway) }}
+                </button>
+            </div>
+        </dialog>
+    }
+}
+
+/// 결과 화면에서 새로 푸는 화면으로 가는 단추. 결과는 다음에 제출할 때까지 남는다
+#[component]
+fn Again(desk: Desk) -> impl IntoView {
+    let (here, drawn) = desk.round.with_value(|p| (p.here.clone(), p.pdf.is_none()));
+    let text = if drawn { desk.bank.word(|w| &w.redraw) } else { desk.bank.word(|w| &w.retry) };
+    view! { <a class="btn-on h-9 justify-center whitespace-nowrap" href=here><Icon d=REPLAY />{text}</a> }
 }
 
 /// 소수점 아래는 있을 때만 한 자리
@@ -377,12 +424,7 @@ fn Score(desk: Desk) -> impl IntoView {
         Verdict::Floor => (bank.word(|w| &w.floor), false),
     };
     let time_up = desk.run.with_untracked(|r| r.left_ms <= 0.0);
-    let (size, subjects, drawn) = desk.round.with_value(|p| (p.format.per_subject, p.format.subjects.clone(), p.pdf.is_none()));
-    let (label, question) = if drawn {
-        (bank.word(|w| &w.redraw), bank.word(|w| &w.redraw_confirm))
-    } else {
-        (bank.word(|w| &w.again), bank.word(|w| &w.again_confirm))
-    };
+    let (size, subjects) = desk.round.with_value(|p| (p.format.per_subject, p.format.subjects.clone()));
     view! {
         <div class="border-b border-line p-4">
             <div class="flex items-start gap-2">
@@ -399,10 +441,10 @@ fn Score(desk: Desk) -> impl IntoView {
                 }).collect_view()}
             </ul>
             <div class="mt-3 space-y-2">
+                <Again desk=desk />
                 <button class="btn h-10 w-full justify-center" class=("bg-leaf", move || desk.only_wrong.get()) aria-pressed=move || desk.only_wrong.get().to_string() on:click=move |_| desk.only_wrong.update(|o| *o = !*o)>
                     <Icon d=Signal::derive(move || if desk.only_wrong.get() { CHECK } else { LIST }) />{bank.word(|w| &w.only_wrong)}
                 </button>
-                <Ask bank=bank asking=RwSignal::new(false) main=false label=label question=question detail=String::new() yes=desk.again />
             </div>
         </div>
     }

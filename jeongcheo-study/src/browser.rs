@@ -24,14 +24,19 @@ pub fn read_hash() -> (String, usize) {
     parse_hash(&window().location().hash().unwrap_or_default())
 }
 
-/// 주소 `#/past/회차id` 나 `#/mock/방식` 의 뒷부분. 없으면 빈 문자열
+/// 주소 `#/past/회차id/result` 나 `#/mock/방식` 의 뒷부분. 없으면 빈 문자열
 pub fn read_part() -> String {
-    window().location().hash().unwrap_or_default().split('/').nth(2).unwrap_or_default().to_string()
+    window().location().hash().unwrap_or_default().split('/').skip(2).collect::<Vec<_>>().join("/")
 }
 
 /// step은 0부터, 주소에는 1부터 적는다
 pub fn open_step(id: &str, step: usize) {
     let _ = window().location().set_hash(&format!("/{id}/{}", step + 1));
+}
+
+/// `#/past` 처럼 #으로 시작하는 주소로 간다
+pub fn open(address: &str) {
+    let _ = window().location().set_hash(address);
 }
 
 /// 주소를 비워 첫 레슨으로 돌아간다
@@ -112,17 +117,39 @@ pub fn write_diagram(diagram: bool) {
     write(VIEW_KEY, if diagram { "diagram" } else { "text" });
 }
 
-/// 저장해 둔 답안. 시험의 형식과 맞지 않으면 없는 것으로 본다
+/// 푸는 중인 답안과 마지막으로 제출한 답안은 따로 저장한다
+fn run_key(id: &str, done: bool) -> String {
+    if done { format!("mock-{id}-last") } else { format!("mock-{id}") }
+}
+
+/// 시험의 형식과 맞지 않으면 없는 것으로 본다
+fn read_saved(key: &str, format: &Format) -> Option<Run> {
+    serde_json::from_str(&read(key)).ok().filter(|r: &Run| r.fits(format))
+}
+
+/// 풀던 답안. 제출한 것이 이 자리에 남아 있으면 지난 결과로 옮긴다
 pub fn read_run(id: &str, format: &Format) -> Option<Run> {
-    serde_json::from_str(&read(&format!("mock-{id}"))).ok().filter(|r: &Run| r.fits(format))
+    let run = read_saved(&run_key(id, false), format)?;
+    if !run.done { return Some(run); }
+    write_run(id, &run);
+    clear_run(id);
+    None
 }
 
+/// 마지막으로 제출한 답안
+pub fn read_result(id: &str, format: &Format) -> Option<Run> {
+    read_saved(&run_key(id, true), format)
+}
+
+/// 제출한 답안이면 지난 결과로, 아니면 풀던 답안으로 저장한다
 pub fn write_run(id: &str, run: &Run) {
-    if let Ok(text) = serde_json::to_string(run) { write(&format!("mock-{id}"), &text); }
+    let Ok(text) = serde_json::to_string(run) else { return };
+    write(&run_key(id, run.done), &text);
 }
 
+/// 풀던 답안을 지운다
 pub fn clear_run(id: &str) {
-    write(&format!("mock-{id}"), "");
+    write(&run_key(id, false), "");
 }
 
 /// 기출문제를 원본 문제지로 볼지. 고른 적이 없으면 한 문제씩 본다

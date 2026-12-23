@@ -1,7 +1,10 @@
 //! 문제 하나를 보여 주는 카드. 기출문제, 실전 모의고사, 랜덤 퀴즈가 함께 쓴다
 
-use crate::{icon::*, mock::{Area, Body, Item, Words, CHOICES}, paper::data_box, pdf};
+use crate::{mock::{Area, Body, Item, Words, CHOICES}, paper::data_box, pdf};
 use leptos::{html, prelude::*};
+
+const STEM_TEXT: &str = "mb-4 text-[19px] leading-[1.55] font-bold break-keep lg:mb-5 lg:text-[23px]";
+const CHOICE_TEXT: &str = "min-w-0 text-[16.5px] leading-[1.5] break-keep [overflow-wrap:anywhere] lg:text-[18px]";
 
 /// 문제가 바뀌지 않는 동안 카드가 함께 쓰는 것
 #[derive(Clone, Copy)]
@@ -37,7 +40,6 @@ fn number(n: usize) -> AnyView {
 #[component]
 pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usize>>, #[prop(into)] shown: Signal<bool>, pick: Callback<usize>) -> impl IntoView {
     let Item { answer, lesson, body } = item;
-    let label = bank.word(|w| &w.choice);
     // 보기 하나: 안의 내용은 문제 종류마다 다르고, 고른 표시와 정답 표시는 같다
     let choice = move |n: usize, content: AnyView, note: Option<String>| {
         let mine = move || picked.get() == Some(n);
@@ -53,8 +55,7 @@ pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usiz
                 class=(["border-line", "bg-card"], move || !mine() && !right())
             >
                 <button
-                    class="flex min-h-11 w-full items-center gap-2 rounded-xl px-2 py-2 lg:gap-3 lg:px-2.5 text-left enabled:hover:bg-ink/5"
-                    aria-label=label.replace("{c}", &n.to_string())
+                    class="flex min-h-13 w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 lg:gap-3.5 lg:px-3.5 text-left enabled:hover:bg-ink/5"
                     aria-pressed=move || mine().to_string()
                     disabled=move || shown.get()
                     on:click=move |_| pick.run(n)
@@ -64,7 +65,7 @@ pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usiz
                     let tags: Vec<_> = tags.into_iter().filter(|t| t.0).map(|t| view! { <b class="mr-2 underline">{t.1}</b> }).collect();
                     let note = note.get_value();
                     (!tags.is_empty() || note.is_some()).then(|| view! {
-                        <p class="border-t border-line px-3 py-2 text-[13px] leading-[1.6]">{tags}<span lang="ko">{note}</span></p>
+                        <p class="border-t border-line px-3 py-2.5 text-[14.5px] leading-[1.65] lg:px-4 lg:text-[15px]">{tags}<span lang="ko">{note}</span></p>
                     })
                 })}
             </li>
@@ -74,28 +75,34 @@ pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usiz
         Body::Text { q, choices, why } => {
             let choices = choices.into_iter().enumerate().map(|(i, text)| choice(i + 1, view! {
                 {number(i + 1)}
-                <span class="min-w-0 text-[14.5px] leading-[1.5]">{text}</span>
+                <span class=CHOICE_TEXT>{text}</span>
             }.into_any(), None)).collect_view();
             (view! {
-                <h2 class="mb-4 text-[17px] leading-[1.5] font-bold lg:text-[19px]">{q}</h2>
+                <h2 class=STEM_TEXT>{q}</h2>
                 <ol class="space-y-2">{choices}</ol>
             }.into_any(), Some(why))
         }
-        Body::Paper { stem, figure, choices, notes } => {
-            let widest = |parts: &mut dyn Iterator<Item = &Area>| parts.fold(0.0, |max: f64, a| max.max(a[3]));
-            let sizes = format!("--stem:{};--figure:{};--choice:{}", widest(&mut stem.iter()), widest(&mut figure.iter()), widest(&mut choices.iter().flatten()));
-            let items = choices.iter().zip(notes).enumerate().map(|(i, (parts, note))| choice(i + 1, view! { {number(i + 1)}{crops(parts)} }.into_any(), Some(note))).collect_view();
+        Body::Paper { stem, figure, breaks, choices, notes } => {
+            let pictures = choices.iter().zip(&breaks[1..]).filter(|(_, b)| b.is_none()).flat_map(|(parts, _)| parts);
+            let widest = figure.iter().chain(pictures).fold(1.0, |max: f64, a| max.max(a[3]));
+            let items = choices.iter().zip(&breaks[1..]).zip(notes).enumerate().map(|(i, ((parts, breaks), note))| {
+                let content = match breaks {
+                    Some(breaks) => view! { <span class=CHOICE_TEXT>{words(parts, breaks, Some(i + 1))}</span> }.into_any(),
+                    None => crops(parts),
+                };
+                choice(i + 1, view! { {number(i + 1)}{content} }.into_any(), Some(note))
+            }).collect_view();
             let host = NodeRef::<html::Div>::new();
             let ready = RwSignal::new(None);
             Effect::new(move |_| if let Some(host) = host.get() {
                 bank.pdf.with_value(|url| if let Some(url) = url { pdf::draw(&host, url, false, ready); });
             });
             (view! {
-                <div node_ref=host class="sheet" style=sizes>
+                <div node_ref=host class="sheet" style=format!("--widest:{widest}")>
                     {move || (ready.get() != Some(true)).then(|| view! {
                         <p class="mb-2 text-mute" role="status">{if ready.get().is_none() { bank.word(|w| &w.loading) } else { bank.word(|w| &w.failed) }}</p>
                     })}
-                    <div class="mb-3">{crops(&stem)}</div>
+                    <h2 class=STEM_TEXT>{words(&stem, breaks[0].as_deref().unwrap_or_default(), None)}</h2>
                     {(!figure.is_empty()).then(|| view! {
                         <figure class="mb-4 rounded-xl border border-line bg-card p-2 lg:p-3.5">
                             <figcaption class="mb-2 border-l-[3px] border-leafy pl-2 text-[12px] leading-none font-bold">{bank.word(|w| &w.figure)}</figcaption>
@@ -112,7 +119,7 @@ pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usiz
     view! {
         {content}
         {move || shown.get().then(|| view! {
-            <div class="mt-4 text-[13.5px] leading-[1.65]">
+            <div class="mt-4 text-[14.5px] leading-[1.65] lg:text-[15px]">
                 {why.get_value().map(|text| view! { <p class="rounded-xl bg-tip p-3"><b class="mr-2">{bank.word(|w| &w.why)}</b>{text}</p> })}
                 {lesson.with_value(|id| bank.lesson(id))}
             </div>
@@ -120,7 +127,13 @@ pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usiz
     }
 }
 
-/// PDF에서 잘라 볼 영역들. 단이 바뀌어 나뉜 문장은 위아래로 잇는다
+/// PDF에서 글자를 읽어 채울 자리. 보기면 mark 에 보기 번호를 적는다
+fn words(parts: &[Area], breaks: &str, mark: Option<usize>) -> AnyView {
+    let text = parts.iter().map(data_box).collect::<Vec<_>>().join(";");
+    view! { <span lang="ko" data-text=text data-breaks=breaks.to_string() data-mark=mark></span> }.into_any()
+}
+
+/// PDF에서 그림으로 잘라 볼 영역들
 fn crops(parts: &[Area]) -> AnyView {
     let parts = parts.iter().map(|area| view! {
         <canvas class="crop" data-box=data_box(area) style=format!("--w:{};--h:{}", area[3], area[4]) aria-hidden="true" />
@@ -131,26 +144,4 @@ fn crops(parts: &[Area]) -> AnyView {
 /// 눌린 키가 보기 번호면 그 번호
 pub fn choice_key(key: &str) -> Option<usize> {
     key.parse().ok().filter(|n| (1..=CHOICES).contains(n))
-}
-
-/// 되돌릴 수 없는 일을 하기 전에 그 자리에서 한 번 묻는다
-#[component]
-pub fn Ask(bank: Bank, asking: RwSignal<bool>, main: bool, label: String, question: String, #[prop(into)] detail: Signal<String>, yes: Callback<()>) -> impl IntoView {
-    let label = StoredValue::new(label);
-    let question = StoredValue::new(question);
-    let look = if main { "btn-on" } else { "btn" };
-    move || if asking.get() {
-        view! {
-            <div class="w-full rounded-lg border border-edge bg-card p-3" role="group" aria-label=question.get_value()>
-                <p class="font-bold" role="status">{question.get_value()}</p>
-                <p class="mt-1 text-mute">{move || detail.get()}</p>
-                <div class="mt-2.5 flex gap-2">
-                    <button class="btn-on h-10" on:click=move |_| { asking.set(false); yes.run(()); }>{label.get_value()}</button>
-                    <button class="btn h-10" on:click=move |_| asking.set(false)>{bank.word(|w| &w.keep)}</button>
-                </div>
-            </div>
-        }.into_any()
-    } else {
-        view! { <button class=format!("{look} h-10 w-full justify-center") on:click=move |_| asking.set(true)>{(!main).then(|| view! { <Icon d=REPLAY /> })}{label.get_value()}</button> }.into_any()
-    }
 }

@@ -110,10 +110,10 @@
   :root[data-theme="dark"] .mark { @apply border-b border-leafy text-leafy; background: none; }
 }
 
-/* PDF에서 잘라 온 문제. 1포인트의 크기를 문제마다 화면에 맞추고, 어두운 화면에서는 글자를 밝게 뒤집는다 */
+/* PDF에서 잘라 온 그림, 표, 코드. 1포인트의 크기를 화면에 맞추고, 어두운 화면에서는 글자를 밝게 뒤집는다 */
 .sheet { container-type: inline-size; }
 .crop {
-  --pt: min(var(--pt-max), 100cqw / var(--stem), (100cqw - 18px) / max(var(--figure), 1), (100cqw - 52px) / var(--choice));
+  --pt: min(var(--pt-max), (100cqw - 60px) / var(--widest));
   --pt-max: 1.7px;
   display: block;
   width: calc(var(--pt) * var(--w));

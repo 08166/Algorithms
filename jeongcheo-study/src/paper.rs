@@ -114,7 +114,7 @@ pub fn PaperView(desk: Desk, pdf: Pdf) -> impl IntoView {
                 </p>
             </div>
             <div class="panel max-h-[42%] shrink-0 overflow-y-auto p-2.5">
-                {move || { let i = current.get(); if desk.done() { notes(desk, i) } else { bubbles(desk, i) } }}
+                {move || { let i = current.get(); if desk.run.with(|r| r.shown(i)) { notes(desk, i) } else { bubbles(desk, i) } }}
             </div>
         </div>
     }
@@ -133,7 +133,7 @@ fn pages(sheets: Sheets, large: bool) -> AnyView {
                 (kx - x) / width * 100.0, (ky - y) / height * 100.0, kw / width * 100.0, kh / height * 100.0,
             );
             view! {
-                <div class="absolute grid place-items-center bg-[#eeeae3] p-2 text-center font-semibold text-[#4a453e]" class:hidden=move || sheets.desk.done() style=style>
+                <div class="absolute grid place-items-center bg-[#eeeae3] p-2 text-center font-semibold text-[#4a453e]" class:hidden=move || sheets.desk.all_shown() style=style>
                     {sheets.desk.bank.word(|w| &w.hidden_key)}
                 </div>
             }
@@ -156,8 +156,9 @@ fn pages(sheets: Sheets, large: bool) -> AnyView {
 /// 지금 문제의 보기 번호 네 개
 fn bubbles(desk: Desk, i: usize) -> AnyView {
     let label = desk.bank.word(|w| &w.choice);
-    let picked = Memo::new(move |_| desk.run.with(|r| r.answers[i]));
+    let picked = Memo::new(move |_| desk.run.with(|r| r.picked(i)));
     view! {
+        {move || desk.untried(i)}
         <div class="flex items-center justify-center gap-3" role="group" aria-label=desk.bank.numbered(|w| &w.question, i + 1)>
             <b class="mr-2 text-[15px] whitespace-nowrap">{desk.bank.numbered(|w| &w.question, i + 1)}</b>
             {(1..=CHOICES).map(|n| {
@@ -182,7 +183,7 @@ fn notes(desk: Desk, i: usize) -> AnyView {
     let bank = desk.bank;
     let item = desk.round.with_value(|r| r.items[i].clone());
     let Body::Paper { notes, .. } = item.body else { return ().into_any() };
-    let mine = desk.run.with(|r| r.answers[i]);
+    let mine = desk.run.with(|r| r.picked(i));
     let (sign, color, text) = desk.mark(i);
     let lesson = bank.lesson(&item.lesson);
     view! {
