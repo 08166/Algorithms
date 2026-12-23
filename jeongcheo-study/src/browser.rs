@@ -1,6 +1,6 @@
 //! 주소창과 브라우저 저장소를 다루는 곳
 
-use crate::content::Lang;
+use crate::{content::Lang, mock::{MockSet, Run}};
 use leptos::{prelude::*, web_sys::Storage};
 use std::collections::HashSet;
 
@@ -9,6 +9,7 @@ const LANG_KEY: &str = "lang";
 const THEME_KEY: &str = "theme";
 const EXAM_KEY: &str = "exam";
 const VIEW_KEY: &str = "view";
+const PAPER_KEY: &str = "paper";
 
 /// 주소 끝의 `#/레슨id/단계` 를 읽는다. 단계가 없거나 숫자가 아니면 1
 fn parse_hash(hash: &str) -> (String, usize) {
@@ -20,6 +21,11 @@ fn parse_hash(hash: &str) -> (String, usize) {
 
 pub fn read_hash() -> (String, usize) {
     parse_hash(&window().location().hash().unwrap_or_default())
+}
+
+/// 주소 `#/mock/문제지id` 에서 문제지의 id. 없으면 빈 문자열
+pub fn read_set() -> String {
+    window().location().hash().unwrap_or_default().split('/').nth(2).unwrap_or_default().to_string()
 }
 
 /// step은 0부터, 주소에는 1부터 적는다
@@ -103,6 +109,32 @@ pub fn read_diagram() -> bool {
 
 pub fn write_diagram(diagram: bool) {
     write(VIEW_KEY, if diagram { "diagram" } else { "text" });
+}
+
+fn run_key(set: &str) -> String {
+    format!("mock-{set}")
+}
+
+/// 저장해 둔 답안. 문제지와 맞지 않으면 없는 것으로 본다
+pub fn read_run(set: &MockSet) -> Option<Run> {
+    serde_json::from_str(&read(&run_key(&set.id))).ok().filter(|r: &Run| r.fits(set))
+}
+
+pub fn write_run(set: &str, run: &Run) {
+    if let Ok(text) = serde_json::to_string(run) { write(&run_key(set), &text); }
+}
+
+/// 문제지를 크게 볼지. 고른 적이 없으면 좁은 화면에서만 크게 본다
+pub fn read_large() -> bool {
+    match read(PAPER_KEY).as_str() {
+        "large" => true,
+        "page" => false,
+        _ => window().match_media("(max-width: 1023px)").ok().flatten().is_some_and(|m| m.matches()),
+    }
+}
+
+pub fn write_large(large: bool) {
+    write(PAPER_KEY, if large { "large" } else { "page" });
 }
 
 /// 글자를 입력하는 중이거나 키보드로 버튼에 초점을 둔 상태인지. 이때는 단축키가 끼어들지 않는다

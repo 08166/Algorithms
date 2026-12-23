@@ -1,11 +1,14 @@
 mod browser;
 mod content;
+mod exam;
 mod header;
 mod icon;
 mod lesson;
 mod menu;
+mod mock;
 mod model;
 mod pages;
+mod pdf;
 mod player;
 mod reading;
 mod scene;
@@ -13,6 +16,7 @@ mod theme;
 
 use leptos::{ev, prelude::*};
 use content::Lang;
+use exam::MockPage;
 use header::Header;
 use lesson::LessonPage;
 use menu::Menu;
@@ -20,7 +24,8 @@ use pages::Board;
 use reading::ReadingPage;
 
 /// 레슨이 아닌 화면의 주소
-const BOARDS: [&str; 2] = ["practice", "cheatsheets"];
+const MOCK: &str = "mock";
+const BOARDS: [&str; 3] = [MOCK, "practice", "cheatsheets"];
 
 #[component]
 fn App() -> impl IntoView {
@@ -75,6 +80,7 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
         let id = hash.get().0;
         if BOARDS.contains(&id.as_str()) { id } else { String::new() }
     });
+    let set = Memo::new(move |_| { hash.track(); browser::read_set() });
     // 다른 화면에 다녀와도 보던 레슨과 단계로 돌아온다. 주소가 잘못됐으면 첫 레슨의 1단계
     let spot = Memo::new(move |old: Option<&(usize, usize)>| {
         let (id, step) = hash.get();
@@ -134,7 +140,11 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
                 if !id.is_empty() {
                     return view! {
                         <div class="xl:hidden"><Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open lang=lang diagram=diagram ui=ui.get_value() /></div>
-                        <Board id=id courses=courses lessons=lessons ui=ui.get_value() />
+                        {if id == MOCK {
+                            view! { <MockPage set=set exam=exam.get_untracked() lang=now page=ui.with_value(|u| u.mock.clone()) /> }.into_any()
+                        } else {
+                            view! { <Board id=id courses=courses lessons=lessons ui=ui.get_value() /> }.into_any()
+                        }}
                     }.into_any();
                 }
                 view! {

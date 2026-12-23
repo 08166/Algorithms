@@ -277,7 +277,7 @@ fn localize(value: Value, lang: Lang) -> Value {
     }
 }
 
-fn parse<T: DeserializeOwned>(json: &str, lang: Lang) -> T {
+pub fn parse<T: DeserializeOwned>(json: &str, lang: Lang) -> T {
     let value = serde_json::from_str(json).expect("JSON 문법 오류");
     serde_json::from_value(localize(value, lang)).expect("JSON 형식 오류")
 }
@@ -328,6 +328,11 @@ pub fn load_ui(lang: Lang) -> Ui {
 }
 
 #[cfg(test)]
+pub fn has_korean(text: &str) -> bool {
+    text.chars().any(|c| ('가'..='힣').contains(&c))
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -336,8 +341,7 @@ mod tests {
     fn english_has_no_korean() {
         for json in FILES.iter().chain([&COURSE, &UI]) {
             let text = localize(serde_json::from_str(json).unwrap(), Lang::En).to_string();
-            let left: String = text.chars().filter(|c| ('가'..='힣').contains(c)).collect();
-            assert!(left.is_empty(), "번역 안 된 글자: {left}");
+            assert!(!has_korean(&text), "번역 안 된 글자가 있음: {text}");
         }
     }
 

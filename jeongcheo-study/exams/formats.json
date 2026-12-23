@@ -1,0 +1,23 @@
+[
+  {
+    "exam": "industrial",
+    "minutes": 90,
+    "per_subject": 20,
+    "subjects": [
+      { "en": "Information System Fundamentals", "ko": "정보시스템 기반 기술" },
+      { "en": "Programming Languages", "ko": "프로그래밍언어 활용" },
+      { "en": "Databases", "ko": "데이터베이스 활용" }
+    ]
+  },
+  {
+    "exam": "engineer",
+    "minutes": 120,
+    "per_subject": 20,
+    "subjects": [
+      { "en": "Software Development", "ko": "소프트웨어 개발" },
+      { "en": "Database Construction", "ko": "데이터베이스 구축" },
+      { "en": "Programming Languages", "ko": "프로그래밍 언어 활용" },
+      { "en": "Information System Management", "ko": "정보시스템 구축관리" }
+    ]
+  }
+]

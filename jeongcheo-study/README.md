@@ -36,6 +36,16 @@ trunk serve --open
 
 레슨은 단계(`steps`)로, 단계는 차례로 재생되는 장면(`frames`)으로 이루어집니다. 장면에는 토큰의 위치(`at`)와 말풍선(`notes`)을 적습니다.
 
+## 모의고사 추가
+
+문제지는 원본 PDF를 고치지 않고 그대로 보여 줍니다. 문제 문장은 JSON에 옮기지 않고 답, 해설, PDF 안의 위치만 적습니다.
+
+1. PDF를 `papers/`에 넣습니다. 출처의 이용 조건을 먼저 확인합니다.
+2. `exams/`에 JSON을 만듭니다. `source`에 출처를 적고, 문제마다 정답(`answer`), 관련 레슨(`lesson`), 위치(`page`, `column`, `top`), 보기별 해설(`notes`)을 적습니다. 위치의 단위는 PDF 포인트입니다.
+3. `src/mock.rs`의 `SETS`에 한 줄을 추가하고 `cargo test`로 확인합니다.
+
+시험별 과목과 시간은 `exams/formats.json`, 화면 문구는 `exams/ui.json`에 있습니다. 답안은 브라우저에만 저장됩니다.
+
 ## 코드 구조
 
 | 파일 | 맡은 일 |
@@ -48,7 +58,10 @@ trunk serve --open
 | `src/scene.rs` | 입체 다이어그램 |
 | `src/reading.rs`, `src/lesson.rs` | 레슨의 글 화면, 다이어그램 화면 |
 | `src/header.rs`, `src/menu.rs`, `src/pages.rs` | 나머지 화면 |
+| `src/mock.rs` | 모의고사의 형식과 채점 |
+| `src/exam.rs` | 모의고사 화면 |
+| `src/pdf.rs`, `src/pdf.js` | 문제지 PDF 그리기 |
 | `src/icon.rs` | 아이콘 |
 | `src/main.rs` | 전체 조립 |
 
-글꼴은 JetBrains Mono(SIL Open Font License, `fonts/OFL.txt`)입니다.
+글꼴은 JetBrains Mono(SIL Open Font License, `fonts/OFL.txt`)입니다. PDF는 pdf.js(Apache License 2.0, `pdfjs/LICENSE`)로 그립니다. `papers/`의 문제지는 전자문제집 CBT(www.comcbt.com)의 자료이며 고치지 않은 원본입니다.
