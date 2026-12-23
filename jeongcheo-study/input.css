@@ -110,6 +110,18 @@
   :root[data-theme="dark"] .mark { @apply border-b border-leafy text-leafy; background: none; }
 }
 
+/* PDF에서 잘라 온 문제. 1포인트의 크기를 문제마다 화면에 맞추고, 어두운 화면에서는 글자를 밝게 뒤집는다 */
+.sheet { container-type: inline-size; }
+.crop {
+  --pt: min(var(--pt-max), 100cqw / var(--stem), (100cqw - 18px) / max(var(--figure), 1), (100cqw - 52px) / var(--choice));
+  --pt-max: 1.7px;
+  display: block;
+  width: calc(var(--pt) * var(--w));
+  height: calc(var(--pt) * var(--h));
+}
+:root[data-theme="dark"] .crop { filter: invert(1) hue-rotate(180deg); }
+@media (min-width: 1024px) { .crop { --pt-max: 2px; } }
+
 /* 나타나고 사라질 때 부드럽게 바뀐다 */
 .move { transition: opacity 0.3s ease; }
 

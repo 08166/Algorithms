@@ -41,8 +41,6 @@ pub fn Menu(
         }
     }).collect_view();
 
-    let pages = [("mock", CLOCK, ui.mock.name.clone()), ("practice", PENCIL, ui.practice.name.clone()), ("cheatsheets", GRID, ui.cheatsheets.name.clone())];
-
     view! {
         <aside
             class="z-20 flex-col px-3 pt-5 pb-3 max-xl:fixed max-xl:inset-y-0 max-xl:left-0 max-xl:w-72 max-xl:border-r max-xl:border-line max-xl:bg-paper max-xl:pt-16 xl:flex xl:min-h-0"
@@ -58,11 +56,6 @@ pub fn Menu(
                 {ui.course.clone()}
                 <span class="ml-auto text-[11px] font-semibold text-mute">{ui.count.replace("{n}", &ready.to_string())}</span>
             </p>
-            <nav class="mb-3 grid grid-cols-3 gap-1 xl:hidden">
-                {pages.map(|(id, icon, name)| view! {
-                    <a class="btn justify-center px-1! py-1.5 text-[11.5px]" href=format!("#/{id}")><Icon d=icon />{name}</a>
-                }).into_iter().collect_view()}
-            </nav>
             <nav class="min-h-0 flex-1 overflow-y-auto px-2.5 [scrollbar-width:thin]" aria-label=ui.course>{folders}</nav>
             <p class="panel mt-3 flex justify-between p-3">
                 <b class="cap">{ui.progress}</b>

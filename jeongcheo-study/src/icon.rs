@@ -25,6 +25,7 @@ pub const PLAY: &str = "M7 4l12 8-12 8z";
 pub const LEFT_ARROW: &str = "M20 12H4 M10 6l-6 6 6 6";
 pub const RIGHT_ARROW: &str = "M4 12h16 M14 6l6 6-6 6";
 pub const FLAG: &str = "M6 21V4 M6 5h12l-3 4 3 4H6";
+pub const SHUFFLE: &str = "M3 7h3c5 0 6 10 11 10h4 M18 14l3 3-3 3 M3 17h3c2 0 3-1.5 4-3 M13 9c1-1.3 2-2 4-2h4 M18 4l3 3-3 3";
 pub const BULB: &str = "M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8z M10 21h4";
 
 /// 블록 윗면의 아이콘. 레슨 파일의 icon 값이 이름이다

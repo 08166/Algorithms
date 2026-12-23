@@ -1,6 +1,6 @@
 //! 주소창과 브라우저 저장소를 다루는 곳
 
-use crate::{content::Lang, mock::{MockSet, Run}};
+use crate::{content::Lang, mock::{Format, Run}};
 use leptos::{prelude::*, web_sys::Storage};
 use std::collections::HashSet;
 
@@ -9,6 +9,7 @@ const LANG_KEY: &str = "lang";
 const THEME_KEY: &str = "theme";
 const EXAM_KEY: &str = "exam";
 const VIEW_KEY: &str = "view";
+const LAYOUT_KEY: &str = "layout";
 const PAPER_KEY: &str = "paper";
 
 /// 주소 끝의 `#/레슨id/단계` 를 읽는다. 단계가 없거나 숫자가 아니면 1
@@ -23,8 +24,8 @@ pub fn read_hash() -> (String, usize) {
     parse_hash(&window().location().hash().unwrap_or_default())
 }
 
-/// 주소 `#/mock/문제지id` 에서 문제지의 id. 없으면 빈 문자열
-pub fn read_set() -> String {
+/// 주소 `#/past/회차id` 나 `#/mock/방식` 의 뒷부분. 없으면 빈 문자열
+pub fn read_part() -> String {
     window().location().hash().unwrap_or_default().split('/').nth(2).unwrap_or_default().to_string()
 }
 
@@ -111,17 +112,26 @@ pub fn write_diagram(diagram: bool) {
     write(VIEW_KEY, if diagram { "diagram" } else { "text" });
 }
 
-fn run_key(set: &str) -> String {
-    format!("mock-{set}")
+/// 저장해 둔 답안. 시험의 형식과 맞지 않으면 없는 것으로 본다
+pub fn read_run(id: &str, format: &Format) -> Option<Run> {
+    serde_json::from_str(&read(&format!("mock-{id}"))).ok().filter(|r: &Run| r.fits(format))
 }
 
-/// 저장해 둔 답안. 문제지와 맞지 않으면 없는 것으로 본다
-pub fn read_run(set: &MockSet) -> Option<Run> {
-    serde_json::from_str(&read(&run_key(&set.id))).ok().filter(|r: &Run| r.fits(set))
+pub fn write_run(id: &str, run: &Run) {
+    if let Ok(text) = serde_json::to_string(run) { write(&format!("mock-{id}"), &text); }
 }
 
-pub fn write_run(set: &str, run: &Run) {
-    if let Ok(text) = serde_json::to_string(run) { write(&run_key(set), &text); }
+pub fn clear_run(id: &str) {
+    write(&format!("mock-{id}"), "");
+}
+
+/// 기출문제를 원본 문제지로 볼지. 고른 적이 없으면 한 문제씩 본다
+pub fn read_paper() -> bool {
+    read(LAYOUT_KEY) == "pdf"
+}
+
+pub fn write_paper(paper: bool) {
+    write(LAYOUT_KEY, if paper { "pdf" } else { "ui" });
 }
 
 /// 문제지를 크게 볼지. 고른 적이 없으면 좁은 화면에서만 크게 본다

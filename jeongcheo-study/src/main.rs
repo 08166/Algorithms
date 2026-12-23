@@ -8,24 +8,30 @@ mod menu;
 mod mock;
 mod model;
 mod pages;
+mod paper;
 mod pdf;
 mod player;
+mod question;
+mod quiz;
 mod reading;
 mod scene;
 mod theme;
 
 use leptos::{ev, prelude::*};
 use content::Lang;
-use exam::MockPage;
-use header::Header;
+use header::{Header, Tabs};
 use lesson::LessonPage;
 use menu::Menu;
 use pages::Board;
+use quiz::{MockPage, PastPage};
 use reading::ReadingPage;
 
 /// 레슨이 아닌 화면의 주소
+const PAST: &str = "past";
 const MOCK: &str = "mock";
-const BOARDS: [&str; 3] = [MOCK, "practice", "cheatsheets"];
+/// 주소 뒷부분이 있으면 문제를 푸는 화면
+const SOLVING: [&str; 2] = [PAST, MOCK];
+const BOARDS: [&str; 4] = [PAST, MOCK, "practice", "cheatsheets"];
 
 #[component]
 fn App() -> impl IntoView {
@@ -69,8 +75,11 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
     Effect::new(move |_| browser::write_diagram(diagram.get()));
     let ui = StoredValue::new(content::load_ui(now));
     let (hash, set_hash) = signal(browser::read_hash());
+    // hash 신호는 주소의 앞부분만 담으므로, 뒷부분은 주소가 바뀔 때마다 따로 읽는다
+    let raw_part = RwSignal::new(browser::read_part());
     let listener = window_event_listener(ev::hashchange, move |_| {
         set_hash.set(browser::read_hash());
+        raw_part.set(browser::read_part());
         let id = exam_for_address();
         if id != exam.get_untracked() { exam.set(id); }
     });
@@ -80,7 +89,7 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
         let id = hash.get().0;
         if BOARDS.contains(&id.as_str()) { id } else { String::new() }
     });
-    let set = Memo::new(move |_| { hash.track(); browser::read_set() });
+    let part = Memo::new(move |_| raw_part.get());
     // 다른 화면에 다녀와도 보던 레슨과 단계로 돌아온다. 주소가 잘못됐으면 첫 레슨의 1단계
     let spot = Memo::new(move |old: Option<&(usize, usize)>| {
         let (id, step) = hash.get();
@@ -135,15 +144,17 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
     view! {
         <div class="flex min-h-screen flex-col xl:h-screen">
             <Header exams=exams exam=exam current=current diagram=diagram lessons=lessons page=page learn_link=learn_link lang=lang dark=dark menu_open=menu_open ui=ui.get_value() />
+            // 문제를 푸는 동안에는 자리를 차지하지 않게 숨긴다
+            {move || part.with(|p| p.is_empty() || !SOLVING.contains(&page.get().as_str())).then(|| view! { <Tabs page=page learn_link=learn_link ui=ui.get_value() /> })}
             {move || {
                 let id = page.get();
                 if !id.is_empty() {
                     return view! {
                         <div class="xl:hidden"><Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open lang=lang diagram=diagram ui=ui.get_value() /></div>
-                        {if id == MOCK {
-                            view! { <MockPage set=set exam=exam.get_untracked() lang=now page=ui.with_value(|u| u.mock.clone()) /> }.into_any()
-                        } else {
-                            view! { <Board id=id courses=courses lessons=lessons ui=ui.get_value() /> }.into_any()
+                        {match id.as_str() {
+                            PAST => view! { <PastPage part=part exam=exam.get_untracked() lang=now page=ui.with_value(|u| u.past.clone()) courses=courses lessons=lessons /> }.into_any(),
+                            MOCK => view! { <MockPage part=part exam=exam.get_untracked() lang=now page=ui.with_value(|u| u.mock.clone()) courses=courses lessons=lessons /> }.into_any(),
+                            _ => view! { <Board id=id courses=courses lessons=lessons ui=ui.get_value() /> }.into_any(),
                         }}
                     }.into_any();
                 }

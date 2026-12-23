@@ -51,7 +51,7 @@ pub fn ReadingPage(
 
     view! {
         <main class="min-w-0 rounded-xl border-[0.5px] border-line bg-main shadow-card xl:min-h-0 xl:overflow-y-auto">
-            <article id="top" class="mx-auto scroll-mt-14 max-w-[780px] px-4 py-6 lg:px-8 lg:py-9">
+            <article id="top" class="mx-auto scroll-mt-24 max-w-[780px] px-4 py-6 lg:px-8 lg:py-9">
                 <p class="text-[12.5px] font-medium text-soft">{place.0}<span class="px-2 text-mute">"/"</span>{place.1}</p>
                 <h1 class="mt-1.5 text-2xl leading-tight font-extrabold lg:text-[32px]">{lesson.title}</h1>
                 <p class="mt-2 text-sm leading-[1.6] text-mute">{lesson.subtitle}</p>
@@ -88,7 +88,7 @@ fn section(i: usize, s: Step, plain: bool, key: String, see: String, show_diagra
     let name = (!plain && !s.title.to_lowercase().contains(&s.short.to_lowercase()))
         .then(|| view! { <span class="block text-[12.5px] leading-normal font-semibold text-soft">{s.short.clone()}</span> });
     view! {
-        <section id=section_id(i) class="mt-9 scroll-mt-16 xl:scroll-mt-6">
+        <section id=section_id(i) class="mt-9 scroll-mt-26 xl:scroll-mt-6">
             <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="flex min-w-0 items-baseline gap-2.5 text-xl leading-snug font-extrabold"><span class="text-mute">{i + 1}</span><span>{name}{s.title}</span></h2>
                 <button class="btn h-[26px] text-xs" on:click=move |_| show_diagram.run(i)><Icon d=LAYERS />{see}</button>

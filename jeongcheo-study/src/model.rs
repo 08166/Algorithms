@@ -48,6 +48,7 @@ pub struct Ui {
     pub step_at: String,
     pub changed: String,
     pub learn_tab: String,
+    pub past: Page,
     pub mock: Page,
     pub practice: Page,
     pub cheatsheets: Page,

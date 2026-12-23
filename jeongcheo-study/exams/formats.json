@@ -4,9 +4,29 @@
     "minutes": 90,
     "per_subject": 20,
     "subjects": [
-      { "en": "Information System Fundamentals", "ko": "정보시스템 기반 기술" },
-      { "en": "Programming Languages", "ko": "프로그래밍언어 활용" },
-      { "en": "Databases", "ko": "데이터베이스 활용" }
+      {
+        "name": { "en": "Information System Fundamentals", "ko": "정보시스템 기반 기술" },
+        "courses": [
+          { "en": "Operating Systems", "ko": "운영체제 개론" },
+          { "en": "Networks", "ko": "네트워크 개론" },
+          { "en": "Software Design", "ko": "소프트웨어 설계" },
+          { "en": "Test and Deployment", "ko": "테스트 및 배포" },
+          { "en": "Supplement", "ko": "보충" }
+        ]
+      },
+      {
+        "name": { "en": "Programming Languages", "ko": "프로그래밍언어 활용" },
+        "courses": [
+          { "en": "Programming Languages", "ko": "프로그래밍 언어" },
+          { "en": "Program Implementation", "ko": "프로그램 구현" }
+        ]
+      },
+      {
+        "name": { "en": "Databases", "ko": "데이터베이스 활용" },
+        "courses": [
+          { "en": "Databases", "ko": "데이터베이스" }
+        ]
+      }
     ]
   },
   {
@@ -14,10 +34,32 @@
     "minutes": 120,
     "per_subject": 20,
     "subjects": [
-      { "en": "Software Development", "ko": "소프트웨어 개발" },
-      { "en": "Database Construction", "ko": "데이터베이스 구축" },
-      { "en": "Programming Languages", "ko": "프로그래밍 언어 활용" },
-      { "en": "Information System Management", "ko": "정보시스템 구축관리" }
+      {
+        "name": { "en": "Software Development", "ko": "소프트웨어 개발" },
+        "courses": [
+          { "en": "1. Software Development", "ko": "1과목 소프트웨어 개발" }
+        ]
+      },
+      {
+        "name": { "en": "Database Construction", "ko": "데이터베이스 구축" },
+        "courses": [
+          { "en": "2. Database Construction", "ko": "2과목 데이터베이스 구축" }
+        ]
+      },
+      {
+        "name": { "en": "Programming Languages", "ko": "프로그래밍 언어 활용" },
+        "courses": [
+          { "en": "3. Programming Languages", "ko": "3과목 프로그래밍 언어 활용" },
+          { "en": "3. Operating Systems", "ko": "3과목 운영체제" },
+          { "en": "3. Networks", "ko": "3과목 네트워크" }
+        ]
+      },
+      {
+        "name": { "en": "Information System Management", "ko": "정보시스템 구축관리" },
+        "courses": [
+          { "en": "4. Information System Management", "ko": "4과목 정보시스템 구축관리" }
+        ]
+      }
     ]
   }
 ]

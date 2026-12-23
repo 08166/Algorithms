@@ -36,15 +36,15 @@ trunk serve --open
 
 레슨은 단계(`steps`)로, 단계는 차례로 재생되는 장면(`frames`)으로 이루어집니다. 장면에는 토큰의 위치(`at`)와 말풍선(`notes`)을 적습니다.
 
-## 모의고사 추가
+## 기출문제 추가
 
-문제지는 원본 PDF를 고치지 않고 그대로 보여 줍니다. 문제 문장은 JSON에 옮기지 않고 답, 해설, PDF 안의 위치만 적습니다.
+문제는 원본 PDF를 고치지 않고 보여 줍니다. 문제 문장은 JSON에 옮기지 않고 답, 해설, PDF 안의 위치만 적습니다. UI형은 그 위치를 잘라 한 문제씩 보여 주고, PDF형은 문제지를 통째로 보여 줍니다.
 
 1. PDF를 `papers/`에 넣습니다. 출처의 이용 조건을 먼저 확인합니다.
-2. `exams/`에 JSON을 만듭니다. `source`에 출처를 적고, 문제마다 정답(`answer`), 관련 레슨(`lesson`), 위치(`page`, `column`, `top`), 보기별 해설(`notes`)을 적습니다. 위치의 단위는 PDF 포인트입니다.
+2. `exams/`에 JSON을 만듭니다. `pdf`에 파일과 출처, 쪽 크기, 단, 정답표의 자리를 적습니다. 문제마다 정답(`answer`), 관련 레슨(`lesson`), 문제(`stem`)와 자료(`figure`)와 보기(`choices`)의 위치, 보기별 해설(`notes`)을 적습니다. 위치는 `[쪽, 왼쪽, 위, 너비, 높이]`이고 단위는 PDF 포인트입니다.
 3. `src/mock.rs`의 `SETS`에 한 줄을 추가하고 `cargo test`로 확인합니다.
 
-시험별 과목과 시간은 `exams/formats.json`, 화면 문구는 `exams/ui.json`에 있습니다. 답안은 브라우저에만 저장됩니다.
+모의고사는 레슨의 확인 문제(`quiz`)에서 뽑고 보기 순서를 섞습니다. 그래서 해설(`why`)에 보기 번호를 적으면 안 됩니다. 시험별 과목, 시간, 과목에 속하는 코스는 `exams/formats.json`, 화면 문구는 `exams/ui.json`에 있습니다. 답안은 브라우저에만 저장됩니다.
 
 ## 코드 구조
 
@@ -58,9 +58,11 @@ trunk serve --open
 | `src/scene.rs` | 입체 다이어그램 |
 | `src/reading.rs`, `src/lesson.rs` | 레슨의 글 화면, 다이어그램 화면 |
 | `src/header.rs`, `src/menu.rs`, `src/pages.rs` | 나머지 화면 |
-| `src/mock.rs` | 모의고사의 형식과 채점 |
-| `src/exam.rs` | 모의고사 화면 |
-| `src/pdf.rs`, `src/pdf.js` | 문제지 PDF 그리기 |
+| `src/mock.rs` | 기출문제와 모의고사의 형식, 출제, 채점 |
+| `src/quiz.rs` | 회차 목록, 모의고사 방식 고르기, 랜덤 퀴즈 |
+| `src/exam.rs`, `src/question.rs` | 시험 화면, 문제 카드 |
+| `src/paper.rs` | 원본 문제지 보기(PDF형) |
+| `src/pdf.rs`, `src/pdf.js` | PDF 그리기 |
 | `src/icon.rs` | 아이콘 |
 | `src/main.rs` | 전체 조립 |
 
