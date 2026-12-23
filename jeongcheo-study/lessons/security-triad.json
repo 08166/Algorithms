@@ -40,15 +40,16 @@
   "tokens": [
     {"id": "t1", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
     {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "transfer", "ko": "송금"}, "color": "orange"},
     {"id": "t5", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "outsider", "ko": "외부인"}, "color": "red"},
     {"id": "t1_2", "label": {"en": "edit", "ko": "수정 시도"}, "color": "red"},
     {"id": "t1_3", "label": {"en": "staff", "ko": "담당자"}, "color": "green"},
     {"id": "t7_1", "label": {"en": "sniffing", "ko": "스니핑"}, "color": "red"},
     {"id": "t7_2", "label": {"en": "tampering", "ko": "변조"}, "color": "red"},
-    {"id": "t7_3", "label": "DDoS", "color": "red"}
+    {"id": "t7_3", "label": "DDoS", "color": "red"},
+    {"id": "t5_1", "label": "100", "color": "orange"},
+    {"id": "t4_1", "label": {"en": "File", "ko": "파일"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "File", "ko": "파일"}, "color": "green"}
   ],
   "steps": [
     {
@@ -167,13 +168,19 @@
       "flows": [
         {"from": "s4a", "to": "s4b", "color": "blue"},
         {"from": "s4b", "to": "s4c", "color": "purple"},
-        {"from": "s4c", "to": "s4d", "color": "orange"}
+        {"from": "s4c", "to": "s4d", "color": "orange"},
+        {"from": "s4b", "to": "s4d", "color": "green"},
+        {"from": "s4c", "to": "s4b", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "file", "ko": "파일"}}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "9f2c"}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "9f2c"}},
-        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": {"en": "same", "ko": "변경 없음"}}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4c", 0]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0]}, "labels": {"t4_1": "9f2c"}},
+        {"at": {"t4_1": ["s4d", 0], "t4_2": ["s4b", 0]}, "labels": {"t4_1": "9f2c", "t4_2": "9f2c"}},
+        {
+          "at": {"t4_1": ["s4d", 0], "t4_2": ["s4d", 0]},
+          "notes": {"s4d": {"en": "same: not changed", "ko": "같음: 변경 없음"}, "s4a": {"en": "file", "ko": "파일"}},
+          "labels": {"t4_1": "9f2c", "t4_2": "9f2c"}
+        }
       ]
     },
     {
@@ -195,9 +202,13 @@
       "show": ["s5a", "s5b", "s5c"],
       "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "red"}],
       "frames": [
-        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": "100"}},
-        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": "100 → 900"}},
-        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": "900"}}
+        {"at": {"t5_1": ["s5a", 0]}},
+        {"at": {"t5_1": ["s5b", 0]}, "notes": {"s5b": {"en": "changed on the way", "ko": "중간에서 바꿈"}}, "labels": {"t5_1": "900"}},
+        {
+          "at": {"t5_1": ["s5c", 0]},
+          "notes": {"s5b": {"en": "changed on the way", "ko": "중간에서 바꿈"}, "s5a": "100"},
+          "labels": {"t5_1": "900"}
+        }
       ]
     },
     {

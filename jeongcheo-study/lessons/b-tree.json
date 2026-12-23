@@ -34,12 +34,13 @@
   "tokens": [
     {"id": "t1", "label": "55", "color": "orange"},
     {"id": "t2", "label": "20", "color": "orange"},
-    {"id": "t3", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
     {"id": "t4", "label": {"en": "range", "ko": "범위"}, "color": "orange"},
     {"id": "t5", "label": "cat", "color": "orange"},
     {"id": "t5_1", "label": {"en": "at least", "ko": "최소"}, "color": "orange"},
     {"id": "t5_2", "label": {"en": "at least", "ko": "최소"}, "color": "green"},
-    {"id": "t5_3", "label": "10 ~ 20", "color": "blue"}
+    {"id": "t5_3", "label": "10 ~ 20", "color": "blue"},
+    {"id": "t3_1", "label": "30", "color": "orange"},
+    {"id": "t3_2", "label": "20", "color": "green"}
   ],
   "steps": [
     {
@@ -108,8 +109,12 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3b", "to": "s3a", "color": "blue"}, {"from": "s3c", "to": "s3a", "color": "blue"}],
       "frames": [
-        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "+ 30"}},
-        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "middle up", "ko": "가운데가 위로"}}}
+        {"at": {"t3_2": ["s3b", -0.9]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3b", -0.9]}, "notes": {"s3b": {"en": "the node is full", "ko": "노드가 가득 참"}}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0]},
+          "notes": {"s3b": {"en": "the node is full", "ko": "노드가 가득 참"}, "s3a": {"en": "the middle key goes up", "ko": "가운데 키가 위로"}}
+        }
       ]
     },
     {

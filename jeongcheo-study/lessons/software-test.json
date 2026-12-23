@@ -39,7 +39,8 @@
     {"id": "t5_1", "label": {"en": "daily work", "ko": "실제 업무"}, "color": "orange"},
     {"id": "t5_2", "label": {"en": "backup", "ko": "백업"}, "color": "green"},
     {"id": "t5_3", "label": {"en": "contract", "ko": "계약서"}, "color": "blue"},
-    {"id": "t5_4", "label": {"en": "privacy law", "ko": "개인정보 법규"}, "color": "purple"}
+    {"id": "t5_4", "label": {"en": "privacy law", "ko": "개인정보 법규"}, "color": "purple"},
+    {"id": "t1_1", "label": {"en": "Project", "ko": "프로젝트"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -65,15 +66,45 @@
         {"from": "d3", "to": "d4", "color": "blue"},
         {"from": "t4", "to": "t3", "color": "purple"},
         {"from": "t3", "to": "t2", "color": "blue"},
-        {"from": "t2", "to": "t1", "color": "orange"}
+        {"from": "t2", "to": "t1", "color": "orange"},
+        {"from": "d4", "to": "t4", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t": ["d1", 0]}},
-        {"at": {"t": ["d4", 0]}},
-        {"at": {"t": ["t4", 0]}, "notes": {"t4": {"en": "pair of code", "ko": "구현의 짝"}}},
-        {"at": {"t": ["t3", 0]}, "notes": {"t3": {"en": "pair of design", "ko": "설계의 짝"}}},
-        {"at": {"t": ["t2", 0]}, "notes": {"t2": {"en": "pair of analysis", "ko": "분석의 짝"}}},
-        {"at": {"t": ["t1", 0]}, "notes": {"t1": {"en": "pair of requirements", "ko": "요구사항의 짝"}}}
+        {"at": {"t1_1": ["d1", 0]}, "notes": {"d1": {"en": "what is needed", "ko": "무엇이 필요한가"}}},
+        {"at": {"t1_1": ["d2", 0]}, "notes": {"d1": {"en": "what is needed", "ko": "무엇이 필요한가"}}},
+        {"at": {"t1_1": ["d3", 0]}, "notes": {"d1": {"en": "what is needed", "ko": "무엇이 필요한가"}}},
+        {"at": {"t1_1": ["d4", 0]}, "notes": {"d1": {"en": "what is needed", "ko": "무엇이 필요한가"}}},
+        {
+          "at": {"t1_1": ["t4", 0]},
+          "notes": {"d1": {"en": "what is needed", "ko": "무엇이 필요한가"}, "t4": {"en": "pair of code", "ko": "구현의 짝"}}
+        },
+        {
+          "at": {"t1_1": ["t3", 0]},
+          "notes": {
+            "d1": {"en": "what is needed", "ko": "무엇이 필요한가"},
+            "t4": {"en": "pair of code", "ko": "구현의 짝"},
+            "t3": {"en": "pair of design", "ko": "설계의 짝"}
+          }
+        },
+        {
+          "at": {"t1_1": ["t2", 0]},
+          "notes": {
+            "d1": {"en": "what is needed", "ko": "무엇이 필요한가"},
+            "t4": {"en": "pair of code", "ko": "구현의 짝"},
+            "t3": {"en": "pair of design", "ko": "설계의 짝"},
+            "t2": {"en": "pair of analysis", "ko": "분석의 짝"}
+          }
+        },
+        {
+          "at": {"t1_1": ["t1", 0]},
+          "notes": {
+            "d1": {"en": "what is needed", "ko": "무엇이 필요한가"},
+            "t4": {"en": "pair of code", "ko": "구현의 짝"},
+            "t3": {"en": "pair of design", "ko": "설계의 짝"},
+            "t2": {"en": "pair of analysis", "ko": "분석의 짝"},
+            "t1": {"en": "pair of requirements", "ko": "요구사항의 짝"}
+          }
+        }
       ]
     },
     {

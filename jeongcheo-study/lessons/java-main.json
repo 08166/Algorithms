@@ -20,15 +20,14 @@
     {"id": "g0", "label": "java Hi A 20", "color": "gray", "x": 0, "y": 0},
     {"id": "g1", "label": "args[0]", "color": "blue", "x": 0.5, "y": 3.5},
     {"id": "g2", "label": "args[1]", "color": "orange", "x": 3.5, "y": 0.5},
-    {"id": "o1", "label": "new Counter()", "color": "blue", "x": -4, "y": 2},
-    {"id": "o2", "label": "set(7)", "color": "orange", "x": -1.2, "y": 2},
-    {"id": "o3", "label": "value", "color": "red", "x": 1.6, "y": 2},
-    {"id": "o4", "label": "get()", "color": "green", "x": 4.4, "y": 2},
+    {"id": "o2", "label": "set(7)", "color": "orange", "x": 0.0, "y": -3.6},
+    {"id": "o3", "label": "value", "color": "red", "x": 5.4, "y": 0.0},
+    {"id": "o4", "label": "get()", "color": "green", "x": 0.0, "y": 3.6},
     {"id": "s0", "label": "main()", "color": "green", "x": 0, "y": 0},
     {"id": "s1", "label": "static m()", "color": "blue", "x": 0.5, "y": 3.5},
     {"id": "s2", "label": "void n()", "color": "red", "x": 3.5, "y": 0.5},
     {"id": "n2_src", "label": "JVM", "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n4_m", "label": "main()", "color": "blue", "x": -4.4, "y": 5.6}
+    {"id": "n4_m", "label": "main()", "color": "blue", "x": 0.0, "y": 0.0}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "run", "ko": "실행"}, "color": "green"},
@@ -149,47 +148,65 @@
       ],
       "key": {"en": "Private fields are used through methods.", "ko": "private 필드는 메서드를 통해 쓴다"},
       "metrics": {"key": "private"},
-      "show": ["o1", "o2", "o3", "o4", "n4_m"],
+      "show": ["o2", "o3", "o4", "n4_m"],
       "flows": [
-        {"from": "o1", "to": "o2", "color": "blue"},
-        {"from": "o2", "to": "o3", "color": "orange"},
-        {"from": "o3", "to": "o4", "color": "green"},
         {"from": "n4_m", "to": "o2", "color": "orange"},
+        {"from": "o2", "to": "o3", "color": "red"},
         {"from": "n4_m", "to": "o3", "color": "red"},
+        {"from": "o3", "to": "n4_m", "color": "blue"},
         {"from": "n4_m", "to": "o4", "color": "green"},
         {"from": "o4", "to": "o3", "color": "red"},
+        {"from": "o3", "to": "o4", "color": "green"},
         {"from": "o4", "to": "n4_m", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t4_1": ["n4_m", 0], "t4_2": ["n4_m", 0.75], "t4_3": ["n4_m", 1.5]}},
+        {"at": {"t4_1": ["n4_m", 0], "t4_2": ["n4_m", 0.75], "t4_3": ["n4_m", 1.5]}, "notes": {"n4_m": "c = new Counter()"}},
         {
           "at": {"t4_1": ["o2", 0], "t4_2": ["n4_m", 0.75], "t4_3": ["n4_m", 1.5]},
-          "notes": {"o2": {"en": "write", "ko": "저장"}},
+          "notes": {"n4_m": "c = new Counter()", "o2": {"en": "write", "ko": "저장"}},
           "labels": {"t4_1": "7"}
         },
         {
           "at": {"t4_1": ["o3", 0], "t4_2": ["o3", 0.9], "t4_3": ["n4_m", 1.5]},
-          "notes": {"o2": {"en": "write", "ko": "저장"}},
-          "labels": {"t4_1": "7", "t4_2": {"en": "not allowed", "ko": "접근 불가"}}
+          "notes": {
+            "n4_m": "c = new Counter()",
+            "o2": {"en": "write", "ko": "저장"},
+            "o3": {"en": "private: no direct access", "ko": "private: 직접 접근 불가"}
+          },
+          "labels": {"t4_1": "7", "t4_2": {"en": "denied", "ko": "거부"}}
+        },
+        {
+          "at": {"t4_1": ["o3", 0], "t4_2": ["n4_m", 0], "t4_3": ["n4_m", 1.5]},
+          "notes": {
+            "n4_m": "c = new Counter()",
+            "o2": {"en": "write", "ko": "저장"},
+            "o3": {"en": "private: no direct access", "ko": "private: 직접 접근 불가"}
+          },
+          "labels": {"t4_1": "7", "t4_2": {"en": "error", "ko": "오류"}}
         },
         {
           "at": {"t4_1": ["o3", 0], "t4_3": ["o4", 0]},
-          "notes": {"o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}},
+          "notes": {
+            "n4_m": "c = new Counter()",
+            "o2": {"en": "write", "ko": "저장"},
+            "o3": {"en": "private: no direct access", "ko": "private: 직접 접근 불가"},
+            "o4": {"en": "returns 7", "ko": "7 반환"}
+          },
           "labels": {"t4_1": "7"}
         },
         {
           "at": {"t4_1": ["o3", 0], "t4_3": ["o3", 0]},
-          "notes": {"o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}},
+          "notes": {"n4_m": "c = new Counter()", "o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}},
           "labels": {"t4_1": "7", "t4_3": "7"}
         },
         {
           "at": {"t4_1": ["o3", 0], "t4_3": ["o4", 0]},
-          "notes": {"o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}},
+          "notes": {"n4_m": "c = new Counter()", "o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}},
           "labels": {"t4_1": "7", "t4_3": "7"}
         },
         {
           "at": {"t4_1": ["o3", 0], "t4_3": ["n4_m", 0]},
-          "notes": {"o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}, "o1": "c"},
+          "notes": {"n4_m": "c = new Counter()", "o2": {"en": "write", "ko": "저장"}, "o4": {"en": "returns 7", "ko": "7 반환"}},
           "labels": {"t4_1": "7", "t4_3": "7"}
         }
       ]

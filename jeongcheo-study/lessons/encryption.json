@@ -35,7 +35,6 @@
     {"id": "n6_src", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
     {"id": "t2", "label": {"en": "contract", "ko": "계약서"}, "color": "orange"},
     {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t4", "label": {"en": "certificate", "ko": "인증서"}, "color": "orange"},
@@ -43,7 +42,8 @@
     {"id": "t2_2", "label": "Hello", "color": "green"},
     {"id": "t6_1", "label": {"en": "certificate?", "ko": "인증서?"}, "color": "orange"},
     {"id": "t6_2", "label": {"en": "revoked?", "ko": "폐기됨?"}, "color": "red"},
-    {"id": "t6_3", "label": {"en": "rules?", "ko": "규칙?"}, "color": "purple"}
+    {"id": "t6_3", "label": {"en": "rules?", "ko": "규칙?"}, "color": "purple"},
+    {"id": "t1_1", "label": "HELLO", "color": "orange"}
   ],
   "steps": [
     {
@@ -70,11 +70,15 @@
         {"from": "s1d", "to": "s1e", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "HELLO"}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "key", "ko": "키"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "X7#Q!"}},
-        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "key", "ko": "키"}}},
-        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": "HELLO"}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "key", "ko": "키"}}},
+        {"at": {"t1_1": ["s1c", 0]}, "notes": {"s1b": {"en": "key", "ko": "키"}}, "labels": {"t1_1": "X7#Q!"}},
+        {
+          "at": {"t1_1": ["s1d", 0]},
+          "notes": {"s1b": {"en": "key", "ko": "키"}, "s1d": {"en": "key", "ko": "키"}},
+          "labels": {"t1_1": "X7#Q!"}
+        },
+        {"at": {"t1_1": ["s1e", 0]}, "notes": {"s1b": {"en": "key", "ko": "키"}, "s1d": {"en": "key", "ko": "키"}, "s1a": "HELLO"}}
       ]
     },
     {

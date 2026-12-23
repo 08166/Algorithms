@@ -34,7 +34,9 @@
     {"id": "t6_1", "label": {"en": "everyone", "ko": "아무나"}, "color": "red"},
     {"id": "t6_2", "label": {"en": "card number", "ko": "카드 번호"}, "color": "green"},
     {"id": "t6_3", "label": {"en": "who read it?", "ko": "누가 봤나?"}, "color": "blue"},
-    {"id": "t6_4", "label": {"en": "lost", "ko": "유실"}, "color": "purple"}
+    {"id": "t6_4", "label": {"en": "lost", "ko": "유실"}, "color": "purple"},
+    {"id": "t3_1", "label": "GRANT", "color": "green"},
+    {"id": "t3_2", "label": "SELECT", "color": "red"}
   ],
   "steps": [
     {
@@ -104,12 +106,22 @@
       "key": {"en": "Owner → GRANT", "ko": "소유자 → GRANT"},
       "metrics": {"key": "DAC"},
       "show": ["s3a", "s3b", "s3c"],
-      "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
+      "flows": [
+        {"from": "s3a", "to": "s3b", "color": "blue"},
+        {"from": "s3a", "to": "s3c", "color": "blue"},
+        {"from": "s3c", "to": "s3a", "color": "blue"}
+      ],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "decides", "ko": "결정"}}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": "GRANT"}},
-        {"at": {"t2": ["s3a", 0]}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "none", "ko": "없음"}}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3c", 0]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]}, "notes": {"s3b": {"en": "can read", "ko": "읽을 수 있음"}}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0]},
+          "notes": {
+            "s3b": {"en": "can read", "ko": "읽을 수 있음"},
+            "s3a": {"en": "no GRANT: denied", "ko": "GRANT 없음: 거부"},
+            "s3c": {"en": "none", "ko": "없음"}
+          }
+        }
       ]
     },
     {

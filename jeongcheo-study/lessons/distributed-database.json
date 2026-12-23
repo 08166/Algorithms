@@ -37,7 +37,10 @@
     {"id": "t5_4", "label": {"en": "Busan rules", "ko": "부산 규칙"}, "color": "blue"},
     {"id": "t6_1", "label": {"en": "3 servers", "ko": "서버 3대"}, "color": "red"},
     {"id": "t6_2", "label": {"en": "slow line", "ko": "느린 회선"}, "color": "red"},
-    {"id": "t6_3", "label": {"en": "more parts", "ko": "늘어난 부품"}, "color": "red"}
+    {"id": "t6_3", "label": {"en": "more parts", "ko": "늘어난 부품"}, "color": "red"},
+    {"id": "t1_1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "query", "ko": "질의"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "query", "ko": "질의"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -63,12 +66,16 @@
         {"from": "s1a", "to": "s1d", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "SELECT"}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "part", "ko": "일부"}}},
-        {"at": {"t1": ["s1a", 0]}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "part", "ko": "일부"}}},
-        {"at": {"t1": ["s1a", 0]}},
-        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "part", "ko": "일부"}}}
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1a", 0], "t1_3": ["s1a", 0]}},
+        {
+          "at": {"t1_1": ["s1b", 0], "t1_2": ["s1c", 0], "t1_3": ["s1d", 0]},
+          "notes": {
+            "s1b": {"en": "part", "ko": "일부"},
+            "s1c": {"en": "part", "ko": "일부"},
+            "s1d": {"en": "part", "ko": "일부"},
+            "s1a": "SELECT"
+          }
+        }
       ]
     },
     {

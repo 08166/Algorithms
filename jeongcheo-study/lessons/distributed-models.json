@@ -22,12 +22,13 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
     {"id": "t3_1", "label": {"en": "write", "ko": "쓰기"}, "color": "orange"},
     {"id": "t3_2", "label": {"en": "read", "ko": "읽기"}, "color": "green"},
     {"id": "t4_1", "label": {"en": "server stops", "ko": "서버 멈춤"}, "color": "red"},
     {"id": "t4_2", "label": {"en": "no center", "ko": "중앙 없음"}, "color": "red"},
-    {"id": "t4_3", "label": {"en": "many nodes", "ko": "여러 노드"}, "color": "red"}
+    {"id": "t4_3", "label": {"en": "many nodes", "ko": "여러 노드"}, "color": "red"},
+    {"id": "t2_1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "request", "ko": "요청"}, "color": "green"}
   ],
   "steps": [
     {
@@ -79,10 +80,16 @@
         {"from": "s2c", "to": "s2a", "color": "green"}
       ],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "request", "ko": "요청"}}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "answer", "ko": "응답"}}},
-        {"at": {"t2": ["s2a", 0]}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "answer", "ko": "응답"}}}
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2a", 0]}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0]},
+          "notes": {"s2b": {"en": "answer", "ko": "응답"}, "s2c": {"en": "answer", "ko": "응답"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2a", 1.0]},
+          "notes": {"s2b": {"en": "answer", "ko": "응답"}, "s2c": {"en": "answer", "ko": "응답"}, "s2a": {"en": "request", "ko": "요청"}},
+          "labels": {"t2_1": {"en": "file", "ko": "파일"}, "t2_2": {"en": "file", "ko": "파일"}}
+        }
       ]
     },
     {

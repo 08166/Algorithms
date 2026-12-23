@@ -38,13 +38,14 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
     {"id": "t3", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t4_1", "label": "SELECT", "color": "orange"},
     {"id": "t4_2", "label": "SELECT", "color": "green"},
     {"id": "t4_3", "label": "SELECT", "color": "purple"},
     {"id": "t7_1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t7_2", "label": {"en": "data", "ko": "데이터"}, "color": "green"}
+    {"id": "t7_2", "label": {"en": "data", "ko": "데이터"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "change", "ko": "변경"}, "color": "green"}
   ],
   "steps": [
     {
@@ -86,10 +87,12 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2a", "to": "s2c", "color": "red"}],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "changed", "ko": "변경"}}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "fix", "ko": "수정"}}},
-        {"at": {"t2": ["s2a", 0]}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "fix", "ko": "수정"}}}
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0], "t2_2": ["s2a", 0]}, "notes": {"s2b": {"en": "fix", "ko": "수정"}}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0]},
+          "notes": {"s2b": {"en": "fix", "ko": "수정"}, "s2c": {"en": "fix", "ko": "수정"}, "s2a": {"en": "changed", "ko": "변경"}}
+        }
       ]
     },
     {

@@ -38,7 +38,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": "9999", "color": "orange"},
-    {"id": "t2", "label": {"en": "ID", "ko": "학번"}, "color": "orange"},
     {"id": "t1_1", "label": "NULL", "color": "red"},
     {"id": "t1_2", "label": {"en": "dept 99", "ko": "학과 99"}, "color": "red"},
     {"id": "t1_3", "label": {"en": "age 250", "ko": "나이 250"}, "color": "red"},
@@ -53,7 +52,8 @@
     {"id": "t5_1", "label": "A, B, C, D, F?", "color": "green"},
     {"id": "t5_2", "label": "A, B, C, D, F?", "color": "red"},
     {"id": "t5_3", "label": "0 ~ 100?", "color": "green"},
-    {"id": "t5_4", "label": "0 ~ 100?", "color": "red"}
+    {"id": "t5_4", "label": "0 ~ 100?", "color": "red"},
+    {"id": "t6_1", "label": "27", "color": "orange"}
   ],
   "steps": [
     {
@@ -316,9 +316,13 @@
       "show": ["s6a", "s6b", "s6c"],
       "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6b", "to": "s6c", "color": "orange"}],
       "frames": [
-        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "2 digits", "ko": "2자리"}}},
-        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": "0001"}},
-        {"at": {"t2": ["s6c", 0]}, "notes": {"s6c": "270001"}}
+        {"at": {"t6_1": ["s6a", 0]}},
+        {"at": {"t6_1": ["s6b", 0]}, "notes": {"s6b": "0001"}, "labels": {"t6_1": "27 + 0001"}},
+        {
+          "at": {"t6_1": ["s6c", 0]},
+          "notes": {"s6b": "0001", "s6a": {"en": "2 digits", "ko": "2자리"}},
+          "labels": {"t6_1": "270001"}
+        }
       ]
     }
   ],

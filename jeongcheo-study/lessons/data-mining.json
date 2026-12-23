@@ -37,12 +37,12 @@
     {"id": "t2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "t3", "label": {"en": "model", "ko": "모델"}, "color": "orange"},
     {"id": "t4", "label": {"en": "customer", "ko": "고객"}, "color": "orange"},
-    {"id": "t5", "label": "X → Y", "color": "orange"},
     {"id": "t4_1", "label": {"en": "free prize!", "ko": "공짜 당첨!"}, "color": "red"},
     {"id": "t4_2", "label": {"en": "5 customers", "ko": "고객 5명"}, "color": "green"},
     {"id": "t5_1", "label": {"en": "ads +10", "ko": "광고비 +10"}, "color": "orange"},
     {"id": "t5_2", "label": {"en": "3 months idle", "ko": "3개월 미접속"}, "color": "green"},
-    {"id": "t5_3", "label": {"en": "1,000 at 3 a.m.", "ko": "새벽 3시 1,000만"}, "color": "red"}
+    {"id": "t5_3", "label": {"en": "1,000 at 3 a.m.", "ko": "새벽 3시 1,000만"}, "color": "red"},
+    {"id": "t7_1", "label": "100", "color": "orange"}
   ],
   "steps": [
     {
@@ -239,9 +239,17 @@
       "show": ["s7a", "s7b", "s7c"],
       "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7b", "to": "s7c", "color": "orange"}],
       "frames": [
-        {"at": {"t5": ["s7a", 0]}, "notes": {"s7a": {"en": "100 people", "ko": "100명"}}},
-        {"at": {"t5": ["s7b", 0]}, "notes": {"s7b": {"en": "70 people", "ko": "70명"}}},
-        {"at": {"t5": ["s7c", 0]}, "notes": {"s7c": "70 %"}}
+        {"at": {"t7_1": ["s7a", 0]}, "notes": {"s7a": {"en": "bought diapers", "ko": "기저귀를 산 사람"}}},
+        {
+          "at": {"t7_1": ["s7b", 0]},
+          "notes": {"s7a": {"en": "bought diapers", "ko": "기저귀를 산 사람"}, "s7b": {"en": "beer too", "ko": "맥주도 삼"}},
+          "labels": {"t7_1": "70"}
+        },
+        {
+          "at": {"t7_1": ["s7c", 0]},
+          "notes": {"s7a": {"en": "bought diapers", "ko": "기저귀를 산 사람"}, "s7b": {"en": "beer too", "ko": "맥주도 삼"}, "s7c": "70 / 100"},
+          "labels": {"t7_1": "70 %"}
+        }
       ]
     }
   ],

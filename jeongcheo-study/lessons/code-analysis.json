@@ -36,10 +36,10 @@
     {"id": "n2_src", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n3_src", "label": {"en": "Source code", "ko": "소스코드"}, "color": "gray", "x": 0.4, "y": -1},
     {"id": "n4_src", "label": {"en": "Running app", "ko": "실행 중인 앱"}, "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n5_src", "label": {"en": "Running app", "ko": "실행 중인 앱"}, "color": "gray", "x": 0.4, "y": -1}
+    {"id": "n5_src", "label": {"en": "Running app", "ko": "실행 중인 앱"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n1_src", "label": {"en": "Source code", "ko": "소스코드"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "source", "ko": "소스코드"}, "color": "orange"},
     {"id": "t2_2", "label": {"en": "source", "ko": "소스코드"}, "color": "green"},
     {"id": "t2_3", "label": "app.exe", "color": "blue"},
@@ -57,7 +57,9 @@
     {"id": "t5_3", "label": {"en": "heap", "ko": "힙"}, "color": "blue"},
     {"id": "t5_4", "label": {"en": "1,000 users", "ko": "1,000명"}, "color": "orange"},
     {"id": "t5_5", "label": "GET /", "color": "purple"},
-    {"id": "t6_1", "label": {"en": "run", "ko": "실행"}, "color": "orange"}
+    {"id": "t6_1", "label": {"en": "run", "ko": "실행"}, "color": "orange"},
+    {"id": "t1_1", "label": {"en": "as text", "ko": "읽기만"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "running", "ko": "실행 중"}, "color": "green"}
   ],
   "steps": [
     {
@@ -76,10 +78,15 @@
       ],
       "key": {"en": "Static: source code. Dynamic: running code.", "ko": "정적은 소스코드, 동적은 실행 중인 코드"},
       "metrics": {"run": {"en": "No / yes", "ko": "안 함 / 함"}},
-      "show": ["sa", "da"],
+      "show": ["sa", "da", "n1_src"],
+      "flows": [{"from": "n1_src", "to": "sa", "color": "blue"}, {"from": "n1_src", "to": "da", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["sa", 0]}, "notes": {"sa": {"en": "style, complexity", "ko": "스타일, 복잡도"}}},
-        {"at": {"t": ["da", 0]}, "notes": {"da": {"en": "memory, thread", "ko": "메모리, 스레드"}}}
+        {"at": {"t1_1": ["n1_src", -0.45], "t1_2": ["n1_src", 0.45]}},
+        {"at": {"t1_1": ["sa", 0], "t1_2": ["n1_src", 0.45]}, "notes": {"sa": {"en": "style, complexity", "ko": "스타일, 복잡도"}}},
+        {
+          "at": {"t1_1": ["sa", 0], "t1_2": ["da", 0]},
+          "notes": {"sa": {"en": "style, complexity", "ko": "스타일, 복잡도"}, "da": {"en": "memory, thread", "ko": "메모리, 스레드"}}
+        }
       ]
     },
     {

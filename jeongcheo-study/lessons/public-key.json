@@ -39,16 +39,19 @@
     {"id": "n7_src", "label": {"en": "Based on", "ko": "바탕이 되는 문제"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
     {"id": "t2", "label": {"en": "document", "ko": "문서"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "number", "ko": "수"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "value", "ko": "계산값"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "1 key per pair", "ko": "쌍마다 키 1개"}, "color": "orange"},
     {"id": "t2_2", "label": {"en": "2 keys per person", "ko": "한 사람에 키 2개"}, "color": "green"},
     {"id": "t7_1", "label": "n = p x q", "color": "orange"},
     {"id": "t7_2", "label": {"en": "short key", "ko": "짧은 키"}, "color": "green"},
     {"id": "t7_3", "label": "g^x mod p", "color": "blue"},
-    {"id": "t7_4", "label": "A → Q", "color": "red"}
+    {"id": "t7_4", "label": "A → Q", "color": "red"},
+    {"id": "t1_1", "label": "HELLO", "color": "orange"},
+    {"id": "t4_1", "label": "61, 53", "color": "orange"},
+    {"id": "t5_1", "label": "HELLO", "color": "orange"},
+    {"id": "t5_2", "label": "HELLO", "color": "green"},
+    {"id": "t6_1", "label": {"en": "A's value", "ko": "A의 계산값"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "B's value", "ko": "B의 계산값"}, "color": "green"}
   ],
   "steps": [
     {
@@ -75,11 +78,28 @@
         {"from": "s1d", "to": "s1e", "color": "red"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "plain", "ko": "평문"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "lock", "ko": "암호화"}}},
-        {"at": {"t1": ["s1c", 0]}},
-        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "unlock", "ko": "복호화"}}},
-        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": {"en": "plain", "ko": "평문"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "lock", "ko": "암호화"}}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "lock", "ko": "암호화"}, "s1c": {"en": "unreadable", "ko": "읽을 수 없음"}},
+          "labels": {"t1_1": "X7#Q!"}
+        },
+        {
+          "at": {"t1_1": ["s1d", 0]},
+          "notes": {"s1b": {"en": "lock", "ko": "암호화"}, "s1c": {"en": "unreadable", "ko": "읽을 수 없음"}, "s1d": {"en": "unlock", "ko": "복호화"}},
+          "labels": {"t1_1": "X7#Q!"}
+        },
+        {
+          "at": {"t1_1": ["s1e", 0]},
+          "notes": {
+            "s1b": {"en": "lock", "ko": "암호화"},
+            "s1c": {"en": "unreadable", "ko": "읽을 수 없음"},
+            "s1d": {"en": "unlock", "ko": "복호화"},
+            "s1e": {"en": "plain", "ko": "평문"},
+            "s1a": {"en": "plain", "ko": "평문"}
+          }
+        }
       ]
     },
     {
@@ -155,9 +175,13 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "61, 53"}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "3233"}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "very hard", "ko": "매우 어려움"}}}
+        {"at": {"t4_1": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0]}, "notes": {"s4b": {"en": "easy: 61 × 53", "ko": "쉬움: 61 × 53"}}, "labels": {"t4_1": "3233"}},
+        {
+          "at": {"t4_1": ["s4c", 0]},
+          "notes": {"s4b": {"en": "easy: 61 × 53", "ko": "쉬움: 61 × 53"}, "s4c": {"en": "very hard", "ko": "매우 어려움"}, "s4a": "61, 53"},
+          "labels": {"t4_1": "3233"}
+        }
       ]
     },
     {
@@ -183,11 +207,18 @@
         {"from": "s5b", "to": "s5d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s5a", 0]}},
-        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "random", "ko": "난수"}}},
-        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": "k9..x2"}},
-        {"at": {"t1": ["s5b", 0]}},
-        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": "p4..w7"}}
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5a", 0]}},
+        {"at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0]}, "notes": {"s5b": {"en": "random", "ko": "난수"}}},
+        {
+          "at": {"t5_1": ["s5c", 0], "t5_2": ["s5b", 0]},
+          "notes": {"s5b": {"en": "random", "ko": "난수"}},
+          "labels": {"t5_1": "k9..x2"}
+        },
+        {
+          "at": {"t5_1": ["s5c", 0], "t5_2": ["s5d", 0]},
+          "notes": {"s5b": {"en": "random", "ko": "난수"}},
+          "labels": {"t5_1": "k9..x2", "t5_2": "p4..w7"}
+        }
       ]
     },
     {
@@ -214,11 +245,27 @@
         {"from": "s6b", "to": "s6a", "color": "orange"}
       ],
       "frames": [
-        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "secret a", "ko": "비밀값 a"}}},
-        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "public", "ko": "공개"}}},
-        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "key K", "ko": "키 K"}}},
-        {"at": {"t4": ["s6b", 0]}},
-        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "key K", "ko": "키 K"}}}
+        {"at": {"t6_1": ["s6a", 0], "t6_2": ["s6c", 0]}, "notes": {"s6a": {"en": "secret a", "ko": "비밀값 a"}}},
+        {
+          "at": {"t6_1": ["s6b", 0], "t6_2": ["s6c", 0]},
+          "notes": {"s6a": {"en": "secret a", "ko": "비밀값 a"}, "s6b": {"en": "anyone can see", "ko": "공개됨"}}
+        },
+        {
+          "at": {"t6_1": ["s6c", 0], "t6_2": ["s6b", 0]},
+          "notes": {
+            "s6a": {"en": "secret a", "ko": "비밀값 a"},
+            "s6b": {"en": "public", "ko": "공개"},
+            "s6c": {"en": "B gets key K", "ko": "B: 키 K"}
+          }
+        },
+        {
+          "at": {"t6_1": ["s6c", 0], "t6_2": ["s6a", 0]},
+          "notes": {
+            "s6a": {"en": "A gets key K", "ko": "A: 키 K"},
+            "s6b": {"en": "public", "ko": "공개"},
+            "s6c": {"en": "B gets key K", "ko": "B: 키 K"}
+          }
+        }
       ]
     },
     {

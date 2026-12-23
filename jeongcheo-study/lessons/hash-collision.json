@@ -30,13 +30,14 @@
     {"id": "s6c", "label": "h2 = 15", "color": "green", "x": 3.2, "y": 1.8}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "key", "ko": "키"}, "color": "orange"},
     {"id": "t2", "label": "1331", "color": "orange"},
     {"id": "t1_1", "label": "1234", "color": "orange"},
     {"id": "t1_2", "label": "1331", "color": "red"},
     {"id": "t3_1", "label": {"en": "full", "ko": "사용 중"}, "color": "gray"},
     {"id": "t3_2", "label": {"en": "full", "ko": "사용 중"}, "color": "gray"},
-    {"id": "t3_3", "label": {"en": "to 70", "ko": "70번으로"}, "color": "red"}
+    {"id": "t3_3", "label": {"en": "to 70", "ko": "70번으로"}, "color": "red"},
+    {"id": "t2_1", "label": "1234", "color": "orange"},
+    {"id": "t2_2", "label": "1331", "color": "red"}
   ],
   "steps": [
     {
@@ -84,10 +85,12 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2c", "to": "s2b", "color": "orange"}],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "% 97"}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "70"}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "% 97"}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "again 70", "ko": "또 70"}}}
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0]}},
+        {"at": {"t2_1": ["s2b", -0.45], "t2_2": ["s2c", 0]}, "notes": {"s2b": "70"}},
+        {
+          "at": {"t2_1": ["s2b", -0.45], "t2_2": ["s2b", 0.45]},
+          "notes": {"s2b": {"en": "70 again: collision", "ko": "또 70: 충돌"}, "s2a": "% 97", "s2c": "% 97"}
+        }
       ]
     },
     {

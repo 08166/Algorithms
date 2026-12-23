@@ -29,13 +29,13 @@
     {"id": "n5_src", "label": {"en": "Send 30: A → B", "ko": "30 송금: A → B"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
   "tokens": [
-    {"id": "t1", "label": "A", "color": "orange"},
     {"id": "t2", "label": "T1", "color": "orange"},
     {"id": "t3", "label": "1000", "color": "orange"},
     {"id": "t5_1", "label": {"en": "stops half way", "ko": "중간에 멈춤"}, "color": "red"},
     {"id": "t5_2", "label": "A 70, B 80", "color": "green"},
     {"id": "t5_3", "label": {"en": "another one", "ko": "다른 송금"}, "color": "blue"},
-    {"id": "t5_4", "label": {"en": "power cut", "ko": "정전"}, "color": "purple"}
+    {"id": "t5_4", "label": {"en": "power cut", "ko": "정전"}, "color": "purple"},
+    {"id": "t1_1", "label": "A = 100", "color": "orange"}
   ],
   "steps": [
     {
@@ -61,10 +61,14 @@
         {"from": "s1c", "to": "s1d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "100"}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "120"}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "saved", "ko": "기록"}}},
-        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "confirmed", "ko": "확정"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": "120"}, "labels": {"t1_1": "A = 120"}},
+        {"at": {"t1_1": ["s1c", 0]}, "notes": {"s1b": "120", "s1c": {"en": "saved", "ko": "기록"}}, "labels": {"t1_1": "A = 120"}},
+        {
+          "at": {"t1_1": ["s1d", 0]},
+          "notes": {"s1b": "120", "s1c": {"en": "saved", "ko": "기록"}, "s1d": {"en": "confirmed", "ko": "확정"}, "s1a": "100"},
+          "labels": {"t1_1": "A = 120"}
+        }
       ]
     },
     {

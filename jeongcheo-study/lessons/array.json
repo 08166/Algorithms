@@ -41,7 +41,8 @@
     {"id": "t4_2", "label": "O", "color": "orange"},
     {"id": "t4_3", "label": "D", "color": "orange"},
     {"id": "t4_4", "label": "E", "color": "orange"},
-    {"id": "t4_5", "label": "\\0", "color": "red"}
+    {"id": "t4_5", "label": "\\0", "color": "red"},
+    {"id": "t3_1", "label": "i = 0", "color": "orange"}
   ],
   "steps": [
     {
@@ -120,12 +121,22 @@
       "key": {"en": "Check the boundary: i < size", "ko": "경계 확인: i < 크기"},
       "metrics": {"i": "0 → 4", "v": "sum = 10"},
       "show": ["a0", "a1", "a2", "a3", "a4"],
+      "flows": [
+        {"from": "a0", "to": "a1", "color": "blue"},
+        {"from": "a1", "to": "a2", "color": "blue"},
+        {"from": "a2", "to": "a3", "color": "blue"},
+        {"from": "a3", "to": "a4", "color": "blue"}
+      ],
       "frames": [
-        {"at": {"t": ["a0", 0]}, "notes": {"a0": "sum 3"}},
-        {"at": {"t": ["a1", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10"}},
-        {"at": {"t": ["a2", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10", "a2": "sum 10"}},
-        {"at": {"t": ["a3", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10", "a2": "sum 10", "a3": "sum 10"}},
-        {"at": {"t": ["a4", 0]}, "notes": {"a0": "sum 3", "a1": "sum 10", "a2": "sum 10", "a3": "sum 10", "a4": "sum 10"}}
+        {"at": {"t3_1": ["a0", 0]}},
+        {"at": {"t3_1": ["a1", 0]}, "notes": {"a1": "sum 10"}, "labels": {"t3_1": "i = 1"}},
+        {"at": {"t3_1": ["a2", 0]}, "notes": {"a1": "sum 10", "a2": "sum 10"}, "labels": {"t3_1": "i = 2"}},
+        {"at": {"t3_1": ["a3", 0]}, "notes": {"a1": "sum 10", "a2": "sum 10", "a3": "sum 10"}, "labels": {"t3_1": "i = 3"}},
+        {
+          "at": {"t3_1": ["a4", 0]},
+          "notes": {"a1": "sum 10", "a2": "sum 10", "a3": "sum 10", "a4": "sum 10", "a0": "sum 3"},
+          "labels": {"t3_1": "i = 4"}
+        }
       ]
     },
     {

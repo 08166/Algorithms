@@ -37,7 +37,6 @@
   ],
   "tokens": [
     {"id": "t", "label": "x", "color": "orange"},
-    {"id": "r", "label": {"en": "expr", "ko": "식"}, "color": "orange"},
     {"id": "t1_1", "label": "1 + 2", "color": "orange"},
     {"id": "t1_2", "label": "Dog()", "color": "green"},
     {"id": "t1_3", "label": "x = 5", "color": "purple"},
@@ -48,7 +47,10 @@
     {"id": "t4_4", "label": "class", "color": "red"},
     {"id": "t5_1", "label": "print(Score)", "color": "orange"},
     {"id": "t5_2", "label": "print(score)", "color": "orange"},
-    {"id": "t5_3", "label": "print(SCORE)", "color": "red"}
+    {"id": "t5_3", "label": "print(SCORE)", "color": "red"},
+    {"id": "t2_1", "label": "x", "color": "orange"},
+    {"id": "t2_2", "label": "x", "color": "green"},
+    {"id": "t3_1", "label": "3 + 4", "color": "orange"}
   ],
   "steps": [
     {
@@ -125,11 +127,11 @@
       "key": {"en": "type(x): int → str", "ko": "type(x)는 int에서 str로 바뀐다"},
       "metrics": {"key": "type(x)"},
       "show": ["b1", "b2", "b3"],
-      "flows": [{"from": "b1", "to": "b2", "color": "blue"}],
+      "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b1", "to": "b3", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["b1", 0]}},
-        {"at": {"t": ["b2", 0]}, "notes": {"b2": "int"}},
-        {"at": {"t": ["b2", 0]}, "notes": {"b3": {"en": "next: str", "ko": "다음은 str"}}}
+        {"at": {"t2_1": ["b1", 0], "t2_2": ["b1", 0]}},
+        {"at": {"t2_1": ["b2", 0], "t2_2": ["b1", 0]}, "notes": {"b2": "int"}},
+        {"at": {"t2_1": ["b2", 0], "t2_2": ["b3", 0]}, "notes": {"b2": "int", "b3": {"en": "now str", "ko": "이제 str"}}}
       ]
     },
     {
@@ -148,9 +150,9 @@
       "show": ["c1", "c2", "c3"],
       "flows": [{"from": "c1", "to": "c2", "color": "blue"}, {"from": "c2", "to": "c3", "color": "orange"}],
       "frames": [
-        {"at": {"r": ["c1", 0]}},
-        {"at": {"r": ["c2", 0]}, "notes": {"c2": {"en": "evaluate", "ko": "계산"}}},
-        {"at": {"r": ["c3", 0]}}
+        {"at": {"t3_1": ["c1", 0]}},
+        {"at": {"t3_1": ["c2", 0]}, "notes": {"c2": {"en": "evaluate", "ko": "계산"}}},
+        {"at": {"t3_1": ["c3", 0]}, "notes": {"c2": {"en": "evaluate", "ko": "계산"}}, "labels": {"t3_1": "7"}}
       ]
     },
     {

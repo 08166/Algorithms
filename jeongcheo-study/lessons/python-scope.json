@@ -47,7 +47,9 @@
     {"id": "t6_2", "label": "9", "color": "green"},
     {"id": "t7_1", "label": "1", "color": "orange"},
     {"id": "t7_2", "label": "9", "color": "green"},
-    {"id": "t7_3", "label": "9", "color": "green"}
+    {"id": "t7_3", "label": "9", "color": "green"},
+    {"id": "t5_1", "label": "10", "color": "orange"},
+    {"id": "t5_2", "label": "10", "color": "green"}
   ],
   "steps": [
     {
@@ -197,13 +199,26 @@
       "flows": [
         {"from": "e1", "to": "e2", "color": "blue"},
         {"from": "e2", "to": "e3", "color": "orange"},
-        {"from": "e3", "to": "e4", "color": "green"}
+        {"from": "e3", "to": "e4", "color": "green"},
+        {"from": "e1", "to": "e3", "color": "green"}
       ],
       "frames": [
-        {"at": {"t": ["e1", 0]}, "notes": {"e1": "10"}},
-        {"at": {"t": ["e2", 0]}, "notes": {"e2": {"en": "returns 3", "ko": "3 반환"}}},
-        {"at": {"t": ["e3", 0]}, "notes": {"e3": {"en": "returns 15", "ko": "15 반환"}}},
-        {"at": {"t": ["e4", 0]}, "notes": {"e4": "15"}}
+        {"at": {"t5_1": ["e1", 0], "t5_2": ["e1", 0]}},
+        {
+          "at": {"t5_1": ["e2", 0], "t5_2": ["e1", 0]},
+          "notes": {"e2": {"en": "returns 3, n stays 10", "ko": "3 반환, n은 그대로 10"}},
+          "labels": {"t5_1": "3"}
+        },
+        {
+          "at": {"t5_1": ["e2", 0], "t5_2": ["e3", 0]},
+          "notes": {"e2": {"en": "returns 3, n stays 10", "ko": "3 반환, n은 그대로 10"}, "e3": {"en": "global n", "ko": "전역 n을 바꿈"}},
+          "labels": {"t5_1": "3", "t5_2": "15"}
+        },
+        {
+          "at": {"t5_1": ["e2", 0], "t5_2": ["e4", 0]},
+          "notes": {"e2": {"en": "returns 3, n stays 10", "ko": "3 반환, n은 그대로 10"}, "e3": {"en": "global n", "ko": "전역 n을 바꿈"}, "e1": "10"},
+          "labels": {"t5_1": "3", "t5_2": "15"}
+        }
       ]
     },
     {

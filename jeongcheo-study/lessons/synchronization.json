@@ -17,13 +17,16 @@
     {"id": "p2", "label": {"en": "Process P2", "ko": "프로세스 P2"}, "color": "purple", "x": 0, "y": -1.5},
     {"id": "sem", "label": {"en": "Semaphore S", "ko": "세마포어 S"}, "color": "gray", "x": 0, "y": 2},
     {"id": "cs", "label": {"en": "Critical Section", "ko": "임계 구역"}, "color": "green", "x": 4, "y": 2},
-    {"id": "q", "label": {"en": "Wait Queue", "ko": "대기 큐"}, "color": "blue", "x": 0.5, "y": 5}
+    {"id": "q", "label": {"en": "Wait Queue", "ko": "대기 큐"}, "color": "blue", "x": 0.5, "y": 5},
+    {"id": "n6_m", "label": {"en": "Monitor", "ko": "모니터"}, "color": "blue", "x": 4.0, "y": 2.0}
   ],
   "tokens": [
     {"id": "a", "label": "P1", "color": "orange"},
     {"id": "b", "label": "P2", "color": "purple"},
     {"id": "t7_1", "label": "P1", "color": "orange"},
-    {"id": "t7_2", "label": "P2", "color": "green"}
+    {"id": "t7_2", "label": "P2", "color": "green"},
+    {"id": "t6_1", "label": "P1", "color": "orange"},
+    {"id": "t6_2", "label": "P2", "color": "green"}
   ],
   "steps": [
     {
@@ -173,14 +176,35 @@
         "ko": "세마포어는 프로그래머가 P와 V를 올바르게 배치해야 하지만, 모니터는 그 부담을 없앤다."
       },
       "metrics": {"st": {"en": "Monitor", "ko": "모니터"}},
-      "show": ["p1", "p2", "cs", "q"],
+      "show": ["p1", "p2", "q", "n6_m"],
+      "flows": [
+        {"from": "p1", "to": "n6_m", "color": "blue"},
+        {"from": "n6_m", "to": "p1", "color": "orange"},
+        {"from": "p2", "to": "q", "color": "blue"},
+        {"from": "q", "to": "n6_m", "color": "blue"}
+      ],
       "frames": [
-        {"at": {"a": ["p1", 0], "b": ["p2", 0]}},
+        {"at": {"t6_1": ["p1", 0], "t6_2": ["p2", 0]}},
         {
-          "at": {"a": ["cs", 0], "b": ["q", 0]},
-          "notes": {"cs": {"en": "one active process", "ko": "활동 프로세스 1개"}, "q": {"en": "condition variable", "ko": "조건 변수"}}
+          "at": {"t6_1": ["n6_m", 0], "t6_2": ["q", 0]},
+          "notes": {"n6_m": {"en": "one process inside", "ko": "안에는 하나만"}, "q": {"en": "condition variable: wait", "ko": "조건 변수: wait"}}
         },
-        {"at": {"a": ["p1", 0], "b": ["cs", 0]}, "notes": {"cs": "signal"}}
+        {
+          "at": {"t6_1": ["p1", 0], "t6_2": ["q", 0]},
+          "notes": {
+            "n6_m": {"en": "one process inside", "ko": "안에는 하나만"},
+            "q": {"en": "condition variable: wait", "ko": "조건 변수: wait"},
+            "p1": {"en": "leaves, signal", "ko": "나가며 signal"}
+          }
+        },
+        {
+          "at": {"t6_1": ["p1", 0], "t6_2": ["n6_m", 0]},
+          "notes": {
+            "n6_m": {"en": "one process inside", "ko": "안에는 하나만"},
+            "q": {"en": "condition variable: wait", "ko": "조건 변수: wait"},
+            "p1": {"en": "leaves, signal", "ko": "나가며 signal"}
+          }
+        }
       ]
     },
     {

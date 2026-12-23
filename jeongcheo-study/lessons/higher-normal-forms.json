@@ -34,12 +34,18 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "Lee", "ko": "이교수"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
     {"id": "t3", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t3_1", "label": {"en": "reading", "ko": "독서"}, "color": "orange"},
     {"id": "t3_2", "label": {"en": "reading", "ko": "독서"}, "color": "orange"},
     {"id": "t3_3", "label": {"en": "hiking", "ko": "등산"}, "color": "green"},
-    {"id": "t3_4", "label": {"en": "hiking", "ko": "등산"}, "color": "green"}
+    {"id": "t3_4", "label": {"en": "hiking", "ko": "등산"}, "color": "green"},
+    {"id": "t2_1", "label": {"en": "student", "ko": "학번"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "course", "ko": "과목"}, "color": "green"},
+    {"id": "t4_1", "label": {"en": "hobby", "ko": "취미"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "talent", "ko": "특기"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "table 1", "ko": "표 1"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "table 2", "ko": "표 2"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "table 3", "ko": "표 3"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -81,10 +87,12 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "red"}, {"from": "s2a", "to": "s2c", "color": "red"}],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "3NF"}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "table 1", "ko": "테이블 1"}}},
-        {"at": {"t2": ["s2a", 0]}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "key: professor", "ko": "키: 교수"}}}
+        {"at": {"t2_1": ["s2a", -0.45], "t2_2": ["s2a", 0.45]}},
+        {"at": {"t2_1": ["s2b", 0], "t2_2": ["s2a", 0.45]}, "notes": {"s2b": {"en": "table 1", "ko": "테이블 1"}}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0]},
+          "notes": {"s2b": {"en": "table 1", "ko": "테이블 1"}, "s2c": {"en": "key: professor", "ko": "키: 교수"}, "s2a": "3NF"}
+        }
       ]
     },
     {
@@ -164,10 +172,12 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "red"}, {"from": "s4a", "to": "s4c", "color": "red"}],
       "frames": [
-        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": {"en": "4 rows", "ko": "4행"}}},
-        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "2 rows", "ko": "2행"}}},
-        {"at": {"t2": ["s4a", 0]}},
-        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "2 rows", "ko": "2행"}}}
+        {"at": {"t4_1": ["s4a", -0.45], "t4_2": ["s4a", 0.45]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4a", 0.45]}, "notes": {"s4b": {"en": "2 rows", "ko": "2행"}}},
+        {
+          "at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0]},
+          "notes": {"s4b": {"en": "2 rows", "ko": "2행"}, "s4c": {"en": "2 rows", "ko": "2행"}, "s4a": {"en": "4 rows", "ko": "4행"}}
+        }
       ]
     },
     {
@@ -193,12 +203,24 @@
         {"from": "s5a", "to": "s5d", "color": "red"}
       ],
       "frames": [
-        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": {"en": "3 attributes", "ko": "속성 3개"}}},
-        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "table 1", "ko": "테이블 1"}}},
-        {"at": {"t2": ["s5a", 0]}},
-        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "table 2", "ko": "테이블 2"}}},
-        {"at": {"t2": ["s5a", 0]}},
-        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "table 3", "ko": "테이블 3"}}}
+        {"at": {"t5_1": ["s5a", -0.75], "t5_2": ["s5a", 0], "t5_3": ["s5a", 0.75]}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0], "t5_3": ["s5a", 0.75]},
+          "notes": {"s5b": {"en": "table 1", "ko": "테이블 1"}}
+        },
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0], "t5_3": ["s5a", 0.75]},
+          "notes": {"s5b": {"en": "table 1", "ko": "테이블 1"}, "s5c": {"en": "table 2", "ko": "테이블 2"}}
+        },
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0], "t5_3": ["s5d", 0]},
+          "notes": {
+            "s5b": {"en": "table 1", "ko": "테이블 1"},
+            "s5c": {"en": "table 2", "ko": "테이블 2"},
+            "s5d": {"en": "table 3", "ko": "테이블 3"},
+            "s5a": {"en": "3 attributes", "ko": "속성 3개"}
+          }
+        }
       ]
     },
     {

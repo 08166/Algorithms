@@ -36,13 +36,14 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "column", "ko": "열"}, "color": "orange"},
     {"id": "t3", "label": "2701", "color": "orange"},
     {"id": "t4", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "4th year", "ko": "4학년"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "name", "ko": "이름"}, "color": "green"},
     {"id": "t1_3", "label": {"en": "+ scores", "ko": "+ 성적"}, "color": "blue"},
-    {"id": "t1_4", "label": {"en": "all courses?", "ko": "모든 과목?"}, "color": "purple"}
+    {"id": "t1_4", "label": {"en": "all courses?", "ko": "모든 과목?"}, "color": "purple"},
+    {"id": "t2_1", "label": {"en": "4 rows", "ko": "4행"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "4 columns", "ko": "4열"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -125,9 +126,13 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "4 rows", "ko": "4행"}}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "condition", "ko": "조건"}}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "2 rows", "ko": "2행"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": {"en": "condition", "ko": "조건"}}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2b": {"en": "condition", "ko": "조건"}, "s2a": {"en": "4 rows", "ko": "4행"}},
+          "labels": {"t2_1": {"en": "2 rows", "ko": "2행"}}
+        }
       ]
     },
     {
@@ -149,9 +154,13 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "4 columns", "ko": "4열"}}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "ID, name", "ko": "학번, 이름"}}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "2 columns", "ko": "2열"}}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0]}, "notes": {"s3b": {"en": "ID, name", "ko": "학번, 이름"}}},
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3b": {"en": "ID, name", "ko": "학번, 이름"}, "s3a": {"en": "4 columns", "ko": "4열"}},
+          "labels": {"t3_1": {"en": "2 columns", "ko": "2열"}}
+        }
       ]
     },
     {

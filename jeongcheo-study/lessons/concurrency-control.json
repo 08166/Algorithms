@@ -33,7 +33,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "update", "ko": "갱신"}, "color": "orange"},
-    {"id": "t2", "label": "80", "color": "orange"},
     {"id": "t3", "label": {"en": "rollback", "ko": "롤백"}, "color": "orange"},
     {"id": "t3_1", "label": "A = 50", "color": "orange"},
     {"id": "t3_2", "label": {"en": "back to 70", "ko": "70으로 되돌림"}, "color": "red"},
@@ -42,7 +41,11 @@
     {"id": "t6_1", "label": {"en": "write A", "ko": "A 쓰기"}, "color": "red"},
     {"id": "t6_2", "label": "10:01, 10:02", "color": "green"},
     {"id": "t6_3", "label": {"en": "no conflict?", "ko": "충돌 없나?"}, "color": "blue"},
-    {"id": "t6_4", "label": {"en": "read A", "ko": "A 읽기"}, "color": "purple"}
+    {"id": "t6_4", "label": {"en": "read A", "ko": "A 읽기"}, "color": "purple"},
+    {"id": "t2_1", "label": "100", "color": "orange"},
+    {"id": "t2_2", "label": "100", "color": "green"},
+    {"id": "t2_3", "label": "80", "color": "orange"},
+    {"id": "t2_4", "label": "70", "color": "green"}
   ],
   "steps": [
     {
@@ -93,12 +96,39 @@
       "flows": [
         {"from": "s2a", "to": "s2b", "color": "red"},
         {"from": "s2c", "to": "s2b", "color": "blue"},
-        {"from": "s2b", "to": "s2d", "color": "gray"}
+        {"from": "s2b", "to": "s2d", "color": "gray"},
+        {"from": "s2b", "to": "s2a", "color": "red"},
+        {"from": "s2b", "to": "s2c", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "− 20"}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "80"}},
-        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": "70"}}
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2b", 0], "t2_3": ["s2a", -0.9], "t2_4": ["s2c", -0.9]},
+          "notes": {"s2b": {"en": "both read 100", "ko": "둘 다 100을 읽음"}}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0], "t2_3": ["s2a", -0.9], "t2_4": ["s2c", -0.9]},
+          "notes": {"s2b": {"en": "both read 100", "ko": "둘 다 100을 읽음"}, "s2a": "− 20"},
+          "labels": {"t2_1": "100 − 20", "t2_2": "100 − 30"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0], "t2_3": ["s2b", 0], "t2_4": ["s2c", -0.9]},
+          "notes": {"s2b": {"en": "T1 writes 80", "ko": "T1이 80을 씀"}, "s2a": "− 20"},
+          "labels": {"t2_1": "100 − 20", "t2_2": "100 − 30"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0], "t2_3": ["s2b", 0], "t2_4": ["s2b", 0.9]},
+          "notes": {"s2b": {"en": "80 is overwritten", "ko": "80을 덮어씀"}, "s2a": "− 20"},
+          "labels": {"t2_1": "100 − 20", "t2_2": "100 − 30"}
+        },
+        {
+          "at": {"t2_1": ["s2a", 0], "t2_2": ["s2c", 0], "t2_3": ["s2b", 0], "t2_4": ["s2d", 0]},
+          "notes": {
+            "s2b": {"en": "80 is overwritten", "ko": "80을 덮어씀"},
+            "s2a": "− 20",
+            "s2d": {"en": "T1's − 20 is lost", "ko": "T1의 − 20이 사라짐"}
+          },
+          "labels": {"t2_1": "100 − 20", "t2_2": "100 − 30"}
+        }
       ]
     },
     {

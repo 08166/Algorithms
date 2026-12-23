@@ -48,7 +48,8 @@
     {"id": "t5_3", "label": {"en": "grade 1", "ko": "1학년"}, "color": "red"},
     {"id": "t6_1", "label": "2704", "color": "orange"},
     {"id": "t6_2", "label": {"en": "grade 3", "ko": "3학년"}, "color": "green"},
-    {"id": "t6_3", "label": "2703", "color": "red"}
+    {"id": "t6_3", "label": "2703", "color": "red"},
+    {"id": "t3_1", "label": {"en": "year 1", "ko": "1학년"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -124,9 +125,13 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "year 1", "ko": "1학년"}}},
-        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "SET year = 2", "ko": "SET 학년 = 2"}}},
-        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "year 2", "ko": "2학년"}}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0]}, "notes": {"s3b": {"en": "SET year = 2", "ko": "SET 학년 = 2"}}},
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3b": {"en": "SET year = 2", "ko": "SET 학년 = 2"}, "s3a": {"en": "year 1", "ko": "1학년"}},
+          "labels": {"t3_1": {"en": "year 2", "ko": "2학년"}}
+        }
       ]
     },
     {

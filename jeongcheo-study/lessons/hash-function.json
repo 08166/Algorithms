@@ -28,8 +28,6 @@
     {"id": "n6_src", "label": "Hello", "color": "gray", "x": 0.4, "y": -1}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t3", "label": {"en": "search", "ko": "탐색"}, "color": "orange"},
     {"id": "t4_1", "label": {"en": "report", "ko": "보고서"}, "color": "orange"},
     {"id": "t4_2", "label": {"en": "fake", "ko": "위조본"}, "color": "red"},
@@ -39,7 +37,9 @@
     {"id": "t6_2", "label": "Hello", "color": "red"},
     {"id": "t6_3", "label": "Hello", "color": "blue"},
     {"id": "t6_4", "label": "Hello", "color": "purple"},
-    {"id": "t6_5", "label": "Hello", "color": "green"}
+    {"id": "t6_5", "label": "Hello", "color": "green"},
+    {"id": "t1_1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t2_1", "label": {"en": "password", "ko": "비밀번호"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -58,9 +58,13 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "any length", "ko": "임의 길이"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "SHA-256"}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "256 bit"}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": "SHA-256"}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": "SHA-256", "s1c": "256 bit", "s1a": {"en": "any length", "ko": "임의 길이"}},
+          "labels": {"t1_1": "9f2c…"}
+        }
       ]
     },
     {
@@ -79,9 +83,13 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "one-way", "ko": "단방향"}}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "hash only", "ko": "해시값만"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": {"en": "one-way", "ko": "단방향"}}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2b": {"en": "one-way", "ko": "단방향"}, "s2c": {"en": "hash only", "ko": "해시값만"}},
+          "labels": {"t2_1": "9f2c…"}
+        }
       ]
     },
     {

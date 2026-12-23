@@ -51,14 +51,8 @@
     {"id": "t2_3", "label": {"en": "unused", "ko": "안 쓰는 객체"}, "color": "gray"},
     {"id": "t3_1", "label": "private", "color": "orange"},
     {"id": "t3_2", "label": "default", "color": "orange"},
-    {"id": "t3_3", "label": "default", "color": "orange"},
-    {"id": "t3_4", "label": "protected", "color": "green"},
-    {"id": "t3_5", "label": "protected", "color": "green"},
-    {"id": "t3_6", "label": "protected", "color": "green"},
-    {"id": "t3_7", "label": "public", "color": "blue"},
-    {"id": "t3_8", "label": "public", "color": "blue"},
-    {"id": "t3_9", "label": "public", "color": "blue"},
-    {"id": "t3_10", "label": "public", "color": "blue"},
+    {"id": "t3_3", "label": "protected", "color": "green"},
+    {"id": "t3_4", "label": "public", "color": "blue"},
     {"id": "t4_1", "label": "A", "color": "orange"},
     {"id": "t4_2", "label": {"en": "cursor", "ko": "커서"}, "color": "red"},
     {"id": "t4_3", "label": "B", "color": "green"},
@@ -166,81 +160,70 @@
       "key": {"en": "public > protected > default > private", "ko": "public > protected > default > private"},
       "metrics": {"k": {"en": "Widest first", "ko": "넓은 순서"}},
       "show": ["a1", "a2", "a3", "a4", "n3_s", "n3_p", "n3_c", "n3_o"],
+      "flows": [
+        {"from": "a4", "to": "n3_s", "color": "red"},
+        {"from": "a3", "to": "n3_s", "color": "orange"},
+        {"from": "n3_s", "to": "n3_p", "color": "gray"},
+        {"from": "a2", "to": "n3_s", "color": "blue"},
+        {"from": "n3_p", "to": "n3_c", "color": "gray"},
+        {"from": "a1", "to": "n3_s", "color": "green"},
+        {"from": "n3_c", "to": "n3_o", "color": "gray"}
+      ],
       "frames": [
+        {"at": {"t3_1": ["a4", 0], "t3_2": ["a3", 0], "t3_3": ["a2", 0], "t3_4": ["a1", 0]}},
         {
-          "at": {
-            "t3_1": ["a4", 0],
-            "t3_2": ["a3", 0],
-            "t3_3": ["a3", 0],
-            "t3_4": ["a2", 0],
-            "t3_5": ["a2", 0],
-            "t3_6": ["a2", 0],
-            "t3_7": ["a1", 0],
-            "t3_8": ["a1", 0],
-            "t3_9": ["a1", 0],
-            "t3_10": ["a1", 0]
-          }
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["a3", 0], "t3_3": ["a2", 0], "t3_4": ["a1", 0]},
+          "notes": {"n3_s": {"en": "private stops here", "ko": "private은 여기까지"}}
         },
         {
-          "at": {
-            "t3_1": ["n3_s", -1.12],
-            "t3_2": ["a3", 0],
-            "t3_3": ["a3", 0],
-            "t3_4": ["a2", 0],
-            "t3_5": ["a2", 0],
-            "t3_6": ["a2", 0],
-            "t3_7": ["a1", 0],
-            "t3_8": ["a1", 0],
-            "t3_9": ["a1", 0],
-            "t3_10": ["a1", 0]
-          }
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_s", 0.9], "t3_3": ["a2", 0], "t3_4": ["a1", 0]},
+          "notes": {"n3_s": {"en": "private stops here", "ko": "private은 여기까지"}}
         },
         {
-          "at": {
-            "t3_1": ["n3_s", -1.12],
-            "t3_2": ["n3_p", -0.75],
-            "t3_3": ["n3_s", -0.38],
-            "t3_4": ["a2", 0],
-            "t3_5": ["a2", 0],
-            "t3_6": ["a2", 0],
-            "t3_7": ["a1", 0],
-            "t3_8": ["a1", 0],
-            "t3_9": ["a1", 0],
-            "t3_10": ["a1", 0]
-          }
-        },
-        {
-          "at": {
-            "t3_1": ["n3_s", -1.12],
-            "t3_2": ["n3_p", -0.75],
-            "t3_3": ["n3_s", -0.38],
-            "t3_4": ["n3_c", -0.45],
-            "t3_5": ["n3_p", 0],
-            "t3_6": ["n3_s", 0.38],
-            "t3_7": ["a1", 0],
-            "t3_8": ["a1", 0],
-            "t3_9": ["a1", 0],
-            "t3_10": ["a1", 0]
-          }
-        },
-        {
-          "at": {
-            "t3_1": ["n3_s", -1.12],
-            "t3_2": ["n3_p", -0.75],
-            "t3_3": ["n3_s", -0.38],
-            "t3_4": ["n3_c", -0.45],
-            "t3_5": ["n3_p", 0],
-            "t3_6": ["n3_s", 0.38],
-            "t3_7": ["n3_o", 0],
-            "t3_8": ["n3_c", 0.45],
-            "t3_9": ["n3_p", 0.75],
-            "t3_10": ["n3_s", 1.12]
-          },
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_p", 0], "t3_3": ["n3_s", 0.9], "t3_4": ["a1", 0]},
           "notes": {
-            "a1": {"en": "everywhere", "ko": "모든 곳"},
-            "a2": {"en": "+ subclasses", "ko": "+ 하위 클래스"},
-            "a3": {"en": "same package", "ko": "같은 패키지"},
-            "a4": {"en": "same class", "ko": "같은 클래스"}
+            "n3_s": {"en": "private stops here", "ko": "private은 여기까지"},
+            "n3_p": {"en": "default stops here", "ko": "default는 여기까지"}
+          }
+        },
+        {
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_p", 0], "t3_3": ["n3_p", 0.9], "t3_4": ["a1", 0]},
+          "notes": {
+            "n3_s": {"en": "private stops here", "ko": "private은 여기까지"},
+            "n3_p": {"en": "default stops here", "ko": "default는 여기까지"}
+          }
+        },
+        {
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_p", 0], "t3_3": ["n3_c", 0], "t3_4": ["n3_s", 0.9]},
+          "notes": {
+            "n3_s": {"en": "private stops here", "ko": "private은 여기까지"},
+            "n3_p": {"en": "default stops here", "ko": "default는 여기까지"},
+            "n3_c": {"en": "protected stops here", "ko": "protected는 여기까지"}
+          }
+        },
+        {
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_p", 0], "t3_3": ["n3_c", 0], "t3_4": ["n3_p", 0.9]},
+          "notes": {
+            "n3_s": {"en": "private stops here", "ko": "private은 여기까지"},
+            "n3_p": {"en": "default stops here", "ko": "default는 여기까지"},
+            "n3_c": {"en": "protected stops here", "ko": "protected는 여기까지"}
+          }
+        },
+        {
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_p", 0], "t3_3": ["n3_c", 0], "t3_4": ["n3_c", 0.9]},
+          "notes": {
+            "n3_s": {"en": "private stops here", "ko": "private은 여기까지"},
+            "n3_p": {"en": "default stops here", "ko": "default는 여기까지"},
+            "n3_c": {"en": "protected stops here", "ko": "protected는 여기까지"}
+          }
+        },
+        {
+          "at": {"t3_1": ["n3_s", 0], "t3_2": ["n3_p", 0], "t3_3": ["n3_c", 0], "t3_4": ["n3_o", 0]},
+          "notes": {
+            "n3_s": {"en": "private stops here", "ko": "private은 여기까지"},
+            "n3_p": {"en": "default stops here", "ko": "default는 여기까지"},
+            "n3_c": {"en": "protected stops here", "ko": "protected는 여기까지"},
+            "n3_o": {"en": "public reaches all", "ko": "public은 끝까지"}
           }
         }
       ]

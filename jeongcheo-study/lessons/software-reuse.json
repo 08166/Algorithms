@@ -33,11 +33,18 @@
   ],
   "tokens": [
     {"id": "d", "label": {"en": "date", "ko": "날짜"}, "color": "green"},
-    {"id": "x", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
     {"id": "d2", "label": {"en": "date", "ko": "날짜"}, "color": "green"},
     {"id": "d3", "label": {"en": "date", "ko": "날짜"}, "color": "orange"},
     {"id": "t3_1", "label": "if a: b()", "color": "orange"},
-    {"id": "t6_1", "label": "3", "color": "orange"}
+    {"id": "t6_1", "label": "3", "color": "orange"},
+    {"id": "t1_1", "label": {"en": "Date", "ko": "날짜"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "Date", "ko": "날짜"}, "color": "green"},
+    {"id": "t1_3", "label": {"en": "Date", "ko": "날짜"}, "color": "purple"},
+    {"id": "t2_1", "label": {"en": "my call", "ko": "내가 호출"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "framework calls", "ko": "뼈대가 호출"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "source", "ko": "소스"}, "color": "blue"},
+    {"id": "t5_2", "label": {"en": "method()", "ko": "메서드()"}, "color": "orange"},
+    {"id": "t5_3", "label": {"en": "typed value", "ko": "입력값"}, "color": "green"}
   ],
   "steps": [
     {
@@ -58,15 +65,19 @@
       "metrics": {"unit": {"en": "Function to application", "ko": "함수부터 애플리케이션까지"}},
       "show": ["s1", "s2", "s3", "cm"],
       "flows": [
-        {"from": "s1", "to": "cm", "color": "orange"},
-        {"from": "s2", "to": "cm", "color": "orange"},
-        {"from": "s3", "to": "cm", "color": "orange"}
+        {"from": "cm", "to": "s1", "color": "blue"},
+        {"from": "cm", "to": "s2", "color": "blue"},
+        {"from": "cm", "to": "s3", "color": "blue"}
       ],
       "frames": [
-        {"at": {"d": ["cm", 0]}, "notes": {"cm": {"en": "write once", "ko": "한 번만 작성"}}},
-        {"at": {"d": ["s1", 0]}},
-        {"at": {"d": ["s2", 0]}},
-        {"at": {"d": ["s3", 0]}}
+        {
+          "at": {"t1_1": ["cm", 0], "t1_2": ["cm", 0], "t1_3": ["cm", 0]},
+          "notes": {"cm": {"en": "written once", "ko": "한 번만 작성"}}
+        },
+        {
+          "at": {"t1_1": ["s1", 0], "t1_2": ["s2", 0], "t1_3": ["s3", 0]},
+          "notes": {"cm": {"en": "written once", "ko": "한 번만 작성"}, "s3": {"en": "used three times", "ko": "세 곳에서 사용"}}
+        }
       ]
     },
     {
@@ -94,10 +105,15 @@
         {"from": "fw", "to": "app", "color": "orange", "label": {"en": "it calls me", "ko": "나를 호출"}}
       ],
       "frames": [
-        {"at": {"x": ["app", 0]}},
-        {"at": {"x": ["lib", 0]}},
-        {"at": {"x": ["fw", 0]}},
-        {"at": {"x": ["app", 0]}, "notes": {"app": "IoC"}}
+        {"at": {"t2_1": ["app", 0], "t2_2": ["fw", 0]}},
+        {"at": {"t2_1": ["lib", 0], "t2_2": ["fw", 0]}, "notes": {"lib": {"en": "my code is in charge", "ko": "내 코드가 주도"}}},
+        {
+          "at": {"t2_1": ["lib", 0], "t2_2": ["app", 0]},
+          "notes": {
+            "lib": {"en": "my code is in charge", "ko": "내 코드가 주도"},
+            "app": {"en": "IoC: my code is called", "ko": "IoC: 내 코드가 불려 감"}
+          }
+        }
       ]
     },
     {
@@ -196,7 +212,21 @@
         {"from": "s3", "to": "cm", "color": "blue", "label": {"en": "method", "ko": "메서드"}},
         {"from": "s2", "to": "cm", "color": "orange"}
       ],
-      "frames": [{"at": {"x": ["s1", 0]}}, {"at": {"x": ["cm", 0]}, "notes": {"cm": {"en": "white box", "ko": "화이트박스"}}}]
+      "frames": [
+        {"at": {"t5_2": ["s3", 0], "t5_3": ["s1", 0]}},
+        {
+          "at": {"t5_1": ["cm", -0.75], "t5_2": ["s3", 0], "t5_3": ["s1", 0]},
+          "notes": {"cm": {"en": "white box: read the code", "ko": "화이트박스: 코드를 봄"}, "s3": {"en": "method based", "ko": "메서드 기반"}}
+        },
+        {
+          "at": {"t5_1": ["cm", -0.75], "t5_2": ["cm", 0], "t5_3": ["s1", 0]},
+          "notes": {"s3": {"en": "method based", "ko": "메서드 기반"}, "s1": {"en": "screen based", "ko": "화면 기반"}}
+        },
+        {
+          "at": {"t5_1": ["cm", -0.75], "t5_2": ["cm", 0], "t5_3": ["cm", 0.75]},
+          "notes": {"s3": {"en": "method based", "ko": "메서드 기반"}, "s1": {"en": "screen based", "ko": "화면 기반"}}
+        }
+      ]
     },
     {
       "short": {"en": "N-S chart", "ko": "N-S 도표"},

@@ -34,7 +34,14 @@
     {"id": "n2", "label": {"en": "Approximate", "ko": "근사 해법"}, "color": "purple", "x": 0, "y": 1.8},
     {"id": "n3", "label": {"en": "Near optimal", "ko": "근사값"}, "color": "green", "x": 3.2, "y": 1.8}
   ],
-  "tokens": [{"id": "t", "label": {"en": "now", "ko": "현재"}, "color": "orange"}],
+  "tokens": [
+    {"id": "t", "label": {"en": "now", "ko": "현재"}, "color": "orange"},
+    {"id": "t1_1", "label": "5 2", "color": "orange"},
+    {"id": "t1_2", "label": "4 1", "color": "green"},
+    {"id": "t2_1", "label": "2 5", "color": "orange"},
+    {"id": "t2_2", "label": "1 4", "color": "green"},
+    {"id": "t3_1", "label": "1", "color": "orange"}
+  ],
   "steps": [
     {
       "short": {"en": "Divide", "ko": "분할"},
@@ -54,7 +61,10 @@
       "metrics": {"ex": {"en": "Quick, merge sort", "ko": "퀵, 병합 정렬"}, "key": "Top-down"},
       "show": ["w", "l", "r"],
       "flows": [{"from": "w", "to": "l", "color": "blue"}, {"from": "w", "to": "r", "color": "orange"}],
-      "frames": [{"at": {"t": ["w", 0]}}, {"notes": {"l": {"en": "half", "ko": "절반"}, "r": {"en": "half", "ko": "절반"}}}]
+      "frames": [
+        {"at": {"t1_1": ["w", -0.45], "t1_2": ["w", 0.45]}},
+        {"at": {"t1_1": ["l", 0], "t1_2": ["r", 0]}, "notes": {"l": {"en": "half", "ko": "절반"}, "r": {"en": "half", "ko": "절반"}}}
+      ]
     },
     {
       "short": {"en": "Combine", "ko": "결합"},
@@ -75,8 +85,12 @@
       "show": ["s1", "s2", "sm"],
       "flows": [{"from": "s1", "to": "sm", "color": "blue"}, {"from": "s2", "to": "sm", "color": "orange"}],
       "frames": [
-        {"notes": {"s1": {"en": "sorted", "ko": "정렬됨"}, "s2": {"en": "sorted", "ko": "정렬됨"}}},
-        {"at": {"t": ["sm", 0]}, "notes": {"sm": {"en": "merged", "ko": "병합"}}}
+        {"at": {"t2_1": ["s1", 0], "t2_2": ["s2", 0]}},
+        {
+          "at": {"t2_1": ["sm", -0.45], "t2_2": ["sm", 0.45]},
+          "notes": {"sm": {"en": "merged", "ko": "병합"}, "s1": {"en": "sorted", "ko": "정렬됨"}, "s2": {"en": "sorted", "ko": "정렬됨"}},
+          "labels": {"t2_2": "1 2 4 5"}
+        }
       ]
     },
     {
@@ -100,13 +114,14 @@
         {"from": "f1", "to": "f2", "color": "gray"},
         {"from": "f2", "to": "f3", "color": "gray"},
         {"from": "f3", "to": "f4", "color": "blue"},
-        {"from": "f4", "to": "f5", "color": "purple"}
+        {"from": "f4", "to": "f5", "color": "purple"},
+        {"from": "f1", "to": "f3", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t": ["f1", 0]}},
-        {"at": {"t": ["f3", 0]}, "notes": {"f3": "1 + 1"}},
-        {"at": {"t": ["f4", 0]}, "notes": {"f4": "2 + 1"}},
-        {"at": {"t": ["f5", 0]}, "notes": {"f5": "3 + 2"}}
+        {"at": {"t3_1": ["f1", 0]}},
+        {"at": {"t3_1": ["f3", 0]}, "notes": {"f3": "1 + 1"}, "labels": {"t3_1": "2"}},
+        {"at": {"t3_1": ["f4", 0]}, "notes": {"f3": "1 + 1", "f4": "2 + 1"}, "labels": {"t3_1": "3"}},
+        {"at": {"t3_1": ["f5", 0]}, "notes": {"f3": "1 + 1", "f4": "2 + 1", "f5": "3 + 2"}, "labels": {"t3_1": "5"}}
       ]
     },
     {

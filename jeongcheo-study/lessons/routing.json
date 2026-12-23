@@ -25,7 +25,12 @@
     {"id": "h", "label": "LSA", "color": "purple"},
     {"id": "v", "label": "LSA", "color": "purple"},
     {"id": "t7_1", "label": "RIP", "color": "orange"},
-    {"id": "t7_2", "label": "OSPF", "color": "green"}
+    {"id": "t7_2", "label": "OSPF", "color": "green"},
+    {"id": "t2_1", "label": {"en": "Packet", "ko": "패킷"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "Packet", "ko": "패킷"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "copy", "ko": "복사본"}, "color": "purple"},
+    {"id": "t2_4", "label": {"en": "copy", "ko": "복사본"}, "color": "purple"},
+    {"id": "t2_5", "label": {"en": "Packet", "ko": "패킷"}, "color": "blue"}
   ],
   "steps": [
     {
@@ -98,13 +103,33 @@
         {"from": "e", "to": "d", "color": "gray", "label": "2"}
       ],
       "frames": [
-        {"at": {"p": ["a", 0]}},
-        {"at": {"p": ["b", 0]}, "notes": {"b": {"en": "fixed route", "ko": "고정 경로"}}},
-        {"at": {"p": ["b", 0]}, "notes": {"b": {"en": "link down", "ko": "링크 장애"}}},
-        {"at": {"p": ["a", 0]}, "notes": {"a": {"en": "adaptive: new path", "ko": "적응: 경로 변경"}}},
-        {"at": {"p": ["c", 0]}},
-        {"at": {"p": ["e", 0]}},
-        {"at": {"p": ["d", 0]}}
+        {"at": {"t2_1": ["a", -0.45], "t2_2": ["a", -0.45], "t2_3": ["a", 0.45], "t2_4": ["a", 0.45], "t2_5": ["a", -0.45]}},
+        {
+          "at": {"t2_1": ["b", 0], "t2_2": ["a", -0.45], "t2_3": ["a", 0.45], "t2_4": ["a", 0.45], "t2_5": ["a", -0.45]},
+          "notes": {
+            "b": {"en": "fixed: stops at the failed link", "ko": "고정: 장애 난 길에서 멈춤"},
+            "a": {"en": "adaptive: another route", "ko": "적응: 다른 길 선택"}
+          }
+        },
+        {
+          "at": {"t2_2": ["c", 0], "t2_3": ["a", 0.45], "t2_4": ["a", 0.45], "t2_5": ["a", -0.45]},
+          "notes": {
+            "b": {"en": "fixed: stops at the failed link", "ko": "고정: 장애 난 길에서 멈춤"},
+            "a": {"en": "adaptive: another route", "ko": "적응: 다른 길 선택"}
+          }
+        },
+        {
+          "at": {"t2_2": ["e", 0], "t2_3": ["a", 0.45], "t2_4": ["a", 0.45], "t2_5": ["a", -0.45]},
+          "notes": {
+            "b": {"en": "fixed: stops at the failed link", "ko": "고정: 장애 난 길에서 멈춤"},
+            "a": {"en": "flooding: every link", "ko": "플러딩: 모든 회선으로"}
+          }
+        },
+        {
+          "at": {"t2_2": ["d", 0], "t2_3": ["b", 0], "t2_4": ["c", 0], "t2_5": ["a", -0.45]},
+          "notes": {"a": {"en": "random: any one link", "ko": "임의: 아무 회선이나"}}
+        },
+        {"at": {"t2_5": ["c", 0]}, "notes": {"a": {"en": "random: any one link", "ko": "임의: 아무 회선이나"}}}
       ]
     },
     {

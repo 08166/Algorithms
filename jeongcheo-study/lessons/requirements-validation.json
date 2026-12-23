@@ -41,7 +41,10 @@
     {"id": "t5_1", "label": {"en": "app", "ko": "앱"}, "color": "orange"},
     {"id": "t7_1", "label": {"en": "doc", "ko": "문서"}, "color": "orange"},
     {"id": "t7_2", "label": {"en": "checklist", "ko": "체크리스트"}, "color": "green"},
-    {"id": "t7_3", "label": {"en": "no debate", "ko": "논쟁 금지"}, "color": "blue"}
+    {"id": "t7_3", "label": {"en": "no debate", "ko": "논쟁 금지"}, "color": "blue"},
+    {"id": "t4_1", "label": {"en": "unclear", "ko": "불명확"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "wrong guess", "ko": "잘못된 가정"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "off standard", "ko": "표준과 다름"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -167,10 +170,11 @@
         {"from": "p3", "to": "doc", "color": "orange"}
       ],
       "frames": [
-        {"at": {"c": ["p1", 0]}, "notes": {"p1": {"en": "ambiguous", "ko": "불명확"}}},
-        {"at": {"c": ["p2", 0]}, "notes": {"p2": {"en": "wrong assumption", "ko": "잘못된 가정"}}},
-        {"at": {"c": ["p3", 0]}, "notes": {"p3": {"en": "not standard", "ko": "표준과 다름"}}},
-        {"at": {"c": ["doc", 0]}, "notes": {"doc": {"en": "corrected", "ko": "수정"}}}
+        {"at": {"t4_1": ["p1", 0], "t4_2": ["p2", 0], "t4_3": ["p3", 0]}},
+        {
+          "at": {"t4_1": ["doc", -0.75], "t4_2": ["doc", 0], "t4_3": ["doc", 0.75]},
+          "notes": {"doc": {"en": "all comments go in", "ko": "의견을 모아 수정"}}
+        }
       ]
     },
     {

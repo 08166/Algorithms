@@ -32,14 +32,16 @@
     {"id": "n6_src", "label": {"en": "Known", "ko": "아는 것"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": "2701", "color": "orange"},
-    {"id": "t2", "label": {"en": "key", "ko": "키"}, "color": "orange"},
-    {"id": "t3", "label": "P7", "color": "orange"},
     {"id": "t4", "label": "A", "color": "orange"},
-    {"id": "t5", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
     {"id": "t6_1", "label": {"en": "(No., name)", "ko": "(학번, 이름)"}, "color": "orange"},
     {"id": "t6_2", "label": {"en": "No. → name", "ko": "학번 → 이름"}, "color": "green"},
-    {"id": "t6_3", "label": {"en": "No. → dept → office", "ko": "학번 → 학과 → 사무실"}, "color": "blue"}
+    {"id": "t6_3", "label": {"en": "No. → dept → office", "ko": "학번 → 학과 → 사무실"}, "color": "blue"},
+    {"id": "t1_1", "label": "2701", "color": "orange"},
+    {"id": "t2_1", "label": "C1", "color": "orange"},
+    {"id": "t3_1", "label": "P7", "color": "orange"},
+    {"id": "t4_1", "label": "P7", "color": "orange"},
+    {"id": "t7_1", "label": "B", "color": "orange"},
+    {"id": "t7_2", "label": "C", "color": "green"}
   ],
   "steps": [
     {
@@ -61,8 +63,12 @@
       "show": ["s1a", "s1b"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "determinant", "ko": "결정자"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "dependent", "ko": "종속자"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {
+          "at": {"t1_1": ["s1b", 0]},
+          "notes": {"s1b": {"en": "dependent", "ko": "종속자"}, "s1a": {"en": "determinant", "ko": "결정자"}},
+          "labels": {"t1_1": {"en": "Minsu Kim", "ko": "김민수"}}
+        }
       ]
     },
     {
@@ -88,9 +94,9 @@
         {"from": "s2b", "to": "s2d", "color": "red"}
       ],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "C1"}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "C1 + P7"}},
-        {"at": {"t2": ["s2d", 0]}, "notes": {"s2d": "30"}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "labels": {"t2_1": "C1 + P7"}},
+        {"at": {"t2_1": ["s2d", 0]}, "notes": {"s2a": "C1"}, "labels": {"t2_1": "30"}}
       ]
     },
     {
@@ -112,8 +118,12 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3b", "to": "s3c", "color": "blue"}],
       "frames": [
-        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "P7"}},
-        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "mouse", "ko": "마우스"}}}
+        {"at": {"t3_1": ["s3b", 0]}},
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3c": {"en": "found with P7 alone", "ko": "P7만으로 정해짐"}, "s3b": "P7"},
+          "labels": {"t3_1": {"en": "Mouse", "ko": "마우스"}}
+        }
       ]
     },
     {
@@ -132,9 +142,13 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "P7"}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "mouse", "ko": "마우스"}}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "15,000"}}
+        {"at": {"t4_1": ["s4a", 0]}},
+        {
+          "at": {"t4_1": ["s4b", 0]},
+          "notes": {"s4b": {"en": "mouse", "ko": "마우스"}},
+          "labels": {"t4_1": {"en": "Mouse", "ko": "마우스"}}
+        },
+        {"at": {"t4_1": ["s4c", 0]}, "notes": {"s4b": {"en": "mouse", "ko": "마우스"}, "s4a": "P7"}, "labels": {"t4_1": "15,000"}}
       ]
     },
     {
@@ -218,10 +232,12 @@
       "show": ["s7a", "s7b", "s7c"],
       "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7a", "to": "s7c", "color": "blue"}],
       "frames": [
-        {"at": {"t5": ["s7a", 0]}, "notes": {"s7a": {"en": "split", "ko": "분해"}}},
-        {"at": {"t5": ["s7b", 0]}, "notes": {"s7b": {"en": "yes", "ko": "성립"}}},
-        {"at": {"t5": ["s7a", 0]}},
-        {"at": {"t5": ["s7c", 0]}, "notes": {"s7c": {"en": "yes", "ko": "성립"}}}
+        {"at": {"t7_1": ["s7a", -0.45], "t7_2": ["s7a", 0.45]}},
+        {"at": {"t7_1": ["s7b", 0], "t7_2": ["s7a", 0.45]}, "notes": {"s7b": {"en": "yes", "ko": "성립"}}},
+        {
+          "at": {"t7_1": ["s7b", 0], "t7_2": ["s7c", 0]},
+          "notes": {"s7b": {"en": "yes", "ko": "성립"}, "s7c": {"en": "yes", "ko": "성립"}, "s7a": {"en": "split", "ko": "분해"}}
+        }
       ]
     }
   ],

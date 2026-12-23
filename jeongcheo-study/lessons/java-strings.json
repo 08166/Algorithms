@@ -41,7 +41,6 @@
     {"id": "n4_front", "label": {"en": "Returned", "ko": "반환 값"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2}
   ],
   "tokens": [
-    {"id": "t", "label": "i", "color": "orange"},
     {"id": "t1_1", "label": "\"Java\"", "color": "orange"},
     {"id": "t1_2", "label": "\"Java\"", "color": "orange"},
     {"id": "t2_1", "label": {"en": "address A", "ko": "주소 A"}, "color": "orange"},
@@ -55,7 +54,8 @@
     {"id": "t4_4", "label": "Java ? java", "color": "orange"},
     {"id": "t4_5", "label": "25", "color": "green"},
     {"id": "t5_1", "label": "1 + 2", "color": "orange"},
-    {"id": "t7_1", "label": "hello world", "color": "orange"}
+    {"id": "t7_1", "label": "hello world", "color": "orange"},
+    {"id": "t6_1", "label": "i = 3", "color": "orange"}
   ],
   "steps": [
     {
@@ -336,10 +336,10 @@
         {"from": "v1", "to": "v0", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t": ["v3", 0]}, "notes": {"v3": "E"}},
-        {"at": {"t": ["v2", 0]}, "notes": {"v2": "V"}},
-        {"at": {"t": ["v1", 0]}, "notes": {"v1": "I"}},
-        {"at": {"t": ["v0", 0]}, "notes": {"v0": "L"}}
+        {"at": {"t6_1": ["v3", 0]}},
+        {"at": {"t6_1": ["v2", 0]}, "notes": {"v2": "V"}, "labels": {"t6_1": "i = 2"}},
+        {"at": {"t6_1": ["v1", 0]}, "notes": {"v2": "V", "v1": "I"}, "labels": {"t6_1": "i = 1"}},
+        {"at": {"t6_1": ["v0", 0]}, "notes": {"v2": "V", "v1": "I", "v0": "L", "v3": "E"}, "labels": {"t6_1": "i = 0"}}
       ]
     },
     {

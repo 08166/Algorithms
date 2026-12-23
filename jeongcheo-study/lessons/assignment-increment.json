@@ -37,7 +37,12 @@
     {"id": "t6_1", "label": "f(3)", "color": "orange"},
     {"id": "t6_2", "label": "arr[2]", "color": "orange"},
     {"id": "t6_3", "label": "s.age", "color": "orange"},
-    {"id": "t6_4", "label": "p->age", "color": "orange"}
+    {"id": "t6_4", "label": "p->age", "color": "orange"},
+    {"id": "t1_1", "label": "5", "color": "orange"},
+    {"id": "t2_1", "label": "3", "color": "orange"},
+    {"id": "t3_1", "label": "3", "color": "orange"},
+    {"id": "t3_2", "label": "3", "color": "green"},
+    {"id": "t5_1", "label": "1", "color": "orange"}
   ],
   "steps": [
     {
@@ -59,9 +64,17 @@
       "show": ["e1", "e2", "e3"],
       "flows": [{"from": "e1", "to": "e2", "color": "green"}, {"from": "e2", "to": "e3", "color": "blue"}],
       "frames": [
-        {"at": {"t": ["e1", 0]}, "notes": {"e1": "5"}},
-        {"at": {"t": ["e2", 0]}, "notes": {"e2": "5 * 5"}},
-        {"at": {"t": ["e3", 0]}, "notes": {"e3": "25"}}
+        {"at": {"t1_1": ["e1", 0]}, "notes": {"e1": "2 + 3"}},
+        {
+          "at": {"t1_1": ["e2", 0]},
+          "notes": {"e1": "2 + 3", "e2": {"en": "a is 5: 5 * 5", "ko": "a는 5: 5 * 5"}},
+          "labels": {"t1_1": "25"}
+        },
+        {
+          "at": {"t1_1": ["e3", 0]},
+          "notes": {"e1": "2 + 3", "e2": {"en": "a is 5: 5 * 5", "ko": "a는 5: 5 * 5"}},
+          "labels": {"t1_1": "25"}
+        }
       ]
     },
     {
@@ -80,9 +93,9 @@
       "show": ["pa", "pi", "pr"],
       "flows": [{"from": "pa", "to": "pi", "color": "blue"}, {"from": "pi", "to": "pr", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["pa", 0]}},
-        {"at": {"t": ["pi", 0]}, "notes": {"pi": "a = 4"}},
-        {"at": {"t": ["pr", 0]}, "notes": {"pr": "4 * 2 = 8"}}
+        {"at": {"t2_1": ["pa", 0]}},
+        {"at": {"t2_1": ["pi", 0]}, "notes": {"pi": {"en": "+1 first", "ko": "먼저 +1"}}, "labels": {"t2_1": "4"}},
+        {"at": {"t2_1": ["pr", 0]}, "notes": {"pi": {"en": "+1 first", "ko": "먼저 +1"}, "pr": "4 * 2"}, "labels": {"t2_1": "8"}}
       ]
     },
     {
@@ -99,11 +112,23 @@
       "key": {"en": "Use → change", "ko": "사용 → 변경"},
       "metrics": {"a": "4", "r": "6"},
       "show": ["qa", "qr", "qi"],
-      "flows": [{"from": "qa", "to": "qr", "color": "blue"}, {"from": "qr", "to": "qi", "color": "green"}],
+      "flows": [
+        {"from": "qa", "to": "qr", "color": "blue"},
+        {"from": "qr", "to": "qi", "color": "green"},
+        {"from": "qa", "to": "qi", "color": "orange"}
+      ],
       "frames": [
-        {"at": {"t": ["qa", 0]}},
-        {"at": {"t": ["qr", 0]}, "notes": {"qr": "3 * 2 = 6"}},
-        {"at": {"t": ["qi", 0]}, "notes": {"qi": "a = 4"}}
+        {"at": {"t3_1": ["qa", 0], "t3_2": ["qa", 0]}},
+        {
+          "at": {"t3_1": ["qr", 0], "t3_2": ["qa", 0]},
+          "notes": {"qr": {"en": "uses 3: 3 * 2", "ko": "3을 사용: 3 * 2"}},
+          "labels": {"t3_1": "6"}
+        },
+        {
+          "at": {"t3_1": ["qr", 0], "t3_2": ["qi", 0]},
+          "notes": {"qr": {"en": "uses 3: 3 * 2", "ko": "3을 사용: 3 * 2"}, "qi": {"en": "+1 after", "ko": "나중에 +1"}},
+          "labels": {"t3_1": "6", "t3_2": "4"}
+        }
       ]
     },
     {
@@ -144,7 +169,11 @@
       "metrics": {"a": "1", "r": "5"},
       "show": ["k1", "k2", "k3"],
       "flows": [{"from": "k1", "to": "k2", "color": "blue"}, {"from": "k2", "to": "k3", "color": "green"}],
-      "frames": [{"at": {"t": ["k1", 0]}}, {"at": {"t": ["k2", 0]}, "notes": {"k2": "5"}}, {"at": {"t": ["k3", 0]}}]
+      "frames": [
+        {"at": {"t5_1": ["k1", 0]}},
+        {"at": {"t5_1": ["k2", 0]}, "notes": {"k2": "1 + 4"}, "labels": {"t5_1": "5"}},
+        {"at": {"t5_1": ["k3", 0]}, "notes": {"k2": "1 + 4"}, "labels": {"t5_1": "5"}}
+      ]
     },
     {
       "short": {"en": "Others", "ko": "기타"},

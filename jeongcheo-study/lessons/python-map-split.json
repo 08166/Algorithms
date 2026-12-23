@@ -27,7 +27,6 @@
     {"id": "n6_src", "label": "'7 15'.split()", "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t2_1", "label": "3", "color": "orange"},
     {"id": "t2_2", "label": "3", "color": "green"},
     {"id": "t3_1", "label": "m", "color": "red"},
@@ -36,7 +35,9 @@
     {"id": "t4_2", "label": "\"2026-12-25\"", "color": "green"},
     {"id": "t4_3", "label": "\"a,b,c\"", "color": "purple"},
     {"id": "t6_1", "label": "\"7\", \"15\"", "color": "orange"},
-    {"id": "t6_2", "label": "\"7\", \"15\"", "color": "green"}
+    {"id": "t6_2", "label": "\"7\", \"15\"", "color": "green"},
+    {"id": "t1_1", "label": "2, 3, 5", "color": "orange"},
+    {"id": "t5_1", "label": "7x15", "color": "orange"}
   ],
   "steps": [
     {
@@ -57,7 +58,11 @@
       "metrics": {"key": "iterable"},
       "show": ["a1", "a2", "a3"],
       "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "orange"}],
-      "frames": [{"at": {"t": ["a1", 0]}}, {"at": {"t": ["a2", 0]}, "notes": {"a2": "x * 10"}}, {"at": {"t": ["a3", 0]}}]
+      "frames": [
+        {"at": {"t1_1": ["a1", 0]}},
+        {"at": {"t1_1": ["a2", 0]}, "notes": {"a2": "x * 10"}},
+        {"at": {"t1_1": ["a3", 0]}, "notes": {"a2": "x * 10"}, "labels": {"t1_1": "20, 30, 50"}}
+      ]
     },
     {
       "short": {"en": "lambda", "ko": "lambda"},
@@ -174,10 +179,10 @@
         {"from": "e3", "to": "e4", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t": ["e1", 0]}, "notes": {"e1": "input()"}},
-        {"at": {"t": ["e2", 0]}, "notes": {"e2": "['7', '15']"}},
-        {"at": {"t": ["e3", 0]}, "notes": {"e3": "7, 15"}},
-        {"at": {"t": ["e4", 0]}, "notes": {"e4": "a=7, b=15"}}
+        {"at": {"t5_1": ["e1", 0]}},
+        {"at": {"t5_1": ["e2", 0]}, "labels": {"t5_1": "'7', '15'"}},
+        {"at": {"t5_1": ["e3", 0]}, "labels": {"t5_1": "7, 15"}},
+        {"at": {"t5_1": ["e4", 0]}, "notes": {"e4": "a=7, b=15", "e1": "input()"}, "labels": {"t5_1": "7, 15"}}
       ]
     },
     {

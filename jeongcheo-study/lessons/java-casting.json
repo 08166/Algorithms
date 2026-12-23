@@ -31,13 +31,15 @@
     {"id": "w2", "label": {"en": "Tablet", "ko": "Tablet 객체"}, "color": "red", "x": 3.5, "y": 0.5}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t4_1", "label": {"en": "address", "ko": "주소"}, "color": "orange"},
     {"id": "t4_2", "label": {"en": "address", "ko": "주소"}, "color": "green"},
     {"id": "t5_1", "label": "d.on()", "color": "orange"},
     {"id": "t5_2", "label": "d.call()", "color": "red"},
     {"id": "t6_1", "label": "q", "color": "green"},
-    {"id": "t6_2", "label": "q", "color": "red"}
+    {"id": "t6_2", "label": "q", "color": "red"},
+    {"id": "t1_1", "label": "7", "color": "orange"},
+    {"id": "t2_1", "label": "3.99", "color": "orange"},
+    {"id": "t3_1", "label": "300", "color": "orange"}
   ],
   "steps": [
     {
@@ -63,10 +65,10 @@
         {"from": "a3", "to": "a4", "color": "orange"}
       ],
       "frames": [
-        {"at": {"t": ["a1", 0]}, "notes": {"a1": "7"}},
-        {"at": {"t": ["a2", 0]}, "notes": {"a2": "7"}},
-        {"at": {"t": ["a3", 0]}, "notes": {"a3": "7.0"}},
-        {"at": {"t": ["a4", 0]}, "notes": {"a4": "7.0"}}
+        {"at": {"t1_1": ["a1", 0]}},
+        {"at": {"t1_1": ["a2", 0]}},
+        {"at": {"t1_1": ["a3", 0]}, "labels": {"t1_1": "7.0"}},
+        {"at": {"t1_1": ["a4", 0]}, "notes": {"a1": "7"}, "labels": {"t1_1": "7.0"}}
       ]
     },
     {
@@ -88,9 +90,13 @@
       "show": ["b1", "b2", "b3"],
       "flows": [{"from": "b1", "to": "b2", "color": "green"}, {"from": "b2", "to": "b3", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["b1", 0]}},
-        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "cut off", "ko": "소수 버림"}}},
-        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "not 4", "ko": "4가 아님"}}}
+        {"at": {"t2_1": ["b1", 0]}},
+        {"at": {"t2_1": ["b2", 0]}, "notes": {"b2": {"en": "cut off", "ko": "소수 버림"}}},
+        {
+          "at": {"t2_1": ["b3", 0]},
+          "notes": {"b2": {"en": "cut off", "ko": "소수 버림"}, "b3": {"en": "not 4", "ko": "4가 아님"}},
+          "labels": {"t2_1": "3"}
+        }
       ]
     },
     {
@@ -112,9 +118,13 @@
       "show": ["c1", "c2", "c3"],
       "flows": [{"from": "c1", "to": "c2", "color": "blue"}, {"from": "c2", "to": "c3", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["c1", 0]}, "notes": {"c1": "100101100₂"}},
-        {"at": {"t": ["c2", 0]}, "notes": {"c2": {"en": "last 8 bits", "ko": "하위 8비트"}}},
-        {"at": {"t": ["c3", 0]}, "notes": {"c3": "00101100₂"}}
+        {"at": {"t3_1": ["c1", 0]}},
+        {"at": {"t3_1": ["c2", 0]}, "notes": {"c2": {"en": "last 8 bits", "ko": "하위 8비트"}}},
+        {
+          "at": {"t3_1": ["c3", 0]},
+          "notes": {"c2": {"en": "last 8 bits", "ko": "하위 8비트"}, "c3": "00101100₂", "c1": "100101100₂"},
+          "labels": {"t3_1": "44"}
+        }
       ]
     },
     {

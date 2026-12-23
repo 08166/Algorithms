@@ -38,7 +38,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "who?", "ko": "무엇을?"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "details", "ko": "무슨 값을?"}, "color": "green"},
     {"id": "t1_3", "label": {"en": "linked how?", "ko": "어떻게 이어지나?"}, "color": "blue"},
@@ -50,7 +49,9 @@
     {"id": "t6_1", "label": {"en": "e-mail", "ko": "이메일"}, "color": "green"},
     {"id": "t6_2", "label": {"en": "my screen", "ko": "내 화면"}, "color": "blue"},
     {"id": "t7_1", "label": "SSD", "color": "green"},
-    {"id": "t7_2", "label": {"en": "table", "ko": "테이블"}, "color": "blue"}
+    {"id": "t7_2", "label": {"en": "table", "ko": "테이블"}, "color": "blue"},
+    {"id": "t3_1", "label": {"en": "salary", "ko": "급여"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "order no.", "ko": "주문번호"}, "color": "green"}
   ],
   "steps": [
     {
@@ -141,10 +142,12 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "purple"}, {"from": "s3a", "to": "s3c", "color": "purple"}],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "all", "ko": "전체"}}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "people", "ko": "인사 정보"}}},
-        {"at": {"t2": ["s3a", 0]}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "orders", "ko": "주문 정보"}}}
+        {"at": {"t3_1": ["s3a", -0.45], "t3_2": ["s3a", 0.45]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0.45]}, "notes": {"s3b": {"en": "people", "ko": "인사 정보"}}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {"s3b": {"en": "people", "ko": "인사 정보"}, "s3c": {"en": "orders", "ko": "주문 정보"}, "s3a": {"en": "all", "ko": "전체"}}
+        }
       ]
     },
     {

@@ -30,8 +30,6 @@
     {"id": "n5_front", "label": {"en": "Web page", "ko": "웹 페이지"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
-    {"id": "t1", "label": "HTML", "color": "orange"},
-    {"id": "t2", "label": {"en": "link", "ko": "링크"}, "color": "orange"},
     {"id": "t2_1", "label": "GET /", "color": "orange"},
     {"id": "t2_2", "label": "GET /", "color": "green"},
     {"id": "t2_3", "label": {"en": "photo.jpg", "ko": "사진.jpg"}, "color": "purple"},
@@ -41,7 +39,10 @@
     {"id": "t3_3", "label": "URL", "color": "purple"},
     {"id": "t5_1", "label": "<button>", "color": "orange"},
     {"id": "t5_2", "label": {"en": "red", "ko": "빨강"}, "color": "green"},
-    {"id": "t5_3", "label": {"en": "click()", "ko": "클릭 동작"}, "color": "purple"}
+    {"id": "t5_3", "label": {"en": "click()", "ko": "클릭 동작"}, "color": "purple"},
+    {"id": "t1_1", "label": "URL", "color": "orange"},
+    {"id": "t4_1", "label": {"en": "link", "ko": "링크"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "link", "ko": "링크"}, "color": "green"}
   ],
   "steps": [
     {
@@ -65,11 +66,11 @@
         {"from": "s1b", "to": "s1a", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": "URL"}},
-        {"at": {"t1": ["s1b", 0]}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "find page", "ko": "문서 찾기"}}},
-        {"at": {"t1": ["s1b", 0]}},
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "draw", "ko": "화면 표시"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}},
+        {"at": {"t1_1": ["s1c", 0]}, "notes": {"s1c": {"en": "find page", "ko": "문서 찾기"}}, "labels": {"t1_1": "HTML"}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1c": {"en": "find page", "ko": "문서 찾기"}}, "labels": {"t1_1": "HTML"}},
+        {"at": {"t1_1": ["s1a", 0]}, "notes": {"s1c": {"en": "find page", "ko": "문서 찾기"}}, "labels": {"t1_1": "HTML"}}
       ]
     },
     {
@@ -201,10 +202,12 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "purple"}, {"from": "s4a", "to": "s4c", "color": "purple"}],
       "frames": [
-        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "URL"}},
-        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "document", "ko": "문서"}}},
-        {"at": {"t2": ["s4a", 0]}},
-        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "document", "ko": "문서"}}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4a", 0]}, "notes": {"s4b": {"en": "document", "ko": "문서"}}},
+        {
+          "at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0]},
+          "notes": {"s4b": {"en": "document", "ko": "문서"}, "s4c": {"en": "document", "ko": "문서"}, "s4a": "URL"}
+        }
       ]
     },
     {

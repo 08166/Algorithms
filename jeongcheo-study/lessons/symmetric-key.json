@@ -42,9 +42,6 @@
     {"id": "n7_front", "label": {"en": "Used in", "ko": "쓰이는 곳"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "text", "ko": "메시지"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "bits", "ko": "비트"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t2_1", "label": "5 x 4 / 2", "color": "orange"},
     {"id": "t2_2", "label": "10 x 9 / 2", "color": "green"},
     {"id": "t2_3", "label": "100 x 99 / 2", "color": "red"},
@@ -53,7 +50,10 @@
     {"id": "t6_1", "label": "Hello", "color": "orange"},
     {"id": "t7_1", "label": "Hello", "color": "orange"},
     {"id": "t7_2", "label": {"en": "password", "ko": "비밀번호"}, "color": "green"},
-    {"id": "t7_3", "label": {"en": "mail", "ko": "메일"}, "color": "purple"}
+    {"id": "t7_3", "label": {"en": "mail", "ko": "메일"}, "color": "purple"},
+    {"id": "t1_1", "label": "HELLO", "color": "orange"},
+    {"id": "t3_1", "label": "1011", "color": "orange"},
+    {"id": "t4_1", "label": "256 bit", "color": "orange"}
   ],
   "steps": [
     {
@@ -77,11 +77,28 @@
         {"from": "s1d", "to": "s1e", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "plain", "ko": "평문"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "lock", "ko": "암호화"}}},
-        {"at": {"t1": ["s1c", 0]}},
-        {"at": {"t1": ["s1d", 0]}, "notes": {"s1d": {"en": "unlock", "ko": "복호화"}}},
-        {"at": {"t1": ["s1e", 0]}, "notes": {"s1e": {"en": "plain", "ko": "평문"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "lock", "ko": "암호화"}}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "lock", "ko": "암호화"}, "s1c": {"en": "unreadable", "ko": "읽을 수 없음"}},
+          "labels": {"t1_1": "X7#Q!"}
+        },
+        {
+          "at": {"t1_1": ["s1d", 0]},
+          "notes": {"s1b": {"en": "lock", "ko": "암호화"}, "s1c": {"en": "unreadable", "ko": "읽을 수 없음"}, "s1d": {"en": "unlock", "ko": "복호화"}},
+          "labels": {"t1_1": "X7#Q!"}
+        },
+        {
+          "at": {"t1_1": ["s1e", 0]},
+          "notes": {
+            "s1b": {"en": "lock", "ko": "암호화"},
+            "s1c": {"en": "unreadable", "ko": "읽을 수 없음"},
+            "s1d": {"en": "unlock", "ko": "복호화"},
+            "s1e": {"en": "plain", "ko": "평문"},
+            "s1a": {"en": "plain", "ko": "평문"}
+          }
+        }
       ]
     },
     {
@@ -141,9 +158,9 @@
         {"from": "s3b", "to": "s3d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": "1011"}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": "⊕"}},
-        {"at": {"t2": ["s3d", 0]}, "notes": {"s3d": "1101"}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0]}, "notes": {"s3b": "⊕ 0110"}},
+        {"at": {"t3_1": ["s3d", 0]}, "notes": {"s3b": "⊕ 0110", "s3a": "1011"}, "labels": {"t3_1": "1101"}}
       ]
     },
     {
@@ -166,10 +183,10 @@
         {"from": "s4c", "to": "s4d", "color": "orange"}
       ],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "256 bit"}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": "128 + 128"}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "per block", "ko": "블록마다"}}},
-        {"at": {"t3": ["s4d", 0]}, "notes": {"s4d": "256 bit"}}
+        {"at": {"t4_1": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0]}, "labels": {"t4_1": "128 + 128"}},
+        {"at": {"t4_1": ["s4c", 0]}, "notes": {"s4c": {"en": "per block", "ko": "블록마다"}}, "labels": {"t4_1": "128 + 128"}},
+        {"at": {"t4_1": ["s4d", 0]}, "notes": {"s4c": {"en": "per block", "ko": "블록마다"}, "s4a": "256 bit"}}
       ]
     },
     {

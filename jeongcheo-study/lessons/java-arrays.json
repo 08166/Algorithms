@@ -33,8 +33,6 @@
     {"id": "t2", "label": "m[1]", "color": "blue", "x": 3.5, "y": 0.5}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "sum", "ko": "합계"}, "color": "orange"},
-    {"id": "r", "label": {"en": "index", "ko": "인덱스"}, "color": "blue"},
     {"id": "t1_1", "label": "6", "color": "green"},
     {"id": "t1_2", "label": "2", "color": "green"},
     {"id": "t1_3", "label": "9", "color": "green"},
@@ -45,7 +43,9 @@
     {"id": "t5_3", "label": "50", "color": "blue"},
     {"id": "t5_4", "label": "a[0]?", "color": "red"},
     {"id": "t6_1", "label": "m[0]", "color": "orange"},
-    {"id": "t6_2", "label": "m[1]", "color": "green"}
+    {"id": "t6_2", "label": "m[1]", "color": "green"},
+    {"id": "t3_1", "label": "0", "color": "orange"},
+    {"id": "t4_1", "label": "0 + 6", "color": "orange"}
   ],
   "steps": [
     {
@@ -123,12 +123,22 @@
       "key": {"en": "Array: length. String: length().", "ko": "배열은 length, 문자열은 length()"},
       "metrics": {"key": "length = 4"},
       "show": ["x0", "x1", "x2", "x3", "x4"],
+      "flows": [
+        {"from": "x0", "to": "x1", "color": "blue"},
+        {"from": "x1", "to": "x2", "color": "blue"},
+        {"from": "x2", "to": "x3", "color": "blue"},
+        {"from": "x3", "to": "x4", "color": "red"}
+      ],
       "frames": [
-        {"at": {"r": ["x0", 0]}, "notes": {"x0": "6"}},
-        {"at": {"r": ["x1", 0]}, "notes": {"x0": "6", "x1": "2"}},
-        {"at": {"r": ["x2", 0]}, "notes": {"x0": "6", "x1": "2", "x2": "9"}},
-        {"at": {"r": ["x3", 0]}, "notes": {"x0": "6", "x1": "2", "x2": "9", "x3": "4"}},
-        {"at": {"r": ["x4", 0]}, "notes": {"x0": "6", "x1": "2", "x2": "9", "x3": "4", "x4": {"en": "exception", "ko": "예외 발생"}}}
+        {"at": {"t3_1": ["x0", 0]}},
+        {"at": {"t3_1": ["x1", 0]}, "notes": {"x1": "2"}, "labels": {"t3_1": "1"}},
+        {"at": {"t3_1": ["x2", 0]}, "notes": {"x1": "2", "x2": "9"}, "labels": {"t3_1": "2"}},
+        {"at": {"t3_1": ["x3", 0]}, "notes": {"x1": "2", "x2": "9", "x3": "4"}, "labels": {"t3_1": "3"}},
+        {
+          "at": {"t3_1": ["x4", 0]},
+          "notes": {"x1": "2", "x2": "9", "x3": "4", "x4": {"en": "exception", "ko": "예외 발생"}, "x0": "6"},
+          "labels": {"t3_1": "4"}
+        }
       ]
     },
     {
@@ -154,10 +164,23 @@
         {"from": "l2", "to": "l3", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t": ["l0", 0]}, "notes": {"l0": {"en": "sum 6", "ko": "합 6"}}},
-        {"at": {"t": ["l1", 0]}, "notes": {"l1": {"en": "sum 8", "ko": "합 8"}}},
-        {"at": {"t": ["l2", 0]}, "notes": {"l2": {"en": "sum 17", "ko": "합 17"}}},
-        {"at": {"t": ["l3", 0]}, "notes": {"l3": {"en": "sum 21", "ko": "합 21"}}}
+        {"at": {"t4_1": ["l0", 0]}},
+        {"at": {"t4_1": ["l1", 0]}, "notes": {"l1": {"en": "sum 8", "ko": "합 8"}}, "labels": {"t4_1": "6 + 2"}},
+        {
+          "at": {"t4_1": ["l2", 0]},
+          "notes": {"l1": {"en": "sum 8", "ko": "합 8"}, "l2": {"en": "sum 17", "ko": "합 17"}},
+          "labels": {"t4_1": "8 + 9"}
+        },
+        {
+          "at": {"t4_1": ["l3", 0]},
+          "notes": {
+            "l1": {"en": "sum 8", "ko": "합 8"},
+            "l2": {"en": "sum 17", "ko": "합 17"},
+            "l3": {"en": "sum 21", "ko": "합 21"},
+            "l0": {"en": "sum 6", "ko": "합 6"}
+          },
+          "labels": {"t4_1": "17 + 4"}
+        }
       ]
     },
     {

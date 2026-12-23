@@ -38,7 +38,6 @@
     {"id": "n7_src", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
-    {"id": "t1", "label": "×", "color": "orange"},
     {"id": "t1_1", "label": {"en": "No., name", "ko": "학번, 이름"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "one per student", "ko": "학생마다 하나"}, "color": "orange"},
     {"id": "t2_2", "label": {"en": "text", "ko": "문자"}, "color": "green"},
@@ -54,7 +53,8 @@
     {"id": "t7_1", "label": {"en": "2701 again", "ko": "또 2701"}, "color": "red"},
     {"id": "t7_2", "label": "3, 1, 2", "color": "green"},
     {"id": "t7_3", "label": "010-1, 010-2", "color": "red"},
-    {"id": "t7_4", "label": {"en": "name, No.", "ko": "이름, 학번"}, "color": "blue"}
+    {"id": "t7_4", "label": {"en": "name, No.", "ko": "이름, 학번"}, "color": "blue"},
+    {"id": "t6_1", "label": "3", "color": "orange"}
   ],
   "steps": [
     {
@@ -265,10 +265,22 @@
         {"from": "s6c", "to": "s6d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "3 values", "ko": "값 3개"}}},
-        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "2 values", "ko": "값 2개"}}},
-        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "4 values", "ko": "값 4개"}}},
-        {"at": {"t1": ["s6d", 0]}, "notes": {"s6d": "24"}}
+        {"at": {"t6_1": ["s6a", 0]}},
+        {"at": {"t6_1": ["s6b", 0]}, "notes": {"s6b": {"en": "2 values", "ko": "값 2개"}}, "labels": {"t6_1": "3 × 2"}},
+        {
+          "at": {"t6_1": ["s6c", 0]},
+          "notes": {"s6b": {"en": "2 values", "ko": "값 2개"}, "s6c": {"en": "4 values", "ko": "값 4개"}},
+          "labels": {"t6_1": "3 × 2 × 4"}
+        },
+        {
+          "at": {"t6_1": ["s6d", 0]},
+          "notes": {
+            "s6b": {"en": "2 values", "ko": "값 2개"},
+            "s6c": {"en": "4 values", "ko": "값 4개"},
+            "s6a": {"en": "3 values", "ko": "값 3개"}
+          },
+          "labels": {"t6_1": "24"}
+        }
       ]
     },
     {

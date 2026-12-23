@@ -35,8 +35,6 @@
     {"id": "n5_src", "label": {"en": "Rows with no match", "ko": "짝이 없는 행"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
-    {"id": "t1", "label": "2701", "color": "orange"},
-    {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "2701, Kim", "ko": "2701, 김민수"}, "color": "orange"},
     {"id": "t1_2", "label": "2701, 90", "color": "green"},
     {"id": "t3_1", "label": "2701, 90", "color": "green"},
@@ -47,7 +45,9 @@
     {"id": "t4_3", "label": {"en": "Park, NULL", "ko": "박지훈, NULL"}, "color": "blue"},
     {"id": "t5_1", "label": {"en": "student 2703", "ko": "학생 2703"}, "color": "orange"},
     {"id": "t5_2", "label": {"en": "score of 9999", "ko": "9999의 성적"}, "color": "green"},
-    {"id": "t5_3", "label": {"en": "both rows", "ko": "두 행 모두"}, "color": "blue"}
+    {"id": "t5_3", "label": {"en": "both rows", "ko": "두 행 모두"}, "color": "blue"},
+    {"id": "t2_1", "label": "2701", "color": "orange"},
+    {"id": "t6_1", "label": {"en": "100 rows", "ko": "100행"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -99,9 +99,13 @@
         {"from": "s2b", "to": "s2d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "2701 Kim", "ko": "2701 김"}}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "match", "ko": "일치"}}},
-        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "Kim 90", "ko": "김 90"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": {"en": "match", "ko": "일치"}}},
+        {
+          "at": {"t2_1": ["s2d", 0]},
+          "notes": {"s2b": {"en": "match", "ko": "일치"}, "s2d": {"en": "Kim 90", "ko": "김 90"}, "s2a": {"en": "2701 Kim", "ko": "2701 김"}},
+          "labels": {"t2_1": {"en": "Kim, 90", "ko": "김, 90"}}
+        }
       ]
     },
     {
@@ -224,9 +228,17 @@
         {"from": "s6b", "to": "s6d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t2": ["s6a", 0]}, "notes": {"s6a": {"en": "rows", "ko": "행"}}},
-        {"at": {"t2": ["s6b", 0]}, "notes": {"s6b": "×"}},
-        {"at": {"t2": ["s6d", 0]}, "notes": {"s6d": {"en": "too many", "ko": "너무 많음"}}}
+        {"at": {"t6_1": ["s6a", 0]}},
+        {"at": {"t6_1": ["s6b", 0]}, "notes": {"s6b": {"en": "× 300 rows", "ko": "× 300행"}}},
+        {
+          "at": {"t6_1": ["s6d", 0]},
+          "notes": {
+            "s6b": {"en": "× 300 rows", "ko": "× 300행"},
+            "s6d": {"en": "too many", "ko": "너무 많음"},
+            "s6a": {"en": "rows", "ko": "행"}
+          },
+          "labels": {"t6_1": {"en": "30,000 rows", "ko": "30,000행"}}
+        }
       ]
     }
   ],

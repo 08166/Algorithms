@@ -34,7 +34,8 @@
     {"id": "g5", "label": {"en": "Integrity", "ko": "무결성"}, "color": "red", "x": 6, "y": 2},
     {"id": "n3_src", "label": {"en": "Messy code", "ko": "지저분한 코드"}, "color": "gray", "x": 0.4, "y": -1},
     {"id": "n4_src", "label": {"en": "Source code", "ko": "소스코드"}, "color": "gray", "x": 0.4, "y": -1},
-    {"id": "n6_src", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "gray", "x": 0.4, "y": -1}
+    {"id": "n6_src", "label": {"en": "Software", "ko": "소프트웨어"}, "color": "gray", "x": 0.4, "y": -1},
+    {"id": "n2_src", "label": {"en": "Change request", "ko": "수정 요청"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
@@ -53,7 +54,9 @@
     {"id": "t6_2", "label": {"en": "100 hours", "ko": "100시간"}, "color": "green"},
     {"id": "t6_3", "label": {"en": "first use", "ko": "처음 사용"}, "color": "blue"},
     {"id": "t6_4", "label": {"en": "1,000 requests", "ko": "요청 1,000개"}, "color": "purple"},
-    {"id": "t6_5", "label": {"en": "outsider", "ko": "외부인"}, "color": "red"}
+    {"id": "t6_5", "label": {"en": "outsider", "ko": "외부인"}, "color": "red"},
+    {"id": "t2_1", "label": {"en": "fix", "ko": "수정"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "fix", "ko": "수정"}, "color": "green"}
   ],
   "steps": [
     {
@@ -95,10 +98,15 @@
       ],
       "key": {"en": "Spaghetti: tangled. Alien: nobody knows it.", "ko": "스파게티는 얽힘, 외계인은 아는 사람이 없음"},
       "metrics": {"key": {"en": "Maintenance", "ko": "유지보수"}},
-      "show": ["sp", "al"],
+      "show": ["sp", "al", "n2_src"],
+      "flows": [{"from": "n2_src", "to": "sp", "color": "orange"}, {"from": "n2_src", "to": "al", "color": "purple"}],
       "frames": [
-        {"at": {"t": ["sp", 0]}, "notes": {"sp": {"en": "tangled", "ko": "얽혀 있음"}}},
-        {"at": {"t": ["al", 0]}, "notes": {"al": {"en": "no document", "ko": "문서 없음"}}}
+        {"at": {"t2_1": ["n2_src", 0], "t2_2": ["n2_src", 2]}},
+        {"at": {"t2_1": ["sp", 0], "t2_2": ["n2_src", 2]}, "notes": {"sp": {"en": "tangled", "ko": "얽혀 있음"}}},
+        {
+          "at": {"t2_1": ["sp", 0], "t2_2": ["al", 0]},
+          "notes": {"sp": {"en": "tangled", "ko": "얽혀 있음"}, "al": {"en": "no document", "ko": "문서 없음"}}
+        }
       ]
     },
     {

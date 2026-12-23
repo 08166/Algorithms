@@ -37,7 +37,10 @@
     {"id": "t2_2", "label": {"en": "simple", "ko": "단순"}, "color": "red"},
     {"id": "t4_1", "label": {"en": "problem", "ko": "문제"}, "color": "orange"},
     {"id": "t6_1", "label": {"en": "MVC, layered", "ko": "MVC, 레이어"}, "color": "orange"},
-    {"id": "t6_2", "label": {"en": "Factory, Observer", "ko": "팩토리, 옵저버"}, "color": "green"}
+    {"id": "t6_2", "label": {"en": "Factory, Observer", "ko": "팩토리, 옵저버"}, "color": "green"},
+    {"id": "t5_1", "label": "5", "color": "orange"},
+    {"id": "t5_2", "label": "7", "color": "green"},
+    {"id": "t5_3", "label": "11", "color": "purple"}
   ],
   "steps": [
     {
@@ -187,10 +190,11 @@
         {"from": "g", "to": "b", "color": "green"}
       ],
       "frames": [
-        {"at": {"x": ["g", 0]}},
-        {"at": {"x": ["c", 0]}, "notes": {"c": {"en": "5: make", "ko": "5가지: 생성"}}},
-        {"at": {"x": ["t", 0]}, "notes": {"t": {"en": "7: combine", "ko": "7가지: 조합"}}},
-        {"at": {"x": ["b", 0]}, "notes": {"b": {"en": "11: interact", "ko": "11가지: 상호작용"}}}
+        {"at": {"t5_1": ["g", -0.75], "t5_2": ["g", 0], "t5_3": ["g", 0.75]}},
+        {
+          "at": {"t5_1": ["c", 0], "t5_2": ["t", 0], "t5_3": ["b", 0]},
+          "notes": {"c": {"en": "creating", "ko": "생성"}, "t": {"en": "combining", "ko": "조합"}, "b": {"en": "interacting", "ko": "상호작용"}}
+        }
       ]
     },
     {

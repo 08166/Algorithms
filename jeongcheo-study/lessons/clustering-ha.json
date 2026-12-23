@@ -44,7 +44,10 @@
     {"id": "t6_1", "label": "100", "color": "orange"},
     {"id": "t6_2", "label": "100", "color": "green"},
     {"id": "t6_3", "label": "200", "color": "blue"},
-    {"id": "t6_4", "label": {"en": "waiting", "ko": "기다림"}, "color": "gray"}
+    {"id": "t6_4", "label": {"en": "waiting", "ko": "기다림"}, "color": "gray"},
+    {"id": "t2_1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "request", "ko": "요청"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "request", "ko": "요청"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -95,12 +98,11 @@
         {"from": "s2a", "to": "s2d", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "300"}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "100"}},
-        {"at": {"t1": ["s2a", 0]}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "100"}},
-        {"at": {"t1": ["s2a", 0]}},
-        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": "100"}}
+        {"at": {"t2_1": ["s2a", 0], "t2_2": ["s2a", 0], "t2_3": ["s2a", 0]}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0], "t2_3": ["s2d", 0]},
+          "notes": {"s2b": "100", "s2c": "100", "s2d": "100", "s2a": "300"}
+        }
       ]
     },
     {

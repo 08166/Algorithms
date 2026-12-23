@@ -34,7 +34,6 @@
     {"id": "n6_t", "label": "type( )", "color": "gray", "x": 0.0, "y": 6.4}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t2_1", "label": "2", "color": "orange"},
     {"id": "t2_2", "label": "5", "color": "orange"},
     {"id": "t2_3", "label": "9", "color": "green"},
@@ -52,7 +51,8 @@
     {"id": "t5_2", "label": "[0:2]", "color": "red"},
     {"id": "t5_3", "label": "2, 5, 9", "color": "green"},
     {"id": "t6_1", "label": "{ }", "color": "orange"},
-    {"id": "t6_2", "label": "set()", "color": "green"}
+    {"id": "t6_2", "label": "set()", "color": "green"},
+    {"id": "t1_1", "label": "2, 5, 2, 8", "color": "orange"}
   ],
   "steps": [
     {
@@ -74,9 +74,17 @@
       "show": ["a1", "a2", "a3"],
       "flows": [{"from": "a1", "to": "a2", "color": "blue"}, {"from": "a2", "to": "a3", "color": "purple"}],
       "frames": [
-        {"at": {"t": ["a1", 0]}, "notes": {"a1": {"en": "4 values", "ko": "값 4개"}}},
-        {"at": {"t": ["a2", 0]}, "notes": {"a2": {"en": "drop 2", "ko": "중복 2 제거"}}},
-        {"at": {"t": ["a3", 0]}, "notes": {"a3": {"en": "3 values", "ko": "값 3개"}}}
+        {"at": {"t1_1": ["a1", 0]}},
+        {"at": {"t1_1": ["a2", 0]}, "notes": {"a2": {"en": "drop 2", "ko": "중복 2 제거"}}},
+        {
+          "at": {"t1_1": ["a3", 0]},
+          "notes": {
+            "a2": {"en": "drop 2", "ko": "중복 2 제거"},
+            "a3": {"en": "3 values", "ko": "값 3개"},
+            "a1": {"en": "4 values", "ko": "값 4개"}
+          },
+          "labels": {"t1_1": "8, 2, 5"}
+        }
       ]
     },
     {

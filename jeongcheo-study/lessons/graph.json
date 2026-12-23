@@ -36,7 +36,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "train", "ko": "열차"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "road", "ko": "도로"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "one-way", "ko": "일방통행"}, "color": "orange"},
     {"id": "t2_2", "label": {"en": "two-way", "ko": "양방향"}, "color": "green"},
     {"id": "t2_3", "label": {"en": "toll", "ko": "통행료"}, "color": "red"},
@@ -48,7 +47,10 @@
     {"id": "t6_1", "label": "A → E?", "color": "orange"},
     {"id": "t6_2", "label": {"en": "water pipes", "ko": "수도관"}, "color": "green"},
     {"id": "t6_3", "label": {"en": "go deep", "ko": "끝까지 먼저"}, "color": "blue"},
-    {"id": "t6_4", "label": {"en": "go wide", "ko": "가까운 곳 먼저"}, "color": "red"}
+    {"id": "t6_4", "label": {"en": "go wide", "ko": "가까운 곳 먼저"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "road 1", "ko": "도로 1"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "road 2", "ko": "도로 2"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "road 3", "ko": "도로 3"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -169,10 +171,13 @@
         {"from": "s4c", "to": "s4d", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "1"}},
-        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": "2"}},
-        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": "3"}},
-        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": "4"}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", -0.9], "t4_3": ["s4c", -0.9]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4b", -0.9], "t4_3": ["s4c", -0.9]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0], "t4_3": ["s4c", -0.9]}},
+        {
+          "at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0], "t4_3": ["s4d", 0]},
+          "notes": {"s4d": {"en": "4 cities, 3 roads", "ko": "도시 4개, 도로 3개"}}
+        }
       ]
     },
     {

@@ -45,7 +45,10 @@
     {"id": "t4_1", "label": "7 / 2", "color": "orange"},
     {"id": "t4_2", "label": "7 % 2", "color": "orange"},
     {"id": "t4_3", "label": "7 / 2.0", "color": "orange"},
-    {"id": "t4_4", "label": "-7 % 2", "color": "orange"}
+    {"id": "t4_4", "label": "-7 % 2", "color": "orange"},
+    {"id": "t5_1", "label": "101", "color": "orange"},
+    {"id": "t5_2", "label": "101", "color": "green"},
+    {"id": "t6_1", "label": "14", "color": "orange"}
   ],
   "steps": [
     {
@@ -205,8 +208,16 @@
       "key": {"en": "<< multiplies, >> divides", "ko": "<<는 곱하기, >>는 나누기"},
       "metrics": {"e": "5 << 3", "r": "40"},
       "show": ["h0", "h1", "h2"],
-      "flows": [{"from": "h0", "to": "h1", "color": "green"}],
-      "frames": [{"notes": {"h0": "5"}}, {"notes": {"h1": "5 << 3 = 40"}}, {"notes": {"h2": "5 >> 1 = 2"}}]
+      "flows": [{"from": "h0", "to": "h1", "color": "green"}, {"from": "h0", "to": "h2", "color": "orange"}],
+      "frames": [
+        {"at": {"t5_1": ["h0", 0], "t5_2": ["h0", 0]}, "notes": {"h0": "5"}},
+        {"at": {"t5_1": ["h1", 0], "t5_2": ["h0", 0]}, "notes": {"h0": "5", "h1": "5 << 3 = 40"}, "labels": {"t5_1": "101000"}},
+        {
+          "at": {"t5_1": ["h1", 0], "t5_2": ["h2", 0]},
+          "notes": {"h0": "5", "h1": "5 << 3 = 40", "h2": {"en": "5 >> 1 = 2, last 1 drops", "ko": "5 >> 1 = 2, 끝의 1은 버림"}},
+          "labels": {"t5_1": "101000", "t5_2": "10"}
+        }
+      ]
     },
     {
       "short": {"en": "Practice", "ko": "연습"},
@@ -231,10 +242,18 @@
         {"from": "t3", "to": "t4", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t": ["t1", 0]}, "notes": {"t1": "14"}},
-        {"at": {"t": ["t2", 0]}, "notes": {"t2": "28"}},
-        {"at": {"t": ["t3", 0]}, "notes": {"t3": {"en": "true = 1", "ko": "참 = 1"}}},
-        {"at": {"t": ["t4", 0]}, "notes": {"t4": "r = 1"}}
+        {"at": {"t6_1": ["t1", 0]}, "notes": {"t1": {"en": "3 * 4 first", "ko": "3 * 4 먼저"}}},
+        {"at": {"t6_1": ["t2", 0]}, "notes": {"t1": {"en": "3 * 4 first", "ko": "3 * 4 먼저"}}, "labels": {"t6_1": "28"}},
+        {
+          "at": {"t6_1": ["t3", 0]},
+          "notes": {"t1": {"en": "3 * 4 first", "ko": "3 * 4 먼저"}, "t3": {"en": "true = 1", "ko": "참 = 1"}},
+          "labels": {"t6_1": "1"}
+        },
+        {
+          "at": {"t6_1": ["t4", 0]},
+          "notes": {"t1": {"en": "3 * 4 first", "ko": "3 * 4 먼저"}, "t3": {"en": "true = 1", "ko": "참 = 1"}, "t4": "r = 1"},
+          "labels": {"t6_1": "1"}
+        }
       ]
     }
   ],

@@ -39,7 +39,11 @@
     {"id": "t1_1", "label": "add(2, 3)", "color": "orange"},
     {"id": "t7_1", "label": "f() x 3", "color": "orange"},
     {"id": "t7_2", "label": {"en": "load, check, save", "ko": "읽기, 검사, 저장"}, "color": "green"},
-    {"id": "t7_3", "label": {"en": "fix f", "ko": "f 수정"}, "color": "purple"}
+    {"id": "t7_3", "label": {"en": "fix f", "ko": "f 수정"}, "color": "purple"},
+    {"id": "t2_1", "label": "3, 4", "color": "orange"},
+    {"id": "t4_1", "label": "5", "color": "orange"},
+    {"id": "t4_2", "label": "None", "color": "red"},
+    {"id": "t6_1", "label": "90, 74, 82", "color": "orange"}
   ],
   "steps": [
     {
@@ -98,9 +102,13 @@
       "show": ["b1", "b2", "b3"],
       "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["b1", 0]}},
-        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "passed", "ko": "값 전달"}}},
-        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "returned", "ko": "반환"}}}
+        {"at": {"t2_1": ["b1", 0]}},
+        {"at": {"t2_1": ["b2", 0]}, "notes": {"b2": {"en": "passed", "ko": "값 전달"}}},
+        {
+          "at": {"t2_1": ["b3", 0]},
+          "notes": {"b2": {"en": "passed", "ko": "값 전달"}, "b3": {"en": "returned", "ko": "반환"}},
+          "labels": {"t2_1": "7"}
+        }
       ]
     },
     {
@@ -142,9 +150,12 @@
       "show": ["d1", "d2", "d3"],
       "flows": [{"from": "d1", "to": "d2", "color": "blue"}, {"from": "d2", "to": "d3", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["d1", 0]}},
-        {"at": {"t": ["d2", 0]}, "notes": {"d2": {"en": "prints 5", "ko": "5 출력"}}},
-        {"at": {"t": ["d3", 0]}, "notes": {"d3": "None"}}
+        {"at": {"t4_1": ["d1", 0]}},
+        {"at": {"t4_1": ["d2", 0], "t4_2": ["d2", 0.9]}, "notes": {"d2": {"en": "prints 5", "ko": "5 출력"}}},
+        {
+          "at": {"t4_1": ["d2", 0], "t4_2": ["d3", 0]},
+          "notes": {"d2": {"en": "prints 5", "ko": "5 출력"}, "d3": {"en": "nothing returned", "ko": "돌려준 값 없음"}}
+        }
       ]
     },
     {
@@ -195,9 +206,9 @@
       "show": ["f1", "f2", "f3"],
       "flows": [{"from": "f1", "to": "f2", "color": "blue"}, {"from": "f2", "to": "f3", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["f1", 0]}, "notes": {"f1": "scores"}},
-        {"at": {"t": ["f2", 0]}, "notes": {"f2": "82.0"}},
-        {"at": {"t": ["f3", 0]}, "notes": {"f3": "\"B\""}}
+        {"at": {"t6_1": ["f1", 0]}},
+        {"at": {"t6_1": ["f2", 0]}, "labels": {"t6_1": "82.0"}},
+        {"at": {"t6_1": ["f3", 0]}, "notes": {"f3": "\"B\"", "f1": "scores"}, "labels": {"t6_1": "B"}}
       ]
     },
     {

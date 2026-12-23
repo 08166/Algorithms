@@ -37,7 +37,9 @@
     {"id": "t1_2", "label": {"en": "by city", "ko": "도시로"}, "color": "green"},
     {"id": "t1_3", "label": {"en": "by item", "ko": "상품으로"}, "color": "blue"},
     {"id": "t6_1", "label": {"en": "pay 9,000", "ko": "9,000원 결제"}, "color": "orange"},
-    {"id": "t6_2", "label": {"en": "5-year sales?", "ko": "5년 매출?"}, "color": "green"}
+    {"id": "t6_2", "label": {"en": "5-year sales?", "ko": "5년 매출?"}, "color": "green"},
+    {"id": "t2_1", "label": "10", "color": "orange"},
+    {"id": "t3_1", "label": "3,600", "color": "orange"}
   ],
   "steps": [
     {
@@ -88,9 +90,9 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "green"}],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "10"}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "300"}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": "3,600"}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "labels": {"t2_1": "300"}},
+        {"at": {"t2_1": ["s2c", 0]}, "notes": {"s2a": "10"}, "labels": {"t2_1": "3,600"}}
       ]
     },
     {
@@ -109,9 +111,9 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "purple"}, {"from": "s3b", "to": "s3c", "color": "green"}],
       "frames": [
-        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "3,600"}},
-        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": "300"}},
-        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": "10"}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0]}, "labels": {"t3_1": "300"}},
+        {"at": {"t3_1": ["s3c", 0]}, "notes": {"s3a": "3,600"}, "labels": {"t3_1": "10"}}
       ]
     },
     {

@@ -39,7 +39,6 @@
     {"id": "n7_src", "label": {"en": "Student – course", "ko": "학생과 과목"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "search", "ko": "탐색"}, "color": "orange"},
     {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
     {"id": "t3", "label": {"en": "link", "ko": "연결"}, "color": "orange"},
     {"id": "t4_1", "label": {"en": "2701, Kim", "ko": "2701, 김민수"}, "color": "orange"},
@@ -54,7 +53,9 @@
     {"id": "t7_1", "label": "N:M", "color": "red"},
     {"id": "t7_2", "label": "N:M", "color": "green"},
     {"id": "t7_3", "label": "N:M", "color": "blue"},
-    {"id": "t7_4", "label": "N:M", "color": "purple"}
+    {"id": "t7_4", "label": "N:M", "color": "purple"},
+    {"id": "t1_1", "label": "1:N", "color": "orange"},
+    {"id": "t1_2", "label": "1:N", "color": "green"}
   ],
   "steps": [
     {
@@ -76,10 +77,12 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "purple"}, {"from": "s1a", "to": "s1c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "parent", "ko": "부모"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "child", "ko": "자식"}}},
-        {"at": {"t1": ["s1a", 0]}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "child", "ko": "자식"}}}
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0], "t1_2": ["s1a", 0]}, "notes": {"s1b": {"en": "child", "ko": "자식"}}},
+        {
+          "at": {"t1_1": ["s1b", 0], "t1_2": ["s1c", 0]},
+          "notes": {"s1b": {"en": "child", "ko": "자식"}, "s1c": {"en": "child", "ko": "자식"}, "s1a": {"en": "parent", "ko": "부모"}}
+        }
       ]
     },
     {

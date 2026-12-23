@@ -37,14 +37,16 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "date", "ko": "날짜"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "scan", "ko": "전체 조회"}, "color": "red"},
     {"id": "t1_2", "label": {"en": "scan", "ko": "전체 조회"}, "color": "red"},
     {"id": "t1_3", "label": {"en": "scan", "ko": "전체 조회"}, "color": "red"},
     {"id": "t3_1", "label": {"en": "orders", "ko": "주문"}, "color": "orange"},
     {"id": "t3_2", "label": {"en": "M, male, 1", "ko": "M, 남, 1"}, "color": "green"},
     {"id": "t3_3", "label": {"en": "today", "ko": "오늘 자료"}, "color": "blue"},
-    {"id": "t3_4", "label": {"en": "delete?", "ko": "삭제?"}, "color": "red"}
+    {"id": "t3_4", "label": {"en": "delete?", "ko": "삭제?"}, "color": "red"},
+    {"id": "t5_1", "label": "1/5/27", "color": "orange"},
+    {"id": "t6_1", "label": {"en": "sales data", "ko": "매출 자료"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "HR data", "ko": "인사 자료"}, "color": "green"}
   ],
   "steps": [
     {
@@ -231,10 +233,14 @@
         {"from": "s5c", "to": "s5d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": "1/5/27"}},
-        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": "1/5/27"}},
-        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": "2027-01-05"}},
-        {"at": {"t2": ["s5d", 0]}, "notes": {"s5d": {"en": "stored", "ko": "저장"}}}
+        {"at": {"t5_1": ["s5a", 0]}},
+        {"at": {"t5_1": ["s5b", 0]}},
+        {"at": {"t5_1": ["s5c", 0]}, "labels": {"t5_1": "2027-01-05"}},
+        {
+          "at": {"t5_1": ["s5d", 0]},
+          "notes": {"s5d": {"en": "stored", "ko": "저장"}, "s5a": "1/5/27"},
+          "labels": {"t5_1": "2027-01-05"}
+        }
       ]
     },
     {
@@ -256,10 +262,12 @@
       "show": ["s6a", "s6b", "s6c"],
       "flows": [{"from": "s6a", "to": "s6b", "color": "purple"}, {"from": "s6a", "to": "s6c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "company", "ko": "전사"}}},
-        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "sales", "ko": "영업 분석"}}},
-        {"at": {"t1": ["s6a", 0]}},
-        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "people", "ko": "인사 분석"}}}
+        {"at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45]}},
+        {"at": {"t6_1": ["s6b", 0], "t6_2": ["s6a", 0.45]}, "notes": {"s6b": {"en": "sales", "ko": "영업 분석"}}},
+        {
+          "at": {"t6_1": ["s6b", 0], "t6_2": ["s6c", 0]},
+          "notes": {"s6b": {"en": "sales", "ko": "영업 분석"}, "s6c": {"en": "people", "ko": "인사 분석"}, "s6a": {"en": "company", "ko": "전사"}}
+        }
       ]
     }
   ],

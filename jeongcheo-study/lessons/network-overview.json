@@ -20,13 +20,22 @@
     {"id": "d", "label": {"en": "Node D", "ko": "노드 D"}, "color": "green", "x": 1, "y": 4},
     {"id": "hub", "label": {"en": "Central node", "ko": "중앙 노드"}, "color": "gray", "x": 1, "y": 1},
     {"id": "bus", "label": {"en": "Bus", "ko": "버스"}, "color": "gray", "x": -1, "y": 1, "w": 4},
-    {"id": "t", "label": {"en": "Root", "ko": "루트"}, "color": "gray", "x": -0.7, "y": -0.7}
+    {"id": "t", "label": {"en": "Root", "ko": "루트"}, "color": "gray", "x": -0.7, "y": -0.7},
+    {"id": "n1_p1", "label": "PAN", "color": "orange", "x": -4.5, "y": 2.0},
+    {"id": "n1_p2", "label": "LAN", "color": "green", "x": -1.5, "y": 2.0},
+    {"id": "n1_p3", "label": "MAN", "color": "blue", "x": 1.5, "y": 2.0},
+    {"id": "n1_p4", "label": "WAN", "color": "purple", "x": 4.5, "y": 2.0}
   ],
   "tokens": [
     {"id": "m", "label": "Data", "color": "orange"},
     {"id": "k", "label": "Data", "color": "purple"},
     {"id": "t8_1", "label": "A → C", "color": "orange"},
-    {"id": "t8_2", "label": "B → D", "color": "green"}
+    {"id": "t8_2", "label": "B → D", "color": "green"},
+    {"id": "t1_1", "label": {"en": "Data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t4_1", "label": {"en": "Data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "Data", "ko": "데이터"}, "color": "orange"},
+    {"id": "t4_3", "label": {"en": "Data", "ko": "데이터"}, "color": "gray"},
+    {"id": "t4_4", "label": {"en": "Data", "ko": "데이터"}, "color": "gray"}
   ],
   "steps": [
     {
@@ -45,14 +54,36 @@
       ],
       "key": {"en": "Size: PAN < LAN < MAN < WAN", "ko": "규모: PAN < LAN < MAN < WAN"},
       "metrics": {},
-      "show": ["a", "b", "c", "d", "hub"],
+      "show": ["n1_p1", "n1_p2", "n1_p3", "n1_p4"],
       "flows": [
-        {"from": "a", "to": "hub", "color": "gray"},
-        {"from": "b", "to": "hub", "color": "gray"},
-        {"from": "c", "to": "hub", "color": "gray"},
-        {"from": "d", "to": "hub", "color": "gray"}
+        {"from": "n1_p1", "to": "n1_p2", "color": "green"},
+        {"from": "n1_p2", "to": "n1_p3", "color": "blue"},
+        {"from": "n1_p3", "to": "n1_p4", "color": "purple"}
       ],
-      "frames": [{"at": {"m": ["a", 0]}}, {"at": {"m": ["hub", 0]}}, {"at": {"m": ["c", 0]}}]
+      "frames": [
+        {"at": {"t1_1": ["n1_p1", 0]}, "notes": {"n1_p1": {"en": "around one person", "ko": "개인 주변"}}},
+        {
+          "at": {"t1_1": ["n1_p2", 0]},
+          "notes": {"n1_p1": {"en": "around one person", "ko": "개인 주변"}, "n1_p2": {"en": "a building, a campus", "ko": "건물, 캠퍼스"}}
+        },
+        {
+          "at": {"t1_1": ["n1_p3", 0]},
+          "notes": {
+            "n1_p1": {"en": "around one person", "ko": "개인 주변"},
+            "n1_p2": {"en": "a building, a campus", "ko": "건물, 캠퍼스"},
+            "n1_p3": {"en": "a city", "ko": "도시"}
+          }
+        },
+        {
+          "at": {"t1_1": ["n1_p4", 0]},
+          "notes": {
+            "n1_p1": {"en": "around one person", "ko": "개인 주변"},
+            "n1_p2": {"en": "a building, a campus", "ko": "건물, 캠퍼스"},
+            "n1_p3": {"en": "a city", "ko": "도시"},
+            "n1_p4": {"en": "a country, a continent", "ko": "국가, 대륙"}
+          }
+        }
+      ]
     },
     {
       "short": {"en": "Star", "ko": "스타형"},
@@ -126,13 +157,22 @@
         {"from": "a", "to": "bus", "color": "gray"},
         {"from": "b", "to": "bus", "color": "gray"},
         {"from": "c", "to": "bus", "color": "gray"},
-        {"from": "d", "to": "bus", "color": "gray"}
+        {"from": "d", "to": "bus", "color": "gray"},
+        {"from": "bus", "to": "c", "color": "purple"},
+        {"from": "bus", "to": "b", "color": "blue"},
+        {"from": "bus", "to": "d", "color": "green"}
       ],
       "frames": [
-        {"at": {"m": ["a", 0]}},
-        {"at": {"m": ["bus", 0.5]}},
-        {"at": {"m": ["bus", 2.8]}},
-        {"at": {"m": ["c", 0]}, "notes": {"c": {"en": "address matches", "ko": "주소 일치"}}}
+        {"at": {"t4_1": ["a", 0]}},
+        {"at": {"t4_1": ["bus", 1.0], "t4_2": ["bus", 1.0], "t4_3": ["bus", 0], "t4_4": ["bus", 2.0]}},
+        {
+          "at": {"t4_2": ["c", 0], "t4_3": ["b", 0], "t4_4": ["d", 0]},
+          "notes": {
+            "c": {"en": "address matches: kept", "ko": "주소 일치: 받음"},
+            "b": {"en": "not mine: dropped", "ko": "내 것 아님: 버림"},
+            "d": {"en": "not mine: dropped", "ko": "내 것 아님: 버림"}
+          }
+        }
       ]
     },
     {

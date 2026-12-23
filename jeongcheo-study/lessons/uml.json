@@ -36,7 +36,6 @@
     {"id": "n6_src", "label": {"en": "Other class", "ko": "다른 클래스"}, "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
-    {"id": "x", "label": {"en": "standard", "ko": "표준화"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "bank", "ko": "은행"}, "color": "orange"},
     {"id": "t3_1", "label": {"en": "idea", "ko": "생각"}, "color": "orange"},
     {"id": "t4_1", "label": {"en": "what?", "ko": "무엇을?"}, "color": "orange"},
@@ -49,7 +48,10 @@
     {"id": "t6_4", "label": "log", "color": "blue"},
     {"id": "t7_1", "label": {"en": "order 7", "ko": "주문 7번"}, "color": "orange"},
     {"id": "t7_2", "label": {"en": "shoes", "ko": "신발"}, "color": "green"},
-    {"id": "t7_3", "label": {"en": "cap", "ko": "모자"}, "color": "green"}
+    {"id": "t7_3", "label": {"en": "cap", "ko": "모자"}, "color": "green"},
+    {"id": "t2_1", "label": "OMT", "color": "orange"},
+    {"id": "t2_2", "label": "Booch", "color": "green"},
+    {"id": "t2_3", "label": "OOSE", "color": "purple"}
   ],
   "steps": [
     {
@@ -111,10 +113,11 @@
         {"from": "oo", "to": "u", "color": "orange"}
       ],
       "frames": [
-        {"at": {"x": ["om", 0]}},
-        {"at": {"x": ["bo", 0]}},
-        {"at": {"x": ["oo", 0]}},
-        {"at": {"x": ["u", 0]}, "notes": {"u": "1997"}}
+        {"at": {"t2_1": ["om", 0], "t2_2": ["bo", 0], "t2_3": ["oo", 0]}},
+        {
+          "at": {"t2_1": ["u", -0.75], "t2_2": ["u", 0], "t2_3": ["u", 0.75]},
+          "notes": {"u": {"en": "standard in 1997", "ko": "1997년 표준"}}
+        }
       ]
     },
     {

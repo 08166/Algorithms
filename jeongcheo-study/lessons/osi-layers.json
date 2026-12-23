@@ -11,7 +11,14 @@
   "nodes": [
     {"id": "s", "label": {"en": "Sender", "ko": "송신 측"}, "color": "orange", "x": -2.5, "y": 1, "w": 5},
     {"id": "r", "label": {"en": "Router", "ko": "라우터"}, "color": "gray", "x": 4, "y": 1},
-    {"id": "d", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "green", "x": 2, "y": 3.5, "w": 5}
+    {"id": "d", "label": {"en": "Receiver", "ko": "수신 측"}, "color": "green", "x": 2, "y": 3.5, "w": 5},
+    {"id": "n1_l7", "label": {"en": "7 Application", "ko": "7 응용"}, "color": "orange", "x": -6.6, "y": 2.0},
+    {"id": "n1_l6", "label": {"en": "6 Presentation", "ko": "6 표현"}, "color": "orange", "x": -4.4, "y": 2.0},
+    {"id": "n1_l5", "label": {"en": "5 Session", "ko": "5 세션"}, "color": "orange", "x": -2.2, "y": 2.0},
+    {"id": "n1_l4", "label": {"en": "4 Transport", "ko": "4 전송"}, "color": "green", "x": 0.0, "y": 2.0},
+    {"id": "n1_l3", "label": {"en": "3 Network", "ko": "3 네트워크"}, "color": "blue", "x": 2.2, "y": 2.0},
+    {"id": "n1_l2", "label": {"en": "2 Data Link", "ko": "2 데이터 링크"}, "color": "blue", "x": 4.4, "y": 2.0},
+    {"id": "n1_l1", "label": {"en": "1 Physical", "ko": "1 물리"}, "color": "purple", "x": 6.6, "y": 2.0}
   ],
   "tokens": [
     {"id": "h2", "label": "H2", "color": "purple"},
@@ -25,7 +32,8 @@
     {"id": "t8_2", "label": "H4", "color": "green"},
     {"id": "t8_3", "label": "H3", "color": "blue"},
     {"id": "t8_4", "label": "H2", "color": "purple"},
-    {"id": "t8_5", "label": "0110...", "color": "gray"}
+    {"id": "t8_5", "label": "0110...", "color": "gray"},
+    {"id": "t1_1", "label": {"en": "Data", "ko": "데이터"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -47,9 +55,28 @@
         "ko": "동일 계층 간에는 프로토콜로, 인접 계층 간에는 인터페이스로 통신한다."
       },
       "metrics": {},
-      "show": ["s", "r", "d"],
-      "flows": [{"from": "s", "to": "r", "color": "orange"}, {"from": "r", "to": "d", "color": "orange"}],
-      "frames": [{"at": {"data": ["s", 3]}}, {"at": {"data": ["r", 0]}}, {"at": {"data": ["d", 3]}}]
+      "show": ["n1_l7", "n1_l6", "n1_l5", "n1_l4", "n1_l3", "n1_l2", "n1_l1"],
+      "flows": [
+        {"from": "n1_l7", "to": "n1_l6", "color": "orange"},
+        {"from": "n1_l6", "to": "n1_l5", "color": "orange"},
+        {"from": "n1_l5", "to": "n1_l4", "color": "green"},
+        {"from": "n1_l4", "to": "n1_l3", "color": "blue"},
+        {"from": "n1_l3", "to": "n1_l2", "color": "blue"},
+        {"from": "n1_l2", "to": "n1_l1", "color": "purple"}
+      ],
+      "frames": [
+        {"at": {"t1_1": ["n1_l7", 0]}, "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}}},
+        {"at": {"t1_1": ["n1_l6", 0]}, "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}}},
+        {"at": {"t1_1": ["n1_l5", 0]}, "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}}},
+        {"at": {"t1_1": ["n1_l4", 0]}, "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}}},
+        {"at": {"t1_1": ["n1_l3", 0]}, "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}}},
+        {"at": {"t1_1": ["n1_l2", 0]}, "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}}},
+        {
+          "at": {"t1_1": ["n1_l1", 0]},
+          "notes": {"n1_l7": {"en": "sending starts here", "ko": "보낼 때 시작"}, "n1_l1": {"en": "bits on the wire", "ko": "비트로 전송"}},
+          "labels": {"t1_1": "0110"}
+        }
+      ]
     },
     {
       "short": {"en": "L7 to L5", "ko": "7~5계층"},

@@ -44,7 +44,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
     {"id": "t2_1", "label": "{\"pay\":100}", "color": "orange"},
     {"id": "t2_2", "label": "GET /pay", "color": "green"},
     {"id": "t2_3", "label": "x7$kq", "color": "purple"},
@@ -63,7 +62,9 @@
     {"id": "t6_4", "label": {"en": "API call", "ko": "API 호출"}, "color": "purple"},
     {"id": "t7_1", "label": {"en": "amount: number", "ko": "금액: 숫자"}, "color": "orange"},
     {"id": "t7_2", "label": {"en": "every day 1 AM", "ko": "매일 1시"}, "color": "green"},
-    {"id": "t7_3", "label": {"en": "retry, log", "ko": "재시도, 로그"}, "color": "red"}
+    {"id": "t7_3", "label": {"en": "retry, log", "ko": "재시도, 로그"}, "color": "red"},
+    {"id": "t3_1", "label": {"en": "check stock", "ko": "재고 확인"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "pay", "ko": "결제"}, "color": "green"}
   ],
   "steps": [
     {
@@ -158,10 +159,12 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "order", "ko": "주문"}}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "internal", "ko": "내부"}}},
-        {"at": {"t2": ["s3a", 0]}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "external", "ko": "외부"}}}
+        {"at": {"t3_1": ["s3a", -0.45], "t3_2": ["s3a", 0.45]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0.45]}, "notes": {"s3b": {"en": "internal", "ko": "내부"}}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {"s3b": {"en": "internal", "ko": "내부"}, "s3c": {"en": "external", "ko": "외부"}, "s3a": {"en": "order", "ko": "주문"}}
+        }
       ]
     },
     {

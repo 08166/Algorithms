@@ -28,7 +28,6 @@
     {"id": "n5_src", "label": {"en": "Trigger", "ko": "트리거"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
     {"id": "t2", "label": {"en": "pay", "ko": "급여"}, "color": "orange"},
     {"id": "t2_1", "label": "INSERT", "color": "orange"},
     {"id": "t2_2", "label": "CREATE", "color": "green"},
@@ -38,7 +37,8 @@
     {"id": "t4_4", "label": {"en": "statement", "ko": "문장"}, "color": "green"},
     {"id": "t5_1", "label": {"en": "end it?", "ko": "끝내기?"}, "color": "red"},
     {"id": "t5_2", "label": {"en": "undo it?", "ko": "되돌리기?"}, "color": "red"},
-    {"id": "t5_3", "label": {"en": "change a row", "ko": "행 바꾸기"}, "color": "green"}
+    {"id": "t5_3", "label": {"en": "change a row", "ko": "행 바꾸기"}, "color": "green"},
+    {"id": "t1_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -60,9 +60,13 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "red"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "event", "ko": "이벤트"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "fires", "ko": "자동 실행"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": "10 → 9"}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "fires", "ko": "자동 실행"}}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "fires", "ko": "자동 실행"}, "s1a": {"en": "event", "ko": "이벤트"}},
+          "labels": {"t1_1": "10 → 9"}
+        }
       ]
     },
     {

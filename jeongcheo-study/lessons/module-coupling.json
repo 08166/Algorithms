@@ -23,7 +23,13 @@
     {"id": "g", "label": {"en": "Common area", "ko": "공통 영역"}, "color": "green", "x": 0, "y": -2, "w": 2},
     {"id": "x", "label": {"en": "External file", "ko": "외부 파일"}, "color": "gray", "x": 0.3, "y": -2},
     {"id": "rec", "label": {"en": "Record", "ko": "레코드"}, "color": "green", "x": 0.3, "y": -2},
-    {"id": "n1_ap", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": 6.0}
+    {"id": "n1_ap", "label": {"en": "Program", "ko": "프로그램"}, "color": "gray", "x": 0.0, "y": 6.0},
+    {"id": "n8_c1", "label": {"en": "Data", "ko": "자료"}, "color": "green", "x": -5.5, "y": 2.0},
+    {"id": "n8_c2", "label": {"en": "Stamp", "ko": "스탬프"}, "color": "green", "x": -3.3, "y": 2.0},
+    {"id": "n8_c3", "label": {"en": "Control", "ko": "제어"}, "color": "blue", "x": -1.1, "y": 2.0},
+    {"id": "n8_c4", "label": {"en": "External", "ko": "외부"}, "color": "blue", "x": 1.1, "y": 2.0},
+    {"id": "n8_c5", "label": {"en": "Common", "ko": "공통"}, "color": "orange", "x": 3.3, "y": 2.0},
+    {"id": "n8_c6", "label": {"en": "Content", "ko": "내용"}, "color": "red", "x": 5.5, "y": 2.0}
   ],
   "tokens": [
     {"id": "v", "label": {"en": "price", "ko": "가격"}, "color": "green"},
@@ -36,7 +42,8 @@
     {"id": "t5_1", "label": "v1", "color": "orange"},
     {"id": "t5_2", "label": "v1", "color": "orange"},
     {"id": "t5_3", "label": "v2", "color": "red"},
-    {"id": "t5_4", "label": "v2", "color": "red"}
+    {"id": "t5_4", "label": "v2", "color": "red"},
+    {"id": "t8_1", "label": {"en": "weak", "ko": "약함"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -269,9 +276,60 @@
       ],
       "key": {"en": "Data < Stamp < Control < External < Common < Content", "ko": "자료 < 스탬프 < 제어 < 외부 < 공통 < 내용"},
       "metrics": {},
-      "show": ["a", "b"],
-      "flows": [{"from": "a", "to": "b", "color": "green"}],
-      "frames": [{"at": {"v": ["a", 0]}}, {"at": {"v": ["b", 0]}, "notes": {"b": {"en": "values only", "ko": "값만 전달"}}}]
+      "show": ["n8_c1", "n8_c2", "n8_c3", "n8_c4", "n8_c5", "n8_c6"],
+      "flows": [
+        {"from": "n8_c1", "to": "n8_c2", "color": "green"},
+        {"from": "n8_c2", "to": "n8_c3", "color": "blue"},
+        {"from": "n8_c3", "to": "n8_c4", "color": "blue"},
+        {"from": "n8_c4", "to": "n8_c5", "color": "orange"},
+        {"from": "n8_c5", "to": "n8_c6", "color": "red"}
+      ],
+      "frames": [
+        {"at": {"t8_1": ["n8_c1", 0]}, "notes": {"n8_c1": {"en": "a value", "ko": "값 하나"}}},
+        {
+          "at": {"t8_1": ["n8_c2", 0]},
+          "notes": {"n8_c1": {"en": "a value", "ko": "값 하나"}, "n8_c2": {"en": "a record", "ko": "레코드"}}
+        },
+        {
+          "at": {"t8_1": ["n8_c3", 0]},
+          "notes": {
+            "n8_c1": {"en": "a value", "ko": "값 하나"},
+            "n8_c2": {"en": "a record", "ko": "레코드"},
+            "n8_c3": {"en": "a flag", "ko": "플래그"}
+          }
+        },
+        {
+          "at": {"t8_1": ["n8_c4", 0]},
+          "notes": {
+            "n8_c1": {"en": "a value", "ko": "값 하나"},
+            "n8_c2": {"en": "a record", "ko": "레코드"},
+            "n8_c3": {"en": "a flag", "ko": "플래그"},
+            "n8_c4": {"en": "an outside format", "ko": "외부 형식"}
+          }
+        },
+        {
+          "at": {"t8_1": ["n8_c5", 0]},
+          "notes": {
+            "n8_c1": {"en": "a value", "ko": "값 하나"},
+            "n8_c2": {"en": "a record", "ko": "레코드"},
+            "n8_c3": {"en": "a flag", "ko": "플래그"},
+            "n8_c4": {"en": "an outside format", "ko": "외부 형식"},
+            "n8_c5": {"en": "a global", "ko": "전역 변수"}
+          }
+        },
+        {
+          "at": {"t8_1": ["n8_c6", 0]},
+          "notes": {
+            "n8_c1": {"en": "a value", "ko": "값 하나"},
+            "n8_c2": {"en": "a record", "ko": "레코드"},
+            "n8_c3": {"en": "a flag", "ko": "플래그"},
+            "n8_c4": {"en": "an outside format", "ko": "외부 형식"},
+            "n8_c5": {"en": "a global", "ko": "전역 변수"},
+            "n8_c6": {"en": "inside another module", "ko": "남의 내부"}
+          },
+          "labels": {"t8_1": {"en": "strong", "ko": "강함"}}
+        }
+      ]
     }
   ],
   "quiz": [

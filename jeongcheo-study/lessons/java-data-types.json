@@ -65,7 +65,8 @@
     {"id": "t6_3", "label": "new int[3]", "color": "orange"},
     {"id": "t6_4", "label": "\"hi\"", "color": "orange"},
     {"id": "t6_5", "label": "MID", "color": "orange"},
-    {"id": "t7_1", "label": "v = MID", "color": "orange"}
+    {"id": "t7_1", "label": "v = MID", "color": "orange"},
+    {"id": "t3_1", "label": "127", "color": "orange"}
   ],
   "steps": [
     {
@@ -169,9 +170,13 @@
       "show": ["v1", "v2", "v3"],
       "flows": [{"from": "v1", "to": "v2", "color": "blue"}, {"from": "v2", "to": "v3", "color": "red"}],
       "frames": [
-        {"at": {"t": ["v1", 0]}, "notes": {"v1": {"en": "maximum", "ko": "최댓값"}}},
-        {"at": {"t": ["v2", 0]}},
-        {"at": {"t": ["v3", 0]}, "notes": {"v3": {"en": "minimum", "ko": "최솟값"}}}
+        {"at": {"t3_1": ["v1", 0]}},
+        {"at": {"t3_1": ["v2", 0]}},
+        {
+          "at": {"t3_1": ["v3", 0]},
+          "notes": {"v3": {"en": "minimum", "ko": "최솟값"}, "v1": {"en": "maximum", "ko": "최댓값"}},
+          "labels": {"t3_1": "-128"}
+        }
       ]
     },
     {

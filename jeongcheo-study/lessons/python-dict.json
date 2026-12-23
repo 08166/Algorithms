@@ -32,7 +32,6 @@
     {"id": "n7_src", "label": "d", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "key", "ko": "키"}, "color": "orange"},
     {"id": "t1_1", "label": "\"kim\"", "color": "orange"},
     {"id": "t1_2", "label": "95", "color": "green"},
     {"id": "t3_1", "label": "\"kim\": 95", "color": "orange"},
@@ -48,7 +47,8 @@
     {"id": "t6_3", "label": "80", "color": "orange"},
     {"id": "t6_4", "label": "\"choi\": 60", "color": "purple"},
     {"id": "t7_1", "label": "kim, lee", "color": "green"},
-    {"id": "t7_2", "label": "d[0]", "color": "red"}
+    {"id": "t7_2", "label": "d[0]", "color": "red"},
+    {"id": "t2_1", "label": "kim", "color": "orange"}
   ],
   "steps": [
     {
@@ -97,9 +97,13 @@
       "show": ["b1", "b2", "b3"],
       "flows": [{"from": "b1", "to": "b2", "color": "blue"}, {"from": "b2", "to": "b3", "color": "purple"}],
       "frames": [
-        {"at": {"t": ["b1", 0]}},
-        {"at": {"t": ["b2", 0]}, "notes": {"b2": {"en": "hash(key)", "ko": "hash(키)"}}},
-        {"at": {"t": ["b3", 0]}, "notes": {"b3": {"en": "found", "ko": "찾음"}}}
+        {"at": {"t2_1": ["b1", 0]}},
+        {"at": {"t2_1": ["b2", 0]}, "notes": {"b2": {"en": "hash(key)", "ko": "hash(키)"}}},
+        {
+          "at": {"t2_1": ["b3", 0]},
+          "notes": {"b2": {"en": "hash(key)", "ko": "hash(키)"}, "b3": {"en": "found", "ko": "찾음"}},
+          "labels": {"t2_1": "95"}
+        }
       ]
     },
     {

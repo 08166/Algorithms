@@ -34,7 +34,6 @@
     {"id": "n6_q", "label": {"en": "Condition", "ko": "조건"}, "color": "gray", "x": 0.0, "y": -1.4}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t2", "label": "rank", "color": "orange"},
     {"id": "t3", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
     {"id": "t2_1", "label": "7, 4", "color": "orange"},
@@ -42,7 +41,8 @@
     {"id": "t3_2", "label": "a > b ? a : b > c ? b : c", "color": "red"},
     {"id": "t6_1", "label": "90 <= n", "color": "orange"},
     {"id": "t6_2", "label": "n == 3", "color": "green"},
-    {"id": "t6_3", "label": "n == 3", "color": "purple"}
+    {"id": "t6_3", "label": "n == 3", "color": "purple"},
+    {"id": "t1_1", "label": "7, 4", "color": "orange"}
   ],
   "steps": [
     {
@@ -64,8 +64,8 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "orange"}, {"from": "s1a", "to": "s1c", "color": "orange"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "true", "ko": "참"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": "big = 7"}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": "big = 7", "s1a": {"en": "true", "ko": "참"}}, "labels": {"t1_1": "7"}}
       ]
     },
     {

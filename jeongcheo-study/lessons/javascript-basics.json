@@ -38,7 +38,6 @@
     {"id": "n5_no", "label": "SyntaxError", "color": "red", "x": 2.4, "y": 6.4}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "code", "ko": "코드"}, "color": "orange"},
     {"id": "t2", "label": {"en": "priority", "ko": "순위"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "click()", "ko": "클릭"}, "color": "orange"},
     {"id": "t1_2", "label": "getOrder()", "color": "green"},
@@ -54,7 +53,9 @@
     {"id": "t5_1", "label": "$price", "color": "orange"},
     {"id": "t5_2", "label": "_total", "color": "orange"},
     {"id": "t5_3", "label": "2nd", "color": "red"},
-    {"id": "t5_4", "label": "let", "color": "red"}
+    {"id": "t5_4", "label": "let", "color": "red"},
+    {"id": "t3_1", "label": {"en": "new code", "ko": "새 코드"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "new code", "ko": "새 코드"}, "color": "green"}
   ],
   "steps": [
     {
@@ -150,10 +151,11 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "orange"}, {"from": "s3a", "to": "s3c", "color": "orange"}],
       "frames": [
-        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "edit", "ko": "수정"}}},
-        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "applied", "ko": "반영"}}},
-        {"at": {"t1": ["s3a", 0]}},
-        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "applied", "ko": "반영"}}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3a", 0]}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {"s3b": {"en": "applied", "ko": "반영"}, "s3c": {"en": "applied", "ko": "반영"}, "s3a": {"en": "edit", "ko": "수정"}}
+        }
       ]
     },
     {

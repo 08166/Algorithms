@@ -32,7 +32,8 @@
     {"id": "t3_3", "label": {"en": "in the list?", "ko": "목록에 있나?"}, "color": "green"},
     {"id": "t4_1", "label": "1000", "color": "orange"},
     {"id": "t4_2", "label": "75", "color": "green"},
-    {"id": "t4_3", "label": {"en": "3 rows", "ko": "3행"}, "color": "blue"}
+    {"id": "t4_3", "label": {"en": "3 rows", "ko": "3행"}, "color": "blue"},
+    {"id": "t1_1", "label": {"en": "Whose team?", "ko": "어느 팀?"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -51,9 +52,13 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "orange"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "1st", "ko": "첫째"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "answer", "ko": "답"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "2nd", "ko": "둘째"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "answer", "ko": "답"}}, "labels": {"t1_1": "T1"}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "answer", "ko": "답"}, "s1c": {"en": "2nd", "ko": "둘째"}, "s1a": {"en": "1st", "ko": "첫째"}},
+          "labels": {"t1_1": "T1"}
+        }
       ]
     },
     {

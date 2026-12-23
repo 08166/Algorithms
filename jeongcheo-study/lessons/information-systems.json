@@ -37,10 +37,11 @@
     {"id": "t3", "label": {"en": "goods", "ko": "상품"}, "color": "orange"},
     {"id": "t4", "label": {"en": "record", "ko": "자료"}, "color": "orange"},
     {"id": "t5", "label": {"en": "request", "ko": "예약"}, "color": "orange"},
-    {"id": "t6", "label": {"en": "part", "ko": "조각"}, "color": "orange"},
     {"id": "t3_1", "label": {"en": "hire", "ko": "입사"}, "color": "orange"},
     {"id": "t3_2", "label": {"en": "wages", "ko": "급여 지급"}, "color": "green"},
-    {"id": "t3_3", "label": {"en": "shipment", "ko": "출고"}, "color": "blue"}
+    {"id": "t3_3", "label": {"en": "shipment", "ko": "출고"}, "color": "blue"},
+    {"id": "t7_1", "label": {"en": "part 1", "ko": "조각 1"}, "color": "orange"},
+    {"id": "t7_2", "label": {"en": "part 2", "ko": "조각 2"}, "color": "green"}
   ],
   "steps": [
     {
@@ -231,10 +232,11 @@
       "show": ["s7a", "s7b", "s7c"],
       "flows": [{"from": "s7a", "to": "s7b", "color": "blue"}, {"from": "s7a", "to": "s7c", "color": "blue"}],
       "frames": [
-        {"at": {"t6": ["s7a", 0]}, "notes": {"s7a": {"en": "split", "ko": "분할"}}},
-        {"at": {"t6": ["s7b", 0]}, "notes": {"s7b": {"en": "part 1", "ko": "1번 처리"}}},
-        {"at": {"t6": ["s7a", 0]}},
-        {"at": {"t6": ["s7c", 0]}, "notes": {"s7c": {"en": "part 2", "ko": "2번 처리"}}}
+        {"at": {"t7_1": ["s7a", -0.45], "t7_2": ["s7a", 0.45]}},
+        {
+          "at": {"t7_1": ["s7b", 0], "t7_2": ["s7c", 0]},
+          "notes": {"s7b": {"en": "part 1", "ko": "1번 처리"}, "s7c": {"en": "part 2", "ko": "2번 처리"}, "s7a": {"en": "split", "ko": "분할"}}
+        }
       ]
     }
   ],

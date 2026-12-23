@@ -29,10 +29,12 @@
     {"id": "n3_src", "label": "AVG ≥ 80?", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "score", "ko": "점수"}, "color": "orange"},
     {"id": "t2", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t3_1", "label": "90, 80", "color": "green"},
-    {"id": "t3_2", "label": "60, 80", "color": "red"}
+    {"id": "t3_2", "label": "60, 80", "color": "red"},
+    {"id": "t1_1", "label": "80, 90, 100", "color": "orange"},
+    {"id": "t2_1", "label": {"en": "C100 rows", "ko": "C100 행"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "C200 rows", "ko": "C200 행"}, "color": "green"}
   ],
   "steps": [
     {
@@ -54,9 +56,13 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "blue"}, {"from": "s1b", "to": "s1c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "3 rows", "ko": "3행"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "average", "ko": "평균"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "1 row", "ko": "1행"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "average", "ko": "평균"}}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "average", "ko": "평균"}, "s1c": {"en": "1 row", "ko": "1행"}, "s1a": {"en": "3 rows", "ko": "3행"}},
+          "labels": {"t1_1": "90"}
+        }
       ]
     },
     {
@@ -75,10 +81,12 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2a", "to": "s2c", "color": "blue"}],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "4 rows", "ko": "4행"}}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "AVG 85"}},
-        {"at": {"t2": ["s2a", 0]}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": "AVG 70"}}
+        {"at": {"t2_1": ["s2a", -0.45], "t2_2": ["s2a", 0.45]}},
+        {"at": {"t2_1": ["s2b", 0], "t2_2": ["s2a", 0.45]}, "notes": {"s2b": "AVG 85"}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0]},
+          "notes": {"s2b": "AVG 85", "s2c": "AVG 70", "s2a": {"en": "4 rows", "ko": "4행"}}
+        }
       ]
     },
     {

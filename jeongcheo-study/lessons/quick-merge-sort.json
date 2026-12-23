@@ -27,13 +27,15 @@
     {"id": "n5_src", "label": "5 3 8 1", "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "split", "ko": "분할"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "half", "ko": "절반"}, "color": "orange"},
     {"id": "t3", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "pivot 4", "ko": "피벗 4"}, "color": "green"},
     {"id": "t2_2", "label": {"en": "pivot 1", "ko": "피벗 1"}, "color": "red"},
     {"id": "t5_1", "label": {"en": "by pivot 5", "ko": "피벗 5로"}, "color": "red"},
-    {"id": "t5_2", "label": {"en": "in half", "ko": "절반으로"}, "color": "green"}
+    {"id": "t5_2", "label": {"en": "in half", "ko": "절반으로"}, "color": "green"},
+    {"id": "t1_1", "label": "3, 1", "color": "orange"},
+    {"id": "t1_2", "label": "8, 7", "color": "green"},
+    {"id": "t3_1", "label": "5 3", "color": "orange"},
+    {"id": "t3_2", "label": "4 1", "color": "green"}
   ],
   "steps": [
     {
@@ -52,10 +54,12 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "red"}, {"from": "s1a", "to": "s1c", "color": "red"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "standard", "ko": "기준"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "smaller", "ko": "작은 값"}}},
-        {"at": {"t1": ["s1a", 0]}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "larger", "ko": "큰 값"}}}
+        {"at": {"t1_1": ["s1a", -0.45], "t1_2": ["s1a", 0.45]}},
+        {"at": {"t1_1": ["s1c", 0], "t1_2": ["s1a", 0.45]}, "notes": {"s1c": {"en": "smaller", "ko": "작은 값"}}},
+        {
+          "at": {"t1_1": ["s1c", 0], "t1_2": ["s1b", 0]},
+          "notes": {"s1c": {"en": "smaller", "ko": "작은 값"}, "s1b": {"en": "larger", "ko": "큰 값"}, "s1a": {"en": "standard", "ko": "기준"}}
+        }
       ]
     },
     {
@@ -100,10 +104,11 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "split", "ko": "분할"}}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "half", "ko": "절반"}}},
-        {"at": {"t2": ["s3a", 0]}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "half", "ko": "절반"}}}
+        {"at": {"t3_1": ["s3a", -0.45], "t3_2": ["s3a", 0.45]}},
+        {
+          "at": {"t3_1": ["s3c", 0], "t3_2": ["s3b", 0]},
+          "notes": {"s3c": {"en": "half", "ko": "절반"}, "s3b": {"en": "half", "ko": "절반"}, "s3a": {"en": "split", "ko": "분할"}}
+        }
       ]
     },
     {

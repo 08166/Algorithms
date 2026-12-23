@@ -35,12 +35,12 @@
     {"id": "t1", "label": {"en": "block", "ko": "블록"}, "color": "orange"},
     {"id": "t2", "label": {"en": "run", "ko": "실행"}, "color": "orange"},
     {"id": "t3", "label": "7", "color": "orange"},
-    {"id": "t4", "label": "85", "color": "orange"},
     {"id": "t1_1", "label": "CALL", "color": "orange"},
     {"id": "t1_2", "label": "SELECT f(3)", "color": "green"},
     {"id": "t1_3", "label": "INSERT", "color": "blue"},
     {"id": "t6_1", "label": "CALL raise(10)", "color": "orange"},
-    {"id": "t6_2", "label": "SELECT tax(100)", "color": "green"}
+    {"id": "t6_2", "label": "SELECT tax(100)", "color": "green"},
+    {"id": "t5_1", "label": "85", "color": "orange"}
   ],
   "steps": [
     {
@@ -180,9 +180,9 @@
       "show": ["s5a", "s5b", "s5c"],
       "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5b", "to": "s5c", "color": "purple"}],
       "frames": [
-        {"at": {"t4": ["s5a", 0]}, "notes": {"s5a": "IN"}},
-        {"at": {"t4": ["s5b", 0]}, "notes": {"s5b": "s ≥ 60"}},
-        {"at": {"t4": ["s5c", 0]}, "notes": {"s5c": "RETURN"}}
+        {"at": {"t5_1": ["s5a", 0]}},
+        {"at": {"t5_1": ["s5b", 0]}, "notes": {"s5b": "s ≥ 60"}},
+        {"at": {"t5_1": ["s5c", 0]}, "notes": {"s5b": "s ≥ 60", "s5c": "RETURN", "s5a": "IN"}, "labels": {"t5_1": "P"}}
       ]
     },
     {

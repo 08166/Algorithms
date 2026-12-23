@@ -23,7 +23,6 @@
     {"id": "bt", "label": "btmp", "color": "red", "x": 2, "y": 4}
   ],
   "tokens": [
-    {"id": "c", "label": "cmd", "color": "purple"},
     {"id": "a", "label": "a.c", "color": "orange"},
     {"id": "b", "label": "a.c", "color": "orange"},
     {"id": "p1", "label": "101", "color": "red"},
@@ -32,7 +31,13 @@
     {"id": "bad", "label": "???", "color": "red"},
     {"id": "t7_1", "label": "cp a.txt /tmp", "color": "orange"},
     {"id": "t7_2", "label": "a.txt", "color": "green"},
-    {"id": "t7_3", "label": "ps", "color": "blue"}
+    {"id": "t7_3", "label": "ps", "color": "blue"},
+    {"id": "t1_1", "label": "a.c", "color": "green"},
+    {"id": "t1_2", "label": "ls /home", "color": "orange"},
+    {"id": "t1_3", "label": "a.c", "color": "green"},
+    {"id": "t4_1", "label": "a.c", "color": "green"},
+    {"id": "t4_2", "label": "chmod 754", "color": "orange"},
+    {"id": "t5_1", "label": "umask 022", "color": "orange"}
   ],
   "steps": [
     {
@@ -57,12 +62,17 @@
       "show": ["sh", "k", "home", "tmp", "ps"],
       "flows": [
         {"from": "sh", "to": "k", "color": "purple"},
-        {"from": "k", "to": "home", "color": "orange", "label": {"en": "read", "ko": "읽기"}}
+        {"from": "k", "to": "home", "color": "orange", "label": {"en": "read", "ko": "읽기"}},
+        {"from": "home", "to": "sh", "color": "purple"}
       ],
       "frames": [
-        {"at": {"a": ["home", 0], "c": ["sh", 0]}},
-        {"at": {"a": ["home", 0], "c": ["k", 0]}},
-        {"at": {"a": ["home", 0]}, "notes": {"home": "a.c"}}
+        {"at": {"t1_1": ["home", 0.8], "t1_2": ["sh", 0]}},
+        {"at": {"t1_1": ["home", 0.8], "t1_2": ["sh", 0]}},
+        {"at": {"t1_1": ["home", 0.8], "t1_2": ["k", 0], "t1_3": ["home", 0.8]}},
+        {
+          "at": {"t1_1": ["home", 0.8], "t1_2": ["home", 0], "t1_3": ["sh", 0]},
+          "notes": {"sh": {"en": "shows the list", "ko": "목록 표시"}}
+        }
       ]
     },
     {
@@ -142,9 +152,10 @@
       "show": ["sh", "k", "home", "tmp", "ps"],
       "flows": [{"from": "sh", "to": "k", "color": "purple"}, {"from": "k", "to": "home", "color": "orange", "label": "chmod"}],
       "frames": [
-        {"at": {"a": ["home", 0], "c": ["sh", 0]}},
-        {"at": {"a": ["home", 0], "c": ["k", 0]}},
-        {"at": {"a": ["home", 0]}, "notes": {"home": "rwx r-x r--"}}
+        {"at": {"t4_1": ["home", 0.9], "t4_2": ["sh", 0]}, "notes": {"home": "rwx r-x r--"}},
+        {"at": {"t4_1": ["home", 0.9], "t4_2": ["sh", 0]}, "notes": {"home": "rwx r-x r--"}},
+        {"at": {"t4_1": ["home", 0.9], "t4_2": ["k", 0]}, "notes": {"home": "rwx r-x r--"}},
+        {"at": {"t4_1": ["home", 0.9], "t4_2": ["home", 0]}, "notes": {"home": "rwx r-x r--"}}
       ]
     },
     {
@@ -166,9 +177,13 @@
       "show": ["sh", "k", "home", "tmp", "ps"],
       "flows": [{"from": "sh", "to": "k", "color": "purple"}, {"from": "k", "to": "tmp", "color": "orange", "label": "creat"}],
       "frames": [
-        {"at": {"c": ["sh", 0]}, "notes": {"sh": "umask 022"}},
-        {"at": {"c": ["k", 0]}, "notes": {"k": "666 − 022"}},
-        {"at": {"b": ["tmp", 0]}, "notes": {"tmp": "644 = rw-r--r--"}}
+        {"at": {"t5_1": ["sh", 0]}, "notes": {"sh": {"en": "new file", "ko": "새 파일"}}},
+        {"at": {"t5_1": ["k", 0]}, "notes": {"sh": {"en": "new file", "ko": "새 파일"}}, "labels": {"t5_1": "666 − 022"}},
+        {
+          "at": {"t5_1": ["tmp", 0]},
+          "notes": {"sh": {"en": "new file", "ko": "새 파일"}, "tmp": "rw-r--r--"},
+          "labels": {"t5_1": "644"}
+        }
       ]
     },
     {

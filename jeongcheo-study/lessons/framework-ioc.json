@@ -36,7 +36,9 @@
     {"id": "t1_1", "label": {"en": "login code", "ko": "로그인 코드"}, "color": "orange"},
     {"id": "t1_2", "label": "getUser()", "color": "green"},
     {"id": "t1_3", "label": {"en": "port 8080", "ko": "포트 8080"}, "color": "purple"},
-    {"id": "t1_4", "label": "MVC", "color": "blue"}
+    {"id": "t1_4", "label": "MVC", "color": "blue"},
+    {"id": "t3_1", "label": "pay( )", "color": "orange"},
+    {"id": "t3_2", "label": "pay( )", "color": "green"}
   ],
   "steps": [
     {
@@ -150,10 +152,12 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3a", "to": "s3c", "color": "blue"}],
       "frames": [
-        {"at": {"t1": ["s3a", 0]}},
-        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "card", "ko": "카드 결제"}}},
-        {"at": {"t1": ["s3a", 0]}},
-        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "transfer", "ko": "계좌 이체"}}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0]}, "notes": {"s3b": {"en": "card", "ko": "카드 결제"}}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {"s3b": {"en": "card", "ko": "카드 결제"}, "s3c": {"en": "transfer", "ko": "계좌 이체"}}
+        }
       ]
     },
     {

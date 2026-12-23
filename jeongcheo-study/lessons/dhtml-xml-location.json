@@ -35,7 +35,6 @@
     {"id": "n5_src", "label": "https://shop.com/cart/view?id=7", "color": "gray", "x": -2.0, "y": -1, "w": 5}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t2", "label": {"en": "browser", "ko": "브라우저"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "menu", "ko": "메뉴"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "hidden", "ko": "숨김"}, "color": "green"},
@@ -45,7 +44,10 @@
     {"id": "t5_1", "label": "https://...", "color": "orange"},
     {"id": "t5_2", "label": "shop.com", "color": "green"},
     {"id": "t5_3", "label": "/cart/view", "color": "blue"},
-    {"id": "t5_4", "label": "?id=7", "color": "purple"}
+    {"id": "t5_4", "label": "?id=7", "color": "purple"},
+    {"id": "t2_1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
+    {"id": "t3_1", "label": "Kim", "color": "orange"},
+    {"id": "t3_2", "label": "21", "color": "green"}
   ],
   "steps": [
     {
@@ -113,11 +115,19 @@
         {"from": "s2b", "to": "s2a", "color": "orange"}
       ],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "receive", "ko": "수신"}}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "run", "ko": "실행"}}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "result", "ko": "결과"}}},
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "page", "ko": "페이지"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": {"en": "receive", "ko": "수신"}}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2b": {"en": "receive", "ko": "수신"}, "s2c": {"en": "run", "ko": "실행"}},
+          "labels": {"t2_1": "HTML"}
+        },
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2c": {"en": "run", "ko": "실행"}}, "labels": {"t2_1": "HTML"}},
+        {
+          "at": {"t2_1": ["s2a", 0]},
+          "notes": {"s2c": {"en": "run", "ko": "실행"}, "s2a": {"en": "page", "ko": "페이지"}},
+          "labels": {"t2_1": "HTML"}
+        }
       ]
     },
     {
@@ -139,10 +149,9 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "purple"}, {"from": "s3a", "to": "s3c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": {"en": "root", "ko": "루트"}}},
-        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": "Kim"}},
-        {"at": {"t1": ["s3a", 0]}},
-        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": "21"}}
+        {"at": {"t3_1": ["s3a", -0.45], "t3_2": ["s3a", 0.45]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0.45]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]}, "notes": {"s3a": {"en": "root", "ko": "루트"}}}
       ]
     },
     {

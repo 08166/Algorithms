@@ -35,8 +35,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "words", "ko": "단어"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "count", "ko": "개수"}, "color": "orange"},
     {"id": "t4", "label": {"en": "job", "ko": "작업"}, "color": "orange"},
     {"id": "t5", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "file", "ko": "파일"}, "color": "orange"},
@@ -45,7 +43,9 @@
     {"id": "t6_1", "label": {"en": "MySQL rows", "ko": "MySQL 행"}, "color": "orange"},
     {"id": "t6_2", "label": "SELECT", "color": "green"},
     {"id": "t6_3", "label": "load → filter", "color": "blue"},
-    {"id": "t6_4", "label": {"en": "row 7?", "ko": "7번 행?"}, "color": "purple"}
+    {"id": "t6_4", "label": {"en": "row 7?", "ko": "7번 행?"}, "color": "purple"},
+    {"id": "t3_1", "label": "cat dog cat", "color": "orange"},
+    {"id": "t4_1", "label": {"en": "3 pairs", "ko": "3쌍"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -134,9 +134,13 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "purple"}],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "text", "ko": "글"}}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "split", "ko": "나눔"}}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": "(cat,1)(dog,1)(cat,1)"}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0]}, "notes": {"s3b": {"en": "split", "ko": "나눔"}}},
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3b": {"en": "split", "ko": "나눔"}, "s3c": "(cat,1)(dog,1)(cat,1)", "s3a": {"en": "text", "ko": "글"}},
+          "labels": {"t3_1": {"en": "3 pairs", "ko": "3쌍"}}
+        }
       ]
     },
     {
@@ -158,9 +162,13 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "green"}, {"from": "s4b", "to": "s4c", "color": "orange"}],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "3 pairs", "ko": "3쌍"}}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "group", "ko": "그룹화"}}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "cat 2, dog 1"}}
+        {"at": {"t4_1": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0]}, "notes": {"s4b": {"en": "group", "ko": "그룹화"}}},
+        {
+          "at": {"t4_1": ["s4c", 0]},
+          "notes": {"s4b": {"en": "group", "ko": "그룹화"}, "s4a": {"en": "3 pairs", "ko": "3쌍"}},
+          "labels": {"t4_1": "cat 2, dog 1"}
+        }
       ]
     },
     {

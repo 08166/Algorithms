@@ -38,7 +38,6 @@
     {"id": "n5_c", "label": "C", "color": "blue", "x": 2.4, "y": 6.4}
   ],
   "tokens": [
-    {"id": "t", "label": {"en": "result", "ko": "결과"}, "color": "orange"},
     {"id": "t1_1", "label": "x = -a * 2 > 5", "color": "orange"},
     {"id": "t3_1", "label": "\"Rust\"", "color": "orange"},
     {"id": "t3_2", "label": "\"Rust\"", "color": "red"},
@@ -47,7 +46,12 @@
     {"id": "t5_1", "label": ">>>", "color": "orange"},
     {"id": "t5_2", "label": "instanceof", "color": "orange"},
     {"id": "t5_3", "label": "sizeof", "color": "blue"},
-    {"id": "t5_4", "label": "*p, &x", "color": "blue"}
+    {"id": "t5_4", "label": "*p, &x", "color": "blue"},
+    {"id": "t2_1", "label": "-8", "color": "orange"},
+    {"id": "t2_2", "label": "-8", "color": "green"},
+    {"id": "t6_1", "label": "4", "color": "orange"},
+    {"id": "t6_2", "label": "true", "color": "green"},
+    {"id": "t6_3", "label": "true", "color": "blue"}
   ],
   "steps": [
     {
@@ -128,9 +132,17 @@
       "show": ["h0", "h1", "h2"],
       "flows": [{"from": "h0", "to": "h1", "color": "green"}, {"from": "h0", "to": "h2", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["h0", 0]}},
-        {"at": {"t": ["h1", 0]}, "notes": {"h1": "-4"}},
-        {"at": {"t": ["h2", 0]}, "notes": {"h2": "2147483644"}}
+        {"at": {"t2_1": ["h0", 0], "t2_2": ["h0", 0]}},
+        {
+          "at": {"t2_1": ["h1", 0], "t2_2": ["h0", 0]},
+          "notes": {"h1": {"en": "filled with 1", "ko": "빈자리에 1"}},
+          "labels": {"t2_1": "-4"}
+        },
+        {
+          "at": {"t2_1": ["h1", 0], "t2_2": ["h2", 0]},
+          "notes": {"h1": {"en": "filled with 1", "ko": "빈자리에 1"}, "h2": {"en": "filled with 0", "ko": "빈자리에 0"}},
+          "labels": {"t2_1": "-4", "t2_2": "2147483644"}
+        }
       ]
     },
     {
@@ -247,14 +259,26 @@
         {"from": "e1", "to": "e2", "color": "blue"},
         {"from": "e2", "to": "e3", "color": "blue"},
         {"from": "e3", "to": "e4", "color": "orange"},
-        {"from": "e4", "to": "e5", "color": "green"}
+        {"from": "e4", "to": "e5", "color": "green"},
+        {"from": "e3", "to": "e5", "color": "green"}
       ],
       "frames": [
-        {"at": {"t": ["e1", 0]}, "notes": {"e1": "4"}},
-        {"at": {"t": ["e2", 0]}, "notes": {"e2": "9"}},
-        {"at": {"t": ["e3", 0]}, "notes": {"e3": "true"}},
-        {"at": {"t": ["e4", 0]}, "notes": {"e4": "true"}},
-        {"at": {"t": ["e5", 0]}, "notes": {"e5": "true"}}
+        {"at": {"t6_1": ["e1", 0], "t6_2": ["e4", 0], "t6_3": ["e3", 0]}, "notes": {"e1": "2 * 2"}},
+        {
+          "at": {"t6_1": ["e2", 0], "t6_2": ["e4", 0], "t6_3": ["e3", 0]},
+          "notes": {"e1": "2 * 2", "e2": "5 + 4", "e4": "2 != 0"},
+          "labels": {"t6_1": "9"}
+        },
+        {
+          "at": {"t6_1": ["e3", 0], "t6_2": ["e5", 0], "t6_3": ["e3", 0]},
+          "notes": {"e1": "2 * 2", "e2": "5 + 4", "e4": "2 != 0"},
+          "labels": {"t6_1": "true"}
+        },
+        {
+          "at": {"t6_1": ["e3", 0], "t6_2": ["e5", 0], "t6_3": ["e5", 0]},
+          "notes": {"e1": "2 * 2", "e2": "5 + 4", "e4": "2 != 0", "e5": "true && true"},
+          "labels": {"t6_1": "true"}
+        }
       ]
     }
   ],

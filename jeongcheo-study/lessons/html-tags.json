@@ -38,7 +38,6 @@
     {"id": "n4_front", "label": {"en": "Browser", "ko": "브라우저"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
     {"id": "t2", "label": {"en": "cell", "ko": "셀"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "milk", "ko": "우유"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "milk", "ko": "우유"}, "color": "green"},
@@ -54,7 +53,9 @@
     {"id": "t4_1", "label": "cat.png", "color": "orange"},
     {"id": "t4_2", "label": {"en": "click Seoul", "ko": "서울 클릭"}, "color": "green"},
     {"id": "t4_3", "label": "movie.mp4", "color": "blue"},
-    {"id": "t4_4", "label": "app.class", "color": "red"}
+    {"id": "t4_4", "label": "app.class", "color": "red"},
+    {"id": "t5_1", "label": {"en": "click", "ko": "클릭"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "click", "ko": "클릭"}, "color": "green"}
   ],
   "steps": [
     {
@@ -253,10 +254,12 @@
       "show": ["s5a", "s5b", "s5c"],
       "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5a", "to": "s5c", "color": "blue"}],
       "frames": [
-        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "click", "ko": "클릭"}}},
-        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "same tab", "ko": "현재 창"}}},
-        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "click", "ko": "클릭"}}},
-        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "new tab", "ko": "새 창"}}}
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5a", 0]}},
+        {"at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0]}, "notes": {"s5b": {"en": "same tab", "ko": "현재 창"}}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0]},
+          "notes": {"s5b": {"en": "same tab", "ko": "현재 창"}, "s5c": {"en": "new tab", "ko": "새 창"}, "s5a": {"en": "click", "ko": "클릭"}}
+        }
       ]
     },
     {

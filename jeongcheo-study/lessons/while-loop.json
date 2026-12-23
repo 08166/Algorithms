@@ -38,10 +38,13 @@
   "tokens": [
     {"id": "t1", "label": "i", "color": "orange"},
     {"id": "t2", "label": {"en": "flow", "ko": "흐름"}, "color": "orange"},
-    {"id": "t3", "label": "num", "color": "orange"},
     {"id": "t7_1", "label": "i = 1, 2, 3", "color": "orange"},
     {"id": "t7_2", "label": {"en": "false", "ko": "거짓"}, "color": "red"},
-    {"id": "t7_3", "label": {"en": "no check yet", "ko": "검사 전"}, "color": "purple"}
+    {"id": "t7_3", "label": {"en": "no check yet", "ko": "검사 전"}, "color": "purple"},
+    {"id": "t1_1", "label": "i = 1", "color": "orange"},
+    {"id": "t4_1", "label": "3", "color": "orange"},
+    {"id": "t4_2", "label": "0", "color": "red"},
+    {"id": "t5_1", "label": "i = 5", "color": "orange"}
   ],
   "steps": [
     {
@@ -67,11 +70,23 @@
         {"from": "s1c", "to": "s1b", "color": "green"}
       ],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "1: true", "ko": "1: 참"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "print 1", "ko": "1 출력"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "2: true", "ko": "2: 참"}}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "print 2", "ko": "2 출력"}}}
+        {"at": {"t1_1": ["s1a", 0]}},
+        {"at": {"t1_1": ["s1b", 0]}, "notes": {"s1b": {"en": "1: true", "ko": "1: 참"}}},
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "1: true", "ko": "1: 참"}, "s1c": {"en": "prints 1, then i++", "ko": "1 출력 뒤 i++"}},
+          "labels": {"t1_1": "i = 2"}
+        },
+        {
+          "at": {"t1_1": ["s1b", 0]},
+          "notes": {"s1b": {"en": "2: true", "ko": "2: 참"}, "s1c": {"en": "prints 1, then i++", "ko": "1 출력 뒤 i++"}},
+          "labels": {"t1_1": "i = 2"}
+        },
+        {
+          "at": {"t1_1": ["s1c", 0]},
+          "notes": {"s1b": {"en": "2: true", "ko": "2: 참"}, "s1c": {"en": "prints 2, then i++", "ko": "2 출력 뒤 i++"}},
+          "labels": {"t1_1": "i = 3"}
+        }
       ]
     },
     {
@@ -151,12 +166,16 @@
         {"from": "s4b", "to": "s4d", "color": "orange"}
       ],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "3"}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "true", "ko": "참"}}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": "3"}},
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": "0"}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "false", "ko": "거짓"}}},
-        {"at": {"t3": ["s4d", 0]}}
+        {"at": {"t4_1": ["s4a", -0.45], "t4_2": ["s4a", 0.45]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4a", 0.45]}, "notes": {"s4b": {"en": "not 0: true", "ko": "0이 아님: 참"}}},
+        {
+          "at": {"t4_1": ["s4c", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4b": {"en": "0: false", "ko": "0: 거짓"}, "s4c": {"en": "prints 3", "ko": "3 출력"}}
+        },
+        {
+          "at": {"t4_2": ["s4d", 0]},
+          "notes": {"s4b": {"en": "0: false", "ko": "0: 거짓"}, "s4c": {"en": "prints 3", "ko": "3 출력"}, "s4a": "0"}
+        }
       ]
     },
     {
@@ -182,9 +201,22 @@
         {"from": "s5b", "to": "s5c", "color": "orange"}
       ],
       "frames": [
-        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "print 5", "ko": "5 출력"}}},
-        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "6: false", "ko": "6: 거짓"}}},
-        {"at": {"t1": ["s5c", 0]}}
+        {},
+        {
+          "at": {"t5_1": ["s5a", 0]},
+          "notes": {"s5a": {"en": "prints 5, then i++", "ko": "5 출력 뒤 i++"}},
+          "labels": {"t5_1": "i = 6"}
+        },
+        {
+          "at": {"t5_1": ["s5b", 0]},
+          "notes": {"s5a": {"en": "prints 5, then i++", "ko": "5 출력 뒤 i++"}, "s5b": {"en": "6 <= 5: false", "ko": "6 <= 5: 거짓"}},
+          "labels": {"t5_1": "i = 6"}
+        },
+        {
+          "at": {"t5_1": ["s5c", 0]},
+          "notes": {"s5a": {"en": "prints 5, then i++", "ko": "5 출력 뒤 i++"}, "s5b": {"en": "6 <= 5: false", "ko": "6 <= 5: 거짓"}},
+          "labels": {"t5_1": "i = 6"}
+        }
       ]
     },
     {

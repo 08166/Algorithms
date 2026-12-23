@@ -29,7 +29,6 @@
     {"id": "n5_src", "label": {"en": "Find 300", "ko": "300 찾기"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": "900", "color": "orange"},
     {"id": "t1_1", "label": {"en": "start", "ko": "시작"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "go on", "ko": "이어서"}, "color": "green"},
     {"id": "t1_3", "label": {"en": "not needed", "ko": "안 읽음"}, "color": "gray"},
@@ -37,7 +36,9 @@
     {"id": "t3_2", "label": "100", "color": "green"},
     {"id": "t3_3", "label": "900", "color": "blue"},
     {"id": "t5_1", "label": {"en": "index", "ko": "인덱스"}, "color": "orange"},
-    {"id": "t5_2", "label": {"en": "index", "ko": "인덱스"}, "color": "green"}
+    {"id": "t5_2", "label": {"en": "index", "ko": "인덱스"}, "color": "green"},
+    {"id": "t2_1", "label": "900", "color": "orange"},
+    {"id": "t4_1", "label": "900", "color": "orange"}
   ],
   "steps": [
     {
@@ -84,9 +85,12 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "search", "ko": "검색"}}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": "700-3"}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "found", "ko": "찾음"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": "700-3"}, "labels": {"t2_1": {"en": "page 3", "ko": "3페이지"}}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2b": "700-3", "s2c": {"en": "found", "ko": "찾음"}, "s2a": {"en": "search", "ko": "검색"}}
+        }
       ]
     },
     {
@@ -149,9 +153,9 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s4a", 0]}, "notes": {"s4a": "600-02"}},
-        {"at": {"t1": ["s4b", 0]}, "notes": {"s4b": "900: 3-2"}},
-        {"at": {"t1": ["s4c", 0]}, "notes": {"s4c": {"en": "2nd row", "ko": "두 번째 행"}}}
+        {"at": {"t4_1": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0]}, "notes": {"s4b": "900: 3-2"}, "labels": {"t4_1": "3-2"}},
+        {"at": {"t4_1": ["s4c", 0]}, "notes": {"s4b": "900: 3-2", "s4c": {"en": "2nd row", "ko": "두 번째 행"}, "s4a": "600-02"}}
       ]
     },
     {

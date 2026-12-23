@@ -48,7 +48,8 @@
     {"id": "t6_1", "label": "110 & 001", "color": "orange"},
     {"id": "t6_2", "label": {"en": "true && true", "ko": "참 && 참"}, "color": "orange"},
     {"id": "t6_3", "label": "110 | 001", "color": "orange"},
-    {"id": "t6_4", "label": {"en": "true || true", "ko": "참 || 참"}, "color": "orange"}
+    {"id": "t6_4", "label": {"en": "true || true", "ko": "참 || 참"}, "color": "orange"},
+    {"id": "t3_1", "label": "0…1100", "color": "orange"}
   ],
   "steps": [
     {
@@ -134,9 +135,13 @@
       "show": ["n0", "n1", "n2"],
       "flows": [{"from": "n0", "to": "n1", "color": "blue"}, {"from": "n1", "to": "n2", "color": "orange"}],
       "frames": [
-        {"at": {"t": ["n0", 0]}},
-        {"at": {"t": ["n1", 0]}, "notes": {"n1": {"en": "flipped", "ko": "반전"}}},
-        {"at": {"t": ["n2", 0]}, "notes": {"n2": "-12 - 1"}}
+        {"at": {"t3_1": ["n0", 0]}, "notes": {"n0": "12"}},
+        {"at": {"t3_1": ["n1", 0]}, "notes": {"n0": "12", "n1": {"en": "flipped", "ko": "반전"}}, "labels": {"t3_1": "1…0011"}},
+        {
+          "at": {"t3_1": ["n2", 0]},
+          "notes": {"n0": "12", "n1": {"en": "flipped", "ko": "반전"}, "n2": "-12 - 1"},
+          "labels": {"t3_1": "-13"}
+        }
       ]
     },
     {

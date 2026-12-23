@@ -38,14 +38,15 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "request", "ko": "요청"}, "color": "orange"},
-    {"id": "t2", "label": "SQL", "color": "orange"},
-    {"id": "t3", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
     {"id": "t4", "label": {"en": "message", "ko": "메시지"}, "color": "orange"},
     {"id": "t3_1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
     {"id": "t5_1", "label": "SELECT", "color": "orange"},
     {"id": "t5_2", "label": "SELECT", "color": "green"},
     {"id": "t5_3", "label": "SELECT", "color": "blue"},
-    {"id": "t5_4", "label": "SELECT", "color": "purple"}
+    {"id": "t5_4", "label": "SELECT", "color": "purple"},
+    {"id": "t4_1", "label": "SQL", "color": "orange"},
+    {"id": "t4_2", "label": "SQL", "color": "green"},
+    {"id": "t6_1", "label": "add(1, 2)", "color": "orange"}
   ],
   "steps": [
     {
@@ -149,11 +150,21 @@
         {"from": "s4b", "to": "s4d", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t2": ["s4a", 0]}, "notes": {"s4a": "SQL"}},
-        {"at": {"t2": ["s4b", 0]}, "notes": {"s4b": {"en": "driver", "ko": "드라이버"}}},
-        {"at": {"t2": ["s4c", 0]}, "notes": {"s4c": {"en": "result", "ko": "결과"}}},
-        {"at": {"t2": ["s4b", 0]}},
-        {"at": {"t2": ["s4d", 0]}, "notes": {"s4d": {"en": "result", "ko": "결과"}}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4a", 0]}, "notes": {"s4b": {"en": "driver", "ko": "드라이버"}}},
+        {
+          "at": {"t4_1": ["s4c", 0], "t4_2": ["s4b", 0]},
+          "notes": {"s4b": {"en": "driver", "ko": "드라이버"}, "s4c": {"en": "result", "ko": "결과"}}
+        },
+        {
+          "at": {"t4_1": ["s4c", 0], "t4_2": ["s4d", 0]},
+          "notes": {
+            "s4b": {"en": "driver", "ko": "드라이버"},
+            "s4c": {"en": "result", "ko": "결과"},
+            "s4d": {"en": "result", "ko": "결과"},
+            "s4a": "SQL"
+          }
+        }
       ]
     },
     {
@@ -241,11 +252,23 @@
         {"from": "s6b", "to": "s6a", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": "add(1, 2)"}},
-        {"at": {"t3": ["s6b", 0]}},
-        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "run", "ko": "실행"}}},
-        {"at": {"t3": ["s6b", 0]}},
-        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": "3"}}
+        {"at": {"t6_1": ["s6a", 0]}, "notes": {"s6a": {"en": "looks like a local call", "ko": "내 함수처럼 호출"}}},
+        {"at": {"t6_1": ["s6b", 0]}, "notes": {"s6a": {"en": "looks like a local call", "ko": "내 함수처럼 호출"}}},
+        {
+          "at": {"t6_1": ["s6c", 0]},
+          "notes": {"s6a": {"en": "looks like a local call", "ko": "내 함수처럼 호출"}, "s6c": {"en": "run", "ko": "실행"}},
+          "labels": {"t6_1": "3"}
+        },
+        {
+          "at": {"t6_1": ["s6b", 0]},
+          "notes": {"s6a": {"en": "looks like a local call", "ko": "내 함수처럼 호출"}, "s6c": {"en": "run", "ko": "실행"}},
+          "labels": {"t6_1": "3"}
+        },
+        {
+          "at": {"t6_1": ["s6a", 0]},
+          "notes": {"s6a": {"en": "looks like a local call", "ko": "내 함수처럼 호출"}, "s6c": {"en": "run", "ko": "실행"}},
+          "labels": {"t6_1": "3"}
+        }
       ]
     },
     {

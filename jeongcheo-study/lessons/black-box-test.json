@@ -29,13 +29,27 @@
     {"id": "cp", "label": {"en": "Compare", "ko": "비교"}, "color": "purple", "x": 1.5, "y": 3.5},
     {"id": "wh", "label": {"en": "White box", "ko": "화이트박스"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "bl", "label": {"en": "Black box", "ko": "블랙박스"}, "color": "gray", "x": 2.4, "y": 1.8},
-    {"id": "n7_src", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": -1.2}
+    {"id": "n7_src", "label": {"en": "Module", "ko": "모듈"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n2_src", "label": {"en": "Test values", "ko": "시험할 값"}, "color": "gray", "x": 0.0, "y": -1.2},
+    {"id": "n3_src", "label": {"en": "Test values", "ko": "시험할 값"}, "color": "gray", "x": 0.2, "y": -1}
   ],
   "tokens": [
     {"id": "t", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "r", "label": {"en": "result", "ko": "결과"}, "color": "green"},
     {"id": "t7_1", "label": "x = 5", "color": "orange"},
-    {"id": "t7_2", "label": "x = 5", "color": "green"}
+    {"id": "t7_2", "label": "x = 5", "color": "green"},
+    {"id": "t2_1", "label": "-3", "color": "red"},
+    {"id": "t2_2", "label": "5", "color": "green"},
+    {"id": "t2_3", "label": "20", "color": "red"},
+    {"id": "t3_1", "label": "0", "color": "red"},
+    {"id": "t3_2", "label": "1", "color": "green"},
+    {"id": "t3_3", "label": "10", "color": "green"},
+    {"id": "t3_4", "label": "11", "color": "red"},
+    {"id": "t4_1", "label": {"en": "true", "ko": "참"}, "color": "orange"},
+    {"id": "t4_2", "label": {"en": "true", "ko": "참"}, "color": "green"},
+    {"id": "t4_3", "label": {"en": "true", "ko": "참"}, "color": "purple"},
+    {"id": "t6_1", "label": {"en": "100 won", "ko": "100원"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "100 won", "ko": "100원"}, "color": "green"}
   ],
   "steps": [
     {
@@ -78,11 +92,26 @@
       ],
       "key": {"en": "One representative value from each group", "ko": "그룹마다 대표값 하나"},
       "metrics": {"in": "-3, 5, 20", "key": {"en": "Group", "ko": "그룹"}},
-      "show": ["lo", "ok", "hi"],
+      "show": ["lo", "ok", "hi", "n2_src"],
+      "flows": [
+        {"from": "n2_src", "to": "lo", "color": "red"},
+        {"from": "n2_src", "to": "ok", "color": "green"},
+        {"from": "n2_src", "to": "hi", "color": "red"}
+      ],
       "frames": [
-        {"at": {"t": ["lo", 0]}, "notes": {"lo": {"en": "-3: reject", "ko": "-3: 거부"}}},
-        {"at": {"t": ["ok", 0]}, "notes": {"ok": {"en": "5: accept", "ko": "5: 허용"}}},
-        {"at": {"t": ["hi", 0]}, "notes": {"hi": {"en": "20: reject", "ko": "20: 거부"}}}
+        {"at": {"t2_1": ["n2_src", -0.75], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]}},
+        {
+          "at": {"t2_1": ["lo", 0], "t2_2": ["n2_src", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"lo": {"en": "rejected", "ko": "거부"}}
+        },
+        {
+          "at": {"t2_1": ["lo", 0], "t2_2": ["ok", 0], "t2_3": ["n2_src", 0.75]},
+          "notes": {"lo": {"en": "rejected", "ko": "거부"}, "ok": {"en": "accepted", "ko": "허용"}}
+        },
+        {
+          "at": {"t2_1": ["lo", 0], "t2_2": ["ok", 0], "t2_3": ["hi", 0]},
+          "notes": {"lo": {"en": "rejected", "ko": "거부"}, "ok": {"en": "accepted", "ko": "허용"}, "hi": {"en": "rejected", "ko": "거부"}}
+        }
       ]
     },
     {
@@ -101,12 +130,36 @@
       ],
       "key": {"en": "The edge and just outside it", "ko": "경계와 그 바로 바깥"},
       "metrics": {"in": "0, 1, 10, 11", "key": {"en": "Edge", "ko": "경계"}},
-      "show": ["v0", "v1", "v2", "v3"],
+      "show": ["v0", "v1", "v2", "v3", "n3_src"],
+      "flows": [
+        {"from": "n3_src", "to": "v0", "color": "red"},
+        {"from": "n3_src", "to": "v1", "color": "green"},
+        {"from": "n3_src", "to": "v2", "color": "green"},
+        {"from": "n3_src", "to": "v3", "color": "red"}
+      ],
       "frames": [
-        {"at": {"t": ["v0", 0]}, "notes": {"v0": {"en": "reject", "ko": "거부"}}},
-        {"at": {"t": ["v1", 0]}, "notes": {"v1": {"en": "accept", "ko": "허용"}}},
-        {"at": {"t": ["v2", 0]}, "notes": {"v2": {"en": "accept", "ko": "허용"}}},
-        {"at": {"t": ["v3", 0]}, "notes": {"v3": {"en": "reject", "ko": "거부"}}}
+        {"at": {"t3_1": ["n3_src", -1.12], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]}},
+        {
+          "at": {"t3_1": ["v0", 0], "t3_2": ["n3_src", -0.38], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"v0": {"en": "reject", "ko": "거부"}}
+        },
+        {
+          "at": {"t3_1": ["v0", 0], "t3_2": ["v1", 0], "t3_3": ["n3_src", 0.38], "t3_4": ["n3_src", 1.12]},
+          "notes": {"v0": {"en": "reject", "ko": "거부"}, "v1": {"en": "accept", "ko": "허용"}}
+        },
+        {
+          "at": {"t3_1": ["v0", 0], "t3_2": ["v1", 0], "t3_3": ["v2", 0], "t3_4": ["n3_src", 1.12]},
+          "notes": {"v0": {"en": "reject", "ko": "거부"}, "v1": {"en": "accept", "ko": "허용"}, "v2": {"en": "accept", "ko": "허용"}}
+        },
+        {
+          "at": {"t3_1": ["v0", 0], "t3_2": ["v1", 0], "t3_3": ["v2", 0], "t3_4": ["v3", 0]},
+          "notes": {
+            "v0": {"en": "reject", "ko": "거부"},
+            "v1": {"en": "accept", "ko": "허용"},
+            "v2": {"en": "accept", "ko": "허용"},
+            "v3": {"en": "reject", "ko": "거부"}
+          }
+        }
       ]
     },
     {
@@ -132,10 +185,11 @@
         {"from": "c3", "to": "ef", "color": "blue"}
       ],
       "frames": [
-        {"notes": {"c1": {"en": "true", "ko": "참"}}},
-        {"notes": {"c1": {"en": "true", "ko": "참"}, "c2": {"en": "true", "ko": "참"}}},
-        {"notes": {"c1": {"en": "true", "ko": "참"}, "c2": {"en": "true", "ko": "참"}, "c3": {"en": "true", "ko": "참"}}},
-        {"at": {"r": ["ef", 0]}, "notes": {"ef": {"en": "effect", "ko": "효과"}}}
+        {"at": {"t4_1": ["c1", 0], "t4_2": ["c2", 0], "t4_3": ["c3", 0]}},
+        {
+          "at": {"t4_1": ["ef", 0], "t4_2": ["ef", 0], "t4_3": ["ef", 0]},
+          "notes": {"ef": {"en": "all three true", "ko": "셋 모두 참"}}
+        }
       ]
     },
     {
@@ -178,8 +232,8 @@
       "show": ["ov", "nv", "cp"],
       "flows": [{"from": "ov", "to": "cp", "color": "gray"}, {"from": "nv", "to": "cp", "color": "blue"}],
       "frames": [
-        {"notes": {"ov": {"en": "pay 100", "ko": "100원 결제"}, "nv": {"en": "pay 100", "ko": "100원 결제"}}},
-        {"at": {"r": ["cp", 0]}, "notes": {"cp": {"en": "same?", "ko": "같은가"}}}
+        {"at": {"t6_1": ["ov", 0], "t6_2": ["nv", 0]}},
+        {"at": {"t6_1": ["cp", 0], "t6_2": ["cp", 0]}, "notes": {"cp": {"en": "same result", "ko": "결과가 같음"}}}
       ]
     },
     {

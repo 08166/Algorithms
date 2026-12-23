@@ -46,7 +46,6 @@
   ],
   "tokens": [
     {"id": "t", "label": {"en": "call", "ko": "호출"}, "color": "orange"},
-    {"id": "r", "label": {"en": "return", "ko": "반환"}, "color": "green"},
     {"id": "t1_1", "label": "3", "color": "orange"},
     {"id": "t4_1", "label": "n = 4", "color": "orange"},
     {"id": "t4_2", "label": "n = 3", "color": "orange"},
@@ -58,7 +57,8 @@
     {"id": "t8_2", "label": "f(3)", "color": "orange"},
     {"id": "t8_3", "label": "f(2)", "color": "orange"},
     {"id": "t8_4", "label": "f(1)", "color": "orange"},
-    {"id": "t8_5", "label": "i = 1", "color": "green"}
+    {"id": "t8_5", "label": "i = 1", "color": "green"},
+    {"id": "t3_1", "label": "1", "color": "orange"}
   ],
   "steps": [
     {
@@ -151,10 +151,10 @@
         {"from": "c2", "to": "c1", "color": "green"}
       ],
       "frames": [
-        {"at": {"r": ["c4", 0]}, "notes": {"c4": "1"}},
-        {"at": {"r": ["c3", 0]}, "notes": {"c3": "2"}},
-        {"at": {"r": ["c2", 0]}, "notes": {"c2": "6"}},
-        {"at": {"r": ["c1", 0]}, "notes": {"c1": "24"}}
+        {"at": {"t3_1": ["c4", 0]}},
+        {"at": {"t3_1": ["c3", 0]}, "notes": {"c3": "2 * 1"}, "labels": {"t3_1": "2"}},
+        {"at": {"t3_1": ["c2", 0]}, "notes": {"c3": "2 * 1", "c2": "3 * 2"}, "labels": {"t3_1": "6"}},
+        {"at": {"t3_1": ["c1", 0]}, "notes": {"c3": "2 * 1", "c2": "3 * 2", "c1": "4 * 6", "c4": "1"}, "labels": {"t3_1": "24"}}
       ]
     },
     {

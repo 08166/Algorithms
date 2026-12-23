@@ -31,13 +31,13 @@
   ],
   "tokens": [
     {"id": "t1", "label": "50", "color": "orange"},
-    {"id": "t2", "label": "A", "color": "orange"},
-    {"id": "t3", "label": {"en": "rows", "ko": "행"}, "color": "orange"},
     {"id": "t4", "label": {"en": "level", "ko": "수준"}, "color": "orange"},
     {"id": "t4_1", "label": {"en": "read", "ko": "읽기"}, "color": "red"},
     {"id": "t4_2", "label": {"en": "read", "ko": "읽기"}, "color": "green"},
     {"id": "t5_1", "label": {"en": "new row added", "ko": "새 행 추가"}, "color": "red"},
-    {"id": "t5_2", "label": {"en": "new row added", "ko": "새 행 추가"}, "color": "green"}
+    {"id": "t5_2", "label": {"en": "new row added", "ko": "새 행 추가"}, "color": "green"},
+    {"id": "t2_1", "label": "A = 100", "color": "orange"},
+    {"id": "t3_1", "label": {"en": "2 rows", "ko": "2행"}, "color": "orange"}
   ],
   "steps": [
     {
@@ -74,9 +74,13 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "red"}],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": "100"}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": "COMMIT"}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": "50"}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": "COMMIT"}, "labels": {"t2_1": "A = 50"}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2b": "COMMIT", "s2c": {"en": "not 100 any more", "ko": "이제 100이 아님"}},
+          "labels": {"t2_1": "A = 50"}
+        }
       ]
     },
     {
@@ -95,9 +99,13 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "red"}],
       "frames": [
-        {"at": {"t3": ["s3a", 0]}, "notes": {"s3a": {"en": "2 rows", "ko": "2행"}}},
-        {"at": {"t3": ["s3b", 0]}, "notes": {"s3b": "COMMIT"}},
-        {"at": {"t3": ["s3c", 0]}, "notes": {"s3c": {"en": "3 rows", "ko": "3행"}}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0]}, "notes": {"s3b": "COMMIT"}, "labels": {"t3_1": {"en": "3 rows", "ko": "3행"}}},
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3b": "COMMIT", "s3c": {"en": "one more row", "ko": "없던 한 행"}},
+          "labels": {"t3_1": {"en": "3 rows", "ko": "3행"}}
+        }
       ]
     },
     {

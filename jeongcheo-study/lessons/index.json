@@ -34,16 +34,17 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "search", "ko": "검색"}, "color": "orange"},
-    {"id": "t2", "label": "2081533", "color": "orange"},
     {"id": "t3", "label": {"en": "ID", "ko": "학번"}, "color": "orange"},
-    {"id": "t4", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t4_1", "label": {"en": "No. = 2701", "ko": "학번 = 2701"}, "color": "green"},
     {"id": "t4_2", "label": "10 ~ 20", "color": "blue"},
     {"id": "t4_3", "label": "10 ~ 20", "color": "red"},
     {"id": "t5_1", "label": "2701?", "color": "orange"},
     {"id": "t5_2", "label": {"en": "1,000,000 rows", "ko": "1,000,000행"}, "color": "green"},
     {"id": "t5_3", "label": "ORDER BY", "color": "blue"},
-    {"id": "t5_4", "label": {"en": "2701 again", "ko": "또 2701"}, "color": "red"}
+    {"id": "t5_4", "label": {"en": "2701 again", "ko": "또 2701"}, "color": "red"},
+    {"id": "t2_1", "label": "2081533", "color": "orange"},
+    {"id": "t6_1", "label": {"en": "row", "ko": "행"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "key", "ko": "키"}, "color": "green"}
   ],
   "steps": [
     {
@@ -91,9 +92,13 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
       "frames": [
-        {"at": {"t2": ["s2a", 0]}, "notes": {"s2a": {"en": "key", "ko": "키"}}},
-        {"at": {"t2": ["s2b", 0]}, "notes": {"s2b": {"en": "address 500", "ko": "주소 500"}}},
-        {"at": {"t2": ["s2c", 0]}, "notes": {"s2c": {"en": "row found", "ko": "행 찾음"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "labels": {"t2_1": {"en": "address 500", "ko": "주소 500"}}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2c": {"en": "row found", "ko": "행 찾음"}, "s2a": {"en": "key", "ko": "키"}},
+          "labels": {"t2_1": {"en": "address 500", "ko": "주소 500"}}
+        }
       ]
     },
     {
@@ -241,10 +246,12 @@
       "show": ["s6a", "s6b", "s6c"],
       "flows": [{"from": "s6a", "to": "s6b", "color": "blue"}, {"from": "s6a", "to": "s6c", "color": "blue"}],
       "frames": [
-        {"at": {"t4": ["s6a", 0]}, "notes": {"s6a": {"en": "1 row", "ko": "1행"}}},
-        {"at": {"t4": ["s6b", 0]}, "notes": {"s6b": {"en": "stored", "ko": "저장"}}},
-        {"at": {"t4": ["s6a", 0]}},
-        {"at": {"t4": ["s6c", 0]}, "notes": {"s6c": {"en": "updated too", "ko": "함께 갱신"}}}
+        {"at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45]}},
+        {"at": {"t6_1": ["s6b", 0], "t6_2": ["s6a", 0.45]}, "notes": {"s6b": {"en": "stored", "ko": "저장"}}},
+        {
+          "at": {"t6_1": ["s6b", 0], "t6_2": ["s6c", 0]},
+          "notes": {"s6b": {"en": "stored", "ko": "저장"}, "s6c": {"en": "updated too", "ko": "함께 갱신"}, "s6a": {"en": "1 row", "ko": "1행"}}
+        }
       ]
     }
   ],

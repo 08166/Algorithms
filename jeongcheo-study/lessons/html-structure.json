@@ -35,7 +35,6 @@
     {"id": "n5_front", "label": {"en": "On the screen", "ko": "화면"}, "color": "gray", "x": -5.2, "y": 5, "w": 12.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "read", "ko": "해석"}, "color": "orange"},
     {"id": "t1_1", "label": "<p>Hello</p>", "color": "orange"},
     {"id": "t3_1", "label": {"en": "page", "ko": "페이지"}, "color": "orange"},
     {"id": "t3_2", "label": {"en": "page", "ko": "페이지"}, "color": "red"},
@@ -48,7 +47,9 @@
     {"id": "t5_2", "label": "A, B", "color": "green"},
     {"id": "t5_3", "label": {"en": "line", "ko": "선"}, "color": "gray"},
     {"id": "t5_4", "label": {"en": "menu", "ko": "메뉴"}, "color": "blue"},
-    {"id": "t5_5", "label": {"en": "text", "ko": "글"}, "color": "purple"}
+    {"id": "t5_5", "label": {"en": "text", "ko": "글"}, "color": "purple"},
+    {"id": "t2_1", "label": {"en": "title", "ko": "제목"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "content", "ko": "본문"}, "color": "green"}
   ],
   "steps": [
     {
@@ -108,10 +109,12 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "purple"}, {"from": "s2a", "to": "s2c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "document", "ko": "문서"}}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "information", "ko": "정보"}}},
-        {"at": {"t1": ["s2a", 0]}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "screen", "ko": "화면"}}}
+        {"at": {"t2_1": ["s2a", -0.45], "t2_2": ["s2a", 0.45]}},
+        {"at": {"t2_1": ["s2b", 0], "t2_2": ["s2a", 0.45]}, "notes": {"s2b": {"en": "information", "ko": "정보"}}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0]},
+          "notes": {"s2b": {"en": "information", "ko": "정보"}, "s2c": {"en": "screen", "ko": "화면"}, "s2a": {"en": "document", "ko": "문서"}}
+        }
       ]
     },
     {

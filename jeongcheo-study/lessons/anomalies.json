@@ -32,13 +32,14 @@
   "tokens": [
     {"id": "t1", "label": "700", "color": "orange"},
     {"id": "t2", "label": "C413", "color": "orange"},
-    {"id": "t3", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "2nd year", "ko": "2학년"}, "color": "red"},
     {"id": "t1_2", "label": {"en": "2nd year", "ko": "2학년"}, "color": "red"},
     {"id": "t1_3", "label": {"en": "2nd year", "ko": "2학년"}, "color": "red"},
     {"id": "t4_1", "label": {"en": "3rd year", "ko": "3학년"}, "color": "orange"},
     {"id": "t4_2", "label": {"en": "3rd year", "ko": "3학년"}, "color": "orange"},
-    {"id": "t4_3", "label": {"en": "missed", "ko": "빠뜨림"}, "color": "red"}
+    {"id": "t4_3", "label": {"en": "missed", "ko": "빠뜨림"}, "color": "red"},
+    {"id": "t5_1", "label": {"en": "grade", "ko": "성적"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "year", "ko": "학년"}, "color": "green"}
   ],
   "steps": [
     {
@@ -184,10 +185,16 @@
       "show": ["s5a", "s5b", "s5c"],
       "flows": [{"from": "s5a", "to": "s5b", "color": "red"}, {"from": "s5a", "to": "s5c", "color": "red"}],
       "frames": [
-        {"at": {"t3": ["s5a", 0]}, "notes": {"s5a": {"en": "split", "ko": "분해"}}},
-        {"at": {"t3": ["s5b", 0]}, "notes": {"s5b": {"en": "ID, course, grade", "ko": "학번, 과목, 성적"}}},
-        {"at": {"t3": ["s5a", 0]}},
-        {"at": {"t3": ["s5c", 0]}, "notes": {"s5c": {"en": "ID, year", "ko": "학번, 학년"}}}
+        {"at": {"t5_1": ["s5a", -0.45], "t5_2": ["s5a", 0.45]}},
+        {"at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0.45]}, "notes": {"s5b": {"en": "ID, course, grade", "ko": "학번, 과목, 성적"}}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0]},
+          "notes": {
+            "s5b": {"en": "ID, course, grade", "ko": "학번, 과목, 성적"},
+            "s5c": {"en": "ID, year", "ko": "학번, 학년"},
+            "s5a": {"en": "split", "ko": "분해"}
+          }
+        }
       ]
     }
   ],

@@ -34,7 +34,6 @@
     {"id": "n5_back", "label": {"en": "Text color", "ko": "글자 색"}, "color": "gray", "x": -5.2, "y": -1, "w": 12.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "style", "ko": "스타일"}, "color": "orange"},
     {"id": "t2_1", "label": "p", "color": "orange"},
     {"id": "t2_2", "label": "color: red", "color": "red"},
     {"id": "t3_1", "label": {"en": "all 5", "ko": "5개 전부"}, "color": "orange"},
@@ -45,7 +44,12 @@
     {"id": "t5_2", "label": {"en": "green", "ko": "초록"}, "color": "green"},
     {"id": "t5_3", "label": {"en": "blue", "ko": "파랑"}, "color": "blue"},
     {"id": "t5_4", "label": {"en": "purple", "ko": "보라"}, "color": "purple"},
-    {"id": "t5_5", "label": {"en": "red", "ko": "빨강"}, "color": "red"}
+    {"id": "t5_5", "label": {"en": "red", "ko": "빨강"}, "color": "red"},
+    {"id": "t4_1", "label": "h1", "color": "orange"},
+    {"id": "t4_2", "label": "h2", "color": "green"},
+    {"id": "t4_3", "label": "p", "color": "purple"},
+    {"id": "t1_1", "label": {"en": "style", "ko": "스타일"}, "color": "orange"},
+    {"id": "t1_2", "label": {"en": "style", "ko": "스타일"}, "color": "green"}
   ],
   "steps": [
     {
@@ -67,10 +71,11 @@
       "show": ["s1a", "s1b", "s1c"],
       "flows": [{"from": "s1a", "to": "s1b", "color": "green"}, {"from": "s1a", "to": "s1c", "color": "green"}],
       "frames": [
-        {"at": {"t1": ["s1a", 0]}, "notes": {"s1a": {"en": "edit once", "ko": "한 번 수정"}}},
-        {"at": {"t1": ["s1b", 0]}, "notes": {"s1b": {"en": "applied", "ko": "적용"}}},
-        {"at": {"t1": ["s1a", 0]}},
-        {"at": {"t1": ["s1c", 0]}, "notes": {"s1c": {"en": "applied", "ko": "적용"}}}
+        {"at": {"t1_1": ["s1a", 0], "t1_2": ["s1a", 0]}},
+        {
+          "at": {"t1_1": ["s1b", 0], "t1_2": ["s1c", 0]},
+          "notes": {"s1b": {"en": "applied", "ko": "적용"}, "s1c": {"en": "applied", "ko": "적용"}, "s1a": {"en": "edit once", "ko": "한 번 수정"}}
+        }
       ]
     },
     {
@@ -182,13 +187,16 @@
       "flows": [
         {"from": "s4a", "to": "s4b", "color": "blue"},
         {"from": "s4b", "to": "s4c", "color": "blue"},
-        {"from": "s4c", "to": "s4d", "color": "blue"}
+        {"from": "s4c", "to": "s4d", "color": "blue"},
+        {"from": "s4a", "to": "s4d", "color": "green"},
+        {"from": "s4b", "to": "s4d", "color": "green"}
       ],
       "frames": [
-        {"at": {"t1": ["s4a", 0]}},
-        {"at": {"t1": ["s4b", 0]}},
-        {"at": {"t1": ["s4c", 0]}},
-        {"at": {"t1": ["s4d", 0]}, "notes": {"s4d": {"en": "all three", "ko": "셋 모두"}}}
+        {"at": {"t4_1": ["s4a", 0], "t4_2": ["s4b", 0], "t4_3": ["s4c", 0]}},
+        {
+          "at": {"t4_1": ["s4d", -0.75], "t4_2": ["s4d", 0], "t4_3": ["s4d", 0.75]},
+          "notes": {"s4d": {"en": "all three", "ko": "셋 모두"}}
+        }
       ]
     },
     {

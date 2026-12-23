@@ -29,7 +29,6 @@
     {"id": "n4_src", "label": {"en": "city = Seoul?", "ko": "도시 = 서울?"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": {"en": "data", "ko": "데이터"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "Kim, 25", "ko": "김, 25"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "Lee, #cat", "ko": "이, #고양이"}, "color": "green"},
     {"id": "t1_3", "label": {"en": "Park, a map", "ko": "박, 지도"}, "color": "blue"},
@@ -39,7 +38,10 @@
     {"id": "t3_4", "label": {"en": "friends", "ko": "친구 관계"}, "color": "purple"},
     {"id": "t4_1", "label": {"en": "first match", "ko": "첫 번째"}, "color": "green"},
     {"id": "t4_2", "label": {"en": "not reached", "ko": "여기까지 안 감"}, "color": "gray"},
-    {"id": "t4_3", "label": {"en": "Busan", "ko": "부산"}, "color": "red"}
+    {"id": "t4_3", "label": {"en": "Busan", "ko": "부산"}, "color": "red"},
+    {"id": "t2_1", "label": {"en": "part 1", "ko": "조각 1"}, "color": "orange"},
+    {"id": "t2_2", "label": {"en": "part 2", "ko": "조각 2"}, "color": "green"},
+    {"id": "t2_3", "label": {"en": "part 3", "ko": "조각 3"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -110,12 +112,16 @@
         {"from": "s2a", "to": "s2d", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": {"en": "large", "ko": "대용량"}}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "part", "ko": "일부"}}},
-        {"at": {"t1": ["s2a", 0]}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "part", "ko": "일부"}}},
-        {"at": {"t1": ["s2a", 0]}},
-        {"at": {"t1": ["s2d", 0]}, "notes": {"s2d": {"en": "added", "ko": "추가"}}}
+        {"at": {"t2_1": ["s2a", -0.75], "t2_2": ["s2a", 0], "t2_3": ["s2a", 0.75]}},
+        {
+          "at": {"t2_1": ["s2b", 0], "t2_2": ["s2c", 0], "t2_3": ["s2d", 0]},
+          "notes": {
+            "s2b": {"en": "part", "ko": "일부"},
+            "s2c": {"en": "part", "ko": "일부"},
+            "s2d": {"en": "added", "ko": "추가"},
+            "s2a": {"en": "large", "ko": "대용량"}
+          }
+        }
       ]
     },
     {

@@ -40,7 +40,6 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "structure", "ko": "구조"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "change", "ko": "변경"}, "color": "orange"},
     {"id": "t3", "label": {"en": "permission", "ko": "권한"}, "color": "orange"},
     {"id": "t4", "label": "kim", "color": "orange"},
     {"id": "t2_1", "label": "CREATE", "color": "orange"},
@@ -53,7 +52,9 @@
     {"id": "t4_1", "label": {"en": "stranger", "ko": "권한 없음"}, "color": "red"},
     {"id": "t4_2", "label": {"en": "age: −5", "ko": "나이: −5"}, "color": "green"},
     {"id": "t4_3", "label": {"en": "power cut", "ko": "정전"}, "color": "blue"},
-    {"id": "t4_4", "label": {"en": "2 at once", "ko": "동시에 2명"}, "color": "purple"}
+    {"id": "t4_4", "label": {"en": "2 at once", "ko": "동시에 2명"}, "color": "purple"},
+    {"id": "t5_1", "label": "70", "color": "orange"},
+    {"id": "t5_2", "label": "70", "color": "red"}
   ],
   "steps": [
     {
@@ -234,10 +235,13 @@
       "show": ["s5a", "s5b", "s5c"],
       "flows": [{"from": "s5a", "to": "s5b", "color": "blue"}, {"from": "s5a", "to": "s5c", "color": "blue"}],
       "frames": [
-        {"at": {"t2": ["s5a", 0]}, "notes": {"s5a": "100 → 70"}},
-        {"at": {"t2": ["s5b", 0]}, "notes": {"s5b": {"en": "70 kept", "ko": "70 확정"}}},
-        {"at": {"t2": ["s5a", 0]}},
-        {"at": {"t2": ["s5c", 0]}, "notes": {"s5c": {"en": "100 again", "ko": "100으로 복원"}}}
+        {"at": {"t5_1": ["s5a", 0], "t5_2": ["s5a", 0]}, "notes": {"s5a": "100 → 70"}},
+        {"at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0]}, "notes": {"s5a": "100 → 70", "s5b": {"en": "stays 70", "ko": "70으로 확정"}}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0]},
+          "notes": {"s5a": "100 → 70", "s5b": {"en": "stays 70", "ko": "70으로 확정"}, "s5c": {"en": "back to 100", "ko": "100으로 복원"}},
+          "labels": {"t5_2": "100"}
+        }
       ]
     },
     {

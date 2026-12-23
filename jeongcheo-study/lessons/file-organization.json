@@ -35,10 +35,11 @@
   "tokens": [
     {"id": "t1", "label": {"en": "read", "ko": "읽기"}, "color": "orange"},
     {"id": "t2", "label": "1003", "color": "orange"},
-    {"id": "t3", "label": {"en": "search", "ko": "검색"}, "color": "orange"},
     {"id": "t1_1", "label": "500", "color": "red"},
     {"id": "t1_2", "label": "500", "color": "green"},
-    {"id": "t1_3", "label": "500", "color": "blue"}
+    {"id": "t1_3", "label": "500", "color": "blue"},
+    {"id": "t6_1", "label": {"en": "Minsu Kim", "ko": "김민수"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "Seoul", "ko": "서울"}, "color": "green"}
   ],
   "steps": [
     {
@@ -209,10 +210,12 @@
         {"from": "s6d", "to": "s6a", "color": "purple"}
       ],
       "frames": [
-        {"at": {"t3": ["s6b", 0]}, "notes": {"s6b": {"en": "Kim", "ko": "김민수"}}},
-        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "row 3", "ko": "3행"}}},
-        {"at": {"t3": ["s6c", 0]}, "notes": {"s6c": {"en": "Seoul", "ko": "서울"}}},
-        {"at": {"t3": ["s6a", 0]}, "notes": {"s6a": {"en": "row 3", "ko": "3행"}}}
+        {"at": {"t6_1": ["s6b", 0], "t6_2": ["s6c", 0]}},
+        {"at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6c", 0]}, "notes": {"s6a": {"en": "row 3", "ko": "3행"}}},
+        {
+          "at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45]},
+          "notes": {"s6a": {"en": "row 3", "ko": "3행"}, "s6b": {"en": "Kim", "ko": "김민수"}, "s6c": {"en": "Seoul", "ko": "서울"}}
+        }
       ]
     }
   ],

@@ -30,14 +30,15 @@
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "address", "ko": "주소"}, "color": "orange"},
-    {"id": "t2", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "e-mail", "ko": "이메일"}, "color": "orange"},
     {"id": "t2_2", "label": {"en": "default 1", "ko": "기본값 1"}, "color": "green"},
     {"id": "t2_3", "label": {"en": "grade", "ko": "학년"}, "color": "red"},
     {"id": "t5_1", "label": "2703", "color": "orange"},
     {"id": "t5_2", "label": {"en": "all rows", "ko": "모든 행"}, "color": "green"},
-    {"id": "t5_3", "label": {"en": "whole table", "ko": "테이블 전체"}, "color": "red"}
+    {"id": "t5_3", "label": {"en": "whole table", "ko": "테이블 전체"}, "color": "red"},
+    {"id": "t4_1", "label": {"en": "1,000 rows", "ko": "1,000행"}, "color": "orange"},
+    {"id": "t3_1", "label": {"en": "delete", "ko": "삭제"}, "color": "orange"},
+    {"id": "t3_2", "label": {"en": "delete", "ko": "삭제"}, "color": "green"}
   ],
   "steps": [
     {
@@ -120,10 +121,16 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "red"}, {"from": "s3a", "to": "s3c", "color": "red"}],
       "frames": [
-        {"at": {"t2": ["s3a", 0]}, "notes": {"s3a": {"en": "student", "ko": "학생"}}},
-        {"at": {"t2": ["s3b", 0]}, "notes": {"s3b": {"en": "all deleted", "ko": "연쇄 삭제"}}},
-        {"at": {"t2": ["s3a", 0]}},
-        {"at": {"t2": ["s3c", 0]}, "notes": {"s3c": {"en": "refused", "ko": "거부"}}}
+        {"at": {"t3_1": ["s3a", 0], "t3_2": ["s3a", 0]}},
+        {"at": {"t3_1": ["s3b", 0], "t3_2": ["s3a", 0]}, "notes": {"s3b": {"en": "all deleted", "ko": "연쇄 삭제"}}},
+        {
+          "at": {"t3_1": ["s3b", 0], "t3_2": ["s3c", 0]},
+          "notes": {
+            "s3b": {"en": "all deleted", "ko": "연쇄 삭제"},
+            "s3c": {"en": "refused", "ko": "거부"},
+            "s3a": {"en": "student", "ko": "학생"}
+          }
+        }
       ]
     },
     {
@@ -145,9 +152,13 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "blue"}, {"from": "s4b", "to": "s4c", "color": "red"}],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "1,000 rows", "ko": "1,000행"}}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "all at once", "ko": "한 번에"}}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "0 rows", "ko": "0행"}}}
+        {"at": {"t4_1": ["s4a", 0]}},
+        {"at": {"t4_1": ["s4b", 0]}, "notes": {"s4b": {"en": "all at once", "ko": "한 번에"}}},
+        {
+          "at": {"t4_1": ["s4c", 0]},
+          "notes": {"s4b": {"en": "all at once", "ko": "한 번에"}, "s4a": {"en": "1,000 rows", "ko": "1,000행"}},
+          "labels": {"t4_1": {"en": "0 rows", "ko": "0행"}}
+        }
       ]
     },
     {

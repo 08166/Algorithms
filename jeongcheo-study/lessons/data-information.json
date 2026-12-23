@@ -32,13 +32,14 @@
     {"id": "n1_src", "label": {"en": "Real world", "ko": "현실 세계"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],
   "tokens": [
-    {"id": "t1", "label": "85", "color": "orange"},
     {"id": "t2", "label": {"en": "data", "ko": "자료"}, "color": "orange"},
     {"id": "t3", "label": {"en": "rule", "ko": "규칙"}, "color": "orange"},
     {"id": "t4", "label": {"en": "value", "ko": "값"}, "color": "orange"},
     {"id": "t1_1", "label": {"en": "exam score", "ko": "시험 점수"}, "color": "orange"},
     {"id": "t1_2", "label": {"en": "subject", "ko": "과목"}, "color": "green"},
-    {"id": "t1_3", "label": {"en": "person", "ko": "사람"}, "color": "blue"}
+    {"id": "t1_3", "label": {"en": "person", "ko": "사람"}, "color": "blue"},
+    {"id": "t2_1", "label": "85", "color": "orange"},
+    {"id": "t3_1", "label": "85", "color": "orange"}
   ],
   "steps": [
     {
@@ -95,9 +96,13 @@
       "show": ["s2a", "s2b", "s2c"],
       "flows": [{"from": "s2a", "to": "s2b", "color": "blue"}, {"from": "s2b", "to": "s2c", "color": "purple"}],
       "frames": [
-        {"at": {"t1": ["s2a", 0]}, "notes": {"s2a": "85"}},
-        {"at": {"t1": ["s2b", 0]}, "notes": {"s2b": {"en": "link", "ko": "연결, 계산"}}},
-        {"at": {"t1": ["s2c", 0]}, "notes": {"s2c": {"en": "score 85", "ko": "시험 85점"}}}
+        {"at": {"t2_1": ["s2a", 0]}},
+        {"at": {"t2_1": ["s2b", 0]}, "notes": {"s2b": {"en": "link", "ko": "연결, 계산"}}},
+        {
+          "at": {"t2_1": ["s2c", 0]},
+          "notes": {"s2b": {"en": "link", "ko": "연결, 계산"}, "s2c": {"en": "score 85", "ko": "시험 85점"}, "s2a": "85"},
+          "labels": {"t2_1": {"en": "Score 85", "ko": "시험 85점"}}
+        }
       ]
     },
     {
@@ -116,9 +121,17 @@
       "show": ["s3a", "s3b", "s3c"],
       "flows": [{"from": "s3a", "to": "s3b", "color": "blue"}, {"from": "s3b", "to": "s3c", "color": "green"}],
       "frames": [
-        {"at": {"t1": ["s3a", 0]}, "notes": {"s3a": "85"}},
-        {"at": {"t1": ["s3b", 0]}, "notes": {"s3b": {"en": "score 85", "ko": "시험 85점"}}},
-        {"at": {"t1": ["s3c", 0]}, "notes": {"s3c": {"en": "pass", "ko": "합격"}}}
+        {"at": {"t3_1": ["s3a", 0]}},
+        {
+          "at": {"t3_1": ["s3b", 0]},
+          "notes": {"s3b": {"en": "score 85", "ko": "시험 85점"}},
+          "labels": {"t3_1": {"en": "Score 85", "ko": "시험 85점"}}
+        },
+        {
+          "at": {"t3_1": ["s3c", 0]},
+          "notes": {"s3b": {"en": "score 85", "ko": "시험 85점"}, "s3c": {"en": "80 or more passes", "ko": "80점 이상이면 합격"}, "s3a": "85"},
+          "labels": {"t3_1": {"en": "Pass", "ko": "합격"}}
+        }
       ]
     },
     {

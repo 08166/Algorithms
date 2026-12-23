@@ -40,11 +40,13 @@
     {"id": "t2", "label": "03-15", "color": "orange"},
     {"id": "t3", "label": {"en": "Japan", "ko": "일본"}, "color": "orange"},
     {"id": "t4", "label": "17", "color": "orange"},
-    {"id": "t5", "label": {"en": "row", "ko": "행"}, "color": "orange"},
     {"id": "t6_1", "label": {"en": "one breaks", "ko": "하나 고장"}, "color": "green"},
     {"id": "t6_2", "label": {"en": "4 disks", "ko": "디스크 4개"}, "color": "green"},
     {"id": "t6_3", "label": {"en": "two tables", "ko": "두 테이블"}, "color": "red"},
-    {"id": "t6_4", "label": {"en": "split table", "ko": "테이블 분할"}, "color": "blue"}
+    {"id": "t6_4", "label": {"en": "split table", "ko": "테이블 분할"}, "color": "blue"},
+    {"id": "t5_1", "label": {"en": "row 1", "ko": "행 1"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "row 2", "ko": "행 2"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "row 3", "ko": "행 3"}, "color": "purple"}
   ],
   "steps": [
     {
@@ -184,12 +186,21 @@
         {"from": "s5a", "to": "s5d", "color": "blue"}
       ],
       "frames": [
-        {"at": {"t5": ["s5a", 0]}, "notes": {"s5a": {"en": "row 1", "ko": "1행"}}},
-        {"at": {"t5": ["s5b", 0]}, "notes": {"s5b": {"en": "row 1", "ko": "1행"}}},
-        {"at": {"t5": ["s5a", 0]}, "notes": {"s5a": {"en": "row 2", "ko": "2행"}}},
-        {"at": {"t5": ["s5c", 0]}, "notes": {"s5c": {"en": "row 2", "ko": "2행"}}},
-        {"at": {"t5": ["s5a", 0]}, "notes": {"s5a": {"en": "row 3", "ko": "3행"}}},
-        {"at": {"t5": ["s5d", 0]}, "notes": {"s5d": {"en": "row 3", "ko": "3행"}}}
+        {"at": {"t5_1": ["s5a", -0.75], "t5_2": ["s5a", 0], "t5_3": ["s5a", 0.75]}},
+        {"at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0], "t5_3": ["s5a", 0.75]}, "notes": {"s5b": {"en": "row 1", "ko": "1행"}}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0], "t5_3": ["s5a", 0.75]},
+          "notes": {"s5b": {"en": "row 1", "ko": "1행"}, "s5c": {"en": "row 2", "ko": "2행"}}
+        },
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0], "t5_3": ["s5d", 0]},
+          "notes": {
+            "s5b": {"en": "row 1", "ko": "1행"},
+            "s5c": {"en": "row 2", "ko": "2행"},
+            "s5d": {"en": "row 3", "ko": "3행"},
+            "s5a": {"en": "row 3", "ko": "3행"}
+          }
+        }
       ]
     },
     {

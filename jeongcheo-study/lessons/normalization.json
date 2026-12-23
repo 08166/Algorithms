@@ -40,11 +40,17 @@
   "tokens": [
     {"id": "t1", "label": {"en": "split", "ko": "분해"}, "color": "orange"},
     {"id": "t2", "label": {"en": "table", "ko": "테이블"}, "color": "orange"},
-    {"id": "t3", "label": {"en": "split", "ko": "분리"}, "color": "orange"},
     {"id": "t2_1", "label": {"en": "one copy", "ko": "한 번만 저장"}, "color": "green"},
     {"id": "t2_2", "label": {"en": "new item", "ko": "새 항목"}, "color": "green"},
     {"id": "t2_3", "label": {"en": "name + score", "ko": "이름 + 점수"}, "color": "red"},
-    {"id": "t2_4", "label": {"en": "look up", "ko": "조회"}, "color": "red"}
+    {"id": "t2_4", "label": {"en": "look up", "ko": "조회"}, "color": "red"},
+    {"id": "t4_1", "label": "DB", "color": "orange"},
+    {"id": "t4_2", "label": {"en": "OS", "ko": "운영체제"}, "color": "green"},
+    {"id": "t5_1", "label": {"en": "name", "ko": "이름"}, "color": "orange"},
+    {"id": "t5_2", "label": {"en": "title", "ko": "과목명"}, "color": "green"},
+    {"id": "t5_3", "label": {"en": "key", "ko": "키"}, "color": "purple"},
+    {"id": "t6_1", "label": {"en": "name", "ko": "이름"}, "color": "orange"},
+    {"id": "t6_2", "label": {"en": "office", "ko": "사무실"}, "color": "green"}
   ],
   "steps": [
     {
@@ -182,10 +188,12 @@
       "show": ["s4a", "s4b", "s4c"],
       "flows": [{"from": "s4a", "to": "s4b", "color": "red"}, {"from": "s4a", "to": "s4c", "color": "red"}],
       "frames": [
-        {"at": {"t3": ["s4a", 0]}, "notes": {"s4a": {"en": "two values", "ko": "값 2개"}}},
-        {"at": {"t3": ["s4b", 0]}, "notes": {"s4b": {"en": "one", "ko": "값 1개"}}},
-        {"at": {"t3": ["s4a", 0]}},
-        {"at": {"t3": ["s4c", 0]}, "notes": {"s4c": {"en": "one", "ko": "값 1개"}}}
+        {"at": {"t4_1": ["s4a", -0.45], "t4_2": ["s4a", 0.45]}},
+        {"at": {"t4_1": ["s4b", 0], "t4_2": ["s4a", 0.45]}, "notes": {"s4b": {"en": "one", "ko": "값 1개"}}},
+        {
+          "at": {"t4_1": ["s4b", 0], "t4_2": ["s4c", 0]},
+          "notes": {"s4b": {"en": "one", "ko": "값 1개"}, "s4c": {"en": "one", "ko": "값 1개"}, "s4a": {"en": "two values", "ko": "값 2개"}}
+        }
       ]
     },
     {
@@ -211,12 +219,24 @@
         {"from": "s5a", "to": "s5d", "color": "red"}
       ],
       "frames": [
-        {"at": {"t1": ["s5a", 0]}, "notes": {"s5a": {"en": "partial", "ko": "부분 종속"}}},
-        {"at": {"t1": ["s5b", 0]}, "notes": {"s5b": {"en": "ID, name", "ko": "학번, 이름"}}},
-        {"at": {"t1": ["s5a", 0]}},
-        {"at": {"t1": ["s5c", 0]}, "notes": {"s5c": {"en": "code, course", "ko": "코드, 과목명"}}},
-        {"at": {"t1": ["s5a", 0]}},
-        {"at": {"t1": ["s5d", 0]}, "notes": {"s5d": {"en": "ID, code", "ko": "학번, 코드"}}}
+        {"at": {"t5_1": ["s5a", -0.75], "t5_2": ["s5a", 0], "t5_3": ["s5a", 0.75]}},
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5a", 0], "t5_3": ["s5a", 0.75]},
+          "notes": {"s5b": {"en": "ID, name", "ko": "학번, 이름"}}
+        },
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0], "t5_3": ["s5a", 0.75]},
+          "notes": {"s5b": {"en": "ID, name", "ko": "학번, 이름"}, "s5c": {"en": "code, course", "ko": "코드, 과목명"}}
+        },
+        {
+          "at": {"t5_1": ["s5b", 0], "t5_2": ["s5c", 0], "t5_3": ["s5d", 0]},
+          "notes": {
+            "s5b": {"en": "ID, name", "ko": "학번, 이름"},
+            "s5c": {"en": "code, course", "ko": "코드, 과목명"},
+            "s5d": {"en": "ID, code", "ko": "학번, 코드"},
+            "s5a": {"en": "partial", "ko": "부분 종속"}
+          }
+        }
       ]
     },
     {
@@ -238,10 +258,16 @@
       "show": ["s6a", "s6b", "s6c"],
       "flows": [{"from": "s6a", "to": "s6b", "color": "red"}, {"from": "s6a", "to": "s6c", "color": "red"}],
       "frames": [
-        {"at": {"t1": ["s6a", 0]}, "notes": {"s6a": {"en": "ID, dept, office", "ko": "학번, 학과, 사무실"}}},
-        {"at": {"t1": ["s6b", 0]}, "notes": {"s6b": {"en": "ID, name, dept", "ko": "학번, 이름, 학과"}}},
-        {"at": {"t1": ["s6a", 0]}},
-        {"at": {"t1": ["s6c", 0]}, "notes": {"s6c": {"en": "dept, office", "ko": "학과, 사무실"}}}
+        {"at": {"t6_1": ["s6a", -0.45], "t6_2": ["s6a", 0.45]}},
+        {"at": {"t6_1": ["s6b", 0], "t6_2": ["s6a", 0.45]}, "notes": {"s6b": {"en": "ID, name, dept", "ko": "학번, 이름, 학과"}}},
+        {
+          "at": {"t6_1": ["s6b", 0], "t6_2": ["s6c", 0]},
+          "notes": {
+            "s6b": {"en": "ID, name, dept", "ko": "학번, 이름, 학과"},
+            "s6c": {"en": "dept, office", "ko": "학과, 사무실"},
+            "s6a": {"en": "ID, dept, office", "ko": "학번, 학과, 사무실"}
+          }
+        }
       ]
     },
     {
