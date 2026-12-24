@@ -1,6 +1,7 @@
 {
   "id": "denormalization",
   "title": {"en": "Denormalization", "ko": "반정규화"},
+  "term": {"en": "", "ko": "Denormalization"},
   "subtitle": {"en": "Allow duplication for speed", "ko": "속도를 위해 중복을 허용한다"},
   "learn": [
     {"en": "Concept of denormalization", "ko": "반정규화의 개념"},
@@ -56,7 +57,7 @@
       "body": [
         {
           "en": "A fully normalized database may need many joins to show one screen.",
-          "ko": "정규화를 충실히 하면 화면 하나를 보여 주는 데 조인이 많이 필요할 수 있다."
+          "ko": "정규화(Normalization)를 충실히 하면 화면 하나를 보여 주는 데 조인이 많이 필요할 수 있다."
         },
         {
           "en": "Denormalization intentionally allows duplication or merges tables to improve performance.",
@@ -133,7 +134,7 @@
       "body": [
         {
           "en": "Vertical split :: divides a table by columns. Only the columns used often are separated, and both tables keep the primary key",
-          "ko": "수직 분할 :: 열을 기준으로 나눈다. 자주 쓰는 열만 따로 떼어 내며, 두 테이블 모두 기본키를 가진다"
+          "ko": "수직 분할 :: 열을 기준으로 나눈다. 자주 쓰는 열만 따로 떼어 내며, 두 테이블 모두 기본키(PK)를 가진다"
         },
         {
           "en": "Horizontal split :: divides a table by rows. There is a table for each range, for example each month",

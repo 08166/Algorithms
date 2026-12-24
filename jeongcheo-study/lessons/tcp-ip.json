@@ -320,7 +320,10 @@
       "kind": "recap",
       "title": {"en": "TCP vs. UDP", "ko": "TCP와 UDP의 비교"},
       "body": [
-        {"en": "TCP :: connection-oriented, reliable, ordered byte stream.", "ko": "TCP :: 연결 지향, 신뢰성 보장, 순서가 유지되는 바이트 스트림."},
+        {
+          "en": "TCP :: connection-oriented, reliable, ordered byte stream.",
+          "ko": "TCP :: 연결 지향(Connection-oriented), 신뢰성 보장, 순서가 유지되는 바이트 스트림."
+        },
         {"en": "UDP :: connectionless, unreliable, message-oriented.", "ko": "UDP :: 비연결, 신뢰성 미보장, 메시지 단위 전송"},
         {"en": "Link :: HDLC, PPP.", "ko": "링크 :: HDLC, PPP."},
         {"en": "Internet :: IP, ICMP, IGMP, ARP, RARP.", "ko": "인터넷 :: IP, ICMP, IGMP, ARP, RARP."},

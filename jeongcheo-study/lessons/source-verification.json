@@ -43,7 +43,7 @@
       "body": [
         {
           "en": "They find and remove defects and security weaknesses. A static test tool checks without running, and a dynamic test tool checks while running.",
-          "ko": "소프트웨어의 결함과 보안 취약점을 찾아 제거하는 도구이다. 정적 테스트 도구는 실행하지 않고, 동적 테스트 도구는 실행하면서 점검한다."
+          "ko": "소프트웨어의 결함과 보안 취약점(Vulnerability)을 찾아 제거하는 도구이다. 정적 테스트 도구는 실행하지 않고, 동적 테스트 도구는 실행하면서 점검한다."
         },
         {
           "en": "The static check comes first, on the source code, and the dynamic check follows on the running application.",
@@ -125,7 +125,7 @@
         },
         {
           "en": "Tests of commands, functions, and screens, and specific tests such as unit test, automation, and coverage belong here.",
-          "ko": "명령, 기능, 화면을 보는 테스트와 단위 테스트, 자동화, 커버리지 같은 특정 테스트가 여기에 속한다."
+          "ko": "명령, 기능, 화면을 보는 테스트와 단위 테스트(Unit Test), 자동화, 커버리지 같은 특정 테스트가 여기에 속한다."
         }
       ],
       "key": {"en": "Checks what was not tested", "ko": "테스트하지 않은 부분까지 확인"},
@@ -153,11 +153,11 @@
       "body": [
         {
           "en": "Static: inspects source code, compares patterns, at the development stage, and gives results by source line.",
-          "ko": "정적 분석은 프로그램 소스코드를 기준 패턴과 비교하고, 개발 시점에 하며, 소스 라인별로 결과가 나온다."
+          "ko": "정적 분석(Static Analysis)은 프로그램 소스코드를 기준 패턴과 비교하고, 개발 시점에 하며, 소스 라인별로 결과가 나온다."
         },
         {
           "en": "Dynamic: inspects the real application, checks changes in HTTP messages, at the operation stage, and gives results by request and response.",
-          "ko": "동적 분석은 실제 애플리케이션의 HTTP 메시지 변화를 점검하고, 운영 시점에 하며, 요청과 응답별로 결과가 나온다."
+          "ko": "동적 분석(Dynamic Analysis)은 실제 애플리케이션의 HTTP 메시지 변화를 점검하고, 운영 시점에 하며, 요청과 응답별로 결과가 나온다."
         }
       ],
       "key": {"en": "By line / by request", "ko": "라인별 결과 / 요청별 결과"},

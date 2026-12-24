@@ -173,7 +173,7 @@
       "body": [
         {
           "en": "A high-level module must not depend on a low-level module. Both depend on an abstraction.",
-          "ko": "의존 역전 원칙(DIP)은 상위 수준의 모듈이 하위 수준의 모듈에 의존하지 않고, 둘 다 추상화에 의존해야 한다는 것이다."
+          "ko": "의존 역전 원칙(DIP)은 상위 수준의 모듈이 하위 수준의 모듈에 의존하지 않고, 둘 다 추상화(Abstraction)에 의존해야 한다는 것이다."
         },
         {
           "en": "The order service knows only the storage interface, so MySQL can be replaced with Oracle. The real object is passed in at run time by dependency injection.",

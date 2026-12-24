@@ -1,6 +1,6 @@
 //! 레슨을 글로 읽는 화면. 다이어그램과 같은 JSON을 위에서 아래로 펼친다
 
-use crate::{browser::open_step, icon::*, lesson::{main_term, Body, KeyPoint, QuizCard}, model::{Lesson, Step, Ui}, theme};
+use crate::{browser::open_step, icon::*, lesson::{main_term, Body, KeyPoint, QuizCard, Term}, model::{Lesson, Step, Ui}, theme};
 use leptos::prelude::*;
 
 fn section_id(step: usize) -> String {
@@ -53,7 +53,7 @@ pub fn ReadingPage(
         <main class="min-w-0 rounded-xl border-[0.5px] border-line bg-main shadow-card xl:min-h-0 xl:overflow-y-auto">
             <article id="top" class="mx-auto scroll-mt-24 max-w-[780px] px-4 py-6 lg:px-8 lg:py-9">
                 <p class="text-[12.5px] font-medium text-soft">{place.0}<span class="px-2 text-mute">"/"</span>{place.1}</p>
-                <h1 class="mt-1.5 text-2xl leading-tight font-extrabold lg:text-[32px]">{lesson.title}</h1>
+                <h1 class="mt-1.5 text-2xl leading-tight font-extrabold lg:text-[32px]">{lesson.title}<Term text=lesson.term /></h1>
                 <p class="mt-2 text-sm leading-[1.6] text-mute">{lesson.subtitle}</p>
                 <div class="panel mt-5 p-4">
                     <h2 class="cap mb-1.5">{ui.learn}</h2>

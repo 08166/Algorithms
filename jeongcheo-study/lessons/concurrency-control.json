@@ -1,6 +1,7 @@
 {
   "id": "concurrency-control",
   "title": {"en": "Concurrency Control", "ko": "병행 제어"},
+  "term": {"en": "", "ko": "동시성 제어, Concurrency Control"},
   "subtitle": {"en": "Many at once, as if one by one", "ko": "동시에 해도 차례로 한 것처럼"},
   "learn": [
     {"en": "Purpose of concurrency control", "ko": "병행 제어의 목적"},
@@ -55,7 +56,7 @@
       "body": [
         {
           "en": "Concurrency control keeps consistency and isolation so that users sharing data at the same time do not interfere. The result must equal serial execution.",
-          "ko": "병행 제어는 여러 사용자가 데이터를 동시에 공유해도 서로 간섭하지 않고 일관성과 격리성을 유지하게 한다. 결과가 직렬 실행과 같아야 한다."
+          "ko": "병행 제어(Concurrency Control)는 여러 사용자가 데이터를 동시에 공유해도 서로 간섭하지 않고 일관성과 격리성을 유지하게 한다. 결과가 직렬 실행과 같아야 한다."
         },
         {
           "en": "Purposes: maximum sharing, consistency, maximum system use, and minimum response time.",

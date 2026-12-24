@@ -166,7 +166,7 @@
         },
         {
           "en": "With (T, F) and (F, T), both a and b have been true and false, but the whole is false both times. So condition coverage does not guarantee decision coverage.",
-          "ko": "(T, F)와 (F, T)만으로 a와 b는 모두 참과 거짓을 가졌지만 전체 결과는 둘 다 거짓이다. 조건 커버리지를 만족해도 결정 커버리지는 만족하지 않을 수 있다."
+          "ko": "(T, F)와 (F, T)만으로 a와 b는 모두 참과 거짓을 가졌지만 전체 결과는 둘 다 거짓이다. 조건 커버리지(Condition Coverage)를 만족해도 결정 커버리지(Decision Coverage)는 만족하지 않을 수 있다."
         }
       ],
       "key": {"en": "Each condition: T once, F once", "ko": "개별 조건식: 참 한 번, 거짓 한 번"},

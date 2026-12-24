@@ -196,7 +196,7 @@
         },
         {
           "en": "Transaction processing (ACID) is essential for consistency and integrity, and concurrency control is needed because many people use it at once.",
-          "ko": "일관성과 무결성을 위해 트랜잭션 처리 기능(ACID)이 필수이고, 여러 사용자가 동시에 쓰므로 병행 제어가 필요하다."
+          "ko": "일관성과 무결성을 위해 트랜잭션 처리 기능(ACID)이 필수이고, 여러 사용자가 동시에 쓰므로 병행 제어(Concurrency Control)가 필요하다."
         }
       ],
       "key": {"en": "Two people, one seat → concurrency control", "ko": "두 사람, 한 좌석 → 병행 제어"},

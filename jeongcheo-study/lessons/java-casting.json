@@ -1,6 +1,7 @@
 {
   "id": "java-casting",
   "title": {"en": "Type Casting in Java", "ko": "Java의 형 변환"},
+  "term": {"en": "", "ko": "Casting"},
   "subtitle": {"en": "Automatic when safe, explicit when not", "ko": "안전하면 자동, 아니면 직접"},
   "learn": [
     {"en": "Implicit and explicit casting", "ko": "묵시적 형 변환과 명시적 형 변환"},

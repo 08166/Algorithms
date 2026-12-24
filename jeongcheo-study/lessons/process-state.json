@@ -1,6 +1,7 @@
 {
   "id": "process-state",
   "title": {"en": "Process States and Transitions", "ko": "프로세스 상태와 상태 전이"},
+  "term": {"en": "", "ko": "Process State"},
   "subtitle": {"en": "The five-state process model, its transitions, and the context switch.", "ko": "5-상태 프로세스 모델과 상태 전이, 그리고 문맥 교환"},
   "learn": [
     {"en": "Program vs. process, and the PCB", "ko": "프로그램과 프로세스의 차이, PCB"},
@@ -15,7 +16,15 @@
   ],
   "nodes": [
     {"id": "new", "label": {"en": "New", "ko": "생성"}, "color": "gray", "x": -3.25, "y": 2},
-    {"id": "ready", "icon": "memory", "label": {"en": "Ready Queue", "ko": "준비 상태 큐"}, "color": "orange", "x": -0.75, "y": 3.25, "w": 3},
+    {
+      "id": "ready",
+      "icon": "memory",
+      "label": {"en": "Ready Queue", "ko": "준비 상태 큐"},
+      "color": "orange",
+      "x": -0.75,
+      "y": 3.25,
+      "w": 3
+    },
     {"id": "run", "label": {"en": "Running", "ko": "실행"}, "color": "blue", "x": 3, "y": 0},
     {"id": "wait", "label": {"en": "Waiting", "ko": "대기"}, "color": "purple", "x": 4, "y": 4},
     {"id": "exit", "label": {"en": "Terminated", "ko": "종료"}, "color": "green", "x": 3, "y": -2.5}
@@ -63,7 +72,7 @@
         },
         {
           "en": "A ready process has every resource it needs except the CPU. The ready queue is typically implemented as a linked list of PCBs.",
-          "ko": "준비 상태의 프로세스는 CPU를 제외한 모든 자원을 확보한 상태이다. 준비 상태 큐는 일반적으로 PCB의 연결 리스트로 구현한다."
+          "ko": "준비 상태의 프로세스는 CPU를 제외한 모든 자원을 확보한 상태이다. 준비 상태 큐는 일반적으로 PCB의 연결 리스트(Linked List)로 구현한다."
         }
       ],
       "key": {"en": "Ready: the process is waiting to be assigned to a processor.", "ko": "준비(Ready) 상태: 프로세스가 프로세서에 할당되기를 기다리는 상태"},
@@ -83,7 +92,7 @@
         },
         {
           "en": "Dispatching involves switching context, switching to user mode, and jumping to the proper location in the program. The time this takes is the dispatch latency.",
-          "ko": "디스패치는 문맥 교환, 사용자 모드로의 전환, 프로그램의 적절한 위치로의 분기를 포함한다. 이때 걸리는 시간을 디스패치 지연 시간이라고 한다."
+          "ko": "디스패치는 문맥 교환(Context Switch), 사용자 모드로의 전환, 프로그램의 적절한 위치로의 분기를 포함한다. 이때 걸리는 시간을 디스패치 지연 시간이라고 한다."
         }
       ],
       "key": {

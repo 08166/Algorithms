@@ -165,7 +165,7 @@
       "body": [
         {
           "en": "JavaScript is dynamically typed, so no type is written. The type is decided when a value is assigned. A value assigned without a declaration becomes a global variable (an error in strict mode).",
-          "ko": "JavaScript는 동적 타입 언어라 자료형을 적지 않으며, 값을 대입하는 순간 자료형이 정해진다. 선언 없이 값을 대입하면 전역 변수가 된다(엄격 모드에서는 오류)."
+          "ko": "JavaScript는 동적 타입 언어라 자료형을 적지 않으며, 값을 대입하는 순간 자료형이 정해진다. 선언 없이 값을 대입하면 전역 변수(Global Variable)가 된다(엄격 모드에서는 오류)."
         },
         {
           "en": "var: redeclaration and reassignment are possible, which causes mistakes, so it is not recommended. let: reassignment only, valid inside the block. const: neither, and it must be initialized when declared.",

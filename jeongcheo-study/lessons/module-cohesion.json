@@ -1,6 +1,7 @@
 {
   "id": "module-cohesion",
   "title": {"en": "Cohesion and Components", "ko": "응집도와 컴포넌트"},
+  "term": {"en": "", "ko": "Cohesion"},
   "subtitle": {
     "en": "How closely the parts inside a module belong together, and how a module differs from a component.",
     "ko": "모듈 안의 요소가 얼마나 밀접한지, 그리고 모듈과 컴포넌트의 차이"
@@ -58,7 +59,7 @@
         },
         {
           "en": "Coupling is measured between modules, and cohesion is measured inside a module.",
-          "ko": "결합도는 모듈 사이에서, 응집도는 모듈 안에서 측정한다."
+          "ko": "결합도(Coupling)는 모듈 사이에서, 응집도는 모듈 안에서 측정한다."
         }
       ],
       "key": {
@@ -86,7 +87,7 @@
     {
       "short": {"en": "Functional", "ko": "기능적"},
       "kind": "solution",
-      "title": {"en": "Functional cohesion", "ko": "기능적 응집도"},
+      "title": {"en": "Functional cohesion", "ko": "기능적 응집도 (Functional)"},
       "body": [
         {
           "en": "Every part works for one single purpose. A module that only computes a square root is an example.",
@@ -116,7 +117,7 @@
     {
       "short": {"en": "Sequential", "ko": "순차적"},
       "kind": "solution",
-      "title": {"en": "Sequential cohesion", "ko": "순차적 응집도"},
+      "title": {"en": "Sequential cohesion", "ko": "순차적 응집도 (Sequential)"},
       "body": [
         {
           "en": "The output of one part is the input of the next, as in read, convert, and print.",
@@ -140,7 +141,7 @@
     {
       "short": {"en": "Communicational", "ko": "통신적"},
       "kind": "idea",
-      "title": {"en": "Communicational cohesion", "ko": "통신적 응집도"},
+      "title": {"en": "Communicational cohesion", "ko": "통신적 응집도 (Communicational)"},
       "body": [
         {
           "en": "The parts do different work on the same input or output. One reads the student record to print it, another reads it to compute the average.",
@@ -178,7 +179,7 @@
     {
       "short": {"en": "Procedural", "ko": "절차적"},
       "kind": "idea",
-      "title": {"en": "Procedural cohesion", "ko": "절차적 응집도"},
+      "title": {"en": "Procedural cohesion", "ko": "절차적 응집도 (Procedural)"},
       "body": [
         {
           "en": "The parts must run in a certain order, but they do not hand data to each other.",
@@ -203,7 +204,7 @@
     {
       "short": {"en": "Temporal", "ko": "시간적"},
       "kind": "problem",
-      "title": {"en": "Temporal cohesion", "ko": "시간적 응집도"},
+      "title": {"en": "Temporal cohesion", "ko": "시간적 응집도 (Temporal)"},
       "body": [
         {
           "en": "The parts are together only because they run at the same time. Initialization at startup is the usual example.",
@@ -225,7 +226,7 @@
     {
       "short": {"en": "Logical", "ko": "논리적"},
       "kind": "problem",
-      "title": {"en": "Logical cohesion", "ko": "논리적 응집도"},
+      "title": {"en": "Logical cohesion", "ko": "논리적 응집도 (Logical)"},
       "body": [
         {
           "en": "Similar kinds of work are put in one module, and a code selects one of them. A module that handles all kinds of output is an example.",
@@ -259,7 +260,7 @@
     {
       "short": {"en": "Coincidental", "ko": "우연적"},
       "kind": "problem",
-      "title": {"en": "Coincidental cohesion", "ko": "우연적 응집도"},
+      "title": {"en": "Coincidental cohesion", "ko": "우연적 응집도 (Coincidental)"},
       "body": [
         {
           "en": "The parts have no meaningful relation. They ended up in the same module by chance.",

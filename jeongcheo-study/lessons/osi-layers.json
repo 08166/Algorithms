@@ -159,11 +159,11 @@
       "body": [
         {
           "en": "The application layer provides services such as HTTP, FTP, and SMTP to user processes. The presentation layer handles code conversion, encryption, and compression.",
-          "ko": "응용 계층은 HTTP, FTP, SMTP 등의 서비스를 사용자 프로세스에 제공한다. 표현 계층은 코드 변환, 암호화, 압축을 담당한다."
+          "ko": "응용 계층(Application Layer)은 HTTP, FTP, SMTP 등의 서비스를 사용자 프로세스에 제공한다. 표현 계층(Presentation Layer)은 코드 변환, 암호화, 압축을 담당한다."
         },
         {
           "en": "The session layer establishes and releases the dialog between applications. It inserts synchronization points so that a transfer can resume from the last point after a failure.",
-          "ko": "세션 계층은 응용 간 대화의 설정과 해제를 담당한다. 전송 중에 동기점(Synchronization Point)을 두어, 오류가 나면 마지막 동기점부터 다시 전송할 수 있게 한다."
+          "ko": "세션 계층(Session Layer)은 응용 간 대화의 설정과 해제를 담당한다. 전송 중에 동기점(Synchronization Point)을 두어, 오류가 나면 마지막 동기점부터 다시 전송할 수 있게 한다."
         },
         {
           "en": "Presentation layer :: JPEG and MIME. SSL is also placed here, although sources differ",
@@ -191,11 +191,11 @@
       "body": [
         {
           "en": "The transport layer provides end-to-end delivery between processes. It adds a header (H4) with the source and destination port numbers.",
-          "ko": "전송 계층은 프로세스 간의 종단 간(End-to-End) 전달을 제공한다. 송신 포트와 수신 포트 번호가 담긴 헤더(H4)를 추가한다."
+          "ko": "전송 계층(Transport Layer)은 프로세스 간의 종단 간(End-to-End) 전달을 제공한다. 송신 포트와 수신 포트 번호가 담긴 헤더(H4)를 추가한다."
         },
         {
           "en": "TCP also provides segmentation, error control, and flow control at this layer.",
-          "ko": "TCP는 이 계층에서 분할, 오류 제어, 흐름 제어도 제공한다."
+          "ko": "TCP는 이 계층에서 분할, 오류 제어(Error Control), 흐름 제어(Flow Control)도 제공한다."
         },
         {"en": "Protocols :: TCP, UDP, SCTP", "ko": "프로토콜 :: TCP, UDP, SCTP"}
       ],
@@ -214,7 +214,7 @@
       "body": [
         {
           "en": "The network layer routes packets across networks from the source host to the destination host.",
-          "ko": "네트워크 계층은 송신 호스트에서 수신 호스트까지 여러 통신망을 거쳐 패킷을 전달하며 경로를 설정한다."
+          "ko": "네트워크 계층(Network Layer)은 송신 호스트에서 수신 호스트까지 여러 통신망을 거쳐 패킷을 전달하며 경로를 설정한다."
         },
         {"en": "Its header (H3) carries the source and destination IP addresses.", "ko": "헤더(H3)에는 송신 IP 주소와 수신 IP 주소가 담긴다."}
       ],
@@ -233,11 +233,11 @@
       "body": [
         {
           "en": "The data link layer transfers frames between adjacent nodes. It adds MAC addresses in the header (H2) and an error-detecting code in the trailer (T2).",
-          "ko": "데이터 링크 계층은 인접 노드 간에 프레임을 전송한다. 헤더(H2)에 MAC 주소를, 트레일러(T2)에 오류 검출 부호를 추가한다."
+          "ko": "데이터 링크 계층(Data Link Layer)은 인접 노드 간에 프레임을 전송한다. 헤더(H2)에 MAC 주소를, 트레일러(T2)에 오류 검출 부호를 추가한다."
         },
         {
           "en": "The physical layer transmits the bits as signals. It defines the mechanical, electrical, functional, and procedural characteristics of the medium. Protocols: HDLC, PPP, LLC, LAPB, LAPD at layer 2, and RS-232C, V.24, X.21 at layer 1.",
-          "ko": "물리 계층은 비트를 신호로 전송한다. 전송 매체의 기계적, 전기적, 기능적, 절차적 특성을 정의한다. 2계층 프로토콜은 HDLC, PPP, LLC, LAPB, LAPD이고, 1계층 프로토콜은 RS-232C, V.24, X.21이다."
+          "ko": "물리 계층(Physical Layer)은 비트를 신호로 전송한다. 전송 매체의 기계적, 전기적, 기능적, 절차적 특성을 정의한다. 2계층 프로토콜은 HDLC, PPP, LLC, LAPB, LAPD이고, 1계층 프로토콜은 RS-232C, V.24, X.21이다."
         }
       ],
       "key": {

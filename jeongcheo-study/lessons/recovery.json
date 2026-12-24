@@ -1,6 +1,7 @@
 {
   "id": "recovery",
   "title": {"en": "Recovery", "ko": "회복 기법"},
+  "term": {"en": "", "ko": "Recovery"},
   "subtitle": {"en": "Return to a normal state after a failure", "ko": "장애 뒤에 정상 상태로 되돌린다"},
   "learn": [
     {"en": "Kinds of recovery", "ko": "회복의 분류"},
@@ -56,7 +57,7 @@
       "body": [
         {
           "en": "Recovery restores lost or damaged data to its previous normal state and guarantees atomicity and durability.",
-          "ko": "회복은 손실되거나 손상된 데이터를 이전의 정상 상태로 복구하여 원자성과 영속성을 보장한다."
+          "ko": "회복은 손실되거나 손상된 데이터를 이전의 정상 상태로 복구하여 원자성(Atomicity)과 영속성(Durability)을 보장한다."
         },
         {
           "en": "Transaction recovery is for errors during execution. System recovery is for power failure or memory damage (log + checkpoint). Media recovery is for disk damage (backup + log).",
@@ -134,7 +135,7 @@
       "body": [
         {
           "en": "Immediate update reflects changes in the database even before COMMIT. All changes must be logged.",
-          "ko": "즉시 갱신은 COMMIT 전이라도 곧바로 DB에 반영한다. 모든 변경을 로그에 기록해야 한다."
+          "ko": "즉시 갱신(Immediate Update)은 COMMIT 전이라도 곧바로 DB에 반영한다. 모든 변경을 로그에 기록해야 한다."
         },
         {"en": "After a failure both REDO and UNDO are needed.", "ko": "장애가 나면 REDO와 UNDO가 모두 필요하다."}
       ],
@@ -155,7 +156,7 @@
       "body": [
         {
           "en": "Deferred update writes only to the log until COMMIT and reflects it in the database at COMMIT.",
-          "ko": "지연 갱신은 COMMIT 전까지 로그에만 기록하고 COMMIT 시점에 DB에 반영한다."
+          "ko": "지연 갱신(Deferred Update)은 COMMIT 전까지 로그에만 기록하고 COMMIT 시점에 DB에 반영한다."
         },
         {
           "en": "UNDO is unnecessary because the database was not touched. Only REDO is needed.",

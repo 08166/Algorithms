@@ -58,15 +58,15 @@
       "body": [
         {
           "en": "A class defines objects of the same kind. A field stores the state of an object, and a method defines its behavior.",
-          "ko": "클래스는 같은 종류의 객체를 정의한다. 필드는 객체의 상태를 저장하고, 메서드는 동작을 정의한다."
+          "ko": "클래스는 같은 종류의 객체(Object)를 정의한다. 필드는 객체의 상태를 저장하고, 메서드는 동작을 정의한다."
         },
         {
           "en": "A constructor is a special method called when an object is created. Its name equals the class name and it has no return type.",
-          "ko": "생성자는 객체를 만들 때 호출되는 특수한 메서드이다. 이름이 클래스 이름과 같고 반환 타입이 없다."
+          "ko": "생성자(Constructor)는 객체를 만들 때 호출되는 특수한 메서드이다. 이름이 클래스 이름과 같고 반환 타입이 없다."
         },
         {
           "en": "Several constructors can be defined if their parameters differ (constructor overloading).",
-          "ko": "매개변수가 다르면 생성자도 여러 개 만들 수 있다(생성자 오버로딩)."
+          "ko": "매개변수(Parameter)가 다르면 생성자도 여러 개 만들 수 있다(생성자 오버로딩)."
         },
         {"en": "Example :: Dog() and Dog(String name)", "ko": "예 :: Dog()와 Dog(String name)"}
       ],
@@ -206,7 +206,7 @@
       "kind": "idea",
       "title": {"en": "Kinds of classes", "ko": "클래스의 종류"},
       "body": [
-        {"en": "Abstract :: cannot create objects with new", "ko": "추상 클래스 :: new로 객체를 만들 수 없다"},
+        {"en": "Abstract :: cannot create objects with new", "ko": "추상 클래스(Abstract Class) :: new로 객체를 만들 수 없다"},
         {"en": "Inner :: declared inside another class", "ko": "내부 클래스 :: 다른 클래스 안에 선언한다"},
         {"en": "Anonymous :: has no name and is used once", "ko": "익명 클래스 :: 이름 없이 한 번만 쓴다"},
         {"en": "Final :: cannot be inherited", "ko": "최종(final) 클래스 :: 상속할 수 없다"},

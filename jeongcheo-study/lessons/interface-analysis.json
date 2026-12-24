@@ -32,7 +32,15 @@
     {"id": "s7a", "label": {"en": "Completeness", "ko": "완전성"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Accuracy", "ko": "정확성"}, "color": "green", "x": 0, "y": 1.8},
     {"id": "s7c", "label": {"en": "Consistency", "ko": "일관성"}, "color": "red", "x": 3.2, "y": 1.8},
-    {"id": "n3_src", "icon": "file", "label": {"en": "Wrong requirement", "ko": "잘못된 요구사항"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
+    {
+      "id": "n3_src",
+      "icon": "file",
+      "label": {"en": "Wrong requirement", "ko": "잘못된 요구사항"},
+      "color": "gray",
+      "x": -1.0,
+      "y": -1.2,
+      "w": 3
+    },
     {"id": "n7_front", "label": {"en": "Ratio", "ko": "비율"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
   ],
   "tokens": [
@@ -81,7 +89,7 @@
           "en": "Requirements are divided into functional and non-functional. They are compared with the list, omissions are filled in, and vague parts are corrected.",
           "ko": "요구사항을 기능과 비기능으로 구분한다. 목록과 비교해 빠진 것을 보완하고 모호한 부분을 고친다."
         },
-        {"en": "Finally, the result is shared with the stakeholders.", "ko": "마지막으로 이해관계자와 공유한다."}
+        {"en": "Finally, the result is shared with the stakeholders.", "ko": "마지막으로 이해관계자(Stakeholder)와 공유한다."}
       ],
       "key": {"en": "Divide → analyze → share", "ko": "구분 → 분석, 보완 → 공유"},
       "metrics": {"key": {"en": "Order", "ko": "순서"}},

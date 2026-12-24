@@ -1,6 +1,7 @@
 {
   "id": "oop-basics",
   "title": {"en": "Object-Oriented Programming", "ko": "객체지향 프로그래밍"},
+  "term": {"en": "", "ko": "OOP"},
   "subtitle": {
     "en": "Structured, procedural, and object-oriented programming, and the parts of an object.",
     "ko": "구조적, 절차적, 객체지향 프로그래밍의 차이와 객체를 이루는 요소"

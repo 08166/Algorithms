@@ -24,7 +24,15 @@
     {"id": "h2", "icon": "server", "label": {"en": "Host 2", "ko": "호스트 2"}, "color": "orange", "x": -3.5, "y": 3.5},
     {"id": "x", "icon": "memory", "label": {"en": "Switch buffer", "ko": "교환기 버퍼"}, "color": "gray", "x": -1, "y": 1.5, "w": 3},
     {"id": "d", "label": {"en": "Destination", "ko": "목적지"}, "color": "blue", "x": 4, "y": 1.5},
-    {"id": "n1", "icon": "memory", "label": {"en": "Node A buffer", "ko": "노드 A 버퍼"}, "color": "orange", "x": -2.5, "y": 0.5, "w": 3},
+    {
+      "id": "n1",
+      "icon": "memory",
+      "label": {"en": "Node A buffer", "ko": "노드 A 버퍼"},
+      "color": "orange",
+      "x": -2.5,
+      "y": 0.5,
+      "w": 3
+    },
     {"id": "n2", "icon": "memory", "label": {"en": "Node B buffer", "ko": "노드 B 버퍼"}, "color": "blue", "x": -0.5, "y": 4, "w": 3},
     {"id": "n4_w", "icon": "window", "label": {"en": "Window", "ko": "혼잡 윈도우"}, "color": "blue", "x": -7, "y": 1.5, "w": 4}
   ],
@@ -58,7 +66,7 @@
         },
         {
           "en": "Traffic control has three parts: flow control, congestion control, and deadlock prevention.",
-          "ko": "트래픽 제어는 흐름 제어, 혼잡 제어, 교착상태 방지로 나뉜다."
+          "ko": "트래픽 제어는 흐름 제어(Flow Control), 혼잡 제어(Congestion Control), 교착상태(Deadlock) 방지로 나뉜다."
         }
       ],
       "metrics": {"m": {"en": "None", "ko": "없음"}},

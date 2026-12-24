@@ -1,6 +1,7 @@
 {
   "id": "selection-sort",
   "title": {"en": "Selection Sort", "ko": "선택 정렬"},
+  "term": {"en": "", "ko": "Selection Sort"},
   "subtitle": {"en": "Pick the smallest and put it in front", "ko": "가장 작은 것을 골라 앞에 놓는다"},
   "learn": [{"en": "Method", "ko": "동작 방식"}, {"en": "Result of each pass", "ko": "회전별 결과"}, {"en": "Characteristics", "ko": "특징"}],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],

@@ -29,7 +29,15 @@
     {"id": "s6a", "label": "S", "color": "blue", "x": -2.6, "y": 2},
     {"id": "s6b", "label": "NET", "color": "orange", "x": 0.0, "y": 2},
     {"id": "s6c", "label": "003", "color": "gray", "x": 2.6, "y": 2},
-    {"id": "n1_front", "icon": "list", "label": {"en": "Error list", "ko": "오류 목록"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {
+      "id": "n1_front",
+      "icon": "list",
+      "label": {"en": "Error list", "ko": "오류 목록"},
+      "color": "gray",
+      "x": -3.2,
+      "y": 4.8,
+      "w": 7.4
+    },
     {"id": "n3_src", "label": {"en": "Sender", "ko": "송신"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n6_e", "icon": "code", "label": {"en": "Error code", "ko": "오류 코드"}, "color": "red", "x": 5.2, "y": 2.0}
   ],

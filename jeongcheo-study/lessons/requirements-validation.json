@@ -123,11 +123,11 @@
       "body": [
         {
           "en": "Static analysis examines the structure and logic of documents, models, or source code without running the program: code review, walkthrough, formal verification.",
-          "ko": "정적 분석은 프로그램을 실행하지 않고 명세서, 모델, 소스 코드의 구조와 논리를 살핀다. 코드 리뷰, 워크스루, 정형 검증이 있다."
+          "ko": "정적 분석(Static Analysis)은 프로그램을 실행하지 않고 명세서, 모델, 소스 코드의 구조와 논리를 살핀다. 코드 리뷰, 워크스루, 정형 검증이 있다."
         },
         {
           "en": "Dynamic analysis runs the program and observes its behavior: debugging, test execution, simulation. It finds run-time errors and memory leaks.",
-          "ko": "동적 분석은 프로그램을 실행하면서 동작을 살핀다. 디버깅, 테스트 실행, 시뮬레이션이 있다. 실행 중 오류와 메모리 누수를 찾는다."
+          "ko": "동적 분석(Dynamic Analysis)은 프로그램을 실행하면서 동작을 살핀다. 디버깅, 테스트 실행, 시뮬레이션이 있다. 실행 중 오류와 메모리 누수(Memory Leak)를 찾는다."
         }
       ],
       "key": {"en": "Does it run? No: static. Yes: dynamic.", "ko": "실행하지 않으면 정적, 실행하면 동적"},

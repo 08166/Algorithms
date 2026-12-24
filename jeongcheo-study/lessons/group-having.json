@@ -98,7 +98,10 @@
           "en": "HAVING filters groups. HAVING AVG(score) >= 80 leaves only C100.",
           "ko": "HAVING은 그룹을 거른다. HAVING AVG(점수) >= 80이면 C100만 남는다."
         },
-        {"en": "It is used with GROUP BY, and aggregate functions can be used in it.", "ko": "GROUP BY와 함께 쓰며 집계 함수를 사용할 수 있다."}
+        {
+          "en": "It is used with GROUP BY, and aggregate functions can be used in it.",
+          "ko": "GROUP BY와 함께 쓰며 집계 함수(Aggregate Function)를 사용할 수 있다."
+        }
       ],
       "key": {"en": "70 < 80 → C200 is removed", "ko": "70 < 80 → C200 제외"},
       "metrics": {"key": "HAVING"},

@@ -110,7 +110,7 @@
         },
         {
           "en": "Consider availability, performance, technical support, and cost when choosing. JBoss, JEUS, WebLogic, WebSphere, GlassFish, Jetty, Resin, and Tomcat are examples.",
-          "ko": "가용성, 성능, 기술 지원, 구축 비용을 고려해 선택한다. JBoss, JEUS, WebLogic, WebSphere, GlassFish, Jetty, Resin, Tomcat이 있다."
+          "ko": "가용성(Availability), 성능, 기술 지원, 구축 비용을 고려해 선택한다. JBoss, JEUS, WebLogic, WebSphere, GlassFish, Jetty, Resin, Tomcat이 있다."
         }
       ],
       "key": {"en": "Web server: static. WAS: dynamic.", "ko": "웹 서버는 정적, WAS는 동적"},
@@ -200,7 +200,7 @@
       "body": [
         {
           "en": "Messaging middleware delivers asynchronously, and integration middleware such as EAI joins business systems into one.",
-          "ko": "메시징 미들웨어는 비동기로 전달하고, 통합 미들웨어는 EAI처럼 업무 시스템을 하나로 잇는다."
+          "ko": "메시징 미들웨어는 비동기(Asynchronous)로 전달하고, 통합 미들웨어는 EAI처럼 업무 시스템을 하나로 잇는다."
         },
         {
           "en": "Security middleware handles authentication, permissions, and encryption. Web middleware runs web applications, manages sessions, and links services.",

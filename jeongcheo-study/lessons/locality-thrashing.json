@@ -1,6 +1,7 @@
 {
   "id": "locality-thrashing",
   "title": {"en": "Locality, Working Set, Thrashing", "ko": "구역성, 워킹 셋, 스래싱"},
+  "term": {"en": "", "ko": "Locality"},
   "subtitle": {
     "en": "Why programs reference nearby pages, and what happens when a process has too few frames.",
     "ko": "프로그램이 일부 페이지를 집중적으로 참조하는 성질과 프레임이 부족할 때 일어나는 현상"
@@ -95,7 +96,7 @@
         },
         {
           "en": "If the whole working set stays in memory, page faults become rare. The working set changes as the program moves to another phase.",
-          "ko": "워킹 셋 전체를 주기억장치에 유지하면 페이지 부재가 줄어든다. 프로그램의 실행 단계가 바뀌면 워킹 셋도 바뀐다."
+          "ko": "워킹 셋 전체를 주기억장치에 유지하면 페이지 부재(Page Fault)가 줄어든다. 프로그램의 실행 단계가 바뀌면 워킹 셋도 바뀐다."
         }
       ],
       "metrics": {"ref": "1, 2, 3 → 4, 5, 6", "fault": {"en": "Low", "ko": "적음"}},

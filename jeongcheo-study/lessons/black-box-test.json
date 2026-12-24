@@ -67,7 +67,7 @@
         },
         {
           "en": "It also finds :: data structure errors, boundary value errors, mishandled abnormal data, and functions that fail on normal data",
-          "ko": "그 밖에 찾는 오류 :: 자료구조 오류, 경계값 오류, 비정상 자료 처리 오류, 정상 자료인데 기능이 작동하지 않는 오류"
+          "ko": "그 밖에 찾는 오류 :: 자료구조 오류, 경계값(Boundary Value) 오류, 비정상 자료 처리 오류, 정상 자료인데 기능이 작동하지 않는 오류"
         }
       ],
       "key": {"en": "Specification-based, functional test", "ko": "명세 기반, 기능 테스트"},
@@ -125,7 +125,7 @@
       "body": [
         {
           "en": "Defects are more likely at the edges of a group than in the middle, so test the boundary values. It supplements equivalence partitioning.",
-          "ko": "결함은 그룹의 가운데보다 경계에서 나올 확률이 높으므로 경계값을 테스트한다. 동치 분할을 보완한 기법이다."
+          "ko": "결함은 그룹의 가운데보다 경계에서 나올 확률이 높으므로 경계값을 테스트한다. 동치 분할(Equivalence Partitioning)을 보완한 기법이다."
         },
         {
           "en": "For 1 to 10, test 0, 1, 10, and 11. Writing < instead of <= is found here.",
@@ -251,7 +251,7 @@
         },
         {
           "en": "Black box: function, requirements, user's position. Equivalence partitioning, boundary value, cause-effect, error guessing, comparison.",
-          "ko": "블랙박스는 기능, 요구사항, 사용자 입장이 대상이다. 동치 분할, 경계값, 원인-효과, 오류 예측, 비교 검사가 있다."
+          "ko": "블랙박스는 기능, 요구사항, 사용자 입장이 대상이다. 동치 분할, 경계값, 원인-효과(Cause-Effect), 오류 예측(Error Guessing), 비교 검사가 있다."
         }
       ],
       "key": {"en": "Path, loop, condition, data flow → white. The rest → black.", "ko": "경로, 루프, 조건, 데이터 흐름은 화이트박스, 나머지는 블랙박스"},

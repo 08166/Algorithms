@@ -1,6 +1,7 @@
 {
   "id": "insertion-sort",
   "title": {"en": "Insertion Sort", "ko": "삽입 정렬"},
+  "term": {"en": "", "ko": "Insertion Sort"},
   "subtitle": {"en": "Insert into the right place", "ko": "알맞은 자리에 끼워 넣는다"},
   "learn": [
     {"en": "Method", "ko": "동작 방식"},

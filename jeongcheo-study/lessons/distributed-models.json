@@ -103,7 +103,7 @@
         },
         {
           "en": "Load balancing raises throughput and availability, and another node takes over a failure. Building it is costly and complex.",
-          "ko": "부하 분산으로 처리량과 가용성이 높고, 한 노드에 장애가 나면 다른 노드가 대신한다. 구축 비용이 크고 복잡하다."
+          "ko": "부하 분산으로 처리량과 가용성(Availability)이 높고, 한 노드에 장애가 나면 다른 노드가 대신한다. 구축 비용이 크고 복잡하다."
         }
       ],
       "key": {"en": "Shared storage", "ko": "공유 저장소"},

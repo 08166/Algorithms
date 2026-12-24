@@ -1,6 +1,7 @@
 {
   "id": "version-control",
   "title": {"en": "Version Control", "ko": "버전 관리"},
+  "term": {"en": "", "ko": "Version Control"},
   "subtitle": {"en": "One shared folder, one central server, or a repository for everyone.", "ko": "공유 폴더, 중앙 서버, 그리고 각자의 저장소"},
   "learn": [
     {"en": "Configuration, version, and change management", "ko": "형상 관리, 버전 관리, 변경 관리"},
@@ -54,7 +55,7 @@
         },
         {
           "en": "Configuration management includes both, and also builds, releases, and issues.",
-          "ko": "형상 관리는 이 둘을 포함하고 빌드, 릴리즈, 이슈까지 다룬다."
+          "ko": "형상 관리(Configuration Management)는 이 둘을 포함하고 빌드, 릴리즈, 이슈까지 다룬다."
         }
       ],
       "key": {"en": "Configuration management is the widest.", "ko": "형상 관리가 가장 넓은 개념이다."},

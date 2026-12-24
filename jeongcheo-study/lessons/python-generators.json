@@ -79,7 +79,7 @@
       "body": [
         {
           "en": "return ends the function and gives the result once. The local variables disappear.",
-          "ko": "return은 결과를 한 번 돌려주고 함수를 끝낸다. 지역 변수도 사라진다."
+          "ko": "return은 결과를 한 번 돌려주고 함수를 끝낸다. 지역 변수(Local Variable)도 사라진다."
         },
         {
           "en": "yield keeps the local variables, so values can be produced many times.",

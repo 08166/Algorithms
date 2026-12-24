@@ -91,7 +91,7 @@
         },
         {
           "en": "Specification-based tests follow the requirements: equivalence partitioning, boundary value, state transition, decision table, and so on.",
-          "ko": "명세 기반 테스트는 요구사항 명세를 따른다. 동등 분할, 경계값 분석, 분류 트리, 상태 전이, 결정 테이블, 원인-결과, 조합, 시나리오 테스트가 있다."
+          "ko": "명세 기반 테스트는 요구사항 명세를 따른다. 동등 분할, 경계값 분석(Boundary Value Analysis), 분류 트리, 상태 전이, 결정 테이블, 원인-결과, 조합, 시나리오 테스트가 있다."
         }
       ],
       "key": {"en": "Structure = white box, specification = black box", "ko": "구조 기반 = 화이트박스, 명세 기반 = 블랙박스"},
@@ -238,7 +238,7 @@
       "body": [
         {
           "en": "Load: increase the load continuously to find the limit. Stress: apply more than the limit and measure the behavior.",
-          "ko": "부하 테스트는 부하를 계속 늘려 임계점을 찾는다. 강도 테스트는 임계점 이상의 부하를 주어 비정상적인 상황의 처리 능력을 잰다."
+          "ko": "부하 테스트(Load Test)는 부하를 계속 늘려 임계점을 찾는다. 강도 테스트는 임계점 이상의 부하를 주어 비정상적인 상황의 처리 능력을 잰다."
         },
         {
           "en": "Spike: many users rush in within a short time. Endurance: a high load is kept for a long time.",

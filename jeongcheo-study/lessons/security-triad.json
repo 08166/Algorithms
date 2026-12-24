@@ -1,6 +1,7 @@
 {
   "id": "security-triad",
   "title": {"en": "Three Elements of Security", "ko": "정보보안의 3대 요소"},
+  "term": {"en": "", "ko": "CIA"},
   "subtitle": {"en": "Confidentiality, integrity, availability", "ko": "기밀성, 무결성, 가용성"},
   "learn": [
     {"en": "Confidentiality", "ko": "기밀성"},
@@ -59,7 +60,7 @@
       "body": [
         {
           "en": "The three elements of information security are confidentiality, integrity, and availability.",
-          "ko": "정보보안의 3대 요소는 기밀성, 무결성, 가용성이다."
+          "ko": "정보보안의 3대 요소는 기밀성(Confidentiality), 무결성(Integrity), 가용성(Availability)이다."
         },
         {"en": "A threat is judged by which of the three it breaks.", "ko": "위협은 셋 중 무엇을 깨뜨리는지로 구분한다."}
       ],
@@ -104,7 +105,10 @@
       "title": {"en": "Only authorized users can see", "ko": "인가된 사용자만 본다"},
       "body": [
         {"en": "Confidentiality allows only authorized users to access information.", "ko": "기밀성은 인가된 사용자만 정보에 접근할 수 있게 하는 성질이다."},
-        {"en": "It is kept with encryption, access control, passwords, and firewalls.", "ko": "암호화, 접근 통제, 패스워드, 방화벽으로 지킨다."}
+        {
+          "en": "It is kept with encryption, access control, passwords, and firewalls.",
+          "ko": "암호화, 접근 통제(Access Control), 패스워드, 방화벽으로 지킨다."
+        }
       ],
       "key": {"en": "Encryption, access control, firewall", "ko": "암호화, 접근 통제, 방화벽"},
       "metrics": {"key": {"en": "Confidentiality", "ko": "기밀성"}},
@@ -159,7 +163,7 @@
         },
         {
           "en": "Hashes, digital signatures, and integrity checking tools find changes.",
-          "ko": "해시, 전자서명, 무결성 검증 도구로 변경 여부를 확인한다."
+          "ko": "해시, 전자서명(Digital Signature), 무결성 검증 도구로 변경 여부를 확인한다."
         }
       ],
       "key": {"en": "Compare the hash", "ko": "해시를 비교한다"},
@@ -190,7 +194,7 @@
       "body": [
         {
           "en": "Tampering changes the content, malicious deletion removes it, and a man-in-the-middle attack changes data in the middle of a connection.",
-          "ko": "변조는 내용을 바꾸고, 악의적 삭제는 지우며, 중간자 공격은 통신 중간에서 데이터를 바꾼다."
+          "ko": "변조(Modification)는 내용을 바꾸고, 악의적 삭제는 지우며, 중간자 공격은 통신 중간에서 데이터를 바꾼다."
         },
         {
           "en": "A replay attack sends an intercepted message again as if it were a new one.",

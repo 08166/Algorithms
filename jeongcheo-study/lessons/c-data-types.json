@@ -1,6 +1,7 @@
 {
   "id": "c-data-types",
   "title": {"en": "Data Types and Constants in C", "ko": "C언어의 자료형과 상수"},
+  "term": {"en": "", "ko": "Data Type, Constant"},
   "subtitle": {"en": "A data type decides the size and meaning of a variable.", "ko": "자료형이 변수의 크기와 의미를 정한다"},
   "learn": [
     {"en": "Integer, floating-point, and character types", "ko": "정수형, 실수형, 문자형"},
@@ -32,8 +33,24 @@
     {"id": "n3_a", "label": {"en": "Store -5", "ko": "-5 저장"}, "color": "orange", "x": -3.4, "y": -1.0},
     {"id": "n3_b", "label": {"en": "Store 200", "ko": "200 저장"}, "color": "orange", "x": 2.6, "y": 7.0},
     {"id": "n4_back", "label": {"en": "Characters", "ko": "문자"}, "color": "gray", "x": -4, "y": -1, "w": 9.4},
-    {"id": "n4_front", "icon": "memory", "label": {"en": "char in memory", "ko": "메모리의 char"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
-    {"id": "n5_src", "icon": "code", "label": {"en": "Constants in the code", "ko": "코드에 적은 상수"}, "color": "gray", "x": -1.1, "y": -1, "w": 4}
+    {
+      "id": "n4_front",
+      "icon": "memory",
+      "label": {"en": "char in memory", "ko": "메모리의 char"},
+      "color": "gray",
+      "x": -4,
+      "y": 5,
+      "w": 9.4
+    },
+    {
+      "id": "n5_src",
+      "icon": "code",
+      "label": {"en": "Constants in the code", "ko": "코드에 적은 상수"},
+      "color": "gray",
+      "x": -1.1,
+      "y": -1,
+      "w": 4
+    }
   ],
   "tokens": [
     {"id": "t1_1", "label": "B", "color": "orange"},
@@ -94,7 +111,7 @@
       "kind": "idea",
       "title": {"en": "Integer and character types", "ko": "정수형과 문자형"},
       "body": [
-        {"en": "The data type decides how many bytes a variable takes.", "ko": "자료형에 따라 변수가 차지하는 바이트 수가 다르다."},
+        {"en": "The data type decides how many bytes a variable takes.", "ko": "자료형(Data Type)에 따라 변수가 차지하는 바이트 수가 다르다."},
         {"en": "char :: 1 byte", "ko": "char :: 1바이트"},
         {"en": "short :: 2 bytes", "ko": "short :: 2바이트"},
         {"en": "int :: 2 or 4 bytes, usually 4 today", "ko": "int :: 2 또는 4바이트, 오늘날은 보통 4바이트"},
@@ -190,7 +207,7 @@
         },
         {
           "en": "long double is 8 bytes or more, depending on the environment. A constant such as 3.14 is a double unless it ends in f.",
-          "ko": "long double은 환경에 따라 8바이트 이상이다. 3.14 같은 상수는 끝에 f를 붙이지 않으면 double이다."
+          "ko": "long double은 환경에 따라 8바이트 이상이다. 3.14 같은 상수(Constant)는 끝에 f를 붙이지 않으면 double이다."
         }
       ],
       "key": {"en": "float 4, double 8", "ko": "float 4, double 8"},

@@ -71,7 +71,7 @@
       "body": [
         {
           "en": "lambda x: x * 10 is a function in one line. The part before the colon is the parameter, and the part after it is the returned value.",
-          "ko": "lambda x: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수, 뒤가 반환값이다."
+          "ko": "lambda x: x * 10은 한 줄로 쓴 함수이다. 콜론 앞이 매개변수(Parameter), 뒤가 반환값(Return Value)이다."
         },
         {
           "en": "map(lambda x: x * 10, [2, 3, 5]) works without a separate def.",

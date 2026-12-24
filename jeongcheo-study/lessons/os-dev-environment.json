@@ -33,7 +33,15 @@
     {"id": "s7a", "icon": "disk", "label": {"en": "Last backup", "ko": "마지막 백업"}, "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Failure", "ko": "장애"}, "color": "red", "x": 0, "y": 1.8},
     {"id": "s7c", "label": {"en": "Recovered", "ko": "복구"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n3_front", "icon": "file", "label": {"en": "Build plan", "ko": "구축 계획"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
+    {
+      "id": "n3_front",
+      "icon": "file",
+      "label": {"en": "Build plan", "ko": "구축 계획"},
+      "color": "gray",
+      "x": -3.2,
+      "y": 4.8,
+      "w": 7.4
+    },
     {"id": "n4_p", "icon": "server", "label": {"en": "Office PC", "ko": "사무용 PC"}, "color": "gray", "x": -2.4, "y": 6.4},
     {"id": "n4_s", "icon": "server", "label": {"en": "Server", "ko": "서버"}, "color": "gray", "x": 2.4, "y": 6.4},
     {"id": "n6_src", "label": {"en": "Monthly check", "ko": "매월 점검"}, "color": "gray", "x": 0.0, "y": -1.2}
@@ -189,7 +197,7 @@
         },
         {
           "en": "Check that the latest security patches are applied. After installation, inspect the security vulnerability items and take action.",
-          "ko": "최신 보안 패치가 적용되어 있는지 점검하고, 설치 후에는 보안 취약점 점검 항목에 따라 필요한 조치를 한다."
+          "ko": "최신 보안 패치가 적용되어 있는지 점검하고, 설치 후에는 보안 취약점(Vulnerability) 점검 항목에 따라 필요한 조치를 한다."
         }
       ],
       "key": {"en": "Patch right after installation", "ko": "보안 패치는 설치 직후에"},

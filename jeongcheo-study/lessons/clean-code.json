@@ -70,7 +70,7 @@
         },
         {
           "en": "Bad code is hard for other developers to understand: meaningless names, duplicated logic, high coupling, and few documents.",
-          "ko": "나쁜 코드는 다른 개발자가 이해하기 어려운 코드이다. 의미 없는 이름, 중복된 로직, 높은 결합도, 문서 부족이 특징이다."
+          "ko": "나쁜 코드는 다른 개발자가 이해하기 어려운 코드이다. 의미 없는 이름, 중복된 로직, 높은 결합도(Coupling), 문서 부족이 특징이다."
         },
         {
           "en": "Kinds of bad code :: pollution, lack of documentation, meaningless names, high coupling, architecture erosion",
@@ -124,7 +124,7 @@
         },
         {
           "en": "Minimal duplication: use common code. Abstraction: show the outline above and implement the details below.",
-          "ko": "중복성 최소화는 공통 코드를 쓰는 것, 추상화는 상위에서 간략하게 나타내고 상세 내용은 하위에서 구현하는 것이다."
+          "ko": "중복성 최소화는 공통 코드를 쓰는 것, 추상화(Abstraction)는 상위에서 간략하게 나타내고 상세 내용은 하위에서 구현하는 것이다."
         }
       ],
       "key": {"en": "Readability, simplicity, independence, no duplication, abstraction", "ko": "가독성, 단순성, 의존성 배제, 중복성 최소화, 추상화"},
@@ -207,11 +207,11 @@
       "body": [
         {
           "en": "Split classes so that each has one role and high cohesion. Use names that are easy to remember and pronounce.",
-          "ko": "클래스를 나누어 하나의 역할만 맡기고 응집도를 높인다. 기억하기 좋고 발음하기 쉬운 이름을 쓴다."
+          "ko": "클래스를 나누어 하나의 역할만 맡기고 응집도(Cohesion)를 높인다. 기억하기 좋고 발음하기 쉬운 이름을 쓴다."
         },
         {
           "en": "Follow the coding format: the calling function in front, the called function behind it, and local variables at the start of the function. Comment only where needed.",
-          "ko": "호출하는 함수는 앞에, 호출되는 함수는 뒤에 두고 지역 변수는 함수의 처음에 선언하는 등 코딩 형식을 지킨다. 주석은 꼭 필요한 곳에 단다."
+          "ko": "호출하는 함수는 앞에, 호출되는 함수는 뒤에 두고 지역 변수(Local Variable)는 함수의 처음에 선언하는 등 코딩 형식을 지킨다. 주석은 꼭 필요한 곳에 단다."
         }
       ],
       "key": {"en": "Classes, names, format, loose coupling, comments", "ko": "클래스 분할, 좋은 이름, 코딩 형식, 느슨한 결합, 적절한 주석"},

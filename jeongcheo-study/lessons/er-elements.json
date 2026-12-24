@@ -1,6 +1,7 @@
 {
   "id": "er-elements",
   "title": {"en": "Entity, Attribute, Relationship", "ko": "개체, 속성, 관계"},
+  "term": {"en": "", "ko": "Entity, Attribute, Relationship"},
   "subtitle": {"en": "Three parts of a data model", "ko": "데이터 모델을 이루는 세 가지"},
   "learn": [
     {"en": "Entity types", "ko": "개체의 종류"},
@@ -61,7 +62,7 @@
       "body": [
         {
           "en": "An entity is a person, thing, event, or concept that exists independently and needs to be stored. It is a set of attributes.",
-          "ko": "개체는 독립적으로 존재하며 저장이 필요한 사람, 사물, 사건, 개념이다. 속성들의 집합으로 표현한다."
+          "ko": "개체(Entity)는 독립적으로 존재하며 저장이 필요한 사람, 사물, 사건, 개념이다. 속성들의 집합으로 표현한다."
         },
         {
           "en": "A conceptual entity is abstract, such as a department or course. A physical entity is tangible, such as a book or student.",
@@ -111,7 +112,7 @@
         },
         {
           "en": "A dependent entity is separated from a central entity by normalization: order details, delivery details. An associative entity resolves N:M: enrollment (student and course), purchase (customer and product).",
-          "ko": "종속 엔터티(Dependent)는 주문 상세, 납품 상세처럼 정규화 과정에서 중심 엔터티에서 분리된다. 교차 엔터티(Associative)는 수강(학생과 과목), 구매(고객과 상품)처럼 N:M을 해소한다."
+          "ko": "종속 엔터티(Dependent)는 주문 상세, 납품 상세처럼 정규화(Normalization) 과정에서 중심 엔터티에서 분리된다. 교차 엔터티(Associative)는 수강(학생과 과목), 구매(고객과 상품)처럼 N:M을 해소한다."
         }
       ],
       "key": {"en": "Customer → order → order detail", "ko": "고객 → 주문 → 주문 상세"},
@@ -148,7 +149,7 @@
       "body": [
         {
           "en": "An attribute is the smallest logical unit of a database and corresponds to a field of a file. It has a name and a value, and the value may change over time.",
-          "ko": "속성은 데이터베이스를 구성하는 가장 작은 논리 단위로, 파일의 필드에 해당한다. 이름과 값으로 이루어지며 시간에 따라 변할 수 있다."
+          "ko": "속성(Attribute)은 데이터베이스를 구성하는 가장 작은 논리 단위로, 파일의 필드에 해당한다. 이름과 값으로 이루어지며 시간에 따라 변할 수 있다."
         },
         {
           "en": "An entity type is the form, an entity instance is an actual value (one row), and an entity set is a collection of instances.",
@@ -249,7 +250,7 @@
       "body": [
         {
           "en": "A relationship is an association between entities or attributes. An attribute relationship is inside one entity (ID and name), and an entity relationship is between entities (student takes course).",
-          "ko": "관계는 개체나 속성 사이의 연관성이다. 속성 관계는 한 개체 안(학번과 이름), 개체 관계는 개체 사이(학생이 과목을 수강)의 관계이다."
+          "ko": "관계(Relationship)는 개체나 속성 사이의 연관성이다. 속성 관계는 한 개체 안(학번과 이름), 개체 관계는 개체 사이(학생이 과목을 수강)의 관계이다."
         },
         {
           "en": "1:1 is a person and an ID card. 1:N is a professor and courses. N:M is students and courses.",

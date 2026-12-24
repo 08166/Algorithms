@@ -1,6 +1,7 @@
 {
   "id": "keys",
   "title": {"en": "Keys", "ko": "키"},
+  "term": {"en": "", "ko": "PK, FK"},
   "subtitle": {"en": "Attributes that tell tuples apart", "ko": "튜플을 구별하는 속성"},
   "learn": [
     {"en": "Uniqueness and minimality", "ko": "유일성과 최소성"},
@@ -103,10 +104,10 @@
       "kind": "idea",
       "title": {"en": "Uniqueness and minimality", "ko": "유일성과 최소성"},
       "body": [
-        {"en": "Uniqueness: one key value points to exactly one tuple.", "ko": "유일성은 키값 하나가 튜플 하나만 가리키는 성질이다."},
+        {"en": "Uniqueness: one key value points to exactly one tuple.", "ko": "유일성(Uniqueness)은 키값 하나가 튜플 하나만 가리키는 성질이다."},
         {
           "en": "Minimality: there is no unnecessary attribute, so nothing more can be removed. {ID, name} is unique, but not minimal.",
-          "ko": "최소성은 불필요한 속성이 없어 더 줄일 수 없는 성질이다. {학번, 이름}은 유일하지만 최소는 아니다."
+          "ko": "최소성(Minimality)은 불필요한 속성이 없어 더 줄일 수 없는 성질이다. {학번, 이름}은 유일하지만 최소는 아니다."
         }
       ],
       "key": {"en": "{ID, name} − name = still unique", "ko": "{학번, 이름}에서 이름을 빼도 유일"},
@@ -155,7 +156,7 @@
         },
         {
           "en": "A candidate key has both uniqueness and minimality. Several are possible: {ID}, {resident number}.",
-          "ko": "후보키는 유일성과 최소성을 모두 만족한다. {학번}, {주민번호}처럼 여러 개일 수 있다."
+          "ko": "후보키(Candidate Key)는 유일성과 최소성을 모두 만족한다. {학번}, {주민번호}처럼 여러 개일 수 있다."
         }
       ],
       "key": {"en": "Super key ⊇ candidate key", "ko": "슈퍼키 ⊇ 후보키"},
@@ -179,11 +180,11 @@
       "body": [
         {
           "en": "The primary key is the one chosen from the candidate keys. It can be neither NULL nor duplicated, and is underlined in an E-R diagram. NULL means the value is not known yet.",
-          "ko": "기본키는 후보키 중에서 고른 대표이다. NULL이나 중복이 허용되지 않고 E-R 다이어그램에서 밑줄로 표시한다. NULL은 아직 알려지지 않은 값이라는 뜻이다."
+          "ko": "기본키(PK)는 후보키 중에서 고른 대표이다. NULL이나 중복이 허용되지 않고 E-R 다이어그램에서 밑줄로 표시한다. NULL은 아직 알려지지 않은 값이라는 뜻이다."
         },
         {
           "en": "The remaining candidate keys are alternate keys, used as auxiliary identifiers.",
-          "ko": "기본키로 선택되지 않은 나머지 후보키가 대체키이며 보조 식별자로 쓴다."
+          "ko": "기본키로 선택되지 않은 나머지 후보키가 대체키(Alternate Key)이며 보조 식별자로 쓴다."
         }
       ],
       "key": {"en": "Candidate = primary + alternate", "ko": "후보키 = 기본키 + 대체키"},
@@ -206,7 +207,7 @@
       "body": [
         {
           "en": "A foreign key refers to the primary key of another relation. It expresses 1:N and N:M relationships and keeps referential integrity.",
-          "ko": "외래키는 다른 릴레이션의 기본키를 참조하는 속성이다. 1:N, N:M 관계를 표현하고 참조 무결성을 지킨다."
+          "ko": "외래키(FK)는 다른 릴레이션의 기본키를 참조하는 속성이다. 1:N, N:M 관계를 표현하고 참조 무결성(Referential Integrity)을 지킨다."
         },
         {
           "en": "Its value must be one of the referenced primary key values or NULL. Enrollment.ID refers to Student.ID.",
@@ -230,7 +231,7 @@
       "body": [
         {
           "en": "In an enrollment table, neither the student ID nor the course code is unique alone. {student ID, course code} together is the primary key: a composite key.",
-          "ko": "수강 테이블에서는 학번도 과목코드도 혼자서는 유일하지 않다. {학번, 과목코드}를 합친 복합키가 기본키이다."
+          "ko": "수강 테이블에서는 학번도 과목코드도 혼자서는 유일하지 않다. {학번, 과목코드}를 합친 복합키(Composite Key)가 기본키이다."
         },
         {
           "en": "The student ID is also a foreign key, and there is no alternate key. In the student table there is no foreign key.",

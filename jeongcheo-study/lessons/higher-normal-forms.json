@@ -55,7 +55,7 @@
       "body": [
         {
           "en": "A relation with overlapping candidate keys can keep an anomaly even in 3NF. In Lecture(student, course, professor), each professor teaches only one course.",
-          "ko": "후보키가 여러 개이고 서로 겹치면 3NF여도 이상 현상이 남을 수 있다. 수강(학번, 과목, 교수)에서 교수는 한 과목만 가르친다고 하자."
+          "ko": "후보키(Candidate Key)가 여러 개이고 서로 겹치면 3NF여도 이상 현상(Anomaly)이 남을 수 있다. 수강(학번, 과목, 교수)에서 교수는 한 과목만 가르친다고 하자."
         },
         {"en": "Professor → course holds, but professor is not a candidate key.", "ko": "교수 → 과목이 성립하지만 교수는 후보키가 아니다."}
       ],
@@ -234,7 +234,7 @@
         },
         {
           "en": "If rows without a match must also be kept, an outer join is used: LEFT keeps all on the left, RIGHT all on the right, FULL both. Missing values become NULL.",
-          "ko": "짝이 없는 행도 남기려면 외부 조인을 쓴다. LEFT는 왼쪽, RIGHT는 오른쪽, FULL은 양쪽을 모두 유지하고 없는 값은 NULL이 된다."
+          "ko": "짝이 없는 행도 남기려면 외부 조인(OUTER JOIN)을 쓴다. LEFT는 왼쪽, RIGHT는 오른쪽, FULL은 양쪽을 모두 유지하고 없는 값은 NULL이 된다."
         }
       ],
       "key": {"en": "Split → join = original", "ko": "분해 → 조인 = 원래"},

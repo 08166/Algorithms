@@ -115,7 +115,7 @@
       "body": [
         {
           "en": "Student 2703 has no score, so the row is not in the inner join result.",
-          "ko": "2703번 학생은 성적이 없으므로 내부 조인 결과에 나오지 않는다."
+          "ko": "2703번 학생은 성적이 없으므로 내부 조인(INNER JOIN) 결과에 나오지 않는다."
         },
         {"en": "To see students without scores too, an outer join is needed.", "ko": "성적이 없는 학생까지 보려면 외부 조인이 필요하다."}
       ],

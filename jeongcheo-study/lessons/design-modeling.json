@@ -101,7 +101,7 @@
         },
         {
           "en": "It stays abstract. Typical outputs are an architecture diagram and an interface specification.",
-          "ko": "추상화 수준이 높다. 대표 산출물은 아키텍처 다이어그램과 인터페이스 명세서이다."
+          "ko": "추상화(Abstraction) 수준이 높다. 대표 산출물은 아키텍처 다이어그램과 인터페이스 명세서이다."
         }
       ],
       "key": {
@@ -241,11 +241,11 @@
       "body": [
         {
           "en": "Divide and conquer splits a large problem into small ones. Stepwise refinement moves from an outline to details one level at a time. Modularity builds the system from separate parts.",
-          "ko": "분할과 정복은 큰 문제를 작은 문제로 나눈다. 단계적 분해는 개요에서 세부로 한 수준씩 내려간다. 모듈화는 시스템을 독립된 부분으로 만든다."
+          "ko": "분할과 정복(Divide and Conquer)은 큰 문제를 작은 문제로 나눈다. 단계적 분해는 개요에서 세부로 한 수준씩 내려간다. 모듈화는 시스템을 독립된 부분으로 만든다."
         },
         {
           "en": "Abstraction keeps the essentials and leaves out details. It has three kinds: procedural, data, and control. Information hiding keeps the inside of a module invisible to others.",
-          "ko": "추상화는 핵심만 남기고 세부를 감춘다. 과정 추상화, 데이터 추상화, 제어 추상화의 세 종류가 있다. 정보은닉은 모듈의 내부를 다른 모듈이 볼 수 없게 한다."
+          "ko": "추상화는 핵심만 남기고 세부를 감춘다. 과정 추상화, 데이터 추상화, 제어 추상화의 세 종류가 있다. 정보은닉(Information Hiding)은 모듈의 내부를 다른 모듈이 볼 수 없게 한다."
         },
         {
           "en": "Factors in dividing modules :: abstraction, modularization, information hiding, complexity, system structure",

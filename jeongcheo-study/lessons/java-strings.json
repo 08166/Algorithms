@@ -1,6 +1,7 @@
 {
   "id": "java-strings",
   "title": {"en": "Java Strings", "ko": "Java 문자열"},
+  "term": {"en": "", "ko": "String"},
   "subtitle": {"en": "Text that never changes", "ko": "한 번 만들면 바뀌지 않는 글자"},
   "learn": [
     {"en": "Literals and new String", "ko": "리터럴과 new String"},

@@ -1,6 +1,7 @@
 {
   "id": "framework-ioc",
   "title": {"en": "Frameworks & Inversion of Control", "ko": "프레임워크와 제어의 역흐름"},
+  "term": {"en": "", "ko": "IoC"},
   "subtitle": {"en": "A structure that calls your code", "ko": "내 코드를 불러 주는 뼈대"},
   "learn": [
     {"en": "What a framework provides", "ko": "프레임워크가 제공하는 것"},
@@ -28,7 +29,15 @@
     {"id": "s5c", "icon": "table", "label": {"en": "View", "ko": "뷰"}, "color": "green", "x": -2, "y": 3.5},
     {"id": "s5d", "icon": "layers", "label": {"en": "Model", "ko": "모델"}, "color": "blue", "x": 1.5, "y": 3.5},
     {"id": "n1_back", "icon": "code", "label": {"en": "Framework", "ko": "프레임워크"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
-    {"id": "n1_front", "icon": "window", "label": {"en": "Application", "ko": "애플리케이션"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {
+      "id": "n1_front",
+      "icon": "window",
+      "label": {"en": "Application", "ko": "애플리케이션"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
     {"id": "n6_c", "icon": "chip", "label": {"en": "Controller", "ko": "컨트롤러"}, "color": "purple", "x": -4.5, "y": 0.0},
     {"id": "n6_m", "icon": "layers", "label": {"en": "Model", "ko": "모델"}, "color": "blue", "x": -1.5, "y": 0.0},
     {"id": "n6_d", "label": "DAO", "color": "orange", "x": 1.5, "y": 0.0},
@@ -148,7 +157,7 @@
       "body": [
         {
           "en": "Extensibility: interfaces are extended through polymorphism, so an application can add functions and services easily and respond flexibly to change.",
-          "ko": "확장성(Extensibility)은 다형성을 이용해 인터페이스를 확장함으로써 기능과 서비스를 쉽게 추가하고 변화에 유연하게 대응하는 것이다."
+          "ko": "확장성(Extensibility)은 다형성(Polymorphism)을 이용해 인터페이스를 확장함으로써 기능과 서비스를 쉽게 추가하고 변화에 유연하게 대응하는 것이다."
         },
         {
           "en": "Polymorphism means that objects of different classes respond differently to the same message or method call. The framework offers a common interface, and developers implement it as needed.",

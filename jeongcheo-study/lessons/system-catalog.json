@@ -1,6 +1,7 @@
 {
   "id": "system-catalog",
   "title": {"en": "System Catalog", "ko": "시스템 카탈로그"},
+  "term": {"en": "", "ko": "Data Dictionary"},
   "subtitle": {"en": "Data about data", "ko": "데이터에 대한 데이터"},
   "learn": [
     {"en": "Concept of the system catalog", "ko": "시스템 카탈로그의 개념"},
@@ -41,7 +42,7 @@
       "body": [
         {
           "en": "The system catalog (data dictionary) is a system database that stores definitions and constraints of the objects the DBMS needs.",
-          "ko": "시스템 카탈로그(데이터 사전)는 DBMS가 필요로 하는 객체의 정의와 제약조건을 저장한 시스템 데이터베이스이다."
+          "ko": "시스템 카탈로그(데이터 사전)는 DBMS가 필요로 하는 객체의 정의와 제약조건(Constraint)을 저장한 시스템 데이터베이스이다."
         },
         {"en": "The information stored in it is called metadata.", "ko": "여기에 저장된 정보를 메타데이터라고 한다."}
       ],

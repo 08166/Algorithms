@@ -1,6 +1,7 @@
 {
   "id": "virtual-memory",
   "title": {"en": "Virtual Memory", "ko": "가상 기억장치"},
+  "term": {"en": "", "ko": "Virtual Memory"},
   "subtitle": {"en": "Paging, segmentation, and the steps for handling a page fault.", "ko": "페이징, 세그먼테이션, 페이지 부재의 처리 절차"},
   "learn": [
     {"en": "Why virtual memory is needed", "ko": "가상 기억장치의 필요성"},
@@ -18,7 +19,15 @@
     {"id": "pt", "icon": "table", "label": {"en": "Page table", "ko": "페이지 테이블"}, "color": "purple", "x": -0.7, "y": 1},
     {"id": "st", "icon": "table", "label": {"en": "Segment table", "ko": "세그먼트 테이블"}, "color": "purple", "x": -0.7, "y": 1},
     {"id": "mem", "icon": "memory", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 2.3, "y": 1, "w": 3},
-    {"id": "disk", "icon": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": 2.3, "y": 3.8, "w": 2},
+    {
+      "id": "disk",
+      "icon": "disk",
+      "label": {"en": "Auxiliary storage", "ko": "보조기억장치"},
+      "color": "gray",
+      "x": 2.3,
+      "y": 3.8,
+      "w": 2
+    },
     {"id": "os", "icon": "gear", "label": {"en": "Operating system", "ko": "운영체제"}, "color": "orange", "x": -0.7, "y": 3.8}
   ],
   "tokens": [
@@ -121,7 +130,7 @@
       "body": [
         {
           "en": "Small pages :: less internal fragmentation, but a larger page table and more disk transfers.",
-          "ko": "페이지가 작을 때 :: 내부 단편화는 줄지만 페이지 테이블이 커지고 디스크 접근 횟수가 늘어난다."
+          "ko": "페이지가 작을 때 :: 내부 단편화(Internal Fragmentation)는 줄지만 페이지 테이블이 커지고 디스크 접근 횟수가 늘어난다."
         },
         {
           "en": "Large pages :: a smaller page table and more efficient I/O, but more internal fragmentation and unused data in memory.",
@@ -213,7 +222,7 @@
         {"en": "Paging :: fixed size, page number + offset, internal fragmentation.", "ko": "페이징 :: 고정 크기, 페이지 번호 + 변위, 내부 단편화"},
         {
           "en": "Segmentation :: variable size, segment number + offset, external fragmentation. Sharing and protection are easier, because a segment has a logical meaning.",
-          "ko": "세그먼테이션 :: 가변 크기, 세그먼트 번호 + 변위, 외부 단편화. 논리적 의미를 가진 단위이므로 공유와 보호가 쉽다."
+          "ko": "세그먼테이션 :: 가변 크기, 세그먼트 번호 + 변위, 외부 단편화(External Fragmentation). 논리적 의미를 가진 단위이므로 공유와 보호가 쉽다."
         }
       ],
       "metrics": {},

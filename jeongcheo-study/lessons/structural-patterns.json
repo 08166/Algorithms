@@ -1,6 +1,7 @@
 {
   "id": "structural-patterns",
   "title": {"en": "Structural Patterns", "ko": "구조 패턴"},
+  "term": {"en": "", "ko": "Structural Patterns"},
   "subtitle": {"en": "Seven ways to combine classes and objects into a larger structure.", "ko": "클래스와 객체를 조합해 더 큰 구조를 만드는 일곱 가지 방법"},
   "learn": [
     {"en": "Adapter, Bridge, Composite", "ko": "어댑터, 브리지, 컴포지트"},
@@ -187,7 +188,7 @@
         },
         {
           "en": "It is an alternative to making many subclasses, because functions are combined at run time.",
-          "ko": "실행 중에 기능을 조합하므로, 하위 클래스를 잔뜩 만드는 상속의 대안이 된다."
+          "ko": "실행 중에 기능을 조합하므로, 하위 클래스를 잔뜩 만드는 상속(Inheritance)의 대안이 된다."
         }
       ],
       "key": {"en": "Wrap and add at run time", "ko": "실행 중에 감싸서 기능 추가"},

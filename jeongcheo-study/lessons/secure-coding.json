@@ -1,6 +1,7 @@
 {
   "id": "secure-coding",
   "title": {"en": "Secure Software Development", "ko": "소프트웨어 개발 보안"},
+  "term": {"en": "", "ko": "Secure Coding"},
   "subtitle": {"en": "Security goes into every step of development", "ko": "개발의 모든 단계에 보안을 넣는다"},
   "learn": [
     {"en": "Concept of secure development", "ko": "개발 보안의 개념"},
@@ -36,7 +37,15 @@
     {"id": "s7a", "icon": "code", "label": {"en": "Code", "ko": "코드"}, "color": "orange", "x": -3.2, "y": 1.8},
     {"id": "s7b", "label": {"en": "Guide", "ko": "제거 가이드"}, "color": "blue", "x": 0, "y": 1.8},
     {"id": "s7c", "icon": "code", "label": {"en": "Safe code", "ko": "안전한 코드"}, "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n4_back", "icon": "gear", "label": {"en": "Running service", "ko": "운영 중인 서비스"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {
+      "id": "n4_back",
+      "icon": "gear",
+      "label": {"en": "Running service", "ko": "운영 중인 서비스"},
+      "color": "gray",
+      "x": -3.9,
+      "y": -1,
+      "w": 8.8
+    },
     {"id": "n5_src", "label": {"en": "SDLC artifacts", "ko": "SDLC 산출물"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3},
     {"id": "n6_src", "label": {"en": "SDLC artifacts", "ko": "SDLC 산출물"}, "color": "gray", "x": -1.0, "y": -1, "w": 3}
   ],
@@ -65,7 +74,7 @@
       "body": [
         {
           "en": "If security is checked only at the end, vulnerabilities made in requirements, design, and code reach the user as they are.",
-          "ko": "보안을 맨 끝에서만 점검하면 요구사항, 설계, 코드에서 생긴 취약점이 그대로 사용자에게 간다."
+          "ko": "보안을 맨 끝에서만 점검하면 요구사항, 설계, 코드에서 생긴 취약점(Vulnerability)이 그대로 사용자에게 간다."
         },
         {"en": "Fixing one then means going back through design and code again.", "ko": "그때 고치려면 설계와 코드로 다시 돌아가야 한다."}
       ],
@@ -125,7 +134,7 @@
         },
         {
           "en": "Threat modeling, which finds possible attacks in advance, is done in the design stage.",
-          "ko": "가능한 공격을 미리 찾는 위협 모델링은 설계 단계에서 한다."
+          "ko": "가능한 공격을 미리 찾는 위협 모델링(Threat Modeling)은 설계 단계에서 한다."
         }
       ],
       "key": {"en": "Analysis: SRS. Design: design document.", "ko": "분석은 명세서, 설계는 설계서"},
@@ -150,7 +159,7 @@
       "body": [
         {
           "en": "Implementation writes the program and applies secure coding. Testing checks that requirements are met through unit, integration, system, and acceptance tests.",
-          "ko": "구현은 실제로 코딩하며 시큐어 코딩을 적용한다. 테스트는 단위, 통합, 시스템, 인수 테스트로 요구사항이 충족되는지 확인한다."
+          "ko": "구현은 실제로 코딩하며 시큐어 코딩을 적용한다. 테스트는 단위, 통합, 시스템, 인수 테스트(Acceptance Test)로 요구사항이 충족되는지 확인한다."
         },
         {
           "en": "Operation and maintenance fixes errors found in real use and improves the software. It is divided into corrective, preventive, perfective, and adaptive maintenance.",
@@ -285,7 +294,7 @@
       "body": [
         {
           "en": "Risk-based security tests look at the test plan, code review looks at the code, and penetration tests look at test results and field feedback.",
-          "ko": "위험 기반 보안 테스트는 테스트 계획, 코드 검토는 코드, 침투 테스트는 테스트 결과와 현장 피드백을 대상으로 한다."
+          "ko": "위험 기반 보안 테스트는 테스트 계획, 코드 검토는 코드, 침투 테스트(Penetration Test)는 테스트 결과와 현장 피드백을 대상으로 한다."
         },
         {"en": "Security operations look at feedback from the field.", "ko": "보안 운영은 현장 피드백을 대상으로 한다."},
         {"en": "Penetration tests are done mainly in the test stage.", "ko": "침투 테스트는 주로 테스트 단계에서 한다."}

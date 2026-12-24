@@ -1,6 +1,7 @@
 {
   "id": "python-tuple",
   "title": {"en": "Python Tuples", "ko": "Python 튜플"},
+  "term": {"en": "", "ko": "tuple"},
   "subtitle": {"en": "An ordered group that never changes", "ko": "순서는 있지만 바뀌지 않는 묶음"},
   "learn": [
     {"en": "Structure of a tuple", "ko": "튜플의 구조"},

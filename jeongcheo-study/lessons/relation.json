@@ -1,6 +1,7 @@
 {
   "id": "relation",
   "title": {"en": "Structure of a Relation", "ko": "릴레이션의 구조"},
+  "term": {"en": "", "ko": "Table"},
   "subtitle": {"en": "Schema, instance, degree, cardinality", "ko": "스키마, 인스턴스, 차수, 기수"},
   "learn": [
     {"en": "Relation schema and instance", "ko": "릴레이션 스키마와 인스턴스"},
@@ -91,7 +92,7 @@
       "body": [
         {
           "en": "A relation schema is the relation name and its set of attributes with names, types, and constraints. It contains no data.",
-          "ko": "릴레이션 스키마는 릴레이션 이름과 속성의 집합이다. 속성의 이름, 타입, 제약조건을 정의하며 데이터는 없다."
+          "ko": "릴레이션 스키마는 릴레이션 이름과 속성의 집합이다. 속성의 이름, 타입, 제약조건(Constraint)을 정의하며 데이터는 없다."
         },
         {"en": "Student(student ID, name, year, department no.) is a schema.", "ko": "학생(학생번호, 학생이름, 학년, 학과번호)이 스키마이다."}
       ],
@@ -134,7 +135,7 @@
       "body": [
         {
           "en": "An instance is the set of tuples actually stored. Each row is one entity or event, and it satisfies domain, key, and referential constraints.",
-          "ko": "인스턴스는 실제로 저장된 튜플의 집합이다. 각 행은 개체나 사건 하나이며 도메인, 키, 참조 무결성 제약을 만족한다."
+          "ko": "인스턴스는 실제로 저장된 튜플의 집합이다. 각 행은 개체나 사건 하나이며 도메인, 키, 참조 무결성(Referential Integrity) 제약을 만족한다."
         },
         {"en": "It changes with INSERT, UPDATE, and DELETE.", "ko": "INSERT, UPDATE, DELETE로 계속 바뀐다."}
       ],
@@ -221,7 +222,7 @@
         },
         {
           "en": "Cardinality is the number of tuples (rows). It describes the instance. With 4 attributes, 2 candidate keys, and 7 tuples, the degree is 4 and the cardinality is 7.",
-          "ko": "기수(Cardinality)는 튜플(행)의 수이다. 인스턴스를 설명한다. 속성 4개, 후보키 2개, 튜플 7개이면 차수는 4, 기수는 7이다."
+          "ko": "기수(Cardinality)는 튜플(행)의 수이다. 인스턴스를 설명한다. 속성 4개, 후보키(Candidate Key) 2개, 튜플 7개이면 차수는 4, 기수는 7이다."
         }
       ],
       "key": {"en": "Degree 4, cardinality 7", "ko": "차수 4, 기수 7"},
@@ -290,7 +291,7 @@
       "body": [
         {
           "en": "Tuples are unique :: no two are the same, identified by the primary key.",
-          "ko": "튜플의 유일성 :: 같은 튜플은 없으며 기본키로 식별한다."
+          "ko": "튜플의 유일성(Uniqueness) :: 같은 튜플은 없으며 기본키(PK)로 식별한다."
         },
         {
           "en": "Tuples have no order :: the DBMS does not guarantee it, so ORDER BY is used.",
@@ -298,7 +299,7 @@
         },
         {
           "en": "Attributes are atomic: one value per cell, the core of 1NF. Attributes have no order, but their names are unique.",
-          "ko": "속성의 원자성: 한 칸에 값 하나만 넣으며 1NF의 핵심 조건이다. 속성의 무순서성: 열의 순서에 의미가 없고 이름은 유일하다."
+          "ko": "속성의 원자성(Atomicity): 한 칸에 값 하나만 넣으며 1NF의 핵심 조건이다. 속성의 무순서성: 열의 순서에 의미가 없고 이름은 유일하다."
         }
       ],
       "key": {"en": "Two phone numbers in a cell → violation", "ko": "한 칸에 전화번호 두 개 → 위반"},

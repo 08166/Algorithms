@@ -94,7 +94,7 @@
         },
         {
           "en": "Execution: test automation, static analysis, dynamic analysis, performance test, monitoring. Management: coverage analysis, configuration management, defect tracking.",
-          "ko": "수행 단계는 테스트 자동화, 정적 분석, 동적 분석, 성능 테스트, 모니터링 도구를, 관리 단계는 커버리지 분석, 형상 관리, 결함 추적 도구를 쓴다."
+          "ko": "수행 단계는 테스트 자동화, 정적 분석(Static Analysis), 동적 분석(Dynamic Analysis), 성능 테스트, 모니터링 도구를, 관리 단계는 커버리지 분석, 형상 관리(Configuration Management), 결함 추적 도구를 쓴다."
         }
       ],
       "key": {"en": "Requirements → test cases → execution → tracking", "ko": "요구사항 관리 → 케이스 생성 → 실행 → 결함 추적"},
@@ -312,7 +312,7 @@
         },
         {
           "en": "Mockito, EasyMock, and PowerMock make mock objects in Java. Selenium tests web applications in several browsers. Protractor was an end-to-end test tool for Angular, and its support ended in 2023.",
-          "ko": "Mockito, EasyMock, PowerMock은 Java에서 목 객체를 만든다. Selenium은 여러 브라우저에서 웹 애플리케이션을 테스트한다. Protractor는 Angular용 종단 간 테스트 도구였으며 2023년에 지원이 끝났다."
+          "ko": "Mockito, EasyMock, PowerMock은 Java에서 목 객체를 만든다. Selenium은 여러 브라우저에서 웹 애플리케이션을 테스트한다. Protractor는 Angular용 종단 간(End-to-End) 테스트 도구였으며 2023년에 지원이 끝났다."
         },
         {"en": "HttpUnit :: web applications", "ko": "HttpUnit :: 웹 애플리케이션"},
         {"en": "DbUnit :: databases", "ko": "DbUnit :: 데이터베이스"},

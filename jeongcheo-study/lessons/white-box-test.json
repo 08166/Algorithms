@@ -101,7 +101,7 @@
     {
       "short": {"en": "Basis path", "ko": "기초 경로"},
       "kind": "solution",
-      "title": {"en": "Basis path testing", "ko": "기초 경로 검사"},
+      "title": {"en": "Basis path testing", "ko": "기초 경로 검사 (Basis Path)"},
       "body": [
         {
           "en": "Proposed by Tom McCabe. Draw the control flow graph, find the independent paths, and make a test case for each.",
@@ -134,7 +134,7 @@
       "body": [
         {
           "en": "V(G) = E - N + 2P. E is the number of edges, N the number of nodes, and P the number of connected components (1 for a single module).",
-          "ko": "V(G) = E - N + 2P. E는 간선 수, N은 노드 수, P는 연결 성분 수(단일 모듈이면 1)이다."
+          "ko": "V(G) = E - N + 2P. E는 간선(Edge) 수, N은 노드 수, P는 연결 성분 수(단일 모듈이면 1)이다."
         },
         {
           "en": "This graph has 4 edges and 4 nodes, so V(G) = 4 - 4 + 2 = 2. The value equals the number of independent paths.",

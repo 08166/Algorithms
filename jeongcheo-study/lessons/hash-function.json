@@ -76,7 +76,10 @@
           "en": "Hashing is one-way. It has no key and no decryption, so the original cannot be restored from the hash value.",
           "ko": "해시는 단방향이다. 키도 복호화도 없으므로 해시값에서 원래 값을 되돌릴 수 없다."
         },
-        {"en": "It is used for integrity checks, digital signatures, and blockchains.", "ko": "무결성 검사, 전자서명, 블록체인에 사용한다."}
+        {
+          "en": "It is used for integrity checks, digital signatures, and blockchains.",
+          "ko": "무결성 검사, 전자서명(Digital Signature), 블록체인에 사용한다."
+        }
       ],
       "key": {"en": "Encryption returns, hashing does not", "ko": "암호화는 되돌리고, 해시는 못 되돌린다"},
       "metrics": {"key": {"en": "One-way", "ko": "단방향"}},
@@ -157,7 +160,7 @@
       "body": [
         {
           "en": "Collision resistance: any two different inputs with the same hash value cannot be found.",
-          "ko": "충돌 저항성은 해시값이 같은 서로 다른 두 입력을 찾을 수 없는 성질이다."
+          "ko": "충돌(Collision) 저항성은 해시값이 같은 서로 다른 두 입력을 찾을 수 없는 성질이다."
         },
         {
           "en": "The attacker can choose both inputs freely, so this is the hardest to keep.",

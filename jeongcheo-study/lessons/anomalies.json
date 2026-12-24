@@ -1,6 +1,7 @@
 {
   "id": "anomalies",
   "title": {"en": "Anomalies", "ko": "이상 현상"},
+  "term": {"en": "", "ko": "Anomaly"},
   "subtitle": {"en": "What goes wrong when one table holds too much", "ko": "한 테이블에 너무 많이 담으면 생기는 일"},
   "learn": [
     {"en": "Cause of anomalies", "ko": "이상 현상의 원인"},
@@ -99,11 +100,11 @@
       "body": [
         {
           "en": "Insertion anomaly: other unnecessary data must be entered together.",
-          "ko": "삽입 이상은 데이터를 넣을 때 불필요한 다른 데이터까지 입력해야 하는 현상이다."
+          "ko": "삽입 이상(Insertion Anomaly)은 데이터를 넣을 때 불필요한 다른 데이터까지 입력해야 하는 현상이다."
         },
         {
           "en": "New student 700 cannot be stored without a course, because the course code is part of the primary key.",
-          "ko": "신입생 700번은 수강 과목이 없으면 저장할 수 없다. 과목코드가 기본키의 일부이기 때문이다."
+          "ko": "신입생 700번은 수강 과목이 없으면 저장할 수 없다. 과목코드가 기본키(PK)의 일부이기 때문이다."
         }
       ],
       "key": {"en": "700, NULL → refused", "ko": "700, NULL → 거부"},
@@ -121,7 +122,10 @@
       "kind": "problem",
       "title": {"en": "Needed data disappears too", "ko": "필요한 데이터까지 사라진다"},
       "body": [
-        {"en": "Deletion anomaly: data you did not want to delete is lost together.", "ko": "삭제 이상은 원하지 않는 데이터까지 함께 지워지는 현상이다."},
+        {
+          "en": "Deletion anomaly: data you did not want to delete is lost together.",
+          "ko": "삭제 이상(Deletion Anomaly)은 원하지 않는 데이터까지 함께 지워지는 현상이다."
+        },
         {
           "en": "If student 100 cancels the only course C413, the row disappears and the year of student 100 is lost as well.",
           "ko": "100번 학생이 유일한 과목 C413을 취소하면 행이 사라져 100번의 학년 정보도 없어진다."
@@ -144,7 +148,7 @@
       "body": [
         {
           "en": "Update anomaly: only some of the duplicated values are changed, so they become inconsistent.",
-          "ko": "갱신 이상은 중복 저장된 값 중 일부만 수정되어 불일치가 생기는 현상이다."
+          "ko": "갱신 이상(Update Anomaly)은 중복 저장된 값 중 일부만 수정되어 불일치가 생기는 현상이다."
         },
         {
           "en": "When student 400 goes from year 2 to year 3, every row must be changed. If one is missed, the year is both 2 and 3.",
@@ -176,7 +180,7 @@
       "body": [
         {
           "en": "Normalization splits the table: Enrollment(ID, course code, grade) and Student(ID, year).",
-          "ko": "정규화로 테이블을 나눈다. 수강(학번, 과목코드, 성적)과 학생(학번, 학년)이다."
+          "ko": "정규화(Normalization)로 테이블을 나눈다. 수강(학번, 과목코드, 성적)과 학생(학번, 학년)이다."
         },
         {"en": "The year is stored once, so all three anomalies disappear.", "ko": "학년이 한 번만 저장되므로 세 가지 이상 현상이 모두 사라진다."}
       ],

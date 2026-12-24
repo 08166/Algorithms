@@ -1,6 +1,7 @@
 {
   "id": "subquery",
   "title": {"en": "Subquery", "ko": "하위 질의"},
+  "term": {"en": "", "ko": "서브쿼리"},
   "subtitle": {"en": "A SELECT inside SQL", "ko": "SQL 안의 또 다른 SELECT"},
   "learn": [
     {"en": "Concept of a subquery", "ko": "하위 질의의 개념"},

@@ -148,7 +148,7 @@
         },
         {
           "en": "It is compiled in advance, so it is fast and reusable. A procedure does not return a value with RETURN. Parameters are IN (input, default), OUT (passes a result), and INOUT (both). Oracle writes it as IN OUT.",
-          "ko": "미리 컴파일되어 빠르고 재사용할 수 있다. 프로시저는 RETURN으로 값을 돌려주지 않는다. 매개변수는 IN(입력, 기본값), OUT(결과 전달), INOUT(둘 다)이 있다. Oracle에서는 IN OUT으로 띄어 쓴다."
+          "ko": "미리 컴파일되어 빠르고 재사용할 수 있다. 프로시저는 RETURN으로 값을 돌려주지 않는다. 매개변수(Parameter)는 IN(입력, 기본값), OUT(결과 전달), INOUT(둘 다)이 있다. Oracle에서는 IN OUT으로 띄어 쓴다."
         },
         {
           "en": "An anonymous block is not stored, so it cannot be called again by name. A procedure is stored with a name.",

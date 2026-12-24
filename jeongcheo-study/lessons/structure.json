@@ -1,6 +1,7 @@
 {
   "id": "structure",
   "title": {"en": "Structures", "ko": "구조체"},
+  "term": {"en": "", "ko": "struct"},
   "subtitle": {"en": "Different types, one unit", "ko": "서로 다른 자료형을 하나로"},
   "learn": [
     {"en": "Concept of structures", "ko": "구조체의 개념"},
@@ -213,7 +214,7 @@
         },
         {
           "en": "A structure with a pointer to the same type can be connected into a linked list.",
-          "ko": "같은 자료형을 가리키는 포인터를 멤버로 두면 연결 리스트를 만들 수 있다."
+          "ko": "같은 자료형을 가리키는 포인터를 멤버로 두면 연결 리스트(Linked List)를 만들 수 있다."
         }
       ],
       "key": {"en": "typedef makes an alias.", "ko": "typedef는 별칭을 만든다"},

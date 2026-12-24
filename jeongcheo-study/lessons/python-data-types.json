@@ -1,6 +1,7 @@
 {
   "id": "python-data-types",
   "title": {"en": "Python Data Types", "ko": "Python 자료형"},
+  "term": {"en": "", "ko": "Data Type"},
   "subtitle": {"en": "What each type can and cannot do", "ko": "자료형마다 되는 일과 안 되는 일"},
   "learn": [
     {"en": "Numbers, bool, None", "ko": "숫자, bool, None"},

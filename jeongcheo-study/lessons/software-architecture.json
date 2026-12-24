@@ -110,7 +110,7 @@
       "kind": "idea",
       "title": {"en": "System quality attributes", "ko": "시스템 품질 속성"},
       "body": [
-        {"en": "Availability :: usable whenever needed.", "ko": "가용성 :: 필요할 때 언제든 쓸 수 있다."},
+        {"en": "Availability :: usable whenever needed.", "ko": "가용성(Availability) :: 필요할 때 언제든 쓸 수 있다."},
         {"en": "Modifiability :: easy to add and change.", "ko": "변경 용이성 :: 기능을 쉽게 더하고 바꿀 수 있다."},
         {"en": "Performance :: response time and throughput.", "ko": "성능 :: 응답 시간과 처리량이다."},
         {"en": "Security :: blocks unauthorized use.", "ko": "보안성 :: 권한 없는 사용을 막는다."},
@@ -193,7 +193,7 @@
         },
         {
           "en": "The principles are simplicity, efficiency, division into layers, abstraction, and modularity.",
-          "ko": "설계 원리는 단순성, 효율성, 분할(계층화), 추상화, 모듈화이다."
+          "ko": "설계 원리는 단순성, 효율성, 분할(계층화), 추상화(Abstraction), 모듈화이다."
         }
       ],
       "key": {"en": "Goals → type → pattern → subsystems → review", "ko": "목표 설정 → 타입 결정 → 패턴 적용 → 서브시스템 구체화 → 검토"},

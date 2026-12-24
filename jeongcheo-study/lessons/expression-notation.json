@@ -1,6 +1,7 @@
 {
   "id": "expression-notation",
   "title": {"en": "Prefix, Infix, Postfix", "ko": "전위, 중위, 후위 표기"},
+  "term": {"en": "", "ko": "Prefix, Infix, Postfix"},
   "subtitle": {"en": "Where does the operator go?", "ko": "연산자를 어디에 둘까"},
   "learn": [
     {"en": "Three notations", "ko": "세 가지 표기법"},

@@ -61,7 +61,7 @@
         },
         {
           "en": "It can be accessed non-sequentially by following edges, and insertion and deletion are flexible.",
-          "ko": "간선을 따라 비순차적으로 접근할 수 있고 삽입과 삭제가 유연하다."
+          "ko": "간선(Edge)을 따라 비순차적으로 접근할 수 있고 삽입과 삭제가 유연하다."
         }
       ],
       "key": {"en": "Tree: hierarchy. Graph: network.", "ko": "트리는 계층, 그래프는 망"},
@@ -112,7 +112,7 @@
         },
         {
           "en": "A node with degree 0 is a terminal (leaf) node: C, D, E. A node with one or more children is an internal node.",
-          "ko": "차수가 0인 노드는 단말(리프) 노드로 C, D, E이다. 자식이 하나 이상 있으면 내부 노드이다."
+          "ko": "차수(Degree)가 0인 노드는 단말(리프) 노드로 C, D, E이다. 자식이 하나 이상 있으면 내부 노드이다."
         }
       ],
       "key": {"en": "Leaves: C, D, E", "ko": "리프: C, D, E"},
@@ -142,7 +142,7 @@
         },
         {
           "en": "If the root is level 0, A is 0, B and C are 1, and D and E are 2. The depth is the largest level: 2.",
-          "ko": "루트를 레벨 0으로 하면 A는 0, B와 C는 1, D와 E는 2이다. 깊이는 가장 큰 레벨인 2이다."
+          "ko": "루트를 레벨(Level) 0으로 하면 A는 0, B와 C는 1, D와 E는 2이다. 깊이는 가장 큰 레벨인 2이다."
         }
       ],
       "key": {"en": "Degree 2, depth 2", "ko": "차수 2, 깊이 2"},
@@ -171,7 +171,7 @@
         },
         {
           "en": "Terminal nodes: D, E, I, G, J. The ancestors of I are A, B, and F. With root level 0, the depth is 3.",
-          "ko": "단말 노드는 D, E, I, G, J이다. I의 조상은 A, B, F이다. 루트를 레벨 0으로 하면 깊이는 3이다."
+          "ko": "단말 노드(Leaf Node)는 D, E, I, G, J이다. I의 조상은 A, B, F이다. 루트를 레벨 0으로 하면 깊이는 3이다."
         }
       ],
       "key": "A → B → F → I",

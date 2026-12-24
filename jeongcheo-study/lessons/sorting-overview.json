@@ -1,6 +1,7 @@
 {
   "id": "sorting-overview",
   "title": {"en": "Overview of Sorting", "ko": "정렬의 개요"},
+  "term": {"en": "", "ko": "Sorting"},
   "subtitle": {"en": "Put in order by a standard", "ko": "기준에 따라 줄을 세운다"},
   "learn": [
     {"en": "Internal and external sorting", "ko": "내부 정렬과 외부 정렬"},
@@ -170,7 +171,7 @@
       "body": [
         {
           "en": "A stable sort keeps the original order of elements with the same key: A1, A2 stay A1, A2.",
-          "ko": "안정 정렬은 키가 같은 원소의 원래 순서를 유지한다. A1, A2가 그대로 A1, A2이다."
+          "ko": "안정 정렬(Stable Sort)은 키가 같은 원소의 원래 순서를 유지한다. A1, A2가 그대로 A1, A2이다."
         },
         {
           "en": "Stable: bubble, insertion, merge, radix. Unstable: selection, shell, quick, heap. It matters when sorting by several keys.",

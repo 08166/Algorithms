@@ -171,7 +171,7 @@
         },
         {
           "en": "Preprocessing comes before compiling: remove comments, replace macros, insert libraries. The usual order is compile, packaging, unit test, static analysis, reporting, deployment, final build.",
-          "ko": "컴파일 전에 전처리를 한다. 주석 제거, 매크로 치환, 라이브러리 삽입이 여기에 든다. 일반적인 순서는 컴파일, 패키징, 단위 테스트, 정적 분석, 리포팅, 배포, 최종 빌드이다."
+          "ko": "컴파일 전에 전처리를 한다. 주석 제거, 매크로 치환, 라이브러리 삽입이 여기에 든다. 일반적인 순서는 컴파일, 패키징, 단위 테스트(Unit Test), 정적 분석(Static Analysis), 리포팅, 배포, 최종 빌드이다."
         }
       ],
       "key": {

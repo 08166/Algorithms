@@ -158,7 +158,7 @@
       "body": [
         {
           "en": "A spanning tree is a subgraph that includes all vertices without a cycle. It has n - 1 edges.",
-          "ko": "신장 트리는 모든 정점을 포함하면서 사이클이 없는 부분 그래프이다. 간선은 n - 1개이다."
+          "ko": "신장 트리(Spanning Tree)는 모든 정점을 포함하면서 사이클이 없는 부분 그래프이다. 간선은 n - 1개이다."
         },
         {"en": "Connecting 4 cities needs at least 3 roads.", "ko": "도시 4개를 이으려면 도로가 적어도 3개 필요하다."}
       ],

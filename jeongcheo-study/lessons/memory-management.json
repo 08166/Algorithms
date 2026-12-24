@@ -1,6 +1,7 @@
 {
   "id": "memory-management",
   "title": {"en": "Memory Management", "ko": "기억장치 관리"},
+  "term": {"en": "", "ko": "Memory Management"},
   "subtitle": {"en": "Fetch strategies, placement strategies, and fragmentation.", "ko": "반입 전략, 배치 전략, 단편화"},
   "learn": [
     {"en": "Demand and anticipatory paging", "ko": "요구 반입과 예상 반입"},
@@ -17,7 +18,15 @@
     {"id": "h4", "label": {"en": "Hole 4: 30K", "ko": "공백 4: 30K"}, "color": "orange", "x": 6, "y": 0},
     {"id": "cpu", "icon": "chip", "label": "CPU", "color": "blue", "x": 4, "y": -2},
     {"id": "mem", "icon": "memory", "label": {"en": "Main memory", "ko": "주기억장치"}, "color": "green", "x": 0.5, "y": 1, "w": 4},
-    {"id": "disk", "icon": "disk", "label": {"en": "Auxiliary storage", "ko": "보조기억장치"}, "color": "gray", "x": -3.5, "y": 1, "w": 2}
+    {
+      "id": "disk",
+      "icon": "disk",
+      "label": {"en": "Auxiliary storage", "ko": "보조기억장치"},
+      "color": "gray",
+      "x": -3.5,
+      "y": 1,
+      "w": 2
+    }
   ],
   "tokens": [
     {"id": "j", "label": "13K", "color": "red"},
@@ -43,7 +52,7 @@
         },
         {
           "en": "With demand paging, a page is loaded only when it is referenced. No memory is wasted, but each first reference causes a page fault.",
-          "ko": "요구 반입은 페이지가 실제로 참조될 때 적재한다. 기억장치를 낭비하지 않지만 처음 참조할 때마다 페이지 부재가 발생한다."
+          "ko": "요구 반입은 페이지가 실제로 참조될 때 적재한다. 기억장치를 낭비하지 않지만 처음 참조할 때마다 페이지 부재(Page Fault)가 발생한다."
         }
       ],
       "key": {"en": "Fetch: when to load. Placement: where to load. Replacement: what to remove.", "ko": "반입: 언제, 배치: 어디에, 교체: 무엇을"},
@@ -193,7 +202,7 @@
         },
         {
           "en": "Internal fragmentation comes from fixed partitions, external fragmentation from variable partitions.",
-          "ko": "내부 단편화는 고정 분할에서, 외부 단편화는 가변 분할에서 발생한다."
+          "ko": "내부 단편화(Internal Fragmentation)는 고정 분할에서, 외부 단편화(External Fragmentation)는 가변 분할에서 발생한다."
         }
       ],
       "metrics": {},

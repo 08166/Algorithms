@@ -1,6 +1,7 @@
 {
   "id": "storage-class",
   "title": {"en": "Storage Classes in C", "ko": "C언어의 기억 클래스"},
+  "term": {"en": "", "ko": "Storage Class"},
   "subtitle": {"en": "Where a variable lives, and for how long", "ko": "변수가 어디에서 얼마나 오래 사는가"},
   "learn": [
     {"en": "Automatic variables", "ko": "자동 변수"},

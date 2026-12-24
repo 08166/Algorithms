@@ -42,7 +42,7 @@
       "body": [
         {
           "en": "Several methods in one class share a name but have different parameter lists: number, type, or order.",
-          "ko": "오버로딩(Overloading)은 한 클래스 안에서 메서드 이름은 같게 하고 매개변수 목록(개수, 타입, 순서)을 다르게 하여 여러 개 정의하는 것이다."
+          "ko": "오버로딩(Overloading)은 한 클래스 안에서 메서드 이름은 같게 하고 매개변수(Parameter) 목록(개수, 타입, 순서)을 다르게 하여 여러 개 정의하는 것이다."
         },
         {
           "en": "The compiler looks at the arguments and picks the method at compile time. This is static binding.",
@@ -79,7 +79,7 @@
         },
         {
           "en": "The access modifier and the declared exceptions are also not conditions. They may be the same or different.",
-          "ko": "접근 제어자와 예외 선언도 조건이 아니다. 같아도 되고 달라도 된다."
+          "ko": "접근 제어자(Access Modifier)와 예외 선언도 조건이 아니다. 같아도 되고 달라도 된다."
         }
       ],
       "key": {"en": "At least one of number, type, or order must differ.", "ko": "매개변수의 개수, 타입, 순서 중 하나는 달라야 한다."},

@@ -150,7 +150,7 @@
       "body": [
         {
           "en": "An access modifier decides who can use a member. The range grows from private to public.",
-          "ko": "접근 제어자는 멤버를 누가 쓸 수 있는지 정한다. private에서 public으로 갈수록 넓어진다."
+          "ko": "접근 제어자(Access Modifier)는 멤버를 누가 쓸 수 있는지 정한다. private에서 public으로 갈수록 넓어진다."
         },
         {"en": "private :: only the same class", "ko": "private :: 그 클래스 안에서만"},
         {"en": "default :: also the same package. Written with no keyword", "ko": "default :: 같은 패키지까지. 아무것도 쓰지 않은 상태이다"},

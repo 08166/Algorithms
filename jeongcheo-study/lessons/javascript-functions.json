@@ -114,7 +114,7 @@
       "body": [
         {
           "en": "The arrow function came with ES6. (x, y) => { return x + y; } receives two arguments and returns the sum. With a single expression, the braces and return can be omitted: (x, y) => x + y.",
-          "ko": "화살표 함수는 ES6에서 도입되었다. (x, y) => { return x + y; }는 두 인자를 받아 합을 반환한다. 표현식이 하나면 중괄호와 return을 생략해 (x, y) => x + y로 적는다."
+          "ko": "화살표 함수(Arrow Function)는 ES6에서 도입되었다. (x, y) => { return x + y; }는 두 인자를 받아 합을 반환한다. 표현식이 하나면 중괄호와 return을 생략해 (x, y) => x + y로 적는다."
         },
         {
           "en": "It has no this or arguments of its own and uses those of the outer scope.",
@@ -272,11 +272,11 @@
       "body": [
         {
           "en": "A higher-order function satisfies at least one of two conditions: it receives a function as an argument (map, filter), or it returns a function (as when creating a closure).",
-          "ko": "고차 함수는 다른 함수를 인자로 받거나(map, filter), 함수를 결과로 반환하는(클로저를 만드는 함수) 두 조건 중 하나 이상을 만족하는 함수이다."
+          "ko": "고차 함수(Higher-order Function)는 다른 함수를 인자로 받거나(map, filter), 함수를 결과로 반환하는(클로저를 만드는 함수) 두 조건 중 하나 이상을 만족하는 함수이다."
         },
         {
           "en": "It is possible in languages that treat functions as first-class citizens, which can be assigned to variables, passed as arguments, and returned. The code becomes simple and flexible.",
-          "ko": "함수를 일급 객체로 다루는 언어에서 가능하다. 일급 객체는 변수에 할당하고, 인자로 넘기고, 반환값으로 쓸 수 있는 객체이다. 코드를 간결하고 유연하게 만들 수 있다."
+          "ko": "함수를 일급 객체로 다루는 언어에서 가능하다. 일급 객체는 변수에 할당하고, 인자로 넘기고, 반환값(Return Value)으로 쓸 수 있는 객체이다. 코드를 간결하고 유연하게 만들 수 있다."
         }
       ],
       "key": "[1, 2, 3].map(x => x * 2) → [2, 4, 6]",
@@ -304,7 +304,7 @@
       "body": [
         {
           "en": "async/await is asynchronous syntax introduced in ES2017. Complicated asynchronous code such as callback hell can be written as if it ran in order.",
-          "ko": "async/await은 ES2017에서 도입된 비동기 처리 문법이다. 콜백 헬 같은 복잡한 비동기 코드를 순서대로 실행되는 것처럼 간결하게 적을 수 있다."
+          "ko": "async/await은 ES2017에서 도입된 비동기(Asynchronous) 처리 문법이다. 콜백 헬 같은 복잡한 비동기 코드를 순서대로 실행되는 것처럼 간결하게 적을 수 있다."
         },
         {
           "en": "A function marked async always returns a Promise. await pauses that function until the Promise is settled, while other work continues.",

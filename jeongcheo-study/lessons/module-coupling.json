@@ -1,6 +1,7 @@
 {
   "id": "module-coupling",
   "title": {"en": "Modules and Coupling", "ko": "모듈과 결합도"},
+  "term": {"en": "", "ko": "Coupling"},
   "subtitle": {
     "en": "Why modules should be independent, and the six levels of coupling from weakest to strongest.",
     "ko": "모듈이 독립적이어야 하는 이유와 약한 것부터 강한 것까지 여섯 가지 결합도"
@@ -94,7 +95,7 @@
     {
       "short": {"en": "Data", "ko": "자료"},
       "kind": "solution",
-      "title": {"en": "Data coupling", "ko": "자료 결합도"},
+      "title": {"en": "Data coupling", "ko": "자료 결합도 (Data)"},
       "body": [
         {
           "en": "Coupling is how much two modules depend on each other. In data coupling, A passes B only the values it needs.",
@@ -114,7 +115,7 @@
     {
       "short": {"en": "Stamp", "ko": "스탬프"},
       "kind": "idea",
-      "title": {"en": "Stamp coupling", "ko": "스탬프 결합도"},
+      "title": {"en": "Stamp coupling", "ko": "스탬프 결합도 (Stamp)"},
       "body": [
         {
           "en": "Two modules use the same data structure, such as an array or a record, even if one of them needs only one field.",
@@ -137,7 +138,7 @@
     {
       "short": {"en": "Control", "ko": "제어"},
       "kind": "problem",
-      "title": {"en": "Control coupling", "ko": "제어 결합도"},
+      "title": {"en": "Control coupling", "ko": "제어 결합도 (Control)"},
       "body": [
         {
           "en": "A passes a signal, such as a flag, that decides which logic B runs. A must therefore know how B works inside.",
@@ -160,7 +161,7 @@
     {
       "short": {"en": "External", "ko": "외부"},
       "kind": "problem",
-      "title": {"en": "External coupling", "ko": "외부 결합도"},
+      "title": {"en": "External coupling", "ko": "외부 결합도 (External)"},
       "body": [
         {
           "en": "The modules refer to a variable declared outside, or depend on the same external file format, device, or protocol.",
@@ -215,11 +216,11 @@
     {
       "short": {"en": "Common", "ko": "공통"},
       "kind": "problem",
-      "title": {"en": "Common coupling", "ko": "공통 결합도"},
+      "title": {"en": "Common coupling", "ko": "공통 결합도 (Common)"},
       "body": [
         {
           "en": "Several modules read and write one common data area, such as global variables.",
-          "ko": "여러 모듈이 전역 변수 같은 공통 자료 영역을 함께 읽고 쓴다."
+          "ko": "여러 모듈이 전역 변수(Global Variable) 같은 공통 자료 영역을 함께 읽고 쓴다."
         },
         {
           "en": "When A changes the area, B and C are affected even though A never called them, so the cause of an error is hard to find.",
@@ -242,7 +243,7 @@
     {
       "short": {"en": "Content", "ko": "내용"},
       "kind": "problem",
-      "title": {"en": "Content coupling", "ko": "내용 결합도"},
+      "title": {"en": "Content coupling", "ko": "내용 결합도 (Content)"},
       "body": [
         {
           "en": "A directly uses or changes the inside of B, for example by branching into the middle of B or editing its local data.",

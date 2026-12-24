@@ -152,7 +152,7 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
         if q.is_empty() { return None; }
         let has = |text: &str| text.to_lowercase().contains(&q);
         Some(lessons.with_value(|all| {
-            let names = all.iter().filter(|l| has(&l.title)).map(|l| (l.title.clone(), l.subtitle.clone(), format!("#/{}/1", l.id)));
+            let names = all.iter().filter(|l| has(&l.title) || has(&l.term)).map(|l| (l.title.clone(), l.subtitle.clone(), format!("#/{}/1", l.id)));
             let steps = all.iter().flat_map(|l| {
                 l.steps.iter().enumerate()
                     .filter(|(_, s)| has(&s.title) || has(&s.short) || s.key.as_deref().is_some_and(&has))

@@ -1,6 +1,7 @@
 {
   "id": "distributed-database",
   "title": {"en": "Distributed Database", "ko": "분산 데이터베이스"},
+  "term": {"en": "", "ko": "Distributed Database"},
   "subtitle": {"en": "Many places, one database", "ko": "여러 곳에 있지만 하나처럼"},
   "learn": [{"en": "Concept and components", "ko": "개념과 구성 요소"}, {"en": "Transparency", "ko": "투명성"}, {"en": "Pros and cons", "ko": "장단점"}],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
@@ -129,7 +130,7 @@
       "body": [
         {
           "en": "Location transparency: the physical location need not be known. The same SQL works whichever server holds the data.",
-          "ko": "위치 투명성은 물리적 위치를 몰라도 되는 것이다. 데이터가 어느 서버에 있든 같은 SQL을 쓴다."
+          "ko": "위치 투명성(Location Transparency)은 물리적 위치를 몰라도 되는 것이다. 데이터가 어느 서버에 있든 같은 SQL을 쓴다."
         },
         {
           "en": "Replication transparency: even with several copies, it is used as if there were one.",
@@ -178,7 +179,7 @@
       "body": [
         {
           "en": "Query time is shorter, sharing, reliability, and availability improve, and gradual expansion is possible.",
-          "ko": "질의 처리 시간이 짧아지고 공유성, 신뢰성, 가용성이 좋아지며 점진적으로 확장할 수 있다."
+          "ko": "질의 처리 시간이 짧아지고 공유성, 신뢰성, 가용성(Availability)이 좋아지며 점진적으로 확장할 수 있다."
         },
         {"en": "Each region has autonomy, and parallel processing is possible.", "ko": "지역마다 자치성이 있고 병렬 처리를 할 수 있다."}
       ],

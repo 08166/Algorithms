@@ -1,6 +1,7 @@
 {
   "id": "locking",
   "title": {"en": "Locking & 2PL", "ko": "로킹과 2단계 로킹"},
+  "term": {"en": "", "ko": "Lock, 2PL"},
   "subtitle": {"en": "Lock before you use", "ko": "쓰기 전에 잠근다"},
   "learn": [
     {"en": "Locking granularity", "ko": "로킹 단위"},
@@ -48,7 +49,7 @@
       "body": [
         {
           "en": "Locking prevents other transactions from reading or writing data freely. When the work ends, it is unlocked. It is similar to a critical section in an operating system.",
-          "ko": "로킹은 다른 트랜잭션이 데이터를 함부로 읽거나 쓰지 못하게 잠그는 것이다. 작업이 끝나면 UNLOCK한다. 운영체제의 임계 구역과 비슷하다."
+          "ko": "로킹은 다른 트랜잭션이 데이터를 함부로 읽거나 쓰지 못하게 잠그는 것이다. 작업이 끝나면 UNLOCK한다. 운영체제의 임계 구역(Critical Section)과 비슷하다."
         },
         {"en": "T2 waits until T1 unlocks.", "ko": "T2는 T1이 풀 때까지 기다린다."}
       ],
@@ -170,7 +171,7 @@
       "kind": "problem",
       "title": {"en": "Deadlock is not prevented", "ko": "교착상태는 막지 못한다"},
       "body": [
-        {"en": "2PL guarantees serializability but cannot prevent deadlock.", "ko": "2PL은 직렬성을 보장하지만 교착상태는 방지하지 못한다."},
+        {"en": "2PL guarantees serializability but cannot prevent deadlock.", "ko": "2PL은 직렬성을 보장하지만 교착상태(Deadlock)는 방지하지 못한다."},
         {"en": "T1 holds A and wants B, and T2 holds B and wants A.", "ko": "T1은 A를 잡고 B를 원하고, T2는 B를 잡고 A를 원한다."}
       ],
       "key": {"en": "Each waits for the other", "ko": "서로를 기다린다"},

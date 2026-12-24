@@ -1,6 +1,7 @@
 {
   "id": "normalization",
   "title": {"en": "Normalization: 1NF to 3NF", "ko": "정규화: 1NF에서 3NF까지"},
+  "term": {"en": "", "ko": "Normalization"},
   "subtitle": {"en": "Split tables step by step", "ko": "테이블을 단계별로 나눈다"},
   "learn": [
     {"en": "Purpose, pros and cons", "ko": "목적과 장단점"},
@@ -60,7 +61,7 @@
       "body": [
         {
           "en": "Normalization analyzes functional dependencies in the logical design stage and splits a relation into several to remove anomalies.",
-          "ko": "정규화는 논리적 설계 단계에서 함수적 종속을 분석하여 이상 현상이 없도록 릴레이션을 여러 개로 분해하는 과정이다."
+          "ko": "정규화는 논리적 설계 단계에서 함수적 종속(Functional Dependency)을 분석하여 이상 현상(Anomaly)이 없도록 릴레이션을 여러 개로 분해하는 과정이다."
         },
         {
           "en": "It makes dependencies clear, prevents duplication, saves storage, and keeps consistency and integrity.",
@@ -203,7 +204,7 @@
       "body": [
         {
           "en": "Second normal form (2NF): 1NF, and every non-key attribute depends fully on the whole primary key. It matters only when the key is composite.",
-          "ko": "제2정규형(2NF)은 1NF이면서 기본키가 아닌 모든 속성이 기본키 전체에 완전 종속된 것이다. 복합키가 있을 때만 의미가 있다."
+          "ko": "제2정규형(2NF)은 1NF이면서 기본키(PK)가 아닌 모든 속성이 기본키 전체에 완전 종속된 것이다. 복합키(Composite Key)가 있을 때만 의미가 있다."
         },
         {
           "en": "Enrollment(ID, name, course code, course, professor) is split into Student(ID, name), Course(course code, course, professor), and Enrollment(ID, course code).",

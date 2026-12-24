@@ -59,7 +59,7 @@
         },
         {
           "en": "Another peer takes over when one stops, so availability is high. Data is spread out, so consistency and trust are hard to manage.",
-          "ko": "피어 하나가 멈춰도 다른 피어가 대신하므로 가용성이 높다. 자료가 흩어져 있어 일관성과 신뢰를 관리하기 어렵다."
+          "ko": "피어 하나가 멈춰도 다른 피어가 대신하므로 가용성(Availability)이 높다. 자료가 흩어져 있어 일관성과 신뢰를 관리하기 어렵다."
         }
       ],
       "metrics": {

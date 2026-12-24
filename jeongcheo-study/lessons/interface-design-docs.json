@@ -34,7 +34,15 @@
     {"id": "s6a", "label": {"en": "Design doc", "ko": "설계서"}, "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "s6b", "label": {"en": "Definition", "ko": "정의서"}, "color": "green", "x": 1.4, "y": 1.8},
     {"id": "n1_src", "icon": "gear", "label": {"en": "Shop system", "ko": "쇼핑몰 시스템"}, "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n4_front", "icon": "list", "label": {"en": "1 row of the list", "ko": "목록의 한 줄"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {
+      "id": "n4_front",
+      "icon": "list",
+      "label": {"en": "1 row of the list", "ko": "목록의 한 줄"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
     {"id": "n5_front", "label": {"en": "Definition", "ko": "정의서"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n6_src", "shape": "person", "label": {"en": "Developer", "ko": "개발자"}, "color": "gray", "x": 0.0, "y": -1.2}
   ],

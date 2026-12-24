@@ -210,7 +210,10 @@
           "en": "Throughput improves with better resource management, better scheduling, and parallel processing.",
           "ko": "처리 능력은 자원 관리, 스케줄링, 병렬 처리를 개선하면 높아진다."
         },
-        {"en": "Turnaround time depends on throughput, bandwidth, and latency.", "ko": "반환 시간은 처리 능력, 대역폭, 지연 시간의 영향을 받는다."}
+        {
+          "en": "Turnaround time depends on throughput, bandwidth, and latency.",
+          "ko": "반환 시간은 처리 능력, 대역폭(Bandwidth), 지연 시간의 영향을 받는다."
+        }
       ],
       "key": {
         "en": "Increase throughput, reliability, and availability. Only turnaround time must decrease.",

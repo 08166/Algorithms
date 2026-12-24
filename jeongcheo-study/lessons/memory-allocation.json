@@ -1,6 +1,7 @@
 {
   "id": "memory-allocation",
   "title": {"en": "stdlib.h and Dynamic Memory", "ko": "stdlib.h와 동적 메모리"},
+  "term": {"en": "", "ko": "malloc, free"},
   "subtitle": {"en": "Borrow memory while running, and give it back.", "ko": "실행 중에 메모리를 빌리고 돌려주기"},
   "learn": [
     {"en": "String to number conversion", "ko": "문자열을 숫자로 변환"},
@@ -278,10 +279,13 @@
       "body": [
         {
           "en": "Memory leak :: allocated space is never released with free(). C has no garbage collector",
-          "ko": "메모리 누수 :: 할당한 공간을 free()로 해제하지 않은 것. C에는 가비지 컬렉터가 없다"
+          "ko": "메모리 누수(Memory Leak) :: 할당한 공간을 free()로 해제하지 않은 것. C에는 가비지 컬렉터가 없다"
         },
-        {"en": "Dangling pointer :: using an address that is already released", "ko": "허상 포인터 :: 이미 해제한 주소를 다시 쓰는 것"},
-        {"en": "Double free :: releasing the same space twice", "ko": "이중 해제 :: 같은 공간을 두 번 해제하는 것"},
+        {
+          "en": "Dangling pointer :: using an address that is already released",
+          "ko": "허상 포인터(Dangling Pointer) :: 이미 해제한 주소를 다시 쓰는 것"
+        },
+        {"en": "Double free :: releasing the same space twice", "ko": "이중 해제(Double Free) :: 같은 공간을 두 번 해제하는 것"},
         {"en": "Setting p = NULL after free() helps to prevent these mistakes.", "ko": "free() 뒤에 p = NULL로 두면 실수를 막는 데 도움이 된다."}
       ],
       "key": {"en": "One free() for each allocation", "ko": "할당 한 번에 free() 한 번"},

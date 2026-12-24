@@ -132,7 +132,7 @@
         },
         {
           "en": "The definition is recorded in the data dictionary. In syntax notation, { } is repetition, [ ] is optional, and | is a choice.",
-          "ko": "정의한 내용은 데이터 사전에 기록된다. 문법 표기에서 { }는 반복, [ ]는 생략 가능, |는 선택이다."
+          "ko": "정의한 내용은 데이터 사전(Data Dictionary)에 기록된다. 문법 표기에서 { }는 반복, [ ]는 생략 가능, |는 선택이다."
         },
         {
           "en": "CREATE TABLE seniors AS SELECT … makes a new table from the structure and data of a query result. This AS is not an alias.",

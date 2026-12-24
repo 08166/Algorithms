@@ -1,6 +1,7 @@
 {
   "id": "encryption",
   "title": {"en": "Encryption & Authentication", "ko": "암호화와 인증"},
+  "term": {"en": "", "ko": "Encryption, Authentication"},
   "subtitle": {"en": "Plaintext to ciphertext and back", "ko": "평문을 암호문으로, 다시 평문으로"},
   "learn": [
     {"en": "Encryption and decryption", "ko": "암호화와 복호화"},
@@ -53,7 +54,7 @@
       "body": [
         {
           "en": "Encryption uses a key to turn plaintext into ciphertext. Decryption turns the ciphertext back into plaintext.",
-          "ko": "암호화는 키를 사용해 평문을 암호문으로 바꾸는 것이고, 복호화는 암호문을 다시 평문으로 되돌리는 것이다."
+          "ko": "암호화는 키를 사용해 평문(Plaintext)을 암호문(Ciphertext)으로 바꾸는 것이고, 복호화는 암호문을 다시 평문으로 되돌리는 것이다."
         },
         {
           "en": "Anyone can see the ciphertext on the way, but it cannot be read without the key.",
@@ -86,8 +87,11 @@
       "kind": "solution",
       "title": {"en": "Confidentiality and integrity", "ko": "기밀성과 무결성"},
       "body": [
-        {"en": "Confidentiality is provided by symmetric and asymmetric key encryption.", "ko": "기밀성은 대칭키와 비대칭키 암호로 보장한다."},
-        {"en": "Integrity is provided by hashes and digital signatures.", "ko": "무결성은 해시와 전자서명으로 보장한다."}
+        {
+          "en": "Confidentiality is provided by symmetric and asymmetric key encryption.",
+          "ko": "기밀성(Confidentiality)은 대칭키(Symmetric Key)와 비대칭키(Asymmetric Key) 암호로 보장한다."
+        },
+        {"en": "Integrity is provided by hashes and digital signatures.", "ko": "무결성은 해시와 전자서명(Digital Signature)으로 보장한다."}
       ],
       "key": {"en": "Hide: encryption. Check: hash.", "ko": "숨길 때는 암호, 확인할 때는 해시"},
       "metrics": {"key": {"en": "Goal", "ko": "목표"}},
@@ -122,7 +126,7 @@
         },
         {
           "en": "Non-repudiation prevents the sender from later denying the message. It uses digital signatures based on public keys.",
-          "ko": "부인방지는 보낸 사람이 나중에 보내지 않았다고 말하지 못하게 한다. 공개키 기반 전자서명을 사용한다."
+          "ko": "부인방지는 보낸 사람이 나중에 보내지 않았다고 말하지 못하게 한다. 공개키(Public Key) 기반 전자서명을 사용한다."
         }
       ],
       "key": {"en": "Only the owner could have signed", "ko": "서명은 본인만 할 수 있다"},

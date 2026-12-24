@@ -95,7 +95,10 @@
           "en": "Defining a function does not run it. add(3, 4) sends the values to a and b in order.",
           "ko": "정의만으로는 실행되지 않는다. add(3, 4)를 호출하면 값이 순서대로 a와 b에 전달된다."
         },
-        {"en": "The body runs, and the call is replaced by the returned value 7.", "ko": "본문이 실행되고, 호출한 자리가 반환값 7로 바뀐다."}
+        {
+          "en": "The body runs, and the call is replaced by the returned value 7.",
+          "ko": "본문이 실행되고, 호출한 자리가 반환값(Return Value) 7로 바뀐다."
+        }
       ],
       "key": "print(add(3, 4)) → 7",
       "metrics": {"key": {"en": "Call", "ko": "호출"}},

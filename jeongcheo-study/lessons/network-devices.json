@@ -67,7 +67,7 @@
         },
         {
           "en": "B and D receive data that is not for them. All ports share the bandwidth, and collisions can occur.",
-          "ko": "B와 D도 자신과 관계없는 데이터를 받는다. 모든 포트가 대역폭을 공유하며 충돌이 발생할 수 있다."
+          "ko": "B와 D도 자신과 관계없는 데이터를 받는다. 모든 포트가 대역폭(Bandwidth)을 공유하며 충돌이 발생할 수 있다."
         }
       ],
       "metrics": {"layer": {"en": "1 Physical", "ko": "1 물리"}, "by": {"en": "All ports", "ko": "모든 포트"}},

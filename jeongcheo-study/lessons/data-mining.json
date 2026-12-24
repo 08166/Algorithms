@@ -123,11 +123,11 @@
       "body": [
         {
           "en": "Classification puts data into predefined groups, such as spam or normal mail.",
-          "ko": "분류는 스팸 메일과 정상 메일처럼 미리 정의된 그룹으로 나누는 기법이다."
+          "ko": "분류(Classification)는 스팸 메일과 정상 메일처럼 미리 정의된 그룹으로 나누는 기법이다."
         },
         {
           "en": "Clustering gathers similar data without predefined groups, as in customer segmentation.",
-          "ko": "군집화는 미리 정한 그룹 없이 비슷한 것끼리 묶는 기법이다. 고객 세분화에 쓰인다."
+          "ko": "군집화(Clustering)는 미리 정한 그룹 없이 비슷한 것끼리 묶는 기법이다. 고객 세분화에 쓰인다."
         }
       ],
       "key": {"en": "Groups known: classification", "ko": "그룹이 정해져 있으면 분류"},
@@ -155,7 +155,7 @@
       "body": [
         {
           "en": "Regression finds the relationship between independent and dependent variables, such as advertising cost and sales. Prediction estimates future values such as stock prices or customer churn.",
-          "ko": "회귀 분석은 광고비와 매출처럼 독립 변수와 종속 변수의 관계를 찾는다. 예측은 주식 가격이나 고객 이탈 같은 미래를 추정한다."
+          "ko": "회귀(Regression) 분석은 광고비와 매출처럼 독립 변수와 종속 변수의 관계를 찾는다. 예측은 주식 가격이나 고객 이탈 같은 미래를 추정한다."
         },
         {
           "en": "Anomaly detection finds unusual data, such as credit card fraud or network intrusion.",
@@ -227,7 +227,7 @@
       "body": [
         {
           "en": "Association rules find correlations between items, as in market basket analysis. Support is the ratio of all transactions that contain the items.",
-          "ko": "연관 규칙은 장바구니 분석처럼 항목 간의 상관관계를 찾는다. 지지도는 전체 거래 중 해당 항목을 포함한 비율이다."
+          "ko": "연관 규칙(Association Rule)은 장바구니 분석처럼 항목 간의 상관관계를 찾는다. 지지도는 전체 거래 중 해당 항목을 포함한 비율이다."
         },
         {
           "en": "Confidence(X→Y) = support(X∪Y) / support(X). It is the ratio of customers who bought Y among those who bought X, a conditional probability. If 100 bought diapers and 70 of them bought beer, it is 70%.",

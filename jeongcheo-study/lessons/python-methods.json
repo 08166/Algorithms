@@ -83,7 +83,7 @@
       "body": [
         {
           "en": "class Dog: with def __init__(self, name): self.name = name defines the constructor.",
-          "ko": "class Dog: 안에 def __init__(self, name): self.name = name을 적으면 생성자가 된다."
+          "ko": "class Dog: 안에 def __init__(self, name): self.name = name을 적으면 생성자(Constructor)가 된다."
         },
         {
           "en": "d = Dog(\"Coco\") calls it automatically and stores the name in the instance variable self.name.",
@@ -205,7 +205,7 @@
       "body": [
         {
           "en": "With @classmethod the first parameter is cls, the class itself. It is used to read and change class variables, which every object shares.",
-          "ko": "@classmethod를 붙이면 첫 매개변수가 클래스 자신을 뜻하는 cls가 된다. 모든 객체가 공유하는 클래스 변수를 읽고 바꿀 때 쓴다."
+          "ko": "@classmethod를 붙이면 첫 매개변수(Parameter)가 클래스 자신을 뜻하는 cls가 된다. 모든 객체가 공유하는 클래스 변수를 읽고 바꿀 때 쓴다."
         },
         {
           "en": "If add() runs cls.count += 1, then Dog.add() followed by d.add() makes count 2. It can be called without creating an object.",

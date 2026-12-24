@@ -1,6 +1,7 @@
 {
   "id": "functional-dependency",
   "title": {"en": "Functional Dependency", "ko": "함수적 종속"},
+  "term": {"en": "", "ko": "Functional Dependency"},
   "subtitle": {"en": "If X is known, Y is decided", "ko": "X를 알면 Y가 정해진다"},
   "learn": [
     {"en": "Determinant and dependent", "ko": "결정자와 종속자"},
@@ -78,7 +79,7 @@
       "body": [
         {
           "en": "Full functional dependency: decided by the whole primary key and not by a part of it. The condition of 2NF is met.",
-          "ko": "완전 함수 종속은 기본키 전체에 종속되고 일부만으로는 결정되지 않는 것이다. 2NF의 조건을 충족한다."
+          "ko": "완전 함수 종속(Full)은 기본키(PK) 전체에 종속되고 일부만으로는 결정되지 않는 것이다. 2NF의 조건을 충족한다."
         },
         {
           "en": "{customer no., product no.} → quantity. Either one alone cannot tell the quantity.",
@@ -106,7 +107,7 @@
       "body": [
         {
           "en": "Partial functional dependency: decided by only a part of the primary key. It is the cause of a 2NF violation.",
-          "ko": "부분 함수 종속은 기본키의 일부만으로 결정되는 것이다. 2NF 위반의 원인이다."
+          "ko": "부분 함수 종속(Partial)은 기본키의 일부만으로 결정되는 것이다. 2NF 위반의 원인이다."
         },
         {
           "en": "The product name is known from the product number alone. The customer number is not needed.",
@@ -133,7 +134,7 @@
       "body": [
         {
           "en": "Transitive functional dependency: if X → Y and Y → Z, then X → Z. It is the cause of a 3NF violation.",
-          "ko": "이행 함수 종속은 X → Y이고 Y → Z이면 X → Z인 것이다. 3NF 위반의 원인이다."
+          "ko": "이행 함수 종속(Transitive)은 X → Y이고 Y → Z이면 X → Z인 것이다. 3NF 위반의 원인이다."
         },
         {"en": "Product no. → product name → unit price.", "ko": "제품번호 → 제품명 → 단가가 그 예이다."}
       ],
@@ -162,7 +163,7 @@
         },
         {
           "en": "{customer no., product no.} → customer no. is always true, so it does not affect normalization.",
-          "ko": "{고객번호, 제품번호} → 고객번호는 언제나 참이라 정규화에 영향을 주지 않는다."
+          "ko": "{고객번호, 제품번호} → 고객번호는 언제나 참이라 정규화(Normalization)에 영향을 주지 않는다."
         }
       ],
       "key": "{A, B} → A",

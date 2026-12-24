@@ -76,7 +76,7 @@
       "body": [
         {"en": "public :: the JVM can call it from outside", "ko": "public :: JVM이 밖에서 호출할 수 있다"},
         {"en": "static :: runs without creating an object", "ko": "static :: 객체를 만들지 않아도 실행된다"},
-        {"en": "void :: returns no value", "ko": "void :: 반환값이 없다"},
+        {"en": "void :: returns no value", "ko": "void :: 반환값(Return Value)이 없다"},
         {"en": "String[] args :: receives the values given on the command line", "ko": "String[] args :: 명령행에서 준 값을 받는다"}
       ],
       "key": {"en": "The order public static or static public is both valid.", "ko": "public static과 static public은 모두 쓸 수 있다"},

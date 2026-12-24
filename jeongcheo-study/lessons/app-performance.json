@@ -87,7 +87,7 @@
       "body": [
         {
           "en": "Resource usage: CPU, memory, and network used during processing. Availability: the ratio of time the application can be used.",
-          "ko": "자원 사용률은 처리 중에 쓰는 CPU, 메모리, 네트워크의 양이다. 가용성은 애플리케이션을 사용할 수 있는 시간의 비율이다."
+          "ko": "자원 사용률은 처리 중에 쓰는 CPU, 메모리, 네트워크의 양이다. 가용성(Availability)은 애플리케이션을 사용할 수 있는 시간의 비율이다."
         },
         {
           "en": "Scalability: the ability to grow to handle more work. Reliability: how well it works for a certain period.",

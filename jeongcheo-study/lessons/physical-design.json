@@ -261,7 +261,7 @@
           "en": "Tables and indexes are created, storage devices and file groups are defined (separating data and log files, RAID, SSD), and data types and sizes are set.",
           "ko": "테이블과 인덱스를 만들고, 저장 장치와 파일 그룹을 정의하며(데이터 파일과 로그 파일 분리, RAID, SSD), 데이터 유형과 크기를 지정한다."
         },
-        {"en": "Constraints are defined and partitioning is set.", "ko": "제약조건을 정의하고 파티셔닝을 설정한다."}
+        {"en": "Constraints are defined and partitioning is set.", "ko": "제약조건(Constraint)을 정의하고 파티셔닝을 설정한다."}
       ],
       "key": {"en": "Separate data and log files", "ko": "데이터 파일과 로그 파일은 분리"},
       "metrics": {"key": {"en": "File group", "ko": "파일 그룹"}},

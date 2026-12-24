@@ -96,7 +96,7 @@
         },
         {
           "en": "Its strengths are easy integrity constraints, fast search along a fixed path, and a simple structure that is easy to understand.",
-          "ko": "무결성 제약조건을 두기 쉽고, 정해진 경로를 따라가므로 검색이 빠르며, 구조가 단순해 이해하기 쉬운 것은 장점이다."
+          "ko": "무결성 제약조건(Constraint)을 두기 쉽고, 정해진 경로를 따라가므로 검색이 빠르며, 구조가 단순해 이해하기 쉬운 것은 장점이다."
         }
       ],
       "key": {"en": "No N:M", "ko": "N:M 표현 불가"},
@@ -237,7 +237,7 @@
       "body": [
         {
           "en": "The object-oriented data model (OODM) stores data in objects and classes together with methods. It has inheritance, polymorphism, and encapsulation, and suits engineering and multimedia.",
-          "ko": "객체지향형 모델(OODM)은 객체와 클래스 단위로 메서드까지 함께 저장한다. 상속, 다형성, 캡슐화가 있으며 공학, 멀티미디어 분야에 알맞다."
+          "ko": "객체지향형 모델(OODM)은 객체와 클래스 단위로 메서드까지 함께 저장한다. 상속(Inheritance), 다형성(Polymorphism), 캡슐화(Encapsulation)가 있으며 공학, 멀티미디어 분야에 알맞다."
         },
         {
           "en": "It is similar to reality, reusable, and extensible, but has a steep learning curve, complex models, possible duplication, and costs in change management and performance.",

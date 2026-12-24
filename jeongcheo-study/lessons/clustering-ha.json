@@ -1,6 +1,7 @@
 {
   "id": "clustering-ha",
   "title": {"en": "Clustering & High Availability", "ko": "클러스터링과 고가용성"},
+  "term": {"en": "", "ko": "HA"},
   "subtitle": {"en": "Several servers act as one", "ko": "여러 서버가 하나처럼"},
   "learn": [
     {"en": "Concept of clustering", "ko": "클러스터링의 개념"},
@@ -59,7 +60,10 @@
           "en": "Clustering ties two or more servers together so that they work like one.",
           "ko": "클러스터링은 두 대 이상의 서버를 묶어 하나처럼 동작하게 하는 기술이다."
         },
-        {"en": "Servers are duplicated and share storage to raise availability.", "ko": "서버를 이중화하고 스토리지를 공유하여 가용성을 높인다."}
+        {
+          "en": "Servers are duplicated and share storage to raise availability.",
+          "ko": "서버를 이중화하고 스토리지를 공유하여 가용성(Availability)을 높인다."
+        }
       ],
       "key": {"en": "Users see one server", "ko": "사용자에게는 서버 한 대로 보인다"},
       "metrics": {"key": {"en": "Cluster", "ko": "클러스터"}},

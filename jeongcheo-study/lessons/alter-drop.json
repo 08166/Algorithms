@@ -66,7 +66,7 @@
       "body": [
         {
           "en": "ALTER TABLE student ALTER year SET DEFAULT 1; changes the default. Oracle and MySQL use MODIFY to change type, constraint, and default at once.",
-          "ko": "ALTER TABLE 학생 ALTER 학년 SET DEFAULT 1;은 기본값을 바꾼다. Oracle과 MySQL은 MODIFY로 타입, 제약조건, 기본값을 한 번에 바꾼다."
+          "ko": "ALTER TABLE 학생 ALTER 학년 SET DEFAULT 1;은 기본값을 바꾼다. Oracle과 MySQL은 MODIFY로 타입, 제약조건(Constraint), 기본값을 한 번에 바꾼다."
         },
         {
           "en": "ALTER TABLE student DROP COLUMN year CASCADE; deletes a column. CASCADE also deletes constraints and views that refer to it.",

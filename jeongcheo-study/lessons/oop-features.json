@@ -1,6 +1,7 @@
 {
   "id": "oop-features",
   "title": {"en": "Features of Object Orientation", "ko": "객체지향의 특징"},
+  "term": {"en": "", "ko": "OOP"},
   "subtitle": {
     "en": "Encapsulation, information hiding, abstraction, inheritance, and polymorphism in one scene each.",
     "ko": "캡슐화, 정보은닉, 추상화, 상속성, 다형성을 한 장면씩 살펴보기"
@@ -56,7 +57,7 @@
         },
         {
           "en": "Coupling becomes lower, so the unit is easy to reuse, the interface becomes simple, and an error spreads less when something changes.",
-          "ko": "결합도가 낮아져 재사용하기 쉽다. 메시지를 주고받는 인터페이스가 단순해지고, 변경할 때 오류가 덜 퍼진다."
+          "ko": "결합도(Coupling)가 낮아져 재사용하기 쉽다. 메시지를 주고받는 인터페이스가 단순해지고, 변경할 때 오류가 덜 퍼진다."
         }
       ],
       "key": {"en": "Data + methods in one unit", "ko": "데이터와 메서드를 한 묶음으로"},

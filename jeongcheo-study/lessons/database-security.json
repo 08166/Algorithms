@@ -78,7 +78,7 @@
       "body": [
         {
           "en": "Access control allows access only within the permitted range. The principle is least privilege.",
-          "ko": "접근 통제는 허용된 범위 안에서만 접근하게 하는 것이다. 최소 권한의 원칙을 따른다."
+          "ko": "접근 통제(Access Control)는 허용된 범위 안에서만 접근하게 하는 것이다. 최소 권한의 원칙을 따른다."
         },
         {"en": "A user who only reads receives only SELECT.", "ko": "조회만 하는 사용자에게는 SELECT만 준다."}
       ],
@@ -173,7 +173,7 @@
       "body": [
         {
           "en": "Access control (least privilege, encrypted authentication, logs of sensitive access), data encryption (personal and financial data, key management), and vulnerability management (regular checks and patches, removing unnecessary services).",
-          "ko": "접근 제어(최소 권한, 암호화된 인증, 민감 접근 로그), 데이터 암호화(개인 정보와 금융 정보, 키 관리), 취약점 관리(정기 점검과 패치, 불필요한 서비스 제거)이다."
+          "ko": "접근 제어(최소 권한, 암호화된 인증, 민감 접근 로그), 데이터 암호화(개인 정보와 금융 정보, 키 관리), 취약점(Vulnerability) 관리(정기 점검과 패치, 불필요한 서비스 제거)이다."
         },
         {
           "en": "Backup and restoration, audit and monitoring (audit log, real time), and security policy and training.",

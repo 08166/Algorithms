@@ -1,6 +1,7 @@
 {
   "id": "transaction",
   "title": {"en": "Transactions and Concurrency Control", "ko": "트랜잭션과 병행 제어"},
+  "term": {"en": "", "ko": "동시성 제어"},
   "subtitle": {"en": "ACID properties, recovery, lost updates, locking, and deadlock.", "ko": "ACID 특성과 회복, 갱신 분실, 로킹, 교착상태"},
   "learn": [
     {"en": "Transactions and their states", "ko": "트랜잭션과 트랜잭션의 상태"},
@@ -89,7 +90,7 @@
       "body": [
         {
           "en": "The recovery manager uses the log to undo every change made by the incomplete transaction. A is restored to 100.",
-          "ko": "회복 관리자는 로그를 이용해 완료되지 않은 트랜잭션의 모든 변경을 취소(Undo)한다. A는 100으로 복원된다."
+          "ko": "회복(Recovery) 관리자는 로그를 이용해 완료되지 않은 트랜잭션의 모든 변경을 취소(Undo)한다. A는 100으로 복원된다."
         },
         {
           "en": "With write-ahead logging (WAL), the log record reaches stable storage before the data page does.",
@@ -234,7 +235,7 @@
       "body": [
         {
           "en": "T1 holds X(A) and requests X(B). T2 holds X(B) and requests X(A). Neither can proceed. 2PL does not prevent this.",
-          "ko": "T1은 X(A)를 보유한 채 X(B)를, T2는 X(B)를 보유한 채 X(A)를 요청한다. 둘 다 진행할 수 없다. 2PL은 교착상태를 예방하지 못한다."
+          "ko": "T1은 X(A)를 보유한 채 X(B)를, T2는 X(B)를 보유한 채 X(A)를 요청한다. 둘 다 진행할 수 없다. 2PL은 교착상태(Deadlock)를 예방하지 못한다."
         },
         {
           "en": "The DBMS detects a cycle in the wait-for graph, selects a victim, and rolls it back.",
@@ -273,7 +274,7 @@
         },
         {
           "en": "Isolation :: concurrent transactions do not see each other's intermediate results. Ensured by concurrency control.",
-          "ko": "독립성(격리성, Isolation) :: 동시에 수행되는 트랜잭션은 서로의 중간 결과를 볼 수 없다. 병행 제어가 보장한다."
+          "ko": "독립성(격리성, Isolation) :: 동시에 수행되는 트랜잭션은 서로의 중간 결과를 볼 수 없다. 병행 제어(Concurrency Control)가 보장한다."
         },
         {
           "en": "Durability :: committed results persist. Ensured by the recovery system (redo).",

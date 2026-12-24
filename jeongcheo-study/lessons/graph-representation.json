@@ -42,7 +42,7 @@
       "body": [
         {
           "en": "An adjacency matrix is a two-dimensional array. Aij is 1 if there is an edge from Vi to Vj.",
-          "ko": "인접 행렬은 2차원 배열이다. Vi에서 Vj로 가는 간선이 있으면 Aij가 1이다."
+          "ko": "인접 행렬(Adjacency Matrix)은 2차원 배열이다. Vi에서 Vj로 가는 간선(Edge)이 있으면 Aij가 1이다."
         },
         {"en": "For 1 → 2 → 3, A12 = 1 and A23 = 1, and the rest are 0.", "ko": "1 → 2 → 3이면 A12 = 1, A23 = 1이고 나머지는 0이다."}
       ],
@@ -82,7 +82,7 @@
           "en": "In an undirected graph Aij = Aji, so the matrix is symmetric about the diagonal.",
           "ko": "무방향 그래프는 Aij = Aji이므로 대각선을 기준으로 대칭이다."
         },
-        {"en": "The sum of a row is the degree of the vertex.", "ko": "한 행의 합은 그 정점의 차수이다."}
+        {"en": "The sum of a row is the degree of the vertex.", "ko": "한 행의 합은 그 정점(Vertex)의 차수이다."}
       ],
       "key": "A12 = A21",
       "metrics": {"key": {"en": "Symmetry", "ko": "대칭"}},
@@ -100,7 +100,7 @@
       "body": [
         {
           "en": "An adjacency list stores only the connected vertices of each vertex in a linked list.",
-          "ko": "인접 리스트는 정점마다 연결된 정점만 연결 리스트로 저장한다."
+          "ko": "인접 리스트(Adjacency List)는 정점마다 연결된 정점만 연결 리스트(Linked List)로 저장한다."
         },
         {"en": "If 1 is connected to 2 and 4: 1 → 2 → 4.", "ko": "1이 2, 4와 연결되면 1 → 2 → 4이다."}
       ],

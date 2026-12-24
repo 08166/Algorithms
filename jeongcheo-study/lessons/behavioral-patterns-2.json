@@ -1,6 +1,7 @@
 {
   "id": "behavioral-patterns-2",
   "title": {"en": "Behavioral Patterns II", "ko": "행위 패턴 2"},
+  "term": {"en": "", "ko": "Behavioral Patterns"},
   "subtitle": {
     "en": "Template Method, Interpreter, Observer, Visitor, and Mediator, and a review of all 23.",
     "ko": "템플릿 메서드, 해석자, 감시자, 방문자, 중재자 패턴과 23가지 패턴 정리"
@@ -98,7 +99,7 @@
     {
       "short": {"en": "Interpreter", "ko": "해석자"},
       "kind": "solution",
-      "title": {"en": "Interpreter", "ko": "해석자 패턴"},
+      "title": {"en": "Interpreter", "ko": "해석자 패턴 (Interpreter)"},
       "body": [
         {
           "en": "It defines a representation for the grammar of a language and an interpreter that uses it to interpret sentences.",
@@ -183,7 +184,7 @@
     {
       "short": {"en": "Visitor", "ko": "방문자"},
       "kind": "solution",
-      "title": {"en": "Visitor", "ko": "방문자 패턴"},
+      "title": {"en": "Visitor", "ko": "방문자 패턴 (Visitor)"},
       "body": [
         {
           "en": "The operation is separated into its own class, and it visits each element of a structure to do the work.",
@@ -216,7 +217,7 @@
     {
       "short": {"en": "Mediator", "ko": "중재자"},
       "kind": "solution",
-      "title": {"en": "Mediator", "ko": "중재자 패턴"},
+      "title": {"en": "Mediator", "ko": "중재자 패턴 (Mediator)"},
       "body": [
         {
           "en": "The interaction between objects is encapsulated in one mediator, so the objects do not refer to each other directly.",

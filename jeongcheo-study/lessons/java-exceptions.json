@@ -1,6 +1,7 @@
 {
   "id": "java-exceptions",
   "title": {"en": "Exception Handling", "ko": "예외 처리"},
+  "term": {"en": "", "ko": "Exception"},
   "subtitle": {"en": "Handle the error and keep running.", "ko": "오류에 대응하고 실행을 이어 가기"},
   "learn": [
     {"en": "Purpose of exception handling", "ko": "예외 처리의 목적"},

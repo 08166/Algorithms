@@ -1,6 +1,7 @@
 {
   "id": "error-control",
   "title": {"en": "Error Control", "ko": "오류 제어"},
+  "term": {"en": "", "ko": "Error Control"},
   "subtitle": {"en": "Detecting an error, and either retransmitting or correcting it.", "ko": "오류를 검출하고, 재전송하거나 정정하는 방법"},
   "learn": [
     {"en": "Four ARQ methods", "ko": "4가지 ARQ 방식"},
@@ -546,7 +547,7 @@
         },
         {
           "en": "After an error in block 2 of 4: Stop-and-Wait resends the one block, Go-Back-N resends 2 to 4, and Selective Repeat resends only 2.",
-          "ko": "블록 4개 중 2에 오류가 났을 때 정지-대기는 그 블록, Go-Back-N은 2~4, 선택적 재전송은 2만 다시 보낸다."
+          "ko": "블록 4개 중 2에 오류가 났을 때 정지-대기는 그 블록, Go-Back-N은 2~4, 선택적 재전송(Selective Repeat)은 2만 다시 보낸다."
         }
       ],
       "metrics": {},

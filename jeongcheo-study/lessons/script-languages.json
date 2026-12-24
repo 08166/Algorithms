@@ -32,7 +32,15 @@
     {"id": "g2", "label": "VBScript", "color": "gray", "x": 0.0, "y": 5.4},
     {"id": "n2_e", "label": {"en": "Run", "ko": "실행"}, "color": "gray", "x": 0.0, "y": 5.6},
     {"id": "n4_back", "label": {"en": "Request", "ko": "요청"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
-    {"id": "n4_front", "icon": "file", "label": {"en": "HTML page", "ko": "HTML 화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {
+      "id": "n4_front",
+      "icon": "file",
+      "label": {"en": "HTML page", "ko": "HTML 화면"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
     {"id": "n5_src", "label": "5 ? \"5\"", "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n6_src", "label": {"en": "Expression", "ko": "식"}, "color": "gray", "x": 0.2, "y": -1},
     {"id": "n7_s", "icon": "server", "label": {"en": "Server", "ko": "서버"}, "color": "gray", "x": -3.4, "y": -1.0},

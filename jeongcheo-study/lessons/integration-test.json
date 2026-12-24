@@ -1,6 +1,7 @@
 {
   "id": "integration-test",
   "title": {"en": "Integration Test", "ko": "통합 테스트"},
+  "term": {"en": "", "ko": "Integration Test"},
   "subtitle": {
     "en": "Join the modules from the top, from the bottom, from both sides, or all at once.",
     "ko": "위에서, 아래에서, 양쪽에서, 또는 한꺼번에 모듈을 잇기"
@@ -72,7 +73,7 @@
         },
         {
           "en": "The order is depth-first or breadth-first. The behavior of the system and its interfaces can be seen early, but many stubs are needed.",
-          "ko": "깊이 우선 또는 너비 우선으로 통합한다. 시스템의 동작과 인터페이스를 일찍 확인할 수 있지만 스텁이 많이 필요하다."
+          "ko": "깊이 우선(DFS) 또는 너비 우선(BFS)으로 통합한다. 시스템의 동작과 인터페이스를 일찍 확인할 수 있지만 스텁이 많이 필요하다."
         }
       ],
       "key": {"en": "Top → down, stub", "ko": "상위 → 하위, 스텁"},
@@ -177,7 +178,7 @@
       "body": [
         {
           "en": "Sandwich (mixed): bottom-up below and top-down above. Tests run in parallel and save time on large projects, but both stubs and drivers are needed, so it costs more.",
-          "ko": "샌드위치(혼합식)는 아래는 상향식, 위는 하향식으로 진행한다. 병렬 테스트로 시간을 아끼며 대규모 프로젝트에 쓰지만, 스텁과 드라이버가 모두 필요해 비용이 많이 든다."
+          "ko": "샌드위치(혼합식)는 아래는 상향식(Bottom-up), 위는 하향식(Top-down)으로 진행한다. 병렬 테스트로 시간을 아끼며 대규모 프로젝트에 쓰지만, 스텁과 드라이버가 모두 필요해 비용이 많이 든다."
         },
         {
           "en": "Big bang: all real modules at once, without stubs or drivers. The cause of a failure is hard to isolate.",

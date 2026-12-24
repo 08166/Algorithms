@@ -1,6 +1,7 @@
 {
   "id": "symmetric-key",
   "title": {"en": "Symmetric Key Encryption", "ko": "대칭키 암호"},
+  "term": {"en": "", "ko": "Symmetric Key"},
   "subtitle": {"en": "One key locks and unlocks", "ko": "하나의 키로 잠그고 연다"},
   "learn": [
     {"en": "Concept and number of keys", "ko": "개념과 키의 수"},
@@ -145,7 +146,7 @@
       "body": [
         {
           "en": "A stream cipher makes a key stream as long as the plaintext and encrypts bit by bit with XOR.",
-          "ko": "스트림 암호는 평문과 같은 길이의 키 스트림을 만들어 비트 단위로 XOR 연산하여 암호화한다."
+          "ko": "스트림 암호는 평문(Plaintext)과 같은 길이의 키 스트림을 만들어 비트 단위로 XOR 연산하여 암호화한다."
         },
         {"en": "Examples are RC4, A5/1, LFSR, SEAL, WEP, and OFB mode.", "ko": "RC4, A5/1, LFSR, SEAL, WEP, OFB 등이 있다."}
       ],

@@ -198,7 +198,7 @@
         },
         {
           "en": "Foreign keys connect related data by meaning and keep integrity. This is a feature of relational databases.",
-          "ko": "외래키로 관련 데이터를 의미에 따라 연결하고 무결성을 유지한다. 관계형 데이터베이스의 특징이다."
+          "ko": "외래키(FK)로 관련 데이터를 의미에 따라 연결하고 무결성을 유지한다. 관계형 데이터베이스의 특징이다."
         }
       ],
       "key": {"en": "WHERE account = '110-1'", "ko": "WHERE 계좌번호 = '110-1'"},

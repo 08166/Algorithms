@@ -1,6 +1,7 @@
 {
   "id": "data-information",
   "title": {"en": "Data, Information, Knowledge", "ko": "자료, 정보, 지식"},
+  "term": {"en": "", "ko": "Data, Information, Knowledge"},
   "subtitle": {"en": "A raw value gains meaning step by step", "ko": "값이 단계마다 의미를 얻는다"},
   "learn": [
     {"en": "Data, information, knowledge", "ko": "자료, 정보, 지식"},

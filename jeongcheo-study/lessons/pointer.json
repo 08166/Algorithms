@@ -195,7 +195,10 @@
       ],
       "key": {"en": "Pass & to change the original.", "ko": "원본을 바꾸려면 &로 넘긴다"},
       "metrics": {},
-      "zones": [{"label": {"en": "main( )", "ko": "main( )"}, "nodes": ["mx", "my"]}, {"label": {"en": "swap( )", "ko": "swap( )"}, "nodes": ["sa", "sb"]}],
+      "zones": [
+        {"label": {"en": "main( )", "ko": "main( )"}, "nodes": ["mx", "my"]},
+        {"label": {"en": "swap( )", "ko": "swap( )"}, "nodes": ["sa", "sb"]}
+      ],
       "show": ["mx", "my", "sa", "sb", "n5_t"],
       "flows": [
         {"from": "sa", "to": "mx", "color": "orange"},
@@ -293,7 +296,10 @@
       ],
       "key": {"en": "Quotient = row, remainder = column", "ko": "몫은 행, 나머지는 열"},
       "metrics": {"p": "m[0]", "v": "5"},
-      "zones": [{"label": {"en": "ROW 0", "ko": "0행"}, "nodes": ["m00", "m01", "m02"]}, {"label": {"en": "ROW 1", "ko": "1행"}, "nodes": ["m10", "m11", "m12"]}],
+      "zones": [
+        {"label": {"en": "ROW 0", "ko": "0행"}, "nodes": ["m00", "m01", "m02"]},
+        {"label": {"en": "ROW 1", "ko": "1행"}, "nodes": ["m10", "m11", "m12"]}
+      ],
       "show": ["m00", "m01", "m02", "m10", "m11", "m12"],
       "frames": [
         {"at": {"t": ["m00", 0]}, "notes": {"m00": "p"}},
@@ -321,7 +327,7 @@
         {"en": "Java does not provide pointer operators.", "ko": "Java는 포인터 연산자를 제공하지 않는다."},
         {
           "en": "Used for :: dynamic allocation, arrays and strings, function arguments, linked lists, hardware registers",
-          "ko": "쓰는 곳 :: 동적 할당, 배열과 문자열, 함수 인자, 연결 리스트, 하드웨어 레지스터 접근"
+          "ko": "쓰는 곳 :: 동적 할당, 배열과 문자열, 함수 인자, 연결 리스트(Linked List), 하드웨어 레지스터 접근"
         }
       ],
       "key": {"en": "Initialize, and check for NULL.", "ko": "초기화하고 NULL인지 확인한다"},

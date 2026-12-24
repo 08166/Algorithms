@@ -35,8 +35,24 @@
     {"id": "n3_r", "icon": "file", "label": {"en": "Record 1", "ko": "레코드 1"}, "color": "blue", "x": -0.5, "y": 1.2, "w": 2},
     {"id": "n3_q", "icon": "file", "label": {"en": "Record 2", "ko": "레코드 2"}, "color": "green", "x": -0.5, "y": 3.4, "w": 2},
     {"id": "n5_src", "shape": "person", "label": "DBA", "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n6_front", "icon": "disk", "label": {"en": "Database", "ko": "데이터베이스"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
-    {"id": "n7_front", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
+    {
+      "id": "n6_front",
+      "icon": "disk",
+      "label": {"en": "Database", "ko": "데이터베이스"},
+      "color": "gray",
+      "x": -3.2,
+      "y": 4.8,
+      "w": 7.4
+    },
+    {
+      "id": "n7_front",
+      "icon": "table",
+      "label": {"en": "Student table", "ko": "학생 테이블"},
+      "color": "gray",
+      "x": -3.2,
+      "y": 4.8,
+      "w": 7.4
+    }
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "query", "ko": "질의"}, "color": "orange"},
@@ -96,7 +112,7 @@
       "body": [
         {
           "en": "The administrator's DDL goes through the DDL compiler, and the result is recorded in the data dictionary.",
-          "ko": "관리자가 쓴 DDL은 DDL 컴파일러를 거쳐 데이터 사전에 기록된다."
+          "ko": "관리자가 쓴 DDL은 DDL 컴파일러를 거쳐 데이터 사전(Data Dictionary)에 기록된다."
         },
         {
           "en": "DML inside an application program is separated by the DML precompiler and sent to the DML compiler.",

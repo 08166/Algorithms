@@ -74,7 +74,10 @@
       "kind": "idea",
       "title": {"en": "Stop and wait", "ko": "멈추고 기다린다"},
       "body": [
-        {"en": "In synchronous communication, the sender waits until the response comes.", "ko": "동기 방식은 응답이 올 때까지 대기한다."},
+        {
+          "en": "In synchronous communication, the sender waits until the response comes.",
+          "ko": "동기(Synchronous) 방식은 응답이 올 때까지 대기한다."
+        },
         {"en": "It suits a small transaction volume that needs a quick response.", "ko": "거래량이 적고 빠른 응답이 필요한 업무에 알맞다."}
       ],
       "key": {"en": "Request → wait → response", "ko": "요청 → 대기 → 응답"},
@@ -94,7 +97,7 @@
       "body": [
         {
           "en": "In asynchronous communication, the sender does other work and handles the response when it comes.",
-          "ko": "비동기 방식은 요청을 보낸 뒤 다른 작업을 하다가 응답이 오면 처리한다."
+          "ko": "비동기(Asynchronous) 방식은 요청을 보낸 뒤 다른 작업을 하다가 응답이 오면 처리한다."
         },
         {"en": "It suits a large transaction volume or work that may be delayed.", "ko": "거래량이 많거나 지연될 수 있는 업무에 알맞다."}
       ],

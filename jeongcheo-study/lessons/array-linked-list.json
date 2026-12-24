@@ -1,6 +1,7 @@
 {
   "id": "array-linked-list",
   "title": {"en": "Arrays & Linked Lists", "ko": "배열과 연결 리스트"},
+  "term": {"en": "", "ko": "Array, Linked List"},
   "subtitle": {"en": "In a row, side by side or linked", "ko": "한 줄로, 붙여 놓거나 이어 놓거나"},
   "learn": [
     {"en": "Classification of data structures", "ko": "자료구조의 분류"},
@@ -53,7 +54,7 @@
       "body": [
         {
           "en": "Linear: list, linked list, stack, queue, deque. Nonlinear: tree and graph. File structures: sequential, indexed, direct, indexed sequential, hashing.",
-          "ko": "선형은 선형 리스트, 연결 리스트, 스택, 큐, 데크, 비선형은 트리와 그래프, 파일 구조는 순차, 색인, 직접, 색인 순차, 해싱이다."
+          "ko": "선형은 선형 리스트, 연결 리스트(Linked List), 스택, 큐, 데크, 비선형은 트리와 그래프, 파일 구조는 순차, 색인, 직접, 색인 순차, 해싱이다."
         },
         {"en": "They are used for sorting and searching.", "ko": "정렬과 검색에 활용한다."}
       ],

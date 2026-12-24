@@ -1,6 +1,7 @@
 {
   "id": "heap-radix-sort",
   "title": {"en": "Heap & Radix Sort", "ko": "힙 정렬과 기수 정렬"},
+  "term": {"en": "", "ko": "Heap Sort, Radix Sort"},
   "subtitle": {"en": "A priority tree, and digits", "ko": "우선순위 트리, 그리고 자릿수"},
   "learn": [
     {"en": "Heap and heap sort", "ko": "힙과 힙 정렬"},

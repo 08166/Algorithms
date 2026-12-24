@@ -52,7 +52,7 @@
       "body": [
         {
           "en": "The conditional operator condition ? a : b yields a when the condition is true and b when it is false.",
-          "ko": "삼항 연산자 조건식 ? 참값 : 거짓값은 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 선택한다."
+          "ko": "삼항 연산자(Ternary Operator) 조건식 ? 참값 : 거짓값은 조건이 참이면 앞의 값, 거짓이면 뒤의 값을 선택한다."
         },
         {
           "en": "big = a > b ? a : b; stores the larger of a and b. It can be used in C and Java.",

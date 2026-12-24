@@ -1,6 +1,7 @@
 {
   "id": "time-complexity",
   "title": {"en": "Time Complexity and Cyclomatic Complexity", "ko": "시간 복잡도와 순환 복잡도"},
+  "term": {"en": "", "ko": "Big-O, Cyclomatic Complexity"},
   "subtitle": {"en": "Count the operations, then count the paths.", "ko": "연산 횟수를 세고, 경로 수를 세기"},
   "learn": [
     {"en": "Big O, theta, omega", "ko": "빅오, 세타, 오메가 표기"},

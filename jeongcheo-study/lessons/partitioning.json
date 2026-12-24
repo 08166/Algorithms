@@ -60,7 +60,7 @@
         },
         {
           "en": "Partitioning separates a table into several parts, which improves performance, management, and availability.",
-          "ko": "파티셔닝(분할)은 테이블을 여러 부분으로 나누어 성능, 관리 용이성, 가용성을 높이는 것이다."
+          "ko": "파티셔닝(분할)은 테이블을 여러 부분으로 나누어 성능, 관리 용이성, 가용성(Availability)을 높이는 것이다."
         }
       ],
       "key": {"en": "Only March is needed → only the March part", "ko": "3월만 필요 → 3월 파티션만"},
@@ -101,7 +101,7 @@
       "body": [
         {
           "en": "Range partitioning divides by continuous values such as dates: January, February, March.",
-          "ko": "범위 분할은 날짜처럼 연속적인 값을 기준으로 1월, 2월, 3월로 나눈다."
+          "ko": "범위 분할(Range Partitioning)은 날짜처럼 연속적인 값을 기준으로 1월, 2월, 3월로 나눈다."
         },
         {
           "en": "Old months can be removed easily, but data may gather in one part.",
@@ -128,7 +128,7 @@
       "body": [
         {
           "en": "List partitioning divides by a list of discrete values such as countries.",
-          "ko": "목록 분할은 국가처럼 떨어져 있는 값의 목록을 기준으로 나눈다."
+          "ko": "목록 분할(List Partitioning)은 국가처럼 떨어져 있는 값의 목록을 기준으로 나눈다."
         },
         {"en": "Korea, Japan, and the United States each have their own part.", "ko": "한국, 일본, 미국이 각각 파티션을 갖는다."}
       ],
@@ -152,7 +152,7 @@
       "body": [
         {
           "en": "Hash partitioning distributes data using a hash function, for example on the customer ID.",
-          "ko": "해시 분할은 고객 ID 같은 값을 해시 함수에 넣어 분산 저장한다."
+          "ko": "해시 분할(Hash Partitioning)은 고객 ID 같은 값을 해시 함수에 넣어 분산 저장한다."
         },
         {"en": "Data spreads evenly, but range searches are not efficient.", "ko": "고르게 퍼지지만 범위 검색에는 불리하다."}
       ],
@@ -173,7 +173,7 @@
       "body": [
         {
           "en": "Composite partitioning combines two or more methods: for example, a range of dates and then a hash.",
-          "ko": "합성 분할은 날짜 범위로 나눈 뒤 해시로 다시 나누는 것처럼 두 가지 이상을 조합한다."
+          "ko": "합성 분할(Composite Partitioning)은 날짜 범위로 나눈 뒤 해시로 다시 나누는 것처럼 두 가지 이상을 조합한다."
         },
         {"en": "Round robin distributes rows in turn, so the amounts are equal.", "ko": "라운드로빈 분할은 차례로 돌아가며 넣어 균등하게 나눈다."}
       ],

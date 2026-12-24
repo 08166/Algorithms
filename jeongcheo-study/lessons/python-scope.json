@@ -1,6 +1,7 @@
 {
   "id": "python-scope",
   "title": {"en": "Python Variable Scope", "ko": "Python 변수의 범위"},
+  "term": {"en": "", "ko": "Scope"},
   "subtitle": {"en": "Inside a function, outside a function", "ko": "함수 안의 변수, 함수 밖의 변수"},
   "learn": [
     {"en": "Global variables", "ko": "전역 변수"},
@@ -59,7 +60,7 @@
       "body": [
         {
           "en": "A global variable is created outside functions, and any function can read it.",
-          "ko": "전역 변수는 함수 밖에서 만든 변수이며, 어느 함수에서나 읽을 수 있다."
+          "ko": "전역 변수(Global Variable)는 함수 밖에서 만든 변수이며, 어느 함수에서나 읽을 수 있다."
         },
         {
           "en": "Because several parts of the program share it, a change in one place affects the others.",
@@ -85,7 +86,7 @@
       "body": [
         {
           "en": "A local variable is created inside a function when it is called and disappears when the function ends.",
-          "ko": "지역 변수는 함수가 호출될 때 함수 안에서 만들어지고, 함수가 끝나면 사라진다."
+          "ko": "지역 변수(Local Variable)는 함수가 호출될 때 함수 안에서 만들어지고, 함수가 끝나면 사라진다."
         },
         {"en": "Using it outside the function raises NameError.", "ko": "함수 밖에서 쓰면 NameError가 발생한다."}
       ],

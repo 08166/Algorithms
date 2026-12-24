@@ -1,6 +1,7 @@
 {
   "id": "python-list",
   "title": {"en": "Python Lists", "ko": "Python 리스트"},
+  "term": {"en": "", "ko": "list"},
   "subtitle": {"en": "An ordered row whose elements can change", "ko": "순서가 있고 원소를 바꿀 수 있는 줄"},
   "learn": [{"en": "Structure of a list", "ko": "리스트의 구조"}, "append, extend, insert", "remove, pop, index", "sort, reverse, sorted"],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],

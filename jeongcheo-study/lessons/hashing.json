@@ -51,7 +51,7 @@
         },
         {
           "en": "The search is the fastest, but collisions must be handled and much memory is used. A good function is simple and has few collisions.",
-          "ko": "검색이 가장 빠르지만 충돌을 처리해야 하고 메모리를 많이 쓴다. 좋은 함수는 계산이 단순하고 충돌이 적다."
+          "ko": "검색이 가장 빠르지만 충돌(Collision)을 처리해야 하고 메모리를 많이 쓴다. 좋은 함수는 계산이 단순하고 충돌이 적다."
         }
       ],
       "key": "1234 → 70",

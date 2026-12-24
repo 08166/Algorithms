@@ -44,11 +44,11 @@
         },
         {
           "en": "The CPU scheduler decides which process in the ready queue is allocated the CPU next. Context-switch time is ignored here.",
-          "ko": "CPU 스케줄러는 준비 상태 큐의 프로세스 중 다음에 CPU를 할당할 프로세스를 결정한다. 여기서는 문맥 교환 시간을 무시한다."
+          "ko": "CPU 스케줄러는 준비 상태 큐의 프로세스 중 다음에 CPU를 할당할 프로세스를 결정한다. 여기서는 문맥 교환(Context Switch) 시간을 무시한다."
         },
         {
           "en": "Goals :: fairness, efficiency, stability, scalability, guaranteed response time, and no indefinite postponement",
-          "ko": "목적 :: 공평성, 효율성, 안정성, 확장성, 반응 시간 보장, 무한 연기 방지"
+          "ko": "목적 :: 공평성, 효율성, 안정성, 확장성, 반응 시간 보장, 무한 연기(Indefinite Postponement) 방지"
         }
       ],
       "key": {
@@ -324,7 +324,7 @@
       "body": [
         {
           "en": "Nonpreemptive :: FCFS, SJF, HRRN. The running process releases the CPU voluntarily.",
-          "ko": "비선점형 :: FCFS, SJF, HRN. 실행 중인 프로세스가 스스로 CPU를 반납한다."
+          "ko": "비선점형(Non-preemptive) :: FCFS, SJF, HRN. 실행 중인 프로세스가 스스로 CPU를 반납한다."
         },
         {
           "en": "Preemptive :: RR, SRT, multilevel queue, multilevel feedback queue. The OS can reclaim the CPU at any time.",
@@ -336,7 +336,7 @@
         },
         {
           "en": "Non-preemptive scheduling makes response time easier to predict and suits batch processing.",
-          "ko": "비선점형은 응답 시간을 예측하기 쉽고 일괄 처리에 알맞다."
+          "ko": "비선점형은 응답 시간을 예측하기 쉽고 일괄 처리(Batch)에 알맞다."
         }
       ],
       "key": {

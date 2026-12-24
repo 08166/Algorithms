@@ -30,7 +30,15 @@
     {"id": "s6c", "icon": "check", "label": "COMMIT", "color": "blue", "x": 1.3, "y": 2},
     {"id": "s6d", "label": "ROLLBACK", "color": "orange", "x": 3.9, "y": 2},
     {"id": "n1_src", "icon": "disk", "label": "DBMS", "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n4_front", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {
+      "id": "n4_front",
+      "icon": "table",
+      "label": {"en": "Student table", "ko": "학생 테이블"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
     {"id": "n5_src", "label": {"en": "Requests", "ko": "들어온 요청"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n6_src", "shape": "person", "label": "DBA", "color": "gray", "x": 0.0, "y": -1}
   ],

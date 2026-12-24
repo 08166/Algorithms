@@ -16,7 +16,7 @@ pub fn LessonPage(
     let ui = StoredValue::new(ui);
     let t = move |pick: fn(&Ui) -> &String| ui.with_value(|u| pick(u).clone());
     let total = lesson.steps.len();
-    let head = (lesson.title.clone(), lesson.subtitle.clone());
+    let head = (lesson.title.clone(), lesson.term.clone(), lesson.subtitle.clone());
     let learn = lesson.learn.clone();
     let learn_len = learn.len();
     let quiz = StoredValue::new(lesson.quiz.clone());
@@ -66,14 +66,14 @@ pub fn LessonPage(
             <div class="px-1 lg:px-3.5">
                 <p class="text-[12.5px] font-medium text-soft">{place.0}<span class="px-2 text-mute">"/"</span>{place.1}</p>
                 <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                    <h1 class="text-2xl leading-tight font-extrabold lg:text-[30px]">{head.0}</h1>
+                    <h1 class="text-2xl leading-tight font-extrabold lg:text-[30px]">{head.0}<Term text=head.1 /></h1>
                     <div class="flex flex-wrap gap-2">
                         <span class="pill bg-recap"><Icon d=CLOCK />{count(t(|u| &u.minutes), total)}</span>
                         <span class="pill bg-level"><Icon d=CHECK />{count(t(|u| &u.questions), quiz.with_value(Vec::len))}</span>
                         <span class="pill bg-idea"><Icon d=LIST />{count(t(|u| &u.steps), total)}</span>
                     </div>
                 </div>
-                <p class="mt-1 text-mute">{head.1}</p>
+                <p class="mt-1 text-mute">{head.2}</p>
             </div>
 
             <section class="panel relative flex min-h-0 flex-1 flex-col overflow-hidden bg-stage! p-2.5">
@@ -172,6 +172,12 @@ fn Metrics(lesson: StoredValue<Lesson>, step: Memo<usize>, frame: Memo<Frame>) -
             }).collect_view()}
         </div>
     }
+}
+
+/// 레슨 제목 옆에 작게 붙이는 실무 이름
+#[component]
+pub fn Term(text: String) -> impl IntoView {
+    (!text.is_empty()).then(|| view! { " "<span class="inline-block text-[0.62em] font-bold text-soft">{format!("({text})")}</span> })
 }
 
 /// 제목에서 괄호로 덧붙인 원어를 뺀 용어

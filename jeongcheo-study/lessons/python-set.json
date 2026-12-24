@@ -1,6 +1,7 @@
 {
   "id": "python-set",
   "title": {"en": "Python Sets", "ko": "Python 집합"},
+  "term": {"en": "", "ko": "set"},
   "subtitle": {"en": "No duplicates, no order", "ko": "중복도 없고 순서도 없다"},
   "learn": [
     {"en": "Structure of a set", "ko": "집합의 구조"},

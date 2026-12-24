@@ -34,8 +34,24 @@
     {"id": "s7b", "label": "GRANT", "color": "green", "x": -1.2, "y": 2},
     {"id": "s7c", "label": {"en": "Use", "ko": "사용"}, "color": "orange", "x": 1.6, "y": 2},
     {"id": "s7d", "icon": "user", "label": "DROP USER", "color": "red", "x": 4.4, "y": 2},
-    {"id": "n2_front", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4},
-    {"id": "n3_front", "icon": "table", "label": {"en": "Student table", "ko": "학생 테이블"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {
+      "id": "n2_front",
+      "icon": "table",
+      "label": {"en": "Student table", "ko": "학생 테이블"},
+      "color": "gray",
+      "x": -3.2,
+      "y": 4.8,
+      "w": 7.4
+    },
+    {
+      "id": "n3_front",
+      "icon": "table",
+      "label": {"en": "Student table", "ko": "학생 테이블"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
     {"id": "n4_src", "icon": "disk", "label": "DBMS", "color": "gray", "x": 0.0, "y": -1}
   ],
   "tokens": [
@@ -66,7 +82,7 @@
           "en": "DDL (Data Definition Language) defines, changes, and deletes structures such as tables, views, and indexes. It sets the mapping between logical and physical structures.",
           "ko": "DDL(데이터 정의어)은 테이블, 뷰, 인덱스 같은 구조를 정의, 변경, 삭제한다. 논리 구조와 물리 구조 사이의 사상을 정의한다."
         },
-        {"en": "The result is recorded automatically in the data dictionary.", "ko": "그 결과는 데이터 사전에 자동으로 기록된다."}
+        {"en": "The result is recorded automatically in the data dictionary.", "ko": "그 결과는 데이터 사전(Data Dictionary)에 자동으로 기록된다."}
       ],
       "key": {"en": "Used mainly by DBAs and designers", "ko": "주로 DBA와 설계자가 사용"},
       "metrics": {"key": {"en": "Data dictionary", "ko": "데이터 사전"}},
@@ -89,7 +105,7 @@
         },
         {
           "en": "Structure and constraints are defined clearly for consistency and integrity in the design and maintenance stages.",
-          "ko": "설계와 유지보수 단계에서 구조와 제약조건을 명확히 하여 일관성과 무결성을 지킨다."
+          "ko": "설계와 유지보수 단계에서 구조와 제약조건(Constraint)을 명확히 하여 일관성과 무결성을 지킨다."
         }
       ],
       "key": {"en": "Make, change, remove", "ko": "만들고, 바꾸고, 지운다"},
@@ -172,7 +188,7 @@
         },
         {
           "en": "Its purposes are security, integrity (accuracy and consistency), recovery from failure, and concurrency control.",
-          "ko": "보안, 무결성(정확성과 일관성), 장애 시 회복, 병행 제어가 목적이다."
+          "ko": "보안, 무결성(정확성과 일관성), 장애 시 회복, 병행 제어(Concurrency Control)가 목적이다."
         }
       ],
       "key": {"en": "Security, integrity, recovery, concurrency", "ko": "보안, 무결성, 회복, 병행 제어"},

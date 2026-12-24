@@ -1,6 +1,7 @@
 {
   "id": "page-replacement",
   "title": {"en": "Page Replacement", "ko": "페이지 교체 알고리즘"},
+  "term": {"en": "", "ko": "Page Replacement"},
   "subtitle": {"en": "Demand paging, page faults, and the FIFO, LRU, and OPT algorithms.", "ko": "요구 반입과 페이지 부재, 그리고 FIFO, LRU, OPT 알고리즘"},
   "learn": [
     {"en": "Virtual memory and demand paging", "ko": "가상 기억장치와 요구 반입"},
@@ -16,7 +17,8 @@
   "nodes": [
     {"id": "disk", "label": {"en": "Backing Store", "ko": "보조기억장치"}, "color": "gray", "x": -2.5, "y": 2, "w": 4},
     {
-      "id": "mem", "icon": "memory",
+      "id": "mem",
+      "icon": "memory",
       "label": {"en": "Main Memory (3 frames)", "ko": "주기억장치 (프레임 3개)"},
       "color": "orange",
       "x": 1.5,
@@ -47,11 +49,11 @@
     {
       "short": {"en": "Demand paging", "ko": "요구 반입"},
       "kind": "idea",
-      "title": {"en": "Virtual memory and demand paging", "ko": "가상 기억장치와 요구 반입"},
+      "title": {"en": "Virtual memory and demand paging", "ko": "가상 기억장치와 요구 반입 (Demand Paging)"},
       "body": [
         {
           "en": "Virtual memory separates logical memory from physical memory, so a process can be larger than main memory. Logical memory is divided into fixed-size pages and physical memory into frames of the same size.",
-          "ko": "가상 기억장치는 논리 메모리와 물리 메모리를 분리하여 주기억장치보다 큰 프로세스를 실행할 수 있게 한다. 논리 메모리는 고정 크기의 페이지로, 물리 메모리는 같은 크기의 프레임으로 나뉜다."
+          "ko": "가상 기억장치(Virtual Memory)는 논리 메모리와 물리 메모리를 분리하여 주기억장치보다 큰 프로세스를 실행할 수 있게 한다. 논리 메모리는 고정 크기의 페이지로, 물리 메모리는 같은 크기의 프레임으로 나뉜다."
         },
         {
           "en": "With demand paging, a page is loaded only when it is referenced. Here the process has three frames.",
@@ -84,7 +86,7 @@
       "body": [
         {
           "en": "Referencing a page whose bit is invalid causes a page-fault trap. The OS finds a free frame, reads the page from the backing store, updates the page table, and restarts the instruction.",
-          "ko": "무효 비트로 표시된 페이지를 참조하면 페이지 부재 트랩이 발생한다. 운영체제는 빈 프레임을 찾아 보조기억장치에서 페이지를 읽어 오고, 페이지 테이블을 갱신한 뒤 명령어를 재시작한다."
+          "ko": "무효 비트로 표시된 페이지를 참조하면 페이지 부재(Page Fault) 트랩이 발생한다. 운영체제는 빈 프레임을 찾아 보조기억장치에서 페이지를 읽어 오고, 페이지 테이블을 갱신한 뒤 명령어를 재시작한다."
         },
         {
           "en": "The first references to pages 1, 2, and 3 all fault. These are compulsory (cold-start) faults.",
@@ -124,7 +126,7 @@
         },
         {
           "en": "Repeated references like this are common because programs exhibit temporal and spatial locality.",
-          "ko": "프로그램은 시간 구역성과 공간 구역성을 가지므로 이러한 반복 참조가 흔하게 나타난다."
+          "ko": "프로그램은 시간 구역성(Temporal Locality)과 공간 구역성(Spatial Locality)을 가지므로 이러한 반복 참조가 흔하게 나타난다."
         }
       ],
       "key": {"en": "Locality of reference is what makes demand paging efficient.", "ko": "참조의 구역성(Locality)이 요구 반입을 효율적으로 만든다."},

@@ -1,6 +1,7 @@
 {
   "id": "switching",
   "title": {"en": "Lines and Switching", "ko": "데이터 회선망과 교환 방식"},
+  "term": {"en": "", "ko": "Switching"},
   "subtitle": {
     "en": "Line configurations, and circuit, message, and packet switching on the same network.",
     "ko": "회선 구성 방식과 같은 네트워크에서 비교하는 회선, 메시지, 패킷 교환"
@@ -231,8 +232,8 @@
       "body": [
         {"en": "Circuit switching :: exclusive path, real time.", "ko": "회선 교환 :: 경로 독점, 실시간 전송."},
         {"en": "Message switching :: store and forward by whole message.", "ko": "메시지 교환 :: 메시지 단위 축적 교환."},
-        {"en": "Packet switching :: store and forward by packet.", "ko": "패킷 교환 :: 패킷 단위 축적 교환"},
-        {"en": "Virtual circuit :: one path, in order.", "ko": "가상 회선 :: 하나의 경로, 순서 유지."},
+        {"en": "Packet switching :: store and forward by packet.", "ko": "패킷 교환(Packet Switching) :: 패킷 단위 축적 교환"},
+        {"en": "Virtual circuit :: one path, in order.", "ko": "가상 회선(Virtual Circuit) :: 하나의 경로, 순서 유지."},
         {"en": "Datagram :: independent paths, order may change.", "ko": "데이터그램 :: 독립된 경로, 순서가 바뀔 수 있음"}
       ],
       "metrics": {},

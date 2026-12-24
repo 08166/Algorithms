@@ -52,7 +52,7 @@
         },
         {
           "en": "Only one is possible per table, usually on the primary key. It suits range searches.",
-          "ko": "테이블에 하나만 만들 수 있고 보통 기본키에 만든다. 범위 검색에 유리하다."
+          "ko": "테이블에 하나만 만들 수 있고 보통 기본키(PK)에 만든다. 범위 검색에 유리하다."
         }
       ],
       "key": {"en": "One per table", "ko": "테이블당 하나"},

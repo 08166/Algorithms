@@ -176,7 +176,7 @@
       "body": [
         {
           "en": "&& does not evaluate the right side when the left side is false. This is called short-circuit evaluation.",
-          "ko": "&&는 왼쪽이 false이면 오른쪽을 계산하지 않는다. 이를 단락 평가라고 한다."
+          "ko": "&&는 왼쪽이 false이면 오른쪽을 계산하지 않는다. 이를 단락 평가(Short-circuit Evaluation)라고 한다."
         },
         {
           "en": "& between two booleans always evaluates both sides. With int values it works bit by bit.",

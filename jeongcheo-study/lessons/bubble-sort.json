@@ -1,6 +1,7 @@
 {
   "id": "bubble-sort",
   "title": {"en": "Bubble Sort", "ko": "버블 정렬"},
+  "term": {"en": "", "ko": "Bubble Sort"},
   "subtitle": {"en": "Compare neighbors and swap", "ko": "이웃과 비교하고 바꾼다"},
   "learn": [{"en": "Method", "ko": "동작 방식"}, {"en": "Result of each pass", "ko": "회전별 결과"}, {"en": "Characteristics", "ko": "특징"}],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],
@@ -100,7 +101,7 @@
       "body": [
         {
           "en": "The time complexity is O(n^2) for average and worst cases, and the basic form also always compares n(n - 1) / 2 times.",
-          "ko": "시간 복잡도는 O(n^2)이다. 기본형은 최상의 경우에도 n(n - 1) / 2번 비교한다."
+          "ko": "시간 복잡도(Time Complexity)는 O(n^2)이다. 기본형은 최상의 경우에도 n(n - 1) / 2번 비교한다."
         },
         {
           "en": "The extra space is O(1) because it is sorted in place, and it is stable.",

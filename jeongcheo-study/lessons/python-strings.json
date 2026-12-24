@@ -1,6 +1,7 @@
 {
   "id": "python-strings",
   "title": {"en": "Python Strings", "ko": "Python 문자열"},
+  "term": {"en": "", "ko": "str"},
   "subtitle": {"en": "Positions from the front and from the back", "ko": "앞에서 세는 번호, 뒤에서 세는 번호"},
   "learn": [
     {"en": "Indexing", "ko": "인덱싱"},

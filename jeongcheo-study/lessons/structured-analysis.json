@@ -1,6 +1,7 @@
 {
   "id": "structured-analysis",
   "title": {"en": "Structured Analysis Tools", "ko": "구조적 분석 도구"},
+  "term": {"en": "", "ko": "DFD, DD"},
   "subtitle": {
     "en": "Data flow diagram, mini-specification, and data dictionary, using one order-processing example.",
     "ko": "자료 흐름도, 소단위 명세서, 자료 사전을 주문 처리 예로 살펴본다"

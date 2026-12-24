@@ -1,6 +1,7 @@
 {
   "id": "format-escape",
   "title": {"en": "Format Specifiers and Escape Sequences", "ko": "형 변환 문자와 이스케이프 시퀀스"},
+  "term": {"en": "", "ko": "Format Specifier, Escape Sequence"},
   "subtitle": {"en": "How printf turns values into text", "ko": "printf가 값을 글자로 바꾸는 방법"},
   "learn": [
     {"en": "Integer formats", "ko": "정수 출력 형식"},
@@ -39,7 +40,15 @@
     {"id": "n3_front", "icon": "window", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -4, "y": 5, "w": 9.4},
     {"id": "n4_l1", "label": {"en": "Screen: line 1", "ko": "화면: 첫째 줄"}, "color": "gray", "x": -4.6, "y": 4.6, "w": 10},
     {"id": "n4_l2", "label": {"en": "Screen: line 2", "ko": "화면: 둘째 줄"}, "color": "gray", "x": -4.6, "y": 6.6, "w": 10},
-    {"id": "n5_back", "icon": "code", "label": {"en": "In the code", "ko": "코드에 적은 글자"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
+    {
+      "id": "n5_back",
+      "icon": "code",
+      "label": {"en": "In the code", "ko": "코드에 적은 글자"},
+      "color": "gray",
+      "x": -3.9,
+      "y": -1,
+      "w": 8.8
+    },
     {"id": "n5_front", "icon": "window", "label": {"en": "Screen", "ko": "화면"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8}
   ],
   "tokens": [
@@ -150,7 +159,7 @@
       "kind": "idea",
       "title": {"en": "Reals, characters, strings, addresses", "ko": "실수, 문자, 문자열, 주소"},
       "body": [
-        {"en": "Each type of value has its own format specifier.", "ko": "값의 종류마다 쓰는 형 변환 문자가 다르다."},
+        {"en": "Each type of value has its own format specifier.", "ko": "값의 종류마다 쓰는 형 변환 문자(Format Specifier)가 다르다."},
         {"en": "%f :: a real number with six digits after the point", "ko": "%f :: 실수를 소수점 아래 6자리까지"},
         {"en": "%e :: a real number in exponent notation", "ko": "%e :: 실수를 지수 형식으로"},
         {"en": "%c :: one character (code 65 is A)", "ko": "%c :: 문자 하나 (65번 문자는 A)"},

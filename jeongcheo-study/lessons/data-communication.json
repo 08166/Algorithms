@@ -146,7 +146,7 @@
         },
         {
           "en": "It assembles and separates characters, controls synchronization and errors, and matches the speeds of the line and the CPU.",
-          "ko": "문자의 조립과 분해, 동기 제어, 오류 제어를 수행하며 회선과 중앙 처리 장치의 속도 차이를 조정한다."
+          "ko": "문자의 조립과 분해, 동기 제어, 오류 제어(Error Control)를 수행하며 회선과 중앙 처리 장치의 속도 차이를 조정한다."
         }
       ],
       "key": {
@@ -182,7 +182,7 @@
         },
         {
           "en": "Digital transmission is easy to encrypt and to clean of noise, but it needs more bandwidth. An analog signal is strengthened with an amplifier, which amplifies the noise too.",
-          "ko": "디지털 전송은 암호화가 쉽고 잡음을 없애기 쉽지만 대역폭이 더 필요하다. 아날로그 신호는 증폭기(Amplifier)로 키우는데, 잡음까지 함께 커진다."
+          "ko": "디지털 전송은 암호화가 쉽고 잡음을 없애기 쉽지만 대역폭(Bandwidth)이 더 필요하다. 아날로그 신호는 증폭기(Amplifier)로 키우는데, 잡음까지 함께 커진다."
         },
         {"en": "The sampled signal is called PAM (Pulse Amplitude Modulation).", "ko": "표본화한 신호를 PAM(펄스 진폭 변조)이라고 한다."}
       ],
@@ -230,11 +230,11 @@
       "body": [
         {
           "en": "Serial transmission sends bits one after another over a single line. It is cheap and suits long distances.",
-          "ko": "직렬 전송은 하나의 전송로로 비트를 순서대로 보낸다. 비용이 적고 원거리 전송에 적합하다."
+          "ko": "직렬(Serial) 전송은 하나의 전송로로 비트를 순서대로 보낸다. 비용이 적고 원거리 전송에 적합하다."
         },
         {
           "en": "Parallel transmission sends several bits at once over several lines. It is fast but expensive, and it suits short distances such as inside a computer.",
-          "ko": "병렬 전송은 여러 전송로로 여러 비트를 한 번에 보낸다. 빠르지만 비용이 많이 들어 컴퓨터 내부와 같은 근거리에 적합하다."
+          "ko": "병렬(Parallel) 전송은 여러 전송로로 여러 비트를 한 번에 보낸다. 빠르지만 비용이 많이 들어 컴퓨터 내부와 같은 근거리에 적합하다."
         }
       ],
       "metrics": {},
@@ -262,7 +262,7 @@
       "body": [
         {
           "en": "PSK carries digital data by changing the phase of a carrier wave. With 2 phases (BPSK), one signal change carries 1 bit.",
-          "ko": "PSK는 반송파의 위상을 바꾸어 디지털 데이터를 전송한다. 위상이 2개(BPSK)이면 신호 변화 한 번에 1비트를 전송한다."
+          "ko": "PSK는 반송파(Carrier)의 위상을 바꾸어 디지털 데이터를 전송한다. 위상이 2개(BPSK)이면 신호 변화 한 번에 1비트를 전송한다."
         },
         {"en": "With 4 phases (QPSK) it carries 2 bits, and with 8 phases 3 bits.", "ko": "위상이 4개(QPSK)이면 2비트, 8개이면 3비트를 전송한다."},
         {
@@ -289,11 +289,11 @@
       "body": [
         {
           "en": "Asynchronous transmission sends one character at a time, with a start bit before it and a stop bit after it. It suits low speeds and short distances.",
-          "ko": "비동기식 전송은 문자 하나씩 보내며, 앞뒤에 시작 비트와 정지 비트를 붙인다. 저속, 단거리 전송에 사용한다."
+          "ko": "비동기식(Asynchronous) 전송은 문자 하나씩 보내며, 앞뒤에 시작 비트와 정지 비트를 붙인다. 저속, 단거리 전송에 사용한다."
         },
         {
           "en": "Synchronous transmission sends a whole block (frame) of characters at once. It is efficient and suits high speeds.",
-          "ko": "동기식 전송은 여러 문자를 하나의 블록(프레임)으로 묶어 한 번에 보낸다. 효율이 높아 고속 전송에 사용한다."
+          "ko": "동기식(Synchronous) 전송은 여러 문자를 하나의 블록(프레임)으로 묶어 한 번에 보낸다. 효율이 높아 고속 전송에 사용한다."
         },
         {"en": "Synchronization :: bit, character, and frame synchronization", "ko": "동기의 단위 :: 비트 동기, 문자 동기, 프레임 동기"}
       ],

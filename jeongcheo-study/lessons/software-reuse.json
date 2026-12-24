@@ -56,7 +56,10 @@
           "en": "Reuse means building new software from functions that are already verified. It shortens development, lowers the risk of failure, and raises quality.",
           "ko": "재사용(Reuse)은 이미 검증된 기능으로 새 소프트웨어를 구성하는 것이다. 개발 시간과 실패 위험이 줄고 품질이 높아진다."
         },
-        {"en": "A module that is easy to reuse has high cohesion and low coupling.", "ko": "재사용하기 좋은 모듈은 응집도가 높고 결합도가 낮다."},
+        {
+          "en": "A module that is easy to reuse has high cohesion and low coupling.",
+          "ko": "재사용하기 좋은 모듈은 응집도(Cohesion)가 높고 결합도(Coupling)가 낮다."
+        },
         {
           "en": "It is not always easy to add a reused part to software that already exists.",
           "ko": "다만 이미 있는 소프트웨어에 재사용 모듈을 더하는 일은 쉽지 않을 수 있다."

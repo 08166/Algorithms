@@ -1,6 +1,7 @@
 {
   "id": "integrity",
   "title": {"en": "Integrity Constraints", "ko": "무결성 제약조건"},
+  "term": {"en": "", "ko": "Integrity, Constraint"},
   "subtitle": {"en": "Rules that keep wrong data out", "ko": "잘못된 데이터를 막는 규칙"},
   "learn": [
     {"en": "Concept of integrity", "ko": "무결성의 개념"},
@@ -63,11 +64,11 @@
       "body": [
         {
           "en": "Integrity guarantees that data is accurate, consistent, and valid. There are entity, referential, domain, and user-defined integrity.",
-          "ko": "무결성은 데이터의 정확성, 일관성, 유효성을 보장하는 성질이다. 개체, 참조, 도메인, 사용자 정의 무결성이 있다."
+          "ko": "무결성(Integrity)은 데이터의 정확성, 일관성, 유효성을 보장하는 성질이다. 개체, 참조, 도메인, 사용자 정의 무결성이 있다."
         },
         {
           "en": "Integrity rules are the theory for domains, keys, and dependencies. Constraints are how the DBMS actually implements them to block wrong data at insertion, modification, and deletion.",
-          "ko": "무결성 규정은 도메인, 키, 종속성에 대한 이론이고, 제약조건은 삽입, 수정, 삭제 때 잘못된 데이터를 막도록 DBMS에서 실제로 구현한 것이다."
+          "ko": "무결성 규정은 도메인, 키, 종속성에 대한 이론이고, 제약조건(Constraint)은 삽입, 수정, 삭제 때 잘못된 데이터를 막도록 DBMS에서 실제로 구현한 것이다."
         }
       ],
       "key": {"en": "Rule: theory. Constraint: DBMS.", "ko": "규정은 이론, 제약조건은 구현"},
@@ -117,7 +118,7 @@
       "kind": "solution",
       "title": {"en": "The primary key cannot be empty", "ko": "기본키는 비울 수 없다"},
       "body": [
-        {"en": "The primary key can be neither NULL nor duplicated.", "ko": "기본키는 NULL일 수도, 중복될 수도 없다."},
+        {"en": "The primary key can be neither NULL nor duplicated.", "ko": "기본키(PK)는 NULL일 수도, 중복될 수도 없다."},
         {
           "en": "Every row has a value and all values differ, so the primary key finds exactly one row.",
           "ko": "행마다 값이 있고 서로 다르므로, 기본키로 행 하나를 정확히 찾을 수 있다."
@@ -161,7 +162,7 @@
       "body": [
         {
           "en": "A foreign key must match a primary key value of the referenced relation or be NULL. A value that does not exist cannot be referred to.",
-          "ko": "외래키는 참조하는 릴레이션의 기본키 값과 일치하거나 NULL이어야 한다. 존재하지 않는 값은 참조할 수 없다."
+          "ko": "외래키(FK)는 참조하는 릴레이션의 기본키 값과 일치하거나 NULL이어야 한다. 존재하지 않는 값은 참조할 수 없다."
         },
         {"en": "If student 9999 does not exist, enrollment for 9999 is refused.", "ko": "학번 9999인 학생이 없으면 9999의 수강 등록은 거부된다."}
       ],

@@ -1,6 +1,7 @@
 {
   "id": "binary-tree",
   "title": {"en": "Binary Trees & Traversal", "ko": "이진 트리와 운행법"},
+  "term": {"en": "", "ko": "Binary Tree, Traversal"},
   "subtitle": {"en": "At most two children", "ko": "자식은 많아야 둘"},
   "learn": [
     {"en": "Kinds of binary trees", "ko": "이진 트리의 종류"},

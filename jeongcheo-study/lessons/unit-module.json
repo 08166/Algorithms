@@ -87,7 +87,7 @@
       "body": [
         {
           "en": "First write the unit function specification: abstract the system, divide it into functions, and arrange them in a hierarchy with information hiding in mind.",
-          "ko": "먼저 단위 기능 명세서를 쓴다. 시스템을 추상화하고 기능별로 나누어 계층으로 구조화하며, 정보은닉을 고려한다."
+          "ko": "먼저 단위 기능 명세서를 쓴다. 시스템을 추상화하고 기능별로 나누어 계층으로 구조화하며, 정보은닉(Information Hiding)을 고려한다."
         },
         {
           "en": "Next implement input and output in the defined data format (CLI, GUI). Then implement the algorithm and check that it matches the user's request.",
@@ -221,7 +221,7 @@
         },
         {
           "en": "A black box test checks whether the function works and matches the requirements without knowing the inside, from the user's viewpoint. A unit test cannot find system-level errors.",
-          "ko": "블랙박스 테스트는 내부를 모르는 상태에서 기능이 요구사항대로 작동하는지 사용자 관점에서 확인한다. 단위 테스트로는 시스템 수준의 오류를 찾을 수 없다."
+          "ko": "블랙박스 테스트는 내부를 모르는 상태에서 기능이 요구사항대로 작동하는지 사용자 관점에서 확인한다. 단위 테스트(Unit Test)로는 시스템 수준의 오류를 찾을 수 없다."
         }
       ],
       "key": {"en": "White box: inside, developer. Black box: function, user.", "ko": "화이트박스는 내부와 개발자, 블랙박스는 기능과 사용자"},
@@ -253,7 +253,7 @@
         },
         {
           "en": "Good modules are independent: low coupling, high cohesion, and as little interaction as possible.",
-          "ko": "좋은 모듈은 독립성이 높다. 결합도는 낮추고 응집도는 높이며 모듈 사이의 상호 작용을 최소화한다."
+          "ko": "좋은 모듈은 독립성이 높다. 결합도(Coupling)는 낮추고 응집도(Cohesion)는 높이며 모듈 사이의 상호 작용을 최소화한다."
         }
       ],
       "key": {"en": "Low coupling, high cohesion", "ko": "낮은 결합도, 높은 응집도"},

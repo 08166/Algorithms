@@ -29,7 +29,15 @@
     {"id": "s6a", "label": "c", "color": "blue", "x": -3.2, "y": 1.8},
     {"id": "s6b", "label": "a", "color": "blue", "x": 0, "y": 1.8},
     {"id": "s6c", "label": "t", "color": "green", "x": 3.2, "y": 1.8},
-    {"id": "n5_src", "icon": "key", "label": {"en": "Node for 6 keys", "ko": "키 6개가 들어가는 노드"}, "color": "gray", "x": -1.0, "y": -1.2, "w": 3}
+    {
+      "id": "n5_src",
+      "icon": "key",
+      "label": {"en": "Node for 6 keys", "ko": "키 6개가 들어가는 노드"},
+      "color": "gray",
+      "x": -1.0,
+      "y": -1.2,
+      "w": 3
+    }
   ],
   "tokens": [
     {"id": "t1", "label": "55", "color": "orange"},
@@ -124,7 +132,7 @@
       "body": [
         {
           "en": "In a B+ tree all records are only in the leaves, and the leaves are connected by a linked list, so sequential and range searches are excellent.",
-          "ko": "B+ 트리는 모든 레코드가 단말에만 있고 단말끼리 연결 리스트로 이어져 순차 검색과 범위 검색이 우수하다."
+          "ko": "B+ 트리는 모든 레코드가 단말에만 있고 단말끼리 연결 리스트(Linked List)로 이어져 순차 검색과 범위 검색이 우수하다."
         },
         {
           "en": "The search path is constant. It is the most widely used and the default of DBMSs.",

@@ -81,7 +81,7 @@
       "body": [
         {
           "en": "In '+ resize(int, int) : void', + is the access modifier, resize is the name, (int, int) is the parameter list, and void is the return type.",
-          "ko": "'+ resize(int, int) : void'에서 +는 접근 제어자, resize는 이름, (int, int)는 매개변수, void는 반환 타입이다."
+          "ko": "'+ resize(int, int) : void'에서 +는 접근 제어자(Access Modifier), resize는 이름, (int, int)는 매개변수(Parameter), void는 반환 타입이다."
         },
         {
           "en": "An attribute is written as 'name : type', such as '- price : int'.",

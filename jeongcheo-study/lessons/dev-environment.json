@@ -77,7 +77,7 @@
         },
         {
           "en": "Development software supports each phase: requirements management, design and modeling, implementation (IDE), build, test, and configuration management.",
-          "ko": "개발 소프트웨어는 요구사항 관리, 설계와 모델링, 구현(IDE), 빌드, 테스트, 형상 관리 등 각 단계를 지원한다."
+          "ko": "개발 소프트웨어는 요구사항 관리, 설계와 모델링, 구현(IDE), 빌드, 테스트, 형상 관리(Configuration Management) 등 각 단계를 지원한다."
         }
       ],
       "key": {

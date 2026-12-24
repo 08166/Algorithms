@@ -178,7 +178,7 @@
         },
         {
           "en": "The ledger of OS accounts and passwords is managed by the administrator and encrypted to protect confidentiality.",
-          "ko": "OS 계정과 패스워드 관리대장은 관리자가 관리하고, 기밀성을 보장하기 위해 암호화해 안전하게 보관한다."
+          "ko": "OS 계정과 패스워드 관리대장은 관리자가 관리하고, 기밀성(Confidentiality)을 보장하기 위해 암호화해 안전하게 보관한다."
         }
       ],
       "key": {"en": "Password ledger: administrator, encrypted", "ko": "관리대장은 관리자가 암호화해 보관"},

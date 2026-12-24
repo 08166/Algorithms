@@ -1,6 +1,7 @@
 {
   "id": "regular-expression",
   "title": {"en": "Regular Expressions", "ko": "정규 표현식"},
+  "term": {"en": "", "ko": "Regex"},
   "subtitle": {"en": "Find text by its pattern", "ko": "글자의 규칙으로 찾기"},
   "learn": [
     {"en": "Where regular expressions are used", "ko": "정규 표현식의 쓰임"},

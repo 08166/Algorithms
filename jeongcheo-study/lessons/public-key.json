@@ -1,6 +1,7 @@
 {
   "id": "public-key",
   "title": {"en": "Public Key Encryption", "ko": "공개키 암호"},
+  "term": {"en": "", "ko": "비대칭키, Public Key"},
   "subtitle": {"en": "Lock with one key, unlock with the other", "ko": "한 키로 잠그고 다른 키로 연다"},
   "learn": [
     {"en": "Public and private keys", "ko": "공개키와 개인키"},
@@ -61,11 +62,11 @@
       "body": [
         {
           "en": "Public key encryption uses different keys for encryption and decryption, so it is also called asymmetric key encryption.",
-          "ko": "공개키 암호는 암호화와 복호화에 서로 다른 키를 사용하므로 비대칭키 암호라고도 한다."
+          "ko": "공개키(Public Key) 암호는 암호화와 복호화에 서로 다른 키를 사용하므로 비대칭키(Asymmetric Key) 암호라고도 한다."
         },
         {
           "en": "The sender locks the message with the receiver's public key, and only the receiver can open it with the private key.",
-          "ko": "송신자는 수신자의 공개키로 잠그고, 수신자만 자신의 개인키로 열 수 있다."
+          "ko": "송신자는 수신자의 공개키로 잠그고, 수신자만 자신의 개인키(Private Key)로 열 수 있다."
         }
       ],
       "key": {"en": "Public key locks, private key opens", "ko": "공개키로 잠그고 개인키로 연다"},
@@ -113,7 +114,7 @@
         },
         {
           "en": "The algorithm is complex and slow. It is used for digital signatures, key exchange, authentication, and non-repudiation.",
-          "ko": "알고리즘이 복잡하고 느리다. 전자서명, 키 교환, 인증, 부인방지에 사용한다."
+          "ko": "알고리즘이 복잡하고 느리다. 전자서명(Digital Signature), 키 교환, 인증, 부인방지에 사용한다."
         }
       ],
       "key": {"en": "Symmetric: N(N-1)/2. Public: 2N.", "ko": "대칭키 N(N-1)/2개, 공개키 2N개"},
@@ -191,11 +192,11 @@
       "body": [
         {
           "en": "ElGamal is based on the discrete logarithm problem. Even the same plaintext produces a different ciphertext each time.",
-          "ko": "ElGamal은 이산 대수 문제에 기반한다. 같은 평문이라도 암호화할 때마다 다른 암호문이 나온다."
+          "ko": "ElGamal은 이산 대수 문제에 기반한다. 같은 평문이라도 암호화할 때마다 다른 암호문(Ciphertext)이 나온다."
         },
         {
           "en": "The drawback is that the ciphertext is about twice as long as the plaintext.",
-          "ko": "암호문의 길이가 평문의 약 2배가 되는 것이 단점이다."
+          "ko": "암호문의 길이가 평문(Plaintext)의 약 2배가 되는 것이 단점이다."
         }
       ],
       "key": {"en": "Same text, different ciphertext", "ko": "같은 평문, 다른 암호문"},

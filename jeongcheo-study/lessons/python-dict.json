@@ -1,6 +1,7 @@
 {
   "id": "python-dict",
   "title": {"en": "Python Dictionaries", "ko": "Python 딕셔너리"},
+  "term": {"en": "", "ko": "dict"},
   "subtitle": {"en": "Find a value by its key", "ko": "키로 값을 찾는다"},
   "learn": [{"en": "Key and value", "ko": "키와 값"}, {"en": "Access and get", "ko": "접근과 get"}, "keys, values, items", "pop, update"],
   "metrics": [{"id": "k", "label": {"en": "Focus", "ko": "초점"}}, {"id": "key", "label": {"en": "Keyword", "ko": "핵심어"}}],

@@ -114,6 +114,9 @@ pub struct Entry {
 pub struct Lesson {
     pub id: String,
     pub title: String,
+    /// 실무에서 쓰는 이름. 제목 옆에 괄호로 붙인다. 제목이 이미 그 이름이면 비워 둔다
+    #[serde(default)]
+    pub term: String,
     pub subtitle: String,
     pub learn: Vec<String>,
     pub metrics: Vec<Metric>,

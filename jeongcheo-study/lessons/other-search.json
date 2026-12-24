@@ -121,7 +121,7 @@
       "body": [
         {
           "en": "It is similar to binary search but divides the range by the Fibonacci sequence.",
-          "ko": "이분 검색과 비슷하지만 피보나치 수열로 구간을 나눈다."
+          "ko": "이분 검색(Binary Search)과 비슷하지만 피보나치 수열로 구간을 나눈다."
         },
         {
           "en": "It is O(log n). It makes slightly more comparisons than binary search.",

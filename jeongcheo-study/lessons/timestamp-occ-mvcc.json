@@ -75,7 +75,7 @@
       "kind": "idea",
       "title": {"en": "No deadlock, but starvation", "ko": "교착은 없지만 기아가 있다"},
       "body": [
-        {"en": "There is no lock, so there is no deadlock.", "ko": "잠금이 없으므로 교착상태가 없다."},
+        {"en": "There is no lock, so there is no deadlock.", "ko": "잠금이 없으므로 교착상태(Deadlock)가 없다."},
         {"en": "But an old transaction may be rolled back repeatedly and starve.", "ko": "하지만 오래된 트랜잭션이 반복해서 롤백되는 기아가 생길 수 있다."}
       ],
       "key": {"en": "Deadlock X, starvation possible", "ko": "교착상태 X, 기아 가능"},
@@ -162,7 +162,7 @@
         },
         {
           "en": "Depending on the DBMS and isolation level, the snapshot may be taken at the start of each statement instead.",
-          "ko": "DBMS와 격리 수준에 따라 스냅숏의 기준이 트랜잭션이 아니라 문장의 시작일 수도 있다."
+          "ko": "DBMS와 격리 수준(Isolation Level)에 따라 스냅숏의 기준이 트랜잭션이 아니라 문장의 시작일 수도 있다."
         }
       ],
       "key": {"en": "T1 reads v1 while T2 writes v2", "ko": "T1은 v1을 읽고 T2는 v2를 쓴다"},

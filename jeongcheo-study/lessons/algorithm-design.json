@@ -139,7 +139,7 @@
         },
         {
           "en": "The optimum is not always guaranteed. To pay 6 with coins 1, 3, 4, greedy gives 4 + 1 + 1, but 3 + 3 uses fewer coins.",
-          "ko": "항상 최적해를 보장하지는 않는다. 1, 3, 4원 동전으로 6원을 낼 때 탐욕법은 4 + 1 + 1이지만 3 + 3이 동전을 덜 쓴다."
+          "ko": "항상 최적해를 보장하지는 않는다. 1, 3, 4원 동전으로 6원을 낼 때 탐욕법(Greedy)은 4 + 1 + 1이지만 3 + 3이 동전을 덜 쓴다."
         }
       ],
       "key": {"en": "Local best is not always the global best.", "ko": "지역 최적이 전체 최적은 아닐 수 있다."},
@@ -210,7 +210,10 @@
           "en": "For very complex problems such as NP-hard ones, find an answer close to the optimum within the given time.",
           "ko": "NP-Hard 문제처럼 복잡도가 매우 높은 문제에서 주어진 시간 안에 최적해에 가까운 답을 구한다."
         },
-        {"en": "It is evaluated by time complexity, space complexity, and precision.", "ko": "시간 복잡도, 공간 복잡도, 정밀도로 평가한다."}
+        {
+          "en": "It is evaluated by time complexity, space complexity, and precision.",
+          "ko": "시간 복잡도(Time Complexity), 공간 복잡도(Space Complexity), 정밀도로 평가한다."
+        }
       ],
       "key": {"en": "Not exact, but close and fast", "ko": "정확하지는 않아도 가깝고 빠르게"},
       "metrics": {"ex": {"en": "NP-hard", "ko": "NP-Hard 문제"}, "key": {"en": "Near optimal", "ko": "근사값"}},

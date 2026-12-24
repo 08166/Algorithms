@@ -75,7 +75,7 @@
       "body": [
         {
           "en": "The two systems are tightly coupled, so flexibility is low when something changes and building an integrated environment is hard.",
-          "ko": "두 시스템의 결합도가 높아 변경할 때 유연성이 낮고 통합 환경을 만들기 어렵다."
+          "ko": "두 시스템의 결합도(Coupling)가 높아 변경할 때 유연성이 낮고 통합 환경을 만들기 어렵다."
         },
         {
           "en": "Security processing and business logic must be implemented for each interface.",

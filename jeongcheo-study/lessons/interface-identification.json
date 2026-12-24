@@ -29,7 +29,15 @@
     {"id": "s6a", "label": {"en": "Sending", "ko": "송신"}, "color": "blue", "x": -2.6, "y": 2},
     {"id": "s6b", "label": {"en": "Relay", "ko": "중계"}, "color": "purple", "x": 0.0, "y": 2},
     {"id": "s6c", "label": {"en": "Receiving", "ko": "수신"}, "color": "green", "x": 2.6, "y": 2},
-    {"id": "n2_front", "icon": "layers", "label": {"en": "Architecture", "ko": "아키텍처"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
+    {
+      "id": "n2_front",
+      "icon": "layers",
+      "label": {"en": "Architecture", "ko": "아키텍처"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
     {"id": "n3_src", "label": {"en": "New software", "ko": "새 소프트웨어"}, "color": "gray", "x": 0.0, "y": -1.2},
     {"id": "n4_o", "icon": "gear", "label": {"en": "Other system", "ko": "다른 시스템"}, "color": "gray", "x": 5.2, "y": 2.0}
   ],

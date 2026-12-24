@@ -64,7 +64,7 @@
     {
       "short": {"en": "Association", "ko": "연관"},
       "kind": "idea",
-      "title": {"en": "Association", "ko": "연관 관계"},
+      "title": {"en": "Association", "ko": "연관 관계 (Association)"},
       "body": [
         {
           "en": "Objects of one class are connected to objects of another. A plain solid line means that both know each other, and an arrow means that only one side knows the other.",
@@ -103,11 +103,11 @@
     {
       "short": {"en": "Dependency", "ko": "의존"},
       "kind": "idea",
-      "title": {"en": "Dependency", "ko": "의존 관계"},
+      "title": {"en": "Dependency", "ko": "의존 관계 (Dependency)"},
       "body": [
         {
           "en": "One class uses another only for a short time, for example as a parameter of a method. It is weaker than association.",
-          "ko": "메서드의 매개변수로 쓰는 경우처럼, 다른 클래스를 잠깐 동안만 사용하는 관계이다. 연관보다 약하다."
+          "ko": "메서드의 매개변수(Parameter)로 쓰는 경우처럼, 다른 클래스를 잠깐 동안만 사용하는 관계이다. 연관보다 약하다."
         },
         {
           "en": "A person owns a printer (association), but the printer uses paper only while printing (dependency).",
@@ -134,11 +134,11 @@
     {
       "short": {"en": "Generalization", "ko": "일반화"},
       "kind": "solution",
-      "title": {"en": "Generalization", "ko": "일반화 관계"},
+      "title": {"en": "Generalization", "ko": "일반화 관계 (Generalization)"},
       "body": [
         {
           "en": "This expresses inheritance in UML. A subclass receives the attributes and methods of the superclass.",
-          "ko": "상속을 UML로 나타낸 것이다. 하위 클래스가 상위 클래스의 속성과 메서드를 물려받는다."
+          "ko": "상속(Inheritance)을 UML로 나타낸 것이다. 하위 클래스가 상위 클래스의 속성과 메서드를 물려받는다."
         },
         {"en": "It expresses 'is a': a card is a means of payment.", "ko": "'is a' 관계를 나타낸다. 카드는 결제 수단의 한 종류이다."}
       ],
@@ -170,7 +170,7 @@
     {
       "short": {"en": "Realization", "ko": "실체화"},
       "kind": "solution",
-      "title": {"en": "Realization", "ko": "실체화 관계"},
+      "title": {"en": "Realization", "ko": "실체화 관계 (Realization)"},
       "body": [
         {
           "en": "A class actually implements the operations defined in an interface.",
@@ -214,7 +214,7 @@
     {
       "short": {"en": "Aggregation", "ko": "집합"},
       "kind": "solution",
-      "title": {"en": "Aggregation", "ko": "집합 관계"},
+      "title": {"en": "Aggregation", "ko": "집합 관계 (Aggregation)"},
       "body": [
         {
           "en": "The whole contains parts, but a part can exist on its own. This is a weak whole-part relation.",
@@ -245,7 +245,7 @@
     {
       "short": {"en": "Composition", "ko": "포함"},
       "kind": "solution",
-      "title": {"en": "Composition", "ko": "포함 관계"},
+      "title": {"en": "Composition", "ko": "포함 관계 (Composition)"},
       "body": [
         {
           "en": "The part belongs completely to the whole and shares its life cycle. This is a strong whole-part relation.",

@@ -1,6 +1,7 @@
 {
   "id": "deadlock",
   "title": {"en": "Deadlock", "ko": "교착상태"},
+  "term": {"en": "", "ko": "Deadlock"},
   "subtitle": {
     "en": "Resource-allocation graphs, the four necessary conditions, and methods for handling deadlock.",
     "ko": "자원 할당 그래프, 4가지 필요 조건, 교착상태의 해결 방법"
@@ -57,7 +58,7 @@
         },
         {
           "en": "In a resource-allocation graph, an edge from a resource to a process is an assignment edge, and an edge from a process to a resource is a request edge.",
-          "ko": "자원 할당 그래프에서 자원에서 프로세스로 향하는 간선은 할당 간선, 프로세스에서 자원으로 향하는 간선은 요청 간선이다."
+          "ko": "자원 할당 그래프에서 자원에서 프로세스로 향하는 간선(Edge)은 할당 간선, 프로세스에서 자원으로 향하는 간선은 요청 간선이다."
         }
       ],
       "metrics": {"st": {"en": "Running", "ko": "실행"}},
@@ -187,7 +188,7 @@
     {
       "short": {"en": "Prevention", "ko": "예방"},
       "kind": "solution",
-      "title": {"en": "Prevention: negate one condition", "ko": "예방: 조건 하나를 부정"},
+      "title": {"en": "Prevention: negate one condition", "ko": "예방(Prevention): 조건 하나를 부정"},
       "body": [
         {
           "en": "Impose an order on the resources and require every process to request them in increasing order: R1 before R2.",
@@ -229,7 +230,7 @@
     {
       "short": {"en": "Avoidance", "ko": "회피"},
       "kind": "solution",
-      "title": {"en": "Avoidance: the banker's algorithm", "ko": "회피: 은행원 알고리즘"},
+      "title": {"en": "Avoidance: the banker's algorithm", "ko": "회피(Avoidance): 은행원 알고리즘"},
       "body": [
         {
           "en": "There are 10 units of a resource. P1 holds 4 of a maximum of 8, P2 holds 3 of a maximum of 5, and 3 are available. P2 can finish, then P1, so the state is safe.",
@@ -287,7 +288,7 @@
     {
       "short": {"en": "Detection", "ko": "발견과 회복"},
       "kind": "solution",
-      "title": {"en": "Detection and recovery", "ko": "발견과 회복"},
+      "title": {"en": "Detection and recovery", "ko": "발견과 회복 (Detection, Recovery)"},
       "body": [
         {
           "en": "Detection lets deadlock occur and periodically searches the allocation graph for a cycle.",

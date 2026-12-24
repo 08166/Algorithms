@@ -1,6 +1,7 @@
 {
   "id": "data-model",
   "title": {"en": "Data Models & E-R Notation", "ko": "데이터 모델과 E-R 표기"},
+  "term": {"en": "", "ko": "ERD"},
   "subtitle": {"en": "Tools for drawing the real world", "ko": "현실을 그리는 도구"},
   "learn": [
     {"en": "Concept and elements of a data model", "ko": "데이터 모델의 개념과 구성"},
@@ -186,7 +187,7 @@
       "body": [
         {
           "en": "A double rectangle is a weak entity type, which depends on another entity to exist. An underlined ellipse is a primary key attribute.",
-          "ko": "이중 사각형은 약한 개체 타입으로, 다른 개체에 의존해야 존재할 수 있다. 밑줄 타원은 기본키 속성이다."
+          "ko": "이중 사각형은 약한 개체 타입으로, 다른 개체에 의존해야 존재할 수 있다. 밑줄 타원은 기본키(PK) 속성이다."
         },
         {
           "en": "A double ellipse is a multivalued attribute, and a dotted ellipse is a derived attribute such as age calculated from the birth date.",

@@ -65,7 +65,7 @@
         },
         {
           "en": "A baseline is the set of requirements that the stakeholders have explicitly agreed on. Later changes are managed against it.",
-          "ko": "베이스라인(Baseline, 기준선)은 이해관계자가 명시적으로 합의한 요구사항이다. 이후의 변경은 이 기준에 비추어 관리한다."
+          "ko": "베이스라인(Baseline, 기준선)은 이해관계자(Stakeholder)가 명시적으로 합의한 요구사항이다. 이후의 변경은 이 기준에 비추어 관리한다."
         },
         {
           "en": "Purposes :: better communication, fewer omissions and errors, a history of changes, and a sound basis for cost and schedule",
@@ -93,7 +93,7 @@
         },
         {
           "en": "A non-functional requirement states how well it does it and under which constraints: performance, security, availability, quality.",
-          "ko": "비기능적 요구사항은 그 일을 어떤 수준과 제약으로 하는지를 나타낸다. 성능, 보안, 가용성, 품질이 예이다."
+          "ko": "비기능적 요구사항은 그 일을 어떤 수준과 제약으로 하는지를 나타낸다. 성능, 보안, 가용성(Availability), 품질이 예이다."
         }
       ],
       "key": {"en": "Functional: what. Non-functional: how well.", "ko": "기능적은 무엇을, 비기능적은 어떻게"},
@@ -357,7 +357,7 @@
       "body": [
         {
           "en": "A change goes through request, classification and approval, impact analysis, update, and tracking with version control.",
-          "ko": "변경은 요청 접수, 분류와 승인, 영향 분석, 반영과 검토, 추적과 형상 관리를 거친다."
+          "ko": "변경은 요청 접수, 분류와 승인, 영향 분석, 반영과 검토, 추적과 형상 관리(Configuration Management)를 거친다."
         },
         {
           "en": "A tool tracks and evaluates changes, but it cannot prevent them. Allocation assigns each requirement to a component of the architecture.",

@@ -1,6 +1,7 @@
 {
   "id": "behavioral-patterns",
   "title": {"en": "Behavioral Patterns I", "ko": "행위 패턴 1"},
+  "term": {"en": "", "ko": "Behavioral Patterns"},
   "subtitle": {"en": "Chain of Responsibility, Command, Iterator, Memento, State, and Strategy.", "ko": "책임 연쇄, 명령, 반복자, 기록, 상태, 전략 패턴"},
   "learn": [
     {"en": "Passing a request along: Chain of Responsibility", "ko": "요청을 넘기는 책임 연쇄"},
@@ -66,7 +67,7 @@
     {
       "short": {"en": "Chain", "ko": "책임 연쇄"},
       "kind": "solution",
-      "title": {"en": "Chain of Responsibility", "ko": "책임 연쇄 패턴"},
+      "title": {"en": "Chain of Responsibility", "ko": "책임 연쇄 패턴 (Chain of Responsibility)"},
       "body": [
         {
           "en": "Two or more objects can handle a request. If one cannot, it passes the request to the next object in the chain.",
@@ -94,7 +95,7 @@
     {
       "short": {"en": "Command", "ko": "명령"},
       "kind": "solution",
-      "title": {"en": "Command", "ko": "명령 패턴"},
+      "title": {"en": "Command", "ko": "명령 패턴 (Command)"},
       "body": [
         {
           "en": "A request is encapsulated as an object, so it can be stored, logged, reused, and undone.",
@@ -127,7 +128,7 @@
     {
       "short": {"en": "Iterator", "ko": "반복자"},
       "kind": "solution",
-      "title": {"en": "Iterator", "ko": "반복자 패턴"},
+      "title": {"en": "Iterator", "ko": "반복자 패턴 (Iterator)"},
       "body": [
         {
           "en": "It accesses the elements of a collection one after another without exposing the internal structure.",
@@ -157,7 +158,7 @@
     {
       "short": {"en": "Memento", "ko": "기록"},
       "kind": "solution",
-      "title": {"en": "Memento", "ko": "기록 패턴"},
+      "title": {"en": "Memento", "ko": "기록 패턴 (Memento)"},
       "body": [
         {
           "en": "It stores the internal state of an object at a certain time as another object, so the object can return to that state later.",
@@ -194,7 +195,7 @@
     {
       "short": {"en": "State", "ko": "상태"},
       "kind": "solution",
-      "title": {"en": "State", "ko": "상태 패턴"},
+      "title": {"en": "State", "ko": "상태 패턴 (State)"},
       "body": [
         {
           "en": "An object changes its behavior according to its internal state. Each state is made into a class.",
@@ -226,7 +227,7 @@
     {
       "short": {"en": "Strategy", "ko": "전략"},
       "kind": "solution",
-      "title": {"en": "Strategy", "ko": "전략 패턴"},
+      "title": {"en": "Strategy", "ko": "전략 패턴 (Strategy)"},
       "body": [
         {
           "en": "Algorithms of the same family are encapsulated one by one so that they can be exchanged.",

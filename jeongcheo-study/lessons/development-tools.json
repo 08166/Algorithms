@@ -81,7 +81,7 @@
         },
         {
           "en": "Types: IDE (Eclipse, Visual Studio, Xcode), configuration management (Git, SVN), build and deployment (Ant, Jenkins), framework (Spring, Django), and DB modeling (ERwin, DA#).",
-          "ko": "종류로 IDE(Eclipse, Visual Studio, Xcode), 형상 관리 도구(Git, SVN), 빌드/배포 도구(Ant, Jenkins), 프레임워크(Spring, Django), DB 모델링 도구(ERwin, DA#)가 있다."
+          "ko": "종류로 IDE(Eclipse, Visual Studio, Xcode), 형상 관리(Configuration Management) 도구(Git, SVN), 빌드/배포 도구(Ant, Jenkins), 프레임워크(Spring, Django), DB 모델링 도구(ERwin, DA#)가 있다."
         }
       ],
       "key": {"en": "ERwin, DA# = DB modeling", "ko": "ERwin, DA#은 DB 모델링"},
@@ -219,7 +219,7 @@
         },
         {
           "en": "Quality: unit tests such as JUnit, static analysis (lint), and coverage. Performance: CPU and memory profiling. Extension: plugins, framework support, LSP (Language Server Protocol), integrated terminal, remote or container development, and emulators.",
-          "ko": "테스트/품질은 JUnit 같은 단위 테스트, 정적 분석(Lint), 코드 커버리지 측정이다. 프로파일링은 CPU와 메모리 사용을 계측한다. 확장성으로 플러그인, 프레임워크 지원, LSP(Language Server Protocol), 통합 터미널, 원격/컨테이너 개발, 에뮬레이터/시뮬레이터가 있다."
+          "ko": "테스트/품질은 JUnit 같은 단위 테스트(Unit Test), 정적 분석(Lint), 코드 커버리지 측정이다. 프로파일링은 CPU와 메모리 사용을 계측한다. 확장성으로 플러그인, 프레임워크 지원, LSP(Language Server Protocol), 통합 터미널, 원격/컨테이너 개발, 에뮬레이터/시뮬레이터가 있다."
         }
       ],
       "key": {"en": "Data center redundancy is not an IDE function", "ko": "데이터 센터 이중화는 IDE 기능이 아니다"},

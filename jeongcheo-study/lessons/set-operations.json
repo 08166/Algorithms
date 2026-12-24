@@ -1,6 +1,7 @@
 {
   "id": "set-operations",
   "title": {"en": "Set Operations", "ko": "일반 집합 연산"},
+  "term": {"en": "", "ko": "UNION, INTERSECT, EXCEPT"},
   "subtitle": {"en": "Union, intersection, difference, Cartesian product", "ko": "합집합, 교집합, 차집합, 교차곱"},
   "learn": [
     {"en": "Union and intersection", "ko": "합집합과 교집합"},

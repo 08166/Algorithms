@@ -1,6 +1,7 @@
 {
   "id": "isolation-levels",
   "title": {"en": "Isolation Levels", "ko": "격리 수준"},
+  "term": {"en": "", "ko": "Isolation Level"},
   "subtitle": {"en": "How strictly to separate transactions", "ko": "트랜잭션을 얼마나 엄격하게 떼어 놓을까"},
   "learn": [
     {"en": "Three read problems", "ko": "세 가지 읽기 문제"},

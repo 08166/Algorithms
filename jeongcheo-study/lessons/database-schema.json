@@ -65,7 +65,7 @@
         },
         {
           "en": "It defines the logical structure, guarantees data independence, keeps integrity and consistency through constraints, and makes maintenance and expansion easy.",
-          "ko": "논리적 구조를 정의하고, 데이터 독립성을 보장하며, 제약조건으로 무결성과 일관성을 유지하고, 유지보수와 확장을 쉽게 한다."
+          "ko": "논리적 구조를 정의하고, 데이터 독립성을 보장하며, 제약조건(Constraint)으로 무결성과 일관성을 유지하고, 유지보수와 확장을 쉽게 한다."
         }
       ],
       "key": {"en": "Entity, attribute, relationship", "ko": "개체, 속성, 관계"},

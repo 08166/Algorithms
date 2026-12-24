@@ -173,7 +173,7 @@
       "body": [
         {
           "en": "Search speed rises, and the system load (I/O, CPU, memory) falls because full scans are reduced.",
-          "ko": "검색 속도가 빨라지고, 전체 검색이 줄어 시스템 부하(I/O, CPU, 메모리)가 준다."
+          "ko": "검색 속도가 빨라지고, 전체 검색(Full Scan)이 줄어 시스템 부하(I/O, CPU, 메모리)가 준다."
         },
         {
           "en": "Sorting and grouping become efficient, and a unique index prevents duplicates.",

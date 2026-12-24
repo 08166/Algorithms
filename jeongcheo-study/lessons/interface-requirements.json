@@ -39,8 +39,24 @@
     {"id": "n2_front", "label": {"en": "Card company", "ko": "카드사"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
     {"id": "n4_back", "icon": "user", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": -3.9, "y": -1, "w": 8.8},
     {"id": "n5_src", "label": {"en": "Login", "ko": "로그인"}, "color": "gray", "x": 0.0, "y": -1},
-    {"id": "n6_front", "icon": "file", "label": {"en": "Specification", "ko": "명세서"}, "color": "gray", "x": -3.9, "y": 5, "w": 8.8},
-    {"id": "n7_front", "icon": "file", "label": {"en": "Specification", "ko": "명세서"}, "color": "gray", "x": -3.2, "y": 4.8, "w": 7.4}
+    {
+      "id": "n6_front",
+      "icon": "file",
+      "label": {"en": "Specification", "ko": "명세서"},
+      "color": "gray",
+      "x": -3.9,
+      "y": 5,
+      "w": 8.8
+    },
+    {
+      "id": "n7_front",
+      "icon": "file",
+      "label": {"en": "Specification", "ko": "명세서"},
+      "color": "gray",
+      "x": -3.2,
+      "y": 4.8,
+      "w": 7.4
+    }
   ],
   "tokens": [
     {"id": "t1", "label": {"en": "order", "ko": "주문"}, "color": "orange"},
@@ -95,7 +111,7 @@
       "body": [
         {
           "en": "Interface requirements describe the input and output, data format, communication protocol, and constraints when a system connects to another system or a sub-module.",
-          "ko": "인터페이스 요구사항은 다른 시스템이나 하위 모듈과 연결될 때의 입출력, 데이터 형식, 통신 규약, 제약조건을 기술한 것이다."
+          "ko": "인터페이스 요구사항은 다른 시스템이나 하위 모듈과 연결될 때의 입출력, 데이터 형식, 통신 규약, 제약조건(Constraint)을 기술한 것이다."
         },
         {"en": "The specification also includes security and constraints.", "ko": "명세할 때는 보안과 제약 사항도 함께 적는다."}
       ],

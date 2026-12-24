@@ -1,6 +1,7 @@
 {
   "id": "java-inheritance",
   "title": {"en": "Inheritance in Java", "ko": "Java의 상속"},
+  "term": {"en": "", "ko": "Inheritance"},
   "subtitle": {"en": "What is passed down, and which method runs", "ko": "물려받는 것과 실행되는 메서드"},
   "learn": [
     {"en": "extends and single inheritance", "ko": "extends와 단일 상속"},
@@ -73,7 +74,7 @@
         },
         {
           "en": "Fields and methods are inherited and can be used as if they were declared in Dog. Constructors are not inherited, and private members cannot be used directly.",
-          "ko": "필드와 메서드는 물려받아 Dog에 선언한 것처럼 쓴다. 생성자는 상속되지 않고 private 멤버는 직접 쓸 수 없다."
+          "ko": "필드와 메서드는 물려받아 Dog에 선언한 것처럼 쓴다. 생성자(Constructor)는 상속되지 않고 private 멤버는 직접 쓸 수 없다."
         }
       ],
       "key": {"en": "Not constructors, not private members", "ko": "생성자와 private 멤버는 제외"},
@@ -154,7 +155,7 @@
         },
         {
           "en": "If the parent has only a constructor with parameters, write super(value) yourself as the first statement.",
-          "ko": "부모에 매개변수가 있는 생성자만 있으면 첫 문장에 super(값)을 직접 써야 한다."
+          "ko": "부모에 매개변수(Parameter)가 있는 생성자만 있으면 첫 문장에 super(값)을 직접 써야 한다."
         },
         {
           "en": "this(…) calls another constructor of the same class. Both this(…) and super(…) had to be the first statement until Java 24. From Java 25, statements may come before them, but one constructor still cannot call both.",

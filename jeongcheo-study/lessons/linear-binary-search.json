@@ -1,6 +1,7 @@
 {
   "id": "linear-binary-search",
   "title": {"en": "Linear & Binary Search", "ko": "선형 검색과 이분 검색"},
+  "term": {"en": "", "ko": "이진 탐색, Binary Search"},
   "subtitle": {"en": "One by one, or half by half", "ko": "하나씩, 아니면 절반씩"},
   "learn": [
     {"en": "Linear search", "ko": "선형 검색"},
@@ -45,7 +46,7 @@
       "body": [
         {
           "en": "Searching finds data that satisfies a condition in storage. Linear search compares from the first element, and returns the index if they are equal.",
-          "ko": "검색은 기억 공간에서 조건을 만족하는 자료를 찾는 것이다. 선형 검색은 첫 원소부터 비교해 같으면 인덱스를 돌려준다."
+          "ko": "검색은 기억 공간에서 조건을 만족하는 자료를 찾는 것이다. 선형 검색(Linear Search)은 첫 원소부터 비교해 같으면 인덱스를 돌려준다."
         },
         {
           "en": "Sorting is unnecessary and there is no extra memory, but it is inefficient for large data. If it reaches the end, it fails.",
@@ -99,7 +100,7 @@
       "body": [
         {
           "en": "Binary search halves the range of sorted data, so it is O(log n). Unsorted data must be sorted first.",
-          "ko": "이분 검색은 정렬된 데이터의 구간을 절반씩 줄이므로 O(log n)이다. 정렬되어 있지 않으면 먼저 정렬해야 한다."
+          "ko": "이분 검색(Binary Search)은 정렬된 데이터의 구간을 절반씩 줄이므로 O(log n)이다. 정렬되어 있지 않으면 먼저 정렬해야 한다."
         },
         {"en": "Mid = (Low + High) / 2.", "ko": "Mid = (Low + High) / 2이다."}
       ],

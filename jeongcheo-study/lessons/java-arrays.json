@@ -1,6 +1,7 @@
 {
   "id": "java-arrays",
   "title": {"en": "Java Arrays", "ko": "Java 배열"},
+  "term": {"en": "", "ko": "Array"},
   "subtitle": {"en": "An array is an object.", "ko": "배열도 객체이다"},
   "learn": [
     {"en": "Arrays in C and Java", "ko": "C 배열과 Java 배열"},

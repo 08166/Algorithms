@@ -135,11 +135,11 @@
       "body": [
         {
           "en": "An entity becomes a table, an attribute becomes a column, and a relationship becomes a foreign key.",
-          "ko": "개체(엔티티)는 테이블, 속성은 열, 관계는 외래키가 된다."
+          "ko": "개체(엔티티)는 테이블, 속성은 열, 관계는 외래키(FK)가 된다."
         },
         {
           "en": "1:N is expressed with a foreign key, and N:M becomes a separate table. Data types and constraints of each column are also defined.",
-          "ko": "1:N은 외래키로, N:M은 별도 테이블로 표현한다. 열마다 데이터 유형과 제약조건도 정의한다."
+          "ko": "1:N은 외래키로, N:M은 별도 테이블로 표현한다. 열마다 데이터 유형과 제약조건(Constraint)도 정의한다."
         },
         {"en": "These conversion rules are called mapping rules.", "ko": "이렇게 바꾸는 규칙을 맵핑 룰(Mapping Rule)이라고 한다."}
       ],
@@ -186,7 +186,7 @@
       "body": [
         {
           "en": "Tables are divided through normalization to remove duplication and keep integrity.",
-          "ko": "정규화로 테이블을 나누어 중복을 제거하고 무결성을 지킨다."
+          "ko": "정규화(Normalization)로 테이블을 나누어 중복을 제거하고 무결성을 지킨다."
         },
         {
           "en": "1NF makes values atomic, 2NF removes partial functional dependency, and 3NF removes transitive functional dependency.",

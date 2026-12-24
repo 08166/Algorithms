@@ -278,7 +278,7 @@
       "body": [
         {
           "en": "MOM (Message-Oriented Middleware) guarantees asynchronous delivery of messages. The receiver can be busy or off.",
-          "ko": "MOM(메시지 지향 미들웨어)은 메시지 기반의 비동기 전달을 보장한다. 받는 쪽이 바쁘거나 꺼져 있어도 된다."
+          "ko": "MOM(메시지 지향 미들웨어)은 메시지 기반의 비동기(Asynchronous) 전달을 보장한다. 받는 쪽이 바쁘거나 꺼져 있어도 된다."
         },
         {
           "en": "It is used to synchronize data between different distributed databases. IBM MQ, Oracle AQ (Advanced Queuing), JMS, and MSMQ are examples. Exam material may call the Oracle product Oracle MQ.",

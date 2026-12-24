@@ -1,6 +1,7 @@
 {
   "id": "quick-merge-sort",
   "title": {"en": "Quick & Merge Sort", "ko": "퀵 정렬과 병합 정렬"},
+  "term": {"en": "", "ko": "Quick Sort, Merge Sort"},
   "subtitle": {"en": "Divide and conquer", "ko": "나누어서 해결한다"},
   "learn": [
     {"en": "Quick sort and the pivot", "ko": "퀵 정렬과 피벗"},

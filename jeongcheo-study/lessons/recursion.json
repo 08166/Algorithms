@@ -1,6 +1,7 @@
 {
   "id": "recursion",
   "title": {"en": "Recursion & Call Stack", "ko": "재귀와 호출 스택"},
+  "term": {"en": "", "ko": "Recursion"},
   "subtitle": {"en": "A function that calls itself, and the memory behind it", "ko": "자기 자신을 부르는 함수와 그 뒤의 메모리"},
   "learn": [
     {"en": "Base case and recursive case", "ko": "종료 조건과 재귀 호출"},
@@ -164,7 +165,7 @@
       "body": [
         {
           "en": "Every call pushes a stack frame on the call stack. It holds the parameters, the local variables, and the address to return to.",
-          "ko": "함수를 호출할 때마다 호출 스택에 스택 프레임이 하나 쌓인다. 여기에 매개변수, 지역 변수, 복귀 주소가 들어 있다."
+          "ko": "함수를 호출할 때마다 호출 스택에 스택 프레임(Stack Frame)이 하나 쌓인다. 여기에 매개변수(Parameter), 지역 변수(Local Variable), 복귀 주소가 들어 있다."
         },
         {
           "en": "When the function ends, its frame is popped. So n in f(4) and n in f(3) are separate variables.",

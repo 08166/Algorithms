@@ -1,6 +1,7 @@
 {
   "id": "hash-collision",
   "title": {"en": "Collision & Overflow", "ko": "충돌과 오버플로우"},
+  "term": {"en": "", "ko": "Collision"},
   "subtitle": {"en": "Two keys, one address", "ko": "키는 둘인데 주소는 하나"},
   "learn": [
     {"en": "Slot, bucket, synonym", "ko": "슬롯, 버킷, 동의어"},
@@ -133,7 +134,7 @@
       "body": [
         {
           "en": "Linear open addressing looks for the next empty slot in order. No pointer or extra space is needed.",
-          "ko": "선형 개방 주소법은 다음 빈 슬롯을 차례로 찾아 저장한다. 포인터나 추가 공간이 필요 없다."
+          "ko": "선형 개방 주소법(Open Addressing)은 다음 빈 슬롯을 차례로 찾아 저장한다. 포인터나 추가 공간이 필요 없다."
         },
         {"en": "Its problem is primary clustering, where data gathers in one place.", "ko": "데이터가 한곳에 몰리는 1차 군집(1차 집중)이 문제이다."}
       ],
@@ -154,7 +155,7 @@
       "body": [
         {
           "en": "Closed addressing (chaining) connects records with the same address in a linked list.",
-          "ko": "폐쇄 주소법(체이닝)은 같은 주소의 레코드를 연결 리스트로 잇는다."
+          "ko": "폐쇄 주소법(체이닝)은 같은 주소의 레코드를 연결 리스트(Linked List)로 잇는다."
         },
         {"en": "It is stable even with many collisions but needs memory for pointers.", "ko": "충돌이 많아도 안정적이지만 포인터를 위한 메모리가 더 든다."}
       ],
@@ -175,7 +176,7 @@
       "body": [
         {
           "en": "Rehashing calculates the address again with another hash function. It costs more but spreads data well.",
-          "ko": "재해싱은 다른 해시 함수로 주소를 다시 계산한다. 계산 비용이 크지만 고르게 퍼진다."
+          "ko": "재해싱(Rehashing)은 다른 해시 함수로 주소를 다시 계산한다. 계산 비용이 크지만 고르게 퍼진다."
         },
         {"en": "Next slot, list, another function: these are the three solutions.", "ko": "다음 칸, 연결 리스트, 다른 함수가 세 가지 해결 방법이다."}
       ],

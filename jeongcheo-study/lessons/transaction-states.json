@@ -141,11 +141,11 @@
       "body": [
         {
           "en": "Atomicity is all or nothing. Consistency means integrity and constraints hold before and after. In a transfer, for example, the total of the two accounts stays the same.",
-          "ko": "원자성은 전부 아니면 전무이다. 일관성은 전후로 무결성과 제약조건이 유지되는 것이다. 계좌 이체라면 두 계좌의 합계가 그대로이다."
+          "ko": "원자성(Atomicity)은 전부 아니면 전무이다. 일관성(Consistency)은 전후로 무결성과 제약조건(Constraint)이 유지되는 것이다. 계좌 이체라면 두 계좌의 합계가 그대로이다."
         },
         {
           "en": "Isolation: transactions running at the same time do not interfere. Durability: committed results survive failures thanks to logs and checkpoints.",
-          "ko": "격리성(독립성, 고립성)은 동시에 실행되어도 서로 간섭하지 않는 것이다. 영속성(지속성)은 로그와 체크포인트 덕분에 COMMIT된 결과가 장애에도 남는 것이다."
+          "ko": "격리성(Isolation, 독립성, 고립성)은 동시에 실행되어도 서로 간섭하지 않는 것이다. 영속성(Durability, 지속성)은 로그와 체크포인트 덕분에 COMMIT된 결과가 장애에도 남는 것이다."
         }
       ],
       "key": {"en": "Atomicity, Consistency, Isolation, Durability", "ko": "원자성, 일관성, 격리성, 영속성"},

@@ -1,6 +1,7 @@
 {
   "id": "data-warehouse",
   "title": {"en": "Data Warehouse & Data Mart", "ko": "데이터웨어하우스와 데이터 마트"},
+  "term": {"en": "", "ko": "DW, DM"},
   "subtitle": {"en": "A store for analysis, not for daily work", "ko": "업무용이 아니라 분석용 저장소"},
   "learn": [
     {"en": "Data warehouse", "ko": "데이터웨어하우스"},

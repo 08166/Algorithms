@@ -32,7 +32,15 @@
     {"id": "a1", "icon": "window", "label": "UI", "color": "blue", "x": -2.4, "y": 1.8},
     {"id": "a2", "label": "UX", "color": "purple", "x": 2.4, "y": 1.8},
     {"id": "n2_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.0, "y": -1.2},
-    {"id": "n3_src", "icon": "user", "label": {"en": "First-time user", "ko": "처음 쓰는 사용자"}, "color": "gray", "x": -1.0, "y": -1, "w": 3},
+    {
+      "id": "n3_src",
+      "icon": "user",
+      "label": {"en": "First-time user", "ko": "처음 쓰는 사용자"},
+      "color": "gray",
+      "x": -1.0,
+      "y": -1,
+      "w": 3
+    },
     {"id": "n4_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.4, "y": -1},
     {"id": "n5_src", "shape": "person", "label": {"en": "User", "ko": "사용자"}, "color": "gray", "x": 0.2, "y": -1}
   ],
