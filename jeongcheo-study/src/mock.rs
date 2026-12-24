@@ -8,7 +8,10 @@ const UI: &str = include_str!("../exams/ui.json");
 const FORMATS: &str = include_str!("../exams/formats.json");
 
 /// 기출문제를 추가할 때는 exams/ 와 papers/ 에 JSON과 PDF를 넣고 여기에 한 줄만 더한다
-const SETS: &[&str] = &[include_str!("../exams/industrial-2027-12-12.json")];
+const SETS: &[&str] = &[
+    include_str!("../exams/industrial-2027-12-12.json"),
+    include_str!("../exams/industrial-2027-11-11.json"),
+];
 
 pub const CHOICES: usize = 4;
 const PASS_AVERAGE: f64 = 60.0;

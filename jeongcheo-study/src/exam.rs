@@ -155,7 +155,7 @@ pub fn ExamPage(bank: Bank, round: Round, run: Run) -> impl IntoView {
 
     let done = Memo::new(move |_| desk.done());
     view! {
-        <main class="grid h-[calc(100dvh-var(--head))] min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_minmax(0,1fr)]">
+        <main class="grid h-[calc(100dvh-var(--head))] min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_minmax(0,1fr)]">
             <TopBar desk=desk />
             {move || match desk.round.with_value(|r| r.pdf.clone()).filter(|_| desk.paper.get()) {
                 Some(pdf) => view! {
@@ -289,8 +289,8 @@ fn Controls(desk: Desk) -> impl IntoView {
                 on:click=move |_| desk.run.update(|r| r.flags[r.current] = !r.flags[r.current])
             ><Icon d=FLAG />{bank.word(|w| &w.flag)}</button>
             <span class="text-mute tabular-nums max-lg:hidden">{at}</span>
-            <button class="btn h-10 lg:hidden" on:click=move |_| desk.open.set(true)>
-                <Icon d=GRID /><span class="max-[389px]:hidden">{bank.word(|w| &w.sheet)}</span>
+            <button class="btn h-10 lg:hidden" aria-label=bank.word(|w| &w.sheet) on:click=move |_| desk.open.set(true)>
+                <Icon d=GRID /><span class="max-[479px]:hidden">{bank.word(|w| &w.sheet)}</span>
                 <span class="text-mute tabular-nums">{move || format!("{}/{}", desk.run.with(|r| r.current) + 1, desk.total())}</span>
             </button>
             <div class="flex gap-2">
