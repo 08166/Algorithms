@@ -55,7 +55,7 @@ trunk serve --open
 | `src/browser.rs` | 주소창과 브라우저 저장소 |
 | `src/player.rs` | 장면 재생과 자동 반복, 일시 정지, 다시 보기 |
 | `src/theme.rs` | 색 |
-| `src/scene.rs` | 입체 다이어그램 |
+| `src/scene.rs`, `src/solid.rs` | 다이어그램의 배치와 움직임, 입체 도형과 소품 |
 | `src/reading.rs`, `src/lesson.rs` | 레슨의 글 화면, 다이어그램 화면 |
 | `src/header.rs`, `src/menu.rs`, `src/pages.rs` | 나머지 화면 |
 | `src/mock.rs` | 기출문제와 모의고사의 형식, 출제, 채점 |
@@ -66,4 +66,4 @@ trunk serve --open
 | `src/icon.rs` | 아이콘 |
 | `src/main.rs` | 전체 조립 |
 
-글꼴은 JetBrains Mono(SIL Open Font License, `fonts/OFL.txt`)입니다. PDF는 pdf.js(Apache License 2.0, `pdfjs/LICENSE`)로 그립니다. `papers/`의 문제지는 전자문제집 CBT(www.comcbt.com)의 자료이며 고치지 않은 원본입니다.
+글꼴은 Inter(SIL Open Font License, `fonts/OFL.txt`)이고 한글은 기기의 글꼴을 씁니다. 색과 공통 부품의 모양은 `input.css`에 모여 있습니다. PDF는 pdf.js(Apache License 2.0, `pdfjs/LICENSE`)로 그립니다. `papers/`의 문제지는 전자문제집 CBT(www.comcbt.com)의 자료이며 고치지 않은 원본입니다.

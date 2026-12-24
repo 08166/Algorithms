@@ -15,12 +15,13 @@ mod question;
 mod quiz;
 mod reading;
 mod scene;
+mod solid;
 mod theme;
 
 use leptos::{ev, prelude::*};
 use content::Lang;
 use header::{Header, Tabs};
-use lesson::LessonPage;
+use lesson::{LessonPage, Place};
 use menu::Menu;
 use pages::Board;
 use quiz::{MockPage, PastPage};
@@ -124,7 +125,7 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
             all.iter().enumerate().find_map(|(i, course)| {
                 let n = course.lessons.iter().position(|e| e.id == lesson.id)?;
                 let at = ui.with_value(|u| u.lesson_at.replace("{a}", &(n + 1).to_string()).replace("{b}", &course.lessons.len().to_string()));
-                Some((format!("{:02}. {}", i + 1, course.title), at))
+                Some(Place { course: format!("{:02}. {}", i + 1, course.title), icon: icon::course(&course.icon), at })
             })
         });
         // 레슨이 바뀌는 순간 옛 화면이 새 단계 번호를 읽지 않게 막는다
@@ -149,7 +150,7 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
                 let id = page.get();
                 if !id.is_empty() {
                     return view! {
-                        <div class="xl:hidden"><Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open lang=lang diagram=diagram ui=ui.get_value() /></div>
+                        <div class="xl:hidden"><Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open diagram=diagram ui=ui.get_value() /></div>
                         {match id.as_str() {
                             PAST => view! { <PastPage part=part exam=exam.get_untracked() lang=now page=ui.with_value(|u| u.past.clone()) courses=courses lessons=lessons /> }.into_any(),
                             MOCK => view! { <MockPage part=part exam=exam.get_untracked() lang=now page=ui.with_value(|u| u.mock.clone()) courses=courses lessons=lessons /> }.into_any(),
@@ -158,9 +159,9 @@ fn Site(lang: RwSignal<Lang>, now: Lang, dark: RwSignal<bool>, exam: RwSignal<St
                     }.into_any();
                 }
                 view! {
-                    <div class="grid min-h-0 flex-1 gap-3 p-2.5 xl:grid-cols-[248px_minmax(0,1fr)_300px] xl:grid-rows-[minmax(0,1fr)] xl:pl-0 2xl:grid-cols-[262px_minmax(0,1fr)_320px]">
-                        <Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open lang=lang diagram=diagram ui=ui.get_value() />
-                        {lesson_page}
+                    <div class="grid min-h-0 flex-1 xl:grid-cols-[264px_minmax(0,1fr)] 2xl:grid-cols-[276px_minmax(0,1fr)]">
+                        <Menu exams=exams exam=exam courses=courses lessons=lessons current=current done=done open=menu_open diagram=diagram ui=ui.get_value() />
+                        <div class="grid min-h-0 min-w-0 content-start gap-4 p-4 max-xl:pb-20 xl:grid-cols-[minmax(0,1fr)_320px] xl:grid-rows-[minmax(0,1fr)_auto] xl:content-stretch xl:pt-6 xl:pr-[21px] 2xl:grid-cols-[minmax(0,1fr)_345px]">{lesson_page}</div>
                     </div>
                 }.into_any()
             }}

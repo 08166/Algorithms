@@ -23,7 +23,7 @@
     {"id": "c3", "label": "f(2)", "color": "blue", "x": 1.6, "y": 2},
     {"id": "c4", "label": "f(1)", "color": "orange", "x": 4.4, "y": 2},
     {"id": "d1", "label": {"en": "Parameters", "ko": "매개변수"}, "color": "blue", "x": -3.2, "y": 1.8},
-    {"id": "d2", "label": {"en": "Local vars", "ko": "지역 변수"}, "color": "orange", "x": -1.0, "y": 1.3},
+    {"id": "d2", "label": {"en": "Local vars", "ko": "지역 변수"}, "color": "orange", "x": -1.0, "y": 1.8},
     {"id": "d3", "label": {"en": "Return addr", "ko": "복귀 주소"}, "color": "purple", "x": 3.2, "y": 1.8},
     {"id": "e1", "label": {"en": "Print first", "ko": "출력 먼저"}, "color": "blue", "x": -1.3, "y": 2},
     {"id": "e2", "label": {"en": "Call first", "ko": "호출 먼저"}, "color": "orange", "x": 1.3, "y": 2},

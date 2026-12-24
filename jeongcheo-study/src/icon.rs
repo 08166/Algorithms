@@ -26,9 +26,11 @@ pub const LEFT_ARROW: &str = "M20 12H4 M10 6l-6 6 6 6";
 pub const RIGHT_ARROW: &str = "M4 12h16 M14 6l6 6-6 6";
 pub const FLAG: &str = "M6 21V4 M6 5h12l-3 4 3 4H6";
 pub const SHUFFLE: &str = "M3 7h3c5 0 6 10 11 10h4 M18 14l3 3-3 3 M3 17h3c2 0 3-1.5 4-3 M13 9c1-1.3 2-2 4-2h4 M18 4l3 3-3 3";
+pub const LEFT: &str = "M15 6l-6 6 6 6";
+pub const TARGET: &str = "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9z M12 12h.01";
 pub const BULB: &str = "M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8z M10 21h4";
 
-/// 블록 윗면의 아이콘. 레슨 파일의 icon 값이 이름이다
+/// 소품과 과목에 쓰는 아이콘. 레슨 파일의 icon 값이 이름이다
 pub fn block(name: &str) -> Option<&'static str> {
     Some(match name {
         "user" => "M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M4 21c0-9 16-9 16 0",
@@ -58,18 +60,19 @@ pub fn Icon(#[prop(into)] d: Signal<&'static str>) -> impl IntoView {
     view! { <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d=move || d.get() /></svg> }
 }
 
-/// 사이트 로고: 입체 블록 세 개
+/// 과목의 아이콘. 없는 이름이면 폴더를 쓴다
+pub fn course(name: &str) -> &'static str {
+    block(name).unwrap_or(FOLDER)
+}
+
+/// 사이트 로고: 입체 블록
 #[component]
 pub fn Logo() -> impl IntoView {
-    let block = |x: f64, y: f64, color: &'static str| view! {
-        <g transform=format!("translate({x} {y})") stroke="#1d1b18" stroke-width="1.4" stroke-linejoin="round">
-            <path d="M0 4l7-4 7 4v7l-7 4-7-4z" fill=color />
-            <path d="M0 4l7 4 7-4M7 8v7" fill="none" />
-        </g>
-    };
     view! {
-        <svg viewBox="0 0 32 32" class="size-[26px] shrink-0" aria-hidden="true">
-            {block(9.0, 1.0, "#f3b47f")}{block(1.0, 15.0, "#b9cdf0")}{block(17.0, 15.0, "#cfe3b2")}
+        <svg viewBox="0 0 34 34" class="size-[34px] shrink-0 max-xl:size-7" aria-hidden="true" stroke="#b9602f" stroke-width="1.2" stroke-linejoin="round">
+            <path d="M17 2.5L30 10V24L17 31.5L4 24V10Z" fill="#f0a068" />
+            <path d="M17 17.5L30 10V24L17 31.5Z" fill="#e2874c" />
+            <path d="M17 2.5L30 10L17 17.5L4 10Z" fill="#fbd0a6" />
         </svg>
     }
 }

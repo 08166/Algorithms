@@ -1,120 +1,147 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 800;
+  font-family: "Inter";
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 
 /* 디자인을 바꿀 때는 이 파일의 색과 아래 부품 모양부터 고친다 */
 @theme {
-  --font-sans: "JetBrains Mono", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace;
-  --color-paper: #f4ebe0;
-  --color-main: #f9f2e8;
-  --color-panel: #f7efe4;
-  --color-stage: #faf3e9;
-  --color-card: #fbf7f1;
-  --color-line: #ddd3c5;
-  --color-edge: #34302b;
-  --color-ink: #1d1b18;
-  --color-soft: #34302b;
-  --color-mute: #6f6961;
-  --color-leaf: #cfe3b2;
-  --color-leafy: #1d1b18;
-  --color-done: #e7efd9;
-  --color-tip: #e8efd9;
-  --color-bad: #f3c4bb;
-  --color-problem: #f6cfc6;
-  --color-idea: #e7ddf5;
-  --color-solution: #cfe3b2;
-  --color-recap: #f6e6c9;
-  --color-gridline: #d9cdbc;
+  --font-sans: "Inter", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --color-paper: #fef4ec;
+  --color-panel: #fef8f3;
+  --color-card: #fffbf8;
+  --color-line: #ecdcd2;
+  --color-edge: #dcc3b3;
+  --color-ink: #1d1c1b;
+  --color-title: #13213d;
+  --color-soft: #33302d;
+  --color-mute: #6e6761;
+  /* 고른 것. leafy 는 테두리와 강조, leaf 는 바탕, brick 은 그 위의 글자 */
+  --color-leaf: #fad4be;
+  --color-leafy: #cf7b57;
+  --color-brick: #6d2615;
+  --color-spark: #c06a40;
+  --color-main: #bf5f3a;
+  --color-pale: #fadcc8;
+  /* 맞은 것과 틀린 것 */
+  --color-done: #dff0dc;
+  --color-okay: #4f8a55;
+  --color-bad: #f9d3cb;
+  --color-tip: #edf5ea;
+  --color-tipline: #cfe3cb;
+  --color-recap: #fbe9ae;
+  --color-gridline: #f4dfd1;
   --color-shade: var(--shade);
-  --color-level: #dff0de;
-  --shadow-card: var(--card-shadow);
-  --shadow-btn: var(--btn-shadow);
-  --shadow-on: var(--on-shadow);
+  --color-note: #2b2421;
+  --color-noteink: #fdf4ed;
+  --color-wire: #6b4c3c;
+  --shadow-card: 0 1px 2px #7848280a, 0 2px 10px #8c5a3c0a;
+  --shadow-pop: 0 14px 34px -12px #78482855;
 }
 
 :root {
   /* 밝은 테마를 고른 사람에게는 사파리의 자동 어둡게가 끼어들지 않게 한다 */
   color-scheme: light only;
-  --card-shadow: inset 0 1px 0 #ffffffa6, 0 1px 0 #503c230f, 0 10px 22px -16px #503c2359;
-  --btn-shadow: 0 1.5px 0 #34302b;
-  --on-shadow: inset 0 1px 0 #ffffff8c, 1.5px 2.5px 0 #1d1b18;
-  --shade: #6b523642;
-  /* 블록의 윗면과 옆면. 면마다 두 색 사이를 부드럽게 잇는다 */
-  --blue-top-1: #dfebf9; --blue-top-2: #cde0f5; --blue-side-1: #bcd3ef; --blue-side-2: #a9c5e8;
-  --orange-top-1: #fff3d6; --orange-top-2: #fee7b8; --orange-side-1: #fcdb9c; --orange-side-2: #f6cd82;
-  --green-top-1: #e2f2d7; --green-top-2: #d1e9c2; --green-side-1: #c3e1b2; --green-side-2: #b3d79f;
-  --purple-top-1: #f2eaf9; --purple-top-2: #e6dbf4; --purple-side-1: #d9cbef; --purple-side-2: #cbbae6;
-  --red-top-1: #fbe5df; --red-top-2: #f7d3ca; --red-side-1: #f2bfb3; --red-side-2: #e9aa9c;
-  --gray-top-1: #f7f0e7; --gray-top-2: #f0e7dc; --gray-side-1: #ece2d5; --gray-side-2: #ddd0bf;
+  --head: 56px;
+  --shade: #b06a3c3d;
+  /* 단계 종류의 이름표 */
+  --problem-ink: #a1432a; --problem-bg: #fbdfd6;
+  --idea-ink: #85571d; --idea-bg: #f8e8cf;
+  --solution-ink: #36628c; --solution-bg: #e2ecf6;
+  --recap-ink: #57504a; --recap-bg: #ece7e2;
+  /* 입체 도형의 윗면, 왼쪽 면, 오른쪽 면 */
+  --pad-top: #f8e6da; --pad-left: #eddacb; --pad-right: #e0c9b8;
+  --white-top: #fffdfb; --white-left: #f6efe9; --white-right: #e2d8cf;
+  --dark-top: #5a5450; --dark-left: #3a3532; --dark-right: #2b2725;
+  --blue-top: #cfe0ec; --blue-left: #a9c6da; --blue-right: #8fb0c7;
+  --orange-top: #fbe3ac; --orange-left: #f0c878; --orange-right: #dfb260;
+  --green-top: #d3e6cd; --green-left: #aecda6; --green-right: #94b78c;
+  --purple-top: #dfd9f4; --purple-left: #c0b7e4; --purple-right: #a89dd2;
+  --red-top: #f6b89d; --red-left: #e8906c; --red-right: #d2764f;
+  --gray-top: #f3eeea; --gray-left: #dcd4cd; --gray-right: #c8beb5;
+  /* 연결선 */
+  --pipe-blue: #86add0; --pipe-orange: #f0a070; --pipe-green: #92c08d;
+  --pipe-purple: #ac9fdc; --pipe-red: #d9604a; --pipe-gray: #cabdb2;
 }
+@media (min-width: 1280px) { :root { --head: 64px; } }
 
 /* 테마를 정하기 전의 빈 화면이 어두운 휴대폰에서 하얗게 번쩍이지 않게 한다 */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { color-scheme: dark; --color-paper: #0b0c10; }
+  :root:not([data-theme]) { color-scheme: dark; --color-paper: #1a1817; }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark only;
-  --color-paper: #0b0c10;
-  --color-main: #111318;
-  --color-panel: #101116;
-  --color-stage: #0e1015;
-  --color-card: #16181e;
-  --color-line: #23262d;
-  --color-edge: #5a5e6a;
-  --color-ink: #f2f3f5;
-  --color-soft: #d3d6dc;
-  --color-mute: #9699a3;
-  --color-leaf: #1a3320;
-  --color-leafy: #62d26f;
-  --color-done: #1a3320;
-  --color-tip: #16211a;
-  --color-bad: #5c2a26;
-  --color-problem: #42211f;
-  --color-idea: #292440;
-  --color-solution: #1a3320;
-  --color-recap: #3a2d14;
-  --color-gridline: #2a2e37;
-  --color-level: #15281c;
-  --card-shadow: inset 0 1px 0 #ffffff07, 0 10px 22px -16px #000000a0;
-  --btn-shadow: 0 1.5px 0 #00000066;
-  --on-shadow: 1.5px 2.5px 0 #0000008c;
-  --shade: #000000a0;
-  --blue-top-1: #cfe0fa; --blue-top-2: #b4cdf2; --blue-side-1: #a2bfe8; --blue-side-2: #86a6d6;
-  --orange-top-1: #fbe3b0; --orange-top-2: #f3cf8c; --orange-side-1: #ecc373; --orange-side-2: #d7a656;
-  --green-top-1: #c8e7b7; --green-top-2: #aed89a; --green-side-1: #9bcd86; --green-side-2: #82b36c;
-  --purple-top-1: #e2d7f8; --purple-top-2: #cfbff0; --purple-side-1: #bcaae6; --purple-side-2: #a18dd2;
-  --red-top-1: #f9d1c8; --red-top-2: #f0b6aa; --red-side-1: #e69d8f; --red-side-2: #cf8172;
-  --gray-top-1: #d3d6dd; --gray-top-2: #bcc0c9; --gray-side-1: #adb1bb; --gray-side-2: #9296a1;
+  --color-paper: #1a1817;
+  --color-panel: #211e1c;
+  --color-card: #282422;
+  --color-line: #37312e;
+  --color-edge: #554a43;
+  --color-ink: #f6f1ec;
+  --color-title: #f6f1ec;
+  --color-soft: #d6cec8;
+  --color-mute: #a69d96;
+  --color-leaf: #4a2a1d;
+  --color-leafy: #d6744a;
+  --color-brick: #f5bd9c;
+  --color-spark: #ec9165;
+  --color-main: #c4633c;
+  --color-pale: #392119;
+  --color-done: #22382a;
+  --color-okay: #7fbf86;
+  --color-bad: #58281f;
+  --color-tip: #1f2a21;
+  --color-tipline: #33483a;
+  --color-recap: #574716;
+  --color-gridline: #2c2724;
+  --color-note: #f3e7de;
+  --color-noteink: #231d1a;
+  --color-wire: #a88a78;
+  --shadow-card: 0 2px 10px #0000002e;
+  --shadow-pop: 0 14px 34px -12px #000000c0;
+  --shade: #00000080;
+  --problem-ink: #f5a78f; --problem-bg: #46241c;
+  --idea-ink: #f0c98a; --idea-bg: #3d2e18;
+  --solution-ink: #a9cbea; --solution-bg: #23303d;
+  --recap-ink: #d6cec8; --recap-bg: #35302d;
+  --pad-top: #e2cfc2; --pad-left: #cfb9aa; --pad-right: #bca595;
+  --white-top: #f4eeea; --white-left: #e2d9d2; --white-right: #c9beb5;
+  --blue-top: #b9cfdf; --blue-left: #94b3c9; --blue-right: #7c9cb3;
+  --orange-top: #efd394; --orange-left: #dcb465; --orange-right: #c79e50;
+  --green-top: #bfd6b8; --green-left: #99ba91; --green-right: #80a278;
+  --purple-top: #cdc5e8; --purple-left: #aca2d4; --purple-right: #9489bf;
+  --red-top: #eba788; --red-left: #d9805b; --red-right: #c06844;
+  --gray-top: #ddd5ce; --gray-left: #c3b9b0; --gray-right: #aca198;
 }
 
 @layer base {
   /* 코드의 !=, ->가 한 글자로 합쳐지면 배우기 어려워 합자를 끈다 */
-  body { font-variant-ligatures: none; word-break: keep-all; overflow-wrap: anywhere; @apply bg-paper font-sans text-[13px] leading-[1.4] text-ink antialiased; }
+  body { font-variant-ligatures: none; word-break: keep-all; overflow-wrap: anywhere; @apply bg-paper font-sans text-[14px] leading-[1.45] tracking-[-0.011em] text-ink antialiased; }
   button, summary { @apply cursor-pointer disabled:cursor-default; }
-  svg.icon { @apply size-3.5 shrink-0 fill-none stroke-current; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-leafy; }
+  svg.icon { @apply size-4 shrink-0 fill-none stroke-current; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }
 
 /* 여러 화면이 함께 쓰는 부품 */
 @layer components {
-  .panel { @apply rounded-xl border-[0.5px] border-line bg-panel shadow-card; }
-  .btn { @apply flex items-center gap-2 rounded-lg border border-edge bg-card px-2.5 font-semibold shadow-btn disabled:opacity-35; }
-  .btn-on { @apply flex items-center gap-2 rounded-lg border border-leafy bg-leaf px-3.5 font-bold shadow-on disabled:opacity-35; }
-  .pill { @apply flex items-center gap-1.5 rounded-full border border-edge px-2 py-px text-[11.5px] font-semibold whitespace-nowrap shadow-btn; }
-  .field { @apply flex h-[29px] items-center gap-2 rounded-[9px] border border-line bg-card/70 text-soft hover:border-edge; }
-  .switch { @apply flex h-[29px] shrink-0 items-center gap-0.5 rounded-[9px] border border-line bg-card/70 p-0.5; }
-  .switch button { @apply flex h-full items-center gap-1.5 rounded-[7px] border border-transparent px-2 text-xs font-semibold whitespace-nowrap text-mute hover:text-ink; }
-  .switch button.on { @apply border-edge bg-leaf font-bold text-ink; }
-  .cap { @apply text-[12.5px] font-bold uppercase; }
-  .tab { @apply flex h-[29px] items-center gap-2 rounded-lg border border-transparent px-4 text-sm font-semibold text-soft hover:bg-card; }
-  .on { @apply border-leafy bg-leaf font-bold text-ink shadow-on; }
-  .mark { background: linear-gradient(transparent 55%, var(--color-leaf) 55%); }
-  :root[data-theme="dark"] .mark { @apply border-b border-leafy text-leafy; background: none; }
+  .panel { @apply rounded-2xl border border-line bg-panel shadow-card; }
+  .btn { @apply flex items-center gap-2 rounded-[11px] border border-line bg-card px-3.5 font-medium text-soft hover:border-edge disabled:opacity-45; }
+  .btn-on { @apply flex items-center gap-2 rounded-[11px] bg-main px-4 font-semibold text-white shadow-[0_2px_6px_#be643c2e] hover:brightness-105 disabled:opacity-45; }
+  .pill { @apply flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-[12px] font-semibold whitespace-nowrap; }
+  .field { @apply flex h-[38px] items-center gap-2 rounded-[11px] border border-line bg-card text-soft hover:border-edge; }
+  .switch { @apply flex h-[38px] shrink-0 items-center gap-0.5 rounded-[11px] border border-line bg-card p-[3px]; }
+  .switch button { @apply flex h-full items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium whitespace-nowrap text-mute hover:text-ink; }
+  .switch button.on { @apply bg-leaf font-semibold text-brick; }
+  .cap { @apply text-[15px] font-bold tracking-[-0.015em]; }
+  .tab { @apply relative flex h-10 items-center gap-2.5 rounded-[11px] px-4 text-[14.8px] font-medium text-soft hover:bg-pale/60; }
+  .tab.on::after { content: ""; @apply absolute right-4 bottom-0.5 left-4 h-0.5 rounded-full bg-leafy/70; }
+  .on { @apply bg-leaf font-semibold text-brick; }
+  .badge { @apply flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] leading-none font-semibold whitespace-nowrap; }
+  .badge::before { content: ""; @apply size-1.5 rounded-full bg-current opacity-70; }
+  .mark { @apply font-bold text-ink; }
 }
 
 /* PDF에서 잘라 온 그림, 표, 코드. 1포인트의 크기를 화면에 맞춘다. 바탕색은 pdf.js가 읽어 그림에 함께 칠한다 */

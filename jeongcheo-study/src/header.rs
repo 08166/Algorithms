@@ -19,37 +19,36 @@ pub fn Header(
     menu_open: RwSignal<bool>,
     ui: Ui,
 ) -> impl IntoView {
-    let (first, second) = ui.site.split_once(' ').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or_default();
     let tabs = tabs(&ui);
     let is_learn = Memo::new(move |_| page.get().is_empty());
 
     view! {
-        <header class="sticky top-0 z-30 flex h-[47px] shrink-0 items-center gap-2 bg-paper px-3 shadow-card lg:px-5">
-            <button class="field px-[7px] xl:hidden" aria-label=ui.menu.clone() aria-expanded=move || menu_open.get().to_string() on:click=move |_| menu_open.update(|o| *o = !*o)><Icon d=MENU /></button>
-            <a href="#/" class="flex items-center gap-2 text-[17px] font-extrabold whitespace-nowrap lg:text-[19px]">
-                <Logo /><span>{first}" "<span class="mark">{second}</span></span>
+        <header class="sticky top-0 z-30 flex h-[var(--head)] shrink-0 items-center gap-2 border-b border-line bg-paper px-2.5 xl:px-[22px]">
+            <button class="field w-[38px] justify-center xl:hidden" aria-label=ui.menu.clone() aria-expanded=move || menu_open.get().to_string() on:click=move |_| menu_open.update(|o| *o = !*o)><Icon d=MENU /></button>
+            <a href="#/" class="flex items-center gap-3 text-[17px] font-bold tracking-[-0.02em] whitespace-nowrap max-xl:gap-2 xl:text-[18px]">
+                <Logo /><span class="max-[430px]:sr-only">{ui.site.clone()}</span>
             </a>
             <div class="ml-2 hidden md:block"><Exams exams=exams exam=exam current=current label=ui.exam.clone() /></div>
-            <nav class="ml-2 hidden gap-1 whitespace-nowrap xl:flex max-[1799px]:[&_.tab]:px-2.5 max-[1599px]:[&_.icon]:hidden max-[1359px]:gap-0 max-[1359px]:[&_.tab]:px-2 min-[1800px]:ml-6 min-[1800px]:gap-3">
+            <nav class="ml-2 hidden gap-1 whitespace-nowrap xl:flex max-[1799px]:[&_.tab]:px-3 max-[1599px]:[&_.icon]:hidden max-[1399px]:gap-0 max-[1399px]:[&_.tab]:px-2 max-[1399px]:[&_.tab]:text-[13.5px] min-[1800px]:ml-6">
                 <a class="tab" class=("on", move || is_learn.get()) href=move || learn_link.get()><Icon d=BOOK />{ui.learn_tab.clone()}</a>
                 {tabs.into_iter().map(|(id, icon, name)| view! {
                     <a class="tab" class=("on", move || page.get() == id) href=format!("#/{id}")><Icon d=icon />{name}</a>
                 }).collect_view()}
             </nav>
             <div class="ml-auto flex items-center gap-2">
-                <div class="max-sm:hidden" class:hidden=move || !is_learn.get()><Views diagram=diagram ui=ui.clone() /></div>
+                <div class="max-md:hidden" class:hidden=move || !is_learn.get()><Views diagram=diagram ui=ui.clone() /></div>
                 // 좁은 화면에서는 다른 보기로 바꾸는 단추 하나만 둔다
-                <button class="field px-[7px] sm:hidden" class:hidden=move || !is_learn.get() aria-label=ui.view.clone() on:click=move |_| diagram.update(|d| *d = !*d)>
+                <button class="field w-[38px] justify-center md:hidden" class:hidden=move || !is_learn.get() aria-label=ui.view.clone() on:click=move |_| diagram.update(|d| *d = !*d)>
                     <Icon d=Signal::derive(move || if diagram.get() { FILE } else { LAYERS }) />
                 </button>
                 <Search lessons=lessons label=ui.search.clone() empty=ui.no_result.clone() />
-                <div class="max-sm:hidden"><Languages lang=lang label=ui.language.clone() /></div>
-                <button class="field px-[7px]" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| { dark.update(|d| *d = !*d); browser::write_dark(dark.get_untracked()); }>
+                <Languages lang=lang label=ui.language.clone() />
+                <button class="field w-[38px] justify-center" aria-label=ui.theme aria-pressed=move || dark.get().to_string() on:click=move |_| { dark.update(|d| *d = !*d); browser::write_dark(dark.get_untracked()); }>
                     <Icon d=Signal::derive(move || if dark.get() { SUN } else { MOON }) />
                 </button>
                 <a href=REPO target="_blank" rel="noopener" class="hidden pl-1 leading-tight 2xl:block">
-                    <small class="block text-[9.5px] font-semibold text-mute">{ui.code.clone()}</small>
-                    <b class="mark text-[12.5px] font-extrabold">"GitHub"</b>
+                    <small class="block text-[11px] text-mute">{ui.code.clone()}</small>
+                    <b class="text-[12.5px] font-bold">"GitHub"</b>
                 </a>
             </div>
         </header>
@@ -64,15 +63,15 @@ fn tabs(ui: &Ui) -> [(&'static str, &'static str, String); 4] {
 /// 좁은 화면에서 위쪽 줄 아래에 놓는 화면 이동. 넓은 화면에서는 위쪽 줄에 들어 있다
 #[component]
 pub fn Tabs(page: Memo<String>, learn_link: Memo<String>, ui: Ui) -> impl IntoView {
-    const LOOK: &str = "flex h-10 flex-1 items-center justify-center border-b-2 border-transparent px-1.5 text-[12.5px] font-semibold whitespace-nowrap text-mute";
+    const LOOK: &str = "flex h-10 flex-1 items-center justify-center border-b-2 border-transparent px-1.5 text-[13.5px] font-medium whitespace-nowrap text-mute";
     let here = move |id: &'static str| Memo::new(move |_| page.get() == id);
     let learn = here("");
     view! {
-        <nav class="sticky top-[47px] z-20 flex shrink-0 overflow-x-auto border-b border-line bg-paper px-1 [scrollbar-width:none] xl:hidden">
-            <a class=LOOK class=(["border-leafy!", "text-ink!"], move || learn.get()) aria-current=move || learn.get().then_some("page") href=move || learn_link.get()>{ui.learn_tab.clone()}</a>
+        <nav class="sticky top-[var(--head)] z-20 flex shrink-0 overflow-x-auto border-b border-line bg-paper px-1 [scrollbar-width:none] xl:hidden">
+            <a class=LOOK class=(["border-leafy!", "text-brick!", "font-semibold!"], move || learn.get()) aria-current=move || learn.get().then_some("page") href=move || learn_link.get()>{ui.learn_tab.clone()}</a>
             {tabs(&ui).into_iter().map(|(id, _, name)| {
                 let here = here(id);
-                view! { <a class=LOOK class=(["border-leafy!", "text-ink!"], move || here.get()) aria-current=move || here.get().then_some("page") href=format!("#/{id}")>{name}</a> }
+                view! { <a class=LOOK class=(["border-leafy!", "text-brick!", "font-semibold!"], move || here.get()) aria-current=move || here.get().then_some("page") href=format!("#/{id}")>{name}</a> }
             }).collect_view()}
         </nav>
     }
@@ -117,17 +116,17 @@ pub fn Languages(lang: RwSignal<Lang>, label: String) -> impl IntoView {
     let (open, set_open) = signal(false);
     view! {
         <div class="relative" on:focusout=move |e| if e.related_target().is_none() { set_open.set(false) }>
-            <button class="field px-2.5 text-[12.5px] font-bold whitespace-nowrap" aria-label=label.clone() aria-expanded=move || open.get().to_string() on:click=move |_| set_open.update(|o| *o = !*o)>
+            <button class="field px-3 text-[12.5px] font-semibold whitespace-nowrap max-[430px]:px-2 max-[430px]:[&_svg:last-child]:hidden" aria-label=label.clone() aria-expanded=move || open.get().to_string() on:click=move |_| set_open.update(|o| *o = !*o)>
                 <Icon d=GLOBE />{move || lang.get().code().to_uppercase()}<Icon d=DOWN />
             </button>
-            <div class="absolute right-0 z-10 mt-2 w-44 rounded-[14px] border border-edge bg-panel p-2 shadow-card" class:hidden=move || !open.get()>
-                <p class="px-2 pb-1 text-[10.5px] font-extrabold text-mute uppercase">{label}</p>
+            <div class="absolute right-0 z-10 mt-2 w-44 rounded-[14px] border border-line bg-panel p-2 shadow-pop" class:hidden=move || !open.get()>
+                <p class="px-2 pb-1 text-[12px] font-medium text-mute">{label}</p>
                 {[(Lang::En, "English"), (Lang::Ko, "한국어")].map(|(l, name)| view! {
                     <button
-                        class="flex w-full items-center gap-2 rounded-[9px] border border-transparent p-1.5 text-[12.5px] font-bold hover:bg-card"
-                        class=(["border-leafy", "bg-done"], move || lang.get() == l)
+                        class="flex w-full items-center gap-2 rounded-[9px] p-1.5 text-[13.5px] font-medium hover:bg-pale/50"
+                        class=(["bg-leaf", "text-brick"], move || lang.get() == l)
                         on:click=move |_| lang.set(l)
-                    ><span class="rounded-[7px] border border-edge bg-card px-1.5 text-[11px]">{l.code().to_uppercase()}</span>{name}</button>
+                    ><span class="rounded-[7px] border border-line bg-card px-1.5 text-[11px]">{l.code().to_uppercase()}</span>{name}</button>
                 }).into_iter().collect_view()}
             </div>
         </div>
@@ -152,7 +151,10 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
         if q.is_empty() { return None; }
         let has = |text: &str| text.to_lowercase().contains(&q);
         Some(lessons.with_value(|all| {
-            let names = all.iter().filter(|l| has(&l.title) || has(&l.term)).map(|l| (l.title.clone(), l.subtitle.clone(), format!("#/{}/1", l.id)));
+            let names = all.iter().filter(|l| has(&l.title) || has(&l.term)).map(|l| {
+                let title = if l.term.is_empty() { l.title.clone() } else { format!("{} ({})", l.title, l.term) };
+                (title, l.subtitle.clone(), format!("#/{}/1", l.id))
+            });
             let steps = all.iter().flat_map(|l| {
                 l.steps.iter().enumerate()
                     .filter(|(_, s)| has(&s.title) || has(&s.short) || s.key.as_deref().is_some_and(&has))
@@ -164,7 +166,7 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
 
     view! {
         <div class="relative">
-            <label class="field w-[31px] px-2 focus-within:w-44 focus-within:border-edge min-[1700px]:w-60 min-[1700px]:px-2.5 min-[1800px]:w-[284px]">
+            <label class="field w-[38px] px-[10px] focus-within:w-48 focus-within:border-edge min-[1700px]:w-60 min-[1700px]:px-2.5 min-[1800px]:w-[284px]">
                 <Icon d=SEARCH />
                 <input
                     node_ref=input
@@ -178,11 +180,11 @@ fn Search(lessons: StoredValue<Vec<Lesson>>, label: String, empty: String) -> im
                 <kbd class="hidden rounded border-[0.5px] border-line bg-panel px-1 text-[11px] font-semibold text-mute min-[1700px]:block">"⌘K"</kbd>
             </label>
             {move || results().map(|list| view! {
-                <ul class="absolute right-0 mt-2 max-h-[70vh] w-80 overflow-y-auto rounded-[14px] border border-edge bg-panel p-2 shadow-card">
+                <ul class="absolute right-0 mt-2 max-h-[70vh] w-80 overflow-y-auto rounded-[14px] border border-line bg-panel p-2 shadow-pop max-sm:fixed max-sm:inset-x-2.5 max-sm:w-auto">
                     {list.is_empty().then(|| view! { <li class="p-2 text-mute">{empty.clone()}</li> })}
                     {list.into_iter().map(|(title, sub, href)| view! {
-                        <li><a href=href class="block rounded-[9px] p-2 hover:bg-leaf" on:click=move |_| set_query.set(String::new())>
-                            <b class="block">{title}</b><span class="text-[11px] text-mute">{sub}</span>
+                        <li><a href=href class="block rounded-[9px] p-2 hover:bg-pale/60" on:click=move |_| set_query.set(String::new())>
+                            <b class="block font-semibold">{title}</b><span class="text-[12.5px] text-mute">{sub}</span>
                         </a></li>
                     }).collect_view()}
                 </ul>

@@ -49,8 +49,8 @@ pub fn Question(bank: Bank, item: Item, #[prop(into)] picked: Signal<Option<usiz
         view! {
             <li
                 class="rounded-xl border"
-                class=(["border-ink", "bg-leaf", "outline", "outline-ink"], move || mine() && !shown.get())
-                class=(["border-leafy", "bg-done"], right)
+                class=(["border-leafy", "bg-leaf", "outline", "outline-leafy"], move || mine() && !shown.get())
+                class=(["border-okay", "bg-done"], right)
                 class=(["border-line", "bg-bad"], wrong)
                 class=(["border-line", "bg-card"], move || !mine() && !right())
             >

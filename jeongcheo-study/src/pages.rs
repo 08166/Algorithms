@@ -1,6 +1,6 @@
 //! 레슨 내용을 다른 모양으로 모아 보여 주는 화면들
 
-use crate::{icon::*, lesson::QuizCard, model::{Course, Lesson, Page, Ui}, theme};
+use crate::{icon::{self, *}, lesson::QuizCard, model::{Course, Lesson, Page, Ui}};
 use leptos::prelude::*;
 
 /// 화면 하나: 제목 아래에 과목별로 레슨 카드가 놓인다
@@ -19,17 +19,17 @@ pub fn Board(id: String, courses: StoredValue<Vec<Course>>, lessons: StoredValue
         });
         if cards.is_empty() { return None; }
         Some(view! {
-            <h2 class="cap mt-6 mb-3 flex items-center gap-2">
-                <svg viewBox="0 0 24 24" class="size-[18px]" fill=theme::folder(c.color) aria-hidden="true"><path d=FOLDER /></svg>
+            <h2 class="cap mt-8 mb-3 flex items-center gap-2.5">
+                <span class="grid size-8 place-items-center rounded-[10px] bg-pale text-spark"><Icon d=icon::course(&c.icon) /></span>
                 {c.title}
             </h2>
-            <div class="grid items-start gap-3 md:grid-cols-2 2xl:grid-cols-3">
+            <div class="grid items-start gap-4 md:grid-cols-2 2xl:grid-cols-3">
                 {cards.into_iter().map(|l| {
                     let href = format!("#/{}/1", l.id);
                     let name = c.lessons.iter().find(|e| e.id == l.id).map(|e| e.title.clone());
                     view! {
                         <article class="panel min-w-0 p-4">
-                            <a href=href class="mb-3 flex items-center justify-between gap-2 text-[15px] font-bold hover:underline">{name}<Icon d=RIGHT_ARROW /></a>
+                            <a href=href class="mb-3 flex items-center justify-between gap-2 text-[16px] font-bold tracking-[-0.02em] hover:text-spark">{name}<Icon d=RIGHT_ARROW /></a>
                             {if id.get_value() == "practice" { quizzes(l, ui) } else { steps(l) }}
                         </article>
                     }
@@ -39,10 +39,10 @@ pub fn Board(id: String, courses: StoredValue<Vec<Course>>, lessons: StoredValue
     }).collect_view();
 
     view! {
-        <main class="min-h-0 flex-1 overflow-y-auto px-4 py-6 lg:px-6">
-            <p class="text-[12.5px] text-mute">{name}</p>
-            <h1 class="text-2xl font-extrabold lg:text-[30px]">{title}</h1>
-            <p class="mt-1 max-w-[660px] text-mute">{intro}</p>
+        <main class="min-h-0 flex-1 overflow-y-auto px-4 py-6 xl:px-7">
+            <p class="text-[13px] font-semibold text-spark">{name}</p>
+            <h1 class="mt-1 text-[25px] leading-tight font-bold tracking-[-0.03em] text-title xl:text-[27px]">{title}</h1>
+            <p class="mt-2 max-w-[660px] text-[14.5px] text-soft">{intro}</p>
             {groups}
         </main>
     }
@@ -59,9 +59,9 @@ fn steps(l: Lesson) -> AnyView {
     let rows = l.steps.into_iter().enumerate().filter_map(|(i, s)| {
         let main = s.key?;
         Some(view! {
-            <li><a href=format!("#/{id}/{}", i + 1) class="flex gap-2.5 rounded-lg px-1.5 py-1 hover:bg-leaf">
-                <span class="grid size-[22px] shrink-0 place-items-center rounded-full border border-edge bg-done text-[11px] font-bold">{i + 1}</span>
-                <span class="min-w-0"><span class="block">{main}</span><span class="text-[11px] text-mute">{s.short}</span></span>
+            <li><a href=format!("#/{id}/{}", i + 1) class="flex gap-2.5 rounded-lg px-1.5 py-1 hover:bg-pale/50">
+                <span class="grid size-6 shrink-0 place-items-center rounded-lg bg-pale text-[12px] font-semibold text-brick">{i + 1}</span>
+                <span class="min-w-0"><span class="block">{main}</span><span class="text-[12.5px] text-mute">{s.short}</span></span>
             </a></li>
         })
     }).collect_view();

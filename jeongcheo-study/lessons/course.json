@@ -251,7 +251,7 @@
       "courses": [
         {
           "title": {"en": "Operating Systems", "ko": "운영체제 개론"},
-          "color": "orange",
+          "icon": "chip",
           "lessons": [
             "os-concepts",
             "raid",
@@ -271,7 +271,7 @@
         },
         {
           "title": {"en": "Networks", "ko": "네트워크 개론"},
-          "color": "blue",
+          "icon": "globe",
           "lessons": [
             "data-communication",
             "network-overview",
@@ -288,7 +288,7 @@
         },
         {
           "title": {"en": "Software Design", "ko": "소프트웨어 설계"},
-          "color": "red",
+          "icon": "layers",
           "lessons": [
             "design-modeling",
             "structured-analysis",
@@ -318,7 +318,7 @@
         },
         {
           "title": {"en": "Test and Deployment", "ko": "테스트 및 배포"},
-          "color": "blue",
+          "icon": "check",
           "lessons": [
             "unit-module",
             "ide-build-tools",
@@ -349,7 +349,7 @@
         },
         {
           "title": {"en": "Supplement", "ko": "보충"},
-          "color": "gray",
+          "icon": "file",
           "lessons": [
             "disk-scheduling",
             "dev-environment"
@@ -357,7 +357,7 @@
         },
         {
           "title": {"en": "Databases", "ko": "데이터베이스"},
-          "color": "purple",
+          "icon": "disk",
           "lessons": [
             "data-information",
             "information-systems",
@@ -444,7 +444,7 @@
         },
         {
           "title": {"en": "Programming Languages", "ko": "프로그래밍 언어"},
-          "color": "green",
+          "icon": "code",
           "lessons": [
             "c-basics",
             "c-data-types",
@@ -497,7 +497,7 @@
         },
         {
           "title": {"en": "Program Implementation", "ko": "프로그램 구현"},
-          "color": "red",
+          "icon": "window",
           "lessons": [
             "os-dev-environment",
             "installation-report",
@@ -546,7 +546,7 @@
       "courses": [
         {
           "title": {"en": "1. Software Development", "ko": "1과목 소프트웨어 개발"},
-          "color": "red",
+          "icon": "layers",
           "lessons": [
             "design-modeling",
             "structured-analysis",
@@ -631,7 +631,7 @@
         },
         {
           "title": {"en": "2. Database Construction", "ko": "2과목 데이터베이스 구축"},
-          "color": "purple",
+          "icon": "disk",
           "lessons": [
             "data-information",
             "information-systems",
@@ -718,7 +718,7 @@
         },
         {
           "title": {"en": "3. Programming Languages", "ko": "3과목 프로그래밍 언어 활용"},
-          "color": "green",
+          "icon": "code",
           "lessons": [
             "c-basics",
             "c-data-types",
@@ -772,7 +772,7 @@
         },
         {
           "title": {"en": "3. Operating Systems", "ko": "3과목 운영체제"},
-          "color": "orange",
+          "icon": "chip",
           "lessons": [
             "os-concepts",
             "raid",
@@ -793,7 +793,7 @@
         },
         {
           "title": {"en": "3. Networks", "ko": "3과목 네트워크"},
-          "color": "blue",
+          "icon": "globe",
           "lessons": [
             "data-communication",
             "network-overview",
@@ -810,7 +810,7 @@
         },
         {
           "title": {"en": "4. Information System Management", "ko": "4과목 정보시스템 구축관리"},
-          "color": "gray",
+          "icon": "lock",
           "lessons": [
             "methodology",
             "secure-coding",

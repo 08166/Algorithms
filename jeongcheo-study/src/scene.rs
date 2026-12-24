@@ -1,28 +1,20 @@
-use crate::{browser, icon, model::{Flow, Frame, Lesson, Node, Shape, Step, Uml, Zone}, theme};
+use crate::{browser, model::{Flow, Frame, Lesson, Node, Shape, Step, Uml, Zone}, solid::{self, iso, rounded, toward, Solid, CX, CY, OUTLINE}, theme};
 use leptos::{prelude::*, svg, wasm_bindgen::JsCast, web_sys::{SvgAnimationElement, SvgsvgElement}};
 
-const CX: f64 = 56.0; // 격자 한 칸의 가로 절반
-const CY: f64 = 28.0; // 격자 한 칸의 세로 절반
-const H: f64 = 46.0; // 블록 높이
+const WIDER: f64 = 0.22; // 받침이 칸보다 사방으로 넓은 만큼
+const PAD: f64 = 30.0; // 이름을 적는 받침의 높이
+const TILE: f64 = 8.0; // 받침 위에 놓인 색판의 높이
+const H: f64 = PAD + TILE; // 토큰이 놓이는 높이
+const BACK: f64 = 13.0; // 토큰에 자리를 내준 소품이 뒤로 물러서는 거리
 const VIEW: (f64, f64) = (720.0, 440.0); // 그림에 담는 범위. 단계가 바뀌어도 블록의 크기가 같게 보인다
-const SMALL_VIEW: (f64, f64) = (500.0, 340.0); // 휴대폰에서는 글자가 읽히게 더 가까이 본다
+const SMALL_VIEW: (f64, f64) = (430.0, 350.0); // 휴대폰에서는 글자가 읽히게 더 가까이 본다
 const GAP: f64 = 9.0; // 화살표가 블록 앞에서 멈추는 거리
 const PILE: f64 = 23.0; // 폭 1인 블록에 쌓은 토큰의 간격
 const NAME: f64 = 13.0; // 블록 이름의 글자 크기
-const OUTLINE: &str = "#1d1b18";
-
-/// 바닥 격자 좌표를 화면 좌표로 바꾼다 (아이소메트릭 투영)
-fn iso(x: f64, y: f64) -> (f64, f64) {
-    ((x - y) * CX, (x + y) * CY)
-}
 
 /// 글자 폭 어림값. 한글은 영문보다 넓다
 fn text_width(text: &str, size: f64) -> f64 {
-    text.chars().map(|c| if c.is_ascii() { size * 0.62 } else { size }).sum()
-}
-
-fn points(list: &[(f64, f64)]) -> String {
-    list.iter().map(|(x, y)| format!("{x:.1},{y:.1} ")).collect()
+    text.chars().map(|c| if c.is_ascii() { size * 0.6 } else { size }).sum()
 }
 
 /// 블록 윗면에서 slot번째 칸의 가운데
@@ -67,26 +59,24 @@ fn is_human(n: &Node) -> bool {
     matches!(n.shape, Some(Shape::Person | Shape::People))
 }
 
-/// 블록의 높이. 사람은 얇은 판 위에 선다
-fn height(n: &Node) -> f64 {
-    if is_human(n) { 14.0 } else { H }
-}
-
-/// 윗면에서 첫 토큰까지의 높이. 사람은 몸을 가리지 않게 머리 위에 둔다
+/// 윗면에서 첫 토큰까지의 높이. 사람은 몸을 가리지 않게 머리 위에, 원통은 그 윗면에 둔다
 fn headroom(n: &Node) -> f64 {
     match n.shape {
-        Some(Shape::Person) => 43.0,
-        Some(Shape::People) => 33.0,
-        _ => 0.0,
+        Some(Shape::Person) => solid::PAWN + 14.0 - TILE,
+        Some(Shape::People) => solid::PAWN * 0.76 + 14.0 - TILE,
+        Some(Shape::Drum) => solid::DRUM - TILE,
+        None => 0.0,
     }
 }
 
-/// 블록의 겉모양. 시계 방향의 육각형
+/// 이름을 적는 받침
+fn pad(n: &Node) -> Solid {
+    Solid { x: (n.x - WIDER, n.x + n.w + WIDER), y: (n.y - WIDER, n.y + 1.0 + WIDER), lift: 0.0, tall: PAD }
+}
+
+/// 받침과 색판을 합친 겉모양. 시계 방향의 육각형
 fn outline(n: &Node) -> [(f64, f64); 6] {
-    let up = |(x, y): (f64, f64)| (x, y - height(n));
-    let (a, b) = (n.x + n.w, n.y + 1.0);
-    let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
-    [up(back), up(right), right, front, left, up(left)]
+    Solid { tall: H, ..pad(n) }.outline()
 }
 
 fn covers(n: &Node, p: (f64, f64)) -> bool {
@@ -123,8 +113,7 @@ fn anchors(from: &Node, to: &Node) -> ((f64, f64), (f64, f64)) {
 /// 선 끝에 붙일 모양
 fn line_end(uml: Option<Uml>) -> Option<&'static str> {
     match uml {
-        None => Some("url(#arrow)"),
-        Some(Uml::Association) => None,
+        None | Some(Uml::Association) => None,
         Some(Uml::Directed | Uml::Dependency) => Some("url(#open)"),
         Some(Uml::Generalization | Uml::Realization) => Some("url(#triangle)"),
         Some(Uml::Aggregation) => Some("url(#diamond)"),
@@ -132,20 +121,13 @@ fn line_end(uml: Option<Uml>) -> Option<&'static str> {
     }
 }
 
-/// a에서 b 쪽으로 d만큼 간 곳. 짧은 구간에서는 절반을 넘지 않는다
-fn toward(a: (f64, f64), b: (f64, f64), d: f64) -> (f64, f64) {
-    let all = (b.0 - a.0).hypot(b.1 - a.1);
-    let t = if all < 1.0 { 0.0 } else { (d / all).min(0.5) };
-    (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t)
-}
-
 /// 두 블록을 잇는 곧은 선의 양 끝. 블록의 중간 높이에서 이어 블록의 테두리에서 끊는다
 fn route(l: &Lesson, f: &Flow) -> [(f64, f64); 2] {
     const N: usize = 240;
     let (from, to) = (find(l, &f.from), find(l, &f.to));
     let (a, b) = anchors(from, to);
-    let middle = |n: &Node, at: (f64, f64)| { let (x, y) = iso(at.0, at.1); (x, y - height(n) / 2.0) };
-    let (p, q) = (middle(from, a), middle(to, b));
+    let middle = |at: (f64, f64)| { let (x, y) = iso(at.0, at.1); (x, y - PAD / 2.0) };
+    let (p, q) = (middle(a), middle(b));
     let path: Vec<_> = (0..=N).map(|i| i as f64 / N as f64).map(|t| (p.0 + (q.0 - p.0) * t, p.1 + (q.1 - p.1) * t)).collect();
     let first = path.iter().position(|&p| !covers(from, p)).unwrap_or(0);
     let last = path.iter().rposition(|&p| !covers(to, p)).unwrap_or(N).max(first);
@@ -157,26 +139,23 @@ fn moves(s: &Step) -> bool {
     s.frames.windows(2).any(|w| w[0].at.iter().any(|(id, place)| w[1].at.get(id).is_some_and(|next| next != place)))
 }
 
-/// 모서리를 둥글린 다각형
-fn rounded(corners: &[(f64, f64)], radius: f64) -> String {
-    let n = corners.len();
-    let path: String = (0..n)
-        .map(|i| {
-            let c = corners[i];
-            let (a, b) = (toward(c, corners[(i + n - 1) % n], radius), toward(c, corners[(i + 1) % n], radius));
-            format!("{}{:.1} {:.1}Q{:.1} {:.1} {:.1} {:.1}", if i == 0 { "M" } else { "L" }, a.0, a.1, c.0, c.1, b.0, b.1)
-        })
-        .collect();
-    path + "Z"
+/// 이 단계에서 일이 일어나는 블록: 연결선이 닿거나 토큰이 놓인다
+fn is_active(s: &Step, id: &str) -> bool {
+    s.flows.iter().any(|f| f.from == id || f.to == id) || s.frames.iter().any(|f| f.at.values().any(|(at, _)| at == id))
 }
 
 fn find<'a>(l: &'a Lesson, id: &str) -> &'a Node {
     l.nodes.iter().find(|n| n.id == id).expect("없는 블록 id")
 }
 
-/// 이름을 폭에 맞춰 한두 줄로 나누고 글자 크기를 정한다. 너무 길면 없다
-fn fit_name(text: &str, room: f64) -> Option<(Vec<String>, f64)> {
-    let size = |lines: &[&str]| lines.iter().map(|t| NAME * room / text_width(t, NAME)).fold(NAME, f64::min);
+/// 이름을 받침의 앞면에 맞춰 한두 줄로 나누고 글자 크기를 정한다. 너무 길면 없다
+fn inner_name(n: &Node) -> Option<(Vec<String>, f64)> {
+    let room = (n.w + 2.0 * WIDER) * CX - 10.0;
+    let size = |lines: &[&str]| {
+        let most: f64 = if lines.len() == 1 { NAME } else { NAME - 1.5 };
+        lines.iter().map(|t| NAME * room / text_width(t, NAME)).fold(most, f64::min)
+    };
+    let text = n.label.as_str();
     let halves = text.match_indices(' ').map(|(i, _)| vec![&text[..i], &text[i + 1..]]);
     let widest = |lines: &[&str]| lines.iter().map(|t| text_width(t, NAME)).fold(0.0, f64::max);
     // 한 줄로 들어가면 나누지 않고, 나눌 때 글자 크기가 같으면 두 줄의 길이가 고른 쪽을 고른다
@@ -184,43 +163,37 @@ fn fit_name(text: &str, room: f64) -> Option<(Vec<String>, f64)> {
         .chain(halves)
         .map(|lines| (size(&lines), lines))
         .reduce(|a, b| if b.0 > a.0 + 0.1 || (a.1.len() == 2 && b.0 > a.0 - 0.1 && widest(&b.1) < widest(&a.1)) { b } else { a })?;
-    (best.0 >= 9.5).then(|| (best.1.iter().map(|t| t.to_string()).collect(), best.0))
+    (best.0 >= 9.0).then(|| (best.1.iter().map(|t| t.to_string()).collect(), best.0))
 }
 
-/// 앞면에 들어가는 이름. 사람은 앞면이 얇아 언제나 아래에 적는다
-fn inner_name(n: &Node) -> Option<(Vec<String>, f64)> {
-    if is_human(n) { None } else { fit_name(&n.label, name_room(n)) }
+/// 받침의 왼쪽 앞면 가운데
+fn face(n: &Node) -> (f64, f64) {
+    let (x, y) = iso(n.x + n.w / 2.0, n.y + 1.0 + WIDER);
+    (x, y - PAD / 2.0)
 }
 
-/// 블록 앞면의 이름이 들어갈 폭
-fn name_room(n: &Node) -> f64 {
-    if n.shape == Some(Shape::Drum) { 80.0 } else if n.w > 1.0 { n.w * CX - 18.0 } else { 2.0 * CX - 10.0 }
+/// 받침의 가장 앞쪽 모서리 아래. 앞면에 못 적은 이름을 적는 자리
+fn under(n: &Node) -> (f64, f64) {
+    let (_, y) = iso(n.x + n.w + WIDER, n.y + 1.0 + WIDER);
+    (center(n).0, y + 14.0)
 }
 
-/// 블록 이름. 언제나 앞면에 적고, 긴 블록에서는 면을 따라 적는다. 사람이거나 두 줄로도 넘칠 때만 블록 아래에 적는다
+/// 블록 이름. 받침의 앞면을 따라 적고, 두 줄로도 넘칠 때만 블록 아래에 적는다
 fn name(n: &Node) -> impl IntoView + use<> {
-    let (cx, cy) = center(n);
     let fitted = inner_name(n);
     let inside = fitted.is_some();
     let (lines, size) = fitted.unwrap_or_else(|| (vec![n.label.clone()], 11.5));
-    let place = if inside && n.w > 1.0 {
-        let (x, y) = iso(n.x + n.w / 2.0, n.y + 1.0);
-        format!("matrix(1 {:.3} 0 1 {x:.1} {:.1})", CY / CX, y - H / 2.0 + 4.5)
-    } else if inside {
-        format!("translate({cx:.1} {:.1})", cy + CY + 17.0)
-    } else {
-        format!("translate({cx:.1} {:.1})", cy + H + n.w * CY + 18.0)
-    };
-    let step = size + 1.5;
-    let top = -step * (lines.len() - 1) as f64 / 2.0;
+    let ((x, y), slope) = if inside { (face(n), CY / CX) } else { (under(n), 0.0) };
+    let step = size + 1.0;
+    let top = size * 0.36 - step * (lines.len() - 1) as f64 / 2.0;
     view! {
         <g
-            transform=place
+            transform=format!("matrix(1 {slope:.3} 0 1 {x:.1} {y:.1})")
             text-anchor="middle"
             font-size=size
-            font-weight="800"
-            fill=inside.then_some(OUTLINE)
-            class=if inside { "" } else { "fill-ink stroke-stage" }
+            font-weight="700"
+            fill=inside.then_some("#2f2621")
+            class=if inside { "" } else { "fill-ink stroke-paper" }
             stroke-width=if inside { "0" } else { "4" }
             paint-order="stroke"
         >
@@ -229,65 +202,33 @@ fn name(n: &Node) -> impl IntoView + use<> {
     }
 }
 
-/// 윗면의 아이콘. 토큰이 놓이는 단계에서는 겹치지 않게 숨긴다
+/// 받침 위에 세우는 소품. 토큰이 하나 놓이는 단계에서는 뒤로 물러서고, 여럿이면 겹치지 않게 숨긴다
 fn picture(l: StoredValue<Lesson>, step: Memo<usize>, n: &Node) -> Option<impl IntoView + use<>> {
-    let path = icon::block(n.icon.as_deref()?)?;
-    let (x, y) = center(n);
-    let id = n.id.clone();
-    let free = move || l.with_value(|l| !l.steps[step.get()].frames.iter().any(|f| f.at.values().any(|(at, _)| *at == id)));
+    let body = solid::prop(n.icon.as_deref()?, (n.x + n.w / 2.0, n.y + 0.5), H, theme::paint(n.color))?;
+    let (id, wide) = (n.id.clone(), n.w > 1.0);
+    let tokens = Memo::new(move |_| l.with_value(|l| pile(&l.steps[step.get()], &id).len()));
+    let hidden = move || tokens.get() > 1 || wide && tokens.get() > 0;
     Some(view! {
-        <path
-            d=path
-            class="move"
-            transform=format!("translate({:.1} {:.1}) scale(0.92)", x - 11.0, y - 10.0)
-            fill="none"
-            stroke=OUTLINE
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            style:opacity=move || if free() { "1" } else { "0" }
-        />
+        <g class="move" style:opacity=move || if hidden() { "0" } else { "1" } transform=move || (tokens.get() > 0).then(|| format!("translate(0 -{BACK})"))>{body}</g>
     })
 }
 
-/// 저장소를 나타내는 원통
-fn drum(n: &Node) -> impl IntoView + use<> {
-    const RX: f64 = 44.0;
-    const RY: f64 = 22.0;
-    let (x, y) = center(n);
-    let paint = theme::paint(n.color);
-    let body = format!("M{0} 0V{H}A{RX} {RY} 0 0 0 {RX} {H}V0A{RX} {RY} 0 0 0 {0} 0Z", -RX);
-    let edge = format!("M{} 3A{RX} {RY} 0 0 0 {} 3", 3.0 - RX, RX - 3.0);
-    view! {
-        <g transform=format!("translate({x:.1} {y:.1})")>
-            <ellipse cy=H + 8.0 rx=RX ry=RY class="fill-shade" filter="url(#soft)" />
-            <path d=body fill=format!("url(#{paint}-side)") stroke=OUTLINE stroke-width="1.9" />
-            <ellipse rx=RX ry=RY fill=format!("url(#{paint}-top)") stroke=OUTLINE stroke-width="1.9" />
-            <path d=edge fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" />
-        </g>
-    }
-}
-
-/// 판 위에 선 사람. 여럿이면 셋을 그린다
-fn people(n: &Node) -> impl IntoView + use<> {
-    let (x, y) = center(n);
-    let floor = y + H - height(n);
-    let spots: &[(f64, f64, f64)] = if n.shape == Some(Shape::People) { &[(-23.0, -5.0, 0.72), (23.0, -5.0, 0.72), (0.0, 6.0, 0.8)] } else { &[(0.0, 2.0, 1.0)] };
-    let paint = theme::paint(n.color);
-    spots.iter().map(|&(dx, dy, size)| view! {
-        <g transform=format!("translate({:.1} {:.1}) scale({size})", x + dx, floor + dy) stroke=OUTLINE stroke-width="1.9">
-            <path d="M-17 0V-24A17 17 0 0 1 17 -24V0A17 7 0 0 1 -17 0Z" fill=format!("url(#{paint}-side)") />
-            <circle cy="-50" r="12" fill="#fdf6ea" />
-        </g>
-    }).collect_view()
+/// 일이 일어나는 블록의 양옆에 긋는 짧은 선
+fn ticks(n: &Node) -> impl IntoView + use<> {
+    let [_, _, right, _, left, _] = pad(n).outline();
+    let side = |(x, y): (f64, f64), way: f64| {
+        let y = y - PAD / 2.0;
+        [(-1.0, 5.0), (0.0, 7.0), (1.0, 5.0)].map(|(k, long)| format!("M{:.1} {:.1}l{:.1} {:.1}", x + way * 6.0, y + k * 9.0, way * long, k * 3.0)).concat()
+    };
+    view! { <path d=side(left, -1.0) + &side(right, 1.0) class="stroke-wire" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round" /> }
 }
 
 /// 점선 구역의 네 모서리. 시계 방향으로 뒤, 오른쪽, 앞, 왼쪽
 fn zone_corners(l: &Lesson, z: &Zone) -> [(f64, f64); 4] {
-    const PAD: f64 = 0.42;
+    const AROUND: f64 = 0.55;
     let nodes: Vec<&Node> = z.nodes.iter().map(|id| find(l, id)).collect();
-    let low = |pick: fn(&Node) -> f64| nodes.iter().map(|n| pick(n)).fold(f64::MAX, f64::min) - PAD;
-    let high = |pick: fn(&Node) -> f64| nodes.iter().map(|n| pick(n)).fold(f64::MIN, f64::max) + PAD;
+    let low = |pick: fn(&Node) -> f64| nodes.iter().map(|n| pick(n)).fold(f64::MAX, f64::min) - AROUND;
+    let high = |pick: fn(&Node) -> f64| nodes.iter().map(|n| pick(n)).fold(f64::MIN, f64::max) + AROUND;
     let (x1, x2, y1, y2) = (low(|n| n.x), high(|n| n.x + n.w), low(|n| n.y), high(|n| n.y + 1.0));
     [iso(x1, y1), iso(x2, y1), iso(x2, y2), iso(x1, y2)]
 }
@@ -343,21 +284,29 @@ fn zone_name(l: &Lesson, s: &Step, z: &Zone) -> ((f64, f64), f64) {
 fn zone(l: &Lesson, s: &Step, z: &Zone) -> impl IntoView + use<> {
     let ((x, y), down) = zone_name(l, s, z);
     view! {
-        <path d=rounded(&zone_corners(l, z), 12.0) class="fill-card stroke-mute" fill-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5" />
-        <text transform=format!("matrix(0.894 {:.3} {:.3} 0.447 {x:.1} {y:.1})", 0.447 * down, -0.894 * down) font-size="14" font-weight="800" letter-spacing="1.4" class="fill-mute">{z.label.clone()}</text>
+        <path d=rounded(&zone_corners(l, z), 12.0) class="fill-pale stroke-wire" fill-opacity="0.35" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="5 5" />
+        <text transform=format!("matrix(0.894 {:.3} {:.3} 0.447 {x:.1} {y:.1})", 0.447 * down, -0.894 * down) font-size="14" font-weight="650" letter-spacing="1.2" class="fill-wire" fill-opacity="0.9">{z.label.clone()}</text>
     }
 }
 
 fn block(l: StoredValue<Lesson>, step: Memo<usize>, n: Node) -> impl IntoView {
-    let id = n.id.clone();
-    let shown = move || l.with_value(|l| l.steps[step.get()].show.contains(&id));
+    let id = StoredValue::new(n.id.clone());
+    let shown = move || l.with_value(|l| id.with_value(|id| l.steps[step.get()].show.contains(id)));
+    let active = move || l.with_value(|l| id.with_value(|id| is_active(&l.steps[step.get()], id)));
+    let paint = theme::paint(n.color);
+    let at = (n.x + n.w / 2.0, n.y + 0.5);
     let body = match n.shape {
-        Some(Shape::Drum) => drum(&n).into_any(),
-        Some(_) => view! { {cube(&n)} {people(&n)} }.into_any(),
-        None => cube(&n).into_any(),
+        Some(Shape::Drum) => solid::drum(at, PAD, paint).into_any(),
+        Some(shape) => solid::people(at, PAD, paint, shape == Shape::People).into_any(),
+        None => Solid { x: (n.x, n.x + n.w), y: (n.y, n.y + 1.0), lift: PAD, tall: TILE }.draw(paint, 7.0).into_any(),
     };
+    let pad = pad(&n);
+    let shadow = Solid { tall: 0.0, ..pad }.outline().map(|(x, y)| (x + 5.0, y + 8.0));
     view! {
         <g class="move" style:opacity=move || if shown() { "1" } else { "0" }>
+            <path d=rounded(&shadow, 9.0) class="fill-shade" filter="url(#soft)" />
+            <g class="move" style:opacity=move || if active() { "1" } else { "0" }>{ticks(&n)}</g>
+            {pad.draw("pad", 9.0)}
             {body}
             {picture(l, step, &n)}
             {name(&n)}
@@ -365,43 +314,11 @@ fn block(l: StoredValue<Lesson>, step: Memo<usize>, n: Node) -> impl IntoView {
     }
 }
 
-fn cube(n: &Node) -> impl IntoView + use<> {
-    let (a, b) = (n.x + n.w, n.y + 1.0);
-    let up = |(x, y): (f64, f64)| (x, y - height(n));
-    let (back, right, front, left) = (iso(n.x, n.y), iso(a, n.y), iso(a, b), iso(n.x, b));
-    let shape = rounded(&outline(n), 9.0);
-    let top = points(&[up(back), up(right), up(front), up(left)]);
-    let wall_r = points(&[up(front), up(right), right, front]);
-    let edges = points(&[up(left), up(front), up(right)]);
-    let shadow = rounded(&[back, right, front, left].map(|(x, y)| (x, y + 9.0)), 9.0);
-    let clip = format!("block-{}", n.id);
-    // 사람이 선 판은 사람보다 눈에 띄지 않게 회색으로 둔다
-    let paint = if is_human(n) { "gray" } else { theme::paint(n.color) };
-
-    view! {
-        <path d=shadow class="fill-shade" filter="url(#soft)" />
-        <clipPath id=clip.clone()><path d=shape.clone() /></clipPath>
-        <g clip-path=format!("url(#{clip})")>
-            <path d=shape.clone() fill=format!("url(#{paint}-side)") />
-            <polygon points=wall_r fill="#3c2814" opacity="0.07" />
-            <polygon points=top fill=format!("url(#{paint}-top)") />
-            <polyline points=edges fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.6" stroke-linejoin="round" />
-        </g>
-        <path d=shape fill="none" stroke=OUTLINE stroke-width="1.9" />
-    }
-}
-
-/// 블록 이름이 지나는 점들과 글자 높이의 절반. 긴 블록의 이름은 면을 따라 기울어 있다
+/// 블록 이름이 지나는 점들과 글자 높이의 절반. 이름은 앞면을 따라 기울어 있다
 fn name_spots(n: &Node) -> ([(f64, f64); 9], f64) {
-    let (cx, cy) = center(n);
-    let widest = |lines: &[String], size: f64| lines.iter().map(|t| text_width(t, size)).fold(0.0, f64::max) / 2.0;
     let ((x, y), half, tall, slope) = match inner_name(n) {
-        Some((lines, size)) if n.w > 1.0 => {
-            let (x, y) = iso(n.x + n.w / 2.0, n.y + 1.0);
-            ((x, y - H / 2.0), widest(&lines, size), 7.0 * lines.len() as f64, CY / CX)
-        }
-        Some((lines, size)) => ((cx, cy + CY + 13.0), widest(&lines, size), 7.0 * lines.len() as f64, 0.0),
-        None => ((cx, cy + H + n.w * CY + 14.0), text_width(&n.label, 11.5) / 2.0, 7.0, 0.0),
+        Some((lines, size)) => (face(n), lines.iter().map(|t| text_width(t, size)).fold(0.0, f64::max) / 2.0, 7.0 * lines.len() as f64, CY / CX),
+        None => (under(n), text_width(&n.label, 11.5) / 2.0, 7.0, 0.0),
     };
     (std::array::from_fn(|i| {
         let d = half * (i as f64 / 4.0 - 1.0);
@@ -420,7 +337,8 @@ fn note_box(l: &Lesson, s: &Step, n: &Node, text: &str) -> (f64, f64, f64) {
     } else if n.w > 1.0 {
         (w / 2.0).min((n.w - 1.0) * CX / 2.0) * CY / CX
     } else {
-        tokens.saturating_sub(1) as f64 * PILE
+        // 소품이 서 있으면 그 위에 띄운다
+        if n.icon.is_some() && tokens < 2 { BACK + 6.0 } else { tokens.saturating_sub(1) as f64 * PILE }
     };
     let y = cy - 52.0 - lift;
     let names: Vec<_> = s.show.iter().filter(|id| **id != n.id).map(|id| name_spots(find(l, id))).collect();
@@ -440,16 +358,16 @@ fn frame_box(l: &Lesson, step: usize, view: (f64, f64)) -> (f64, f64, f64, f64) 
         (y1, y2) = (y1.min(y), y2.max(y));
     };
     for n in s.show.iter().map(|id| find(l, id)) {
-        let (cx, cy) = center(n);
-        let (back, right, left) = (iso(n.x, n.y), iso(n.x + n.w, n.y), iso(n.x, n.y + 1.0));
         let stack = if n.w > 1.0 { 0 } else { pile(s, &n.id).len().saturating_sub(1) };
-        fit(back.0, back.1 - H - 6.0 - headroom(n) - stack as f64 * PILE, 0.0);
-        fit(right.0, right.1, 0.0);
-        fit(left.0, left.1, 0.0);
+        let above = if n.icon.is_some() { solid::PROP + BACK } else { headroom(n) + stack as f64 * PILE };
+        for (x, y) in outline(n) {
+            fit(x, y, 6.0);
+        }
+        let (cx, cy) = center(n);
+        fit(cx, cy - above - 16.0, 0.0);
+        let (ux, uy) = under(n);
         if inner_name(n).is_none() {
-            fit(cx, cy + H + n.w * CY + 24.0, text_width(&n.label, 11.5) / 2.0);
-        } else {
-            fit(cx, cy + H + n.w * CY + 10.0, 0.0);
+            fit(ux, uy + 10.0, text_width(&n.label, 11.5) / 2.0);
         }
     }
     for (x, y) in s.zones.iter().flat_map(|z| zone_corners(l, z)) {
@@ -467,24 +385,47 @@ fn frame_box(l: &Lesson, step: usize, view: (f64, f64)) -> (f64, f64, f64, f64) 
 }
 
 /// 선을 따라 한쪽으로 가는 점. 길이와 상관없이 같은 빠르기로 가고, 화살표를 덮기 전에 사라진다
-fn dot(p: (f64, f64), q: (f64, f64), color: &'static str) -> impl IntoView + use<> {
+fn dot(p: (f64, f64), q: (f64, f64)) -> impl IntoView + use<> {
     const SPEED: f64 = 50.0; // 1초에 가는 거리
-    let end = toward(q, p, 14.0);
+    let end = toward(q, p, 6.0);
     let dur = format!("{:.2}s", ((p.0 - end.0).hypot(p.1 - end.1) / SPEED).max(1.6));
     let path = format!("M{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, end.0, end.1);
     view! {
-        <circle r="4.3" fill=color stroke=OUTLINE stroke-width="1.4">
+        <circle r="3.4" fill="#fffaf5" stroke=OUTLINE stroke-width="1.2">
             <animateMotion dur=dur.clone() repeatCount="indefinite" path=path />
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.88;1" dur=dur repeatCount="indefinite" />
         </circle>
     }
 }
 
-/// 어두운 바탕에서도 보이는 알약 모양의 이름표
-fn tag(w: f64, h: f64) -> impl IntoView {
+/// 알약 모양의 이름표. 말풍선은 진하게, 선의 이름은 옅게 그린다
+fn tag(w: f64, h: f64, look: &'static str) -> impl IntoView {
+    view! { <rect x=-w / 2.0 y=-h / 2.0 width=w height=h rx=h / 2.0 class=look stroke-width="1" /> }
+}
+
+const HEAD: f64 = 11.0; // 화살촉의 길이
+
+/// 흐름을 나타내는 굵은 관. 받는 쪽에 화살촉이 있고, 주고받는 흐름이면 양쪽에 있다
+fn pipe(p: (f64, f64), q: (f64, f64), color: &'static str, both: bool) -> impl IntoView + use<> {
+    let long = (q.0 - p.0).hypot(q.1 - p.1).max(1.0);
+    let (dx, dy) = ((q.0 - p.0) / long, (q.1 - p.1) / long);
+    let head = |tip: (f64, f64), other: (f64, f64)| {
+        let neck = toward(tip, other, HEAD.min(long * 0.36));
+        let wing = |k: f64| format!("{:.1} {:.1}", neck.0 - dy * k, neck.1 + dx * k);
+        (neck, format!("M{}L{:.1} {:.1}L{}Z", wing(7.5), tip.0, tip.1, wing(-7.5)))
+    };
+    let (end, mut heads) = head(q, p);
+    let mut start = p;
+    if both {
+        let (neck, other) = head(p, q);
+        start = neck;
+        heads += &other;
+    }
+    let line = format!("M{:.1} {:.1}L{:.1} {:.1}", start.0, start.1, end.0, end.1);
     view! {
-        <rect x=-w / 2.0 y=-h / 2.0 + 2.0 width=w height=h rx=h / 2.0 class="fill-edge" />
-        <rect x=-w / 2.0 y=-h / 2.0 width=w height=h rx=h / 2.0 class="fill-card stroke-edge" stroke-width="1.3" />
+        <path d=line.clone() stroke=OUTLINE stroke-width="7.4" stroke-linecap="round" />
+        <path d=heads style=format!("fill:{color}") stroke=OUTLINE stroke-width="1.4" stroke-linejoin="round" />
+        <path d=line style=format!("stroke:{color}") stroke-width="4.8" stroke-linecap="round" />
     }
 }
 
@@ -528,19 +469,25 @@ pub fn Scene(
         lesson.with_value(|l| {
             let s = &l.steps[step.get()];
             let busy = moves(s);
+            // 두 블록이 주고받는 흐름은 관 하나에 화살촉을 양 끝에 단다
+            let back = |a: &Flow, b: &Flow| a.uml.is_none() && b.uml.is_none() && a.from == b.to && a.to == b.from;
             s.flows
                 .iter()
-                .map(|f| {
+                .enumerate()
+                .filter(|(i, f)| !s.flows[..*i].iter().any(|g| back(f, g)))
+                .map(|(_, f)| {
+                    let both = s.flows.iter().any(|g| back(f, g));
                     let [p, q] = route(l, f);
                     // 화살표는 블록 바로 앞에서 멈추고, 관계선은 블록에 닿는다
-                    let (p, q) = if f.uml.is_none() { (toward(p, q, GAP / 2.0), toward(q, p, GAP)) } else { (p, q) };
-                    // 토큰이 움직이는 단계에서는 눈이 토큰만 따라가게 점을 두지 않는다. 표기법을 보여 주는 선에도 두지 않는다
-                    let dot = (f.uml.is_none() && !busy).then(|| dot(p, q, theme::hex(f.color)));
-                    let dash = f.uml.is_some_and(Uml::dashed).then_some("7 5");
-                    view! {
-                        <path d=format!("M{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, q.0, q.1) class="stroke-ink" stroke-width="1.9" stroke-linecap="round" stroke-dasharray=dash marker-end=line_end(f.uml) />
-                        <g class="flow">{dot}</g>
+                    // 두 블록이 가까우면 관이 사라지지 않게 틈을 줄인다
+                    let gap = if (q.0 - p.0).hypot(q.1 - p.1) < 50.0 { GAP / 3.0 } else { GAP };
+                    let (p, q) = if f.uml.is_none() { (toward(p, q, if both { gap } else { gap / 2.0 }), toward(q, p, gap)) } else { (p, q) };
+                    if f.uml.is_none() {
+                        // 토큰이 움직이는 단계에서는 눈이 토큰만 따라가게 점을 두지 않는다
+                        return view! { {pipe(p, q, theme::pipe(f.color), both)}<g class="flow">{(!busy).then(|| view! { {dot(p, toward(q, p, HEAD))}{both.then(|| dot(q, toward(p, q, HEAD)))} })}</g> }.into_any();
                     }
+                    let dash = f.uml.is_some_and(Uml::dashed).then_some("7 5");
+                    view! { <path d=format!("M{:.1} {:.1}L{:.1} {:.1}", p.0, p.1, q.0, q.1) class="stroke-ink" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=dash marker-end=line_end(f.uml) /> }.into_any()
                 })
                 .collect_view()
         })
@@ -557,8 +504,8 @@ pub fn Scene(
                         let (x, y, w) = note_box(l, &l.steps[step.get()], find(l, id), text);
                         view! {
                             <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
-                                {tag(w, 23.0)}
-                                <text y="4" font-size="12" font-weight="600" class="fill-ink">{text.clone()}</text>
+                                {tag(w, 23.0, "fill-note")}
+                                <text y="4" font-size="12" font-weight="600" class="fill-noteink">{text.clone()}</text>
                             </g>
                         }
                     })
@@ -567,6 +514,7 @@ pub fn Scene(
         })
     };
 
+    const ALONG: f64 = 0.6; // 선의 이름표를 놓는 곳
     // 선의 이름표는 블록에 가려지지 않게 따로 그린다. 같은 곳에서 갈라지는 선끼리 겹치지 않게 도착 쪽 구간이 먼저다
     let labels = move || {
         lesson.with_value(|l| {
@@ -577,17 +525,15 @@ pub fn Scene(
                     let t = f.label.clone()?;
                     let [a, b] = route(l, f);
                     let w = text_width(&t, 12.0) + 18.0;
-                    // 선과 점을 가리지 않게 선의 바로 아래쪽 빈 곳에 놓는다. 사람은 이름이 아래에 있으므로 위쪽에 놓는다
-                    let above = is_human(find(l, if b.1 > a.1 { &f.from } else { &f.to }));
-                    let along = if above { 0.5 } else { 0.6 };
+                    // 선과 점을 가리지 않게 선의 바로 아래쪽 빈 곳에 놓는다
                     let long = (b.0 - a.0).hypot(b.1 - a.1).max(1.0);
                     let (nx, ny) = ((a.1 - b.1) / long, (b.0 - a.0) / long);
-                    let side = if (ny < 0.0) == above { 1.0 } else { -1.0 };
-                    let away = side * (nx.abs() * w / 2.0 + ny.abs() * 10.5 + 5.0);
-                    let (x, y) = (a.0 + (b.0 - a.0) * along + nx * away, a.1 + (b.1 - a.1) * along + ny * away);
+                    let side = if ny < 0.0 { -1.0 } else { 1.0 };
+                    let away = side * (nx.abs() * w / 2.0 + ny.abs() * 10.5 + 8.0);
+                    let (x, y) = (a.0 + (b.0 - a.0) * ALONG + nx * away, a.1 + (b.1 - a.1) * ALONG + ny * away);
                     Some(view! {
                         <g transform=format!("translate({x:.1} {y:.1})") text-anchor="middle">
-                            {tag(w, 21.0)}
+                            {tag(w, 21.0, "fill-card stroke-edge")}
                             <text y="4" font-size="11.5" font-weight="600" class="fill-ink">{t}</text>
                         </g>
                     })
@@ -637,7 +583,7 @@ pub fn Scene(
                             keyTimes="0;1"
                             keySplines="0.3 0.1 0.7 0.9"
                         />
-                        <rect x=move || -w() / 2.0 y="-12" width=w height="24" rx="12" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.6" />
+                        <rect x=move || -w() / 2.0 y="-12" width=w height="24" rx="12" fill=theme::hex(t.color) stroke=OUTLINE stroke-width="1.4" />
                         <text y="4.5" font-size="12.5" font-weight="700" fill=OUTLINE>{text}</text>
                     </g>
                 </g>
@@ -648,24 +594,15 @@ pub fn Scene(
     view! {
         <svg node_ref=svg_ref viewBox=view_box class="size-full overflow-visible" role="img" aria-label=label>
             <defs>
-                {theme::PAINTS.map(|c| ["top", "side"].map(|face| view! {
-                    <linearGradient id=format!("{c}-{face}") x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" style=format!("stop-color:var(--{c}-{face}-1)") />
-                        <stop offset="1" style=format!("stop-color:var(--{c}-{face}-2)") />
-                    </linearGradient>
-                }).into_iter().collect_view()).into_iter().collect_view()}
                 <filter id="soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="5" /></filter>
-                <pattern id="tiles" width=CX / 2.0 height=CY / 2.0 patternUnits="userSpaceOnUse">
-                    <path d=format!("M0 0L{0} {1}M{0} 0L0 {1}", CX / 2.0, CY / 2.0) class="stroke-gridline" fill="none" stroke-width="0.8" />
+                <pattern id="tiles" width=CX height=CY patternUnits="userSpaceOnUse">
+                    <path d=format!("M0 0L{0} {1}M{0} 0L0 {1}", CX, CY) class="stroke-gridline" fill="none" stroke-width="0.8" />
                 </pattern>
                 <radialGradient id="fade">
                     <stop offset="0.3" stop-color="#fff" />
                     <stop offset="1" stop-color="#fff" stop-opacity="0" />
                 </radialGradient>
                 <mask id="floor"><rect x=move || floor().0 y=move || floor().1 width=move || floor().2 height=move || floor().3 fill="url(#fade)" /></mask>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
-                    <path d="M0 0.5L10 5L0 9.5z" class="fill-ink" />
-                </marker>
                 <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse">
                     <path d="M1 1L11 6L1 11" class="stroke-ink" stroke-width="1.5" fill="none" />
                 </marker>

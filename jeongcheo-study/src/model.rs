@@ -11,7 +11,6 @@ pub struct Ui {
     pub course: String,
     pub soon: String,
     pub progress: String,
-    pub step: String,
     pub flow: String,
     pub replay: String,
     pub pause: String,
@@ -42,8 +41,6 @@ pub struct Ui {
     pub code: String,
     pub count: String,
     pub minutes: String,
-    pub steps: String,
-    pub questions: String,
     pub lesson_at: String,
     pub step_at: String,
     pub changed: String,
@@ -99,7 +96,8 @@ impl Exam {
 #[derive(Clone)]
 pub struct Course {
     pub title: String,
-    pub color: Color,
+    /// 아이콘 이름. 이름은 icon.rs 에 있다
+    pub icon: String,
     pub lessons: Vec<Entry>,
 }
 
@@ -142,7 +140,7 @@ pub struct Node {
     pub y: f64,
     #[serde(default = "one")]
     pub w: f64,
-    /// 윗면에 그릴 아이콘 이름. 이름은 icon.rs 에 있다
+    /// 블록 위에 세울 소품의 이름. 이름은 icon.rs, 모양은 solid.rs 에 있다
     pub icon: Option<String>,
     /// 블록이 아닌 모양. 없으면 네모난 블록이다
     pub shape: Option<Shape>,

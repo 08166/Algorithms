@@ -1,6 +1,6 @@
 //! lessons/ 의 JSON을 읽어 고른 언어의 내용으로 만든다
 
-use crate::model::{Color, Course, Entry, Exam, Lesson, Ui};
+use crate::model::{Course, Entry, Exam, Lesson, Ui};
 use serde::{de::DeserializeOwned, Deserialize};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -312,14 +312,14 @@ struct ExamFile {
 #[derive(Deserialize)]
 struct Folder {
     title: String,
-    color: Color,
+    icon: String,
     lessons: Vec<String>,
 }
 
 pub fn load_exams(lang: Lang) -> Vec<Exam> {
     let CourseFile { titles, exams } = parse(COURSE, lang);
     let entry = |id: String| Entry { title: titles.get(&id).expect("titles 에 없는 레슨 id").clone(), id };
-    let course = |f: Folder| Course { title: f.title, color: f.color, lessons: f.lessons.into_iter().map(entry).collect() };
+    let course = |f: Folder| Course { title: f.title, icon: f.icon, lessons: f.lessons.into_iter().map(entry).collect() };
     exams.into_iter().map(|e| Exam { id: e.id, name: e.name, courses: e.courses.into_iter().map(course).collect() }).collect()
 }
 

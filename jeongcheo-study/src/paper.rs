@@ -167,7 +167,7 @@ fn bubbles(desk: Desk, i: usize) -> AnyView {
                     <button
                         class="grid size-11 place-items-center rounded-full border text-[15px] font-bold"
                         class=(["border-ink", "bg-ink", "text-paper"], on)
-                        class=(["border-edge", "bg-card", "hover:bg-leaf"], move || !on())
+                        class=(["border-edge", "bg-card", "hover:bg-pale"], move || !on())
                         aria-label=label.replace("{c}", &n.to_string())
                         aria-pressed=move || on().to_string()
                         on:click=move |_| desk.answer(n)
@@ -193,7 +193,7 @@ fn notes(desk: Desk, i: usize) -> AnyView {
                 let (right, picked) = (n + 1 == item.answer, mine == Some(n + 1));
                 let tags = [(right, bank.word(|w| &w.right_answer)), (picked, bank.word(|w| &w.your_answer))];
                 view! {
-                    <li class="flex gap-2 rounded-lg border p-2" class=(["border-leafy", "bg-done"], right) class=(["border-line", "bg-bad"], picked && !right) class=("border-line", !right && !picked)>
+                    <li class="flex gap-2 rounded-lg border p-2" class=(["border-okay", "bg-done"], right) class=(["border-line", "bg-bad"], picked && !right) class=("border-line", !right && !picked)>
                         <b class="grid size-[22px] shrink-0 place-items-center rounded-full border border-edge bg-card text-[11px]">{n + 1}</b>
                         <p class="min-w-0 leading-[1.55]">
                             {tags.into_iter().filter(|t| t.0).map(|t| view! { <b class="mr-1.5 underline">{t.1}</b> }).collect_view()}<span lang="ko">{note}</span>

@@ -39,9 +39,9 @@ impl Shelf {
 #[component]
 fn Shell(page: Page, children: Children) -> impl IntoView {
     view! {
-        <main class="min-h-0 flex-1 overflow-y-auto px-4 py-6 lg:px-6">
-            <h1 class="text-2xl font-extrabold lg:text-[30px]">{page.title}</h1>
-            <p class="mt-1 max-w-[660px] text-mute">{page.intro}</p>
+        <main class="min-h-0 flex-1 overflow-y-auto px-4 py-6 xl:px-7">
+            <h1 class="text-[25px] leading-tight font-bold tracking-[-0.03em] text-title xl:text-[27px]">{page.title}</h1>
+            <p class="mt-2 max-w-[660px] text-[14.5px] text-soft">{page.intro}</p>
             {children()}
         </main>
     }
@@ -52,8 +52,8 @@ fn Shell(page: Page, children: Children) -> impl IntoView {
 fn Choice(icon: &'static str, name: String, lines: AnyView, go: AnyView) -> impl IntoView {
     view! {
         <article class="panel flex min-w-0 flex-col items-start p-5">
-            <span class="grid size-11 place-items-center rounded-xl border border-line bg-leaf [&_svg]:size-5"><Icon d=icon /></span>
-            <h2 class="mt-4 text-[18px] font-extrabold">{name}</h2>
+            <span class="grid size-11 place-items-center rounded-xl bg-leaf text-spark [&_svg]:size-5"><Icon d=icon /></span>
+            <h2 class="mt-4 text-[18px] font-bold tracking-[-0.02em]">{name}</h2>
             <div class="mt-1 mb-4 text-mute">{lines}</div>
             <div class="mt-auto flex flex-wrap items-center gap-2.5">{go}</div>
         </article>
@@ -269,7 +269,7 @@ fn Quiz(shelf: Shelf) -> impl IntoView {
                 </div>
                 <div class="mb-3 flex flex-wrap gap-1.5" role="group" aria-label=bank.word(|w| &w.subject)>
                     {filters.map(|(s, name)| view! {
-                        <button class="btn h-9 text-[12.5px]" class=("bg-leaf", move || subject.get() == s) aria-pressed=move || (subject.get() == s).to_string() on:click=move |_| choose(s)>{name}</button>
+                        <button class="btn h-9 text-[12.5px]" class=(["bg-leaf!", "text-brick!"], move || subject.get() == s) aria-pressed=move || (subject.get() == s).to_string() on:click=move |_| choose(s)>{name}</button>
                     }).collect_view()}
                 </div>
                 <article class="panel p-4 lg:p-6">

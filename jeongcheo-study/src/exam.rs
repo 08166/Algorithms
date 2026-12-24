@@ -79,7 +79,7 @@ impl Desk {
     /// 맞음, 틀림, 미응답. 색과 함께 기호로도 구분한다
     pub fn mark(self, i: usize) -> (&'static str, &'static str, String) {
         if self.is_right(i) {
-            ("○", "bg-leaf", self.bank.word(|w| &w.correct))
+            ("○", "bg-done", self.bank.word(|w| &w.correct))
         } else if self.run.with(|r| r.answers[i]).is_some() {
             ("×", "bg-bad", self.bank.word(|w| &w.wrong))
         } else {
@@ -155,7 +155,7 @@ pub fn ExamPage(bank: Bank, round: Round, run: Run) -> impl IntoView {
 
     let done = Memo::new(move |_| desk.done());
     view! {
-        <main class="grid h-[calc(100dvh-47px)] min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_minmax(0,1fr)]">
+        <main class="grid h-[calc(100dvh-var(--head))] min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_minmax(0,1fr)]">
             <TopBar desk=desk />
             {move || match desk.round.with_value(|r| r.pdf.clone()).filter(|_| desk.paper.get()) {
                 Some(pdf) => view! {
@@ -174,7 +174,7 @@ pub fn ExamPage(bank: Bank, round: Round, run: Run) -> impl IntoView {
                 }.into_any(),
             }}
             <aside
-                class="min-h-0 lg:py-4 lg:pr-4 max-lg:fixed max-lg:inset-x-0 max-lg:top-[47px] max-lg:bottom-0 max-lg:z-20"
+                class="min-h-0 lg:py-4 lg:pr-4 max-lg:fixed max-lg:inset-x-0 max-lg:top-[var(--head)] max-lg:bottom-0 max-lg:z-20"
                 class=("max-lg:hidden", move || !desk.open.get())
             >
                 <div class="panel flex h-full flex-col overflow-hidden max-lg:rounded-none">
@@ -433,7 +433,7 @@ fn Score(desk: Desk) -> impl IntoView {
             </div>
             {time_up.then(|| view! { <p class="mt-1 text-mute">{bank.word(|w| &w.time_up)}</p> })}
             <p class="mt-2 flex items-baseline justify-between text-[15px] font-bold">
-                {bank.word(|w| &w.average)}<span class="rounded-md px-1.5 tabular-nums" class=("bg-leaf", passed) class=("bg-bad", !passed)>{score(report.average)}</span>
+                {bank.word(|w| &w.average)}<span class="rounded-md px-1.5 tabular-nums" class=("bg-done", passed) class=("bg-bad", !passed)>{score(report.average)}</span>
             </p>
             <ul class="mt-2 space-y-1">
                 {subjects.into_iter().zip(report.right).zip(report.points).map(|((subject, right), n)| view! {
